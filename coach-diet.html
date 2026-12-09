@@ -1,7 +1,9 @@
 <!doctype html><html lang="ar" dir="rtl" class="locked"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>تعديل خطة التغذية | د. إسلام راشد</title><meta name="robots" content="noindex">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cairo-ar.woff2">
-<link rel="stylesheet" href="ui2.css?v=12"><link rel="stylesheet" href="dk.css?v=1">
+<script>try{if(localStorage.getItem("cchTheme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<meta name="theme-color" content="#1C2229">
+<link rel="stylesheet" href="ui2.css?v=13"><link rel="stylesheet" href="dk.css?v=1"><link rel="stylesheet" href="clt.css?v=1">
 <style>
 .cch{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
 .cch-main{padding:18px 22px 44px;min-width:0}
@@ -44,7 +46,7 @@ button.s{background:var(--card)}
  .cch{grid-template-columns:1fr}.cch-nav{display:none}
  .cch-main{padding:14px 13px 92px}
  .dt-head .u-h{font-size:19px}
- .cch-bn{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;inset-inline:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 4px 10px;z-index:40}
+ .cch-bn{display:grid;grid-template-columns:repeat(7,1fr);position:fixed;inset-inline:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 4px 10px;z-index:40}
  .cch-bn a,.cch-bn button{display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:800;color:var(--mut);background:none;border:0;padding:4px}
  .cch-bn .on{color:var(--ink)}
 }
@@ -71,6 +73,7 @@ html.locked #lgate{display:grid}
  </nav>
  <a class="cch-inst" href="instinct.html" style="text-decoration:none;color:inherit" title="لوحة تحكم الأتمتة"><span class="cch-pulse" id="pulse"></span><div><b>انستنكت</b><small id="instTxt">متصل وبيحدث لحظياً</small></div></a>
  <a class="cch-wa" href="https://wa.me/16508702892" target="_blank" rel="noopener" aria-label="إنستنكت على واتساب" title="إنستنكت على واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg><span>إنستنكت</span></a>
+ <button class="cch-thm" type="button" data-thm data-thm-text="1" aria-label="الوضع الفاتح" title="الوضع الفاتح"></button>
  <div class="cch-perf"><h3>أداء المنصة اليوم</h3><div class="cch-big"><b id="pfPct">—</b><span id="pfLbl">التزام المتدربين النهاردة</span></div><p id="pfSub">بيحسب من تسجيلات المتدربين…</p></div>
  <button class="cch-prev" id="bPrev" type="button" disabled title="بيفتح صفحة المتدرب بحسابه">معاينة حساب المتدرب</button>
  <div class="cch-why">معاينة حساب المتدرب مقفولة دلوقتي: بتحتاج الدخول بحساب المتدرب نفسه.</div>
@@ -126,15 +129,16 @@ html.locked #lgate{display:grid}
  <a class="on" href="coach-diet.html">التغذية</a>
  <a href="coach-money.html">المالية</a>
  <a href="coach-settings.html">الإعدادات</a>
+ <button type="button" class="bn-thm" data-thm aria-label="الوضع الفاتح" title="الوضع الفاتح"></button>
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js?v=1"></script>
 <script src="coach-diet.js?v=6"></script>
 <script src="side-widgets.js?v=3"></script>
 <script>
-try{if(localStorage.getItem('cchTheme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}
 (function(){
  var ba=document.getElementById('bAdd');if(ba)ba.onclick=function(){location.href='coach-home.html#add'};
  try{SideWidgets(window.__sb)}catch(e){}
 })();
 </script>
+<script src="cthm.js?v=1"></script>
 </body></html>

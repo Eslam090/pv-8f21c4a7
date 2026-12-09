@@ -129,3 +129,9 @@ body.pv-show .pv-blur{filter:none;user-select:auto}
 .pv-eye:hover{border-color:#FF7A47;color:#FF7A47}
 .pv-eye.on{background:rgba(255,90,31,.14);border-color:rgba(255,90,31,.45);color:#FF9A5C}
 .pv-eye svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* --- زرار تبديل الوضع (٤٨px) --- */
+.cch-nav .cch-thm{min-height:48px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;border:1px solid var(--line,#2E363F);background:var(--soft,#212426);color:var(--ink2,#E9EDF1);font:inherit;font-size:13px;font-weight:800;cursor:pointer;padding:9px 12px;transition:.15s}
+.cch-nav .cch-thm:hover{border-color:#FF7A47;color:#FF9A5C}
+.cch-nav .cch-thm svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.cch-bn .bn-thm svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}

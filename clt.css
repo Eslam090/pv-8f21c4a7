@@ -1,0 +1,87 @@
+/* clt.css — الوضع الفاتح للوحة الكوتش. كل القواعد محصورة في html[data-theme="light"]
+   عشان الوضع الدارك يفضل زي ما هو بالحرف. بيتحمّل بعد ui2.css و dk.css. */
+html[data-theme="light"]{
+  --bg:#F4F6F9;--card:#FFFFFF;--ink:#14191F;--ink2:#1B222B;--mut:#5B6673;--line:#E2E7EE;
+  --soft:#F1F4F8;--chip:#EEF2F7;--fi:#F6F8FB;
+  --sh:0 1px 2px rgba(16,24,40,.05),0 10px 26px -18px rgba(16,24,40,.28);
+  --sh2:0 2px 6px rgba(16,24,40,.06),0 18px 40px -24px rgba(16,24,40,.30);
+  --dk-bg:#F4F6F9;--dk-card:#FFFFFF;--dk-card2:#F7F9FB;--dk-line:#E2E7EE;--dk-ink:#14191F;--dk-mut:#5B6673;
+  color-scheme:light;
+}
+html[data-theme="light"]{background:#F4F6F9}
+html[data-theme="light"] body{background:#F4F6F9!important;color:#14191F!important}
+html[data-theme="light"] ::selection{background:rgba(255,90,31,.22);color:#14191F}
+html[data-theme="light"] *{scrollbar-color:#C6CEDA #F4F6F9}
+/* حقول الإدخال (dk.css بيفرضها دارك بـ!important) */
+html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{
+  background:#FFFFFF!important;color:#14191F!important;border-color:#DDE3EA!important}
+html[data-theme="light"] input::placeholder,html[data-theme="light"] textarea::placeholder{color:#6B7684!important}
+html[data-theme="light"] select option{background:#FFFFFF;color:#14191F}
+html[data-theme="light"] input[type=checkbox],html[data-theme="light"] input[type=radio]{accent-color:#FF5A1F}
+/* السايدبار */
+html[data-theme="light"] .cch-nav{background:#FFFFFF;border-left-color:#E2E7EE}
+html[data-theme="light"] .cch-me{border-bottom-color:#E2E7EE}
+html[data-theme="light"] .cch-nav nav a,html[data-theme="light"] .cch-nav nav button{color:#1B222B}
+html[data-theme="light"] .cch-nav nav a:hover,html[data-theme="light"] .cch-nav nav button:hover{background:rgba(255,90,31,.07)}
+html[data-theme="light"] .cch-nav nav .on{background:#FFE9DE;color:#B23B08;box-shadow:inset 0 0 0 1px rgba(255,90,31,.35)}
+html[data-theme="light"] .cch-nav .cch-wa{background:#FFF3EC;border-color:#FFD3BF;color:#B23B08}
+html[data-theme="light"] .cch-nav .cch-wa:hover{background:#FFE7DA;border-color:#FFB694;color:#9E3206}
+html[data-theme="light"] .cch-inst{background:#F6F8FB;border-color:#E2E7EE}
+html[data-theme="light"] .cch-inst small{color:#5B6673}
+html[data-theme="light"] .cch-out{border-color:#E2E7EE;color:#5B6673}
+html[data-theme="light"] .cch-out:hover{border-color:#FF5A1F;color:#B23B08}
+html[data-theme="light"] .cch-nav .cch-add{background:#14191F;color:#FFFFFF}
+html[data-theme="light"] .cch-nav .cch-add:hover{background:#232B35}
+html[data-theme="light"] .cch-nav .cch-thm{background:#F6F8FB;border-color:#E2E7EE;color:#1B222B}
+html[data-theme="light"] .cch-nav .cch-thm:hover{border-color:#FF5A1F;color:#B23B08}
+/* البار السفلي */
+html[data-theme="light"] .cch-bn{background:#FFFFFF;border-top-color:#E2E7EE;box-shadow:0 -8px 24px -18px rgba(16,24,40,.35)}
+html[data-theme="light"] .cch-bn a,html[data-theme="light"] .cch-bn button{color:#5B6673}
+html[data-theme="light"] .cch-bn .on{color:#B23B08}
+/* الكروت والعناصر المشتركة */
+html[data-theme="light"] .u-card{background:#FFFFFF;border-color:#E2E7EE}
+html[data-theme="light"] .u-badge.gn,html[data-theme="light"] .u-badge.rd{background:#FFE9DE;color:#B23B08}
+html[data-theme="light"] .u-badge.bl{background:#E7F0FF;color:#1D4ED8}
+html[data-theme="light"] .u-badge.nu{background:#EEF2F7;color:#5B6673}
+html[data-theme="light"] .u-av{background:#EEF2F7;color:#14191F;border-color:#E2E7EE}
+html[data-theme="light"] .u-li{background:#FFFFFF;border-color:#E2E7EE}
+html[data-theme="light"] .u-li:hover{background:#F8FAFC}
+html[data-theme="light"] .u-note{background:#F6F8FB;color:#1B222B}
+html[data-theme="light"] .u-empty{background:#F6F8FB;color:#5B6673}
+html[data-theme="light"] .u-btn{background:#FFFFFF;border-color:#E2E7EE;color:#14191F}
+html[data-theme="light"] .u-btn:hover{border-color:#CBD5E1}
+html[data-theme="light"] .u-btn.pri{background:#14191F;border-color:#14191F;color:#FFFFFF}
+html[data-theme="light"] .u-sheet{background:rgba(15,23,42,.35)}
+html[data-theme="light"] .u-sheet>div{background:#FFFFFF;color:#14191F}
+html[data-theme="light"] .u-toast{background:#14191F;color:#FFFFFF}
+html[data-theme="light"] .u-in{background:#FFFFFF;border-color:#E2E7EE;color:#14191F}
+html[data-theme="light"] .u-dot.n{background:#CBD5E1}
+html[data-theme="light"] .pv-eye{background:#FFFFFF;border-color:#E2E7EE;color:#1B222B}
+html[data-theme="light"] .pv-eye.on{background:#FFE9DE;border-color:#FFC7AC;color:#B23B08}
+/* الرئيسية */
+html[data-theme="light"] .cch-ib{background:#FFFFFF;border-color:#E2E7EE;color:#14191F}
+html[data-theme="light"] .cch-search input{background:#FFFFFF}
+html[data-theme="light"] .cch-sres{background:#FFFFFF;border-color:#E2E7EE}
+html[data-theme="light"] .cch-sres a:hover{background:#F6F8FB}
+html[data-theme="light"] .plr:hover{background:#F6F8FB}
+html[data-theme="light"] .plr.sel{background:#EAF1FF;border-color:#CBDCFF}
+html[data-theme="light"] .cch-rep-x{border-color:#E2E7EE;color:#1B222B}
+html[data-theme="light"] .cch-water{background:linear-gradient(160deg,#E9F7FC,#F7FDFF);border-color:#CFEAF4}
+html[data-theme="light"] .cch-water .u-h,html[data-theme="light"] .cch-water .cch-wn{color:#0F172A}
+html[data-theme="light"] .cch-wbar{background:rgba(34,211,238,.18)}
+/* كارت عداد المياه في الدارك: كان بياخد التدرج الفاتح */
+html:not([data-theme="light"]) .cch-water{background:linear-gradient(160deg,#0c2833,#0a1a24);border-color:#154454}
+html:not([data-theme="light"]) .cch-water .cch-wn small{color:#9AA5B1}
+/* المالية */
+html[data-theme="light"] .kpi .tag{background:#EEF2F7;color:#5B6673}
+/* الإعدادات: بوكسات المعاينة */
+html[data-theme="light"] #sv1,html[data-theme="light"] #sv3{background:#F6F8FB;color:#14191F}
+/* بوابة الدخول */
+html[data-theme="light"] #lgate{background:#F4F6F9;color:#14191F}
+html[data-theme="light"] #lgate>div{background:#FFFFFF;border-color:#E2E7EE}
+html[data-theme="light"] #lgate a{background:#14191F;color:#FFFFFF}
+/* البلور لازم يفضل شغال على الموبايل (dk.css بيشيل الفلاتر تحت 640px) */
+@media(max-width:640px){
+  .pv-blur{filter:blur(7px)!important}
+  body.pv-show .pv-blur{filter:none!important}
+}
