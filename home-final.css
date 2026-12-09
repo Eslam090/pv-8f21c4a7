@@ -72,3 +72,39 @@ html body main #ba-root .ba-b-fig{order:2!important;width:36%!important;max-widt
 /* results: keep clear of the sticky navbar when jumped to */
 html body main section{scroll-margin-top:110px!important}
 @media (max-width:768px){html body main section{scroll-margin-top:88px!important}}
+
+/* results: kill the slider's fixed frame so neither card is cropped */
+html body main #ba-root .ba-stage{aspect-ratio:auto!important;overflow:visible!important;height:auto!important;
+  min-height:0!important;align-items:flex-end!important}
+html body main #ba-root .ba-a{clip-path:none!important}
+html body main #ba-root .ba-fig figcaption{color:#fff!important;font-size:12px!important;opacity:.9!important;
+  letter-spacing:.04em!important}
+@media (max-width:768px){
+  html body main #ba-root .ba-stage{flex-direction:column!important;align-items:center!important;gap:20px!important;
+    padding:4px 0 0!important}
+  html body main #ba-root .ba-a-fig,html body main #ba-root .ba-b-fig{transform:none!important;box-shadow:0 10px 24px rgba(0,0,0,.45)!important}
+  html body main #ba-root .ba-b-fig{order:1!important;width:86%!important;max-width:100%!important;align-self:flex-start!important}
+  html body main #ba-root .ba-a-fig{order:2!important;width:100%!important;max-width:100%!important}
+  html body main #ba-root .ba-fig figcaption{text-align:start!important;padding-inline-start:4px!important}
+}
+
+/* results: image must fill its figure (no inset box / dark halo) */
+html[data-pft] body:not(#x):not(#y) main #ba-root .ba-fig{padding:0!important;background:none!important;border:0!important;
+  box-shadow:none!important;overflow:visible!important}
+html[data-pft] body:not(#x):not(#y) main #ba-root .ba-fig img{width:100%!important;height:auto!important;padding:0!important;
+  margin:0!important;display:block!important;object-fit:cover!important;border-radius:12px!important;
+  border:1px solid rgba(255,255,255,.08)!important;background:#212426!important;
+  box-shadow:0 14px 30px rgba(0,0,0,.5)!important}
+
+/* results: desktop card sizes (keep the whole section in one viewport) */
+@media (min-width:769px){
+  html[data-pft] body:not(#x):not(#y) main #ba-root .ba-b-fig{width:30%!important;max-width:270px!important;order:1!important}
+  html[data-pft] body:not(#x):not(#y) main #ba-root .ba-a-fig{width:48%!important;max-width:430px!important;order:2!important}
+  html[data-pft] body:not(#x):not(#y) main #ba-root .ba-fig figcaption{margin-bottom:2px!important}
+}
+
+/* results: desktop order in RTL (before small on the left, after large on the right) */
+@media (min-width:769px){
+  html[data-pft] body:not(#x):not(#y) main #ba-root .ba-b-fig{order:2!important}
+  html[data-pft] body:not(#x):not(#y) main #ba-root .ba-a-fig{order:1!important}
+}
