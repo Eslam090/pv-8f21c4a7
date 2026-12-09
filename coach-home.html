@@ -52,6 +52,35 @@
 .wkx .wv{font-size:12.5px;font-weight:900;color:var(--ink2);white-space:nowrap}
 .cch-bn{display:none}
 @media(max-width:1240px){.cch-grid{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.cch-side{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+/* ===== إضافة متدرب: شات ===== */
+.acsh{position:fixed;inset:0;background:rgba(8,12,16,.62);display:grid;place-items:center;padding:14px;z-index:70}
+.acs{width:min(520px,100%);height:min(640px,88vh);background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh2);display:flex;flex-direction:column;overflow:hidden}
+.acs-h{display:flex;align-items:center;gap:10px;padding:13px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(255,90,31,.10),transparent)}
+.acs-av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#FF8A3D,#FF5A1F);color:#fff;display:grid;place-items:center;font-weight:900;font-size:17px;flex:0 0 auto}
+.acs-tt{flex:1;min-width:0}
+.acs-tt b{display:block;font-size:15.5px;font-weight:900}
+.acs-tt small{display:block;color:var(--mut);font-size:11.5px;font-weight:700}
+.acs-x{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;cursor:pointer;flex:0 0 auto}
+.acs-b{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.acs-bub{max-width:88%;padding:10px 13px;border-radius:16px;font-size:13.5px;font-weight:700;line-height:1.75;word-break:break-word}
+.acs-bub.bot{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-end-start-radius:5px}
+.acs-bub.me{align-self:flex-end;background:rgba(255,90,31,.16);border:1px solid rgba(255,90,31,.3);border-end-end-radius:5px}
+.acs-bub.err{background:rgba(255,107,107,.13);border-color:rgba(255,107,107,.42);color:#FF9B9B}
+.acs-bub.ok{background:rgba(61,214,140,.13);border-color:rgba(61,214,140,.42)}
+.acs-bub .hint{display:block;margin-top:5px;font-size:11.5px;font-weight:700;color:var(--mut)}
+.acs-bub a{color:#FF8A3D;text-decoration:underline}
+.acs-sum{margin-top:9px;border-top:1px dashed var(--line);padding-top:8px;display:grid;gap:5px}
+.acs-sum div{display:flex;justify-content:space-between;gap:10px;font-size:12.5px}
+.acs-sum span{color:var(--mut);font-weight:700;flex:0 0 auto}
+.acs-sum b{font-weight:800;text-align:left;word-break:break-word}
+.acs-f{border-top:1px solid var(--line);padding:11px 12px;display:flex;gap:8px;align-items:center;background:var(--card);flex-wrap:wrap}
+.acs-f .in{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;font-size:14px;font-weight:700;background:var(--bg);color:var(--ink)}
+.acs-f .in:focus{outline:none;border-color:var(--rd)}
+.acs-f .go{border:0;border-radius:12px;background:var(--rd);color:#fff;font-weight:900;font-size:14px;padding:11px 16px;cursor:pointer;white-space:nowrap}
+.acs-f .go[disabled]{opacity:.6}
+.acs-f .gh{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 13px;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap}
+.acs-eye{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:12px;width:44px;height:44px;flex:0 0 auto;cursor:pointer;font-size:15px}
+@media(max-width:520px){.acs{height:min(88vh,660px);border-radius:16px}.acs-bub{max-width:92%}}
 @media(max-width:900px){
  .cch{grid-template-columns:1fr}.cch-nav{display:none}
  .cch-main{padding:14px 13px 92px}
@@ -323,10 +352,112 @@ function paySheet(){
  const rows=PAY.slice().sort((a,b)=>a.date<b.date?1:-1).slice(0,40);
  sheet('المدفوعات',rows.length?rows.map(r=>{const p=P.find(x=>x.id===r.cid);return `<div class="u-li" style="cursor:default"><b><bdi>${esc(p?nm(p):r.name||'—')}</bdi></b><span><bdi dir="ltr">${ar(Math.round(r.amt))}</bdi> ج · <bdi dir="ltr">${ar(r.date)}</bdi>${r.months?' · '+ar(r.months)+' شهور':''}</span></div>`}).join(''):'<div class="u-empty">لسه مفيش مدفوعات مسجّلة.</div>');
 }
-function addSheet(){
+function addInviteSheet(){
  const u='https://dr-eslam.de5.net/account.html',t='سجّل في برنامج د. إسلام راشد من هنا: ';
- const s=sheet('إضافة متدرب','<div class="u-note">المتدرب بيعمل حسابه بنفسه من اللينك ده، وبعدها بيظهر هنا تلقائي.</div><button class="u-li" id="cp" type="button">نسخ لينك التسجيل</button><a class="u-li" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(t+u)+'">إرسال على واتساب</a>');
+ const s=sheet('لينك التسجيل','<div class="u-note">ابعت اللينك للمتدرب وهو يعمل حسابه بنفسه، وبعدها بيظهر هنا تلقائي.</div><button class="u-li" id="cp" type="button">نسخ لينك التسجيل</button><a class="u-li" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(t+u)+'">إرسال على واتساب</a>');
  $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(u);toast('اتنسخ اللينك')}catch(e){toast(u)}};
+}
+/* ---------- إضافة متدرب بالشات: بنسأل واحدة واحدة ونعمل الحساب ---------- */
+function addTraineeChat(){
+ if(document.querySelector('.acsh'))return;
+ const ov=document.createElement('div');ov.className='acsh';
+ ov.innerHTML='<div class="acs" role="dialog" aria-modal="true" aria-label="إضافة متدرب"><div class="acs-h"><span class="acs-av">د</span><div class="acs-tt"><b>إضافة متدرب</b><small>اكتب بياناته وأنا أعمله حساب جاهز</small></div><button class="acs-x" type="button" aria-label="إغلاق">✕</button></div><div class="acs-b"></div><div class="acs-f"></div></div>';
+ document.body.appendChild(ov);
+ const body=ov.querySelector('.acs-b'),foot=ov.querySelector('.acs-f');
+ ov.querySelector('.acs-x').onclick=()=>ov.remove();
+ const PH=v=>String(v||'').replace(/[\s\-()]/g,'').replace(/^\+?20/,'0');
+ const D={name:'',email:'',phone:'',pass:'',plan:'',planName:'',extra:''};
+ const PLANS=[['weekly','المتابعة الأسبوعية'],['vip','المتابعة اليومية VIP'],['ready','الجداول الجاهزة'],['','لسه ما دفعش']];
+ const STEPS=[
+  {k:'name',q:'اسم المتدرب بالكامل؟',ph:'مثال: أحمد محمد علي',ok:v=>v.trim().length>=3,err:'الاسم لازم ٣ حروف على الأقل'},
+  {k:'email',q:'الإيميل اللي هيدخل بيه؟',hint:'ده اللي هيستخدمه في تسجيل الدخول',ph:'name@email.com',ltr:1,ok:v=>/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v.trim()),err:'الإيميل مش مظبوط'},
+  {k:'phone',q:'رقم الموبايل / واتساب؟',ph:'01xxxxxxxxx',ltr:1,num:1,ok:v=>/^01[0125]\d{8}$/.test(PH(v)),err:'رقم مصري صح: ١١ رقم يبدأ 010 أو 011 أو 012 أو 015'},
+  {k:'pass',q:'كلمة المرور اللي هيدخل بيها؟',hint:'٦ حروف أو أرقام على الأقل. مكتوبة هنا بس، ومش هتظهر في الشات ولا تتبعت على واتساب.',pw:1,ph:'••••••',ok:v=>v.length>=6,err:'كلمة المرور ٦ حروف على الأقل'},
+  {k:'plan',q:'الباقة اللي هو عليها؟',choice:1},
+  {k:'extra',q:'أي تفاصيل تحب تضيفها؟',hint:'السن، الطول، الوزن، إصابات، ملاحظات — اختياري',ph:'مثال: ٢٨ سنة · ١٧٥ سم · ٨٥ كجم · ألم في الركبة',skip:'تخطي'}
+ ];
+ let i=0,busy=false;
+ function bot(html,cls){const b=document.createElement('div');b.className='acs-bub bot'+(cls?' '+cls:'');b.innerHTML=html;body.appendChild(b);body.scrollTop=body.scrollHeight;return b}
+ function me(txt){const b=document.createElement('div');b.className='acs-bub me';b.textContent=txt;body.appendChild(b);body.scrollTop=body.scrollHeight}
+ function clearFoot(){foot.innerHTML=''}
+ function btn(label,cls,fn){const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;b.onclick=fn;foot.appendChild(b);return b}
+ function ask(){
+  const s=STEPS[i];clearFoot();
+  if(i===0){
+   const b=bot('أهلاً 👋 هسألك على بيانات المتدرب واحدة واحدة، وفي الآخر أعمله الحساب.<span class="hint">لو تحب هو يعمل حسابه بنفسه: <a href="#" id="acs-inv">ابعتله لينك التسجيل</a></span>');
+   const a=b.querySelector('#acs-inv');if(a)a.onclick=e=>{e.preventDefault();addInviteSheet()};
+  }
+  bot(esc(s.q)+(s.hint?'<span class="hint">'+esc(s.hint)+'</span>':''));
+  if(s.choice){
+   PLANS.forEach(p=>btn(p[1],'gh',()=>{D.plan=p[0];D.planName=p[1];me(p[1]);i++;ask()}));
+   return;
+  }
+  const inp=document.createElement('input');
+  inp.className='in';inp.placeholder=s.ph||'';inp.autocomplete='off';inp.setAttribute('aria-label',s.q);
+  if(s.ltr)inp.dir='ltr';
+  if(s.pw)inp.type='password';
+  if(s.num)inp.inputMode='numeric';
+  foot.appendChild(inp);
+  if(s.pw){const eye=document.createElement('button');eye.type='button';eye.className='acs-eye';eye.textContent='👁';eye.setAttribute('aria-label','إظهار كلمة المرور');eye.onclick=()=>{inp.type=inp.type==='password'?'text':'password'};foot.appendChild(eye)}
+  if(s.skip){const sk=document.createElement('button');sk.type='button';sk.className='gh';sk.textContent=s.skip;sk.onclick=()=>{D[s.k]='';me('(تخطي)');i++;ask()};foot.appendChild(sk)}
+  const go=btn('إرسال','go',submit);
+  function submit(){
+   const v=inp.value;
+   if(s.ok&&!s.ok(v)){bot(esc(s.err),'err');inp.focus();return}
+   if(s.pw){D[s.k]=v;me('•'.repeat(Math.min(12,Math.max(6,v.length))))}
+   else if(s.num){D[s.k]=PH(v);me(D[s.k])}
+   else{D[s.k]=v.trim();me(D[s.k]||'—')}
+   i++;ask();
+  }
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit()}});
+  setTimeout(()=>inp.focus(),80);
+ }
+ function summary(){
+  clearFoot();
+  const rows=[['الاسم',esc(D.name)],['الإيميل',esc(D.email)],['الموبايل',esc(D.phone)],['الباسورد','•'.repeat(Math.min(12,Math.max(6,D.pass.length)))],['الباقة',esc(D.planName||'لسه ما دفعش')]];
+  if(D.extra)rows.push(['تفاصيل',esc(D.extra)]);
+  bot('<b>راجع البيانات وأنا أعمله الحساب:</b><div class="acs-sum">'+rows.map(r=>'<div><span>'+r[0]+'</span><b dir="auto">'+r[1]+'</b></div>').join('')+'</div>');
+  btn('إنشاء الحساب','go',create);
+  btn('تعديل','gh',()=>{i=0;D.name='';D.email='';D.phone='';D.pass='';D.plan='';D.planName='';D.extra='';bot('تمام، من الأول 👇');ask()});
+ }
+ async function create(){
+  if(busy)return;busy=true;clearFoot();
+  const note=bot('بجهّز الحساب…');
+  try{
+   const tmp=supabase.createClient(SB.url,SB.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'acs-tmp'}});
+   const up=await tmp.auth.signUp({email:D.email,password:D.pass,options:{data:{full_name:D.name,phone:D.phone}}});
+   if(up.error){
+    note.remove();
+    if(/already|registered|exists/i.test(up.error.message))bot('الإيميل ده مسجل عندنا بالفعل. جرّب إيميل تاني، أو اقفل وأفتح ملفه من قائمة المتدربين.','err');
+    else bot('ما قدرتش أعمل الحساب: '+esc(up.error.message),'err');
+    busy=false;return;
+   }
+   const uid=up.data&&up.data.user?up.data.user.id:'';
+   if(!uid){note.remove();bot('ما رجعش معايا رقم حساب. جرّب تاني.','err');busy=false;return}
+   let pr=await sb.from('profiles').select('id,role').eq('id',uid).maybeSingle();
+   if(!pr.data){
+    await tmp.from('profiles').upsert({id:uid,full_name:D.name,role:'trainee'},{onConflict:'id'});
+    pr=await sb.from('profiles').select('id,role').eq('id',uid).maybeSingle();
+   }
+   const row={v:1,name:D.name,email:D.email,phone:D.phone,plan:D.plan,plan_name:D.planName,extra:D.extra,at:new Date().toISOString(),source:'coach-add'};
+   try{await sb.from('coach_notes').insert({client_id:uid,note:'INTAKE|'+JSON.stringify(row)})}catch(e){}
+   try{await tmp.auth.signOut()}catch(e){}
+   note.remove();
+   if(!pr.data||pr.data.role!=='trainee'){
+    bot('الحساب اتعمل بالإيميل <bdi dir="ltr">'+esc(D.email)+'</bdi>، بس ملفه في المنصة لسه ما اكتملش. خلّيه يجرّب يدخل، ولو ما فتحش قولّي وأنا أكمّله.','err');
+   }else{
+    bot('<b>تم ✅ الحساب اتعمل</b><div class="acs-sum"><div><span>الاسم</span><b>'+esc(D.name)+'</b></div><div><span>الدخول</span><b dir="ltr">'+esc(D.email)+'</b></div></div><span class="hint">يدخل من صفحة الدخول بنفس الإيميل والباسورد اللي كتبته، وظهر في قائمة المتدربين.</span>','ok');
+    try{P.push({id:uid,full_name:D.name,role:'trainee'});renderPlayers();select(uid)}catch(e){}
+   }
+   clearFoot();
+   btn('نسخ بيانات الدخول','go',async()=>{const t='الإيميل: '+D.email+'\nالباسورد: '+D.pass+'\nالدخول: https://dr-eslam.de5.net/login.html';try{await navigator.clipboard.writeText(t);toast('اتنسخت بيانات الدخول')}catch(e){toast('ما اتنسختش')}});
+   btn('صفحة الدخول','gh',()=>window.open('login.html','_blank'));
+   btn('تم','gh',()=>ov.remove());
+  }catch(err){
+   note.remove();bot('حصلت مشكلة: '+esc(err&&err.message||'مش معروف'),'err');
+  }finally{busy=false}
+ }
+ ask();
 }
 function bellSheet(){
  try{localStorage.setItem('cchBellSeen',JSON.stringify(late.map(p=>'l'+p.id).concat(bk?['b'+bk]:[])))}catch(e){}
@@ -342,7 +473,8 @@ function bellSheet(){
  document.documentElement.classList.remove('locked');
  $('app').style.display='';$('players').innerHTML='<div class="u-empty">بيحمّل بيانات المتدربين...</div>';$('meals').innerHTML='<div class="u-empty">بيحمّل...</div>';
  try{if(localStorage.getItem('cchTheme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}
- $('bPay').onclick=paySheet;if($('nPay'))$('nPay').onclick=paySheet;$('bAdd').onclick=addSheet;$('bBell').onclick=bellSheet;
+ $('bPay').onclick=paySheet;if($('nPay'))$('nPay').onclick=paySheet;$('bAdd').onclick=addTraineeChat;$('bBell').onclick=bellSheet;
+ if(location.hash==='#add')setTimeout(addTraineeChat,400);
  $('bMore').onclick=()=>sheet('المزيد','<a class="u-li" href="live.html">المتابعة المباشرة</a><a class="u-li" href="coach-analytics.html">التحليلات</a><a class="u-li" href="coach-money.html">المالية</a><a class="u-li" href="#players-card">المتدربين</a><button class="u-li" id="lo" type="button">تسجيل خروج</button>');
  document.addEventListener('click',async e=>{if(e.target.id==='lo'){try{localStorage.removeItem('pvrole')}catch(_){}await sb.auth.signOut();location.href='account.html'}});
  const q=$('q'),box=$('sres');let t;
