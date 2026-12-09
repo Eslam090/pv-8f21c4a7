@@ -212,3 +212,5 @@ h1,h2,h3,.u-h,.pl .rb b,.pl .ring b,.pl .rn b,body.t4 .wc .v,body.t4 #hm .hwk h3
 /* progress:the bottom row flows in two columns, no shared row height */
 .pl .pcol{display:grid;gap:var(--gap);align-content:start;min-width:0}
 @media(min-width:900px){.pl .r2{grid-template-columns:minmax(280px,1fr) minmax(0,2fr);align-items:start}}
+/* mobile: weekly-schedule rows are full tap targets */
+@media (max-width:768px){.c-wk .rw{min-height:48px;display:flex;align-items:center}}
