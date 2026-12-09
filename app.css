@@ -348,7 +348,7 @@ h1,h2,h3{font-weight:800;margin:0}
 .pl .mts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .pl .mt{border-radius:16px;padding:16px 10px;text-align:center;display:grid;gap:4px;color:#2A1A10}
 .pl .mt b{font-size:16px;font-weight:900}.pl .mt .mv{font-size:24px;font-weight:900}.pl .mt small{font-size:12px;font-weight:700;opacity:.75}
-.pl .mt .mb{height:7px;border-radius:999px;background:rgba(255,255,255,.65)}.pl .mt.cb .mb,.pl .mt.ft .mb{background:rgba(20,25,31,.16)};overflow:hidden;margin-top:6px}.pl .mt .mb i{display:block;height:100%;background:currentColor;border-radius:999px;opacity:.75}
+.pl .mt .mb{height:7px;border-radius:999px;background:rgba(255,255,255,.65);overflow:hidden;margin-top:6px}.pl .mt.cb .mb,.pl .mt.ft .mb{background:rgba(20,25,31,.16)}.pl .mt .mb i{display:block;height:100%;background:currentColor;border-radius:999px;opacity:.75}
 .pl .mt.pr{background:rgba(255,90,31,.18);color:#FFB07A}.pl .mt.cb{background:#FBE3B4;color:#6B4A10}.pl .mt.ft{background:#CFE3FF;color:#1D4C93}
 .pl .mt.pr b,.pl .mt.pr .mv{color:#FFE3D2}.pl .mt.cb b,.pl .mt.cb .mv{color:#3A2A0A}.pl .mt.ft b,.pl .mt.ft .mv{color:#10213F}
 .pl .xcs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pl .xc{background:var(--chip);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800}
