@@ -1,0 +1,175 @@
+<!doctype html><html lang="ar" dir="rtl" class="locked"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>المشتركين والعملاء | د. إسلام راشد</title><meta name="robots" content="noindex">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cairo-ar.woff2">
+<link rel="stylesheet" href="ui2.css?v=11"><link rel="stylesheet" href="dk.css?v=1">
+<style>
+.cch{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+.cch-main{padding:18px 22px 44px;min-width:0}
+.cl-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.cl-top .u-h{font-size:22px}
+.cl-sr{flex:1;min-width:200px}
+.cl-sr input{width:100%;border:1px solid var(--line);background:var(--card);border-radius:11px;padding:11px 14px;font:inherit;font-size:14px;font-weight:700;color:var(--ink)}
+.cl-sr input::placeholder{color:var(--mut);font-weight:600}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.kpi .k{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);box-shadow:var(--sh);padding:13px 14px;min-width:0}
+.kpi .k span{display:block;font-size:11.5px;font-weight:800;color:var(--mut)}
+.kpi .k b{display:block;font-size:26px;font-weight:900;line-height:1.2;margin-top:4px}
+.kpi .k.acc b{color:#FF5A1F}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chips button{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:8px 14px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+.chips button.on{background:rgba(255,90,31,.15);color:#FF9A5C;border-color:rgba(255,90,31,.45)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.cl{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);box-shadow:var(--sh);padding:14px;min-width:0}
+.cl-h{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.cl-h>div{flex:1;min-width:0}
+.cl-h b{display:block;font-size:14.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl-h small{display:block;color:var(--mut);font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:11px}
+.cl-g div{background:rgba(100,116,139,.07);border-radius:10px;padding:8px 9px;min-width:0}
+.cl-g span{display:block;font-size:10.5px;font-weight:800;color:var(--mut)}
+.cl-g b{display:block;font-size:13px;font-weight:900;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl-a{display:flex;gap:7px;flex-wrap:wrap}
+.cl-a a{flex:1;min-width:88px;text-align:center;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:12.5px;font-weight:800;color:var(--ink)}
+.cl-a a.pri{background:rgba(255,90,31,.12);border-color:rgba(255,90,31,.4);color:#FF9A5C}
+.cl-a a:hover{border-color:#3A424C}
+.emp{background:var(--card);border:1px dashed var(--line);border-radius:var(--rad);padding:26px;text-align:center;color:var(--mut);font-weight:700;font-size:13.5px}
+.cch-bn{display:none}
+@media(max-width:1100px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){
+ .cch{grid-template-columns:1fr}.cch-nav{display:none}
+ .cch-main{padding:14px 13px 92px}
+ .cch-bn{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;inset-inline:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 4px 10px;z-index:40}
+ .cch-bn a,.cch-bn button{display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:800;color:var(--mut);background:none;border:0;padding:4px}
+ .cch-bn .on{color:#FF9A5C}
+}
+@media(max-width:560px){.list{grid-template-columns:1fr}.cl-top .u-h{font-size:19px}}
+</style><style>html.locked body>*:not(#lgate){display:none!important}
+html.locked #lgate{display:grid}
+#lgate{display:none;min-height:100vh;place-items:center;padding:24px;background:#1C2229;color:#E9EDF1;font-family:Cairo,system-ui,Tahoma,sans-serif}
+#lgate>div{background:#212426;border:1px solid #2E363F;border-radius:16px;box-shadow:0 18px 40px -24px rgba(15,23,42,.45);padding:26px;max-width:400px;text-align:center}
+#lgate h1{margin:0 0 8px;font-size:21px;font-weight:900}
+#lgate p{margin:0 0 16px;font-weight:700;line-height:1.8;color:#9AA5B1;font-size:14px}
+#lgate a{display:inline-block;background:#0F1317;color:#F2F5F8;font-weight:800;padding:12px 24px;border-radius:10px;text-decoration:none}
+</style></head><body><div id="lgate"><div><h1>الصفحة دي للكوتش بس</h1><p>سجّل دخولك بحساب الكوتش عشان تفتح الصفحة.</p><a href="login.html">تسجيل الدخول</a></div></div>
+<div class="cch">
+<aside class="cch-nav">
+ <a class="cch-me" href="instinct.html" style="text-decoration:none;color:inherit" title="لوحة تحكم الأتمتة"><div class="u-av lg">د</div><div><b>د. إسلام راشد</b><small>لوحة الكوتش</small></div></a>
+ <nav>
+  <a href="coach-home.html">الرئيسية</a>
+  <a class="on" href="coach-clients.html" aria-current="page">المشتركين والعملاء</a>
+  <a href="coach-programs.html">البرامج والتمارين</a>
+  <a href="coach-diet.html">التغذية والماكروز</a>
+  <a href="coach-analytics.html">التحليلات</a>
+  <a href="coach-money.html">المبيعات والمالية</a>
+  <a href="coach-settings.html">الإعدادات</a>
+ </nav>
+ <a class="cch-inst" href="instinct.html" title="لوحة تحكم الأتمتة"><span class="cch-pulse" id="pulse"></span><div><b>انستنكت</b><small id="instTxt">متصل وبيحدث لحظياً</small></div></a>
+ <a class="cch-wa" href="https://wa.me/16508702892" target="_blank" rel="noopener" aria-label="إنستنكت على واتساب" title="إنستنكت على واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg><span>إنستنكت</span></a>
+ <button class="cch-out" id="bOut" type="button">تسجيل خروج</button>
+ <button class="cch-add" type="button" id="bAdd">+ إضافة متدرب</button>
+</aside>
+<main class="cch-main">
+ <div id="need" class="u-card" style="display:none">لازم تسجّل دخول الكوتش الأول. <a href="login.html"><b>دخول</b></a></div>
+ <div id="app" style="display:none">
+  <header class="cl-top">
+   <div><h1 class="u-h">المشتركين والعملاء</h1><p class="u-sub" style="margin-top:4px">كل المتدربين في مكان واحد: الالتزام، آخر متابعة، وحالة الخطة.</p></div>
+   <span class="u-badge nu" id="cn">—</span>
+   <div class="cl-sr"><input id="q" type="search" placeholder="ابحث باسم المتدرب..." autocomplete="off"></div>
+  </header>
+  <div class="kpi">
+   <div class="k"><span>إجمالي المتدربين</span><b id="k1">—</b></div>
+   <div class="k acc"><span>سجّلوا النهاردة</span><b id="k2">—</b></div>
+   <div class="k"><span>متأخرين (مفيش متابعة ٧ أيام)</span><b id="k3">—</b></div>
+   <div class="k"><span>من غير خطة</span><b id="k4">—</b></div>
+  </div>
+  <div class="chips" id="chips">
+   <button class="on" data-f="all" type="button">الكل</button>
+   <button data-f="today" type="button">سجّلوا النهاردة</button>
+   <button data-f="late" type="button">متأخرين</button>
+   <button data-f="noplan" type="button">من غير خطة</button>
+  </div>
+  <div class="list" id="list"><div class="emp">بيحمّل بيانات المتدربين…</div></div>
+ </div>
+</main>
+</div>
+<nav class="cch-bn">
+ <a href="coach-home.html">الرئيسية</a>
+ <a class="on" href="coach-clients.html">المتدربين</a>
+ <a href="coach-programs.html">البرامج</a>
+ <a href="coach-diet.html">التغذية</a>
+ <a href="coach-money.html">المالية</a>
+ <a href="coach-settings.html">الإعدادات</a>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js?v=1"></script>
+<script src="side-widgets.js?v=3"></script>
+<script>
+try{if(localStorage.getItem('cchTheme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}
+(function(){
+ const $=id=>document.getElementById(id);
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+ const DAY=864e5;
+ const sb=window.__sb=window.__sb||supabase.createClient(SB.url,SB.key);
+ const NM=['تحمل التثبيت','تحمل القوة','التضخيم العضلي','القوة القصوى','القدرة (الباور)'];
+ let R=[],F='all',Q='';
+ function ago(days){if(days==null)return 'مفيش';if(days<=0)return 'النهاردة';if(days===1)return 'إمبارح';return 'قبل '+days+' يوم'}
+ function render(){
+  const rows=R.filter(r=>(!Q||r.name.includes(Q))&&(F==='all'||(F==='today'&&r.today)||(F==='late'&&r.late)||(F==='noplan'&&!r.plan)));
+  $('list').innerHTML=rows.length?rows.map(r=>`<article class="cl">
+   <div class="cl-h"><span class="u-av">${esc(r.ini)}</span><div><b><bdi>${esc(r.name)}</bdi></b><small>${r.plan?esc(r.plan):'مفيش خطة'}${r.phase?' · مرحلة '+r.phase:''}</small></div><span class="u-dot ${r.today?'g':r.late?'o':'n'}"></span></div>
+   <div class="cl-g">
+    <div><span>الوزن</span><b>${r.weight!=null?r.weight+' كجم':'—'}</b></div>
+    <div><span>النهاردة</span><b>${r.today?'سجّل':'لسه'}</b></div>
+    <div><span>آخر متابعة</span><b>${ago(r.days)}</b></div>
+   </div>
+   <div class="cl-a"><a class="pri" href="coach-home.html?c=${r.id}">التقرير</a><a href="coach-programs.html">الخطة</a><a href="coach-diet.html">التغذية</a></div>
+  </article>`).join(''):'<div class="emp">مفيش متدرب مطابق للفلتر ده.</div>';
+ }
+ function counts(){
+  $('k1').textContent=R.length;$('k2').textContent=R.filter(r=>r.today).length;
+  $('k3').textContent=R.filter(r=>r.late).length;$('k4').textContent=R.filter(r=>!r.plan).length;
+  $('cn').textContent=R.length?R.length+' متدرب':'—';
+ }
+ (async()=>{
+  const s=await sb.auth.getSession();if(!s.data.session){return}
+  const uid=s.data.session.user.id;
+  const pr=(await sb.from('profiles').select('role').eq('id',uid).maybeSingle()).data;
+  if(!pr||pr.role!=='coach'){return}
+  document.documentElement.classList.remove('locked');
+  $('app').style.display='';
+  try{SideWidgets(sb)}catch(e){}
+  $('bAdd').onclick=()=>{location.href='coach-home.html#add'};
+  $('bOut').onclick=async()=>{try{await sb.auth.signOut()}catch(e){};location.replace('login.html')};
+  $('q').addEventListener('input',e=>{Q=e.target.value.trim();render()});
+  $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;
+   F=b.dataset.f;document.querySelectorAll('#chips button').forEach(x=>x.classList.toggle('on',x===b));render()});
+  const today=iso(new Date()),f8=iso(new Date(Date.now()-56*DAY));
+  const profs=(await sb.from('profiles').select('id,full_name').eq('role','trainee')).data||[];
+  if(!profs.length){$('list').innerHTML='<div class="emp">مفيش متدربين مسجلين لحد دلوقتي. اضغط «إضافة متدرب».</div>';counts();return}
+  const ids=profs.map(p=>p.id);
+  const [ck,dp,wp,ph,dl,sl,dw]=await Promise.all([
+   sb.from('checkins').select('user_id,week_date,weight,adherence').gte('week_date',f8).limit(2000),
+   sb.from('diet_plans').select('client_id,title,created_at').order('created_at',{ascending:false}).limit(500),
+   sb.from('workout_plans').select('client_id,title,created_at').order('created_at',{ascending:false}).limit(500),
+   sb.from('client_phases').select('client_id,phase'),
+   sb.from('diet_logs').select('client_id').eq('log_date',today).limit(3000),
+   sb.from('set_logs').select('client_id').eq('log_date',today).limit(3000),
+   sb.from('diet_water').select('client_id').eq('log_date',today).limit(1000)]);
+  const C=ck.data||[],DP=dp.data||[],WP=wp.data||[],PH=ph.data||[];
+  const act=new Set([...(dl.data||[]),...(sl.data||[]),...(dw.data||[])].map(r=>r.client_id));
+  R=profs.map(p=>{
+   const mine=C.filter(c=>c.user_id===p.id).sort((a,b)=>a.week_date<b.week_date?1:-1);
+   const last=mine[0]?mine[0].week_date:null;
+   const days=last?Math.round((new Date(today)-new Date(String(last).slice(0,10)))/DAY):null;
+   const dpl=DP.find(x=>x.client_id===p.id),wpl=WP.find(x=>x.client_id===p.id);
+   const ph1=PH.find(x=>x.client_id===p.id);
+   const name=(p.full_name||'').trim()||'بدون اسم';
+   return {id:p.id,name,ini:name[0],plan:dpl?dpl.title:(wpl?wpl.title:''),phase:ph1?ph1.phase:null,
+    weight:mine[0]&&mine[0].weight!=null?mine[0].weight:null,days,
+    late:days==null||days>7,today:act.has(p.id)};
+  }).sort((a,b)=>a.name.localeCompare(b.name,'ar'));
+  counts();render();
+ })();
+})();
+</script>
+</body></html>

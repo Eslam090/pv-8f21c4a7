@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl" class="locked"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>لوحة الكوتش | د. إسلام راشد</title><meta name="robots" content="noindex">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cairo-ar.woff2">
-<link rel="stylesheet" href="ui2.css?v=10"><link rel="stylesheet" href="dk.css?v=1">
+<link rel="stylesheet" href="ui2.css?v=11"><link rel="stylesheet" href="dk.css?v=1">
 <style>
 .cch{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
 [data-theme="dark"] .cch-add{background:#262C33;color:#E9EDF1}
@@ -17,7 +17,18 @@
 .cch-ib{width:44px;height:44px;border-radius:11px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;position:relative;color:var(--ink)}
 .cch-ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cch-bd{position:absolute;top:-5px;left:-5px;min-width:18px;height:18px;border-radius:9px;background:var(--rd);color:#F2F5F8;font-size:11px;font-weight:900;display:grid;place-items:center;padding:0 4px}
-.cch-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.5fr) minmax(0,1.2fr);gap:16px;align-items:start}
+.cch-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+.cch-rep{margin-top:16px}
+.u-sec{font-size:11px;font-weight:900;color:var(--mut);padding:10px 13px 4px;letter-spacing:.2px}
+.cch-rep>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;justify-content:space-between;padding:13px 15px}
+.cch-rep>summary::-webkit-details-marker{display:none}
+.cch-rep-t{min-width:0}
+.cch-rep-t b{display:block;font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cch-rep-t small{display:block;color:var(--mut);font-size:11.5px;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cch-rep-x{flex:0 0 auto;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:800;color:var(--ink2)}
+.cch-rep[open]>summary{border-bottom-left-radius:0;border-bottom-right-radius:0;margin-bottom:-1px}
+.cch-rep[open] .cch-rep-x{display:none}
+.cch-rep-body{margin-top:10px}
 .cch-side{display:grid;gap:16px}
 .cch-grid>*,.cch-side>*{min-width:0}
 .plr{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:10px;cursor:pointer;border:1px solid transparent}
@@ -51,7 +62,7 @@
 .wkx .wn small{color:var(--mut);font-size:11.5px;font-weight:700}
 .wkx .wv{font-size:12.5px;font-weight:900;color:var(--ink2);white-space:nowrap}
 .cch-bn{display:none}
-@media(max-width:1240px){.cch-grid{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.cch-side{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:1240px){.cch-grid{grid-template-columns:minmax(0,1fr)}.cch-side{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 /* ===== زرار إنستنكت على واتساب ===== */
 .cch-nav .cch-wa{min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;border:1px solid rgba(255,90,31,.45);background:rgba(255,90,31,.10);color:#FF7A47;font-weight:900;font-size:13.5px;padding:9px 12px;margin-top:10px;transition:.15s}
 .cch-nav .cch-wa:hover{background:rgba(255,90,31,.18);border-color:rgba(255,90,31,.7);color:#FF8A3D}
@@ -109,7 +120,7 @@ html.locked #lgate{display:grid}
  <a class="cch-me" href="instinct.html" title="لوحة تحكم الأتمتة"><div class="u-av lg">د</div><div><b>د. إسلام راشد</b><small>لوحة الكوتش · لوحة الأتمتة</small></div></a>
  <nav>
   <a class="on" href="coach-home.html">الرئيسية</a>
-  <a href="coach-home.html#players-card">المشتركين والعملاء</a>
+  <a href="coach-clients.html">المشتركين والعملاء</a>
   <a href="coach-programs.html">البرامج والتمارين</a>
   <a href="coach-diet.html">التغذية والماكروز</a>
   <a href="coach-analytics.html">التحليلات</a>
@@ -139,16 +150,6 @@ html.locked #lgate{display:grid}
     <div id="players" class="u-scroll" style="max-height:min(52vh,430px)"></div>
     <a class="u-btn" href="#players-card" style="width:100%;margin-top:12px">كل المتدربين</a>
    </section>
-   <section class="u-card" id="tracker">
-    <div class="u-between" style="margin-bottom:4px"><h2 class="u-h">التقرير اللحظي: <bdi id="selName">—</bdi></h2><span class="u-badge nu" id="selDate">—</span></div>
-    <p class="u-sub" style="margin-bottom:14px">كل الأرقام من اللي المتدرب سجّله النهاردة.</p>
-    <div class="u-h2" style="margin:0 0 2px">متابعة التغذية اليومية</div>
-    <p class="u-sub" id="dietSub" style="margin-bottom:6px">—</p>
-    <div id="meals"></div>
-    <div class="u-h2" style="margin:18px 0 2px">التمرين والجهد الحالي</div>
-    <p class="u-sub" id="workSub" style="margin-bottom:6px">—</p>
-    <div id="work"></div>
-   </section>
    <div class="cch-side">
     <section class="u-card cch-water">
      <h2 class="u-h" style="font-size:15px">عداد المياه والسوائل</h2>
@@ -173,12 +174,25 @@ html.locked #lgate{display:grid}
     </section>
    </div>
   </div>
+  <details class="cch-rep" id="rep">
+   <summary class="u-card"><span class="cch-rep-t"><b>التقرير اللحظي: <bdi id="selName0">—</bdi></b><small id="repSum">اختار متدرب من القائمة</small></span><span class="cch-rep-x">افتح</span></summary>
+   <section class="u-card cch-rep-body" id="tracker">
+    <div class="u-between" style="margin-bottom:4px"><h2 class="u-h">التقرير اللحظي: <bdi id="selName">—</bdi></h2><span class="u-badge nu" id="selDate">—</span></div>
+    <p class="u-sub" style="margin-bottom:14px">كل الأرقام من اللي المتدرب سجّله النهاردة.</p>
+    <div class="u-h2" style="margin:0 0 2px">متابعة التغذية اليومية</div>
+    <p class="u-sub" id="dietSub" style="margin-bottom:6px">—</p>
+    <div id="meals"></div>
+    <div class="u-h2" style="margin:18px 0 2px">التمرين والجهد الحالي</div>
+    <p class="u-sub" id="workSub" style="margin-bottom:6px">—</p>
+    <div id="work"></div>
+   </section>
+  </details>
  </div>
 </main>
 </div>
 <nav class="cch-bn">
  <a class="on" href="coach-home.html">الرئيسية</a>
- <a href="#players-card">المتدربين</a>
+ <a href="coach-clients.html">المتدربين</a>
  <a href="live.html">المتابعة</a>
  <button type="button" id="bMore">المزيد</button>
  <a href="coach-settings.html">الإعدادات</a>
@@ -268,6 +282,8 @@ function renderPlayers(){
 function renderTracker(){
  const p=P.find(x=>x.id===SEL),D=TD[SEL];
  $('selName').textContent=p?nm(p):'—';
+ if($('selName0'))$('selName0').textContent=p?nm(p):'—';
+ if($('repSum'))$('repSum').textContent=!p?'اختار متدرب من القائمة':!D?'بيحمّل…':(()=>{const md=D.meals?D.meals.filter(m=>m.st==='done').length:0,sk=D.meals?D.meals.filter(m=>m.st==='skip').length:0,mt=D.meals?D.meals.length:0,wt=D.water?Math.round(D.water/100)/10:0;const bits=[md?ar(md)+' من '+ar(mt)+' وجبات':'مفيش وجبات مسجلة',D.doneSets!=null?ar(D.doneSets)+' من '+ar(D.planSets)+' مجموعة':'مفيش تمرين',wt?ar(wt)+' لتر مية':'مفيش مية'];return bits.join(' · ')+(sk?' · '+ar(sk)+' وجبة اتفوّتت':'')})();
  $('selDate').textContent=new Date().toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long'});
  if(!p||!D){$('meals').innerHTML='<div class="u-empty">اختار متدرب من القائمة.</div>';$('work').innerHTML='';return}
  if(!D.plan){$('dietSub').textContent='مفيش خطة تغذية مسجلة';$('meals').innerHTML='<div class="u-empty">المتدرب ده لسه مفيش له خطة تغذية على الموقع.</div>'}
@@ -469,8 +485,17 @@ function addTraineeChat(){
 function bellSheet(){
  try{localStorage.setItem('cchBellSeen',JSON.stringify(late.map(p=>'l'+p.id).concat(bk?['b'+bk]:[])))}catch(e){}
  $('bdg').style.display='none';
- const items=late.slice(0,10).map(p=>`<a class="u-li" href="#players-card"><b><bdi>${esc(nm(p))}</bdi></b><small>ما سجّلش متابعة آخر ٧ أيام</small></a>`).join('')+(bk?`<a class="u-li" href="#players-card"><b>${ar(bk)} طلب حجز</b><small>مستني ردّك</small></a>`:'');
- sheet('التنبيهات',items||'<div class="u-empty">مفيش تنبيهات دلوقتي.</div>');
+ const acts=P.map(p=>{const D=TD[p.id];if(!D)return null;
+  const md=D.meals?D.meals.filter(m=>m.st==='done').length:0,sk=D.meals?D.meals.filter(m=>m.st==='skip').length:0;
+  const st=D.doneSets||0,wt=D.water?Math.round(D.water/100)/10:0;
+  if(!md&&!sk&&!st&&!wt)return null;
+  const bits=[md?ar(md)+' وجبة':'',st?ar(st)+' مجموعة':'',wt?ar(wt)+' لتر مية':'',sk?ar(sk)+' وجبة اتفوّتت':''].filter(Boolean).join(' · ');
+  return `<a class="u-li" href="#tracker" data-p="${p.id}"><b><bdi>${esc(nm(p))}</bdi></b><small>النهاردة: ${bits}</small></a>`}).filter(Boolean);
+ const act=acts.length?`<div class="u-sec">نشاط النهاردة</div>`+acts.slice(0,8).join(''):'';
+ const old=late.slice(0,10).map(p=>`<a class="u-li" href="#players-card"><b><bdi>${esc(nm(p))}</bdi></b><small>ما سجّلش متابعة آخر ٧ أيام</small></a>`).join('')+(bk?`<a class="u-li" href="#players-card"><b>${ar(bk)} طلب حجز</b><small>مستني ردّك</small></a>`:'');
+ const items=act+(old?`<div class="u-sec">محتاج متابعة</div>`+old:'');
+ const sh=sheet('التنبيهات',items||'<div class="u-empty">مفيش تنبيهات دلوقتي.</div>');
+ sh.addEventListener('click',e=>{const a=e.target.closest('[data-p]');if(!a)return;e.preventDefault();sh.remove();const d=$('rep');if(d)d.open=true;select(a.dataset.p);setTimeout(()=>{const r=$('rep');if(r)r.scrollIntoView({behavior:'smooth',block:'start'})},60)});
 }
 /* ---------- boot ---------- */
 (async()=>{
@@ -510,7 +535,7 @@ function bellSheet(){
  if(!P.length){$('players').innerHTML='<div class="u-empty">مفيش متدربين لسه. اضغط «إضافة متدرب».</div>';renderTracker();renderSide();return}
  await Promise.all(P.map(x=>loadTrainee(x.id)));
  renderPlayers();renderChart();
- await select(P[0].id);
+ const qc=new URLSearchParams(location.search).get('c');await select(qc&&P.some(x=>x.id===qc)?qc:P[0].id);
 })();
 })();
 </script>

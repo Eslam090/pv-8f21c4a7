@@ -94,8 +94,12 @@ button{font-family:inherit}
 .cch-nav nav{display:flex;flex-direction:column;gap:3px}
 .cch-nav nav a,.cch-nav nav button,.cch-nav nav span{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:9px;font-size:13.5px;font-weight:800;color:var(--ink2);border:0;background:none;cursor:pointer;text-align:right;width:100%}
 .cch-nav nav a:hover,.cch-nav nav button:hover{background:rgba(100,116,139,.09)}
-.cch-nav nav .on{background:var(--ink);color:#F2F5F8}
-[data-theme="dark"] .cch-nav nav .on{background:#262C33;color:#E9EDF1}
+.cch-nav nav .on{background:rgba(255,90,31,.15);color:#FF9A5C;box-shadow:inset 0 0 0 1px rgba(255,90,31,.38)}
+[data-theme="dark"] .cch-nav nav .on{background:rgba(255,90,31,.18);color:#FFA46B;box-shadow:inset 0 0 0 1px rgba(255,90,31,.42)}
+.cch-nav .cch-wa{min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;border:1px solid rgba(255,90,31,.45);background:rgba(255,90,31,.10);color:#FF7A47;font-weight:900;font-size:13.5px;padding:9px 12px;transition:.15s}
+.cch-nav .cch-wa:hover{background:rgba(255,90,31,.18);border-color:rgba(255,90,31,.7);color:#FF8A3D}
+.cch-nav .cch-wa svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+[data-theme="dark"] .cch-nav .cch-wa{background:rgba(255,90,31,.14);color:#FF9A5C;border-color:rgba(255,90,31,.4)}
 .cch-nav nav .dis{opacity:.42;cursor:not-allowed}
 .cch-add{margin-top:auto;background:var(--ink);color:#F2F5F8;border:0;border-radius:10px;padding:12px;font-weight:900;font-size:14px;cursor:pointer}
 .cch-nav nav .dis{display:flex;align-items:center;justify-content:space-between;gap:8px}
