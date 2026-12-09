@@ -4,6 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 
 // أسماء/كلمات ممنوعة في الملفات العامة
 const NAMES = ['محمد أبو حلاوة', 'ابو حلاوة', 'أبو حلاوة'];
+const LATIN = /(mohamed|muhammad|mohammad|abu[\s._-]?hala)/i; // نفس الاسم بحروف لاتينية
 const PHONE = /(?<!\d)01\d{9}(?!\d)/;          // أرقام موبايل مصرية
 const MAIL = /[\w.+-]+@[\w-]+\.[\w.]+/g;      // إيميلات
 // أرقام إسلام نفسه لطرق الدفع (منشورة عن قصد في pf.js) — مش بيانات عميل
@@ -18,6 +19,7 @@ let bad = 0;
 for (const f of FILES) {
   const t = readFileSync(f, 'utf8');
   for (const n of NAMES) if (t.includes(n)) { console.log(`✗ ${f}: اسم عميل «${n}»`); bad++; }
+  if (LATIN.test(t)) { console.log(`✗ ${f}: اسم عميل مكتوب بحروف لاتينية`); bad++; }
   for (const p of t.matchAll(new RegExp(PHONE, 'g'))) {
     if (!OWNER_NUMBERS.includes(p[0])) { console.log(`✗ ${f}: رقم موبايل ${p[0]}`); bad++; }
   }
