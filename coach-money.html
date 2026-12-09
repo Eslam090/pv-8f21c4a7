@@ -1,0 +1,192 @@
+<!doctype html><html lang="ar" dir="rtl" class="locked"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>صفحتي المالية | د. إسلام راشد</title><meta name="robots" content="noindex">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cairo-ar.woff2">
+<link rel="stylesheet" href="ui2.css?v=9"><link rel="stylesheet" href="dk.css?v=1">
+<style>
+.fin{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+[data-theme="dark"] .fin-main{padding:18px 22px 44px;min-width:0}
+.fin-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.fin-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.kpi{background:var(--card);border-radius:var(--rad);box-shadow:var(--sh);border:1px solid var(--line);padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px}
+.kpi small{color:var(--mut);font-size:12.5px;font-weight:800}
+.kpi b{font-size:25px;font-weight:900;letter-spacing:-.6px;line-height:1.15}
+.kpi b u{text-decoration:none;font-size:13px;font-weight:800;color:var(--mut)}
+.kpi .tag{align-self:flex-start;font-size:11.5px;font-weight:900;padding:3px 9px;border-radius:20px;background:#FF5A1F;color:#F2F5F8}
+[data-theme="dark"] .kpi .tag{background:rgba(255,90,31,.22);color:#ff9a6b}
+.kpi .tag.rd{background:rgba(255,90,31,.12);color:#FF7A47}
+.kpi .tag.nu{background:rgba(100,116,139,.12);color:var(--mut)}
+.fin-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:start}
+.tx{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.tx:last-child{border-bottom:0}
+.tx .tn{flex:1;min-width:0}
+.tx .tn b{display:block;font-size:13.5px;font-weight:800}
+.tx .tn small{color:var(--mut);font-size:11.5px;font-weight:700}
+.tx .tv{font-weight:900;font-size:13.5px;white-space:nowrap}
+.tx .tv small{display:block;color:var(--mut);font-weight:700;font-size:11px;text-align:left}
+.cch-bn{display:none}
+@media(max-width:1100px){.fin-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.fin-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.fin{grid-template-columns:minmax(0,1fr)}.cch-nav{display:none}.fin-main{padding:14px 13px 92px}.cch-bn{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;inset-inline:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 4px 10px;z-index:40}.cch-bn a,.cch-bn button{display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:800;color:var(--mut);background:none;border:0;padding:4px}.cch-bn .on{color:var(--ink)}}
+@media print{.cch-nav,.cch-bn,.no-print{display:none!important}body{background:#212426}}
+</style><style>html.locked body>*:not(#lgate){display:none!important}
+html.locked #lgate{display:grid}
+#lgate{display:none;min-height:100vh;place-items:center;padding:24px;background:#1C2229;color:#E9EDF1;font-family:Cairo,system-ui,Tahoma,sans-serif}
+#lgate>div{background:#212426;border:1px solid #2E363F;border-radius:16px;box-shadow:0 18px 40px -24px rgba(15,23,42,.45);padding:26px;max-width:400px;text-align:center}
+#lgate h1{margin:0 0 8px;font-size:21px;font-weight:900}
+#lgate p{margin:0 0 16px;font-weight:700;line-height:1.8;color:#9AA5B1;font-size:14px}
+#lgate a{display:inline-block;background:#0F1317;color:#F2F5F8;font-weight:800;padding:12px 24px;border-radius:10px;text-decoration:none}
+</style></head><body><div id="lgate"><div><h1>الصفحة دي للكوتش بس</h1><p>سجّل دخولك بحساب الكوتش عشان تفتح الصفحة.</p><a href="login.html">تسجيل الدخول</a></div></div>
+<div class="fin">
+<aside class="cch-nav">
+ <a class="cch-me" href="instinct.html" style="text-decoration:none;color:inherit" title="لوحة تحكم الأتمتة"><div class="u-av lg">د</div><div><b>د. إسلام راشد</b><small>لوحة الكوتش</small></div></a>
+ <nav>
+  <a href="coach-home.html">الرئيسية</a>
+  <a href="coach-home.html#players-card">المشتركين والعملاء</a>
+  <a href="coach-programs.html">البرامج والتمارين</a>
+  <a href="coach-diet.html">التغذية والماكروز</a>
+  <a href="coach-analytics.html">التحليلات</a>
+  <a class="on" href="coach-money.html">المبيعات والمالية</a>
+  <a href="coach-settings.html">الإعدادات</a>
+ </nav>
+ <a class="cch-inst" href="instinct.html" style="text-decoration:none;color:inherit" title="لوحة تحكم الأتمتة"><span class="cch-pulse" id="pulse"></span><div><b>انستنكت</b><small id="instTxt">متصل وبيحدث لحظياً</small></div></a>
+ <div class="cch-perf"><h3>أداء المنصة اليوم</h3><div class="cch-big"><b id="pfPct">—</b><span id="pfLbl">التزام المتدربين النهاردة</span></div><p id="pfSub">بيحسب من تسجيلات المتدربين…</p></div>
+ <button class="cch-prev" id="bPrev" type="button" disabled title="بيفتح صفحة المتدرب بحسابه">معاينة حساب المتدرب</button>
+ <div class="cch-why">معاينة حساب المتدرب مقفولة دلوقتي: بتحتاج الدخول بحساب المتدرب نفسه.</div>
+ <button class="cch-out" id="bOut" type="button">تسجيل خروج</button>
+ <button class="cch-add" type="button" id="bAdd">+ إضافة متدرب</button>
+</aside>
+<main class="fin-main">
+ <div id="need" class="u-card" style="display:none">لازم تسجّل دخول الكوتش الأول. <a href="login.html"><b>دخول</b></a></div>
+ <div id="app" style="display:none">
+  <div class="fin-head">
+   <h1 class="u-h" style="font-size:21px">لوحة التحكم المالية: د. إسلام راشد</h1>
+   <span class="u-badge nu" id="monthTag">—</span>
+   <div class="u-sp"></div>
+   <button class="u-btn" data-logout type="button">تسجيل خروج</button>
+   <button class="u-btn" id="bDark" type="button">وضع غامق</button>
+  </div>
+  <div class="fin-kpi" id="kpi"></div>
+  <div class="fin-grid">
+   <section class="u-card">
+    <div class="u-between" style="margin-bottom:4px"><h2 class="u-h" style="font-size:16px">تحليل التدفق المالي اللحظي</h2><span class="u-badge nu" id="flowTag">—</span></div>
+    <p class="u-sub" style="margin-bottom:10px">الدخل المتراكم يوم بيوم خلال الشهر، مقارنة بهدفك الشهري.</p>
+    <div id="flow"></div>
+    <div class="u-h2" style="margin:18px 0 4px">التوقع المالي والنمو</div>
+    <div id="fore"></div>
+   </section>
+   <section class="u-card">
+    <h2 class="u-h" style="font-size:16px;margin-bottom:4px">آخر العمليات المالية</h2>
+    <p class="u-sub" style="margin-bottom:10px">كل عملية من سجل المدفوعات اللي أنت مسجله.</p>
+    <div id="tx"></div>
+   </section>
+  </div>
+ </div>
+</main>
+</div>
+<nav class="cch-bn">
+ <a href="coach-home.html">الرئيسية</a>
+ <a href="coach-analytics.html">التحليلات</a>
+ <a href="coach-programs.html">البرامج</a>
+ <a href="coach-diet.html">التغذية</a>
+ <a class="on" href="coach-money.html">المالية</a>
+ <a href="coach-settings.html">الإعدادات</a>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js?v=1"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),sb=(window.__sb=window.__sb||supabase.createClient(SB.url,SB.key));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ar=n=>String(n);
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const TG=10000;
+let P=[],PAY=[];
+const nm=p=>(p&&(p.full_name||'').trim())||'بدون اسم';
+const money=n=>ar(Math.round(n).toLocaleString('en'));
+const addMonths=(d,m)=>{const x=new Date(String(d).slice(0,10)+'T12:00:00');x.setMonth(x.getMonth()+m);return iso(x)};
+function kpi(label,val,sub,tag,tagCls){
+ return `<div class="kpi"><small>${label}</small><b>${val}</b>${sub?`<span class="u-sub">${sub}</span>`:''}${tag?`<span class="tag ${tagCls||''}">${tag}</span>`:''}</div>`}
+function receipt(r){
+ const p=P.find(x=>x.id===r.cid);
+ const s=document.createElement('div');s.className='u-sheet';
+ s.innerHTML=`<div id="rcp"><h3 style="margin:0 0 4px">إيصال دفع</h3>
+ <p class="u-sub" style="margin:0 0 14px">د. إسلام راشد — تدريب وتغذية</p>
+ <div class="u-li" style="cursor:default"><b>المتدرب</b><span>${esc(p?nm(p):r.name||'—')}</span></div>
+ <div class="u-li" style="cursor:default"><b>المبلغ</b><span><bdi dir="ltr">${money(r.amt)}</bdi> ج</span></div>
+ <div class="u-li" style="cursor:default"><b>تاريخ الدفع</b><span><bdi dir="ltr">${ar(r.date)}</bdi></span></div>
+ <div class="u-li" style="cursor:default"><b>المدة</b><span>${r.months?(r.months===1?'شهر':ar(r.months)+' شهور'):'—'}</span></div>
+ ${r.months?`<div class="u-li" style="cursor:default"><b>نهاية الاشتراك</b><span><bdi dir="ltr">${ar(addMonths(r.date,r.months))}</bdi></span></div>`:''}
+ <p class="u-sub" style="margin-top:12px">إيصال من سجل مدفوعات لوحة الكوتش.</p>
+ <div class="no-print" style="display:flex;gap:8px;margin-top:14px"><button class="u-btn pri" id="prt" type="button" style="flex:1">طباعة / حفظ PDF</button><button class="u-btn" data-x type="button">إغلاق</button></div></div>`;
+ s.addEventListener('click',e=>{if(e.target===s||e.target.dataset.x!==undefined)s.remove()});
+ document.body.appendChild(s);
+ $('prt').onclick=()=>window.print();
+}
+function render(){
+ const now=new Date(),mo=iso(now).slice(0,7);
+ const thisM=PAY.filter(x=>x.date.slice(0,7)===mo);
+ const prevD=new Date(now.getFullYear(),now.getMonth()-1,15),pm=iso(prevD).slice(0,7);
+ const prevM=PAY.filter(x=>x.date.slice(0,7)===pm);
+ const rev=thisM.reduce((a,b)=>a+b.amt,0),prev=prevM.reduce((a,b)=>a+b.amt,0);
+ const grow=prev>0?Math.round((rev-prev)/prev*100):null;
+ $('monthTag').textContent=now.toLocaleDateString('ar-EG-u-nu-latn',{month:'long',year:'numeric'});
+ // active subscriptions: payment covering today
+ const act=P.filter(p=>PAY.some(r=>r.cid===p.id&&addMonths(r.date,r.months||0)>=iso(now)));
+ const overdue=P.filter(p=>{const mine=PAY.filter(r=>r.cid===p.id);if(!mine.length)return true;const last=mine.sort((a,b)=>a.date<b.date?1:-1)[0];return addMonths(last.date,last.months||0)<iso(now)});
+ const noExp=PAY.some(r=>true);
+ $('kpi').innerHTML=
+  kpi('إجمالي الإيرادات (الشهر الحالي)',rev?`<bdi dir="ltr">${money(rev)}</bdi> <u>ج</u>`:'—',thisM.length?`من ${ar(thisM.length)} عملية مسجلة`:'لسه مفيش مدفوعات الشهر ده',
+      grow==null?'':(grow>=0?'▲ +':'▼ ')+ar(Math.abs(grow))+'% مقارنة بالشهر اللي فات',grow==null?'nu':'')
+ +kpi('صافي الأرباح','—','محتاج مصاريف تشغيل أو عمولات مسجلة الأول','مفيش مصاريف مسجلة','rd')
+ +kpi('الاشتراكات النشطة',`<bdi dir="ltr">${ar(act.length)}</bdi> <u>متدرب</u>`,P.length?`من أصل ${ar(P.length)} متدرب على المنصة`:'لسه مفيش متدربين',act.length?'ساري دلوقتي':'')
+ +kpi('المبالغ المعلقة / المتأخرة',overdue.length?`<bdi dir="ltr">${ar(overdue.length)}</bdi> <u>متدرب</u>`:'٠',overdue.length?'اشتراكهم خلص أو لسه ما دفعوش':'كله متجدد',overdue.length?'محتاج متابعة':'','rd');
+ // flow chart: cumulative by day
+ const days=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+ const byDay={};thisM.forEach(r=>{const d=+r.date.slice(8,10);byDay[d]=(byDay[d]||0)+r.amt});
+ let cum=0;const pts=[];for(let d=1;d<=days;d++){cum+=byDay[d]||0;if(d<=now.getDate())pts.push({d,v:cum})}
+ $('flowTag').textContent=thisM.length?ar(thisM.length)+' عملية':'مفيش بيانات';
+ if(pts.length<2){$('flow').innerHTML='<div class="u-empty">محتاج عمليتين على الأقل في الشهر عشان يترسم منحنى. لحد دلوقتي فيه '+ar(thisM.length)+' عملية مسجلة.</div>'}
+ else{
+  const W=520,H=190,L=44,R=10,T=12,B=26,mx=Math.max(cum*1.2,TG*0.4),X=i=>L+(W-L-R)*(pts.length>1?i/(pts.length-1):.5),Y=v=>T+(H-T-B)*(1-v/mx);
+  const line=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.v).toFixed(1)).join(' ');
+  const area=line+` L${X(pts.length-1).toFixed(1)} ${Y(0)} L${X(0).toFixed(1)} ${Y(0)} Z`;
+  const grid=[0,.5,1].map(f=>`<path d="M${L} ${Y(mx*f)}H${W-R}" stroke="rgba(100,116,139,.22)" stroke-width="1"/><text x="${L-6}" y="${Y(mx*f)+3.5}" text-anchor="end" font-size="9" font-weight="800" fill="#94a3b8">${ar(Math.round(mx*f/1000))}k</text>`).join('');
+  const tgt=TG<=mx?`<path d="M${L} ${Y(TG)}H${W-R}" stroke="#ff5a1f" stroke-width="1.6" stroke-dasharray="6 5"/><text x="${W-R}" y="${Y(TG)-5}" text-anchor="end" font-size="9.5" font-weight="900" fill="#e0491a">الهدف ${ar(Math.round(TG/1000))}k</text>`:'';
+  $('flow').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;direction:ltr">${grid}${tgt}<path d="${area}" fill="rgba(255,90,31,.13)"/><path d="${line}" fill="none" stroke="#ff5a1f" stroke-width="2.8" stroke-linecap="round"/>${pts.map((p,i)=>i===pts.length-1?`<circle cx="${X(i)}" cy="${Y(p.v)}" r="4" fill="#ff5a1f"/>`:'').join('')}</svg>
+   <p class="u-sub" style="margin-top:6px">آخر نقطة: <bdi dir="ltr">${money(cum)}</bdi> ج في يوم <bdi dir="ltr">${ar(pts.length)}</bdi> من الشهر.</p>`;
+ }
+ // forecast: renewals due next month from real records
+ const nextM=iso(new Date(now.getFullYear(),now.getMonth()+1,15)).slice(0,7);
+ const due=PAY.filter(r=>addMonths(r.date,r.months||0).slice(0,7)===nextM);
+ const dueSum=due.reduce((a,b)=>a+b.amt,0);
+ if(!PAY.length){$('fore').innerHTML='<div class="u-empty">مفيش مدفوعات مسجلة، فمفيش توقع. أول ما تسجل دفعات هيتحسب منها.</div>'}
+ else if(!due.length){$('fore').innerHTML='<div class="u-empty">مفيش اشتراكات مستحقة التجديد الشهر الجاي حسب المدفوعات المسجلة.</div>'}
+ else{
+  const pc=Math.min(100,Math.round(dueSum/TG*100));
+  $('fore').innerHTML=`<div class="cch-wt" style="display:flex;align-items:flex-end;justify-content:space-between;gap:8px;flex-wrap:wrap"><div style="font-size:24px;font-weight:900">${money(dueSum)} <small style="font-size:13px;color:var(--mut)">ج</small></div><span class="u-badge nu">${ar(due.length)} اشتراك بيتجدد</span></div>
+   <div style="height:10px;border-radius:6px;background:rgba(255,90,31,.14);overflow:hidden;margin-top:10px"><b style="display:block;height:100%;width:${Math.max(2,pc)}%;background:linear-gradient(90deg,#ffb08a,#ff5a1f)"></b></div>
+   <p class="u-sub" style="margin-top:8px">تجديدات ${new Date(now.getFullYear(),now.getMonth()+1,1).toLocaleDateString('ar-EG-u-nu-latn',{month:'long'})} حسب تاريخ نهاية كل اشتراك · ${ar(pc)}% من هدفك الشهري.</p>`;
+ }
+ const rows=PAY.slice().sort((a,b)=>a.date<b.date?1:-1).slice(0,12);
+ $('tx').innerHTML=rows.length?rows.map((r,i)=>{const p=P.find(x=>x.id===r.cid);
+  return `<div class="tx"><span class="u-av">${esc((p?nm(p):r.name||'؟')[0]||'؟')}</span>
+   <div class="tn"><b><bdi>${esc(p?nm(p):r.name||'—')}</bdi></b><small>${r.months?(r.months===1?'اشتراك شهر':(r.months===3?'اشتراك ٣ شهور':'اشتراك '+ar(r.months)+' شهور')):'دفعة'} · <bdi dir="ltr">${ar(r.date)}</bdi></small></div>
+   <div class="tv"><bdi dir="ltr">${money(r.amt)}</bdi> ج<small><button class="u-btn" data-rcp="${i}" type="button" style="padding:4px 9px;font-size:11.5px;margin-top:4px">إيصال</button></small></div></div>`}).join(''):'<div class="u-empty">لسه مفيش عمليات مسجلة. أول دفعة تسجلها هتظهر هنا.</div>';
+ $('tx').onclick=e=>{const b=e.target.closest('[data-rcp]');if(b)receipt(rows[+b.dataset.rcp])};
+}
+(async()=>{
+ const {data}=await sb.auth.getSession();if(!data.session){$('need').style.display='';return}
+ const me=data.session.user.id,pr=(await sb.from('profiles').select('role').eq('id',me).maybeSingle()).data;
+ if(!pr||pr.role!=='coach'){location.replace('account.html');return}
+ $('app').style.display='';document.documentElement.classList.remove('locked');
+ try{if(localStorage.getItem('cchTheme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}
+ $('bDark').onclick=()=>{const d=document.documentElement.dataset.theme==='dark';document.documentElement.dataset.theme=d?'':'dark';try{localStorage.setItem('cchTheme',d?'light':'dark')}catch(e){}};
+ const [p,n]=await Promise.all([
+  sb.from('profiles').select('id,full_name,role').eq('role','trainee'),
+  sb.from('coach_notes').select('client_id,note').like('note','PAY|%').limit(2000)]);
+ P=p.data||[];
+ PAY=(n.data||[]).map(r=>{const m=/^PAY\|([0-9.]+)\|(\d{4}-\d{2}-\d{2})\|(\d+)\|?(.*)$/.exec(String(r.note||''));return m?{amt:+m[1],date:m[2],months:+m[3],name:m[4]||'',cid:r.client_id}:null}).filter(Boolean);
+ render();
+})();
+})();
+</script><script src="side-widgets.js?v=3"></script>
+<script>try{SideWidgets(window.__sb||supabase.createClient(SB.url,SB.key))}catch(e){};document.getElementById("bAdd").onclick=function(){location.href="coach-home.html"}</script>
+</body></html>

@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+# لوحة تحكم الكوتش وملفاتها الداخلية مش للفهرسة
+Disallow: /coach.html
+Disallow: /coach-desk.js
+Disallow: /coach-mob.js
+Disallow: /dskg.js
+Disallow: /config.js
+Disallow: /ig-posts.json
+
+Sitemap: https://dr-eslam.de5.net/sitemap.xml

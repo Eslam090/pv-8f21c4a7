@@ -1,0 +1,512 @@
+{
+  "updated_at": "2026-12-09T09:22:00+02:00",
+  "note": "التوقيتات اللي مش متوفرة مش متخمنة. بنود الشات التاني مش متسجلة هنا لحد ما يبعت تحديثه.",
+  "tasks": [
+    {
+      "id": "home-dark-theme",
+      "title": "تحويل كل صفحات الموقع للثيم الدارك (٢٠ صفحة)",
+      "owner": "انستنكت",
+      "status": "خلصت",
+      "eta": null,
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:00:00+02:00",
+      "eta_minutes": null,
+      "progress": 100
+    },
+    {
+      "id": "home-mobile-lag",
+      "title": "سرعة الموبايل: صور البوستات من 1017KB لـ109KB",
+      "owner": "انستنكت",
+      "status": "خلصت",
+      "eta": null,
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:00:00+02:00",
+      "eta_minutes": null,
+      "progress": 100
+    },
+    {
+      "id": "home-navbar",
+      "title": "توحيد النافبار الجديد على terms و client",
+      "owner": "انستنكت",
+      "status": "خلصت",
+      "eta": null,
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:00:00+02:00",
+      "eta_minutes": null,
+      "progress": 100
+    },
+    {
+      "id": "home-hero-en",
+      "title": "الهيرو الإنجليزي بنفس تركيب العربي",
+      "owner": "انستنكت",
+      "status": "خلصت",
+      "eta": null,
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:00:00+02:00",
+      "eta_minutes": null,
+      "progress": 100
+    },
+    {
+      "id": "home-pricing-slider",
+      "title": "كروت الأسعار + سلايدر النتائج قبل/بعد",
+      "owner": "انستنكت",
+      "status": "خلصت",
+      "eta": null,
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:00:00+02:00",
+      "eta_minutes": null,
+      "progress": 100
+    },
+    {
+      "id": "todo-01M9BZ7VKVRFEMSTF871AB4TS3",
+      "title": "instinct.html — لوحة تحكم الأتمتة",
+      "owner": "انستنكت",
+      "status": "خلصت",
+      "eta": null,
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:00:00+02:00",
+      "eta_minutes": null,
+      "progress": 100
+    },
+    {
+      "id": "site-page-2",
+      "title": "صفحة انستنكت للأتمتة (orchestrator)",
+      "owner": "انستنكت",
+      "status": "خلصت",
+      "eta": null,
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:00:00+02:00",
+      "eta_minutes": null,
+      "progress": 100
+    },
+    {
+      "id": "todo-01M9BF8WXERAGWA9MKCH8J5Q5F",
+      "title": "ثيم الداشبورد الجديد على كل صفحات المتدربين ومسح القديم",
+      "owner": "انستنكت",
+      "status": "خلصت",
+      "eta": null,
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:00:00+02:00",
+      "eta_minutes": null,
+      "progress": 100
+    },
+    {
+      "id": "todo-01M9BKTSEETJNAKRMRYQXXAR87",
+      "title": "لوحة الكوتش بالتصميم الجديد (3 أعمدة)",
+      "owner": "انستنكت",
+      "status": "خلصت",
+      "eta": null,
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:00:00+02:00",
+      "eta_minutes": null,
+      "progress": 100
+    },
+    {
+      "id": "todo-01M9BMARYTMAPZ1CEKSQPVP0DH",
+      "title": "الـ6 صفحات الباقية في لوحة الكوتش",
+      "owner": "انستنكت",
+      "status": "خلصت",
+      "eta": null,
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:00:00+02:00",
+      "eta_minutes": null,
+      "progress": 100
+    },
+    {
+      "id": "site-page-1",
+      "title": "صفحة المالية (coach-money)",
+      "owner": "انستنكت",
+      "status": "خلصت",
+      "eta": null,
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:00:00+02:00",
+      "eta_minutes": null,
+      "progress": 100
+    },
+    {
+      "id": "pwd-route",
+      "title": "تغيير كلمة المرور للمتدرب (شيت المزيد) + استعادة بالإيميل",
+      "owner": "انستنكت",
+      "status": "خلصت",
+      "eta": null,
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:00:00+02:00",
+      "eta_minutes": null,
+      "progress": 100
+    },
+    {
+      "id": "todo-01M9C06N8C7AGDNB1NP1TVJE24",
+      "title": "لوحة الكوتش: التحليلات والبرامج وزر تسجيل الخروج",
+      "owner": "انستنكت",
+      "status": "خلصت",
+      "eta": null,
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:00:00+02:00",
+      "eta_minutes": null,
+      "progress": 100
+    },
+    {
+      "id": "todo-01M9C06N8CYASKZZ3JB7Z0R9SM",
+      "title": "صفحة الإعدادات: بياناتك والباقات والأسعار",
+      "owner": "انستنكت",
+      "status": "خلصت",
+      "eta": null,
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:00:00+02:00",
+      "eta_minutes": null,
+      "progress": 100
+    },
+    {
+      "id": "todo-01M8STAQVRKG6B6M9CBVR0PHBT",
+      "title": "تحليل تفاعل البوستات وأفضل وقت نشر في صفحة التحليلات",
+      "owner": "انستنكت",
+      "status": "شغال عليها",
+      "eta": "10:30",
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:00:00+02:00",
+      "eta_minutes": null,
+      "progress": 60
+    },
+    {
+      "id": "qa-decisions",
+      "title": "قرارين QA: إخلاء المسؤولية + الصفحات التجريبية",
+      "owner": "أنا",
+      "status": "خلصت",
+      "eta": null,
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:10:00+02:00",
+      "eta_minutes": null,
+      "progress": 100
+    },
+    {
+      "id": "wait-pricing-badge",
+      "title": "تاج/بادج الباقات على كروت الأسعار",
+      "owner": "أنا",
+      "status": "خلصت",
+      "eta": null,
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:15:00+02:00",
+      "eta_minutes": null,
+      "progress": 100
+    },
+    {
+      "id": "todo-01M944XR6H32Y87FBZC9AB3G5R",
+      "title": "جدول نشر ديسمبر: ٣٦ بوست من ٧ لـ ٣١ ديسمبر",
+      "owner": "أنا",
+      "status": "خلصت",
+      "eta": null,
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:20:00+02:00",
+      "eta_minutes": null,
+      "progress": 100,
+      "note": "٩ ديسمبر بوست واحد، والكارب اتنقل ١٠ ديسمبر."
+    },
+    {
+      "id": "todo-01M9B6PA7KWBFQFNF6HWQ1PK01",
+      "title": "غلاف بوست ٨ ديسمبر بجودة احترافية (الشخصية مش متقصّة)",
+      "owner": "أنا",
+      "status": "شغال عليها",
+      "eta": "12:30",
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:16:00+02:00",
+      "eta_minutes": null,
+      "progress": 50,
+      "note": "القرار: إعادة بناء الغلاف من الأصل من غير قص الشخصية. الغلاف الجديد اتبعت لإسلام للموافقة."
+    },
+    {
+      "id": "wait-affiliation",
+      "title": "صياغة جملة الانتماء (affiliation) على الصفحات",
+      "owner": "أنا",
+      "status": "خلصت",
+      "eta": null,
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:15:00+02:00",
+      "eta_minutes": null,
+      "progress": 100
+    },
+    {
+      "id": "wait-posts-navbar",
+      "title": "نافبار posts.html موحّد مع الرئيسية + العداد جوه النافبار (٠ من ٣٩)",
+      "owner": "أنا",
+      "status": "خلصت",
+      "eta": null,
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:20:00+02:00",
+      "eta_minutes": null,
+      "progress": 100,
+      "note": "كوميت 834399d."
+    },
+    {
+      "id": "todo-01M852CVG65GRR4XA6CMGG12J7",
+      "title": "تطوير فكرة كورس الأناتومي وعلم الحركة بصوت إسلام",
+      "owner": "أنا",
+      "status": "خلصت",
+      "eta": null,
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:20:00+02:00",
+      "eta_minutes": null,
+      "progress": 100,
+      "note": "خطة إنتاج PDF ٥ صفحات + خطة أسبوعية: ٦ ساعات فيديو/أسبوع، ٤٦ أسبوع، أول منتج ٦ فبراير ٢٠٢٧."
+    },
+    {
+      "id": "todo-01M853335H5NQNJA2JB7CQP310",
+      "title": "خطة يومية لإنتاج كورس CPT: ٣٠٠ نظري و١٥٠ عملي",
+      "owner": "أنا",
+      "status": "خلصت",
+      "eta": null,
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:20:00+02:00",
+      "eta_minutes": null,
+      "progress": 100,
+      "note": "خطة إنتاج PDF ٥ صفحات + خطة أسبوعية: ٦ ساعات فيديو/أسبوع، ٤٦ أسبوع، أول منتج ٦ فبراير ٢٠٢٧."
+    },
+    {
+      "id": "todo-01M8MMNG263NQJDTH57J816G4R",
+      "title": "متابعة أسبوعية + تسجيل المتدرب + دفع أونلاين للموقع",
+      "owner": "أنا",
+      "status": "شغال عليها",
+      "eta": "14:00",
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:22:00+02:00",
+      "eta_minutes": null,
+      "progress": 50,
+      "note": "البيانات اتاخدت — مسار تحويل يدوي + تأكيد من لوحة الكوتش."
+    },
+    {
+      "id": "todo-01M96HGESAZHGKZ3Z0B2VBMAAN",
+      "title": "مشاكل انستجرام اللي بتقلل المشاهدات",
+      "owner": "أنا",
+      "status": "شغال عليها",
+      "eta": "12:30",
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:15:00+02:00",
+      "eta_minutes": null,
+      "progress": 50
+    },
+    {
+      "id": "todo-01M9BQ123H28E8R4NFNY0JSEA7",
+      "title": "تسجيل متدرب جديد",
+      "owner": "أنا",
+      "status": "خلصت",
+      "eta": null,
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:24:00+02:00",
+      "eta_minutes": null,
+      "progress": 100
+    },
+    {
+      "id": "signup-form",
+      "title": "فورم تسجيل حساب جديد للمتدربين",
+      "owner": "أنا",
+      "status": "شغال عليها",
+      "eta": "12:30",
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:15:00+02:00",
+      "eta_minutes": null,
+      "progress": 50
+    },
+    {
+      "id": "today-post",
+      "title": "بوست النهاردة «كام يوم تمرين في الأسبوع؟»",
+      "owner": "أنا",
+      "status": "مستني ردك",
+      "eta": "21:00",
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:22:00+02:00",
+      "eta_minutes": null,
+      "progress": 0,
+      "ask": "محتاج موافقتك على نشر بوست «كام يوم تمرين في الأسبوع؟» الساعة ٩ بالليل من صفحة posts."
+    },
+    {
+      "id": "post-images",
+      "title": "صور الـ١٠ بوستات الجديدة جوه posts.html",
+      "owner": "انستنكت",
+      "status": "خلصت",
+      "eta": null,
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:20:00+02:00",
+      "eta_minutes": null,
+      "progress": 100,
+      "note": "كارت ٣٠٠px، والضغط يفتح ١٠٨٠×١٣٥٠ مع زر تحميل."
+    },
+    {
+      "id": "hero-popout",
+      "title": "تقفيل الهيرو: رأس الشخصية بره إطار كارت الداشبورد (3D pop-out) على الديسكتوب والموبايل",
+      "owner": "انستنكت",
+      "status": "شغال عليها",
+      "eta": "14:00",
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:20:00+02:00",
+      "eta_minutes": null,
+      "progress": 50
+    },
+    {
+      "id": "parallax-cards",
+      "title": "بارالاكس حقيقي على الكروت الخلفية (scroll × 0.15) + دمج الأقسام على خلفية واحدة",
+      "owner": "انستنكت",
+      "status": "شغال عليها",
+      "eta": "14:00",
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:20:00+02:00",
+      "eta_minutes": null,
+      "progress": 50
+    },
+    {
+      "id": "calorie-calc",
+      "title": "حاسبة السعرات لايف (Mifflin-St Jeor) وإلغاء أصفار التحميل",
+      "owner": "انستنكت",
+      "status": "شغال عليها",
+      "eta": "14:00",
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:20:00+02:00",
+      "eta_minutes": null,
+      "progress": 50
+    },
+    {
+      "id": "ba-slider",
+      "title": "سلايدر مقارنة قبل/بعد بشريط سحب ومصغرات كأزرار",
+      "owner": "انستنكت",
+      "status": "شغال عليها",
+      "eta": "14:00",
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:20:00+02:00",
+      "eta_minutes": null,
+      "progress": 50
+    },
+    {
+      "id": "mobile-pass",
+      "title": "نسخة الموبايل: ستاك رأسي تحت ٧٦٨، حواف ١٦px، أزرار ٤٨px+، بارالاكس مقفول، هيرو مطابق للريفرنس",
+      "owner": "انستنكت",
+      "status": "شغال عليها",
+      "eta": "14:00",
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:20:00+02:00",
+      "eta_minutes": null,
+      "progress": 50
+    },
+    {
+      "id": "test-account-cleanup",
+      "title": "مسح أكونت «TEST signup check» نهائي من الداتا",
+      "owner": "انستنكت",
+      "status": "شغال عليها",
+      "eta": "14:00",
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:20:00+02:00",
+      "eta_minutes": null,
+      "progress": 50
+    },
+    {
+      "id": "cpt-300",
+      "title": "قرار: ٣٠٠ ساعة نظري — كلها فيديو ولا ١٥٠ فيديو + ١٥٠ دراسة موجّهة؟",
+      "owner": "أنا",
+      "status": "مستني ردك",
+      "eta": "بعد قرارك",
+      "started_at": "غير متوفر",
+      "updated_at": "2026-12-09T09:20:00+02:00",
+      "eta_minutes": null,
+      "progress": 0,
+      "ask": "٣٠٠ ساعة نظري: تحبها كلها فيديو، ولا ١٥٠ فيديو + ١٥٠ دراسة موجّهة؟"
+    }
+  ],
+  "recent_updates": [
+    {
+      "ts": "2026-12-09T02:23:00+02:00",
+      "text": "قرار إسلام: العمود التالت يفضل في الرئيسية بس، والخمس صفحات الباقية عمود محتوى واحد"
+    },
+    {
+      "ts": "2026-12-09T02:21:30+02:00",
+      "text": "الست صفحات بتاعة لوحة الكوتش اتقفلت: قفل الدخول شغال، وبار موبايل بـ6 عناصر، ومفيش لون أخضر في الداشبورد"
+    },
+    {
+      "ts": "2026-12-09T02:21:30+02:00",
+      "text": "صفحة المالية: البار السفلي بقى زي باقي الصفحات والسايدبار مش بينزل فوق المحتوى على الموبايل"
+    },
+    {
+      "ts": "2026-12-09T02:21:30+02:00",
+      "text": "صفحة تغيير كلمة المرور بقت موجودة على /pwchange.html ولينك «نسيت كلمة المرور» شغال من صفحة الدخول"
+    },
+    {
+      "ts": "2026-12-09T02:21:30+02:00",
+      "text": "شلت coach-desk.js لأنه مكانش محمّل في أي صفحة"
+    },
+    {
+      "ts": "2026-12-08T23:44:00+02:00",
+      "text": "شيت «تغيير كلمة المرور» بقى على كل صفحات المتدرب، واتجرب على حساب متدرب تجريبي من الآخر للآخر"
+    },
+    {
+      "ts": "2026-12-08T23:40:00+02:00",
+      "text": "live.html: الكارت الفاضي اتشال، وترتيب المواعيد بقى زمني فعلي"
+    },
+    {
+      "ts": "2026-12-08T23:36:00+02:00",
+      "text": "صفحة المالية (coach-money) نزلت لايف وجربتها: الأرقام والشارت شغالين"
+    },
+    {
+      "ts": "2026-12-08T22:58:00+02:00",
+      "text": "أكونت متدرب جديد اتعمل، الدخول شغال، وظاهر في قائمة المتدربين"
+    },
+    {
+      "ts": "2026-12-08T22:53:00+02:00",
+      "text": "الشريط الجانبي الجديد نزل لايف بزرار تسجيل خروج شغال"
+    }
+  ],
+  "conflicts": [],
+  "generated_at": "2026-12-09T02:27:55+02:00",
+  "last_deploy": "02:27",
+  "build": {
+    "commit": "4086032"
+  },
+  "tasks_updated": "02:26",
+  "history": [
+    {
+      "time": "02:26",
+      "task": "الموقع",
+      "action": "تحسين صفحة الحساب"
+    },
+    {
+      "time": "02:25",
+      "task": "الموقع",
+      "action": "تحديث على الموقع"
+    },
+    {
+      "time": "02:22",
+      "task": "الموقع",
+      "action": "تحديث صفحة المتابعة"
+    },
+    {
+      "time": "02:21",
+      "task": "الموقع",
+      "action": "تحسين لوحة الكوتش"
+    },
+    {
+      "time": "02:19",
+      "task": "الموقع",
+      "action": "تحديث على الموقع"
+    },
+    {
+      "time": "02:18",
+      "task": "الموقع",
+      "action": "تحسين لوحة الكوتش"
+    },
+    {
+      "time": "02:17",
+      "task": "الموقع",
+      "action": "تحديث على الموقع"
+    },
+    {
+      "time": "02:17",
+      "task": "الموقع",
+      "action": "تحسين صفحة المتدرب"
+    },
+    {
+      "time": "02:15",
+      "task": "الموقع",
+      "action": "تحديث على الموقع"
+    },
+    {
+      "time": "02:14",
+      "task": "الموقع",
+      "action": "تحديث صفحة المتابعة"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+<!doctype html><html lang="ar" dir="rtl" class="locked"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>التحليلات | د. إسلام راشد</title><meta name="robots" content="noindex">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cairo-ar.woff2">
+<link rel="stylesheet" href="ui2.css?v=9"><link rel="stylesheet" href="dk.css?v=1">
+<style>
+.cch{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+.cch-main{padding:18px 22px 44px;min-width:0}
+.dt{max-width:none;width:100%}
+.dt-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.dt-head .u-h{font-size:21px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);box-shadow:var(--sh);padding:16px;margin:0}
+.c>h2{margin:0 0 4px;font-size:16px;font-weight:900;color:var(--ink);font-family:KufiX,Cairo,sans-serif}
+.an{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:14px;align-items:start}
+.an-side{align-self:stretch;grid-column:2;grid-row:1/span 2;display:grid;grid-template-rows:auto 1fr;gap:14px}
+.an-side>section:last-of-type{display:flex;flex-direction:column}
+.an-side>section:last-of-type>#ring{margin:auto 0}
+#card-chart{grid-column:1;grid-row:1}
+.an-week{grid-column:1;grid-row:2}
+#chart svg{display:block;width:100%;height:auto;margin-top:6px}
+.ticks{display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:var(--mut);margin-top:4px;padding:0 2px}
+.lbl{font-size:10.5px;font-weight:800;fill:var(--mut)}
+.pk{font-size:11px;font-weight:800;fill:var(--ink)}
+.slot{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px dashed var(--line)}
+.slot:first-child{border-top:0}
+.slot b{font-size:15px;font-weight:800;font-family:KufiX,Cairo,sans-serif}
+.slot .pct{margin-inline-start:auto;font-weight:900;color:var(--rd);font-size:15px}
+.slot .u-sub{font-size:11.5px}
+.ring{display:grid;place-items:center;position:relative;margin:6px 0 2px}
+.ring b{position:absolute;font-size:26px;font-weight:800;font-family:KufiX,Cairo,sans-serif;color:var(--ink)}
+.rw{display:flex;gap:10px;align-items:baseline;padding:10px 0;border-top:1px dashed var(--line)}
+.rw:first-child{border-top:0}
+.rw small{color:var(--mut);font-weight:700;font-size:12.5px}
+.rw b{margin-inline-start:auto;font-size:16px;font-weight:800;font-family:KufiX,Cairo,sans-serif}
+.tagup{font-size:11.5px;font-weight:800;color:#FF7A47;background:rgba(255,90,31,.10);border-radius:999px;padding:2px 8px;margin-inline-start:6px}
+.tagdn{font-size:11.5px;font-weight:800;color:#FF7A47;background:rgba(224,73,26,.10);border-radius:999px;padding:2px 8px;margin-inline-start:6px}
+.hide{display:none}
+.cch-bn{display:none}
+@media(max-width:980px){.an{grid-template-columns:minmax(0,1fr)}.an-side,#card-chart,.an-week{grid-column:auto;grid-row:auto}}
+@media(max-width:900px){
+ .cch{grid-template-columns:1fr}.cch-nav{display:none}
+ .cch-main{padding:14px 13px 92px}
+ .cch-bn{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;inset-inline:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 4px 10px;z-index:40}
+ .cch-bn a,.cch-bn button{display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:800;color:var(--mut);background:none;border:0;padding:4px}
+ .cch-bn .on{color:var(--ink)}
+}
+@media(max-width:560px){.c{padding:13px}}
+</style><style>html.locked body>*:not(#lgate){display:none!important}
+html.locked #lgate{display:grid}
+#lgate{display:none;min-height:100vh;place-items:center;padding:24px;background:#1C2229;color:#E9EDF1;font-family:Cairo,system-ui,Tahoma,sans-serif}
+#lgate>div{background:#212426;border:1px solid #2E363F;border-radius:16px;box-shadow:0 18px 40px -24px rgba(15,23,42,.45);padding:26px;max-width:400px;text-align:center}
+#lgate h1{margin:0 0 8px;font-size:21px;font-weight:900}
+#lgate p{margin:0 0 16px;font-weight:700;line-height:1.8;color:#9AA5B1;font-size:14px}
+#lgate a{display:inline-block;background:#0F1317;color:#F2F5F8;font-weight:800;padding:12px 24px;border-radius:10px;text-decoration:none}
+</style></head><body><div id="lgate"><div><h1>الصفحة دي للكوتش بس</h1><p>سجّل دخولك بحساب الكوتش عشان تفتح الصفحة.</p><a href="login.html">تسجيل الدخول</a></div></div>
+<div class="cch">
+<aside class="cch-nav">
+ <a class="cch-me" href="instinct.html" style="text-decoration:none;color:inherit" title="لوحة تحكم الأتمتة"><div class="u-av lg">د</div><div><b>د. إسلام راشد</b><small>لوحة الكوتش</small></div></a>
+ <nav>
+  <a href="coach-home.html">الرئيسية</a>
+  <a href="coach-home.html#players-card">المشتركين والعملاء</a>
+  <a href="coach-programs.html">البرامج والتمارين</a>
+  <a href="coach-diet.html">التغذية والماكروز</a>
+  <a class="on" href="coach-analytics.html">التحليلات</a>
+  <a href="coach-money.html">المبيعات والمالية</a>
+  <a href="coach-settings.html">الإعدادات</a>
+ </nav>
+ <a class="cch-inst" href="instinct.html" style="text-decoration:none;color:inherit" title="لوحة تحكم الأتمتة"><span class="cch-pulse" id="pulse"></span><div><b>انستنكت</b><small id="instTxt">متصل وبيحدث لحظياً</small></div></a>
+ <div class="cch-perf"><h3>أداء المنصة اليوم</h3><div class="cch-big"><b id="pfPct">—</b><span id="pfLbl">التزام المتدربين النهاردة</span></div><p id="pfSub">بيحسب من تسجيلات المتدربين…</p></div>
+ <button class="cch-out" id="bOut" type="button">تسجيل خروج</button>
+</aside>
+<main class="cch-main">
+ <div id="need" class="u-card hide" style="margin-bottom:14px">لازم تسجّل دخول الكوتش الأول. <a href="login.html"><b>دخول</b></a></div>
+ <div id="app" class="dt hide">
+  <div class="dt-head">
+   <h1 class="u-h">التحليلات</h1>
+   <div class="u-sp"></div>
+   <button class="u-btn" data-logout type="button">تسجيل خروج</button>
+   <button class="u-btn" id="bDark" type="button">وضع غامق</button>
+  </div>
+  <div class="an">
+   <section class="c" id="card-chart">
+    <div class="u-between" style="margin-bottom:2px"><h2>أوقات ذروة نشاط المتدربين</h2><span class="u-badge nu" id="rng">—</span></div>
+    <p class="u-sub">توزيع زيارات الموقع على ساعات اليوم خلال آخر 7 أيام.</p>
+    <div id="chart"></div>
+    <div class="ticks" id="ticks"></div>
+   </section>
+   <div class="an-side">
+    <section class="c" id="card-slots">
+     <h2>مواعيد النشر المقترحة</h2>
+     <p class="u-sub">مبنية على ساعات أعلى زيارات للموقع.</p>
+     <div id="slots"></div>
+    </section>
+    <section class="c" id="card-ring">
+     <h2>الالتزام العام للمتدربين</h2>
+     <div id="ring"></div>
+    </section>
+   </div>
+   <section class="c an-week" id="card-week">
+    <h2>ملخص الأداء والوصول الأسبوعي</h2>
+    <p class="u-sub">كله من زيارات الموقع المسجلة آخر 7 أيام.</p>
+    <div id="wk"></div>
+   </section>
+  </div>
+ </div>
+</main>
+</div>
+<nav class="cch-bn">
+ <a href="coach-home.html">الرئيسية</a>
+ <a class="on" href="coach-analytics.html">التحليلات</a>
+ <a href="coach-programs.html">البرامج</a>
+ <a href="coach-diet.html">التغذية</a>
+ <a href="coach-money.html">المالية</a>
+ <a href="coach-settings.html">الإعدادات</a>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js?v=1"></script>
+<script src="coach-analytics.js?v=3"></script>
+<script src="side-widgets.js?v=3"></script>
+<script>
+try{if(localStorage.getItem('cchTheme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}
+(function(){
+ var bd=document.getElementById('bDark');
+ if(bd)bd.onclick=function(){var d=document.documentElement.dataset.theme==='dark';document.documentElement.dataset.theme=d?'':'dark';try{localStorage.setItem('cchTheme',d?'light':'dark')}catch(e){}};
+ try{SideWidgets(window.__sb)}catch(e){}
+})();
+</script>
+</body></html>

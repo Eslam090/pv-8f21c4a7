@@ -1,0 +1,22 @@
+/* one typography file for the whole site:fonts, sizes, weights, number colours */
+@font-face{font-family:'Lalezar';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/lalezar-ar.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'Lalezar';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/lalezar-lt.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cairo';font-weight:200 1000;font-style:normal;font-display:swap;src:url(fonts/cairo-ar.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'Cairo';font-weight:200 1000;font-style:normal;font-display:swap;src:url(fonts/cairo-lt.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--fd:'Lalezar','Cairo',system-ui,sans-serif;--ft:'Cairo','Lalezar',system-ui,sans-serif;--n1:#17120D;--n2:#B3261E;--n3:#FFF4E0}
+html,body,button,input,select,textarea,.tv{font-family:var(--ft)!important;font-synthesis:none}
+body{font-weight:700}
+/* display face:titles, numbers, nav, buttons, chips (single weight, no faux bold) */
+h1,h2,h3,.bub,.kc b,.kc small,.sd a,.sd button,.bn a,.bn button,.chip,.bt,.qb,.st,.op,.tape,.dtc,.stp,.tabs button,.pb b,.v,.mh h3,.li,.ib,.addb,.uav,.av,.ts,.nmx,.t b,.ev time,.nums,.big+.nums,.mac b,.hl b,button.tape{font-family:var(--fd)!important;font-weight:400!important;letter-spacing:0}
+h1{font-size:clamp(34px,5vw,48px)}h2{font-size:26px}h3{font-size:22px}
+.kc b,.v,.mac b,.nums span,.wc .v{display:inline-block;transform:rotate(-3deg);text-shadow:3px 3px 0 rgba(0,0,0,.22)}
+.kc.k3 b{color:var(--n2)}.kc.k1 b,.kc.k2 b,.kc.k4 b{color:var(--n1)}
+.sd.cs a,.sd.cs button{color:var(--n3)}
+.chip,.bt,.qb,.st{font-size:1.05em}
+text{font-family:var(--fd)!important;font-weight:400!important}
+
+/* readable numerals:body face, no decoration */
+.rd,.rd *{font-family:var(--ft)!important;text-shadow:none!important;transform:none!important;font-weight:800}
+.rd .bg,.rd .bg *{font-weight:900}
+.rd .lb{font-family:var(--fd)!important;font-weight:400}
+svg text{font-family:Cairo,sans-serif}svg text[font-family=Lalezar]{font-family:Lalezar,Cairo,sans-serif}

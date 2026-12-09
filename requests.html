@@ -1,0 +1,170 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>طلبات التسجيل | د. إسلام راشد</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://lgutkwkezliikzqmibih.supabase.co" crossorigin>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cairo-ar.woff2">
+<link rel="stylesheet" href="app.css?v=24"><link rel="stylesheet" href="dk.css?v=1">
+<style>
+body{background:var(--dk-bg);min-height:100vh}
+.rq{max-width:920px;margin:0 auto;padding:16px 16px 90px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.top h1{font-size:21px}
+.back{font-size:13.5px;font-weight:800;color:var(--dk-mut);border:1px solid var(--dk-line);padding:8px 12px;border-radius:11px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;padding:11px;border-radius:12px;border:1px solid var(--dk-line);background:var(--dk-card);color:var(--dk-mut);font-weight:800;font-size:13.5px}
+.tabs button.on{border-color:#FF5A1F;background:rgba(255,90,31,.14);color:#fff}
+.card{background:var(--dk-card);border:1px solid var(--dk-line);border-radius:16px;padding:16px;margin-bottom:12px}
+.hd{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.nm{font-size:17px;font-weight:900}
+.when{font-size:11.5px;font-weight:700;color:var(--dk-mut)}
+.badge{font-size:11px;font-weight:900;padding:3px 9px;border-radius:999px;background:rgba(255,90,31,.16);color:#FF8A3D;border:1px solid rgba(255,90,31,.32)}
+.badge.ok{background:rgba(61,214,140,.14);color:#3DD68C;border-color:rgba(61,214,140,.4)}
+.badge.off{background:rgba(255,107,107,.12);color:#FF9B9B;border-color:rgba(255,107,107,.35)}
+.det{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+.det div{background:#242B32;border:1px solid var(--dk-line);border-radius:10px;padding:8px 10px}
+.det span{display:block;font-size:10.5px;font-weight:800;color:#8A94A0}
+.det b{font-size:13.5px;font-weight:800;color:#E9EDF1;word-break:break-word}
+.wide{grid-column:1/-1}
+.acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.acts a,.acts button{flex:1;min-width:120px;text-align:center;padding:11px;border-radius:11px;font-weight:900;font-size:13.5px;border:1px solid var(--dk-line);background:#242B32;color:#E9EDF1}
+.acts .primary{background:linear-gradient(180deg,#FF6A2B,#FF5A1F);border:0;color:#fff}
+.acts .no{color:#FF9B9B;border-color:rgba(255,107,107,.35)}
+.proof{margin-top:12px}
+.proof img{max-width:100%;max-height:340px;border-radius:11px;border:1px solid var(--dk-line);display:block}
+.proof p{font-size:11.5px;font-weight:800;color:#8A94A0;margin:0 0 6px}
+.empty{text-align:center;color:var(--dk-mut);font-size:13.5px;font-weight:700;padding:26px 10px}
+.note{font-size:12px;font-weight:700;color:#7D8794;line-height:1.7}
+.hide{display:none!important}
+</style></head><body>
+<div class="rq">
+  <div class="top"><h1>طلبات المتدربين</h1><a class="back" href="coach-home.html">← لوحة الكوتش</a></div>
+  <div class="tabs">
+    <button class="on" data-t="req">طلبات التسجيل <span id="c-req"></span></button>
+    <button data-t="chk">متابعات الأسبوع <span id="c-chk"></span></button>
+  </div>
+  <div id="pane-req"><div class="card"><div class="empty">بيتحمّل…</div></div></div>
+  <div id="pane-chk" class="hide"><div class="card"><div class="empty">بيتحمّل…</div></div></div>
+  <p class="note">كل طلب بيظهر هنا أول ما المتدرب يبعته من صفحة التسجيل. تأكيد الدفع بيبعت له رسالة في حسابه، والرفض كمان.</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js?v=1"></script>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var sb=supabase.createClient(SB.url,SB.key);
+  var me=null,profiles={};
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function fmt(n){return (+n||0).toLocaleString("en-US")}
+  function dt(s){try{return new Date(s).toLocaleString("ar-EG",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}catch(e){return s||""}}
+  function wa(phone,txt){var p=String(phone||"").replace(/\D/g,"");if(p.indexOf("0")===0)p="20"+p.slice(1);return "https://wa.me/"+p+(txt?"?text="+encodeURIComponent(txt):"")}
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.onclick=function(){
+      document.querySelectorAll(".tabs button").forEach(function(x){x.classList.toggle("on",x===b)});
+      $("#pane-req").classList.toggle("hide",b.dataset.t!=="req");
+      $("#pane-chk").classList.toggle("hide",b.dataset.t!=="chk");
+    };
+  });
+
+  (async function(){
+    var s=await sb.auth.getSession();
+    if(!s.data.session){location.replace("login.html");return}
+    var uid=s.data.session.user.id;
+    var r=await sb.from("profiles").select("role").eq("id",uid).maybeSingle();
+    if(!r.data||r.data.role!=="coach"){location.replace("login.html");return}
+    me=uid;
+    var pf=await sb.from("profiles").select("id,full_name,role");
+    (pf.data||[]).forEach(function(p){profiles[p.id]=p.full_name});
+    loadReqs();loadChk();
+  })();
+
+  async function loadReqs(){
+    var q=await sb.from("messages").select("*").eq("recipient_id",me).order("created_at",{ascending:false}).limit(300);
+    var rows=q.data||[];
+    var reqs=[],proofs={};
+    rows.forEach(function(m){
+      var b=m.body||"";
+      if(b.indexOf("[[SIGNUP]]")===0){
+        try{var o=JSON.parse(b.slice(10).trim());o._msg=m.id;o._read=!!m.read_at;reqs.push(o)}catch(e){}
+      }else if(b.indexOf("[[PROOF]]")===0){
+        var nl=b.indexOf("\n");
+        var rid=(nl>0?b.slice(9,nl):b.slice(9)).trim();
+        var data=nl>0?b.slice(nl+1).trim():"";
+        if(!proofs[rid])proofs[rid]=data;
+      }
+    });
+    var box=$("#pane-req");
+    if(!reqs.length){box.innerHTML='<div class="card"><div class="empty">مفيش طلبات تسجيل لحد دلوقتي.</div></div>';return}
+    $("#c-req").textContent="("+reqs.length+")";
+    box.innerHTML=reqs.map(function(o){
+      var p=proofs[o.id];
+      var txt="أهلاً "+o.name+" 👋\nطلبك ("+o.id+") وصل عند د. إسلام.\nالباقة: "+o.plan_name+" — "+fmt(o.price)+" جنيه\nالدفع: "+o.pay+"\nهنبعتلك بيانات التحويل، وبعد ما تحوّل ابعت صورة الإثبات هنا.";
+      return '<div class="card">'+
+        '<div class="hd"><div style="flex:1;min-width:0"><div class="nm">'+esc(o.name)+'</div><div class="when">'+dt(o.at)+' · '+esc(o.id)+'</div></div>'+
+        (o._read?'<span class="badge ok">اتقري</span>':'<span class="badge">جديد</span>')+
+        '<span class="badge">'+esc(o.plan_name)+' · '+fmt(o.price)+' جنيه</span></div>'+
+        '<div class="det">'+
+          '<div><span>الموبايل</span><b dir="ltr">'+esc(o.phone)+'</b></div>'+
+          '<div><span>الإيميل</span><b dir="ltr" style="font-size:12px">'+esc(o.email)+'</b></div>'+
+          '<div><span>السن</span><b>'+esc(o.age)+' سنة</b></div>'+
+          '<div><span>الطول / الوزن</span><b>'+esc(o.height)+' / '+esc(o.weight)+' كجم</b></div>'+
+          '<div><span>الوزن المستهدف</span><b>'+esc(o.target)+' كجم</b></div>'+
+          '<div><span>الهدف</span><b>'+esc(o.goal)+'</b></div>'+
+          '<div><span>التمرين</span><b>'+esc(o.place)+'</b></div>'+
+          '<div><span>النشاط</span><b style="font-size:12.5px">'+esc(o.activity)+'</b></div>'+
+          '<div><span>طريقة الدفع</span><b>'+esc(o.pay)+'</b></div>'+
+          '<div class="wide"><span>إصابات / أمراض</span><b style="font-weight:700">'+esc(o.injuries)+'</b></div>'+
+        '</div>'+
+        (p?'<div class="proof"><p>إثبات التحويل</p><img src="'+p+'" alt="إثبات التحويل"></div>':'<div class="proof"><p style="color:#FF9B9B">لسه مفيش صورة إثبات تحويل</p></div>')+
+        '<div class="acts">'+
+          '<a class="primary" href="'+wa(o.phone,txt)+'" target="_blank" rel="noopener">واتساب</a>'+
+          '<button class="primary" data-ok="'+esc(o.id)+'" data-uid="'+esc(o._msg)+'" data-email="'+esc(o.email)+'">تأكيد الدفع</button>'+
+          '<button class="no" data-no="'+esc(o.id)+'" data-uid="'+esc(o._msg)+'" data-email="'+esc(o.email)+'">رفض</button>'+
+        '</div></div>';
+    }).join("");
+    box.querySelectorAll("[data-ok]").forEach(function(b){
+      b.onclick=function(){reply(b.dataset.uid,b.dataset.email,"[[PAYOK]] "+b.dataset.ok,"تم تأكيد الدفع ✅ أهلاً بيك. جاري تجهيز خطتك، وهتظهر في حسابك أول ما تخلص.")};
+    });
+    box.querySelectorAll("[data-no]").forEach(function(b){
+      b.onclick=function(){reply(b.dataset.uid,b.dataset.email,"[[PAYNO]] "+b.dataset.no,"مش قادرين نأكد الدفع ("+b.dataset.no+"). كلّمنا على واتساب وهنظبطها معاك.")};
+    });
+  }
+
+  async function reply(msgId,email,tag,text){
+    var to=null;
+    // دور على صاحب الطلب من الإيميل عبر البروفايلات مش متاح، فبنبعت له من خلال الرسائل السابقة
+    var q=await sb.from("messages").select("sender_id").eq("id",msgId).maybeSingle();
+    if(q.data)to=q.data.sender_id;
+    if(to){
+      await sb.from("messages").insert({sender_id:me,recipient_id:to,body:tag+"\n"+text});
+    }
+    await sb.from("messages").update({read_at:new Date().toISOString()}).eq("id",msgId);
+    loadReqs();
+  }
+
+  async function loadChk(){
+    var q=await sb.from("checkins").select("*").order("week_date",{ascending:false}).limit(40);
+    var box=$("#pane-chk");
+    if(q.error){box.innerHTML='<div class="card"><div class="empty">مش قادر أقرا المتابعات دلوقتي: '+esc(q.error.message)+'</div></div>';return}
+    var rows=q.data||[];
+    if(!rows.length){box.innerHTML='<div class="card"><div class="empty">مفيش متابعات أسبوعية مسجلة لحد دلوقتي.</div></div>';return}
+    $("#c-chk").textContent="("+rows.length+")";
+    box.innerHTML=rows.map(function(c){
+      var nm=profiles[c.user_id]||"—";
+      return '<div class="card"><div class="hd"><div style="flex:1"><div class="nm">'+esc(nm)+'</div><div class="when">أسبوع '+esc(c.week_date)+'</div></div>'+
+        (c.adherence!=null?'<span class="badge">التزام '+esc(c.adherence)+'%</span>':'')+
+        (c.energy!=null?'<span class="badge">طاقة '+esc(c.energy)+'/5</span>':'')+'</div>'+
+        '<div class="det">'+
+          '<div><span>الوزن</span><b>'+(c.weight!=null?esc(c.weight)+' كجم':'—')+'</b></div>'+
+          '<div><span>الدهون</span><b>'+(c.body_fat!=null?esc(c.body_fat)+'%':'—')+'</b></div>'+
+          '<div><span>عضلات</span><b>'+(c.skeletal_muscle_kg!=null?esc(c.skeletal_muscle_kg)+' كجم':'—')+'</b></div>'+
+          '<div><span>الوسط</span><b>'+(c.waist!=null?esc(c.waist)+' سم':'—')+'</b></div>'+
+          '<div><span>النوم</span><b>'+(c.sleep_hours!=null?esc(c.sleep_hours)+' س':'—')+'</b></div>'+
+          '<div><span>الخطوات</span><b>'+(c.steps!=null?esc(c.steps):'—')+'</b></div>'+
+          (c.notes?'<div class="wide"><span>ملاحظات المتدرب</span><b style="font-weight:700">'+esc(c.notes)+'</b></div>':'')+
+        '</div></div>';
+    }).join("");
+  }
+})();
+</script>
+</body></html>

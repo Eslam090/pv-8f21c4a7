@@ -1,0 +1,104 @@
+[
+  {
+    "phase_id": 1,
+    "name_ar": "تدريب تحمل التثبيت",
+    "name_en": "Stabilization Endurance Training",
+    "goal_ar": "تحسين التحمل العضلي، ثبات المفاصل، المرونة، التحكم القوامي، والكفاءة العصبية العضلية",
+    "sets": "1-3",
+    "reps": "12-20",
+    "tempo": "4/2/1",
+    "rest_sec": "0-90",
+    "intensity_pct": "50-70",
+    "duration_weeks": "4-6",
+    "modality_ar": "تحدي تفاعلي في بيئة غير مستقرة محكومة",
+    "sample_exercises": [
+      "Ball Squat Curl to Press",
+      "Stability Ball Push-up",
+      "Standing Cable Row",
+      "Single-Leg Scaption",
+      "Step-up to Balance"
+    ],
+    "book_pages": "350-352"
+  },
+  {
+    "phase_id": 2,
+    "name_ar": "تدريب تحمل القوة",
+    "name_en": "Strength Endurance Training",
+    "goal_ar": "تحمل التثبيت مع زيادة قوة العضلات المحركة، سعة العمل، وثبات المفاصل",
+    "sets": "2-4",
+    "reps": "8-12 قوة + 8-12 تثبيت",
+    "tempo": "2/0/2 قوة / 4/2/1 تثبيت",
+    "rest_sec": "0-60",
+    "intensity_pct": "70-80",
+    "duration_weeks": "4",
+    "modality_ar": "سوبرست: تمرين قوة تقليدي يتبعه فورًا تمرين تثبيت بنفس الميكانيكية",
+    "sample_exercises": [
+      "Barbell Bench Press + Stability Ball Push-up",
+      "Seated Cable Row + Stability Ball DB Row",
+      "Shoulder Press Machine + Single-Leg DB Press",
+      "Leg Press + Single-Leg Squat"
+    ],
+    "book_pages": "352-353"
+  },
+  {
+    "phase_id": 3,
+    "name_ar": "تدريب التضخيم العضلي",
+    "name_en": "Hypertrophy Training",
+    "goal_ar": "أقصى تضخيم عضلي وزيادة حجم العضلة",
+    "sets": "3-5",
+    "reps": "6-12",
+    "tempo": "2/0/2",
+    "rest_sec": "0-60",
+    "intensity_pct": "75-85",
+    "duration_weeks": "4",
+    "modality_ar": "تدريب قوة تقليدي بحجم عالي وأوزان متوسطة لثقيلة",
+    "sample_exercises": [
+      "Barbell Bench Press",
+      "Lat Pulldown",
+      "Shoulder Press Machine",
+      "Standing 2-Arm Dumbbell Curl",
+      "Leg Press"
+    ],
+    "book_pages": "354-355"
+  },
+  {
+    "phase_id": 4,
+    "name_ar": "تدريب القوة القصوى",
+    "name_en": "Maximal Strength Training",
+    "goal_ar": "زيادة تجنيد الوحدات الحركية وترددها وتحسين أقصى إنتاج للقوة",
+    "sets": "4-6",
+    "reps": "1-5",
+    "tempo": "X/X/X انفجاري محكوم",
+    "rest_sec": "180-300",
+    "intensity_pct": "85-100",
+    "duration_weeks": "4",
+    "modality_ar": "أوزان ثقيلة جدًا في بيئة ثابتة",
+    "sample_exercises": [
+      "Barbell Squat",
+      "Barbell Bench Press",
+      "Heavy Lat Pulldown",
+      "Seated Dumbbell Shoulder Press"
+    ],
+    "book_pages": "356-357"
+  },
+  {
+    "phase_id": 5,
+    "name_ar": "تدريب القدرة (الباور)",
+    "name_en": "Power Training",
+    "goal_ar": "زيادة معدل إنتاج القوة والكفاءة العصبية العضلية",
+    "sets": "3-5",
+    "reps": "1-5 قوة + 8-10 باور",
+    "tempo": "انفجاري بأقصى سرعة محكومة",
+    "rest_sec": "60-120 بين الزوجين، 180-300 بين المجموعات",
+    "intensity_pct": "85-100 قوة / 30-45 باور",
+    "duration_weeks": "4",
+    "modality_ar": "سوبرست انفجاري: قوة ثقيلة ثم قدرة خفيفة بنفس الميكانيكية",
+    "sample_exercises": [
+      "Bench Press + Medicine Ball Chest Pass",
+      "Lat Pulldown + Soccer Throw",
+      "Seated DB Shoulder Press + Medicine Ball Scoop Toss",
+      "Barbell Squat + Squat Jump"
+    ],
+    "book_pages": "358-359"
+  }
+]

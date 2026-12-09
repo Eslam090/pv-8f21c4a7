@@ -1,0 +1,29 @@
+/* site-wide mobile pass (<=768px) - loaded last on each page */
+@media (max-width:768px){
+  html,html body{background:#1A1C1E!important;background-image:none!important;
+    overflow-x:hidden!important;max-width:100%!important;width:100%!important}
+  html body .wrap,html body main,html body section,html body .page,html body .container{
+    width:auto!important;min-width:0!important;max-width:100%!important}
+  html body table{display:block!important;width:100%!important;overflow-x:auto!important}
+  html body img{max-width:100%!important;height:auto!important}
+  html body main,html body section,html body .wrap,html body .container,html body .page,html body header,html body footer{
+    background-color:#1A1C1E!important;background-image:none!important;box-shadow:none!important}
+  html body main,html body .wrap,html body .container,html body .page,html body section{
+    padding-left:16px!important;padding-right:16px!important}
+  /* horizontal grids stack */
+  html body main [style*="grid-template-columns"],html body .wrap [style*="grid-template-columns"],
+  html body .cards,html body .plans,html body .steps,html body .grid{
+    display:flex!important;flex-direction:column!important;gap:16px!important}
+  html body main [style*="grid-template-columns"]>*{width:100%!important;max-width:100%!important;min-width:0!important}
+  /* data cards */
+  html body .card,html body .box,html body .plan,html body .qa,html body .panel,html body .kpi>div{
+    background-color:#212426!important;background-image:none!important;border-radius:12px!important}
+  /* controls */
+  html body button,html body .btn,html body input,html body select,html body textarea{
+    min-height:48px!important;border-radius:12px!important;box-sizing:border-box!important}
+  html body main button,html body main .btn,html body form button{width:100%!important}
+  html body input[type=checkbox],html body input[type=radio]{width:22px!important;min-width:22px!important;height:22px!important;min-height:22px!important}
+  /* headings */
+  html body h1,html body h2,html body h3{color:#fff!important;font-weight:800!important;
+    font-family:'Alexandria','Cairo',system-ui,sans-serif!important}
+}

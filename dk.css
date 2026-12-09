@@ -1,0 +1,44 @@
+/* dk.css — الثيم الدارك المعتمد + طبقة أداء الموبايل (مشتركة على كل الصفحات)
+   bg #1C2229 · card #212426 · accent #FF5A1F · line #2E363F */
+:root{--dk-bg:#1C2229;--dk-card:#212426;--dk-card2:#262C33;--dk-line:#2E363F;--dk-acc:#FF5A1F;--dk-ink:#E9EDF1;--dk-mut:#98A2AE}
+html{background:var(--dk-bg)}
+body{background-color:var(--dk-bg);color:var(--dk-ink)}
+::selection{background:rgba(255,90,31,.35);color:#fff}
+*{scrollbar-color:#3A424C var(--dk-bg);scrollbar-width:thin}
+a{-webkit-tap-highlight-color:rgba(255,90,31,.15)}
+img{background-color:transparent}
+
+/* كروت موحّدة الشكل (radius 12–16) */
+.box,.card,.bx,.tk-top,.plan,.vid,.f,.note{border-radius:14px}
+
+/* ===== أداء الموبايل: أقل أنيميشن، بدون blur، بدون ظلال تقيلة ===== */
+@media (max-width:640px){
+  *,*::before,*::after{
+    animation-duration:.001s!important;
+    animation-delay:0s!important;
+    animation-iteration-count:1!important;
+    transition-duration:.001s!important;
+    transition-delay:0s!important;
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+    filter:none!important;
+    will-change:auto!important;
+    scroll-behavior:auto!important;
+  }
+  *{box-shadow:none!important;text-shadow:none!important}
+  .box,.card,.bx,.tk-top,.plan,.vnav,.vmore-d,.vdrawer,.bub,.mn,.bn{box-shadow:0 2px 6px rgba(0,0,0,.38)!important}
+  html{scroll-behavior:auto}
+  .rail,.strip,.cz{scroll-snap-type:x proximity}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+}
+
+/* صفحات طويلة (بوستات/قوائم): متترسمش غير لما توصلها */
+.wk,.wk-h,.plr,.pst{content-visibility:auto;contain-intrinsic-size:auto 900px}
+
+/* حقول الإدخال في الثيم الدارك */
+input,select,textarea{background:#232A31!important;color:#E9EDF1!important;border-color:#2E363F!important}
+input::placeholder,textarea::placeholder{color:#8B95A1!important}
+input[type=checkbox],input[type=radio]{accent-color:#FF5A1F}
+select option{background:#212426;color:#E9EDF1}

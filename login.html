@@ -1,0 +1,68 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<title>تسجيل الدخول | د. إسلام راشد</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://lgutkwkezliikzqmibih.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cairo-ar.woff2">
+<link rel="stylesheet" href="app.css?v=24"><link rel="stylesheet" href="dk.css?v=1"><script>try{localStorage.getItem('tvtheme')==='dark'&&document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script><style>
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:26px 16px}
+.card{width:100%;max-width:430px;background:var(--card);box-shadow:var(--sh);padding:26px 24px 24px;border-radius:20px}
+h1{font-size:30px;line-height:1.3;margin:0 0 4px}
+.sub{margin:0 0 18px;font-size:15px;color:var(--mut)}
+label{display:block;font-weight:800;font-size:15px;margin:14px 0 6px}
+input{width:100%;padding:12px 14px;font:inherit;font-weight:700;color:var(--ink);background:var(--fi);border:1px solid var(--line);border-radius:12px}
+input:focus{outline:2px solid var(--rd);outline-offset:1px}
+.pwr{position:relative}.pwr input{padding-left:46px}
+.eye{position:absolute;left:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;padding:0;line-height:0;display:grid;place-items:center}
+.eye svg{width:22px;height:22px;color:var(--mut)}
+.fr{margin-top:10px;text-align:start}.fr button{background:none;border:0;color:var(--rd);font-weight:800;font-size:13.5px;cursor:pointer;padding:4px 0}
+button.go{width:100%;margin-top:20px;padding:14px;font-weight:800;font-size:18px;color:#F2F5F8;background:var(--rd);border-radius:14px;cursor:pointer}
+button.go:disabled{opacity:.7}
+.msg{min-height:22px;margin-top:12px;font-weight:700;font-size:15px;color:#FF7A47}
+.back{display:inline-block;margin-bottom:14px;font-size:14px;font-weight:700;color:var(--mut)}
+</style></head><body>
+<form class="card" id="f" novalidate>
+<a class="back" href="index.html">← الموقع الرئيسي</a>
+<h1>أهلا بعودتك!</h1>
+<p class="sub">سجّل دخولك الإيميل وكلمة المرور.</p>
+<label for="em">الإيميل</label>
+<input id="em" type="email" autocomplete="email" dir="ltr" required>
+<label for="pw">كلمة المرور</label>
+<div class="pwr" dir="ltr"><input id="pw" type="password" autocomplete="current-password" dir="ltr" required>
+<button type="button" class="eye" id="eye" aria-label="إظهار كلمة المرور"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+<div class="fr"><button type="button" id="fg">نسيت كلمة المرور؟</button></div>
+<button class="go" id="go" type="submit">دخول</button>
+<div class="msg" id="am" role="status"></div>
+</form>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js?v=1"></script>
+<script>
+const $=id=>document.getElementById(id);
+const sb=supabase.createClient(SB.url,SB.key);
+const msg=(t,ok)=>{$('am').textContent=t||'';$('am').style.color=ok?'#17803F':'#C4261D'};
+$('fg').onclick=async()=>{
+  const em=$('em').value.trim();
+  if(!em)return msg('اكتب إيميلك في خانة الإيميل الأول، وبعد كده اضغط نسيت كلمة المرور.');
+  $('fg').disabled=true;
+  const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+'/pwchange.html'});
+  $('fg').disabled=false;
+  msg(error?('مش قادر أبعت اللينك دلوقتي: '+error.message):'لو الإيميل ده مسجل عندنا، هيوصله لينك يغيّر منه كلمة المرور. بص في الوارد والسبام.');
+};
+$('eye').onclick=()=>{const p=$('pw');p.type=p.type==='password'?'text':'password'};
+async function land(session){
+  if(!session)return false;
+  let role='';
+  try{const r=await sb.from('profiles').select('role').eq('id',session.user.id).maybeSingle();role=(r.data&&r.data.role)||''}catch(e){}
+  if(role==='coach'){location.replace('coach-home.html');return true}
+  location.replace('account.html');return true;
+}
+(async()=>{const {data}=await sb.auth.getSession();if(data&&data.session){await land(data.session)}})();
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();msg('');
+  const em=$('em').value.trim(),pw=$('pw').value;
+  if(!em||!pw)return msg('اكتب الإيميل وكلمة المرور');
+  $('go').disabled=true;$('go').textContent='بيدخل...';
+  const {data,error}=await sb.auth.signInWithPassword({email:em,password:pw});
+  $('go').disabled=false;$('go').textContent='دخول';
+  if(error)return msg('بيانات الدخول غلط');
+  await land(data.session);
+});
+</script></body></html>

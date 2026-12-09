@@ -1,0 +1,214 @@
+/* ui3.css — trainee pages on the shared design system (loaded after app.css).
+   Same tokens as ui2.css so the coach area and the trainee area read as one product. */
+@font-face{font-family:CairoX;src:url(fonts/cairo-ar.woff2) format('woff2');font-display:swap;font-weight:400 900}
+:root{
+  --bg:#1C2229;--card:#212426;--ink:#E9EDF1;--ink2:#E9EDF1;--mut:#98A2AE;--line:#2E363F;
+  --rd:#FF5A1F;--gn:#ff5a1f;--gnink:#E9EDF1;--chip:#262C33;--fi:#232A31;
+  --rad:12px;--rad2:16px;
+  --sh:0 1px 2px rgba(16,24,40,.04),0 10px 26px -16px rgba(16,24,40,.22);
+  --sh2:0 2px 6px rgba(16,24,40,.05),0 18px 40px -22px rgba(16,24,40,.28);
+  --font:'CairoX',Cairo,system-ui,sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#1C2229;--card:#212426;--ink:#E9EDF1;--ink2:#E9EDF1;--mut:#98A2AE;--line:#2E363F;--chip:#262C33;--fi:#152034;
+  --gnink:#E9EDF1;
+  --sh:0 1px 2px rgba(0,0,0,.35),0 12px 28px -18px rgba(0,0,0,.75);
+  --sh2:0 2px 8px rgba(0,0,0,.45),0 20px 44px -24px rgba(0,0,0,.85);
+}
+html body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
+/* shell:desktop sidebar */
+.sd{background:var(--card);box-shadow:var(--sh);border-inline-end:1px solid var(--line);gap:4px}
+.sd a{border-radius:10px;padding:10px 12px;font-weight:800;font-size:14px;color:var(--ink2)}
+.sd a:hover{background:rgba(100,116,139,.09)}
+.sd a.on,.sd a.on:hover{background:#14191F;color:#F2F5F8}
+[data-theme="dark"] .sd a.on,[data-theme="dark"] .sd a.on:hover{background:#262C33;color:#E9EDF1}
+.sd a svg{width:19px;height:19px}
+.sd .me .av{background:var(--fi);color:var(--ink)}
+/* shell:top bar + bottom nav */
+.tb{margin-bottom:20px}
+.bn{background:var(--card);border-top:1px solid var(--line);box-shadow:0 -10px 30px -22px rgba(16,24,40,.45);border-radius:16px 16px 0 0}
+.bn a,.bn button{color:var(--ink2);font-weight:800}
+.bn a.on,.bn .on{color:var(--ink)}
+/* cards */
+.bx{background:var(--card);border:1px solid var(--line);border-radius:var(--rad2);box-shadow:var(--sh);padding:18px}
+.bx h2{font-size:16px;font-weight:900;letter-spacing:-.2px;margin:0 0 10px}
+.chip{background:var(--chip);color:var(--ink);border-radius:20px;font-weight:800;font-size:12px;padding:5px 11px;border:0}
+/* sheets */
+.sh>div{border-radius:var(--rad2) var(--rad2) 0 0;box-shadow:var(--sh2)}
+.sh h3{font-size:16px;font-weight:900;letter-spacing:-.2px;margin:0 0 8px}
+.sh .li{background:var(--fi);border-radius:10px;font-weight:800;font-size:14px;min-height:46px}
+.sh .li:hover{background:rgba(100,116,139,.1)}
+.sh .x{background:#14191F;color:#F2F5F8}
+[data-theme="dark"] .sh .x{background:#262C33;color:#E9EDF1}
+@media(min-width:900px){.sh>div{border-radius:var(--rad2)}}
+/* desktop sidebar:rows (icon + label), like the approved design — app.css had icon-over-label */
+@media(min-width:900px){
+  .sd{width:224px;flex:0 0 224px;gap:2px}
+  .sd a,.sd button{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;padding:10px 12px;border-radius:10px;font-size:14px;font-weight:800;text-align:start}
+  .sd a svg,.sd button svg{width:20px;height:20px;flex:0 0 auto}
+  .sd .on{background:#14191F;color:#F2F5F8}
+  [data-theme="dark"] .sd .on{background:#262C33;color:#E9EDF1}
+  .sd .me{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
+  .sd .me .av{width:36px;height:36px;font-size:14px}
+  .sd .me span{font-size:13.5px;font-weight:800}
+}
+
+/* desktop:date bar as a compact pill, and equal-height cards so no dead white space */
+@media(min-width:900px){
+  .pl #app>.c.dtbar{grid-column:auto;width:max-content;max-width:100%;justify-self:start;padding:8px 18px;border-radius:999px}
+  .pl #app>.c.dtbar .row{gap:10px}
+  .pl #app>.c.dtbar #msg:empty{display:none}
+  .top2{align-items:stretch}
+  .top2>.c{height:100%}
+  .dg>.pgs{align-content:stretch}
+}
+
+/* plan:day chips wrap on small screens instead of scrolling off the edge */
+@media(max-width:899px){
+  .pl .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible;padding:0}
+  .pl .tabs button{width:100%;min-height:44px;font-size:13.5px}
+}
+/* body.html + track.html:same design system as the other trainee pages */
+body.t3 .c{background:var(--card);border:1px solid var(--line);border-radius:var(--rad2);box-shadow:var(--sh);padding:18px}
+body.t3 .c>h2{font-size:16px;font-weight:900;letter-spacing:-.2px;margin:0 0 12px;color:var(--ink)}
+body.t3 label{display:block;font-size:13px;font-weight:800;color:var(--mut);margin:0 0 6px}
+body.t3 input,body.t3 select,body.t3 textarea{background:var(--fi);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;font-size:14px;color:var(--ink);width:100%}
+body.t3 input:focus,body.t3 select:focus,body.t3 textarea:focus{outline:2px solid rgba(255,90,31,.35);outline-offset:1px}
+body.t3 button.sv{background:var(--gn);color:#F2F5F8;border:0;border-radius:12px;padding:11px 20px;font:inherit;font-size:15px;font-weight:800;display:inline-flex;align-items:center;gap:8px;width:auto;margin-top:14px;box-shadow:0 8px 20px -12px rgba(255,90,31,.9)}
+body.t3 .k{background:var(--fi);border-radius:10px;padding:10px 12px}
+body.t3 table{width:100%;border-collapse:collapse;font-size:14px}
+body.t3 table th{color:var(--mut);font-size:12.5px;font-weight:800;text-align:start;padding:8px 10px;border-bottom:1px solid var(--line)}
+body.t3 table td{padding:10px;border-bottom:1px solid var(--line)}
+body.t3 .em,body.t3 .em2{color:var(--mut);font-size:14px;text-align:center;padding:18px 8px}
+body.t3 .qin button.sv,body.t3 .qr button.sv{background:var(--gn);justify-self:start;width:auto}
+body.t3 button.sv{justify-self:start}
+
+/* account.html (trainee home): same design system as the other trainee pages */
+body.t4 .pin{display:none}
+body.t4 .hg>*{margin-top:14px}
+body.t4 .bx,body.t4 .c{background:var(--card);border:1px solid var(--line);border-radius:var(--rad2);box-shadow:var(--sh);padding:18px}
+body.t4 .wc.c-wc{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:var(--rad2);box-shadow:var(--sh);padding:18px;overflow:hidden}
+body.t4 .wc h2{font-size:13px;font-weight:800;color:var(--mut);opacity:1;margin:0}
+body.t4 .wc .v{font-size:40px;font-weight:900;letter-spacing:-1px;line-height:1.15;margin-top:8px;color:var(--ink)}
+body.t4 .wc .v small{font-size:14px;font-weight:800;color:var(--mut)}
+body.t4 .wc #wd{background:rgba(255,90,31,.14);color:var(--gnink)}
+body.t4 .wc #wg{background:var(--chip);color:var(--ink2)}
+body.t4 .wc .row>svg{width:46%;height:64px}
+body.t4 .c-qa h2,body.t4 .c-wk .th{font-size:16px;font-weight:900;margin-bottom:12px}
+body.t4 .qb{background:var(--fi);border:1px solid var(--line);color:var(--ink);border-radius:var(--rad);min-height:118px;font-weight:800}
+body.t4 .qb:nth-child(1),body.t4 .qb:nth-child(2){background:var(--fi)}
+body.t4 .qb svg{stroke:var(--ink);width:26px;height:26px}
+body.t4 .qb .st{gap:10px}
+body.t4 .qb .lb{font-size:14px;font-weight:800;color:var(--ink)}
+body.t4 .qb:active{transform:scale(.98)}
+body.t4 .wt .rw{font-size:14px;padding:10px 2px;border-bottom:1px solid var(--line)}
+body.t4 .wt .rw:last-child{border-bottom:0}
+body.t4 .wt .t{background:var(--chip);color:var(--ink2)}
+body.t4 .ck{border-color:var(--line);border-radius:7px}
+body.t4 .c-opt h2{font-size:16px;font-weight:900;text-align:start;margin:0 0 12px}
+body.t4 .stp{background:var(--chip);color:var(--ink2);border-radius:10px;height:54px;font-size:14px;font-weight:800}
+body.t4 .stp.cur{background:var(--gn);color:#F2F5F8;outline:0;height:60px;font-size:13.5px;font-weight:900}
+body.t4 .caps .cp small,body.t4 .caps .cp bdi{color:var(--mut)}
+body.t4 .note{color:var(--mut)}
+body.t4 #hm{gap:14px}
+body.t4 #hm .hrow,body.t4 #hm .h2,body.t4 #hm .hmain,body.t4 #hm .hside{gap:14px}
+body.t4 #hm .hrow{align-items:stretch}
+body.t4 #hmopt{display:flex;min-width:0}
+body.t4 #hmopt>.c-opt{flex:1;display:grid;align-content:space-between}
+body.t4 #hm .hwk{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:var(--rad2);box-shadow:var(--sh);padding:18px;text-align:start;gap:8px}
+body.t4 #hm .hwk>span{color:var(--mut);font-size:13px;font-weight:800;opacity:1}
+body.t4 #hm .hwk h3{margin:0;font-size:24px;font-weight:900;letter-spacing:-.4px;color:var(--ink)}
+body.t4 #hm .hw2{color:var(--mut);font-size:13px;font-weight:700;opacity:1}
+body.t4 #hm .hwk .go{margin-top:6px;background:var(--gn);color:#F2F5F8;font-size:15px;font-weight:800;border-radius:12px;padding:13px 18px;animation:none;box-shadow:0 8px 20px -12px rgba(255,90,31,.9)}
+body.t4 #hm .hmc h2,body.t4 #hm .hmn h2,body.t4 #hm .hwt h2{font-size:16px;font-weight:900}
+body.t4 #hm .mb2 u{border-radius:999px}
+body.t4 #hm .mb2.pr u{background:var(--gn)}
+body.t4 #hm .mb2.cb u{background:#FF7A47}
+body.t4 #hm .mb2.ft u{background:#FF7A47}
+body.t4 #hm .atg{background:rgba(255,90,31,.14);color:var(--gnink)}
+body.t4 #hm .mrow input{accent-color:var(--gn)}
+/* dark-mode fixes on the trainee pages */
+.pl .co{background:var(--fi)}
+body.t3 svg text,body.t4 svg text{fill:var(--mut)}
+body.t3 svg [stroke="#E3E7EE"],body.t4 svg [stroke="#E3E7EE"]{stroke:var(--line)}
+
+/* accent = the theme orange everywhere (owner:no green in the theme) */
+.pl .phs{background:rgba(255,90,31,.14);color:#FF7A47}
+.rw .t{background:rgba(255,90,31,.14);color:#FF7A47}
+#hm .atg{background:rgba(255,90,31,.14);color:#FF7A47}
+body.t4 #hm .atg{background:rgba(255,90,31,.14);color:#FF7A47}
+body.t3 .ck,body.t4 .ck{border-color:var(--line)}
+body.t3 .rw.dn .ck,body.t4 .rw.dn .ck{background:var(--rd);border-color:var(--rd)}
+/* OPT phase chips:compact row on desktop, captions on the same tight grid */
+@media(min-width:900px){
+ body.t4 .c-opt .steps{display:grid;grid-template-columns:repeat(5,104px);gap:8px;justify-content:start}
+ body.t4 .c-opt .stp{width:104px;height:52px;font-size:13px;padding:0 6px}
+ body.t4 .c-opt .stp.cur{height:52px;font-size:12.5px}
+ body.t4 .c-opt .caps{display:grid;grid-template-columns:repeat(5,104px);gap:8px;justify-content:start;margin-top:14px}
+}
+
+/* ---- tight rhythm:one set of spacing tokens shared by every trainee page ---- */
+:root{--pad:14px;--pad2:12px;--gap:12px;--gap2:8px;--tit:8px}
+/* stacks and grids:card-to-card distance */
+.pl #app:not(.hide),.pl .w,.pl #ex,.pl .pg2,.pl .pgs,.pl .pgm,.pl .top2,.pl .ppg,
+.pl .r1,.pl .r2,.pl .bdg,.pl .bgr,.pl .crg,.pl .dk,.pl #meals,
+#hm,#hm .hrow,#hm .h2,#hm .hmain,#hm .hside{gap:var(--gap)}
+/* card padding */
+.bx,.c,.wc,
+body.t3 .c,
+body.t4 .bx,body.t4 .c,body.t4 .wc.c-wc,body.t4 #hm .hwk,
+.pl .tmr,.pl .ses,.pl .cd{padding:var(--pad)}
+/* titles:less air above and below */
+.tb{margin-bottom:var(--gap)}
+.bx h2{margin:0 0 var(--tit)}
+body.t3 .c>h2{margin:0 0 var(--tit)}
+body.t4 .c-opt h2,body.t4 .c-qa h2,body.t4 .c-wk .th{margin:0 0 var(--tit)}
+body.t4 .hg>*{margin-top:var(--gap2)}
+.pl .mcd .sub{margin:-2px 0 var(--tit)}
+/* «مكانك» card:chips and the metric row sit close, content starts at the top */
+body.t4 #hmopt>.c-opt{align-content:center}
+body.t4 .c-opt .caps{margin-top:var(--gap2)}
+body.t4 .stp{height:48px}
+body.t4 .stp.cur{height:48px}
+/* single-row cards stop reserving air */
+body.t4 .qb{min-height:100px}
+body.t4 .qb .st{gap:var(--gap2)}
+body.t4 .wc .v{margin-top:4px}
+body.t4 .wt .rw{padding:8px 2px}
+
+/* cards hug their own content — a card never stretches to match a taller neighbour */
+.hg,.top2,.pl .top2,.pl .pg2,.pl .r1,.pl .r2,.pl .ppg,.pl .bdg,.pl .bgr,.pl .dg>.pgs{align-items:start;align-content:start}
+.top2>.c{height:auto}
+body.t4 #hm .hrow{align-items:start}
+body.t4 #hmopt{align-items:flex-start}
+body.t4 #hmopt>.c-opt{align-content:start;align-self:start}
+
+/* desktop:the two home columns flow on their own — no card waits for a taller neighbour */
+@media(min-width:900px){
+ #hm{grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);align-items:start}
+ #hm .hmcol{display:grid;gap:var(--gap);align-content:start;min-width:0}
+}
+/* track:same as the other pages — each column flows on its own */
+.pl #app>.tcol{display:grid;gap:var(--gap);align-content:start;min-width:0}
+
+/* ---- his general frontend rules, dashboard side ---- */
+/* nav items:a soft glow on hover instead of a grey box behind the text */
+.sd a:hover,.sd button:hover,.bn a:hover,.bn button:hover{background:transparent;box-shadow:0 0 0 3px rgba(255,90,31,.13),0 8px 20px -12px rgba(255,90,31,.5)}
+.sd a.on:hover{background:#14191F;box-shadow:none}
+[data-theme="dark"] .sd a.on:hover{background:#262C33;box-shadow:none}
+/* decorative labels never sit on top of something clickable */
+.pin,.wkc{pointer-events:none}
+/* images never overflow their card, and stay centred */
+.pl img,body.t3 img,body.t4 img{max-width:100%;height:auto;display:block;margin-inline:auto}
+
+/* ---- Noto Kufi Arabic 800 for headings and the big numbers (self-hosted, no CDN) ---- */
+@font-face{font-family:KufiX;src:url(fonts/noto-kufi-ar.woff2) format('woff2');font-display:swap;font-weight:800;unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:KufiX;src:url(fonts/noto-kufi-lt.woff2) format('woff2');font-display:swap;font-weight:800;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+h1,h2,h3,.u-h,.pl .rb b,.pl .ring b,.pl .rn b,body.t4 .wc .v,body.t4 #hm .hwk h3,body.t3 .c>h2{font-family:KufiX,CairoX,sans-serif;font-weight:800}
+/* progress:no green in a decorative role — accent orange for a good change, red only for a real negative */
+.pl .df.gd{background:rgba(255,90,31,.13);color:#FF7A47}
+[data-theme="dark"] .pl .df.gd{background:rgba(255,90,31,.2);color:#FF9A5C}
+.pl .mtb .bl{color:var(--mut)}
+/* progress:the bottom row flows in two columns, no shared row height */
+.pl .pcol{display:grid;gap:var(--gap);align-content:start;min-width:0}
+@media(min-width:900px){.pl .r2{grid-template-columns:minmax(280px,1fr) minmax(0,2fr);align-items:start}}

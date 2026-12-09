@@ -1,0 +1,383 @@
+<!doctype html><html lang="ar" dir="rtl" class="locked"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>لوحة الكوتش | د. إسلام راشد</title><meta name="robots" content="noindex">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cairo-ar.woff2">
+<link rel="stylesheet" href="ui2.css?v=9"><link rel="stylesheet" href="dk.css?v=1">
+<style>
+.cch{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+[data-theme="dark"] .cch-add{background:#262C33;color:#E9EDF1}
+.cch-main{padding:18px 22px 44px;min-width:0}
+.cch-top{display:flex;gap:10px;align-items:center;margin-bottom:16px}
+.cch-search{flex:1;position:relative;min-width:0}
+.cch-search input{width:100%;border:1px solid var(--line);background:var(--card);border-radius:11px;padding:11px 14px;font-family:inherit;font-size:14px;font-weight:700;color:var(--ink)}
+.cch-search input::placeholder{color:var(--mut);font-weight:600}
+.cch-sres{position:absolute;inset-inline:0;top:calc(100% + 6px);background:var(--card);border:1px solid var(--line);border-radius:11px;box-shadow:var(--sh2);z-index:20;overflow:hidden}
+.cch-sres a{display:flex;justify-content:space-between;padding:10px 13px;font-weight:800;font-size:13.5px}
+.cch-sres a:hover{background:rgba(100,116,139,.08)}
+.cch-sres small{color:var(--mut);font-weight:700}
+.cch-ib{width:44px;height:44px;border-radius:11px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;position:relative;color:var(--ink)}
+.cch-ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cch-bd{position:absolute;top:-5px;left:-5px;min-width:18px;height:18px;border-radius:9px;background:var(--rd);color:#F2F5F8;font-size:11px;font-weight:900;display:grid;place-items:center;padding:0 4px}
+.cch-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.5fr) minmax(0,1.2fr);gap:16px;align-items:start}
+.cch-side{display:grid;gap:16px}
+.cch-grid>*,.cch-side>*{min-width:0}
+.plr{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:10px;cursor:pointer;border:1px solid transparent}
+.plr:hover{background:rgba(100,116,139,.07)}
+.plr.sel{background:rgba(59,130,246,.09);border-color:rgba(59,130,246,.28)}
+.plr b{font-size:13.5px;font-weight:800;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plr small{color:var(--mut);font-size:11px;font-weight:700}
+.cch-water{background:linear-gradient(160deg,#e8fbff,#f6feff);border-color:#d3f2fa;position:relative;overflow:hidden}
+[data-theme="dark"] .cch-water{background:linear-gradient(160deg,#0c2833,#0a1a24);border-color:#154454}
+.cch-wt{display:flex;align-items:flex-end;justify-content:space-between;gap:8px 10px;margin-top:8px;flex-wrap:wrap}
+.cch-wt .u-badge{flex:0 0 auto}
+.cch-wn{white-space:nowrap}
+.cch-wn{font-size:34px;font-weight:900;line-height:1;letter-spacing:-1px}
+.cch-wn small{font-size:14px;font-weight:800;color:var(--mut)}
+.cch-wbar{height:10px;border-radius:6px;background:rgba(34,211,238,.22);overflow:hidden;margin-top:12px}
+.cch-wbar b{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#FF7A47,#FF7A47)}
+.cch-ring{position:relative;width:132px;height:132px;margin:4px auto 0}
+.cch-ring svg{transform:rotate(-90deg)}
+.cch-ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:26px;font-weight:900}
+.mtl{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.mtl:last-child{border-bottom:0}
+.mtl .mi{flex:1;min-width:0}
+.mtl .mi b{display:block;font-size:13.5px;font-weight:900}
+.mtl .mi span{display:block;color:var(--mut);font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mtl .mm{text-align:left;flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.mtl .mm small{color:var(--mut);font-size:11.5px;font-weight:800}
+.wkx{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.wkx:last-child{border-bottom:0}
+.wkx .wn{flex:1;min-width:0}
+.wkx .wn b{display:block;font-size:13.5px;font-weight:800}
+.wkx .wn small{color:var(--mut);font-size:11.5px;font-weight:700}
+.wkx .wv{font-size:12.5px;font-weight:900;color:var(--ink2);white-space:nowrap}
+.cch-bn{display:none}
+@media(max-width:1240px){.cch-grid{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.cch-side{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:900px){
+ .cch{grid-template-columns:1fr}.cch-nav{display:none}
+ .cch-main{padding:14px 13px 92px}
+ .cch-grid{grid-template-columns:minmax(0,1fr)}.cch-side{grid-template-columns:minmax(0,1fr)}
+ .cch-bn{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;inset-inline:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 4px 10px;z-index:40}
+ .cch-bn a,.cch-bn button{display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:800;color:var(--mut);background:none;border:0;padding:4px}
+ .cch-bn .on{color:var(--ink)}
+}
+</style><style>html.locked body>*:not(#lgate){display:none!important}
+html.locked #lgate{display:grid}
+#lgate{display:none;min-height:100vh;place-items:center;padding:24px;background:#1C2229;color:#E9EDF1;font-family:Cairo,system-ui,Tahoma,sans-serif}
+#lgate>div{background:#212426;border:1px solid #2E363F;border-radius:16px;box-shadow:0 18px 40px -24px rgba(15,23,42,.45);padding:26px;max-width:400px;text-align:center}
+#lgate h1{margin:0 0 8px;font-size:21px;font-weight:900}
+#lgate p{margin:0 0 16px;font-weight:700;line-height:1.8;color:#9AA5B1;font-size:14px}
+#lgate a{display:inline-block;background:#0F1317;color:#F2F5F8;font-weight:800;padding:12px 24px;border-radius:10px;text-decoration:none}
+</style><link rel="stylesheet" href="mobile-pass.css?v=1">
+</head><body><div id="lgate"><div><h1>الصفحة دي للكوتش بس</h1><p>سجّل دخولك بحساب الكوتش عشان تفتح الصفحة.</p><a href="login.html">تسجيل الدخول</a></div></div>
+
+<div class="cch">
+<aside class="cch-nav">
+ <a class="cch-me" href="instinct.html" title="لوحة تحكم الأتمتة"><div class="u-av lg">د</div><div><b>د. إسلام راشد</b><small>لوحة الكوتش · لوحة الأتمتة</small></div></a>
+ <nav>
+  <a class="on" href="coach-home.html">الرئيسية</a>
+  <a href="coach-home.html#players-card">المشتركين والعملاء</a>
+  <a href="coach-programs.html">البرامج والتمارين</a>
+  <a href="coach-diet.html">التغذية والماكروز</a>
+  <a href="coach-analytics.html">التحليلات</a>
+  <a href="coach-money.html">المبيعات والمالية</a>
+  <a href="coach-settings.html">الإعدادات</a>
+ </nav>
+ <a class="cch-inst" href="instinct.html" title="لوحة تحكم الأتمتة"><span class="cch-pulse" id="pulse"></span><div><b>انستنكت</b><small id="instTxt">متصل وبيحدث لحظياً</small></div></a>
+ <div class="cch-perf"><h3>أداء المنصة اليوم</h3><div class="cch-big"><b id="pfPct">—</b><span id="pfLbl">التزام المتدربين النهاردة</span></div><p id="pfSub">بيحسب من تسجيلات المتدربين…</p></div>
+ <button class="cch-prev" id="bPrev" type="button" disabled title="بيفتح صفحة المتدرب بحسابه">معاينة حساب المتدرب</button>
+ <div class="cch-why">معاينة حساب المتدرب مقفولة دلوقتي: بتحتاج الدخول بحساب المتدرب نفسه.</div>
+ <button class="cch-out" id="bOut" type="button">تسجيل خروج</button>
+ <button class="cch-add" type="button" id="bAdd">+ إضافة متدرب</button>
+</aside>
+<main class="cch-main">
+ <div id="need" class="u-card" style="display:none">لازم تسجّل دخول الكوتش الأول. <a href="login.html"><b>دخول</b></a></div>
+ <div id="app" style="display:none">
+  <header class="cch-top">
+   <div class="cch-search"><input id="q" type="search" placeholder="ابحث عن متدرب أو صفحة..." autocomplete="off"><div class="cch-sres" id="sres" style="display:none"></div></div>
+   <button class="cch-ib" id="bBell" type="button" aria-label="التنبيهات"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21h4"/></svg><span class="cch-bd" id="bdg" style="display:none">٠</span></button>
+   <button class="cch-ib" id="bDark" type="button" aria-label="الوضع الغامق"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.2 8.2 0 1 0 10.5 10.5z"/></svg></button>
+   <button class="cch-ib" data-logout type="button" aria-label="تسجيل خروج" title="تسجيل خروج"><svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h9"/></svg></button>
+  </header>
+  <div class="cch-grid">
+   <section class="u-card" id="players-card">
+    <div class="u-between" style="margin-bottom:8px"><h2 class="u-h">قائمة المتدربين</h2><span class="u-badge nu" id="cn">—</span></div>
+    <p class="u-sub" style="margin-bottom:10px">اضغط على أي متدرب تشوف تقريره لحظة بلحظة.</p>
+    <div id="players" class="u-scroll" style="max-height:min(52vh,430px)"></div>
+    <a class="u-btn" href="#players-card" style="width:100%;margin-top:12px">كل المتدربين</a>
+   </section>
+   <section class="u-card" id="tracker">
+    <div class="u-between" style="margin-bottom:4px"><h2 class="u-h">التقرير اللحظي: <bdi id="selName">—</bdi></h2><span class="u-badge nu" id="selDate">—</span></div>
+    <p class="u-sub" style="margin-bottom:14px">كل الأرقام من اللي المتدرب سجّله النهاردة.</p>
+    <div class="u-h2" style="margin:0 0 2px">متابعة التغذية اليومية</div>
+    <p class="u-sub" id="dietSub" style="margin-bottom:6px">—</p>
+    <div id="meals"></div>
+    <div class="u-h2" style="margin:18px 0 2px">التمرين والجهد الحالي</div>
+    <p class="u-sub" id="workSub" style="margin-bottom:6px">—</p>
+    <div id="work"></div>
+   </section>
+   <div class="cch-side">
+    <section class="u-card cch-water">
+     <h2 class="u-h" style="font-size:15px">عداد المياه والسوائل</h2>
+     <div class="cch-wt"><div class="cch-wn" id="wnum">—</div><div class="u-badge bl" id="wpct">—</div></div>
+     <div class="cch-wbar"><b id="wfill" style="width:0%"></b></div>
+     <p class="u-sub" id="wsub" style="margin-top:9px">—</p>
+    </section>
+    <section class="u-card">
+     <h2 class="u-h" style="font-size:15px">الالتزام اليومي</h2>
+     <div class="cch-ring"><svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="rgba(100,116,139,.18)" stroke-width="12"/><circle id="ring" cx="66" cy="66" r="56" fill="none" stroke="#ff9a6b" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 352"/></svg><span id="score">—</span></div>
+     <p class="u-sub" id="scoreSub" style="text-align:center;margin-top:6px">—</p>
+    </section>
+    <section class="u-card">
+     <div class="u-between"><h2 class="u-h" style="font-size:15px">إيراد الشهر</h2><button class="u-btn" type="button" id="bPay" style="padding:6px 11px;font-size:12.5px">المدفوعات</button></div>
+     <div class="cch-wt"><div class="cch-wn" id="rev">—</div><span class="u-badge nu" id="revLeft">—</span></div>
+     <div class="cch-wbar" style="background:rgba(255,90,31,.14)"><b id="revFill" style="width:0%;background:linear-gradient(90deg,#FF7A47,#FF5A1F)"></b></div>
+     <p class="u-sub" id="revSub" style="margin-top:9px">—</p>
+    </section>
+    <section class="u-card">
+     <h2 class="u-h" style="font-size:15px">التزام المتدربين (٨ أسابيع)</h2>
+     <div id="chart"></div>
+    </section>
+   </div>
+  </div>
+ </div>
+</main>
+</div>
+<nav class="cch-bn">
+ <a class="on" href="coach-home.html">الرئيسية</a>
+ <a href="#players-card">المتدربين</a>
+ <a href="live.html">المتابعة</a>
+ <button type="button" id="bMore">المزيد</button>
+ <a href="coach-settings.html">الإعدادات</a>
+ <button type="button" data-logout>خروج</button>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js?v=1"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),sb=(window.__sb=window.__sb||supabase.createClient(SB.url,SB.key));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ar=n=>String(n);
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const DAY=864e5,NM=['تحمل التثبيت','تحمل القوة','التضخيم العضلي','القوة القصوى','القدرة (الباور)'],DUR=[[4,6],[4,4],[4,4],[4,4],[4,4]];
+const TG=10000;
+let toastT,P=[],C=[],PAY=[],PH={},late=[],bk=0,SEL=null,TD={};
+function toast(t){let e=document.querySelector('.u-toast');if(e)e.remove();e=document.createElement('div');e.className='u-toast';e.textContent=t;document.body.appendChild(e);clearTimeout(toastT);toastT=setTimeout(()=>e.remove(),2600)}
+function sheet(title,html){const s=document.createElement('div');s.className='u-sheet';s.innerHTML='<div><h3>'+title+'</h3>'+html+'<button class="u-li" data-x type="button" style="justify-content:center;margin-top:12px">إغلاق</button></div>';s.addEventListener('click',e=>{if(e.target===s||e.target.dataset.x!==undefined)s.remove()});document.body.appendChild(s);return s}
+const nm=p=>(p.full_name||'').trim()||'بدون اسم',ini=p=>nm(p)[0];
+const dd=s=>new Date(String(s).slice(0,10)+'T12:00:00');
+const wkOf=ph=>ph&&ph.phase_started?Math.floor(Math.max(0,(dd(iso(new Date()))-dd(ph.phase_started))/DAY)/7)+1:null;
+const pkgOf=id=>{const r=PAY.filter(x=>x.cid===id).sort((a,b)=>a.date<b.date?1:-1)[0];return r&&r.months?(r.months===1?'شهر':ar(r.months)+' شهور'):''};
+function allowed(cur,done){
+ const d=new Set(done||[]);if(cur)d.add(cur);const o={};const ok=(n,why)=>{o[n]=why||''};
+ if(!cur){ok(1);ok(2);return o}
+ if(cur===1){ok(1);ok(2)}
+ else if(cur===2){ok(2);ok(1,'دورة تخسيس 1↔2');ok(3);ok(4)}
+ else if(cur===3){ok(3);ok(4);if(d.has(1)&&d.has(2)&&d.has(4))ok(5)}
+ else if(cur===4){ok(4);ok(1,'رجوع بعد القوة');if(d.has(1)&&d.has(2)&&d.has(4))ok(5)}
+ else if(cur===5){ok(5);ok(1,'رجوع بعد الباور')}
+ return o}
+function lockNote(cur,al){const d=[1,2,3,4,5].filter(n=>!(n in al));if(!d.length)return '';
+ const L=d.map(ar).join(' و');let why='بتتفتح بالتدريج حسب قواعد البرنامج.';
+ if(!cur)why='المتدرب يبدأ بالمرحلة ١ أو ٢، والباقي بيتفتح بعدهم.';
+ else if(cur===1)why='٣ و٤ و٥ بتتفتح بعد المرحلة ٢.';
+ else if(cur===2)why='المرحلة ٥ بتتفتح بعد ما ١ و٢ و٤ يخلصوا.';
+ else if(cur===3)why='بعد ٣ بتكمّل لـ٤، والمرحلة ٥ بعد ما ١ و٢ و٤ يخلصوا.';
+ else if(cur===4)why='المرحلة ٥ بتتفتح بعد ما ١ و٢ و٤ يخلصوا.';
+ else if(cur===5)why='بعد ٥ بترجع للمرحلة ١.';
+ return 'مقفولة دلوقتي: '+L+'. '+why}
+const strip=ph=>[1,2,3,4,5].map(n=>`<i class="u-dot ${ph&&ph.phase===n?'g':ph&&(ph.completed_phases||[]).includes(n)?'o':'n'}" style="opacity:${ph&&(ph.phase===n||(ph.completed_phases||[]).includes(n))?1:.35};box-shadow:none;width:6px;height:6px" title="${NM[n-1]}"></i>`).join('');
+/* ---------- per-trainee data ---------- */
+async function loadTrainee(id){
+ if(TD[id])return TD[id];
+ const today=iso(new Date());
+ const [dp,wp,wt]=await Promise.all([
+  sb.from('diet_plans').select('*').eq('client_id',id).order('created_at',{ascending:false}).limit(1),
+  sb.from('workout_plans').select('id,title').eq('client_id',id).order('created_at',{ascending:false}).limit(1),
+  sb.from('diet_water').select('ml').eq('client_id',id).eq('log_date',today).limit(1)]);
+ const dplan=(dp.data||[])[0]||null,wplan=(wp.data||[])[0]||null;
+ const [meals,dl,exs,sl]=await Promise.all([
+  dplan?sb.from('diet_meals').select('*').eq('plan_id',dplan.id).order('position'):Promise.resolve({data:[]}),
+  sb.from('diet_logs').select('meal_id,done').eq('client_id',id).eq('log_date',today).limit(60),
+  wplan?sb.from('plan_exercises').select('id,name,section_label,sets,position').eq('plan_id',wplan.id).order('position'):Promise.resolve({data:[]}),
+  sb.from('set_logs').select('exercise_id,set_no,weight,reps,done').eq('client_id',id).eq('log_date',today).limit(300)]);
+ const D={plan:dplan,wplan,water:(wt.data&&wt.data[0]?+wt.data[0].ml:0),
+  meals:(meals.data||[]).map(m=>({...m,items:Array.isArray(m.items)?m.items:[]})),
+  logs:dl.data||[],exs:exs.data||[],sets:sl.data||[]};
+ D.meals.forEach(m=>{const r=D.logs.find(x=>String(x.meal_id)===String(m.id));m.st=r?(r.done?'done':'skip'):'none';m.kcal=Math.round(m.items.reduce((a,i)=>a+(+i.kcal||0),0))});
+ const tot=D.exs.reduce((a,e)=>a+(Array.isArray(e.sets)?e.sets.length:0),0);
+ const doneSets=D.sets.filter(s=>s.done).length;
+ D.planSets=tot;D.doneSets=doneSets;
+ D.volume=D.sets.filter(s=>s.done&&s.weight&&s.reps).reduce((a,s)=>a+ +s.weight* +s.reps,0);
+ const md=D.meals.filter(m=>m.st==='done').length;
+ D.mealPct=D.meals.length?md/D.meals.length:null;
+ D.setPct=tot?Math.min(1,doneSets/tot):null;
+ D.targetL=dplan&&dplan.water_l?+dplan.water_l:null;
+ D.waterPct=D.targetL?Math.min(1,(D.water/1000)/D.targetL):null;
+ const parts=[],W=[];
+ if(D.mealPct!=null){parts.push(D.mealPct*60);W.push(60)}
+ if(D.setPct!=null){parts.push(D.setPct*25);W.push(25)}
+ if(D.waterPct!=null){parts.push(D.waterPct*15);W.push(15)}
+ const ws=W.reduce((a,b)=>a+b,0);
+ D.score=ws?Math.round(parts.reduce((a,b)=>a+b,0)/ws*100):null;
+ D.dot=!D.logs.length&&!doneSets&&!D.water?'n':(D.mealPct===1&&(D.setPct==null||D.setPct===1)?'g':'o');
+ TD[id]=D;return D}
+/* ---------- render ---------- */
+function renderPlayers(){
+ $('cn').textContent=P.length?ar(P.length)+' متدرب':'—';
+ $('players').innerHTML=P.length?P.slice().sort((a,b)=>nm(a).localeCompare(nm(b),'ar')).map(p=>{
+  const D=TD[p.id],dot=D?D.dot:'n',ph=PH[p.id],pk=pkgOf(p.id);
+  const note=!D?'—':D.dot==='g'?'قافل يومه':D.dot==='o'?'مفوّت حاجة':'مسجلش حاجة';
+  return `<div class="plr${SEL===p.id?' sel':''}" data-p="${p.id}"><span class="u-av">${esc(ini(p))}</span>
+   <b><bdi>${esc(nm(p))}</bdi><small style="display:block;font-weight:700">${note}${pk?' · '+pk:''}</small></b>
+   <span class="u-dot ${dot}"></span></div>`}).join(''):'<div class="u-empty">مفيش متدربين لسه. اضغط «إضافة متدرب».</div>';
+ $('players').onclick=e=>{const r=e.target.closest('[data-p]');if(!r)return;select(r.dataset.p)};
+}
+function renderTracker(){
+ const p=P.find(x=>x.id===SEL),D=TD[SEL];
+ $('selName').textContent=p?nm(p):'—';
+ $('selDate').textContent=new Date().toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long'});
+ if(!p||!D){$('meals').innerHTML='<div class="u-empty">اختار متدرب من القائمة.</div>';$('work').innerHTML='';return}
+ if(!D.plan){$('dietSub').textContent='مفيش خطة تغذية مسجلة';$('meals').innerHTML='<div class="u-empty">المتدرب ده لسه مفيش له خطة تغذية على الموقع.</div>'}
+ else{
+  const md=D.meals.filter(m=>m.st==='done').length,sk=D.meals.filter(m=>m.st==='skip').length;
+  const kcal=D.meals.filter(m=>m.st==='done').reduce((a,m)=>a+m.kcal,0);
+  const tgt=+D.plan.kcal||0;
+  $('dietSub').innerHTML=esc(D.plan.title||'خطة التغذية')+(tgt?' · هدف <bdi dir="ltr">'+ar(Math.round(tgt))+'</bdi> سعرة':'')+' · اتأكل <bdi dir="ltr">'+ar(kcal)+'</bdi> سعرة'
+   +(D.meals.length?` · <bdi dir="ltr">${ar(md)}</bdi> من <bdi dir="ltr">${ar(D.meals.length)}</bdi> وجبات`:'');
+  $('meals').innerHTML=D.meals.length?D.meals.map((m,i)=>{
+   const it=m.items.slice(0,3).map(x=>{const n=String(x.name||'');const q=x.qty!=null&&!n.includes(String(x.qty))?ar(x.qty)+' ':'';return esc((q+n).trim())}).join(' + ')+(m.items.length>3?' …':'');
+   const badge=m.st==='done'?'<span class="u-badge gn">اتأكلت وبالميزان</span>':m.st==='skip'?'<span class="u-badge rd">اتفوّتت</span>':'<span class="u-badge nu">لسه ما اتسجّلتش</span>';
+   return `<div class="mtl"><div class="mi"><b>${esc(m.name||('وجبة '+ar(i+1)))}${m.time_label?' · '+esc(m.time_label):''}</b><span>${it||'—'}</span></div>
+    <div class="mm">${badge}<small>${m.kcal?ar(m.kcal)+' سعرة':''}</small></div></div>`}).join(''):'<div class="u-empty">الخطة مفيهاش وجبات مسجّلة.</div>';
+ }
+ if(!D.exs.length){$('workSub').textContent=D.wplan?'خطة التمرين مفيهاش تمارين':'مفيش خطة تمرين مسجلة';$('work').innerHTML='<div class="u-empty">المتدرب ده لسه مفيش له خطة تمرين على الموقع.</div>'}
+ else{
+  $('workSub').innerHTML=esc(D.wplan.title||'خطة التمرين')+' · <bdi dir="ltr">'+ar(D.doneSets)+'</bdi> من <bdi dir="ltr">'+ar(D.planSets)+'</bdi> مجموعة'
+   +(D.volume?' · إجمالي الحجم <bdi dir="ltr">'+ar(Math.round(D.volume))+'</bdi> كجم':'');
+  $('work').innerHTML=D.exs.map(e=>{
+   const mine=D.sets.filter(s=>String(s.exercise_id)===String(e.id));
+   const dn=mine.filter(s=>s.done),plan=Array.isArray(e.sets)?e.sets.length:0;
+   const wts=[...new Set(dn.map(s=>s.weight).filter(v=>v!=null))];
+   const v=dn.length?`<span class="u-badge gn">${ar(dn.length)}/${ar(plan||dn.length)}</span>`:'<span class="u-badge nu">ما بدأش</span>';
+   const det=dn.length?dn.slice().sort((a,b)=>a.set_no-b.set_no).map(s=>`مجموعة ${ar(s.set_no)}: ${s.weight!=null?ar(s.weight)+' كجم':'—'} × ${s.reps!=null?ar(s.reps):'—'}`).join(' · '):(plan?'المخطط: '+ar(plan)+' مجموعات':'');
+   return `<div class="wkx"><div class="wn"><b>${esc(e.name||'')}</b><small>${det}</small></div><div class="wv">${v}${wts.length?'<br><small style="color:var(--mut)">أعلى وزن '+ar(Math.max(...wts))+' كجم</small>':''}</div></div>`}).join('');
+ }
+}
+function renderSide(){
+ const p=P.find(x=>x.id===SEL),D=TD[SEL];
+ if(!p||!D){$('wnum').textContent='…';$('wpct').textContent='…';$('wfill').style.width='0%';$('wsub').textContent='اختار متدرب';$('score').textContent='—';$('ring').setAttribute('stroke-dasharray','0 352');$('scoreSub').textContent='';return}
+ const L=(D.water/1000);
+ $('wnum').innerHTML='<bdi dir="ltr">'+ar(L.toFixed(1))+'</bdi> <small>'+(D.targetL?'/ '+ar(D.targetL.toFixed(1))+' لتر':'لتر')+'</small>';
+ const wp=D.waterPct!=null?Math.round(D.waterPct*100):null;
+ $('wpct').textContent=wp!=null?ar(wp)+'%':'—';
+ $('wfill').style.width=(wp!=null?Math.max(wp>0?2:0,Math.min(100,wp)):0)+'%';
+ $('wsub').textContent=D.targetL?(wp>=100?'وصل لهدفه النهاردة':'فاضل '+ar(Math.round((D.targetL-L)*10)/10)+' لتر'):'هدف المياه مش محدد في خطة المتدرب';
+ const sc=D.score;
+ $('score').textContent=sc!=null?ar(sc)+'%':'—';
+ const C2=2*Math.PI*56,off=C2*(1-(sc||0)/100);
+ $('ring').setAttribute('stroke-dasharray',(sc!=null?C2-off:0)+' 352');
+ $('ring').setAttribute('stroke',sc==null?'#94a3b8':sc>=80?'#ff9a6b':sc>=50?'#f59e0b':'#ff5a1f');
+ $('scoreSub').textContent=sc!=null?'محسوب من الوجبات والتمرين والمياه المسجلة النهاردة':'مفيش بيانات كفاية النهاردة';
+}
+function renderMoney(){
+ const mo=iso(new Date()).slice(0,7),rev=PAY.filter(x=>x.date.slice(0,7)===mo),rv=rev.reduce((a,b)=>a+b.amt,0);
+ $('rev').innerHTML=rv?'<bdi dir="ltr">'+ar(Math.round(rv).toLocaleString('en'))+'</bdi> <small>ج</small>':'—';
+ const pc=Math.min(100,Math.round(rv/TG*100)),left=Math.max(0,TG-rv);
+ $('revLeft').textContent=rv?ar(pc)+'%':'';
+ $('revFill').style.width=(rv?Math.max(2,pc):0)+'%';
+ $('revSub').textContent=rev.length?'إيراد شهر '+new Date().toLocaleDateString('ar-EG-u-nu-latn',{month:'long'})+(left>0?' · المتبقي من الهدف '+ar(Math.round(left).toLocaleString('en'))+' ج':' · الهدف اتحقق'):'لسه مفيش مدفوعات مسجلة الشهر ده';
+}
+function renderChart(){
+ const wk={};C.forEach(r=>{if(r.adherence!=null&&r.adherence!==''){(wk[r.week_date]=wk[r.week_date]||[]).push(+r.adherence)}});
+ const keys=Object.keys(wk).sort().slice(-8),pts=keys.map(k=>wk[k].reduce((a,b)=>a+b,0)/wk[k].length);
+ if(!pts.length){$('chart').innerHTML='<div class="u-empty">لسه مفيش متابعات مسجلة. أول متابعة أسبوعية هتظهر هنا.</div>';return}
+ const W=240,H=110,L=26,R=6,T=8,B=18,X=i=>L+(W-L-R)*(keys.length>1?i/(keys.length-1):.5),Y=v=>T+(H-T-B)*(1-Math.max(0,Math.min(100,v))/100);
+ const d=pts.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
+ const g=[0,50,100].map(v=>`<path d="M${L} ${Y(v)}H${W-R}" stroke="rgba(100,116,139,.25)" stroke-width="1"/><text x="${L-5}" y="${Y(v)+3.5}" text-anchor="end" font-size="9" font-weight="800" fill="#94a3b8">${ar(v)}</text>`).join('');
+ const dots=pts.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="3.2" fill="#3b82f6"/>`).join('');
+ const av=Math.round(pts.reduce((a,b)=>a+b,0)/pts.length);
+ $('chart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;direction:ltr">${g}<path d="${d}" fill="none" stroke="#3b82f6" stroke-width="2.6" stroke-linecap="round"/>${dots}</svg><p class="u-sub" style="margin-top:6px">متوسط آخر ${ar(keys.length)} أسبوع: <bdi dir="ltr">${ar(av)}%</bdi></p>`;
+}
+async function select(id){
+ SEL=id;renderPlayers();
+ if(!TD[id]){$('meals').innerHTML='<div class="u-empty">بجيب بيانات المتدرب...</div>';$('work').innerHTML=''}
+ await loadTrainee(id);
+ renderPlayers();renderTracker();renderSide();
+}
+/* ---------- sheets ---------- */
+function phaseSheet(id){
+ const p=P.find(x=>x.id===id),ph=PH[id]||null,al=allowed(ph&&ph.phase,ph&&ph.completed_phases);
+ const s=sheet('مرحلة OPT: <bdi>'+esc(nm(p))+'</bdi>',`<div class="u-note">${ph?'المرحلة الحالية: '+ar(ph.phase)+' ('+NM[ph.phase-1]+')':'المتدرب لسه ما اتحددلوش مرحلة.'}</div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0">${[1,2,3,4,5].map(n=>{const a=n in al;return `<button type="button" class="u-btn${ph&&ph.phase===n?' pri':''}" data-n="${n}" ${a?'':'disabled'} style="flex-direction:column;align-items:flex-start;gap:2px;height:auto;padding:9px 11px"><b>${ar(n)}</b><small style="font-size:11px;font-weight:700;opacity:.8">${NM[n-1]}</small>${a&&al[n]?`<em style="font-size:10.5px;font-style:normal;opacity:.7">${al[n]}</em>`:''}</button>`}).join('')}</div>
+ <div class="u-note">كل مرحلة بعد الأولى بتاخد ٤ أسابيع (المرحلة ١ من ٤ لـ ٦). المرحلة ٥ لازم ١ و٢ و٤ يكونوا خلصوا.</div>
+ <div class="u-note" style="margin-top:8px">${lockNote(ph&&ph.phase,al)}</div>
+ <label class="u-lbl">تاريخ بداية المرحلة</label><input class="u-in" type="date" id="pd" value="${iso(new Date())}">
+ <button class="u-btn pri" id="ps" type="button" style="width:100%;margin-top:12px" disabled>احفظ المرحلة</button><div class="u-note" id="pm" style="margin-top:8px;display:none"></div>`);
+ let sel=null;
+ s.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{s.querySelectorAll('[data-n]').forEach(x=>x.classList.remove('pri'));b.classList.add('pri');sel=+b.dataset.n;$('ps').disabled=false});
+ $('ps').onclick=async()=>{if(!sel)return;$('ps').disabled=true;
+  const done=new Set((ph&&ph.completed_phases)||[]);if(ph&&ph.phase!==sel)done.add(ph.phase);
+  const row={client_id:id,phase:sel,phase_started:(ph&&ph.phase===sel)?ph.phase_started:$('pd').value,completed_phases:[...done].sort(),updated_at:new Date().toISOString()};
+  const r=await sb.from('client_phases').upsert(row,{onConflict:'client_id'});
+  if(r.error){$('pm').style.display='';$('pm').textContent='ما اتحفظتش: '+r.error.message;$('ps').disabled=false;return}
+  PH[id]=row;s.remove();renderPlayers();toast('اتحفظت المرحلة '+ar(sel))}}
+function paySheet(){
+ const rows=PAY.slice().sort((a,b)=>a.date<b.date?1:-1).slice(0,40);
+ sheet('المدفوعات',rows.length?rows.map(r=>{const p=P.find(x=>x.id===r.cid);return `<div class="u-li" style="cursor:default"><b><bdi>${esc(p?nm(p):r.name||'—')}</bdi></b><span><bdi dir="ltr">${ar(Math.round(r.amt))}</bdi> ج · <bdi dir="ltr">${ar(r.date)}</bdi>${r.months?' · '+ar(r.months)+' شهور':''}</span></div>`}).join(''):'<div class="u-empty">لسه مفيش مدفوعات مسجّلة.</div>');
+}
+function addSheet(){
+ const u='https://dr-eslam.de5.net/account.html',t='سجّل في برنامج د. إسلام راشد من هنا: ';
+ const s=sheet('إضافة متدرب','<div class="u-note">المتدرب بيعمل حسابه بنفسه من اللينك ده، وبعدها بيظهر هنا تلقائي.</div><button class="u-li" id="cp" type="button">نسخ لينك التسجيل</button><a class="u-li" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(t+u)+'">إرسال على واتساب</a>');
+ $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(u);toast('اتنسخ اللينك')}catch(e){toast(u)}};
+}
+function bellSheet(){
+ try{localStorage.setItem('cchBellSeen',JSON.stringify(late.map(p=>'l'+p.id).concat(bk?['b'+bk]:[])))}catch(e){}
+ $('bdg').style.display='none';
+ const items=late.slice(0,10).map(p=>`<a class="u-li" href="#players-card"><b><bdi>${esc(nm(p))}</bdi></b><small>ما سجّلش متابعة آخر ٧ أيام</small></a>`).join('')+(bk?`<a class="u-li" href="#players-card"><b>${ar(bk)} طلب حجز</b><small>مستني ردّك</small></a>`:'');
+ sheet('التنبيهات',items||'<div class="u-empty">مفيش تنبيهات دلوقتي.</div>');
+}
+/* ---------- boot ---------- */
+(async()=>{
+ const {data}=await sb.auth.getSession();if(!data.session){return}
+ const me=data.session.user.id,pr=(await sb.from('profiles').select('role').eq('id',me).maybeSingle()).data;
+ if(!pr||pr.role!=='coach'){return}
+ document.documentElement.classList.remove('locked');
+ $('app').style.display='';$('players').innerHTML='<div class="u-empty">بيحمّل بيانات المتدربين...</div>';$('meals').innerHTML='<div class="u-empty">بيحمّل...</div>';
+ try{if(localStorage.getItem('cchTheme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}
+ $('bDark').onclick=()=>{const d=document.documentElement.dataset.theme==='dark';document.documentElement.dataset.theme=d?'':'dark';try{localStorage.setItem('cchTheme',d?'light':'dark')}catch(e){}};
+ $('bPay').onclick=paySheet;if($('nPay'))$('nPay').onclick=paySheet;$('bAdd').onclick=addSheet;$('bBell').onclick=bellSheet;
+ $('bMore').onclick=()=>sheet('المزيد','<a class="u-li" href="live.html">المتابعة المباشرة</a><a class="u-li" href="coach-analytics.html">التحليلات</a><a class="u-li" href="coach-money.html">المالية</a><a class="u-li" href="#players-card">المتدربين</a><button class="u-li" id="lo" type="button">تسجيل خروج</button>');
+ document.addEventListener('click',async e=>{if(e.target.id==='lo'){try{localStorage.removeItem('pvrole')}catch(_){}await sb.auth.signOut();location.href='account.html'}});
+ const q=$('q'),box=$('sres');let t;
+ q.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{const k=q.value.trim();if(!k){box.style.display='none';return}
+  let h=P.filter(p=>nm(p).includes(k)).slice(0,6).map(p=>'<a href="#tracker" data-p="'+p.id+'"><bdi>'+esc(nm(p))+'</bdi><small>متدرب</small></a>').join('');
+  h+=[['المتدربين','#players-card'],['المتابعة المباشرة','live.html'],['المالية','coach-money.html']].filter(a=>a[0].includes(k)).map(a=>'<a href="'+a[1]+'">'+a[0]+'<small>صفحة</small></a>').join('');
+  box.innerHTML=h||'<div style="padding:10px 13px;font-weight:800;font-size:13px;color:var(--mut)">مفيش نتيجة</div>';box.style.display=''} ,180)});
+ box.addEventListener('click',e=>{const a=e.target.closest('[data-p]');if(a){e.preventDefault();select(a.dataset.p);box.style.display='';q.value=''}});
+ document.addEventListener('click',ev=>{if(!ev.target.closest('.cch-search'))box.style.display='none'});
+ const f8=iso(new Date(Date.now()-56*DAY));
+ const [p,c,n,ph,b]=await Promise.all([
+  sb.from('profiles').select('id,full_name,role').eq('role','trainee'),
+  sb.from('checkins').select('user_id,week_date,adherence').gte('week_date',f8).limit(2000),
+  sb.from('coach_notes').select('client_id,note').like('note','PAY|%').limit(2000),
+  sb.from('client_phases').select('*'),
+  sb.from('booking_requests').select('id').eq('status','pending')]);
+ P=(p.data||[]);C=c.data||[];
+ PAY=(n.data||[]).map(r=>{const m=/^PAY\|([0-9.]+)\|(\d{4}-\d{2}-\d{2})\|(\d+)\|?(.*)$/.exec(String(r.note||''));return m?{amt:+m[1],date:m[2],months:+m[3],name:m[4]||'',cid:r.client_id}:null}).filter(Boolean);
+ (ph.data||[]).forEach(r=>PH[r.client_id]=r);bk=(b.data||[]).length;
+ const wk0=iso(new Date(Date.now()-7*DAY)),seen=new Set(C.filter(r=>r.week_date>=wk0).map(r=>r.user_id));
+ late=P.filter(x=>!seen.has(x.id));
+ const bkeys=late.map(x=>'l'+x.id).concat(bk?['b'+bk]:[]);let sn=[];try{sn=JSON.parse(localStorage.getItem('cchBellSeen')||'[]')}catch(e){}
+ const un=bkeys.filter(k=>!sn.includes(k)).length;
+ if(un){$('bdg').textContent=ar(un);$('bdg').style.display='grid'}
+ renderMoney();renderChart();
+ if(!P.length){$('players').innerHTML='<div class="u-empty">مفيش متدربين لسه. اضغط «إضافة متدرب».</div>';renderTracker();renderSide();return}
+ await Promise.all(P.map(x=>loadTrainee(x.id)));
+ renderPlayers();renderChart();
+ await select(P[0].id);
+})();
+})();
+</script>
+
+<script src="side-widgets.js?v=3"></script>
+<script>try{SideWidgets(window.__sb||sb)}catch(e){}</script>
+</body></html>

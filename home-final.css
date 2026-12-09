@@ -1,0 +1,25 @@
+/* ===== final pass overrides (loaded after home.css) ===== */
+/* one continuous field colour behind every section, no dividers */
+html[data-pft] body:not(#x):not(#y),html[data-pft] body:not(#x):not(#y) .vhero,html[data-pft] body:not(#x):not(#y) main>section,html[data-pft] body:not(#x):not(#y) main section,html[data-pft] body:not(#x):not(#y) footer{
+  background-color:#1C2229!important;background-image:none!important}
+main>section,footer,main .vsec{border-top:0!important;border-bottom:0!important;box-shadow:none!important}
+/* no lime anywhere */
+html[data-pft] body:not(#x):not(#y) main svg [fill="#C8FF2E"],html[data-pft] body:not(#x):not(#y) main svg [fill="#c8ff2e"]{fill:#FF5A1F!important}
+html body main svg [stroke="#C8FF2E"],html body main svg [stroke="#c8ff2e"]{stroke:#FF5A1F!important}
+html[data-pft] body:not(#x):not(#y) main #how .steps .dood,html[data-pft] body:not(#x):not(#y) main #how .steps .sic{display:none!important}
+html[data-pft] body:not(#x):not(#y) main .plate,html[data-pft] body:not(#x):not(#y) main .sh .plate{
+  background-color:rgba(255,90,31,.16)!important;background-image:none!important;
+  border-color:rgba(255,90,31,.35)!important;box-shadow:none!important}
+/* 12px radius on controls and cards */
+html body main .vbtn,html body main button,html body main input,html body main select,
+html body main textarea,html body main .vc-chip,html body main .plan a,html body main .plan button,
+html body main #calc .vc-card,html body main #plans .plan,html body main #faq .qa{border-radius:12px!important}
+/* footer: light grey links, no coloured boxes */
+html body footer a,html body footer a:visited{color:#C9D0D7!important;-webkit-text-fill-color:#C9D0D7!important;
+  background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;
+  padding:0!important;border-radius:0!important}
+html body footer a:hover{color:#FF5A1F!important;-webkit-text-fill-color:#FF5A1F!important}
+
+html[data-pft] body:not(#x):not(#y) main{background-color:#1C2229!important;background-image:none!important}
+
+html body main #how .step>*:not(b):not(h3):not(p){display:none!important}
