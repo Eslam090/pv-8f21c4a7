@@ -21,7 +21,7 @@
   /* controls */
   html body button,html body .btn,html body input,html body select,html body textarea{
     min-height:48px!important;border-radius:12px!important;box-sizing:border-box!important}
-  html body main button,html body main .btn,html body form button{width:100%!important}
+  html body main button:not(.cch-ib):not(.ib),html body main .btn,html body form button{width:100%!important}
   html body input[type=checkbox],html body input[type=radio]{width:22px!important;min-width:22px!important;height:22px!important;min-height:22px!important}
   /* headings */
   html body h1,html body h2,html body h3{color:#fff!important;font-weight:800!important;
