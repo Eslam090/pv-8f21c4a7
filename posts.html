@@ -38,6 +38,7 @@ a{color:inherit}
 .legend span{font-size:12.5px;font-weight:800;border:2px solid #2E363F;background:#212426;padding:3px 10px;box-shadow:2px 2px 0 rgba(0,0,0,.55)}
 .wk{margin:26px 0 0}
 .wk-h{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.wk-h b.tdy{background:#D3341F;color:#fff}
 .wk-h b{background:#2E363F;color:#E9EDF1;font-weight:900;font-size:15px;padding:5px 14px}
 .wk-h i{font-style:normal;font-weight:800;font-size:13px;color:#9AA5B1;direction:ltr}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -136,7 +137,7 @@ var EN=false;try{EN=localStorage.getItem('lang')==='en'}catch(e){}
 function L(a,e){return (EN&&e)?e:a}
 function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
 function N(n){return EN?String(n):ar(n)}
-function count(){var all=document.querySelectorAll('.card'),n=0;all.forEach(function(c){if(ticks[c.dataset.id])n++});document.getElementById('cnt').textContent=EN?(n+' / '+all.length):(ar(n)+' من '+ar(all.length))}
+function count(){var all=[].slice.call(document.querySelectorAll('.card')).filter(function(c){return !c.classList.contains('dup')}),n=0;all.forEach(function(c){if(ticks[c.dataset.id])n++});document.getElementById('cnt').textContent=EN?(n+' / '+all.length):(ar(n)+' من '+ar(all.length))}
 function esc(s){return String(s||'').replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 var IM={};
 function imgs(p,uid){var a=p.images||[];if(!a.length)return '<div class="imn">'+L('لسه مفيش تصميم','No design yet')+'</div>';IM[uid]=a;
@@ -148,21 +149,32 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 fetch('posts-dec.json?v=29',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
   var total=0,html='';
   document.getElementById('lbl').textContent=d.label||'';
+  function cardHTML(p,uid,dom,cls){
+    return '<article class="card'+(cls||'')+'" data-id="'+esc(uid)+'"><span class="stamp">'+L('موافق للنشر','Approved')+'</span>'+
+      '<div class="hd"><span class="day">'+esc(p.weekday)+'</span><span class="dt">'+esc(p.date)+'</span><span class="plat">'+esc(p.platform)+'</span></div>'+
+      '<div class="meta">'+esc(p.time)+' · '+esc(p.format)+'</div>'+
+      '<h3>'+esc(p.hook)+'</h3>'+imgs(p,uid)+
+      '<div class="cap" id="cap-'+esc(dom)+'">'+esc(p.caption)+'</div>'+
+      '<button class="more" data-for="'+esc(dom)+'">'+L('اقرأ الكابشن كامل','Read full caption')+'</button>'+
+      '<div class="bar"><button class="cp" data-copy="'+esc(uid)+'">'+L('انسخ الكابشن','Copy caption')+'</button>'+
+      '<label class="ap"><input type="checkbox" data-tick="'+esc(uid)+'">'+L('موافق للنشر','Approve to publish')+'</label></div></article>';
+  }
   d.weeks.forEach(function(w){
     html+='<section class="wk"><div class="wk-h"><b>'+esc(w.label)+'</b><i>'+esc(w.from)+' → '+esc(w.to)+'</i></div><div class="grid">';
     w.posts.forEach(function(p){
       total++;var uid='w'+w.week+'-'+p.id;
-      html+='<article class="card" data-id="'+esc(uid)+'"><span class="stamp">'+L('موافق للنشر','Approved')+'</span>'+
-        '<div class="hd"><span class="day">'+esc(p.weekday)+'</span><span class="dt">'+esc(p.date)+'</span><span class="plat">'+esc(p.platform)+'</span></div>'+
-        '<div class="meta">'+esc(p.time)+' · '+esc(p.format)+'</div>'+
-        '<h3>'+esc(p.hook)+'</h3>'+imgs(p,uid)+
-        '<div class="cap" id="cap-'+esc(uid)+'">'+esc(p.caption)+'</div>'+
-        '<button class="more" data-for="'+esc(uid)+'">'+L('اقرأ الكابشن كامل','Read full caption')+'</button>'+
-        '<div class="bar"><button class="cp" data-copy="'+esc(uid)+'">'+L('انسخ الكابشن','Copy caption')+'</button>'+
-        '<label class="ap"><input type="checkbox" data-tick="'+esc(uid)+'">'+L('موافق للنشر','Approve to publish')+'</label></div></article>';
+      html+=cardHTML(p,uid,uid,'');
     });
     html+='</div></section>';
   });
+  var tISO='';try{tISO=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(e){tISO=new Date().toISOString().slice(0,10)}
+  var tPosts=[];d.weeks.forEach(function(w){w.posts.forEach(function(p){if(p.date===tISO)tPosts.push({p:p,uid:'w'+w.week+'-'+p.id})})});
+  if(tPosts.length){
+    var th='<section class="wk today"><div class="wk-h"><b class="tdy">'+L('النهاردة','Today')+'</b><i>'+esc(tPosts[0].p.weekday)+' · '+esc(tPosts[0].p.time)+'</i></div><div class="grid">';
+    tPosts.forEach(function(t){th+=cardHTML(t.p,t.uid,t.uid+'-t',' dup')});
+    th+='</div></section>';
+    html=th+html;
+  }
   document.getElementById('body').innerHTML=html;
   document.getElementById('ftl').textContent=EN?((d.labelEn||d.label||'')+' · '+total+' posts'):((d.label||'')+' · '+ar(total)+' بوست');
   document.querySelectorAll('[data-tick]').forEach(function(cb){
@@ -171,6 +183,7 @@ fetch('posts-dec.json?v=29',{cache:'no-store'}).then(function(r){return r.json()
     cb.addEventListener('change',function(){
       if(cb.checked){ticks[id]=1;cb.closest('.card').classList.add('done')}else{delete ticks[id];cb.closest('.card').classList.remove('done')}
       save();count();
+      document.querySelectorAll('[data-tick="'+id+'"]').forEach(function(o){o.checked=cb.checked;var c=o.closest('.card');if(c)c.classList.toggle('done',cb.checked)});
     });
   });
   document.querySelectorAll('.more').forEach(function(b){
