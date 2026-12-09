@@ -85,7 +85,12 @@ function render(){setTimeout(tDraw,0);const L=(exs.find(e=>e.section===sec)||{})
   return `<div class="c ex-card"><div class="exh">${exImgs(e)}<div class="exi2"><h3>${esc(e.name)}</h3>${exSum(e)}</div></div>${rowsAll}${e.note&&e.note.replace(/negative\s*\|?\s*/i,'')?`<div class="warn"><b>ملاحظة الكوتش</b><br>${esc(e.note.replace(/negative\s*\|?\s*/i,''))}</div>`:draftNote(e)}${own?'':`<div class="cn-ed"><b>اكتب ملاحظة الكوتش للتمرين ده</b><textarea data-cn="${e.id}" rows="2" maxlength="500" placeholder="ملاحظتك للمتدرب على التمرين ده">${esc((e.note||'').replace(/negative\s*\|?\s*/i,''))}</textarea><button type="button" data-cns="${e.id}">حفظ الملاحظة</button></div>`}<div class="exa"><button type="button" class="ghost" data-ch="${e.id}">رسم التقدّم</button></div><div id="ch${e.id}"></div></div>`}).join('');
  prog();
  const by={};logs.filter(l=>l.done).forEach(l=>by[l.log_date]=(by[l.log_date]||0)+(+l.weight||0)*(+l.reps||0));
- $('tot').innerHTML=chart(Object.keys(by).sort().map(k=>({d:k,v:by[k]})))}
+ $('tot').innerHTML=chart(Object.keys(by).sort().map(k=>({d:k,v:by[k]})));loadAssets()}
+const loadedAssets=new Set();
+function loadAssets(){const need=new Set();exs.filter(e=>e.section===sec).forEach(e=>[e.image_start,e.image_end].forEach(q=>{if(q&&window.EXIDX&&window.EXIDX[q])[].concat(window.EXIDX[q]).forEach(i=>need.add(i))}));
+ const miss=[...need].filter(i=>!loadedAssets.has(i));if(!miss.length)return;
+ miss.forEach(i=>loadedAssets.add(i));
+ Promise.all(miss.map(i=>new Promise(r=>{const sc=document.createElement('script');sc.src='exassets'+i+'.js?v=2';sc.onload=sc.onerror=r;document.head.appendChild(sc)}))).then(()=>render())}
 function exChart(id){const by={};logs.filter(l=>l.exercise_id===id&&l.done&&l.weight!=null).forEach(l=>by[l.log_date]=Math.max(by[l.log_date]||0,+l.weight));
  $('ch'+id).innerHTML='<div class="tg">أعلى وزن في اليوم (كجم)</div>'+chart(Object.keys(by).sort().map(k=>({d:k,v:by[k]})))}
 async function save(inp){const e=inp.dataset.e,n=+inp.dataset.n,d=$('dt').value,box=inp.closest('.sr');
@@ -119,8 +124,5 @@ document.addEventListener('click',e=>{const t=e.target;if(t.dataset.neg){say('ن
  if(!exs.length){$('app').innerHTML='<div class="c em">مفيش تمارين متسجّلة على خطتك لسه. أول ما الكوتش يضيفها هتظهر هنا.</div>';return}
  logs=logR.data||[];
  $('dt').value=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);$('dt').onchange=render;
- sec=exs[0]&&exs[0].section;render();
- (function(){const need=new Set();exs.filter(e=>e.section===sec).forEach(e=>[e.image_start,e.image_end].forEach(q=>{if(q&&window.EXIDX&&window.EXIDX[q])[].concat(window.EXIDX[q]).forEach(i=>need.add(i))}));
-  if(!need.size)return;
-  Promise.all([...need].map(i=>new Promise(r=>{const sc=document.createElement('script');sc.src='exassets'+i+'.js?v=1';sc.onload=sc.onerror=r;document.head.appendChild(sc)}))).then(()=>render())})()})();
+ sec=exs[0]&&exs[0].section;render()})();
 })();
