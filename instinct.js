@@ -188,10 +188,10 @@
       var hasDet = r.reply || !!r.note;
       var btn = hasDet ? '<button class="askb" type="button" data-k="' + esc(r.key) + '">' + (r.reply ? 'رد' : 'تفاصيل') + '</button>' : '';
       var row = '<tr data-k="' + esc(r.key) + '"' + (cls.length ? ' class="' + cls.join(' ') + '"' : '') + '>' +
-        '<td><div class="tt">' + ck + q + esc(r.title) + '</div></td>' +
-        '<td><div class="tw2">' + esc(r.own[0]) + '<small>' + esc(r.own[1]) + '</small></div></td>' +
-        '<td><div class="tm">' + esc(r.eta) + (r.adj || '') + '</div></td>' +
-        '<td><span class="st ' + r.st[1] + '">' + esc(r.st[0]) + '</span>' + btn + '</td></tr>';
+        '<td data-l=""><div class="tt">' + ck + q + esc(r.title) + '</div></td>' +
+        '<td data-l="المسؤول"><div class="tw2">' + esc(r.own[0]) + '<small>' + esc(r.own[1]) + '</small></div></td>' +
+        '<td data-l="التوقيت المتوقع"><div class="tm">' + esc(r.eta) + (r.adj || '') + '</div></td>' +
+        '<td data-l="الحالة"><span class="st ' + r.st[1] + '">' + esc(r.st[0]) + '</span>' + btn + '</td></tr>';
       if (r.reply) {
         row += '<tr class="det" data-d="' + esc(r.key) + '"' + (OPENASK[r.key] ? '' : ' hidden') + '><td colspan="4">' +
           '<div class="detb">' +
