@@ -106,7 +106,7 @@ button{font-family:inherit}
 .cch-nav .cch-add{background:#0f172a;color:#F2F5F8;border:0;border-radius:10px;padding:12px 14px;font:inherit;font-size:13.5px;font-weight:900;cursor:pointer;width:100%}
 .cch-nav .cch-add:hover{background:#1c2740}
 [data-theme="dark"] .cch-nav .cch-add{background:#262C33;color:#E9EDF1}
-.cch-nav .cch-out{width:100%;background:none;border:1px solid var(--line,#2E363F);color:var(--mut,#9AA5B1);border-radius:10px;padding:9px 12px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+.cch-nav .cch-out{min-height:48px;width:100%;background:none;border:1px solid var(--line,#2E363F);color:var(--mut,#9AA5B1);border-radius:10px;padding:9px 12px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
 .cch-nav .cch-out:hover{border-color:#f59e0b;color:#FF9A5C}
 .cch-nav .cch-out:disabled{opacity:.6;cursor:default}
 [data-theme="dark"] .cch-nav .cch-out{border-color:#2E363F;color:#9AA5B1}
