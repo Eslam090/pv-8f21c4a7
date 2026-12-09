@@ -24,7 +24,6 @@ const toast=t=>{let e=document.querySelector('.ts');if(e)e.remove();e=document.c
 window.tvTop=function(sb){
  const sh=$('bShr');if(sh)sh.onclick=async()=>{const u='https://dr-eslam.de5.net/',t='د. إسلام راشد: تدريب أونلاين';try{if(navigator.share){await navigator.share({title:t,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(u);toast('اتنسخ لينك الموقع')}catch(e){tvSheet('مشاركة','<a class="li" href="https://wa.me/?text='+encodeURIComponent(t+' '+u)+'" target="_blank" rel="noopener">إرسال على واتساب</a>')}};
- const st=$('bSet');if(st)st.onclick=()=>{const d=document.documentElement,k=d.getAttribute('data-theme')==='dark';if(k)d.removeAttribute('data-theme');else d.setAttribute('data-theme','dark');try{localStorage.setItem('tvtheme',k?'light':'dark')}catch(e){}};
  const q=$('q'),box=$('sres');if(q&&box){let t;const PAGES=[['الرئيسية','account.html'],['التمارين','plan.html'],['التغذية','diet.html'],['التقدم','progress.html'],['تسجيل قياس','track.html']];
   q.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(async()=>{const k=q.value.trim();if(!k){box.classList.add('hide');return}
    let h=PAGES.filter(a=>a[0].includes(k)).map(a=>'<a href="'+a[1]+'">'+a[0]+'<small>صفحة</small></a>').join('');

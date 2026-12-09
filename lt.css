@@ -1,0 +1,140 @@
+/* lt.css — الوضع الفاتح لصفحات المتدرب. كل القواعد هنا محصورة في html[data-theme="light"]
+   عشان الوضع الدارك يفضل زي ما هو بالحرف. بيتحمّل بعد app.css و ui3.css و dk.css.
+   خلفية فاتحة · كروت بيضا · حواف 12–16 · نص غامق · accent #FF5A1F · من غير أخضر */
+
+html[data-theme="light"]{
+  /* توكنز app.css / ui3.css */
+  --bg:#F4F6F9;--card:#FFFFFF;--ink:#14191F;--ink2:#1B222B;--mut:#5B6673;--line:#E2E7EE;
+  --chip:#EEF2F7;--fi:#F6F8FB;--gn:#FF5A1F;--gnink:#B23B08;
+  --sh:0 1px 2px rgba(16,24,40,.05),0 10px 26px -18px rgba(16,24,40,.28);
+  --sh2:0 2px 6px rgba(16,24,40,.06),0 18px 40px -24px rgba(16,24,40,.30);
+  /* توكنز dk.css */
+  --dk-bg:#F4F6F9;--dk-card:#FFFFFF;--dk-card2:#F7F9FB;--dk-line:#E2E7EE;--dk-ink:#14191F;--dk-mut:#5B6673;
+  color-scheme:light;
+}
+html[data-theme="light"]{background:#F4F6F9;color-scheme:light}
+html[data-theme="light"] body{background-color:var(--bg);color:var(--ink)}
+html[data-theme="light"] ::selection{background:rgba(255,90,31,.22);color:#14191F}
+html[data-theme="light"] *{scrollbar-color:#C6CEDA #F4F6F9}
+
+/* ===== حقول الإدخال (dk.css بيفرضها دارك بـ!important) ===== */
+html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{
+  background:#FFFFFF!important;color:#14191F!important;border-color:#DDE3EA!important}
+html[data-theme="light"] input::placeholder,html[data-theme="light"] textarea::placeholder{color:#6B7684!important}
+html[data-theme="light"] select option{background:#FFFFFF;color:#14191F}
+html[data-theme="light"] input[type=checkbox],html[data-theme="light"] input[type=radio]{accent-color:#FF5A1F}
+
+/* ===== الشل: سايدبار + بار سفلي + توب بار ===== */
+html[data-theme="light"] .sd a,html[data-theme="light"] .sd button{color:#5B6673}
+html[data-theme="light"] .sd a:hover,html[data-theme="light"] .sd button:hover{background:rgba(255,90,31,.08)}
+html[data-theme="light"] .sd a.on,html[data-theme="light"] .sd a.on:hover,
+html[data-theme="light"] .sd .on,html[data-theme="light"] .sd .on:hover{background:#FFE9DE;color:#B23B08}
+html[data-theme="light"] .sd a.on svg{stroke:#B23B08}
+html[data-theme="light"] .sd .me .av{background:var(--chip);color:var(--ink)}
+html[data-theme="light"] .bn{background:#FFFFFF;box-shadow:0 -8px 24px -18px rgba(16,24,40,.35)}
+html[data-theme="light"] .bn a,html[data-theme="light"] .bn button{color:#5B6673}
+html[data-theme="light"] .bn .on,html[data-theme="light"] .bn a.on{background:#FFE9DE;color:#B23B08}
+html[data-theme="light"] .bn .on svg{stroke:#B23B08}
+html[data-theme="light"] .av{background:var(--chip);color:var(--ink)}
+html[data-theme="light"] .bub{background:#FFFFFF;color:var(--ink);box-shadow:var(--sh)}
+html[data-theme="light"] .ib{background:#FFFFFF;box-shadow:0 1px 2px rgba(16,24,40,.06),0 6px 16px -12px rgba(16,24,40,.35)}
+html[data-theme="light"] .srch input{background-color:#FFFFFF}
+
+/* ===== الكروت والشرائح ===== */
+html[data-theme="light"] .chip{background:var(--chip);color:var(--ink)}
+html[data-theme="light"] .c-wc{color:#fff}
+html[data-theme="light"] .wkc{background:#FFFFFF;box-shadow:var(--sh)}
+
+/* ===== الشيتات واللستات ===== */
+html[data-theme="light"] .sh>div{background:#FFFFFF;color:var(--ink)}
+html[data-theme="light"] .sh .li{background:#F6F8FB;color:var(--ink)}
+html[data-theme="light"] .sh .li:hover{background:#EEF2F7}
+html[data-theme="light"] .sh .x{background:#EEF1F5;color:#14191F}
+html[data-theme="light"] .sres{background:#FFFFFF;box-shadow:0 10px 30px rgba(16,24,40,.14)}
+html[data-theme="light"] .sres a:hover,html[data-theme="light"] .sres a:focus{background:var(--chip)}
+
+/* ===== التمارين: صور توضيحية على خلفية بيضا ===== */
+html[data-theme="light"] .pl .exi img,html[data-theme="light"] .pl .exm{background:#FFFFFF;border-color:var(--line)}
+html[data-theme="light"] .pl .mac .mc{color:var(--ink)}
+html[data-theme="light"] .pl .mac .mc .mi{background:#FFFFFF}
+
+/* ===== أشرطة التقدم ===== */
+html[data-theme="light"] .pl .bar{background:rgba(20,25,31,.10)}
+html[data-theme="light"] .pl .mt{color:#2A1A10}
+html[data-theme="light"] .pl .mt b,html[data-theme="light"] .pl .mt .mv{color:#14191F}
+html[data-theme="light"] .pl .mt .mb{background:rgba(20,25,31,.12)}
+html[data-theme="light"] .pl .ibar{background:#E4E9F0}
+
+/* ===== كوب المياه + خانات القياس ===== */
+html[data-theme="light"] .wglass{border-color:var(--line);background:#FFFFFF}
+html[data-theme="light"] .wgp{color:#14191F;text-shadow:0 0 6px rgba(255,255,255,.7)}
+html[data-theme="light"] .pl .co{background:#F6F8FB;color:var(--ink)}
+html[data-theme="light"] .pl .co.on{border-color:#FF5A1F;background:#FFF3ED}
+html[data-theme="light"] .pl .drop{background:#F6F8FB;border-color:#D8DEE7}
+html[data-theme="light"] .pl .drop svg{stroke:#7A8595}
+html[data-theme="light"] .pl .qin input{background:#FFFFFF;color:var(--ink)}
+html[data-theme="light"] .pl .chp{background:#FFF1EA;color:#B23B08}
+html[data-theme="light"] .pl .dft{background:#FBEFD6;color:#8A4A12}
+
+/* ===== شرائح الأكسنت (برتقالي على خلفية فاتحة = نص برتقالي غامق) ===== */
+html[data-theme="light"] .pl .phs,html[data-theme="light"] .rw .t,
+html[data-theme="light"] .pl .df.gd,html[data-theme="light"] .pl .df.bd,
+html[data-theme="light"] .pl .tag.rd,html[data-theme="light"] .pl .tag.gn,
+html[data-theme="light"] .tchs,html[data-theme="light"] .pl .est{color:#B23B08}
+html[data-theme="light"] .pl .er,html[data-theme="light"] .pl .ok{color:#B23B08}
+html[data-theme="light"] body.t4 .wc #wd,html[data-theme="light"] body.t4 #hm .atg{background:rgba(255,90,31,.14);color:#B23B08}
+html[data-theme="light"] .pl .warn{background:#FFF3EA;color:#7A3B06}
+html[data-theme="light"] .pl .c.kx{background:#FFF0E8;color:#7A3B06}
+html[data-theme="light"] .pl .c.ky{background:#EDF3FF;color:#10213F}
+html[data-theme="light"] .pl .rb.on{background:#FFE9DE;color:#B23B08}
+html[data-theme="light"] .pl .sr.d input{background:#FFF0E8!important}
+
+/* ===== الشيك بوكس ===== */
+html[data-theme="light"] .ck{border-color:#C9D1DB}
+
+/* ===== محادثة الكوتش ===== */
+html[data-theme="light"] #tchp{background:#FFFFFF;box-shadow:0 18px 50px rgba(16,24,40,.18)}
+html[data-theme="light"] #tchd{color:#fff}
+
+/* ===== الشارتات: خطوط الشبكة والمحاور على خلفية بيضا ===== */
+html[data-theme="light"] [stroke="#E3E7EE"]{stroke:#DFE5EC}
+html[data-theme="light"] [stroke="#C3CAD6"]{stroke:#9AA5B1}
+html[data-theme="light"] [stroke="#E9EDF3"]{stroke:#DFE5EC}
+html[data-theme="light"] [fill="#E9EDF3"]{fill:#DFE5EC}
+html[data-theme="light"] [stroke="#6B7383"]{stroke:#5B6673}
+html[data-theme="light"] [fill="#6B7383"]{fill:#5B6673}
+html[data-theme="light"] [stroke="#9AA5B1"]{stroke:#7A8595}
+
+/* ===== سبارك الوزن في كارت الحساب: خط أبيض في الدارك -> برتقالي في الفاتح ===== */
+html[data-theme="light"] #ws path[stroke="#fff"],html[data-theme="light"] #ws path[stroke="#FFFFFF"]{stroke:#FF5A1F}
+html[data-theme="light"] #ws path[fill="#fff"],html[data-theme="light"] #ws path[fill="#FFFFFF"]{fill:rgba(255,90,31,.13)}
+html[data-theme="light"] #ws circle[fill="#fff"],html[data-theme="light"] #ws circle[fill="#FFFFFF"]{fill:#FF5A1F}
+html[data-theme="light"] .wc svg [stroke="#fff"]{stroke:#FF5A1F}
+html[data-theme="light"] .wc svg [fill="#fff"]{fill:rgba(255,90,31,.13)}
+
+/* ===== صفحة متابعة الأسبوع (checkin.html) ستايلها جوّه الصفحة ===== */
+html[data-theme="light"] .ckp .card{background:#FFFFFF;border-color:var(--line)}
+html[data-theme="light"] .ckp .sub{color:#5B6673}
+html[data-theme="light"] .ckp .grp{border-top-color:#E7EBF1}
+html[data-theme="light"] .ckp .fld label{color:#39424E}
+html[data-theme="light"] .ckp .fld input,html[data-theme="light"] .ckp .fld select,html[data-theme="light"] .ckp .fld textarea{
+  background:#FFFFFF!important;color:#14191F!important;border-color:#DDE3EA!important}
+html[data-theme="light"] .ckp .seg span{background:#F4F7FA;border-color:#DDE3EA;color:#3C4652}
+html[data-theme="light"] .ckp .seg input:checked+span{background:#FFE9DE;border-color:#FF5A1F;color:#B23B08}
+html[data-theme="light"] .ckp .hist li{background:#F6F8FB;border-color:var(--line);color:#4A5560}
+html[data-theme="light"] .ckp .hist li b{color:#14191F}
+html[data-theme="light"] .ckp .note{color:#5B6673}
+html[data-theme="light"] .ckp .sl b{color:#B23B08}
+html[data-theme="light"] .ckp .pill{background:#FFF0E8;color:#B23B08;border-color:#FFC7AE}
+html[data-theme="light"] .ckp .fld.bad input{border-color:#D9503F}
+html[data-theme="light"] .ckp .back{color:#4A5560;border-color:var(--line);background:#FFFFFF}
+html[data-theme="light"] .ckp .msg.ok{background:#FFF1EA;border-color:#FFC7AE;color:#8A3708}
+html[data-theme="light"] .ckp .msg.bad{background:#FDECEA;border-color:#F3B9B3;color:#A32218}
+
+/* ===== زرار تبديل الثيم (شمس/قمر) ===== */
+.tb .ib.thm{width:48px;height:48px;min-width:48px}
+.thm .i-moon{display:none}
+html[data-theme="light"] .thm .i-sun{display:none}
+html[data-theme="light"] .thm .i-moon{display:block}
+.ckp .top .thm{display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:48px;border-radius:12px;padding:0}
+.ckp .top .thm svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
