@@ -382,6 +382,7 @@ function addTraineeChat(){
  function clearFoot(){foot.innerHTML=''}
  function btn(label,cls,fn){const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;b.onclick=fn;foot.appendChild(b);return b}
  function ask(){
+  if(i>=STEPS.length){summary();return}
   const s=STEPS[i];clearFoot();
   if(i===0){
    const b=bot('أهلاً 👋 هسألك على بيانات المتدرب واحدة واحدة، وفي الآخر أعمله الحساب.<span class="hint">لو تحب هو يعمل حسابه بنفسه: <a href="#" id="acs-inv">ابعتله لينك التسجيل</a></span>');
