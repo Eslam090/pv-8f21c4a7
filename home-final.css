@@ -108,3 +108,24 @@ html[data-pft] body:not(#x):not(#y) main #ba-root .ba-fig img{width:100%!importa
   html[data-pft] body:not(#x):not(#y) main #ba-root .ba-b-fig{order:2!important}
   html[data-pft] body:not(#x):not(#y) main #ba-root .ba-a-fig{order:1!important}
 }
+
+/* ===== pricing cards per reference ===== */
+html body main #plans .dpill{display:inline-flex!important;align-items:center!important;margin-top:10px!important;
+  background:rgba(255,90,31,.12)!important;color:#FF5A1F!important;-webkit-text-fill-color:#FF5A1F!important;
+  border:1px solid rgba(255,90,31,.35)!important;border-radius:999px!important;padding:6px 14px!important;
+  font-size:13px!important;font-weight:800!important}
+html body main #plans .plans{margin-top:34px!important}
+html body main #plans .plan{position:relative!important;display:flex!important;flex-direction:column!important;gap:14px!important}
+html body main #plans .plan ul{order:1!important;margin:0!important;padding:0!important}
+html body main #plans .plan .price{order:2!important;margin-top:4px!important;flex-direction:column!important;
+  align-items:flex-start!important;gap:2px!important}
+html body main #plans .plan .pmeta{order:3!important;display:flex!important;flex-wrap:wrap!important;gap:6px 14px!important;
+  font-size:13.5px!important;color:#AEB6BE!important;font-weight:600!important}
+html body main #plans .plan .pmeta .save{color:#FF5A1F!important;-webkit-text-fill-color:#FF5A1F!important;font-weight:800!important}
+html body main #plans .plan .btn{order:4!important;margin-top:auto!important}
+html body main #plans .plan .ptag{position:absolute!important;top:-15px!important;left:50%!important;
+  transform:translateX(-50%)!important;display:inline-flex!important;align-items:center!important;gap:8px!important;
+  background:#1C2229!important;border:1px solid #FF5A1F!important;border-radius:999px!important;padding:5px 12px!important;
+  font-size:11px!important;font-weight:800!important;color:#fff!important;white-space:nowrap!important;z-index:3!important}
+html body main #plans .plan .ptag b{color:#fff!important;font-weight:800!important}
+html body main #plans .plan .ptag i{color:#FF5A1F!important;-webkit-text-fill-color:#FF5A1F!important;font-style:normal!important}
