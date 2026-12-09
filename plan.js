@@ -90,7 +90,7 @@ const loadedAssets=new Set();
 function loadAssets(){const need=new Set();exs.filter(e=>e.section===sec).forEach(e=>[e.image_start,e.image_end].forEach(q=>{if(q&&window.EXIDX&&window.EXIDX[q])[].concat(window.EXIDX[q]).forEach(i=>need.add(i))}));
  const miss=[...need].filter(i=>!loadedAssets.has(i));if(!miss.length)return;
  miss.forEach(i=>loadedAssets.add(i));
- Promise.all(miss.map(i=>new Promise(r=>{const sc=document.createElement('script');sc.src='exassets'+i+'.js?v=2';sc.onload=sc.onerror=r;document.head.appendChild(sc)}))).then(()=>render())}
+ Promise.all(miss.map(i=>new Promise(r=>{const sc=document.createElement('script');sc.src='exassets'+i+'.js?v=3';sc.onload=sc.onerror=r;document.head.appendChild(sc)}))).then(()=>render())}
 function exChart(id){const by={};logs.filter(l=>l.exercise_id===id&&l.done&&l.weight!=null).forEach(l=>by[l.log_date]=Math.max(by[l.log_date]||0,+l.weight));
  $('ch'+id).innerHTML='<div class="tg">أعلى وزن في اليوم (كجم)</div>'+chart(Object.keys(by).sort().map(k=>({d:k,v:by[k]})))}
 async function save(inp){const e=inp.dataset.e,n=+inp.dataset.n,d=$('dt').value,box=inp.closest('.sr');
