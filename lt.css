@@ -61,6 +61,7 @@ html[data-theme="light"] .pl .mac .mc .mi{background:#FFFFFF}
 /* ===== أشرطة التقدم ===== */
 html[data-theme="light"] .pl .bar{background:rgba(20,25,31,.10)}
 html[data-theme="light"] .pl .mt{color:#2A1A10}
+html[data-theme="light"] .pl .mt.pr{color:#8A3708}
 html[data-theme="light"] .pl .mt b,html[data-theme="light"] .pl .mt .mv{color:#14191F}
 html[data-theme="light"] .pl .mt .mb{background:rgba(20,25,31,.12)}
 html[data-theme="light"] .pl .ibar{background:#E4E9F0}
