@@ -672,13 +672,13 @@ html[data-pft] body:not(#x):not(#y) main #calc .calc-go span{color:#fff!importan
 html[data-pft] body:not(#x):not(#y) main #calc .vc-out{background:#20242A!important;border:1px solid rgba(255,255,255,.07)!important;
   border-radius:20px!important;padding:26px 24px 22px!important;box-shadow:0 24px 60px rgba(0,0,0,.35)!important}
 html[data-pft] body:not(#x):not(#y) main #calc .vc-out-t{color:#AEB6BE!important;-webkit-text-fill-color:#AEB6BE!important;
-  font:800 15px/1.4 'VKufi',Cairo,sans-serif;margin:0 0 6px;text-align:center}
+  font:800 15px/1.4 'Alexandria','Cairo',sans-serif;margin:0 0 6px;text-align:center}
 html[data-pft] body:not(#x):not(#y) main #calc .vc-ring{display:flex;justify-content:center;margin:0 0 6px}
 html[data-pft] body:not(#x):not(#y) main #calc .gauge{display:block!important;width:min(300px,78%)!important;height:auto!important}
 html[data-pft] body:not(#x):not(#y) main #calc #gt{font-family:var(--dk-head,'Cairo'),sans-serif;fill:#fff!important}
 html[data-pft] body:not(#x):not(#y) main #calc #gl{fill:#AEB6BE!important}
 html[data-pft] body:not(#x):not(#y) main #calc .vc-mac-t{color:#fff!important;-webkit-text-fill-color:#fff!important;
-  font:800 15px/1.4 'VKufi',Cairo,sans-serif;margin:10px 0 12px;text-align:center}
+  font:800 15px/1.4 'Alexandria','Cairo',sans-serif;margin:10px 0 12px;text-align:center}
 html[data-pft] body:not(#x):not(#y) main #calc .mac-g{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:12px}
 html[data-pft] body:not(#x):not(#y) main #calc .mg{position:relative!important;overflow:hidden;display:block!important;
   background:#282D33!important;border:1px solid rgba(255,255,255,.07)!important;border-radius:14px!important;

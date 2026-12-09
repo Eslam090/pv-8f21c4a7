@@ -1,9 +1,11 @@
+@font-face{font-family:'Alexandria';font-style:normal;font-weight:100 900;font-display:swap;src:url('fonts/alexandria-ar.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Alexandria';font-style:normal;font-weight:100 900;font-display:swap;src:url('fonts/alexandria-lt.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* one typography file for the whole site:fonts, sizes, weights, number colours */
 @font-face{font-family:'Lalezar';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/lalezar-ar.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:'Lalezar';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/lalezar-lt.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Cairo';font-weight:200 1000;font-style:normal;font-display:swap;src:url(fonts/cairo-ar.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:'Cairo';font-weight:200 1000;font-style:normal;font-display:swap;src:url(fonts/cairo-lt.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-:root{--fd:'Lalezar','Cairo',system-ui,sans-serif;--ft:'Cairo','Lalezar',system-ui,sans-serif;--n1:#17120D;--n2:#B3261E;--n3:#FFF4E0}
+:root{--fd:'Alexandria','Cairo',system-ui,sans-serif;--ft:'Alexandria','Cairo',system-ui,sans-serif;--n1:#17120D;--n2:#B3261E;--n3:#FFF4E0}
 html,body,button,input,select,textarea,.tv{font-family:var(--ft)!important;font-synthesis:none}
 body{font-weight:700}
 /* display face:titles, numbers, nav, buttons, chips (single weight, no faux bold) */

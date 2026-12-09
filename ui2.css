@@ -1,3 +1,5 @@
+@font-face{font-family:'Alexandria';font-style:normal;font-weight:100 900;font-display:swap;src:url('fonts/alexandria-ar.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Alexandria';font-style:normal;font-weight:100 900;font-display:swap;src:url('fonts/alexandria-lt.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* ui2.css — shared design system for the whole site (clean SaaS look).
    tokens + primitives only; page-specific layout lives in each page's own block. */
 @font-face{font-family:CairoX;src:url(fonts/cairo-ar.woff2) format('woff2');font-display:swap;font-weight:400 900}
@@ -7,7 +9,7 @@
   --rad:12px;--rad2:16px;
   --sh:0 1px 2px rgba(16,24,40,.04),0 10px 26px -16px rgba(16,24,40,.22);
   --sh2:0 2px 6px rgba(16,24,40,.05),0 18px 40px -22px rgba(16,24,40,.28);
-  --font:'CairoX',Cairo,system-ui,sans-serif;
+  --font:'Alexandria','CairoX',Cairo,system-ui,sans-serif;
 }
 [data-theme="dark"]{
   --bg:#1C2229;--card:#212426;--ink:#E9EDF1;--ink2:#E9EDF1;--mut:#98A2AE;--line:#2E363F;

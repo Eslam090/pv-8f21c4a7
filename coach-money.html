@@ -168,7 +168,7 @@ function render(){
  $('tx').innerHTML=rows.length?rows.map((r,i)=>{const p=P.find(x=>x.id===r.cid);
   return `<div class="tx"><span class="u-av">${esc((p?nm(p):r.name||'؟')[0]||'؟')}</span>
    <div class="tn"><b><bdi>${esc(p?nm(p):r.name||'—')}</bdi></b><small>${r.months?(r.months===1?'اشتراك شهر':(r.months===3?'اشتراك ٣ شهور':'اشتراك '+ar(r.months)+' شهور')):'دفعة'} · <bdi dir="ltr">${ar(r.date)}</bdi></small></div>
-   <div class="tv"><bdi dir="ltr">${money(r.amt)}</bdi> ج<small><button class="u-btn" data-rcp="${i}" type="button" style="padding:4px 9px;font-size:11.5px;margin-top:4px">إيصال</button></small></div></div>`}).join(''):'<div class="u-empty">لسه مفيش عمليات مسجلة. أول دفعة تسجلها هتظهر هنا.</div>';
+   <div class="tv"><bdi dir="ltr">${money(r.amt)}</bdi> ج<small><button class="u-btn" data-rcp="${i}" type="button" style="padding:12px 14px;font-size:12.5px;min-height:48px;min-width:64px;margin-top:4px">إيصال</button></small></div></div>`}).join(''):'<div class="u-empty">لسه مفيش عمليات مسجلة. أول دفعة تسجلها هتظهر هنا.</div>';
  $('tx').onclick=e=>{const b=e.target.closest('[data-rcp]');if(b)receipt(rows[+b.dataset.rcp])};
 }
 (async()=>{
