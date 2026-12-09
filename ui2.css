@@ -115,4 +115,5 @@ button{font-family:inherit}
 @media (max-width:768px){
   .cch-bn a,.cch-bn button,.cch-nav nav a,.cch-nav nav button{min-height:48px;display:flex;align-items:center;justify-content:center;padding:12px 8px}
   .cch-bn a,.cch-bn button{flex-direction:column;gap:4px;font-size:11.5px;line-height:1.2}
+  .cch-main button[data-logout],.cch-main .cch-out{min-height:48px}
 }
