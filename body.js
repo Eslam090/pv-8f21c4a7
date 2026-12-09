@@ -54,6 +54,5 @@ function bind(){
 (async()=>{const {data}=await sb.auth.getSession();if(!data.session){location.replace('account.html');return}
  me=data.session.user.id;
  ck=(await sb.from('checkins').select('*').eq('user_id',me).order('week_date',{ascending:true}).limit(300)).data||[];
- try{goal=((await sb.from('profiles').select('goal').eq('id',me).maybeSingle()).data||{}).goal||''}catch(e){}
  draw()})();
 })();

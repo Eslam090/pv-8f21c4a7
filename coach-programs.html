@@ -81,7 +81,6 @@ html.locked #lgate{display:grid}
    <h1 class="u-h">تعديل خطة التمرين</h1>
    <div class="u-sp"></div>
    <button class="u-btn" data-logout type="button">تسجيل خروج</button>
-   <button class="u-btn" id="bDark" type="button">وضع غامق</button>
   </div>
   <div class="c">
    <h2>المتدرب</h2>
@@ -127,8 +126,6 @@ html.locked #lgate{display:grid}
 <script>
 try{if(localStorage.getItem('cchTheme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}
 (function(){
- var bd=document.getElementById('bDark');
- if(bd)bd.onclick=function(){var d=document.documentElement.dataset.theme==='dark';document.documentElement.dataset.theme=d?'':'dark';try{localStorage.setItem('cchTheme',d?'light':'dark')}catch(e){}};
  var ba=document.getElementById('bAdd');if(ba)ba.onclick=function(){location.href='coach-home.html'};
  try{SideWidgets(window.__sb)}catch(e){}
 })();

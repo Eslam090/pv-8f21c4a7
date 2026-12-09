@@ -75,7 +75,6 @@ html.locked #lgate{display:grid}
    <h1 class="u-h">التحليلات</h1>
    <div class="u-sp"></div>
    <button class="u-btn" data-logout type="button">تسجيل خروج</button>
-   <button class="u-btn" id="bDark" type="button">وضع غامق</button>
   </div>
   <div class="an">
    <section class="c" id="card-chart">
@@ -118,8 +117,6 @@ html.locked #lgate{display:grid}
 <script>
 try{if(localStorage.getItem('cchTheme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}
 (function(){
- var bd=document.getElementById('bDark');
- if(bd)bd.onclick=function(){var d=document.documentElement.dataset.theme==='dark';document.documentElement.dataset.theme=d?'':'dark';try{localStorage.setItem('cchTheme',d?'light':'dark')}catch(e){}};
  try{SideWidgets(window.__sb)}catch(e){}
 })();
 </script>

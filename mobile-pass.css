@@ -1,13 +1,13 @@
 /* site-wide mobile pass (<=768px) - loaded last on each page */
 @media (max-width:768px){
-  html,html body{background:#1A1C1E!important;background-image:none!important;
+  html,html body{background:#1C2229!important;background-image:none!important;
     overflow-x:hidden!important;max-width:100%!important;width:100%!important}
   html body .wrap,html body main,html body section,html body .page,html body .container{
     width:auto!important;min-width:0!important;max-width:100%!important}
   html body table{display:block!important;width:100%!important;overflow-x:auto!important}
   html body img{max-width:100%!important;height:auto!important}
   html body main,html body section,html body .wrap,html body .container,html body .page,html body header,html body footer{
-    background-color:#1A1C1E!important;background-image:none!important;box-shadow:none!important}
+    background-color:#1C2229!important;background-image:none!important;box-shadow:none!important}
   html body main,html body .wrap,html body .container,html body .page,html body section{
     padding-left:16px!important;padding-right:16px!important}
   /* horizontal grids stack */

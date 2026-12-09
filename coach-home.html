@@ -95,7 +95,6 @@ html.locked #lgate{display:grid}
   <header class="cch-top">
    <div class="cch-search"><input id="q" type="search" placeholder="ابحث عن متدرب أو صفحة..." autocomplete="off"><div class="cch-sres" id="sres" style="display:none"></div></div>
    <button class="cch-ib" id="bBell" type="button" aria-label="التنبيهات"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21h4"/></svg><span class="cch-bd" id="bdg" style="display:none">٠</span></button>
-   <button class="cch-ib" id="bDark" type="button" aria-label="الوضع الغامق"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.2 8.2 0 1 0 10.5 10.5z"/></svg></button>
    <button class="cch-ib" data-logout type="button" aria-label="تسجيل خروج" title="تسجيل خروج"><svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h9"/></svg></button>
   </header>
   <div class="cch-grid">
@@ -343,7 +342,6 @@ function bellSheet(){
  document.documentElement.classList.remove('locked');
  $('app').style.display='';$('players').innerHTML='<div class="u-empty">بيحمّل بيانات المتدربين...</div>';$('meals').innerHTML='<div class="u-empty">بيحمّل...</div>';
  try{if(localStorage.getItem('cchTheme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}
- $('bDark').onclick=()=>{const d=document.documentElement.dataset.theme==='dark';document.documentElement.dataset.theme=d?'':'dark';try{localStorage.setItem('cchTheme',d?'light':'dark')}catch(e){}};
  $('bPay').onclick=paySheet;if($('nPay'))$('nPay').onclick=paySheet;$('bAdd').onclick=addSheet;$('bBell').onclick=bellSheet;
  $('bMore').onclick=()=>sheet('المزيد','<a class="u-li" href="live.html">المتابعة المباشرة</a><a class="u-li" href="coach-analytics.html">التحليلات</a><a class="u-li" href="coach-money.html">المالية</a><a class="u-li" href="#players-card">المتدربين</a><button class="u-li" id="lo" type="button">تسجيل خروج</button>');
  document.addEventListener('click',async e=>{if(e.target.id==='lo'){try{localStorage.removeItem('pvrole')}catch(_){}await sb.auth.signOut();location.href='account.html'}});

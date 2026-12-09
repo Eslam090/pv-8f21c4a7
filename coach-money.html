@@ -62,7 +62,6 @@ html.locked #lgate{display:grid}
    <span class="u-badge nu" id="monthTag">—</span>
    <div class="u-sp"></div>
    <button class="u-btn" data-logout type="button">تسجيل خروج</button>
-   <button class="u-btn" id="bDark" type="button">وضع غامق</button>
   </div>
   <div class="fin-kpi" id="kpi"></div>
   <div class="fin-grid">
@@ -178,7 +177,6 @@ function render(){
  if(!pr||pr.role!=='coach'){location.replace('account.html');return}
  $('app').style.display='';document.documentElement.classList.remove('locked');
  try{if(localStorage.getItem('cchTheme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}
- $('bDark').onclick=()=>{const d=document.documentElement.dataset.theme==='dark';document.documentElement.dataset.theme=d?'':'dark';try{localStorage.setItem('cchTheme',d?'light':'dark')}catch(e){}};
  const [p,n]=await Promise.all([
   sb.from('profiles').select('id,full_name,role').eq('role','trainee'),
   sb.from('coach_notes').select('client_id,note').like('note','PAY|%').limit(2000)]);
