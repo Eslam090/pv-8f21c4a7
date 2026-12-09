@@ -476,7 +476,7 @@ function bellSheet(){
  try{if(localStorage.getItem('cchTheme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}
  $('bPay').onclick=paySheet;if($('nPay'))$('nPay').onclick=paySheet;$('bAdd').onclick=addTraineeChat;$('bBell').onclick=bellSheet;
  if(location.hash==='#add')setTimeout(addTraineeChat,400);
- $('bMore').onclick=()=>sheet('المزيد','<a class="u-li" href="live.html">المتابعة المباشرة</a><a class="u-li" href="coach-analytics.html">التحليلات</a><a class="u-li" href="coach-money.html">المالية</a><a class="u-li" href="#players-card">المتدربين</a><button class="u-li" id="lo" type="button">تسجيل خروج</button>');
+ $('bMore').onclick=()=>{const sh=sheet('المزيد','<button class="u-li" id="mAdd" type="button"><b>إضافة متدرب</b><small>بالشات</small></button><a class="u-li" href="live.html">المتابعة المباشرة</a><a class="u-li" href="coach-analytics.html">التحليلات</a><a class="u-li" href="coach-money.html">المالية</a><a class="u-li" href="#players-card">المتدربين</a><button class="u-li" id="lo" type="button">تسجيل خروج</button>');const ma=sh.querySelector('#mAdd');if(ma)ma.onclick=()=>{sh.remove();addTraineeChat()}};
  document.addEventListener('click',async e=>{if(e.target.id==='lo'){try{localStorage.removeItem('pvrole')}catch(_){}await sb.auth.signOut();location.href='account.html'}});
  const q=$('q'),box=$('sres');let t;
  q.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{const k=q.value.trim();if(!k){box.style.display='none';return}
