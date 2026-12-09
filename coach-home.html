@@ -335,8 +335,8 @@ function renderMoney(){
  const pc=Math.min(100,Math.round(rv/TG*100)),left=Math.max(0,TG-rv);
  $('revLeft').textContent=rv?ar(pc)+'%':'';
  $('revFill').style.width=(rv?Math.max(2,pc):0)+'%';
- if(window.PV)PV();
  $('revSub').textContent=rev.length?'إيراد شهر '+new Date().toLocaleDateString('ar-EG-u-nu-latn',{month:'long'})+(left>0?' · المتبقي من الهدف '+ar(Math.round(left).toLocaleString('en'))+' ج':' · الهدف اتحقق'):'لسه مفيش مدفوعات مسجلة الشهر ده';
+ if(window.PV)PV();
 }
 function renderChart(){
  const wk={};C.forEach(r=>{if(r.adherence!=null&&r.adherence!==''){(wk[r.week_date]=wk[r.week_date]||[]).push(+r.adherence)}});
@@ -374,7 +374,8 @@ function phaseSheet(id){
   PH[id]=row;s.remove();renderPlayers();toast('اتحفظت المرحلة '+ar(sel))}}
 function paySheet(){
  const rows=PAY.slice().sort((a,b)=>a.date<b.date?1:-1).slice(0,40);
- sheet('المدفوعات',rows.length?rows.map(r=>{const p=P.find(x=>x.id===r.cid);return `<div class="u-li" style="cursor:default"><b><bdi>${esc(p?nm(p):r.name||'—')}</bdi></b><span><bdi dir="ltr">${ar(Math.round(r.amt))}</bdi> ج · <bdi dir="ltr">${ar(r.date)}</bdi>${r.months?' · '+ar(r.months)+' شهور':''}</span></div>`}).join(''):'<div class="u-empty">لسه مفيش مدفوعات مسجّلة.</div>');
+ const _ps=sheet('المدفوعات',rows.length?rows.map(r=>{const p=P.find(x=>x.id===r.cid);return `<div class="u-li" style="cursor:default"><b><bdi>${esc(p?nm(p):r.name||'—')}</bdi></b><span><bdi dir="ltr">${ar(Math.round(r.amt))}</bdi> ج · <bdi dir="ltr">${ar(r.date)}</bdi>${r.months?' · '+ar(r.months)+' شهور':''}</span></div>`}).join(''):'<div class="u-empty">لسه مفيش مدفوعات مسجّلة.</div>');
+ _ps.setAttribute('data-pv-scan','1');if(window.PV)PV();
 }
 function addInviteSheet(){
  const u='https://dr-eslam.de5.net/account.html',t='سجّل في برنامج د. إسلام راشد من هنا: ';
