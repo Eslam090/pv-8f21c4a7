@@ -85,3 +85,17 @@ html[data-theme="light"] #lgate a{background:#14191F;color:#FFFFFF}
   .pv-blur{filter:blur(7px)!important}
   body.pv-show .pv-blur{filter:none!important}
 }
+/* الموبايل: mobile-pass.css بيفرض الدارك على main/section والعناوين تحت 768px — بنرجّع الفاتح */
+@media(max-width:768px){
+  html[data-theme="light"],html[data-theme="light"] body{background:#F4F6F9!important;background-image:none!important}
+  html[data-theme="light"] body main,html[data-theme="light"] body section,html[data-theme="light"] body .wrap,
+  html[data-theme="light"] body .page,html[data-theme="light"] body .container,html[data-theme="light"] body header,
+  html[data-theme="light"] body footer{background-color:transparent!important;background-image:none!important;box-shadow:none!important}
+  html[data-theme="light"] body h1,html[data-theme="light"] body h2,html[data-theme="light"] body h3{color:#14191F!important}
+  html[data-theme="light"] body .card,html[data-theme="light"] body .box,html[data-theme="light"] body .plan,
+  html[data-theme="light"] body .panel,html[data-theme="light"] body .kpi>div{background-color:#FFFFFF!important}
+  html[data-theme="light"] body .u-card,html[data-theme="light"] body section.u-card{background-color:#FFFFFF!important}
+  html[data-theme="light"] .cch-nav,html[data-theme="light"] .cch-bn{background:#FFFFFF!important}
+  html[data-theme="light"] .cch-water{background-image:linear-gradient(160deg,#E9F7FC,#F7FDFF)!important;background-color:#F7FDFF!important}
+}
+html:not([data-theme="light"]) .cch-water{background-image:linear-gradient(160deg,#0c2833,#0a1a24)!important;background-color:#0c2833!important}
