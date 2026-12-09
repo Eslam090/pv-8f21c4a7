@@ -10,7 +10,7 @@ const MAIL = /[\w.+-]+@[\w-]+\.[\w.]+/g;      // إيميلات
 // أرقام إسلام نفسه لطرق الدفع (منشورة عن قصد في pf.js) — مش بيانات عميل
 const OWNER_NUMBERS = ['01094042817', '01013146020'];
 // عناوين مش إيميلات حقيقية
-const NOT_MAIL = /(wght@|@font|you@email\.com|example\.)/;
+const NOT_MAIL = /(wght@|@font|you@email\.com|name@email\.com|example\.)/;
 const FILES = readdirSync('.').filter(f =>
   (f.endsWith('.json') || f.endsWith('.js') || f.endsWith('.html')) &&
   !f.startsWith('status-guard') && !f.startsWith('exassets') && !f.startsWith('dimg'));
