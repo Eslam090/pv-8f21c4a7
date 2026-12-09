@@ -89,7 +89,7 @@ function render(){setTimeout(tDraw,0);const L=(exs.find(e=>e.section===sec)||{})
 const loadedAssets=new Set(),assetTries={};
 function loadAssets(){const need=new Set();exs.filter(e=>e.section===sec).forEach(e=>[e.image_start,e.image_end].forEach(q=>{if(q&&window.EXIDX&&window.EXIDX[q])[].concat(window.EXIDX[q]).forEach(i=>need.add(i))}));
  const miss=[...need].filter(i=>!loadedAssets.has(i)&&(assetTries[i]||0)<2);if(!miss.length)return;
- Promise.all(miss.map(i=>new Promise(r=>{assetTries[i]=(assetTries[i]||0)+1;const sc=document.createElement('script');sc.src='exassets'+i+'.js?v=3';sc.onload=()=>{loadedAssets.add(i);r()};sc.onerror=r;document.head.appendChild(sc)}))).then(()=>render())}
+ Promise.all(miss.map(i=>new Promise(r=>{assetTries[i]=(assetTries[i]||0)+1;const sc=document.createElement('script');sc.src='exassets'+i+'.js?v=4';sc.onload=()=>{loadedAssets.add(i);r()};sc.onerror=r;document.head.appendChild(sc)}))).then(()=>render())}
 function exChart(id){const by={};logs.filter(l=>l.exercise_id===id&&l.done&&l.weight!=null).forEach(l=>by[l.log_date]=Math.max(by[l.log_date]||0,+l.weight));
  $('ch'+id).innerHTML='<div class="tg">أعلى وزن في اليوم (كجم)</div>'+chart(Object.keys(by).sort().map(k=>({d:k,v:by[k]})))}
 async function save(inp){const e=inp.dataset.e,n=+inp.dataset.n,d=$('dt').value,box=inp.closest('.sr');
