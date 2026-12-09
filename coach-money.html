@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl" class="locked"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>صفحتي المالية | د. إسلام راشد</title><meta name="robots" content="noindex">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cairo-ar.woff2">
-<link rel="stylesheet" href="ui2.css?v=11"><link rel="stylesheet" href="dk.css?v=1">
+<link rel="stylesheet" href="ui2.css?v=12"><link rel="stylesheet" href="dk.css?v=1">
 <style>
 .fin{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
 [data-theme="dark"] .fin-main{padding:18px 22px 44px;min-width:0}
@@ -62,21 +62,22 @@ html.locked #lgate{display:grid}
    <h1 class="u-h" style="font-size:21px">لوحة التحكم المالية: د. إسلام راشد</h1>
    <span class="u-badge nu" id="monthTag">—</span>
    <div class="u-sp"></div>
+   <button class="pv-eye" type="button" data-pv-eye aria-label="إظهار المبالغ" title="إظهار المبالغ"></button>
    <button class="u-btn" data-logout type="button">تسجيل خروج</button>
   </div>
-  <div class="fin-kpi" id="kpi"></div>
+  <div class="fin-kpi" id="kpi" data-pv-scan></div>
   <div class="fin-grid">
    <section class="u-card">
     <div class="u-between" style="margin-bottom:4px"><h2 class="u-h" style="font-size:16px">تحليل التدفق المالي اللحظي</h2><span class="u-badge nu" id="flowTag">—</span></div>
     <p class="u-sub" style="margin-bottom:10px">الدخل المتراكم يوم بيوم خلال الشهر، مقارنة بهدفك الشهري.</p>
     <div id="flow"></div>
     <div class="u-h2" style="margin:18px 0 4px">التوقع المالي والنمو</div>
-    <div id="fore"></div>
+    <div id="fore" data-pv-scan></div>
    </section>
    <section class="u-card">
     <h2 class="u-h" style="font-size:16px;margin-bottom:4px">آخر العمليات المالية</h2>
     <p class="u-sub" style="margin-bottom:10px">كل عملية من سجل المدفوعات اللي أنت مسجله.</p>
-    <div id="tx"></div>
+    <div id="tx" data-pv-scan></div>
    </section>
   </div>
  </div>
@@ -91,6 +92,7 @@ html.locked #lgate{display:grid}
  <a href="coach-settings.html">الإعدادات</a>
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js?v=1"></script>
+<script src="privacy.js?v=1"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id),sb=(window.__sb=window.__sb||supabase.createClient(SB.url,SB.key));
@@ -171,6 +173,7 @@ function render(){
    <div class="tn"><b><bdi>${esc(p?nm(p):r.name||'—')}</bdi></b><small>${r.months?(r.months===1?'اشتراك شهر':(r.months===3?'اشتراك ٣ شهور':'اشتراك '+ar(r.months)+' شهور')):'دفعة'} · <bdi dir="ltr">${ar(r.date)}</bdi></small></div>
    <div class="tv"><bdi dir="ltr">${money(r.amt)}</bdi> ج<small><button class="u-btn" data-rcp="${i}" type="button" style="padding:12px 14px;font-size:12.5px;min-height:48px;min-width:64px;margin-top:4px">إيصال</button></small></div></div>`}).join(''):'<div class="u-empty">لسه مفيش عمليات مسجلة. أول دفعة تسجلها هتظهر هنا.</div>';
  $('tx').onclick=e=>{const b=e.target.closest('[data-rcp]');if(b)receipt(rows[+b.dataset.rcp])};
+ if(window.PV)PV();
 }
 (async()=>{
  const {data}=await sb.auth.getSession();if(!data.session){$('need').style.display='';return}

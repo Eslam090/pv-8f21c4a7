@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl" class="locked"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>لوحة الكوتش | د. إسلام راشد</title><meta name="robots" content="noindex">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cairo-ar.woff2">
-<link rel="stylesheet" href="ui2.css?v=11"><link rel="stylesheet" href="dk.css?v=1">
+<link rel="stylesheet" href="ui2.css?v=12"><link rel="stylesheet" href="dk.css?v=1">
 <style>
 .cch{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
 [data-theme="dark"] .cch-add{background:#262C33;color:#E9EDF1}
@@ -163,10 +163,10 @@ html.locked #lgate{display:grid}
      <p class="u-sub" id="scoreSub" style="text-align:center;margin-top:6px">—</p>
     </section>
     <section class="u-card">
-     <div class="u-between"><h2 class="u-h" style="font-size:15px">إيراد الشهر</h2><button class="u-btn" type="button" id="bPay" style="padding:6px 11px;font-size:12.5px">المدفوعات</button></div>
-     <div class="cch-wt"><div class="cch-wn" id="rev">—</div><span class="u-badge nu" id="revLeft">—</span></div>
+     <div class="u-between"><h2 class="u-h" style="font-size:15px">إيراد الشهر</h2><span style="display:flex;align-items:center;gap:8px"><button class="pv-eye" type="button" data-pv-eye aria-label="إظهار المبالغ" title="إظهار المبالغ"></button><button class="u-btn" type="button" id="bPay" style="padding:6px 11px;font-size:12.5px">المدفوعات</button></span></div>
+     <div class="cch-wt"><div class="cch-wn" id="rev" data-pv>—</div><span class="u-badge nu" id="revLeft">—</span></div>
      <div class="cch-wbar" style="background:rgba(255,90,31,.14)"><b id="revFill" style="width:0%;background:linear-gradient(90deg,#FF7A47,#FF5A1F)"></b></div>
-     <p class="u-sub" id="revSub" style="margin-top:9px">—</p>
+     <p class="u-sub" id="revSub" data-pv-scan style="margin-top:9px">—</p>
     </section>
     <section class="u-card">
      <h2 class="u-h" style="font-size:15px">التزام المتدربين (٨ أسابيع)</h2>
@@ -199,6 +199,7 @@ html.locked #lgate{display:grid}
  <button type="button" data-logout>خروج</button>
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js?v=1"></script>
+<script src="privacy.js?v=1"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id),sb=(window.__sb=window.__sb||supabase.createClient(SB.url,SB.key));
@@ -334,6 +335,7 @@ function renderMoney(){
  const pc=Math.min(100,Math.round(rv/TG*100)),left=Math.max(0,TG-rv);
  $('revLeft').textContent=rv?ar(pc)+'%':'';
  $('revFill').style.width=(rv?Math.max(2,pc):0)+'%';
+ if(window.PV)PV();
  $('revSub').textContent=rev.length?'إيراد شهر '+new Date().toLocaleDateString('ar-EG-u-nu-latn',{month:'long'})+(left>0?' · المتبقي من الهدف '+ar(Math.round(left).toLocaleString('en'))+' ج':' · الهدف اتحقق'):'لسه مفيش مدفوعات مسجلة الشهر ده';
 }
 function renderChart(){
