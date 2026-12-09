@@ -325,7 +325,8 @@ h1{font-size:clamp(21px,2.6vw,27px);line-height:1.35;margin:0}
     {id:"vip",name:"المتابعة اليومية VIP",ds:"متابعة يومية + مكالمة عند كل تعديل في الدايت",full:9000,sale:6750,off:25}
   ];
   function priceOf(p){return offerLive?p.sale:p.full}
-  var state={plan:"weekly",pay:"انستا باي",rid:""};
+  var qp=new URLSearchParams(location.search),qplan=qp.get("plan");
+  var state={plan:(qplan&&["ready","weekly","vip"].indexOf(qplan)>-1?qplan:"weekly"),pay:"انستا باي",rid:""};
 
   function fmt(n){return n.toLocaleString("en-US")}
   function show(step){

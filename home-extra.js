@@ -39,3 +39,21 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
+
+/* results: label the two comparison cards and order them before/after */
+(function(){
+  var root=document.getElementById('ba-root'); if(!root) return;
+  function build(){
+    var stage=root.querySelector('.ba-stage'); if(!stage){setTimeout(build,400);return}
+    [['ba-b','قبل'],['ba-a','بعد']].forEach(function(p){
+      var img=stage.querySelector('.'+p[0]);
+      if(!img||!img.parentElement||img.parentElement.tagName==='FIGURE')return;
+      var fig=document.createElement('figure'); fig.className='ba-fig '+p[0]+'-fig';
+      var cap=document.createElement('figcaption'); cap.textContent=p[1];
+      img.parentNode.insertBefore(fig,img); fig.appendChild(cap); fig.appendChild(img);
+    });
+    var tags=stage.querySelectorAll('.ba-tag');
+    for(var i=0;i<tags.length;i++)tags[i].style.setProperty('display','none','important');
+  }
+  setTimeout(build,500); setTimeout(build,1500);
+})();
