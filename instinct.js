@@ -15,6 +15,8 @@
   var WAIT_RE = /(بانتظار الرد|مستني ردك|بانتظار ردك)/;
   var OPENASK = {}, SEL = {};
   var GMODE = ls('inst.gauge.v1', 'doable');
+  var SHOWALL = false, MOBILE_LIMIT = 12, LASTMOB = null;
+  function isMob() { try { return !!(window.matchMedia && window.matchMedia('(max-width:768px)').matches); } catch (e) { return false; } }
   function daysInfo() { var n = new Date(); return { day: n.getDate(), dim: new Date(n.getFullYear(), n.getMonth() + 1, 0).getDate() }; }
   function paintGauge() { [['gDo', 'doable'], ['gTasks', 'tasks'], ['gDays', 'days']].forEach(function (p) { var el = $(p[0]); if (el) el.classList.toggle('on', GMODE === p[1]); }); }
 
@@ -175,10 +177,12 @@
   function renderTable(rows) {
     var total = rows.length;
     rows = rows.filter(rowPass);
-    var sig = FILTER + '|' + JSON.stringify(rows.map(function (r) { return [r.key, r.st[0], r.eta, r.reply ? 'a' : '', SEL[r.key] ? '1' : '']; }));
+    var MOB = isMob(), shown = rows;
+    if (MOB && !SHOWALL && rows.length > MOBILE_LIMIT) shown = rows.slice(0, MOBILE_LIMIT);
+    var sig = FILTER + '|' + (SHOWALL ? 'S' : 's') + (MOB ? 'm' : 'd') + '|' + JSON.stringify(rows.map(function (r) { return [r.key, r.st[0], r.eta, r.reply ? 'a' : '', SEL[r.key] ? '1' : '']; }));
     if (sig === LAST) return false;
     if (FILTER && $('fbarTxt')) $('fbarTxt').textContent = 'مفلتر: ' + (FILTER_NAME[FILTER] || '') + ' · ' + rows.length + ' من ' + total;
-    var html = rows.map(function (r) {
+    var html = shown.map(function (r) {
       var cls = [];
       if (KNOWN[r.key] && PREV[r.key] && PREV[r.key] !== r.st[0]) cls.push('flash');
       if (!KNOWN[r.key]) cls.push('in');
@@ -212,6 +216,12 @@
       return row;
     }).join('');
     $('tb').innerHTML = html || '<tr><td colspan="4" class="tt" style="color:#7c8899">' + (FILTER ? 'مفيش بنود في الفلتر ده.' : 'مفيش بنود مسجلة في status.json دلوقتي.') + '</td></tr>';
+    var more = $('mMore');
+    if (more) {
+      var cut = MOB && !SHOWALL && rows.length > MOBILE_LIMIT;
+      more.hidden = !cut;
+      if (cut && $('bShowAll')) $('bShowAll').textContent = 'إظهار الكل (' + rows.length + ' بند)';
+    }
     PREV = {}; rows.forEach(function (r) { PREV[r.key] = r.st[0]; KNOWN[r.key] = 1; });
     LAST = sig;
     return true;
@@ -496,6 +506,12 @@
       if (el) el.addEventListener('click', function () { setFilter(p[1]); });
     });
     $('fClear').addEventListener('click', function () { FILTER = ''; LAST = ''; render(); paintFilter(); });
+    if ($('bShowAll')) $('bShowAll').addEventListener('click', function () { SHOWALL = true; LAST = ''; render(); });
+    LASTMOB = isMob();
+    window.addEventListener('resize', function () {
+      var m = isMob();
+      if (m !== LASTMOB) { LASTMOB = m; if (!m) SHOWALL = false; LAST = ''; render(); }
+    });
     $('gDo').addEventListener('click', function () { GMODE = 'doable'; lsw('inst.gauge.v1', GMODE); renderScore(); });
     $('gTasks').addEventListener('click', function () { GMODE = 'tasks'; lsw('inst.gauge.v1', GMODE); renderScore(); });
     $('gDays').addEventListener('click', function () { GMODE = 'days'; lsw('inst.gauge.v1', GMODE); renderScore(); });
