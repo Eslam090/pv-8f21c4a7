@@ -129,3 +129,25 @@ html body main #plans .plan .ptag{position:absolute!important;top:-15px!importan
   font-size:11px!important;font-weight:800!important;color:#fff!important;white-space:nowrap!important;z-index:3!important}
 html body main #plans .plan .ptag b{color:#fff!important;font-weight:800!important}
 html body main #plans .plan .ptag i{color:#FF5A1F!important;-webkit-text-fill-color:#FF5A1F!important;font-style:normal!important}
+
+/* solid navbar: nothing shows through while scrolling */
+html body header.vnav{background:#1C2229!important;background-color:#1C2229!important;
+  background-image:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.55)!important;border-bottom:1px solid rgba(255,255,255,.06)!important}
+html body header.vnav *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body header.vnav::before,html body header.vnav::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* plans heading: force readable white/orange */
+html[data-pft] body:not(#x):not(#y) main #plans .sh h2,
+html[data-pft] body:not(#x):not(#y) main #plans .sh h2 *{color:#fff!important;-webkit-text-fill-color:#fff!important;
+  opacity:1!important;text-shadow:none!important;filter:none!important;mix-blend-mode:normal!important}
+html[data-pft] body:not(#x):not(#y) main #plans .sh h2 em{color:#FF5A1F!important;-webkit-text-fill-color:#FF5A1F!important}
+
+/* plans heading block: stack title and pill with room */
+html body main #plans .sh>div{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:12px!important}
+html body main #plans .sh h2{margin:0!important;line-height:1.15!important}
+html body main #plans .dpill{margin-top:0!important}
+
+/* plans: no decorative plate behind the title; pill breathing room */
+html body main #plans .sh .plate{display:none!important}
+html body main #plans .dpill{margin-top:14px!important}
