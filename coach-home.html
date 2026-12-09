@@ -52,6 +52,11 @@
 .wkx .wv{font-size:12.5px;font-weight:900;color:var(--ink2);white-space:nowrap}
 .cch-bn{display:none}
 @media(max-width:1240px){.cch-grid{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.cch-side{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+/* ===== زرار إنستنكت على واتساب ===== */
+.cch-nav .cch-wa{min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;border:1px solid rgba(255,90,31,.45);background:rgba(255,90,31,.10);color:#FF7A47;font-weight:900;font-size:13.5px;padding:9px 12px;margin-top:10px;transition:.15s}
+.cch-nav .cch-wa:hover{background:rgba(255,90,31,.18);border-color:rgba(255,90,31,.7);color:#FF8A3D}
+.cch-nav .cch-wa svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+[data-theme="dark"] .cch-nav .cch-wa{background:rgba(255,90,31,.14);color:#FF9A5C;border-color:rgba(255,90,31,.4)}
 /* ===== إضافة متدرب: شات ===== */
 .acsh{position:fixed;inset:0;background:rgba(8,12,16,.62);display:grid;place-items:center;padding:14px;z-index:70}
 .acs{width:min(520px,100%);height:min(640px,88vh);background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh2);display:flex;flex-direction:column;overflow:hidden}
@@ -112,6 +117,7 @@ html.locked #lgate{display:grid}
   <a href="coach-settings.html">الإعدادات</a>
  </nav>
  <a class="cch-inst" href="instinct.html" title="لوحة تحكم الأتمتة"><span class="cch-pulse" id="pulse"></span><div><b>انستنكت</b><small id="instTxt">متصل وبيحدث لحظياً</small></div></a>
+ <a class="cch-wa" href="https://wa.me/16508702892" target="_blank" rel="noopener" aria-label="إنستنكت على واتساب" title="إنستنكت على واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg><span>إنستنكت</span></a>
  <div class="cch-perf"><h3>أداء المنصة اليوم</h3><div class="cch-big"><b id="pfPct">—</b><span id="pfLbl">التزام المتدربين النهاردة</span></div><p id="pfSub">بيحسب من تسجيلات المتدربين…</p></div>
  <button class="cch-prev" id="bPrev" type="button" disabled title="بيفتح صفحة المتدرب بحسابه">معاينة حساب المتدرب</button>
  <div class="cch-why">معاينة حساب المتدرب مقفولة دلوقتي: بتحتاج الدخول بحساب المتدرب نفسه.</div>
@@ -476,7 +482,7 @@ function bellSheet(){
  try{if(localStorage.getItem('cchTheme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}
  $('bPay').onclick=paySheet;if($('nPay'))$('nPay').onclick=paySheet;$('bAdd').onclick=addTraineeChat;$('bBell').onclick=bellSheet;
  if(location.hash==='#add')setTimeout(addTraineeChat,400);
- $('bMore').onclick=()=>{const sh=sheet('المزيد','<button class="u-li" id="mAdd" type="button"><b>إضافة متدرب</b><small>بالشات</small></button><a class="u-li" href="live.html">المتابعة المباشرة</a><a class="u-li" href="coach-analytics.html">التحليلات</a><a class="u-li" href="coach-money.html">المالية</a><a class="u-li" href="#players-card">المتدربين</a><button class="u-li" id="lo" type="button">تسجيل خروج</button>');const ma=sh.querySelector('#mAdd');if(ma)ma.onclick=()=>{sh.remove();addTraineeChat()}};
+ $('bMore').onclick=()=>{const sh=sheet('المزيد','<button class="u-li" id="mAdd" type="button"><b>إضافة متدرب</b><small>بالشات</small></button><a class="u-li" href="https://wa.me/16508702892" target="_blank" rel="noopener"><b>إنستنكت</b><small>واتساب</small></a><a class="u-li" href="live.html">المتابعة المباشرة</a><a class="u-li" href="coach-analytics.html">التحليلات</a><a class="u-li" href="coach-money.html">المالية</a><a class="u-li" href="#players-card">المتدربين</a><button class="u-li" id="lo" type="button">تسجيل خروج</button>');const ma=sh.querySelector('#mAdd');if(ma)ma.onclick=()=>{sh.remove();addTraineeChat()}};
  document.addEventListener('click',async e=>{if(e.target.id==='lo'){try{localStorage.removeItem('pvrole')}catch(_){}await sb.auth.signOut();location.href='account.html'}});
  const q=$('q'),box=$('sres');let t;
  q.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{const k=q.value.trim();if(!k){box.style.display='none';return}
