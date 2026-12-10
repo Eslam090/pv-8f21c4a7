@@ -107,10 +107,8 @@ function render(){
    <div class="dxmacs">${dxMac('p','بروتين',eaten.p,tg.p,'g',0,PH.chicken)}${dxMac('c','كارب',eaten.c,tg.c,'g',0,PH.rice)}${dxMac('f','دهون',eaten.f,fatT,'g',fatEst,PH.avocado)}</div>
    <div class="dxsk">${dxDonut(pc,`<span class="fl">${ICFLAME}</span><b>${kg(kD)}</b><span>سعرة حرارية</span>${kT?`<em>من ${kg(kT)}</em>`:''}`)}${kT?`<span class="dxpct">${AN(Math.round(pc*100))}٪</span><span class="dxrem">الباقي ${kg(rem)} سعرة</span>`:'<span class="dxrem">لم يحدّد الكوتش هدف السعرات</span>'}</div>
   </div>
-  <div class="dxxs">${xs('ألياف',eaten.fib,tg.fib)}${xs('دهون صحية',eaten.uf,tg.uf)}</div>
-  <div class="dxnb">${done.length?'السعرات محسوبة من الوجبات المعلَّمة فقط':'لم تُعلَّم أي وجبة اليوم بعد. علّم الوجبة بعد تناولها لتُحسب هنا.'}</div>
-  ${plan.notes?notesHtml(plan.notes):''}
  </div>`;
+ if(plan.notes&&$('note'))$('note').innerHTML=notesHtml(plan.notes);
  const nowD=new Date(),isToday=d===fmtD(nowD),nowM=nowD.getHours()*60+nowD.getMinutes();
  $('meals').innerHTML=`<div class="dxcard"><div class="dxwh"><span class="dxi">${ICFORK}</span>وجبات اليوم</div><div class="dxmlist">${meals.map(m=>{
   const E=eff(m),t=mt(E),dn=done.includes(m),op=OPEN.has(m.id),tm=tmOf(m.time_label);
