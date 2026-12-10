@@ -260,7 +260,33 @@ function muscleSVG(mus){
   +'<g fill="'+z(legs)+'"><rect x="40" y="70" width="9" height="22" rx="4"/><rect x="51" y="70" width="9" height="22" rx="4"/><rect x="30" y="70" width="10" height="18" rx="5"/><rect x="60" y="70" width="10" height="18" rx="5"/></g>'
   +'</svg>';
 }
-function exImg2(ex){try{var p=ex&&ex.image_start;if(!p)return '';var v=(window.EXIMG&&window.EXIMG[p])||(window.EXPRI&&window.EXPRI[p]);if(!v)return '';return Array.isArray(v)?v.join(''):v}catch(e){return ''}}
+
+var SLUGS=[
+ [['بنش','bench'],'bench-press'],
+ [['انكلاين','مايل','incline'],'incline-dumbbell-press'],
+ [['كيبل','كابل','cable fly','fly'],'cable-fly'],
+ [['كتف','shoulder press','press كتف','overhead'],'shoulder-press'],
+ [['جانبي','لترال','lateral'],'lateral-raise'],
+ [['تراي','triceps','pushdown','بوش داون'],'triceps-pushdown'],
+ [['عقلة','pull-up','pullup','سحب لأعلى'],'pull-up'],
+ [['تجديف','row','سحب أرضي'],'barbell-row'],
+ [['سحب علوي','lat pulldown','pulldown','نسحب'],'lat-pulldown'],
+ [['رفعة ميتة','deadlift','ديدليفت'],'deadlift'],
+ [['سكوات','squat','قرفصاء'],'squat'],
+ [['دفع بالرجل','leg press','ليج برس'],'leg-press'],
+ [['باي','biceps','curl','كبّل'],'biceps-curl'],
+ [['بلانك','plank','لوح'],'plank'],
+ [['كرنش','crunch','بطن'],'crunch'],
+ [['طعن','lunges','لانجز'],'lunges']
+];
+function slugOf(ex){
+ var hay=((ex&&ex.name)||'')+' '+((ex&&ex.name_en)||'');
+ hay=hay.toLowerCase();
+ for(var i=0;i<SLUGS.length;i++){var ks=SLUGS[i][0];for(var j=0;j<ks.length;j++){if(hay.indexOf(String(ks[j]).toLowerCase())>=0)return SLUGS[i][1]}}
+ return '';
+}
+function exImg2(ex){
+ var sl=slugOf(ex);if(sl&&window.EXPHOTOS&&window.EXPHOTOS[sl])return window.EXPHOTOS[sl];try{var p=ex&&ex.image_start;if(!p)return '';var v=(window.EXIMG&&window.EXIMG[p])||(window.EXPRI&&window.EXPRI[p]);if(!v)return '';return Array.isArray(v)?v.join(''):v}catch(e){return ''}}
 exCard=function(ex,i,n,d){
  var c=catOf(ex),sc=setCount(ex),lg=logsOf(ex.id,d),pv=prevOf(ex.id),k,s,img=exImg2(ex);
  var cur=1;for(k=0;k<lg.length;k++){if(lg[k].done){cur=Math.min(sc,+lg[k].set_no+1)}}
@@ -465,7 +491,33 @@ function muscleSVG(mus){
   +'<g fill="'+z(legs)+'"><rect x="40" y="70" width="9" height="22" rx="4"/><rect x="51" y="70" width="9" height="22" rx="4"/><rect x="30" y="70" width="10" height="18" rx="5"/><rect x="60" y="70" width="10" height="18" rx="5"/></g>'
   +'</svg>';
 }
-function exImg2(ex){try{var p=ex&&ex.image_start;if(!p)return '';var v=(window.EXIMG&&window.EXIMG[p])||(window.EXPRI&&window.EXPRI[p]);if(!v)return '';return Array.isArray(v)?v.join(''):v}catch(e){return ''}}
+
+var SLUGS=[
+ [['بنش','bench'],'bench-press'],
+ [['انكلاين','مايل','incline'],'incline-dumbbell-press'],
+ [['كيبل','كابل','cable fly','fly'],'cable-fly'],
+ [['كتف','shoulder press','press كتف','overhead'],'shoulder-press'],
+ [['جانبي','لترال','lateral'],'lateral-raise'],
+ [['تراي','triceps','pushdown','بوش داون'],'triceps-pushdown'],
+ [['عقلة','pull-up','pullup','سحب لأعلى'],'pull-up'],
+ [['تجديف','row','سحب أرضي'],'barbell-row'],
+ [['سحب علوي','lat pulldown','pulldown','نسحب'],'lat-pulldown'],
+ [['رفعة ميتة','deadlift','ديدليفت'],'deadlift'],
+ [['سكوات','squat','قرفصاء'],'squat'],
+ [['دفع بالرجل','leg press','ليج برس'],'leg-press'],
+ [['باي','biceps','curl','كبّل'],'biceps-curl'],
+ [['بلانك','plank','لوح'],'plank'],
+ [['كرنش','crunch','بطن'],'crunch'],
+ [['طعن','lunges','لانجز'],'lunges']
+];
+function slugOf(ex){
+ var hay=((ex&&ex.name)||'')+' '+((ex&&ex.name_en)||'');
+ hay=hay.toLowerCase();
+ for(var i=0;i<SLUGS.length;i++){var ks=SLUGS[i][0];for(var j=0;j<ks.length;j++){if(hay.indexOf(String(ks[j]).toLowerCase())>=0)return SLUGS[i][1]}}
+ return '';
+}
+function exImg2(ex){
+ var sl=slugOf(ex);if(sl&&window.EXPHOTOS&&window.EXPHOTOS[sl])return window.EXPHOTOS[sl];try{var p=ex&&ex.image_start;if(!p)return '';var v=(window.EXIMG&&window.EXIMG[p])||(window.EXPRI&&window.EXPRI[p]);if(!v)return '';return Array.isArray(v)?v.join(''):v}catch(e){return ''}}
 /* ---------- boot ---------- */
 function load(){
  var c=sb();if(!c)return Promise.resolve();
