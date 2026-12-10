@@ -82,23 +82,24 @@ function pick4(){
 }
 function foodHtml(){
  const four=pick4();
- if(!four.length)return `<div class="hre2">مفيش خطة وجبات متسجلة لسه</div><a class="hbtn" href="diet.html">عرض خطة التغذية</a>`;
+ if(!four.length)return `<div class="hre2">مفيش خطة وجبات متسجلة لسه</div>`;
  return `<div class="hfl">`+four.map(o=>{
   const done=logs.some(l=>l.meal_id===o.m.id&&l.done!==false);
   return `<div class="hflr"><span>${esc(String(o.m.name||'وجبة'))}</span><i class="${done?'ok':'no'}"><svg viewBox="0 0 24 24">${done?'<circle cx="12" cy="12" r="11" fill="#16A779"/><path d="M7 12.4l3.4 3.4L17 8.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>':'<circle cx="12" cy="12" r="10" fill="#E8EBF1"/>'}</svg></i></div>`;
- }).join('')+`</div><a class="hbtn" href="diet.html">عرض خطة التغذية</a>`;
+ }).join('')+`</div>`;
 }
 
 /* ===== المياه / ملخص الأسبوع ===== */
 function waterHtml(){
  const l=water/1000,g=WGOAL/1000,pct=Math.min(100,Math.round(water/WGOAL*100));
- const C=2*Math.PI*22,off=C-(pct/100)*C;
+ const C=2*Math.PI*22,off=C-(pct/100)*C,C2=2*Math.PI*24,off2=C2-(pct/100)*C2;
  const gl=(window.DFOOD&&window.DFOOD.water)||'';
- return `<div class="hwr">${gl?`<img class="hwg" src="${gl}" alt="">`:''}<div class="hwrr"><svg viewBox="0 0 52 52" aria-hidden="true">
-   <circle cx="26" cy="26" r="22" fill="none" stroke="#E8EBF1" stroke-width="5"/>
-   <circle cx="26" cy="26" r="22" fill="none" stroke="#3985E8" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 26 26)"/></svg>
-   <b>${AN(pct)}%</b></div>
-  <div class="hwrv"><b>${AN(r1(l))} <i>/ ${AN(r1(g))}</i></b><span>لتر</span></div></div>
+ return `<div class="hwr">
+  <div class="hwrv"><b><bdi>${AN(r1(l))} / ${AN(r1(g))}</bdi> <i>لتر</i></b></div>
+  <div class="hwrr"><svg viewBox="0 0 52 52" aria-hidden="true">
+   <circle cx="26" cy="26" r="24" fill="none" stroke="#E8EBF1" stroke-width="5"/>
+   <circle cx="26" cy="26" r="24" fill="none" stroke="#3985E8" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C2}" stroke-dashoffset="${off2}" transform="rotate(-90 26 26)"/></svg>
+   ${gl?`<img class="hwg" src="${gl}" alt="">`:''}</div></div>
   <div class="hwbtns"><button type="button" data-ml="250">+250ml</button><button type="button" data-ml="500">+500ml</button><button type="button" data-ml="750">+750ml</button><button type="button" data-ml="1000">+1L</button></div>`;
 }
 function chart(){
