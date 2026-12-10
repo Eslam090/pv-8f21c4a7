@@ -829,3 +829,7 @@ html:not([data-theme="light"]) .dx .dxwbtns button{background:#191F2A;border-col
 .dx .dxwph img{width:92px;height:92px;border-radius:14px}
 .dx .dxwph{width:92px;height:92px}
 .pg{max-width:1100px;margin-inline:auto}
+.dx2{grid-template-columns:1.15fr 1fr;gap:10px}
+@media(min-width:900px){.dx2{grid-template-columns:1.2fr 1fr}}
+.dx .dxcard{padding:12px}
+.dx .dxsk{padding-inline:2px}
