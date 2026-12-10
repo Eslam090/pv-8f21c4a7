@@ -138,11 +138,11 @@ function startRest(sec){RT.left=Math.round(sec||60);RT.paused=false;drawRT();tic
 /* ---------- finish day (part 11) ---------- */
 function finish(sec,btn){
  var d=today(),st=dayStats(sec,d);
- if(st.doneSets===0){msg('لسه مفيش مجموعات مسجّلة النهاردة — سجّل مجموعة واحدة على الأقل قبل الإنهاء.',0);return}
+ if(st.doneSets===0){msg('لا توجد مجموعات مسجّلة اليوم — سجّل مجموعة واحدة على الأقل قبل الإنهاء.',0);return}
  var m='ملخص اليوم: '+A(st.doneSets)+' من '+A(st.sets)+' مجموعة ('+A(st.pct)+'%) · '+A(st.ex)+' تمارين';
- if(st.pct<100)m+=' — اليوم مش مكتمل، هيتسجل اللي اتعمل بس.';
- if(!window.confirm(m+'\n\nتحفظ اليوم؟'))return;
- btn.disabled=true;btn.textContent='بيتحفظ…';
+ if(st.pct<100)m+=' — اليوم غير مكتمل، سيتم تسجيل ما تم تنفيذه فقط.';
+ if(!window.confirm(m+'\n\nهل تريد حفظ اليوم؟'))return;
+ btn.disabled=true;btn.textContent='جارٍ الحفظ…';
  setTimeout(function(){btn.disabled=false;btn.textContent='تم حفظ اليوم ✔';msg('تم حفظ اليوم التدريبي ✔',1);renderDays();
   setTimeout(function(){if(btn)btn.textContent='إنهاء اليوم التدريبي'},2600)},500);
 }
@@ -158,7 +158,7 @@ function sessions(sec){
  var out=[];for(var k in by){if(by[k].date===today())continue;by[k].exCount=Object.keys(by[k].ex).length;out.push(by[k])}
  out.sort(function(a,b){return a.date<b.date?1:-1});return out}
 function bars(rows){
- if(rows.length<2)return '<div class="hst">سجّل حصتين على الأقل عشان يظهر تطور الحجم.</div>';
+ if(rows.length<2)return '<div class="hst">سجّل حصتين على الأقل ليظهر تطور الحجم.</div>';
  var W=320,H=90,p=6,mx=Math.max.apply(null,rows.map(function(r){return r.vol}))||1;
  var step=(W-2*p)/Math.max(1,rows.length-1);
  var pts=rows.map(function(r,i){return (i?'L':'M')+(p+i*step).toFixed(1)+' '+(H-p-(H-2*p)*(r.vol/mx)).toFixed(1)}).join(' ');
@@ -170,7 +170,7 @@ function historyCard(sec){
   list+='<li><b>'+E(r.date)+'</b><span>'+A(r.sets)+' مجموعة · '+A(r.exCount)+' تمارين · '+A(Math.round(r.vol).toLocaleString('en-US'))+' كجم</span></li>'}
  return '<section class="hist"><header><b>سجل الحصص</b><span>'+A(rows.length)+' حصة مسجّلة</span></header>'
   +(rows.length?bars(rows.slice(0,8).reverse()):'')
-  +(list?'<ul>'+list+'</ul>':'<div class="hst">مفيش حصص سابقة لليوم ده لسه.</div>')+'</section>';
+  +(list?'<ul>'+list+'</ul>':'<div class="hst">لا توجد حصص سابقة لهذا اليوم.</div>')+'</section>';
 }
 
 /* ---------- events ---------- */
