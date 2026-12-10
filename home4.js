@@ -215,9 +215,9 @@ function hxBlocks(){
   var dt=new Date();
   var ds=WD[dt.getDay()]+'، '+dt.getDate()+' '+['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][dt.getMonth()];
   var el=document.createElement('div'); el.id='hxTop';
-  el.innerHTML='<div class="hx-hdr"><div class="hx-logo-w" style="font-weight:900;font-size:16px;color:#171923;line-height:1;font-family:Alexandria,system-ui,sans-serif">د. إسلام راشد</div>'
+  el.innerHTML='<div class="hx-hdr"><span class="hx-br" style="width:40px;height:40px;border-radius:12px;background:#FF6B35;display:flex;align-items:center;justify-content:center;flex:0 0 auto"><img src="logo.svg" alt="د. إسلام راشد" style="width:24px;height:24px;object-fit:contain;filter:brightness(0) invert(1)"></span>'
    +'<div class="hx-ha"><button class="hx-ib" id="hxBell" aria-label="الإشعارات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg></button>'
-   +'<span class="hx-av" style="background:#FF6B35;border:0"><img src="logo.svg" alt="" style="width:22px;height:22px;object-fit:contain;filter:brightness(0) invert(1)"></span></div></div>'
+   +'<span class="hx-av" style="background:#FFF1EA;border:0;color:#FF6B35;font-weight:900;font-size:12px;letter-spacing:0">د.إ</span></div></div>'
    +'<div class="hx-bar"><span>'+ds+'</span><b>كابتن إسلام · متابعتك</b></div>'
    +'<div class="hx-w"><div><div class="l">الوزن الحالي</div><div><span class="n">'+(w==null?'—':AN(w))+'</span> <span class="u">كجم</span></div>'
    +'<div class="pills"><span>'+(p==null?'الهدف غير محدد':'تحقيق الهدف '+AN(p)+'%')+'</span><span>'+(d==null?'لا يوجد تغير':((d>0?'+':'')+AN(d)+' كجم'))+'</span></div></div>'
