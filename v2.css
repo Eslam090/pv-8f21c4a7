@@ -659,3 +659,28 @@ html[data-theme="dark"] .dx .dxdet .chk{color:#C9D0DB}
  .dx .dxsb{grid-template-columns:auto minmax(0,1fr);gap:16px}
  .dx .dxring{width:150px;height:150px}
 }
+/* diet v2 legibility (arabic-indic numerals read as numerals, not dots) */
+.dx .dxrc b{font-size:22px;letter-spacing:0}
+.dx .dxrc em{font-size:11px}
+.dx .dxm b{font-size:16.5px}
+.dx .dxm b i{font-size:10.5px}
+.dx .dxm small{font-size:11.5px}
+.dx .dxm em{font-size:10px}
+.dx .dxpc{font-size:11px}
+.dx .dxpct{font-size:13px;padding:3px 13px}
+.dx .dxrem{font-size:12px}
+.dx .dxwi b{font-size:24px}
+.dx .dxwkl>div{font-size:13px}
+.dx .dxwkl>div b{font-size:15px}
+.dx .dxwkb .dxrc b{font-size:23px}
+@media(min-width:900px){
+ .dx .dxrc b{font-size:30px}
+ .dx .dxrc em{font-size:12px}
+ .dx .dxm b{font-size:19px}
+ .dx .dxm b i{font-size:11px}
+ .dx .dxm small{font-size:12px}
+ .dx .dxm em{font-size:11px}
+ .dx .dxpc{font-size:12px}
+ .dx .dxpct{font-size:14px}
+ .dx .dxrem{font-size:13px}
+}
