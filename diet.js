@@ -59,7 +59,7 @@ const MCOL={b:'#F97316',l:'#16A34A',s:'#3985E8',d:'#9064D8'};
 function tmShort(t){const s=lat(t||'');const m=s.match(/(\d{1,2})/);if(!m)return '';
  const h=+m[1];const per=/صباح/.test(s)?'ص':/(مساء|ظهر|عصر|مغرب|عشا|ليل)/.test(s)?'م':'';
  return AN(h)+':00'+(per?' '+per:'');}
-const phOf=n=>/قبل\s*النوم/.test(n)?(PH.snack||''):/قبل/.test(n)?(PH.rice||''):(PH[MEALPH[slotOf2(n)]]||PH.breakfast||'');
+const phOf=n=>/قبل\s*النوم/.test(n)?(PH.yogurt||PH.snack||''):/قبل/.test(n)?(PH.potato||PH.rice||''):(PH[MEALPH[slotOf2(n)]]||PH.breakfast||'');
 const dayNo=()=>{try{const c=new Date(String(plan.created_at||'').slice(0,10)+'T12:00:00'),d=new Date($('dt').value+'T12:00:00');if(isNaN(c)||isNaN(d))return 1;return Math.max(1,Math.round((d-c)/864e5)+1)}catch(e){return 1}};
 const C=2*Math.PI*50;
 function dxDonut(pct,inner,small){
