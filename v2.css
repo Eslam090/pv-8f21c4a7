@@ -834,3 +834,8 @@ html:not([data-theme="light"]) .dx .dxwbtns button{background:#191F2A;border-col
 .dx .dxcard{padding:12px}
 .dx .dxsk{padding-inline:2px}
 @media(min-width:900px){.dx{grid-template-columns:minmax(0,1fr)}.dx #note,.dx #msg{grid-column:1/-1}}
+@media(min-width:900px){.pl #app.dx>#note{grid-column:1/-1;grid-row:6}.pl #app.dx>#msg{grid-row:7}}
+.dx .dx2{grid-template-columns:1.35fr 1fr;gap:10px;align-items:stretch}
+.dx .dx2>.dxcard{min-width:0}
+.dx .dxwph{width:96px;height:auto}
+.dx .dxwph img{width:96px;height:120px;object-fit:cover;border-radius:12px}
