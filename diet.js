@@ -104,8 +104,8 @@ function render(){
  $('top').innerHTML=`<div class="dxcard">
   <div class="dxwh"><span class="dxi">${ICCHART}</span>ملخص التغذية اليومي</div>
   <div class="dxsb">
-   <div class="dxsk">${dxDonut(pc,`<span class="fl">${ICFLAME}</span><b>${kg(kD)}</b><span>سعرة حرارية</span>${kT?`<em>من ${kg(kT)}</em>`:''}`)}${kT?`<span class="dxpct">${AN(Math.round(pc*100))}٪</span><span class="dxrem">الباقي ${kg(rem)} سعرة</span>`:'<span class="dxrem">لم يحدّد الكوتش هدف السعرات</span>'}</div>
    <div class="dxmacs">${dxMac('p','بروتين',eaten.p,tg.p,'جم',0,PH.chicken)}${dxMac('c','كارب',eaten.c,tg.c,'جم',0,PH.rice)}${dxMac('f','دهون',eaten.f,fatT,'جم',fatEst,PH.avocado)}</div>
+   <div class="dxsk">${dxDonut(pc,`<span class="fl">${ICFLAME}</span><b>${kg(kD)}</b><span>سعرة حرارية</span>${kT?`<em>من ${kg(kT)}</em>`:''}`)}${kT?`<span class="dxpct">${AN(Math.round(pc*100))}٪</span><span class="dxrem">الباقي ${kg(rem)} سعرة</span>`:'<span class="dxrem">لم يحدّد الكوتش هدف السعرات</span>'}</div>
   </div>
   <div class="dxxs">${xs('ألياف',eaten.fib,tg.fib)}${xs('دهون صحية',eaten.uf,tg.uf)}</div>
   <div class="dxnb">${done.length?'السعرات محسوبة من الوجبات المعلَّمة فقط':'لم تُعلَّم أي وجبة اليوم بعد. علّم الوجبة بعد تناولها لتُحسب هنا.'}</div>
@@ -119,23 +119,26 @@ function render(){
   const sw=E.map((i,x)=>i.swap?`<div class="sw"><b>${esc(i.name)}</b><div>${i._swapped?'الأصلي':'بديل'}: ${esc(i.swap.name)}${i.swap.qty?' ('+AN(esc(i.swap.qty))+')':''} <span>${ico('flame')}${AN(r1(i.swap.kcal))}</span></div><button type="button" class="s" data-sw="${m.id}:${x}">${i._swapped?'ارجع للأصلي':'استخدم البديل'}</button></div>`:'').join('');
   const ah=altHtml(m);
   return `<div class="dxmeal ${st[0]} m-${slotOf2(m.name)}"><button type="button" class="dxmh2" data-tsw="${m.id}" aria-expanded="${op}">
+    ${tmShort(m.time_label)?`<span class="dxmtime" style="background:${MCOL[slotOf2(m.name)]}">${tmShort(m.time_label)}</span>`:''}
     <span class="dxmph"><img src="${phOf(m.name)}" alt=""></span>
     <span class="dxmn"><b>${esc(m.name)}</b><small>${esc(prev||'—')}</small></span>
-    <span class="dxmmeta"><span class="dxmkcal">${AN(r1(t.kcal))} سعرة</span>${tmShort(m.time_label)?`<span class="dxmtime" style="background:${MCOL[slotOf2(m.name)]}">${tmShort(m.time_label)}</span>`:''}<span class="dxmst ${st[0]}">${st[0]==='done'?ICCHK:''}${st[1]}</span></span></button>
+    <span class="dxmkcal">${AN(r1(t.kcal))} سعرة</span>
+    <span class="dxmst ${st[0]}">${st[0]==='done'?ICCHK:''}${st[1]}</span></button>
    <div class="dxmb">${op?`<ul class="dxil">${E.map(i=>`<li><b>${esc(i.name)}</b>${i.qty?`<span>${AN(esc(i.qty))}</span>`:''}<i>${AN(r1(i.kcal))}</i></li>`).join('')}</ul>
    <div class="dxmtt"><span><i>بروتين</i><b>${AN(r1(t.p))} جم</b></span><span><i>كارب</i><b>${AN(r1(t.c))} جم</b></span><span><i>دهون</i><b>${AN(r1(t.f))} جم</b></span><span><i>ألياف</i><b>${AN(r1(t.fib))} جم</b></span></div>${anyEst(E)?'<div class="dxest">أرقام الوجبة تقديرية</div>':''}
    ${sw}${ah}${!sw&&!ah?'<div class="dxnb">لا توجد بدائل مسجّلة لهذه الوجبة.</div>':''}
-   <label class="dxchk"><input type="checkbox" data-m="${m.id}" ${dn?'checked':''} ${own?'':'disabled'}> تم التناول</label>`:`<div class="dxnb">${AN(E.length)} مكون · بروتين ${AN(r1(t.p))} جم · كارب ${AN(r1(t.c))} جم · دهون ${AN(r1(t.f))} جم</div>`}</div></div>`}).join('')||'<div class="dxnb">لا توجد وجبات في هذه الخطة.</div>'}</div></div>`;
+   <label class="dxchk"><input type="checkbox" data-m="${m.id}" ${dn?'checked':''} ${own?'':'disabled'}> تم التناول</label>`:`<div class="dxmb0"></div>`}</div></div>`}).join('')||'<div class="dxnb">لا توجد وجبات في هذه الخطة.</div>'}</div></div>`;
  const wt=+plan.water_l||0,sl=plan.salt_g,pcw=wt?Math.min(100,Math.round(water/1000/wt*100)):(water>0?100:0);
  $('wat').innerHTML=`<div class="dxcard dxwcard"><div class="dxwh"><span class="dxi" style="background:#E4F6FB;color:#16A6B6">${ICDROP}</span>شرب المياه</div>
-  <div class="dxwg">${PH.water?`<div class="dxwph"><img src="${PH.water}" alt=""></div>`:''}
-   <div class="dxwi"><b>${AN(r1(water/1000))} / ${wt?AN(r1(wt)):'—'} <i>لتر</i></b><span>${AN(pcw)}٪ من هدف اليوم</span><div class="dxbar"><i style="width:${pcw}%"></i></div></div></div>
-  ${own?`<div class="dxwbtns"><button data-w="1000">+١ لتر</button><button data-w="750">+٧٥٠ مل</button><button data-w="500">+٥٠٠ مل</button><button data-w="250">+٢٥٠ مل</button></div>`:''}
+  <div class="dxwg">
+   <div class="dxwi"><b>${AN(r1(water/1000))} / ${wt?AN(r1(wt)):'—'} <i>لتر</i></b><span>${AN(pcw)}٪ من هدف اليوم</span><div class="dxbar"><i style="width:${pcw}%"></i></div></div>
+   ${PH.water?`<div class="dxwph"><img src="${PH.water}" alt=""></div>`:''}</div>
+  <div class="dxwbtns"><button data-w="1000">+١ لتر</button><button data-w="750">+٧٥٠ مل</button><button data-w="500">+٥٠٠ مل</button><button data-w="250">+٢٥٠ مل</button></div>
   ${sl!=null?`<div class="dxnb">الملح: حد أقصى ${AN(r1(sl))} جم في اليوم · تقدير عام</div>`:''}</div>`;
  const W=dxWeek();
  $('wk').innerHTML=`<div class="dxcard"><div class="dxwh"><span class="dxi" style="background:#EEF2FB;color:#3985E8">${ICCAL}</span>تقرير التغذية الأسبوعي</div>
-  <div class="dxwkb">${dxSeg(W.ok,W.mid,W.lo,`<b>${AN(W.pct)}٪</b><span>من الوجبات</span>`)}
-   <div class="dxwkl"><div><span>أيام كاملة</span><b>${AN(W.ok)}</b><i class="ok"></i></div><div><span>أيام جزئية</span><b>${AN(W.mid)}</b><i class="mid"></i></div><div><span>أيام بدون تسجيل</span><b>${AN(W.lo)}</b><i class="low"></i></div></div></div>
+  <div class="dxwkb">
+   <div class="dxwkl"><div><span>أيام كاملة</span><b>${AN(W.ok)}</b><i class="ok"></i></div><div><span>أيام جزئية</span><b>${AN(W.mid)}</b><i class="mid"></i></div><div><span>أيام بدون تسجيل</span><b>${AN(W.lo)}</b><i class="low"></i></div></div>${dxSeg(W.ok,W.mid,W.lo,`<b>${AN(W.pct)}٪</b><span>من الوجبات</span>`)}</div>
   <div class="dxwkc">${AN(W.dn)} من ${AN(W.tot)} وجبة مسجّلة خلال آخر ٧ أيام</div>
   <button type="button" class="dxwfull" id="wkFull">${ICCHART}عرض التقرير الكامل</button>
   <div class="dxdays hide" id="wkDays">${W.rows.map(r=>`<div class="dxday"><span>${r.lab}</span><b class="${r.cls}">${r.tot?AN(r.dn)+' من '+AN(r.tot)+' وجبة':'لا توجد وجبات'}</b></div>`).join('')}</div></div>`;
