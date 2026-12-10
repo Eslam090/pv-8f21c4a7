@@ -1,0 +1,37 @@
+/* trainee header: one tidy row (greeting pill + equal-spaced round icons), no giant circle */
+html body .mn .tb{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:10px!important;
+  min-height:64px!important;height:auto!important;padding:0!important;margin:0 0 20px!important;box-sizing:border-box!important;
+  background:transparent!important;border:0!important;box-shadow:none!important}
+html body .mn .tb .bub{flex:0 1 auto!important;min-width:0!important;max-width:100%!important;height:48px!important;min-height:48px!important;
+  line-height:48px!important;padding:0 22px!important;margin:0!important;font-size:17px!important;font-weight:800!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;border-radius:999px!important;display:block!important;box-sizing:border-box!important}
+html body .mn .tb .srch{flex:1 1 auto!important;min-width:0!important;margin:0!important}
+html body .mn .tb .srch input{height:48px!important;min-height:48px!important;border-radius:999px!important}
+html body .mn .tb .ib,html body .mn .tb .av{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;flex:0 0 48px!important;margin:0!important;box-sizing:border-box!important}
+html body .mn .tb .av{border-radius:50%!important;display:grid!important;place-items:center!important;font-size:19px!important;line-height:1!important}
+@media (min-width:900px){html body .mn .tb .av{display:none!important}}
+@media (max-width:899px){html body .mn .tb .srch{display:none!important}html body .mn .tb .bub{flex:1 1 0!important}}
+@media (max-width:480px){html body .mn .tb{gap:8px!important}html body .mn .tb .bub{font-size:14px!important;padding:0 12px!important}}
+@media (max-width:420px){html body .mn .tb .bub .hi{display:none!important}}
+@media (max-width:380px){html body .mn .tb .bub .cp{display:none!important}}
+/* colours: identity dark by default, white pill in light mode */
+html body .mn .tb .bub{background:#262C33!important;color:#E9EDF1!important;box-shadow:0 2px 6px rgba(0,0,0,.38)!important}
+html body .mn .tb .av{background:#2E363F!important;color:#FF5A1F!important}
+html body .mn .tb .ib{background:#262C33!important;box-shadow:0 2px 6px rgba(0,0,0,.38)!important}
+html body .mn .tb .ib svg{stroke:#E9EDF1!important}
+html[data-theme="light"] body .mn .tb .bub{background:#fff!important;color:#1C2229!important;box-shadow:0 2px 8px rgba(28,34,41,.12)!important}
+html[data-theme="light"] body .mn .tb .av{background:#FFE9DF!important;color:#FF5A1F!important}
+html[data-theme="light"] body .mn .tb .ib{background:#fff!important;box-shadow:0 2px 8px rgba(28,34,41,.12)!important}
+html[data-theme="light"] body .mn .tb .ib svg{stroke:#1C2229!important}
+
+/* workout card (mobile): name on top (max 2 lines), two equal images side by side, badges in one wrapping row */
+@media (max-width:560px){
+html body .pl .ex-card .exh{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;margin:0 0 12px!important;align-items:start!important}
+html body .pl .ex-card .exi2{display:contents!important}
+html body .pl .ex-card .exh h3{order:1!important;margin:0!important;font-size:18px!important;line-height:1.45!important;text-align:right!important;
+  display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+html body .pl .ex-card .exi{order:2!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;width:100%!important}
+html body .pl .ex-card .exm{width:100%!important;height:auto!important;aspect-ratio:4/3!important;object-fit:contain!important;margin:0!important;display:block!important}
+html body .pl .ex-card .tags{order:3!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:8px!important;margin:0!important}
+html body .pl .ex-card .tag{display:inline-flex!important;align-items:center!important;min-height:32px!important;padding:0 12px!important;font-size:13px!important;white-space:nowrap!important}
+}
