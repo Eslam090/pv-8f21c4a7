@@ -912,3 +912,35 @@ html:not([data-theme="light"]) .dx .dxwbtns button{background:#191F2A;border-col
  .dx .dx2{grid-auto-rows:min-content}
  .dx .dx2>.dxcard{align-self:start}
 }
+
+/* 1440 meal row: image column must match the 78px thumb */
+@media(min-width:900px){.dx .dxmh2{grid-template-columns:auto 78px minmax(0,1fr) auto}}
+@media(max-width:899px){
+ .dx .dxwcard{padding:10px}
+ .dx .dxwbtns button{font-size:11.5px;min-height:36px;padding:0 2px}
+}
+/* weekly card: donut left, legend right (reference) */
+@media(max-width:520px){
+ .dx .dxwkb{flex-direction:row;gap:6px}
+ .dx .dxwkb .dxdonut{width:56px;height:56px;flex:none}
+ .dx .dxwkl{width:auto;flex:1 1 auto;gap:4px}
+ .dx .dxwkl>div{font-size:9.5px;gap:3px}
+ .dx .dxwkl>div b{font-size:11.5px;padding-inline-start:3px}
+ .dx .dxwkl>div i{width:8px;height:8px}
+ .dx .dxwkc{font-size:9.5px;line-height:1.4}
+ .dx .dxwfull{font-size:11px;min-height:36px;margin-top:7px}
+}
+
+.dx .dxwkl .lgs{display:none}
+@media(max-width:520px){
+ .dx .dxwkl .lgl{display:none}
+ .dx .dxwkl .lgs{display:inline}
+ .dx .dxwkb .dxdonut{width:54px;height:54px}
+ .dx .dxwkb .dxdc b{font-size:12px}
+ .dx .dxwkb .dxdc span{display:none}
+ .dx .dxwkb .dxdc{justify-content:center}
+ .dx .dxwkl>div{font-size:9.5px}
+ .dx .dxwkl>div b{font-size:11.5px}
+ .dx .dxwbtns{gap:3px}
+ .dx .dxwbtns button{font-size:9.4px;letter-spacing:-.2px;padding:0;min-height:34px}
+}
