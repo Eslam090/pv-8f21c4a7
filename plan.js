@@ -1,6 +1,25 @@
+
+function ptlCard(t){t=String(t||'').trim();if(!t||document.querySelector('#app .ptl'))return;const a=document.getElementById('app');if(!a)return;const c=document.createElement('div');c.className='c ptl';c.textContent=t;a.insertBefore(c,a.firstChild)}
+/* exercise images: early chunk start, IndexedDB cache, skeletons, one retry */
+const loadedAssets=new Set(),assetTries={};
+const IDBN='pv-eximg-v4';
+function idbOpen(){return new Promise(r=>{try{const q=indexedDB.open(IDBN,1);q.onupgradeneeded=()=>q.result.createObjectStore('i');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}})}
+function idbAll(){return idbOpen().then(db=>db?new Promise(r=>{const o={};try{const c=db.transaction('i').objectStore('i').openCursor();c.onsuccess=()=>{const x=c.result;if(x){o[x.key]=x.value;x.continue()}else r(o)};c.onerror=()=>r(o)}catch(e){r(o)}}):{})}
+function idbPut(kv){idbOpen().then(db=>{if(!db)return;try{const st=db.transaction('i','readwrite').objectStore('i');Object.keys(kv).forEach(k=>st.put(kv[k],k))}catch(e){}})}
+const cachedKeys=new Set();
+const hydrated=Promise.race([idbAll().then(o=>{window.EXIMG=window.EXIMG||{};Object.keys(o).forEach(k=>{if(!window.EXIMG[k]){window.EXIMG[k]=o[k]}cachedKeys.add(k)})}),new Promise(r=>setTimeout(r,500))]).catch(()=>{});
+function startChunk(i){startChunk.p=startChunk.p||{};if(startChunk.p[i])return startChunk.p[i];if(loadedAssets.has(i)||assetTries[i]>=2)return Promise.resolve();
+ assetTries[i]=(assetTries[i]||0)+1;
+ return startChunk.p[i]=new Promise(r=>{const sc=document.createElement('script');sc.src='exassets'+i+'.js?v=4';sc.onload=()=>{loadedAssets.add(i);delete startChunk.p[i];r()};sc.onerror=()=>{sc.remove();delete startChunk.p[i];r()};document.head.appendChild(sc)})}
+try{JSON.parse(localStorage.getItem('pv_exneed')||'[]').slice(0,8).forEach(i=>startChunk(i))}catch(e){}
 (function(){
 const $=id=>document.getElementById(id),sb=(window.__sb=window.__sb||supabase.createClient(SB.url,SB.key));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function accItem(title,inner,icon){return `<div class="acb"><button type="button" class="ach" aria-expanded="false"><span class="aci">${icon||'<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>'}</span><b>${esc(title)}</b><span class="chv"><svg viewBox="0 0 24 24"><path d="M6 9.5 12 15l6-5.5"/></svg></span></button><div class="acp"><div><div class="aci2">${inner}</div></div></div></div>`}
+function accBind(){if(accBind.d)return;accBind.d=1;document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.ach');if(!b)return;const a=b.closest('.acc');if(!a)return;
+ const it=b.parentElement,open=!it.classList.contains('on');
+ a.querySelectorAll('.acb').forEach(x=>{x.classList.remove('on');const h=x.querySelector('.ach');if(h)h.setAttribute('aria-expanded','false')});
+ if(open){it.classList.add('on');b.setAttribute('aria-expanded','true')}});}
 const ar=n=>String(n).replace(/\d/g,d=>'0123456789'[d]);
 let me,cid,own=true,plan,exs=[],logs=[],sec;
 function say(t,ok){$('msg').textContent=t;$('msg').className='m '+(ok?'ok':'er')}
@@ -18,7 +37,8 @@ function chart(pts,unit){
 function exImgs(e){
  const ok=p=>typeof p==='string'&&/^assets\/exercises\/[a-z0-9][a-z0-9_-]*\.(png|webp|jpg)$/i.test(p);
  const src=p=>{if(!ok(p))return null;const v=(window.EXPRI&&window.EXPRI[p])||(window.EXIMG&&window.EXIMG[p]);return Array.isArray(v)?v.join(''):(v||null)};
- const f=(p,l)=>src(p)?`<img class="exm" onclick="return EXLB(this)" src="${src(p)}" alt="${esc(e.name)} - ${l}" title="رسم توضيحي عام للحركة، مش صورة العميل" loading="lazy" decoding="async">`:'';
+ const f=(p,l)=>{if(!ok(p))return '';const u=src(p);if(u)return `<img class="exm" onclick="return EXLB(this)" src="${u}" alt="${esc(e.name)} - ${l}" title="رسم توضيحي عام للحركة، مش صورة العميل" decoding="async">`;
+  return `<span class="exm sk${assetFailed(p)?' fail':''}" data-p="${esc(p)}" data-l="${l}" data-n="${esc(e.name)}"></span>`};
  const h=f(e.image_start,'الوضع 1')+f(e.image_end,'الوضع 2');
  return h?`<div class="exi">${h}</div>`:''}
 function exSum(e){const st=Array.isArray(e.sets)?e.sets:[];const rp=[...new Set(st.map(x=>x&&x.reps).filter(v=>v!=null&&v!==''))];
@@ -71,7 +91,15 @@ function render(){setTimeout(tDraw,0);const L=(exs.find(e=>e.section===sec)||{})
  let days=secs.map(s=>({s,l:exs.find(e=>e.section===s).section_label||s}));
  if(secs.length===8)days=[...days.slice(0,4),{r:1},...days.slice(4),{r:1}];
  days=days.filter((x,i)=>!(x.r&&i&&days[i-1].r));
- $('tabs').innerHTML=days.map((x,i)=>x.r?`<button data-r="REST${i}" class="${sec==='REST'+i?'on':''}">راحة</button>`:`<button data-s="${esc(x.s)}" class="${x.s===sec?'on':''}">${esc(x.l)}</button>`).join('');
+ const wk=(()=>{const train=days.filter(x=>!x.r),W=new Array(7).fill(null);
+  const slots=train.length<=4?[0,1,3,4]:[0,1,2,3,4,5,6];
+  train.slice(0,7).forEach((x,i)=>W[slots[i]]=x);
+  return W.map((x,i)=>{if(!x)return {rest:1,i};return {...x,i}});
+ })();
+ $('tabs').innerHTML='<div class="wk" role="list">'+wk.map((x,i)=>{const key=x.rest?'REST'+i:x.s,on=sec===key;
+  const done=localStorage.getItem('pv_done_'+key)==='1';
+  return `<div class="wkr${x.rest?' rest':''}${on?' on':''}" role="listitem" data-k="${esc(key)}"><span class="dno">${ar(i+1)}</span><span class="dnm">${x.rest?'يوم راحة':esc(x.l)}</span><span class="bdg ${x.rest?'rs':'st'}">${x.rest?'راحة':'قوة'}</span><span class="wkc"><input type="checkbox" data-wkc="${esc(key)}" aria-label="تمارين يوم ${ar(i+1)} خلصت" ${done?'checked':''}></span></div>`}).join('')+'</div>';
+ accBind();
  if(String(sec).startsWith('REST')){$('ex').innerHTML='<div class="c"><h2>يوم راحة</h2><div class="tg">مفيش تمارين في اليوم ده حسب الجدول.</div></div>';prog();
   const by={};logs.filter(l=>l.done).forEach(l=>by[l.log_date]=(by[l.log_date]||0)+(+l.weight||0)*(+l.reps||0));
   $('tot').innerHTML=chart(Object.keys(by).sort().map(k=>({d:k,v:by[k]})));return}
@@ -86,10 +114,18 @@ function render(){setTimeout(tDraw,0);const L=(exs.find(e=>e.section===sec)||{})
  prog();
  const by={};logs.filter(l=>l.done).forEach(l=>by[l.log_date]=(by[l.log_date]||0)+(+l.weight||0)*(+l.reps||0));
  $('tot').innerHTML=chart(Object.keys(by).sort().map(k=>({d:k,v:by[k]})));loadAssets()}
-const loadedAssets=new Set(),assetTries={};
-function loadAssets(){const need=new Set();exs.filter(e=>e.section===sec).forEach(e=>[e.image_start,e.image_end].forEach(q=>{if(q&&window.EXIDX&&window.EXIDX[q])[].concat(window.EXIDX[q]).forEach(i=>need.add(i))}));
- const miss=[...need].filter(i=>!loadedAssets.has(i)&&(assetTries[i]||0)<2);if(!miss.length)return;
- Promise.all(miss.map(i=>new Promise(r=>{assetTries[i]=(assetTries[i]||0)+1;const sc=document.createElement('script');sc.src='exassets'+i+'.js?v=4';sc.onload=()=>{loadedAssets.add(i);r()};sc.onerror=r;document.head.appendChild(sc)}))).then(()=>render())}
+function chunksOf(p){const v=window.EXIDX&&window.EXIDX[p];return v==null?[]:[].concat(v)}
+function assetFailed(p){const c=chunksOf(p);if(!c.length)return true;return c.some(i=>!loadedAssets.has(i)&&(assetTries[i]||0)>=2&&!(startChunk.p&&startChunk.p[i]))}
+function pathsOfSec(){const o=[];exs.filter(e=>e.section===sec).forEach(e=>[e.image_start,e.image_end].forEach(q=>{if(q&&window.EXIDX&&window.EXIDX[q])o.push(q)}));return o}
+function fillImgs(){document.querySelectorAll('#ex .exm.sk').forEach(el=>{const p=el.dataset.p,v=(window.EXPRI&&window.EXPRI[p])||(window.EXIMG&&window.EXIMG[p]);
+  if(v){const u=Array.isArray(v)?v.join(''):v;const im=new Image();im.className='exm';im.decoding='async';im.alt=(el.dataset.n||'')+' - '+(el.dataset.l||'');im.title='رسم توضيحي عام للحركة، مش صورة العميل';im.onclick=()=>EXLB(im);im.src=u;el.replaceWith(im)}
+  else if(assetFailed(p))el.classList.add('fail')})}
+function saveImgs(){const kv={};pathsOfSec().forEach(p=>{const v=window.EXIMG&&window.EXIMG[p];if(v&&!cachedKeys.has(p)){kv[p]=Array.isArray(v)?v.join(''):v;cachedKeys.add(p)}});if(Object.keys(kv).length)idbPut(kv)}
+function loadAssets(){const need=new Set();pathsOfSec().forEach(p=>{if(!(window.EXIMG&&window.EXIMG[p]))chunksOf(p).forEach(i=>need.add(i))});
+ try{localStorage.setItem('pv_exneed',JSON.stringify([...new Set(pathsOfSec().flatMap(chunksOf))].slice(0,8)))}catch(e){}
+ const miss=[...need].filter(i=>!loadedAssets.has(i)&&(assetTries[i]||0)<2);
+ if(!miss.length){fillImgs();return}
+ Promise.all(miss.map(i=>startChunk(i).then(()=>{fillImgs();saveImgs()}))).then(()=>{fillImgs();saveImgs();if(miss.some(i=>!loadedAssets.has(i)&&(assetTries[i]||0)<2))setTimeout(loadAssets,400);else fillImgs()})}
 function exChart(id){const by={};logs.filter(l=>l.exercise_id===id&&l.done&&l.weight!=null).forEach(l=>by[l.log_date]=Math.max(by[l.log_date]||0,+l.weight));
  $('ch'+id).innerHTML='<div class="tg">أعلى وزن في اليوم (كجم)</div>'+chart(Object.keys(by).sort().map(k=>({d:k,v:by[k]})))}
 async function save(inp){const e=inp.dataset.e,n=+inp.dataset.n,d=$('dt').value,box=inp.closest('.sr');
@@ -104,7 +140,11 @@ async function saveNote(id){const ex=exs.find(x=>String(x.id)===String(id)),ta=d
  const {error}=await sb.from('plan_exercises').update({note:val}).eq('id',ex.id);
  if(error)return say('مقدرتش أحفظ الملاحظة: '+error.message,0);ex.note=val;say('تم حفظ الملاحظة ✔',1)}
 document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.e)save(e.target)});
-document.addEventListener('click',e=>{const t=e.target;if(t.dataset.neg){say('نيجاتيف: في آخر مجموعة نزّل الوزن ببطء ٣ إلى ٤ ثواني.',1)}else if(t.dataset.s){sec=t.dataset.s;render()}else if(t.dataset.r){sec=t.dataset.r;render()}else if(t.dataset.cns)saveNote(t.dataset.cns)
+document.addEventListener('click',e=>{const t=e.target;
+ const wr=t.closest&&t.closest('.wkr');
+ if(wr){if(t.dataset.wkc){const k=t.dataset.wkc;localStorage.setItem('pv_done_'+k,t.checked?'1':'0');return}
+  const k=wr.dataset.k;if(String(k).startsWith('REST'))sec=k;else sec=k;render();return}
+ if(t.dataset.neg){say('نيجاتيف: في آخر مجموعة نزّل الوزن ببطء ٣ إلى ٤ ثواني.',1)}else if(t.dataset.s){sec=t.dataset.s;render()}else if(t.dataset.r){sec=t.dataset.r;render()}else if(t.dataset.cns)saveNote(t.dataset.cns)
  else if(t.dataset.ch)exChart(t.dataset.ch)
  else if(t.closest('[data-tp]'))tToggle();else if(t.closest('[data-ts]'))tSkip()});
 (async()=>{const {data}=await sb.auth.getSession();if(!data.session){$('need').classList.remove('hide');return}
@@ -112,9 +152,9 @@ document.addEventListener('click',e=>{const t=e.target;if(t.dataset.neg){say('ن
  const p=(await sb.from('workout_plans').select('*').eq('client_id',cid).order('created_at',{ascending:false}).limit(1)).data||[];
  $('app').classList.remove('hide');
  if(!p.length){$('app').innerHTML='<div class="c">مفيش خطة تمرين متسجّلة على الحساب ده لسه.</div>';return}
- plan=p[0];$('ttl').textContent=String(plan.title||'').replace(/\s*[—-]\s*مرحلة OPT.*$/,'');if(!own)$('who').textContent='عرض المدرّب (قراءة فقط)';
+ plan=p[0];ptlCard(String(plan.title||'').replace(/\s*[—-]\s*مرحلة OPT.*$/,''));if(!own)$('who').textContent='عرض المدرّب (قراءة فقط)';
  const KC=['k','kx','ky','kz'];
- const cr=(plan.cardio||[]).map((c,i)=>`<div class="c ${KC[i%KC.length]}"><h2>${esc(c.title)}</h2><ol>${(c.steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>`).join('');$('cardio').innerHTML=cr?`<div class="crg">${cr}</div>`:'';
+ const cr=(plan.cardio||[]).map((c,i)=>accItem(c.title,`<ol>${(c.steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`)).join('');$('cardio').innerHTML=cr?`<div class="acc">${cr}</div>`:'';accBind();
  const since=new Date(Date.now()-120*864e5).toISOString().slice(0,10);
  const [exR,logR]=await Promise.all([
    sb.from('plan_exercises').select('*').eq('plan_id',plan.id).order('position'),
@@ -123,7 +163,7 @@ document.addEventListener('click',e=>{const t=e.target;if(t.dataset.neg){say('ن
  if(!exs.length){$('app').innerHTML='<div class="c em">مفيش تمارين متسجّلة على خطتك لسه. أول ما الكوتش يضيفها هتظهر هنا.</div>';return}
  logs=logR.data||[];
  $('dt').value=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);$('dt').onchange=render;
- sec=exs[0]&&exs[0].section;render()})();
+ sec=exs[0]&&exs[0].section;await hydrated;loadAssets();render();saveImgs()})();
 })();
 
 ;(function(){function boot(){var lb=document.createElement('div');lb.className='exlb';var im=document.createElement('img');im.alt='';var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-label','إغلاق');bt.innerHTML='&times;';lb.appendChild(im);lb.appendChild(bt);document.body.appendChild(lb);function close(){lb.classList.remove('on');im.removeAttribute('src')}window.EXLB=function(el){if(!el)return false;im.src=el.currentSrc||el.src;im.alt=el.alt||'';lb.classList.add('on');return false};document.addEventListener('click',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.classList.contains('exm')){window.EXLB(t);e.preventDefault()}},true);lb.addEventListener('click',function(e){if(e.target===lb||e.target===bt)close()});document.addEventListener('keydown',function(e){if(e.key==='Escape')close()})}if(document.body)boot();else document.addEventListener('DOMContentLoaded',boot)})();
