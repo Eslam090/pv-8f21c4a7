@@ -54,3 +54,7 @@ sb.auth.getSession().then(async r=>{
   +'<div class="povg">'+stats.map(([k,v])=>'<div class="povs"><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div>').join('')+'</div>';
 }).catch(()=>{});
 })();
+
+/* hide the empty daily-volume card (title included) whatever render path drew it */
+(function(){function tidy(){var t=document.getElementById('tot');if(!t)return;var c=t.parentNode;if(!c||!c.querySelector)return;var has=!!t.querySelector('svg');if(has){c.style.display=''}else if(t.textContent.trim()===''){c.style.display='none'}else{c.style.display=''}}
+if(document.readyState!=='loading'){setInterval(tidy,700)}else{document.addEventListener('DOMContentLoaded',function(){setInterval(tidy,700)})}})();
