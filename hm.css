@@ -70,12 +70,13 @@
 .hmx .hm2h svg{width:15px;height:15px;fill:none;stroke:#F66B0E;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .hmx .hm2b{margin-inline-start:auto;display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:900;color:#F66B0E;text-decoration:none;background:#FFF1E8;border-radius:999px;padding:7px 10px;min-height:30px}
 .hmx .hm2g{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.hmx .hmc{display:grid;gap:4px;text-decoration:none;border-radius:13px;padding:6px;min-width:0}
+.hmx .hmc{display:grid;gap:5px;text-decoration:none;border-radius:13px;padding:6px;min-width:0;align-content:start}
 .hmx .hmc img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block}
+.hmx .hmcl{display:grid;justify-items:center;gap:1px;min-width:0}
 .hmx .hmcn{font-size:9.5px;font-weight:900;color:#171923;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hmx .hmcs{display:flex;align-items:center;justify-content:center;gap:3px;font-size:8.6px;font-weight:800}
+.hmx .hmcs{display:inline-flex;align-items:center;gap:2px;font-size:8.4px;font-weight:800;white-space:nowrap;flex:0 0 auto}
 .hmx .hmcs svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:2.4}
-.hmx .hmct{font-size:8.6px;font-weight:800;color:#6B7280;text-align:center;white-space:nowrap}
+.hmx .hmct{font-size:8.6px;font-weight:800;color:#6B7280;text-align:center;white-space:nowrap;margin-top:1px}
 .hmx .hmc.m1{background:#FFF6EF}.hmx .hmc.m2{background:#EFF8F3}.hmx .hmc.m3{background:#F6F1FD}.hmx .hmc.m4{background:#EDF4FE}
 .hmx .hmc.ok .hmcs{color:#16A779}.hmx .hmc.no .hmcs{color:#E5484D}.hmx .hmc.next .hmcs{color:#8A94A3}
 
@@ -91,11 +92,11 @@
 .hmx .hrs{font-size:10px;font-weight:800;color:#6B7280}
 .hmx .hchart{position:relative}
 .hmx .hchart svg{width:100%;height:56px;display:block;overflow:visible}
-.hmx .hbub{position:absolute;top:-2px;inset-inline-start:6px;background:#FF6B35;color:#fff;font-size:9.5px;font-weight:900;border-radius:999px;padding:3px 7px}
+.hmx .hbub{direction:ltr;unicode-bidi:isolate;position:absolute;top:-2px;inset-inline-start:6px;background:#FF6B35;color:#fff;font-size:9.5px;font-weight:900;border-radius:999px;padding:3px 7px}
 .hmx .hrbtn{display:grid;place-items:center;min-height:32px;border-radius:999px;background:#FF6B35;color:#fff;font-size:10.5px;font-weight:900;text-decoration:none}
-.hmx .hrwv{display:flex;align-items:center;gap:6px}
-.hmx .hrwv img{width:54px;height:54px;object-fit:contain;flex:0 0 auto}
-.hmx .hrwn{display:grid;gap:2px;flex:1;min-width:0}
+.hmx .hrwv{display:flex;align-items:stretch;gap:6px;flex:1 1 auto;min-height:96px}
+.hmx .hrwv img{width:42%;max-width:104px;height:auto;object-fit:contain;flex:0 0 auto;align-self:stretch;order:-1}
+.hmx .hrwn{display:grid;gap:2px;flex:1;min-width:0;align-content:center}
 .hmx .hrwn b{font-size:19px;font-weight:900;color:#171923;line-height:1.1}
 .hmx .hrwn b i{font-size:10px;font-weight:800;font-style:normal;color:#5A6472}
 .hmx .hrwn span{font-size:9.5px;font-weight:800;color:#5A6472}
@@ -169,7 +170,7 @@ html:not([data-theme="light"]) .hmx .hre{color:#9AA4B2}
 
 /* ===== البوتوم بار العائم ===== */
 body.hmp .bn{inset-inline:10px!important;width:auto!important;transform:none!important;margin:0!important;bottom:10px!important;border-radius:22px;box-shadow:0 10px 26px rgba(16,24,40,.18);border:1px solid #EDF0F5;overflow:hidden}
-body.hmp .mn{padding-bottom:96px}
+body.hmp .mn{padding-bottom:84px}
 html:not([data-theme="light"]) body.hmp .bn{background:#161C26;border-color:#252C39}
 .hmx,.hmx *{min-width:0}
 .hmx .hqt small,.hmx .hmcn{overflow-wrap:anywhere}
