@@ -76,7 +76,7 @@ function mealsHtml(){
   const im=(window.DFOOD&&(window.DFOOD[IMG[(String(m.name||'').split(' ')[0])]||window.DFOOD[['breakfast','lunch','snack','dinner'][i]]]))||'';
   return `<a class="hmc m${i+1} ${st}" href="diet.html">
    ${im?`<img src="${im}" alt="${esc(m.name||'وجبة')}" loading="lazy">`:''}
-   <span class="hmcn">${esc(String(m.name||'وجبة').split(' ')[0])}</span>
+   <span class="hmcn">${esc(String(m.name||'وجبة'))}</span>
    <span class="hmcs"><svg viewBox="0 0 24 24">${ic}</svg>${txt}</span>
    <span class="hmct">${esc(m.time_label||'')}</span></a>`}).join('');
 }
@@ -126,14 +126,17 @@ let me=null;
  ]);
  const p=P[0]&&P[0].data||{},WL=(P[1]&&P[1].data)||[],TG=(P[2]&&P[2].data)||[],CK=(P[3]&&P[3].data)||[],DP=(P[4]&&P[4].data)||[],DW=(P[5]&&P[5].data)||[];
  name=(p&&p.full_name)||'';pkg=(p&&(p.package_label||p.package||p.plan_name))||'';
- pts=WL.filter(x=>x.weight!=null&&x.log_date);
- if(pts.length<2&&CK.length)pts=CK.filter(x=>x.weight!=null).map(x=>({log_date:x.week_date,weight:x.weight}));
+ const M=new Map();
+ CK.filter(x=>x.weight!=null&&x.week_date).forEach(x=>M.set(String(x.week_date).slice(0,10),+x.weight));
+ WL.filter(x=>x.weight!=null&&x.log_date).forEach(x=>M.set(String(x.log_date).slice(0,10),+x.weight));
+ pts=[...M.entries()].sort((a,b)=>a[0]<b[0]?-1:1).map(([d,w])=>({log_date:d,weight:w}));
  target=TG.length&&TG[0].target!=null?+TG[0].target:null;
  water=DW.length?(+DW[0].ml||0):0;
  if(DP.length){
   try{meals=((await sb.from('diet_meals').select('*').eq('plan_id',DP[0].id).order('position')).data)||[]}catch(e){}
   try{logs=((await sb.from('diet_logs').select('meal_id,log_date,done').eq('client_id',cid).eq('log_date',TODAY).limit(50)).data)||[]}catch(e){}
  }
+ if(!pkg){const k=$('hPk');if(k)k.style.display='none'}
  render();
 })();
 
