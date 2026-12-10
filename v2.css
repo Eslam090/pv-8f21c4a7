@@ -907,3 +907,8 @@ html:not([data-theme="light"]) .dx .dxwbtns button{background:#191F2A;border-col
  .dx .dxwkl>div b{font-size:13px;padding-inline-start:5px}
  .dx .dxwkl>div span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
+
+@media(min-width:900px){
+ .dx .dx2{grid-auto-rows:min-content}
+ .dx .dx2>.dxcard{align-self:start}
+}
