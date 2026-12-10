@@ -196,6 +196,7 @@
 .dy-stat .ic{width:24px;height:24px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin:0 auto 5px}
 .dy-stat .ic svg{width:14px;height:14px}
 .dy-stat b{display:block;font-size:14px;font-weight:900;color:#171923;line-height:1.15}
+.dy-stat.txt b{font-size:10px;line-height:1.3;padding:0 2px}
 .dy-stat u{display:block;text-decoration:none;font-size:8px;font-weight:700;color:#7A8290;margin-top:3px;line-height:1.3}
 .dy-ex{display:grid;grid-template-columns:72px 1fr;gap:9px;padding:9px;border:1px solid #EEF1F6;border-radius:16px;margin-bottom:9px;background:#fff;align-items:center}
 .dy-ex .im{position:relative;width:72px;height:72px;border-radius:12px;overflow:hidden;background:#EEF1F6}
@@ -276,9 +277,9 @@
    ['#9064D8','M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6L12 16.8 6.6 19.6l1.2-6L3.3 9.4l6.1-.8z',AR(done)+' من '+AR(ex.length),'تمارين مكتملة'],
    ['#16A779','M4 7h16M4 12h10M4 17h7',AR(tot),'مجموعات النهاردة'],
    ['#FF6B35','M12 5v14M5 12h14',AR(ex.length),'عدد التمارين'],
-   ['#3985E8','M4 18V9m5 9V5m5 13v-7m5 7V7',esc(secLabel),'القسم']
+   ['#3985E8','M4 18V9m5 9V5m5 13v-7m5 7V7',esc(secLabel),'القسم',1]
   ];
-  return cards.map(c=>'<div class="dy-stat"><div class="ic" style="background:'+c[0]+'1a"><svg viewBox="0 0 24 24" fill="none" stroke="'+c[0]+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="'+c[1]+'"/></svg></div><b>'+c[2]+'</b><u>'+c[3]+'</u></div>').join('');
+  return cards.map(c=>'<div class="dy-stat'+(c[4]?' txt':'')+'"><div class="ic" style="background:'+c[0]+'1a"><svg viewBox="0 0 24 24" fill="none" stroke="'+c[0]+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="'+c[1]+'"/></svg></div><b>'+c[2]+'</b><u>'+c[3]+'</u></div>').join('');
  }
  function isDone(x){const n=(x.sets||[]).length; if(!n) return false; let c=0; for(let i=1;i<=n;i++) if(doneSet.has(x.id+'|'+i)) c++; return c>=n;}
  function doneCount(x){const n=(x.sets||[]).length; let c=0; for(let i=1;i<=n;i++) if(doneSet.has(x.id+'|'+i)) c++; return c;}
@@ -312,7 +313,7 @@
   const n=(x.sets||[]).length; const ok=isDone(x);
   const rows=[]; for(let i=1;i<=n;i++) rows.push({client_id:cid,exercise_id:id,log_date:today,set_no:i,done:!ok});
   if(ok){ await q(sb.from('set_logs').delete().eq('client_id',cid).eq('exercise_id',id).eq('log_date',today)); rows.forEach(r=>doneSet.delete(id+'|'+r.set_no)); }
-  else { const r=await sb.from('set_logs').upsert(rows,{onConflict:'client_id,exercise_id,log_date,set_no'}); if(r.error){ const r2=await sb.from('set_logs').insert(rows); if(r2.error){ toast('مش قادر أسجّل دلوقتي، جرّب تاني'); return; } } rows.forEach(x=>doneSet.add(id+'|'+x.set_no)); }
+  else { const r=await sb.from('set_logs').upsert(rows,{onConflict:'client_id,exercise_id,log_date,set_no'}); if(r.error){ const r2=await sb.from('set_logs').insert(rows); if(r2.error){ toast(cid?'المعاينة للقراءة فقط — التسجيل بيتاح من حساب المتدرب':'مش قادر أسجّل دلوقتي، جرّب تاني'); return; } } rows.forEach(x=>doneSet.add(id+'|'+x.set_no)); }
   paint();
  }
  function toast(t){const m=document.getElementById('msg'); if(!m) return; m.textContent=t; m.classList.add('on'); setTimeout(()=>m.classList.remove('on'),2600);}
@@ -320,7 +321,7 @@
   const all=[]; ex.forEach(x=>{const n=(x.sets||[]).length; for(let i=1;i<=n;i++) all.push({client_id:cid,exercise_id:x.id,log_date:today,set_no:i,done:true});});
   if(!all.length){toast('لا توجد تمارين في اليوم ده');return;}
   const r=await sb.from('set_logs').upsert(all,{onConflict:'client_id,exercise_id,log_date,set_no'});
-  if(r.error){toast('مش قادر أسجّل دلوقتي، جرّب تاني');return;}
+  if(r.error){toast(cid?'المعاينة للقراءة فقط — التسجيل بيتاح من حساب المتدرب':'مش قادر أسجّل دلوقتي، جرّب تاني');return;}
   all.forEach(a=>doneSet.add(a.exercise_id+'|'+a.set_no)); paint(); toast('تم إنهاء اليوم التدريبي');
  });
  (async function(){
