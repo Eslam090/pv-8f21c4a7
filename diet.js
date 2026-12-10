@@ -64,6 +64,7 @@ function render(){
  const eaten=mt(done.flatMap(eff));
  const fatT=plan.fat_g??all.f,fatEst=plan.fat_g==null,kg=n=>AN(r1(n));
  const kT=tg.kcal||0,kD=eaten.kcal||0,rem=Math.max(0,kT-kD),pc=kT?Math.min(1,kD/kT):0;
+ if($('dxdate'))$('dxdate').textContent=dxDate(d);
  if($('dxsub')){var _t=String(plan.title||''),_d=String(plan.diet_type||'');$('dxsub').textContent=[_t,(_d&&_t.indexOf(_d)<0)?_d:''].filter(Boolean).join(' · ')||'خطة التغذية'}
  const xs=(l,v,g)=>g?`<span>${l} <bdi dir="ltr">${kg(v)} من ${kg(g)}</bdi> جم</span>`:'';
  const ICONSUM='<svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>';
