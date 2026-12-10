@@ -56,5 +56,17 @@ sb.auth.getSession().then(async r=>{
   card('tur','heart','التعافي',avg!=null?(avg>=7?'جيد':avg>=6?'متوسط':'قليل'):'لسه مفيش بيانات',avg!=null?('نوم '+num(avg)+' ساعة'+(rest>0?' · '+rest+' يوم راحة':'')):'محتاج متابعة نوم أو راحة','track.html',avg==null),
   card('gld','tro','الإنجازات',ach.length?String(ach.length):'لسه مفيش بيانات',ach.length?ach.slice(-2).join(' · '):'مفيش محطات محققة','progress.html',!ach.length)
  ].join('');
+
+ /* fallback: لو كارت الوزن الأصلي فضل فاضي، املأه من نفس البيانات الحقيقية */
+ setTimeout(()=>{
+  const v=document.getElementById('wv'); if(!v)return;
+  const txt=(v.textContent||'').replace(/[\s\u00a0]/g,'');
+  if(txt && txt!=='—' && txt!=='-')return;
+  if(!pts.length)return;
+  const lw=Number(pts[pts.length-1].weight);
+  v.textContent=lw.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
+  const d=document.getElementById('wd'); if(d)d.textContent='آخر قياس · '+new Date(pts[pts.length-1].log_date+'T12:00:00').toLocaleDateString('ar-EG',{day:'numeric',month:'long'});
+  const g=document.getElementById('wg'); if(g)g.textContent='الهدف: '+(goal!=null?goal+' كجم':'مش متسجل');
+ },1800);
 }).catch(()=>{});
 })();
