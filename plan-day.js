@@ -337,9 +337,9 @@ openDay=function(sec){
  var ph=exImg2(ex[0]||{});
  el.innerHTML='<div class="hero2"><div class="heroimg">'+(ph?'<img src="'+E(ph)+'" alt="">':'<span class="heroart">'+(mbPair('h',mus||c.k)||muscleSVG(mus||c.k))+'</span>')+'</div>'
   +'<div class="herobody"><button type="button" class="hbk" data-close="1" aria-label="رجوع">‹</button>'
-   +'<span class="hpill">يوم '+A(n||'')+'</span>'
-   +'<div class="htit"><b>'+E(lab)+'</b>'+(en?'<span>'+E(en)+'</span>':'')+'<i>'+E(d)+'</i></div>'
-   +'<span class="hdiag">'+(mbPair('h',mus||c.k)||muscleSVG(mus||c.k))+'</span></div>'
+   +'<span class="hdiag">'+(mbPair('h',mus||c.k)||muscleSVG(mus||c.k))+'</span>'
+   +'<div class="hmain"><span class="hpill">يوم '+A(n||'')+'</span>'
+   +'<div class="htit"><b>'+E(lab)+'</b>'+(en?'<span>'+E(en)+'</span>':'')+'<i>'+E(d)+'</i></div></div></div>'
   +'<svg class="hswoosh" viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M0 8 Q 50 -6 100 8 L100 12 L0 12 Z" fill="#FF6B35"/></svg></div>'
   +'<div class="st4">'
    +'<div class="s4" style="--c:#9064D8;--cbg:#F2ECFC">'+ICO.cup+'<b>'+A(st.doneSets)+' من '+A(st.sets)+'</b><span>مجموعات مكتملة</span></div>'
