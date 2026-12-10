@@ -689,14 +689,14 @@ html:not([data-theme="light"]) body .dx .acc .acb{border-color:#252C39;backgroun
 html body .dx .acc .ach .aci{border-radius:11px}
 
 /* ===== progress page (v3) ===== */
-.pg .pgh{position:relative;background:#161A22;border-radius:22px;padding:16px 16px 30px;color:#fff;overflow:hidden;margin-bottom:14px}
+.pg .pgh{position:relative;background:#161A22;border-radius:22px;padding:16px 16px 58px;color:#fff;overflow:hidden;margin-bottom:14px}
 .pg .pghtop{display:flex;align-items:center;justify-content:center;min-height:44px;margin-bottom:10px;position:relative;z-index:2}
 .pg .pglg{position:absolute;inset-inline-end:0;top:0}
 .pg .pgpill{background:#FF6B35;color:#fff;border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:900}
 .pg .pglg{width:38px;height:38px;border-radius:50%;background:#fff;color:#161A22;display:grid;place-items:center;font-weight:900;font-size:17px}
 .pg .pgtit{display:block;font-size:26px;font-weight:900;line-height:1.15;text-align:center}
 .pg .pgsub{display:block;font-size:13px;font-weight:700;color:#B9C1CE;text-align:center;margin-top:4px}
-.pg .pgwho{display:block;font-size:12px;font-weight:800;color:#FF8A5C;text-align:center;margin-top:6px}
+.pg .pgwho{display:block;font-size:12px;font-weight:800;color:#FF8A5C;text-align:center;margin-top:6px;position:relative;z-index:2}
 .pg .pgswoosh{position:absolute;left:0;right:0;bottom:0;width:100%;height:46px;display:block;z-index:1}
 .pg .pgchips{display:flex;gap:8px;overflow-x:auto;padding:0 2px 4px;margin-bottom:12px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .pg .pgchips::-webkit-scrollbar{display:none}
