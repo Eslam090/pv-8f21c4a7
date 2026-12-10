@@ -828,3 +828,4 @@ html:not([data-theme="light"]) .dx .dxwbtns button{background:#191F2A;border-col
 @media(min-width:900px){.srch{display:none}}
 .dx .dxwph img{width:92px;height:92px;border-radius:14px}
 .dx .dxwph{width:92px;height:92px}
+.pg{max-width:1100px;margin-inline:auto}
