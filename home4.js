@@ -205,4 +205,26 @@ document.addEventListener('click',e=>{
  const b=e.target.closest&&e.target.closest('#hShr,#hShr2');if(b){share()}
  const bell=e.target.closest&&e.target.closest('#hBell');if(bell){const t=document.getElementById('tchb');if(t)t.click();else window.open('https://wa.me/201094042817','_blank','noopener')}
 });
+
+/* ---- home header + date bar + weight card (reference layout) ---- */
+function hxBlocks(){
+ try{
+  var hm=document.getElementById('hm'), st=document.getElementById('hSt');
+  if(!hm||!st||document.getElementById('hxTop')) return;
+  var w=curW(), d=delta(), p=ringPct();
+  var dt=new Date();
+  var ds=WD[dt.getDay()]+'، '+dt.getDate()+' '+['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][dt.getMonth()];
+  var el=document.createElement('div'); el.id='hxTop';
+  el.innerHTML='<div class="hx-hdr"><img class="hx-logo" src="logo.svg" alt="د. إسلام راشد">'
+   +'<div class="hx-ha"><button class="hx-ib" id="hxBell" aria-label="الإشعارات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg></button>'
+   +'<span class="hx-av"><img src="logo.svg" alt=""></span></div></div>'
+   +'<div class="hx-bar"><span>'+ds+'</span><b>كابتن إسلام · متابعتك</b></div>'
+   +'<div class="hx-w"><div><div class="l">الوزن الحالي</div><div><span class="n">'+(w==null?'—':AN(w))+'</span> <span class="u">كجم</span></div>'
+   +'<div class="pills"><span>'+(p==null?'الهدف غير محدد':'تحقيق الهدف '+AN(p)+'%')+'</span><span>'+(d==null?'لا يوجد تغير':((d>0?'+':'')+AN(d)+' كجم'))+'</span></div></div>'
+   +'<div class="hx-ring">'+(p==null?'—':AN(p)+'%')+'</div></div>';
+  hm.insertBefore(el, st);
+  var b=document.getElementById('hxBell'); if(b) b.addEventListener('click',function(){var t=document.getElementById('tchb'); if(t)t.click();});
+ }catch(e){}
+}
+setTimeout(hxBlocks,400); setTimeout(hxBlocks,1600); setTimeout(hxBlocks,3200);
 })();
