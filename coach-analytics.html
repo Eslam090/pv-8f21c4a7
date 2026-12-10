@@ -36,6 +36,30 @@
 .tagup{font-size:11.5px;font-weight:800;color:#FF7A47;background:rgba(255,90,31,.10);border-radius:999px;padding:2px 8px;margin-inline-start:6px}
 .tagdn{font-size:11.5px;font-weight:800;color:#FF7A47;background:rgba(224,73,26,.10);border-radius:999px;padding:2px 8px;margin-inline-start:6px}
 .hide{display:none}
+/* ===== انستجرام: تفاعل البوستات وأفضل وقت نشر ===== */
+.ig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;margin-top:14px;align-items:start}
+#ig-gap{grid-column:1/-1}
+@media(max-width:980px){.ig{grid-template-columns:minmax(0,1fr)}}
+.igs{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px dashed var(--line)}
+.igs:first-of-type{border-top:0}
+.igs .rank{width:30px;height:30px;border-radius:50%;background:rgba(255,90,31,.14);color:var(--rd);font-weight:900;display:grid;place-items:center;font-size:13px;flex:0 0 auto}
+.igs b{font-size:17px;font-weight:900;font-family:KufiX,Cairo,sans-serif}
+.igs small{display:block;font-size:11.5px;color:var(--mut);font-weight:700}
+.igs .m{margin-inline-start:auto;text-align:end}
+.igs .m b{color:var(--rd);font-size:19px}
+.igb{display:flex;align-items:flex-end;gap:3px;height:148px;margin-top:14px;direction:rtl}
+#ig-ticks{direction:rtl}
+.igb i{flex:1;background:linear-gradient(180deg,#FF8A3D,#FF5A1F);border-radius:4px 4px 0 0;min-height:3px;display:block}
+.igb i.on{background:linear-gradient(180deg,#FFB37A,#FF7A47)}
+.igrow{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px dashed var(--line)}
+.igrow:first-of-type{border-top:0}
+.igrow small{color:var(--mut);font-weight:700;font-size:12.5px}
+.igrow b{margin-inline-start:auto;font-size:15px;font-weight:800;font-family:KufiX,Cairo,sans-serif}
+.igchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.igchips span{font-size:11.5px;font-weight:800;background:var(--soft,#212426);border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--ink)}
+.ignote{display:flex;gap:9px;align-items:flex-start;font-size:13px;font-weight:700;line-height:1.85;color:var(--ink);padding:7px 0;border-top:1px dashed var(--line)}
+.ignote:first-of-type{border-top:0}
+.ignote i{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:#FF5A1F;margin-top:9px}
 .cch-bn{display:none}
 @media(max-width:980px){.an{grid-template-columns:minmax(0,1fr)}.an-side,#card-chart,.an-week{grid-column:auto;grid-row:auto}}
 @media(max-width:900px){
@@ -89,8 +113,8 @@ html.locked #lgate{display:grid}
    </section>
    <div class="an-side">
     <section class="c" id="card-slots">
-     <h2>مواعيد النشر المقترحة</h2>
-     <p class="u-sub">مبنية على ساعات أعلى زيارات للموقع.</p>
+     <h2>ساعات أعلى زيارات للموقع</h2>
+     <p class="u-sub">زيارات الموقع آخر ٧ أيام — مش تفاعل انستجرام. مواعيد النشر من تحت.</p>
      <div id="slots"></div>
     </section>
     <section class="c" id="card-ring">
@@ -102,6 +126,25 @@ html.locked #lgate{display:grid}
     <h2>ملخص الأداء والوصول الأسبوعي</h2>
     <p class="u-sub">كله من زيارات الموقع المسجلة آخر 7 أيام.</p>
     <div id="wk"></div>
+   </section>
+  </div>
+  <div class="ig">
+   <section class="c" id="ig-best">
+    <div class="u-between" style="margin-bottom:2px"><h2>أفضل وقت نشر على انستجرام</h2><span class="u-badge nu">من أرقام الحساب</span></div>
+    <p class="u-sub">مبني على متوسط تفاعل كل بوست في كل ساعة نشر، من ١٢١ بوست عندهم أرقام تفاعل (من ٦٧٨ بوست في الأرشيف). الساعات اللي نُشر فيها ٥ بوستات أو أكتر بس.</p>
+    <div id="ig-slots"></div>
+   </section>
+   <section class="c" id="ig-chart">
+    <h2>تفاعل البوستات على مدار اليوم</h2>
+    <p class="u-sub">إجمالي التفاعل (لايك + كومنت + سيف + شير) حسب ساعة النشر، والبوستات اللي في كل ساعة.</p>
+    <div class="igb" id="ig-bars"></div>
+    <div class="ticks" id="ig-ticks"></div>
+    <div id="ig-totals" style="margin-top:12px"></div>
+    <div class="igchips" id="ig-arch"></div>
+   </section>
+   <section class="c" id="ig-gap">
+    <h2>اللي ناقص في البيانات</h2>
+    <div id="ig-note"></div>
    </section>
   </div>
  </div>
@@ -117,7 +160,7 @@ html.locked #lgate{display:grid}
  <button type="button" class="bn-thm" data-thm aria-label="الوضع الفاتح" title="الوضع الفاتح"></button>
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js?v=1"></script>
-<script src="coach-analytics.js?v=3"></script>
+<script src="coach-analytics.js?v=4"></script>
 <script src="side-widgets.js?v=3"></script>
 <script>
 (function(){
