@@ -209,7 +209,7 @@ body.hmp .mn{display:block!important}
 .hmx .hflr i.ok{color:#16A779;stroke:#16A779}
 .hmx .hflr i.no{color:#C3CAD6}
 .hmx .hflr i.ok svg{stroke:#16A779}.hmx .hflr i.no svg{stroke:#C3CAD6}
-.hmx .hwr{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.hmx .hwr{display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:nowrap;overflow:hidden}
 .hmx .hwrr{width:52px;height:52px;position:relative;display:grid;place-items:center;flex:none}
 .hmx .hwrr svg{position:absolute;inset:0;width:100%;height:100%}
 .hmx .hwrr b{font-size:11px;font-weight:900;color:#171923}
@@ -266,3 +266,54 @@ body.hmp .mn{display:block!important}
 .hmx .hwr{gap:4px}
 @media(min-width:900px){.hmx .hwg{width:54px;height:70px}}
 .hmx .hwrv b{white-space:nowrap}
+/* ==== تينت وأيقونات المرجع ==== */
+.hmx .hsc.s2{background:#EAF2FE}
+.hmx .hsc.s3{background:#FFF0E6}
+.hmx .hsc.s4{background:#FFF0E6}
+.hmx .hsc .ic{width:30px;height:30px;border-radius:10px;background:rgba(255,255,255,.75);margin-bottom:3px}
+.hmx .hsc .ic svg{width:19px;height:19px}
+.hmx .hsc.s2 .ic{color:#2F6FD0}
+.hmx .hsc.s3 .ic,.hmx .hsc.s4 .ic{color:#F0600F}
+.hmx .hsc b{font-size:14px;font-weight:900}
+.hmx .hsc small{font-size:9px}
+.hmx .hbtn{background:#fff;border:1px solid #E1E5EC;color:#3B4452}
+.hmx .hbtn.pri{background:#FF6B35;border-color:#FF6B35;color:#fff;box-shadow:0 3px 10px rgba(255,107,53,.28)}
+/* تمرين اليوم: صورة 40% شمال والنص يمين */
+.hmx #hEx{display:grid;grid-template-columns:1fr 40%;grid-template-areas:"hd hd" "inn im";gap:2px 9px;align-items:start}
+.hmx #hEx .hdch{grid-area:hd}
+.hmx #hEx .himg{grid-area:im;height:100%;min-height:96px;margin:0}
+.hmx #hEx #hExIn{grid-area:inn;display:flex;flex-direction:column;min-height:96px}
+/* المياه */
+.hmx .hwg{width:50px;height:70px}
+.hmx .hwrr{width:52px;height:52px}
+.hmx .hwrr b{font-size:12px}
+.hmx .hwrv b{font-size:15px;white-space:nowrap}
+.hmx .hwrv b i{font-size:11px}
+/* صفوف ملخص الأسبوع */
+.hmx .hwk div{position:relative;padding-inline-end:20px}
+.hmx .hwk em{position:absolute;inset-inline-end:0;top:50%;transform:translateY(-50%);width:15px;height:15px;display:grid;place-items:center}
+.hmx .hwk em svg{width:14px;height:14px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hmx .hwk em.w1{color:#F66B0E}.hmx .hwk em.w2{color:#16A779}.hmx .hwk em.w3{color:#3985E8}
+.hmx .hwk em svg{stroke:currentColor}
+/* مساحة أسفل الصفحة = ارتفاع البار */
+.hmx{padding-bottom:96px}
+.hmx .hco{margin-bottom:6px}
+@media(min-width:900px){
+ .hmx{padding-bottom:24px;align-content:start}
+ .hmx .hsc .ic{width:44px;height:44px;border-radius:14px}
+ .hmx .hsc .ic svg{width:26px;height:26px}
+ .hmx .hsc b{font-size:26px}
+ .hmx .hsc small{font-size:13px}
+ .hmx .hdc{min-height:0}
+ .hmx #hEx{grid-template-columns:38% 1fr}
+ .hmx #hEx .himg{min-height:150px}
+ .hmx #hEx #hExIn{min-height:150px}
+ .hmx .hwg{width:96px;height:132px}
+ .hmx .hwrr{width:92px;height:92px}.hmx .hwrr b{font-size:17px}
+ .hmx .hwrv b{font-size:28px}
+ .hmx .hwk em{width:20px;height:20px}.hmx .hwk em svg{width:18px;height:18px}
+ .hmx .hwk div{padding-inline-end:26px}
+}
+.sd .av img{width:100%;height:100%;object-fit:contain;display:block}
+.hmx .hcoav{overflow:hidden}
+.hmx .hcoav img{width:100%;height:100%;object-fit:contain;padding:5px;display:block}
