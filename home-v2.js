@@ -115,6 +115,24 @@ async function load(){
  const goal=T[0]&&T[0].target!=null?Number(T[0].target):null;
  state.goal=goal;
  $('hgoal').innerHTML='الهدف: '+(goal!=null?num(goal)+' كجم':'مش متسجل');
+ /* goal progress ring (merged from the AI design tool) */
+ (function(){
+  const el=$('hring'), arc=$('harc'), pct=$('hpct');
+  if(!el||!arc||!pct)return;
+  const all=[...pts,...cw].sort((a,b)=>a.d<b.d?-1:1);
+  const start=all.length?all[0].v:null;
+  let p=null;
+  if(start!=null&&goal!=null&&state.weight!=null&&Math.abs(start-goal)>0.01){
+   p=((start-state.weight)/(start-goal))*100;
+   p=isFinite(p)?Math.max(0,Math.min(100,Math.round(p))):null;
+  }
+  if(p==null){el.hidden=true;return}
+  const C=2*Math.PI*34;
+  el.hidden=false;
+  arc.style.strokeDasharray=C.toFixed(1);
+  arc.style.strokeDashoffset=(C*(1-p/100)).toFixed(1);
+  pct.textContent=p+'%';
+ })();
 
  /* nutrition: % of last 7 days with any diet log */
  const days7=[...Array(7)].map((_,i)=>iso(new Date(t.getTime()-i*DAY)));

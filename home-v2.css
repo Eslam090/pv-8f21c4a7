@@ -124,3 +124,15 @@ body.v2{background:var(--bg);color:var(--tx);font-family:'Alexandria','Cairo',sy
 @keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){.skel{animation:none}}
 .note{font-size:11px;color:var(--tx2);text-align:center;padding:2px 0 10px}
+
+/* goal progress ring - component merged from the AI design tool comparison */
+.hero .hring{position:absolute;inset-inline-end:16px;top:50%;transform:translateY(-50%);width:76px;height:76px}
+.hero .hring[hidden]{display:none}
+.hero .hring svg{width:76px;height:76px;transform:rotate(-90deg)}
+.hero .hring circle{fill:none;stroke-width:7;stroke-linecap:round}
+.hero .hring .bg{stroke:rgba(255,255,255,.3)}
+.hero .hring .fg{stroke:#fff;stroke-dasharray:213.6;stroke-dashoffset:213.6;transition:stroke-dashoffset .7s ease}
+.hero .hrt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#fff;text-align:center}
+.hero .hrt b{font-size:15px;line-height:1}
+.hero .hrt span{font-size:8.5px;opacity:.9}
+@media(min-width:760px){.hero .hring{width:96px;height:96px}.hero .hring svg{width:96px;height:96px}.hero .hrt b{font-size:19px}.hero .hrt span{font-size:10px}}
