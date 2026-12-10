@@ -207,15 +207,15 @@
 .dy-f{background:#F7F8FB;border:1px solid #EEF1F6;border-radius:9px;padding:3px 2px;text-align:center}
 .dy-f i{display:block;font-size:7.5px;color:#7A8290;font-style:normal;font-weight:700}
 .dy-f b{display:block;font-size:11px;font-weight:900;color:#171923;margin-top:1px}
-.dy-act{border:0;background:#FF6B35;color:#fff;font-family:inherit;font-size:9px;font-weight:900;border-radius:9px;padding:6px 4px;margin-top:6px;width:100%;min-height:26px}
-.dy-act.ok{background:#E8F6F0;color:#16A779}
+#app .dy-act{border:0;background:#FF6B35 !important;color:#fff !important;font-family:inherit;font-size:9px;font-weight:900;border-radius:9px;padding:6px 4px;margin-top:6px;width:100%;min-height:26px}
+#app .dy-act.ok{background:#E8F6F0;color:#16A779}
 .dy-prog{background:#fff;border:1px solid #EEF1F6;border-radius:16px;padding:11px;margin-top:2px}
 .dy-prog .rw{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:900;color:#171923}
 .dy-prog .rw span{color:#16A779}
 .dy-bar{height:8px;background:#EDF0F5;border-radius:99px;overflow:hidden;margin-top:8px}
 .dy-bar i{display:block;height:100%;background:#16A779;border-radius:99px;transition:width .3s}
-.dy-cta{width:100%;border:0;border-radius:16px;background:#FF6B35;color:#fff;font-family:inherit;font-size:14px;font-weight:900;padding:15px;margin-top:11px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px}
-.dy-cta svg{width:17px;height:17px}
+#app .dy-cta{width:100%;border:0;border-radius:16px;background:#FF6B35 !important;color:#fff !important;font-family:inherit;font-size:14px;font-weight:900;padding:15px;margin-top:11px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px}
+#app .dy-cta svg{width:17px;height:17px;stroke:#fff}
 @media(min-width:768px){
  .dy-top{grid-template-columns:repeat(4,1fr);gap:12px}
  .dy-stat{padding:14px 8px}.dy-stat b{font-size:20px}.dy-stat u{font-size:10px}
@@ -257,7 +257,7 @@
  const today=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
  const dayNo=Math.max(1,Math.min(8,parseInt(new URLSearchParams(location.search).get('day')||'1',10)||1));
  const sec=SEC[dayNo-1];
- const AR=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
+ const AR=n=>String(n);
  const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  function photo(name,s){
   const n=name||'';
