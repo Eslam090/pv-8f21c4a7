@@ -57,12 +57,12 @@ html{color-scheme:light}
 .hmx .hqt span{width:30px;height:30px;border-radius:10px;display:grid;place-items:center}
 .hmx .hqt svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .hmx .hqt small{font-size:8.6px;font-weight:900;color:#3B4452;text-align:center;line-height:1.35}
-.hmx .hqt.t1{background:#FFF1E8}.hmx .hqt.t1 span{background:#FFE0CB;color:#F66B0E}
-.hmx .hqt.t2{background:#EAF6FB}.hmx .hqt.t2 span{background:#D2EDF7;color:#1E9FC4}
-.hmx .hqt.t3{background:#F3EEFC}.hmx .hqt.t3 span{background:#E7DBF9;color:#9064D8}
-.hmx .hqt.t4{background:#EDF4FE}.hmx .hqt.t4 span{background:#DBE9FD;color:#3985E8}
-.hmx .hqt.t5{background:#EAF7F1}.hmx .hqt.t5 span{background:#D7EFE4;color:#16A779}
-.hmx .hqt.t6{background:#F3EEFC}.hmx .hqt.t6 span{background:#E7DBF9;color:#9064D8}
+.hmx .hqt{background:#fff;box-shadow:0 1px 3px rgba(20,30,50,.06)}
+.hmx .hqt span{width:34px;height:34px;background:transparent}
+.hmx .hqt img{width:100%;height:100%;object-fit:contain;display:block;border-radius:10px}
+.hmx .hqt.t1 span{background:#F1E8FD}.hmx .hqt.t2 span{background:#DBF4F8}
+.hmx .hqt.t3 span{background:#E4F0FC}.hmx .hqt.t4 span{background:#E8FBE5}
+.hmx .hqt.t5 span{background:#FCE9DB}.hmx .hqt.t6 span{background:#F4F4FE}
 
 /* ===== وجبات اليوم ===== */
 .hmx .hm2{background:#fff;border:1px solid #EDF0F5;border-radius:18px;padding:12px}
