@@ -87,7 +87,7 @@ button{font-family:inherit}
 [data-theme="dark"] .cch-nav .cch-prev{background:#1C2229;border-color:#2E363F;color:#e9eef7}
 
 /* coach sidebar (shared) */
-.cch-nav{background:var(--card);border-left:1px solid var(--line);padding:18px 14px 22px;display:flex;flex-direction:column;gap:16px;position:sticky;top:0;height:100vh}
+.cch-nav{background:var(--card);border-left:1px solid var(--line);padding:18px 14px 22px;display:flex;flex-direction:column;gap:16px;position:sticky;top:0;height:100vh;height:100dvh;min-height:0;overflow-y:auto;box-sizing:border-box}
 .cch-me{display:flex;align-items:center;gap:10px;padding:2px 4px 14px;border-bottom:1px solid var(--line)}
 .cch-me b{display:block;font-size:15px;font-weight:900;line-height:1.3}
 .cch-me small{color:var(--mut);font-size:11.5px;font-weight:700}
