@@ -41,7 +41,7 @@ function dayCard(sec){
   +'<span class="dvb"><b>'+E(lab)+'</b>'
    +'<span class="dvm">'+(rest?'استشفاء · Recovery':E(c.k)+' · '+A(ex.length)+' تمارين')+'</span>'
    +'<span class="dvbar"><i style="width:'+st.pct+'%"></i></span>'
-   +'<span class="dvs">'+A(st.doneSets)+' / '+A(st.sets)+' المجموعات المكتملة</span></span>'
+   +'<span class="dvs">'+A(st.doneSets)+' من '+A(st.sets)+' المجموعات المكتملة</span></span>'
   +'<span class="dvst">'+E(status)+'</span></button>';
 }
 function renderDays(){
@@ -63,16 +63,17 @@ function exCard(ex,i,n,d){
  for(s=1;s<=Math.max(sc,lg.length);s++){
   var L=null;for(k=0;k<lg.length;k++)if(+lg[k].set_no===s)L=lg[k];
   rows+='<tr data-set="'+s+'"><td class="stn">'+A(s)+'</td>'
-   +'<td><input type="number" inputmode="decimal" step="0.5" data-sf="weight" data-n="'+s+'" value="'+(L&&L.weight!=null?L.weight:'')+'" placeholder="—"></td>'
-   +'<td><input type="number" inputmode="numeric" step="1" data-sf="reps" data-n="'+s+'" value="'+(L&&L.reps!=null?L.reps:'')+'" placeholder="—"></td>'
+   +'<td><input type="number" inputmode="decimal" step="0.5" data-sf="weight" data-n="'+s+'" value="'+(L&&L.weight!=null?L.weight:'')+'" placeholder=""></td>'
+   +'<td><input type="number" inputmode="numeric" step="1" data-sf="reps" data-n="'+s+'" value="'+(L&&L.reps!=null?L.reps:'')+'" placeholder=""></td>'
    +'<td><input type="checkbox" data-sf="done" data-n="'+s+'"'+(L&&L.done?' checked':'')+' aria-label="تم"></td></tr>';
  }
- var prev=pv?('آخر أداء '+E(pv.date)+': '+pv.rows.map(function(r){return A(r.weight==null?'-':r.weight)+'×'+A(r.reps==null?'-':r.reps)}).join(' · ')):'لا يوجد سجل سابق لهذا التمرين';
+ var real=(pv&&pv.rows)?pv.rows.filter(function(r){return r.weight!=null||r.reps!=null}):[];
+ var prev=real.length?('آخر أداء <bdi>'+E(pv.date)+'</bdi>: '+real.map(function(r){var w=r.weight==null?null:r.weight,x=r.reps==null?null:r.reps;return (w==null?'':A(w)+' كجم')+(w!=null&&x!=null?' × ':'')+(x==null?'':A(x)+' تكرار')}).join(' · ')):'لا يوجد سجل سابق لهذا التمرين';
  return '<article class="exc" data-ex="'+E(ex.id)+'">'
   +'<header class="exh"><span class="exi">'+A(i+1)+' / '+A(n)+'</span><b>'+E(ex.name||'تمرين')+(ex.name_en?'<small> '+E(ex.name_en)+'</small>':'')+'</b>'
   +'<span class="exm2">'+E(ex.primary_muscle||ex.section_label||c.k)+'</span></header>'
-  +'<div class="exq"><label>الوزن<input type="number" inputmode="decimal" step="0.5" data-q="weight" value="'+(lg[0]&&lg[0].weight!=null?lg[0].weight:'')+'" placeholder="كجم"></label>'
-  +'<label>التكرارات<input type="number" inputmode="numeric" data-q="reps" value="'+(lg[0]&&lg[0].reps!=null?lg[0].reps:'')+'" placeholder="—"></label>'
+  +'<div class="exq"><label>الوزن<input type="number" inputmode="decimal" step="0.5" data-q="weight" value="'+(lg[0]&&lg[0].weight!=null?lg[0].weight:'')+'" placeholder=""></label>'
+  +'<label>التكرارات<input type="number" inputmode="numeric" data-q="reps" value="'+(lg[0]&&lg[0].reps!=null?lg[0].reps:'')+'" placeholder=""></label>'
   +'<label>المجموعات<input type="number" inputmode="numeric" data-q="sets" value="'+sc+'"></label>'
   +'<button type="button" class="exb" data-open="1">'+(done?'تم التسجيل':'تسجيل المجموعات')+'</button></div>'
   +'<div class="ext" hidden><table class="stt"><thead><tr><th>مجموعة</th><th>وزن</th><th>تكرار</th><th>تم</th></tr></thead><tbody>'+rows+'</tbody></table>'
@@ -86,13 +87,13 @@ function openDay(sec){
  el.innerHTML='<div class="dvsh"><button type="button" class="dvx" data-close="1" aria-label="رجوع">‹</button>'
   +'<span class="dvpill">يوم '+A(n||'')+'</span></div>'
   +'<div class="dhero"><b>'+E(lab)+'</b><span>'+E(c.k)+' · '+A(ex.length)+' تمارين · '+A(st.mins)+' دقيقة</span><span class="dhd">'+E(d)+'</span></div>'
-  +'<div class="dstg">'+statCard('مجموعات مكتملة',A(st.doneSets)+'/'+A(st.sets),'','#9064D8')
+  +'<div class="dstg">'+statCard('مجموعات مكتملة',A(st.doneSets)+' من '+A(st.sets),'','#9064D8')
    +statCard('المدة المتوقعة',A(st.mins)+' د','تقريبية','#16A6B6')
    +statCard('إنجاز اليوم',A(st.pct)+'%','','#FF6B35')
    +statCard('الحالة',rest?'راحة':(st.pct>=100?'مكتمل':'جاري'),'','#16A779')+'</div>'
   +'<div class="dprg"><span>'+A(st.doneSets)+' من '+A(st.sets)+' مجموعة · '+A(st.pct)+'%</span><i><b style="width:'+st.pct+'%"></b></i></div>'
   +(rest?'<div class="c em">يوم راحة — استشفاء. مفيش تمارين مطلوبة النهاردة.</div>':ex.map(function(x,i){return exCard(x,i,ex.length,d)}).join(''))
-  +'<button type="button" class="fin" data-fin="'+E(sec)+'">إنهاء اليوم التدريبي</button>'
+  +'<button type="button" class="fin" data-fin="'+E(sec)+'">إنهاء اليوم التدريبي</button>'+historyCard(sec)
   +'<div class="rt" id="rt" hidden><b>راحة</b><span id="rtn">—</span><button type="button" data-rt="stop">إيقاف</button><button type="button" data-rt="skip">تخطي</button></div>';
  el.classList.add('on');D.documentElement.classList.add('novscroll');
 }
@@ -144,6 +145,32 @@ function finish(sec,btn){
  btn.disabled=true;btn.textContent='بيتحفظ…';
  setTimeout(function(){btn.disabled=false;btn.textContent='تم حفظ اليوم ✔';msg('تم حفظ اليوم التدريبي ✔',1);renderDays();
   setTimeout(function(){if(btn)btn.textContent='إنهاء اليوم التدريبي'},2600)},500);
+}
+
+
+/* ---------- session history + analytics (part 10) ---------- */
+function dayExerciseIds(sec){var ids={},i,ex=exOf(sec);for(i=0;i<ex.length;i++)ids[String(ex[i].id)]=1;return ids}
+function sessions(sec){
+ var ids=dayExerciseIds(sec),by={},i;
+ for(i=0;i<LOGS.length;i++){var l=LOGS[i];if(!ids[String(l.exercise_id)]||!l.done)continue;
+  var d=l.log_date;by[d]=by[d]||{date:d,sets:0,vol:0,ex:{}};
+  by[d].sets++;by[d].vol+=(+l.weight||0)*(+l.reps||0);by[d].ex[String(l.exercise_id)]=1}
+ var out=[];for(var k in by){if(by[k].date===today())continue;by[k].exCount=Object.keys(by[k].ex).length;out.push(by[k])}
+ out.sort(function(a,b){return a.date<b.date?1:-1});return out}
+function bars(rows){
+ if(rows.length<2)return '<div class="hst">سجّل حصتين على الأقل عشان يظهر تطور الحجم.</div>';
+ var W=320,H=90,p=6,mx=Math.max.apply(null,rows.map(function(r){return r.vol}))||1;
+ var step=(W-2*p)/Math.max(1,rows.length-1);
+ var pts=rows.map(function(r,i){return (i?'L':'M')+(p+i*step).toFixed(1)+' '+(H-p-(H-2*p)*(r.vol/mx)).toFixed(1)}).join(' ');
+ return '<svg class="hsvg" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-label="تطور الحجم التدريبي"><path d="'+pts+'" fill="none" stroke="#FF6B35" stroke-width="2.5" stroke-linecap="round"/></svg>';
+}
+function historyCard(sec){
+ var rows=sessions(sec),i,list='';
+ for(i=0;i<Math.min(5,rows.length);i++){var r=rows[i];
+  list+='<li><b>'+E(r.date)+'</b><span>'+A(r.sets)+' مجموعة · '+A(r.exCount)+' تمارين · '+A(Math.round(r.vol).toLocaleString('en-US'))+' كجم</span></li>'}
+ return '<section class="hist"><header><b>سجل الحصص</b><span>'+A(rows.length)+' حصة مسجّلة</span></header>'
+  +(rows.length?bars(rows.slice(0,8).reverse()):'')
+  +(list?'<ul>'+list+'</ul>':'<div class="hst">مفيش حصص سابقة لليوم ده لسه.</div>')+'</section>';
 }
 
 /* ---------- events ---------- */
