@@ -190,6 +190,8 @@
  .pl-day h3{font-size:14px}
  .plbar{width:90px}
 }
+
+a.pl-chev{text-decoration:none;cursor:pointer}
 </style>
 </head><body>
 <div class="tv" id="pg">
@@ -300,7 +302,7 @@
        <p>${AN(s.items.length)} تمارين · ${AN(stt.total)} مجموعة</p></div>
      <div class="ds"><span class="pl-st" style="background:${chip[1]};color:${chip[2]}">${chip[0]}</span>
        ${run?`<span class="plbar"><i style="width:${pct}%;background:${c}"></i></span>`:''}
-       <span class="pl-chev" style="background:${c}">${ICO.chev}</span></div>
+       <a class="pl-chev" href="day4.html?day=${i+1}${cid?'&client='+cid:''}" onclick="event.stopPropagation()" style="background:${c}">${ICO.chev}</a></div>
     </div><div class="pl-ex">${exs}</div>`;
   }).join('');
  }
