@@ -76,12 +76,80 @@ function ring(pct){
 
 function empty(id,t){$(id).innerHTML='<p class="u-sub" style="margin:6px 0 0">'+esc(t)+'</p>'}
 
+/* ===== انستجرام: تفاعل البوستات وأفضل وقت نشر (بيانات حقيقية من ig-posts.json) ===== */
+async function loadIG(){
+ try{
+  var r=await fetch('ig-posts.json',{cache:'no-store'}); if(!r.ok) throw new Error('no data');
+  var d=await r.json(), m=d.meta||{}, hrs=d.hours||[];
+  var full=[],sumAll=0,nAll=0;
+  for(var h=0;h<24;h++){
+   var f=null;
+   for(var i=0;i<hrs.length;i++){if(hrs[i][0]===h){f=hrs[i];break}}
+   var o={h:h,sum:f?Number(f[1]):0,n:f?Number(f[2]):0};
+   o.avg=o.n?o.sum/o.n:0;
+   full.push(o);sumAll+=o.sum;nAll+=o.n;
+  }
+  if(!nAll){$('ig-slots').innerHTML='<p class="u-sub" style="margin:6px 0 0">ملف أرقام انستجرام فاضي.</p>';return}
+
+  /* أفضل المواعيد: متوسط تفاعل لكل بوست، بس للساعات اللي فيها ٥ بوستات أو أكتر */
+  var cand=full.filter(function(x){return x.n>=5}).sort(function(a,b){return b.avg-a.avg});
+  var top=[];
+  for(var j=0;j<cand.length&&top.length<3;j++){
+   var ok=top.every(function(o){return Math.abs(o.h-cand[j].h)>=2});
+   if(ok)top.push(cand[j]);
+  }
+  var byRank=top.slice().sort(function(a,b){return b.avg-a.avg});
+  top.sort(function(a,b){return a.h-b.h});
+  $('ig-slots').innerHTML=top.map(function(x){
+   return '<div class="igs"><span class="rank">'+(byRank.indexOf(x)+1)+'</span><div><b>'+hrLbl(x.h)+'</b>'+
+    '<small>'+n0(x.n)+' بوست اتنشروا الساعة دي</small></div>'+
+    '<div class="m"><b>'+x.avg.toFixed(1)+'</b><small>متوسط التفاعل للبوست</small></div></div>';
+  }).join('')+(top.length?'<p class="u-sub" style="margin:12px 0 0">أعلى ساعة في المتوسط: '+hrLbl(top.slice().sort(function(a,b){return b.avg-a.avg})[0].h)+'</p>':'');
+
+  /* رسمة التفاعل على مدار اليوم */
+  var max=1;
+  for(var q=0;q<full.length;q++){if(full[q].sum>max)max=full[q].sum}
+  var bestH=top.map(function(x){return x.h});
+  $('ig-bars').innerHTML=full.map(function(x){
+   var hh=Math.round(x.sum/max*100);
+   var on=bestH.indexOf(x.h)>-1?' class="on"':'';
+   return '<i'+on+' style="height:'+Math.max(3,hh)+'%" title="'+hrLbl(x.h)+' — '+n0(x.sum)+' تفاعل من '+n0(x.n)+' بوست"></i>';
+  }).join('');
+  $('ig-ticks').innerHTML=[0,3,6,9,12,15,18,21,23].map(function(h){return '<span>'+hrShort(h)+'</span>'}).join('');
+
+  /* الإجماليات والأرشيف */
+  $('ig-totals').innerHTML=
+   '<div class="igrow"><small>إجمالي التفاعل المسجل</small><b>'+n0(sumAll)+'</b></div>'+
+   '<div class="igrow"><small>بوستات عندها أرقام تفاعل</small><b>'+n0(nAll)+' من '+n0(m.total||nAll)+'</b></div>'+
+   '<div class="igrow"><small>متوسط التفاعل للبوست</small><b>'+(sumAll/nAll).toFixed(1)+'</b></div>';
+  var yr=m.years||{},chips=[];
+  for(var y in yr){if(yr.hasOwnProperty(y))chips.push('<span>'+n0(yr[y])+' بوست في '+y+'</span>')}
+  var ty=m.types||{},TN={photo:'صور',reel:'ريلز',igtv_video:'فيديو طويل'},tch=[];
+  for(var t in ty){if(ty.hasOwnProperty(t))tch.push(esc(TN[t]||t)+' '+n0(ty[t]))}
+  $('ig-arch').innerHTML=(chips.length?'<span style="background:none;border:0;padding:0;color:var(--mut)">الأرشيف بالسنة</span>'+chips.join(''):'')+(tch.length?'<span>'+tch.join(' · ')+'</span>':'');
+
+  /* اللي ناقص */
+  var notes=[
+   'مفيش تفاعل لكل بوست لوحده (لايكات، كومنتات، سيفز، شير، ريتش). اللي على الصفحة تجميع بالساعة من ملف Insights قديم، مش قراءة لايف من انستجرام.',
+   'نتيجة أسبوع التجربة (٣–٩ ديسمبر) مش مسجلة، فمقدرش أقول أي موعد جاب نتيجة أكتر في الأسبوع ده.',
+   'مفيش ربط بـ Instagram أو Meta API، فالأرقام مش بتتحدث لوحدها.',
+   'الحل: تصدير CSV من Meta Business Suite ← Insights ← Export، وبعدها كل بوست يتحسب لوحده والمواعيد تتظبط من أرقام أدق.'
+  ];
+  $('ig-note').innerHTML=notes.map(function(t){return '<div class="ignote"><i></i><span>'+esc(t)+'</span></div>'}).join('')+
+   '<p class="u-sub" style="margin:10px 0 0">مصدر الأرقام: '+esc(m.src||'Instagram insights')+' — التوقيت: القاهرة.</p>';
+ }catch(e){
+  $('ig-slots').innerHTML='<p class="u-sub" style="margin:6px 0 0">مش لاقي ملف أرقام انستجرام (ig-posts.json).</p>';
+  $('ig-bars').innerHTML='';$('ig-note').innerHTML='';
+ }
+}
+
 async function boot(){
  var ss=await sb.auth.getSession();
  if(!ss.data.session){$('need').classList.remove('hide');return}
  var me=(await sb.from('profiles').select('role').eq('id',ss.data.session.user.id).single()).data;
  if(!me||me.role!=='coach'){$('need').classList.remove('hide');return}
  $('app').classList.remove('hide');document.documentElement.classList.remove('locked');
+ loadIG();
 
  var now=Date.now(),d7=new Date(now-7*864e5).toISOString(),d14=new Date(now-14*864e5).toISOString();
  var pv=await fetchAll('created_at,vid,path',d14);
