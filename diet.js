@@ -59,7 +59,7 @@ const MCOL={b:'#F97316',l:'#16A34A',s:'#3985E8',d:'#9064D8'};
 function tmShort(t){const s=lat(t||'');const m=s.match(/(\d{1,2})/);if(!m)return '';
  const h=+m[1];const per=/صباح/.test(s)?'ص':/(مساء|ظهر|عصر|مغرب|عشا|ليل)/.test(s)?'م':'';
  return AN(h)+':00'+(per?' '+per:'');}
-const phOf=n=>PH[MEALPH[slotOf2(n)]]||PH.bowl||'';
+const phOf=n=>/قبل\s*النوم/.test(n)?(PH.snack||''):/قبل/.test(n)?(PH.rice||''):(PH[MEALPH[slotOf2(n)]]||PH.breakfast||'');
 const dayNo=()=>{try{const c=new Date(String(plan.created_at||'').slice(0,10)+'T12:00:00'),d=new Date($('dt').value+'T12:00:00');if(isNaN(c)||isNaN(d))return 1;return Math.max(1,Math.round((d-c)/864e5)+1)}catch(e){return 1}};
 const C=2*Math.PI*50;
 function dxDonut(pct,inner,small){
@@ -72,7 +72,7 @@ function dxSeg(ok,mid,lo,inner){
  if(!ok&&!mid&&!lo)out=`<circle class="dxdb" cx="60" cy="60" r="50"/>`;
  return `<div class="dxdonut"><svg viewBox="0 0 120 120" aria-hidden="true">${out}</svg><div class="dxdc">${inner}</div></div>`}
 function dxMac(k,l,v,g,u,est,ph){const pct=g?Math.min(100,v/g*100):0;
- return `<div class="dxm dxm-${k}">${ph?`<img class="dxmp" src="${ph}" alt="">`:''}<b>${AN(r1(v))}</b><small>${l} (${u})</small>${g?`<em>من ${est?'~':''}${AN(r1(g))}</em><div class="dxbar"><i style="width:${pct.toFixed(0)}%"></i></div><span class="dxpc">${AN(Math.round(pct))}%</span>`:'<em>الهدف غير محدد</em>'}</div>`}
+ return `<div class="dxm dxm-${k}">${ph?`<img class="dxmp" src="${ph}" alt="">`:''}<b>${AN(r1(v))}${u}</b><small>${l}</small>${g?`<em>من ${est?'~':''}${AN(r1(g))}</em><div class="dxbar"><i style="width:${pct.toFixed(0)}%"></i></div><span class="dxpc">${AN(Math.round(pct))}%</span>`:'<em>الهدف غير محدد</em>'}</div>`}
 function dxWeek(){
  const now=new Date(),rows=[];
  for(let i=6;i>=0;i--){const d=new Date(now.getTime()-i*864e5),k=fmtD(d),tot=meals.length;
@@ -137,7 +137,7 @@ function render(){
  const W=dxWeek();
  $('wk').innerHTML=`<div class="dxcard"><div class="dxwh"><span class="dxi" style="background:#EEF2FB;color:#3985E8">${ICCAL}</span>تقرير التغذية الأسبوعي</div>
   <div class="dxwkb">
-   <div class="dxwkl"><div><span>أيام كاملة</span><b>${AN(W.ok)}</b><i class="ok"></i></div><div><span>أيام جزئية</span><b>${AN(W.mid)}</b><i class="mid"></i></div><div><span>أيام بدون تسجيل</span><b>${AN(W.lo)}</b><i class="low"></i></div></div>${dxSeg(W.ok,W.mid,W.lo,`<b>${AN(W.pct)}%</b><span>من الوجبات</span>`)}</div>
+   <div class="dxwkl"><div><span class="lgl">أيام كاملة</span><span class="lgs">كاملة</span><b>${AN(W.ok)}</b><i class="ok"></i></div><div><span class="lgl">أيام جزئية</span><span class="lgs">جزئية</span><b>${AN(W.mid)}</b><i class="mid"></i></div><div><span class="lgl">أيام بدون تسجيل</span><span class="lgs">بدون تسجيل</span><b>${AN(W.lo)}</b><i class="low"></i></div></div>${dxSeg(W.ok,W.mid,W.lo,`<b>${AN(W.pct)}%</b><span>من الوجبات</span>`)}</div>
   <div class="dxwkc">${AN(W.dn)} من ${AN(W.tot)} وجبة مسجّلة خلال آخر 7 أيام</div>
   <button type="button" class="dxwfull" id="wkFull">${ICCHART}عرض التقرير الكامل</button>
   <div class="dxdays hide" id="wkDays">${W.rows.map(r=>`<div class="dxday"><span>${r.lab}</span><b class="${r.cls}">${r.tot?AN(r.dn)+' من '+AN(r.tot)+' وجبة':'لا توجد وجبات'}</b></div>`).join('')}</div></div>`;
