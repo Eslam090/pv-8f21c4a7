@@ -134,6 +134,9 @@ function coachHtml(){
 
 let kcal=null;
 function render(){
+ const av=document.getElementById('av2');
+ if(av&&!av.querySelector('img')){const lk=document.querySelector('link[rel="icon"]');
+  if(lk){const im=document.createElement('img');im.src=lk.href;im.alt='د. إسلام راشد';av.innerHTML='';av.appendChild(im);}}
  $('hSt').innerHTML=statsHtml();
  $('hExIn').innerHTML=exHtml();
  $('hFoodIn').innerHTML=foodHtml();
