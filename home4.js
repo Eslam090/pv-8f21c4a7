@@ -60,17 +60,17 @@ function statsHtml(){
  return `<div class="hsc ring">${statRing(p)}<small>من هدفك</small></div>
  <div class="hsc"><span class="ic" style="background:#E4F0FC;color:#3985E8">${ICO.weight}</span>
   <b>${c==null?'—':AN(r1(c))+' كجم'}</b><small><i class="lg">الوزن الحالي</i><i class="sm">الحالي</i></small>
-  ${d?`<span class="dl" dir="ltr">${d<0?'↓':'↑'} ${AN(Math.abs(d))} كجم</span>`:''}</div>
+  ${d?`<span class="dl" dir="ltr" style="color:${d<0?'#16A779':'#F66B0E'}">${d<0?'↓':'↑'} ${AN(Math.abs(d))} كجم</span>`:''}</div>
  <div class="hsc"><span class="ic" style="background:#FCE9DB;color:#F66B0E">${ICO.goal}</span>
   <b>${target==null?'—':AN(r1(target))+' كجم'}</b><small><i class="lg">الوزن المستهدف</i><i class="sm">المستهدف</i></small></div>
  <div class="hsc"><span class="ic" style="background:#FCE9DB;color:#F66B0E">${ICO.flame}</span>
-  <b>${kcal==null?'—':AN(kcal)}</b><small>سعرة اليوم</small></div>`;
+  <b>${kcal==null?'—':AN(kcal)}</b><small>سعرة حراري</small>${kcal==null?'':'<span class="dl" style="color:#6B7280">هدف اليوم</span>'}</div>`;
 }
 
 /* ===== تمرين اليوم / تغذية اليوم ===== */
 function exHtml(){
  return `${exName?`<div class="hexn">${esc(exName)}</div>`:`<div class="hre2">لا يوجد تمرين مسجل</div>`}
- <div class="hmeta">${exCount?AN(exCount):'0'} تمارين • ${exMin?AN(exMin):'0'} دقيقة</div>
+ <div class="hmeta">${AN(exCount)} تمارين${exMin?' • '+AN(exMin)+' دقيقة':''}</div>
  <a class="hbtn" href="plan.html">ابدأ التمرين</a>`;
 }
 const SLOT=[['الفطار',0],['الغداء',1],['سناك',2],['العشاء',3]];
@@ -186,14 +186,13 @@ let me=null;
   try{meals=((await sb.from('diet_meals').select('*').eq('plan_id',DP[0].id).order('position')).data)||[]}catch(e){}
  }
  kcal=null;
- if(meals.length&&logs.length){
-  let s=0,any=false;
-  meals.forEach(m=>{const k=+((m.calories||m.kcal||0));if(k){any=true;if(logs.some(l=>l.meal_id===m.id&&l.done!==false))s+=k}});
-  if(any&&s>0)kcal=Math.round(s);
+ if(DP.length){
+  try{const pl=await sb.from('diet_plans').select('kcal').eq('id',DP[0].id).maybeSingle();
+   if(pl&&pl.data&&pl.data.kcal!=null)kcal=Math.round(+pl.data.kcal)}catch(e){}
  }
  try{const WP=await sb.from('workout_plans').select('*').eq('client_id',cid).order('created_at',{ascending:false}).limit(1);
   const w=WP&&WP.data&&WP.data[0];
-  if(w){exName=w.name||w.title||'';exCount=+(w.exercises_count||w.ex_count||0)||0;exMin=+(w.duration_min||w.minutes||0)||0}}catch(e){}
+  if(w){exName=w.title||w.name||'';exCount=Array.isArray(w.cardio)?w.cardio.length:(+(w.exercises_count||0)||0);exMin=+(w.duration_min||w.minutes||0)||0}}catch(e){}
  render();
 })();
 
