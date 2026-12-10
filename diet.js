@@ -1,6 +1,14 @@
+
+accBind();
+function ptlCard(t){t=String(t||'').trim();if(!t||document.querySelector('#app .ptl'))return;const a=document.getElementById('app');if(!a)return;const c=document.createElement('div');c.className='c ptl';c.textContent=t;a.insertBefore(c,a.firstChild)}
 (function(){
 const $=id=>document.getElementById(id),sb=(window.__sb=window.__sb||supabase.createClient(SB.url,SB.key));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function accItem(title,inner,icon){return `<div class="acb"><button type="button" class="ach" aria-expanded="false"><span class="aci">${icon||'<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>'}</span><b>${esc(title)}</b><span class="chv"><svg viewBox="0 0 24 24"><path d="M6 9.5 12 15l6-5.5"/></svg></span></button><div class="acp"><div><div class="aci2">${inner}</div></div></div></div>`}
+function accBind(){if(accBind.d)return;accBind.d=1;document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.ach');if(!b)return;const a=b.closest('.acc');if(!a)return;
+ const it=b.parentElement,open=!it.classList.contains('on');
+ a.querySelectorAll('.acb').forEach(x=>{x.classList.remove('on');const h=x.querySelector('.ach');if(h)h.setAttribute('aria-expanded','false')});
+ if(open){it.classList.add('on');b.setAttribute('aria-expanded','true')}});}
 const weekly=new URLSearchParams(location.search).get('view')==='shop';
 const IC={"flame": ["#A73E33", "<path d=\"M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z\"/>"], "meat": ["#AF5636", "<circle cx=\"9\" cy=\"9\" r=\"5\"/><path d=\"M13 13l6 6M17 21l4-4\"/>"], "bread": ["#A26A24", "<path d=\"M5 10a4 4 0 0 1 3-6h8a4 4 0 0 1 3 6v9H5z\"/>"], "leaf": ["#547744", "<path d=\"M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19l8-8\"/>"], "avo": ["#346354", "<path d=\"M12 3c3 0 4 4 5 7s2 4 2 6a7 7 0 0 1-14 0c0-2 1-3 2-6s2-7 5-7z\"/><circle cx=\"12\" cy=\"15\" r=\"2.5\"/>"], "drop": ["#3C587A", "<path d=\"M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z\"/>"], "salt": ["#5D6293", "<path d=\"M8 8h8l-1 12H9zM9 8V5h6v3M11 12h2\"/>"], "egg": ["#A26A24", "<path d=\"M12 3c4 0 6 6 6 10a6 6 0 0 1-12 0c0-4 2-10 6-10z\"/>"], "cup": ["#327C81", "<path d=\"M5 6h14l-2 14H7zM5 6c0-2 14-2 14 0\"/>"], "nut": ["#8D6047", "<path d=\"M12 3c4 2 6 6 6 10s-3 8-6 8-6-4-6-8 2-8 6-10zM9 11h6\"/>"], "olive": ["#547744", "<ellipse cx=\"12\" cy=\"13\" rx=\"5\" ry=\"7\"/><path d=\"M12 6c0-2 1-3 3-3\"/>"], "fish": ["#3C587A", "<path d=\"M3 12c4-6 11-6 14 0-3 6-10 6-14 0zM17 12l4-4v8z\"/>"], "salad": ["#547744", "<path d=\"M3 11h18a9 9 0 0 1-18 0zM8 11c0-3 2-5 4-5 2 0 4 2 4 5\"/>"], "potato": ["#82713C", "<path d=\"M5 12c0-5 6-8 11-6 4 2 4 7 1 11-3 3-12 2-12-5z\"/><path d=\"M10 10h.01M14 13h.01M9 15h.01\"/>"], "cart": ["#70518B", "<path d=\"M3 4h3l2 11h10l2-8H7\"/><circle cx=\"10\" cy=\"19\" r=\"1.5\"/><circle cx=\"17\" cy=\"19\" r=\"1.5\"/>"], "bolt": ["#A26A24", "<path d=\"M13 2L5 14h6l-1 8 8-12h-6z\"/>"], "moon": ["#5D6293", "<path d=\"M20 14a8 8 0 1 1-10-10 7 7 0 0 0 10 10z\"/>"], "fork": ["#17120D", "<path d=\"M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10\"/>"]};const EM={"\ud83d\udd25": "flame", "\ud83e\udd69": "meat", "\ud83c\udf5e": "bread", "\ud83c\udf3f": "leaf", "\ud83e\udd51": "avo", "\ud83d\udca7": "drop", "\ud83e\uddc2": "salt", "\ud83d\uded2": "cart", "\ud83e\udd5a": "egg", "\ud83e\udedb": "leaf", "\ud83e\udd5b": "cup", "\ud83e\udd5c": "nut", "\ud83c\udf57": "meat", "\ud83e\uded2": "olive", "\ud83d\udc1f": "fish", "\ud83e\udd57": "salad", "\ud83e\udd54": "potato", "\ud83c\udf74": "fork", "\ud83c\udf73": "egg", "\u26a1": "bolt", "\ud83c\udf19": "moon", "\ud83c\udf7d\ufe0f": "fork", "\ud83c\udf7d": "fork"};
 const ico=k=>{const v=IC[k]||IC.fork;return `<svg class="si" viewBox="0 0 24 24" aria-hidden="true" style="color:${v[0]}">${v[1]}</svg>`};const eico=e=>ico(EM[String(e||'').replace(/\uFE0F/g,'')]||'fork');
@@ -27,7 +35,8 @@ function macBox(t,tg,none){const MC={flame:['#A73E33','#FBE0D9'],meat:['#AF5636'
 function notesHtml(s){const parts=(String(s).match(/[^.!؟?…]+[.!؟?…]*/g)||[String(s)]).map(x=>x.trim()).filter(Boolean);
  const sec=[['ملاحظات الكوتش','fork',[]],['الأساس','salt',[]],['الاقتراح','bolt',[]]];
  parts.forEach(p=>{/أساس/.test(p)?sec[1][2].push(p):/(^|\s)لو\s|زوّد|زود|اقترح|اقتراح/.test(p)?sec[2][2].push(p):sec[0][2].push(p)});
- return `<div class="nts">${sec.filter(x=>x[2].length).map(([t,k,a])=>`<div class="nt"><b><span class="ic">${ico(k)}</span>${t}</b>${a.map(p=>`<div>${esc(p)}</div>`).join('')}</div>`).join('')}</div>`}
+ const body=sec.filter(x=>x[2].length).map(([t,k,a])=>accItem(t,a.map(p=>`<div>${esc(p)}</div>`).join(''),`<svg viewBox="0 0 24 24">${(IC[k]||IC.fork)[1]}</svg>`)).join('');
+ return body?`<div class="acc">${body}</div>`:''}
 function render(){
  const d=$('dt').value,all=mt(meals.flatMap(effItems)),done=meals.filter(m=>logs.some(l=>l.meal_id===m.id&&l.log_date===d&&l.done));
  const tg={kcal:plan.kcal??all.kcal,p:plan.protein_g??all.p,c:plan.carbs_g??all.c,fib:plan.fiber_g??all.fib,uf:plan.healthy_fat_g??all.uf};
@@ -80,7 +89,7 @@ document.addEventListener('change',async e=>{const t=e.target;if(t.dataset&&t.da
    if(wl.length&&bf){const w=+wl[0].weight,lean=w*(1-+bf.body_fat/100),kcal=Math.round((370+21.6*lean)*1.4/10)*10;
     est='<div style="margin-top:10px;font-size:15px">احتياجك اليومي التقريبي: <bdi dir="ltr">~'+String(kcal).replace(/\d/g,d=>'0123456789'[d])+'</bdi> كالوري <small>(تقديري من وزنك ونسبة دهونك)</small></div>'}}catch(e){}
   $('app').innerHTML='<div class="c">مفيش خطة تغذية متسجّلة على الحساب ده لسه.'+est+'</div>';return}
- plan=p[0];$('ttl').textContent=plan.title;if(!own)$('who').textContent='عرض المدرّب (قراءة فقط)';
+ plan=p[0];ptlCard(plan.title);if(!own)$('who').textContent='عرض المدرّب (قراءة فقط)';
  meals=((await sb.from('diet_meals').select('*').eq('plan_id',plan.id).order('position')).data||[]).map(m=>({...m,items:Array.isArray(m.items)?m.items:[]}));
  logs=(await sb.from('diet_logs').select('*').eq('client_id',cid).limit(5000)).data||[];
  $('dt').value=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);$('dt').onchange=async()=>{await loadWater();render()};$('dt').dispatchEvent(new Event('input'));await loadWater();render()})();
