@@ -93,7 +93,8 @@ function foodHtml(){
 function waterHtml(){
  const l=water/1000,g=WGOAL/1000,pct=Math.min(100,Math.round(water/WGOAL*100));
  const C=2*Math.PI*22,off=C-(pct/100)*C;
- return `<div class="hwr"><div class="hwrr"><svg viewBox="0 0 52 52" aria-hidden="true">
+ const gl=(window.DFOOD&&window.DFOOD.water)||'';
+ return `<div class="hwr">${gl?`<img class="hwg" src="${gl}" alt="">`:''}<div class="hwrr"><svg viewBox="0 0 52 52" aria-hidden="true">
    <circle cx="26" cy="26" r="22" fill="none" stroke="#E8EBF1" stroke-width="5"/>
    <circle cx="26" cy="26" r="22" fill="none" stroke="#3985E8" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 26 26)"/></svg>
    <b>${AN(pct)}%</b></div>
