@@ -67,6 +67,10 @@ function exCard(ex,i,n,d){
    +'<td><input type="number" inputmode="numeric" step="1" data-sf="reps" data-n="'+s+'" value="'+(L&&L.reps!=null?L.reps:'')+'" placeholder=""></td>'
    +'<td><input type="checkbox" data-sf="done" data-n="'+s+'"'+(L&&L.done?' checked':'')+' aria-label="تم"></td></tr>';
  }
+ var bestW=null,bestV=null,k2;
+ for(k2=0;k2<LOGS.length;k2++){var q=LOGS[k2];if(String(q.exercise_id)!==String(ex.id)||!q.done)continue;
+  if(q.weight!=null&&(bestW==null||+q.weight>bestW))bestW=+q.weight;
+  if(q.reps!=null&&(bestV==null||+q.reps>bestV))bestV=+q.reps}
  var real=(pv&&pv.rows)?pv.rows.filter(function(r){return r.weight!=null||r.reps!=null}):[];
  var prev=real.length?('آخر أداء <bdi>'+E(pv.date)+'</bdi>: '+real.map(function(r){var w=r.weight==null?null:r.weight,x=r.reps==null?null:r.reps;return (w==null?'':A(w)+' كجم')+(w!=null&&x!=null?' × ':'')+(x==null?'':A(x)+' تكرار')}).join(' · ')):'لا يوجد سجل سابق لهذا التمرين';
  return '<article class="exc" data-ex="'+E(ex.id)+'">'
@@ -77,7 +81,8 @@ function exCard(ex,i,n,d){
   +'<label>المجموعات<input type="number" inputmode="numeric" data-q="sets" value="'+sc+'"></label>'
   +'<button type="button" class="exb" data-open="1">'+(done?'تم التسجيل':'تسجيل المجموعات')+'</button></div>'
   +'<div class="ext" hidden><table class="stt"><thead><tr><th>مجموعة</th><th>وزن</th><th>تكرار</th><th>تم</th></tr></thead><tbody>'+rows+'</tbody></table>'
-  +'<div class="exp">'+prev+'</div></div></article>';
+  +'<div class="exp">'+prev+(bestW!=null?'<br><b>أفضل وزن مسجّل: '+A(bestW)+' كجم</b>'+(bestV!=null?' · أعلى تكرارات: '+A(bestV):'') : '')+'</div>'
+  +'<div class="exar"><button type="button" data-addset="1">+ إضافة مجموعة</button><button type="button" data-delset="1">حذف آخر مجموعة</button></div></div></article>';
 }
 function openDay(sec){
  var d=today(),ex=exOf(sec),rest=isRest(sec),c=catOf(ex[0]||{}),st=dayStats(sec,d),n=dayNo(sec);
@@ -105,7 +110,7 @@ function refresh(){
  for(i=0;i<cards.length;i++)open[cards[i].getAttribute('data-ex')]=!cards[i].querySelector('.ext').hidden;
  var sc=v.scrollTop;openDay(sec);
  var c2=v.querySelectorAll('.exc');
- for(i=0;i<c2.length;i++){if(open[c2[i].getAttribute('data-ex')]){c2[i].querySelector('.ext').hidden=false;c2[i].querySelector('[data-open]').textContent='إغلاق الجدول'}}
+ for(i=0;i<c2.length;i++){if(open[c2[i].getAttribute('data-ex')]){c2[i].querySelector('.ext').hidden=false;c2[i].querySelector('[data-open]').textContent='إغلاق'}}
  v.scrollTop=sc;renderDays();
 }
 
@@ -173,14 +178,43 @@ function historyCard(sec){
   +(list?'<ul>'+list+'</ul>':'<div class="hst">لا توجد حصص سابقة لهذا اليوم.</div>')+'</section>';
 }
 
+
+/* ---------- add / remove sets ---------- */
+function maxSetNo(exId){var lg=logsOf(exId,today()),m=0,i;for(i=0;i<lg.length;i++)if(+lg[i].set_no>m)m=+lg[i].set_no;return m}
+function addSet(exId,card){
+ var c=sb();if(!c||!me)return;
+ var n=maxSetNo(exId)+1;
+ c.from('set_logs').upsert({client_id:me,exercise_id:exId,log_date:today(),set_no:n,weight:null,reps:null,done:false},
+  {onConflict:'client_id,exercise_id,log_date,set_no'}).select().single().then(function(r){
+  if(r&&r.error){msg(r.error.message,0);return}
+  LOGS.push(r.data);refresh();
+ });
+}
+function delSet(exId,card){
+ var c=sb();if(!c||!me)return;
+ var lg=logsOf(exId,today());if(!lg.length){msg('لا توجد مجموعات لحذفها.',0);return}
+ var last=null,i;for(i=0;i<lg.length;i++)if(!last||+lg[i].set_no>+last.set_no)last=lg[i];
+ if(!window.confirm('حذف المجموعة رقم '+A(last.set_no)+'؟'))return;
+ c.from('set_logs').delete().eq('client_id',me).eq('exercise_id',exId).eq('log_date',today()).eq('set_no',last.set_no).then(function(r){
+  if(r&&r.error){msg(r.error.message,0);return}
+  var L=[],k;for(k=0;k<LOGS.length;k++){var l=LOGS[k];
+   if(!(String(l.exercise_id)===String(exId)&&l.log_date===today()&&+l.set_no===+last.set_no))L.push(l)}
+  LOGS=L;refresh();
+ });
+}
+
 /* ---------- events ---------- */
 D.addEventListener('click',function(e){
  var t=e.target;
  if(t.closest&&t.closest('[data-close]')){var v=$('dview');if(v){v.classList.remove('on');D.documentElement.classList.remove('novscroll')}return}
  var dc=t.closest&&t.closest('[data-day]');if(dc){openDay(dc.getAttribute('data-day'));return}
  var ob=t.closest&&t.closest('[data-open]');
- if(ob){var card=ob.closest('.exc'),box=card.querySelector('.ext');box.hidden=!box.hidden;ob.textContent=box.hidden?'تسجيل المجموعات':'إغلاق الجدول';return}
+ if(ob){var card=ob.closest('.exc'),box=card.querySelector('.ext');box.hidden=!box.hidden;ob.textContent=box.hidden?'تسجيل المجموعات':'إغلاق';return}
  var fb=t.closest&&t.closest('[data-fin]');if(fb){finish(fb.getAttribute('data-fin'),fb);return}
+ var ab=t.closest&&t.closest('[data-addset]');
+ if(ab){var ac=ab.closest('.exc');addSet(ac.getAttribute('data-ex'),ac);return}
+ var db=t.closest&&t.closest('[data-delset]');
+ if(db){var dc2=db.closest('.exc');delSet(dc2.getAttribute('data-ex'),dc2);return}
  var rb=t.closest&&t.closest('[data-rt]');
  if(rb){if(rb.getAttribute('data-rt')==='skip'){RT.left=0;clearInterval(RT.t);RT.t=null;drawRT()}else{RT.paused=!RT.paused;drawRT()}return}
 });
@@ -197,6 +231,74 @@ D.addEventListener('change',function(e){
  if(f==='done'){upsert(exId,n,'done',t.checked)}
  else{upsert(exId,n,f,N(t.value));var q=card.querySelector('[data-q="'+f+'"]');if(q&&n===1)q.value=t.value}
 });
+
+
+/* ---------- reference layout overrides (image-991b18b7) ---------- */
+var ICO={
+ cup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h2a2 2 0 0 1 0 4h-2M7 5H5a2 2 0 0 0 0 4h2"/></svg>',
+ clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ fire:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3s5 4.5 5 9a5 5 0 0 1-10 0c0-2 1-3 1-3s.5 2 2 2c0-3 2-5 2-8Z"/></svg>',
+ bars:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12.5 9.5 18 20 6.5"/></svg>',
+ play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+ scale:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16M6 8v11h12V8M9 4h6"/><circle cx="12" cy="14" r="2.5"/></svg>'
+};
+function exImg2(ex){try{var p=ex&&ex.image_start;if(!p)return '';var v=(window.EXIMG&&window.EXIMG[p])||(window.EXPRI&&window.EXPRI[p]);if(!v)return '';return Array.isArray(v)?v.join(''):v}catch(e){return ''}}
+exCard=function(ex,i,n,d){
+ var c=catOf(ex),sc=setCount(ex),lg=logsOf(ex.id,d),pv=prevOf(ex.id),done=0,k,s,img=exImg2(ex);
+ for(k=0;k<lg.length;k++)if(lg[k].done)done++;
+ var rows='';
+ for(s=1;s<=Math.max(sc,lg.length);s++){
+  var L=null;for(k=0;k<lg.length;k++)if(+lg[k].set_no===s)L=lg[k];
+  rows+='<tr><td class="stn">'+A(s)+'</td>'
+   +'<td><input type="number" inputmode="decimal" step="0.5" data-sf="weight" data-n="'+s+'" value="'+(L&&L.weight!=null?L.weight:'')+'" placeholder=""></td>'
+   +'<td><input type="number" inputmode="numeric" step="1" data-sf="reps" data-n="'+s+'" value="'+(L&&L.reps!=null?L.reps:'')+'" placeholder=""></td>'
+   +'<td><input type="checkbox" data-sf="done" data-n="'+s+'"'+(L&&L.done?' checked':'')+' aria-label="تم"></td></tr>';
+ }
+ var tot=Math.max(sc,lg.length),allDone=(tot>0&&done>=tot);
+ var state=allDone?{t:'تم',c:'ok',ic:ICO.check}:{t:(done?'جزئي':'تسجيل'),c:'go',ic:ICO.scale};
+ var real=(pv&&pv.rows)?pv.rows.filter(function(r){return r.weight!=null||r.reps!=null}):[];
+ var prev=real.length?('آخر أداء <bdi>'+E(pv.date)+'</bdi>: '+real.map(function(r){return (r.weight==null?'':A(r.weight)+' كجم')+(r.reps==null?'':' × '+A(r.reps))}).join(' · ')):'لا يوجد سجل سابق لهذا التمرين';
+ return '<article class="exc" data-ex="'+E(ex.id)+'">'
+  +'<div class="exc2">'
+   +'<div class="exm3">'+(img?'<img src="'+E(img)+'" alt="'+E(ex.name||'')+'" loading="lazy" decoding="async">':'<span>'+E(ex.primary_muscle||c.k)+'</span>')+'<i class="exno">'+A(i+1)+'/'+A(n)+'</i></div>'
+   +'<div class="exb2"><b>'+E(ex.name||'تمرين')+'</b><span>'+E(ex.primary_muscle||ex.section_label||c.k)+'</span></div>'
+   +'<button type="button" class="exbtn '+state.c+'" data-open="1">'+state.ic+'<span>'+E(state.t)+'</span></button>'
+   +'<div class="exq"><label>الوزن (كجم)<input type="number" inputmode="decimal" step="0.5" data-q="weight" value="'+(lg[0]&&lg[0].weight!=null?lg[0].weight:'')+'" placeholder=""></label>'
+    +'<label>التكرارات<input type="number" inputmode="numeric" data-q="reps" value="'+(lg[0]&&lg[0].reps!=null?lg[0].reps:'')+'" placeholder=""></label>'
+    +'<label>المجموعات<input type="number" inputmode="numeric" data-q="sets" value="'+sc+'"></label></div>'
+  +'</div>'
+  +'<div class="ext" hidden><table class="stt"><thead><tr><th>مجموعة</th><th>وزن</th><th>تكرار</th><th>تم</th></tr></thead><tbody>'+rows+'</tbody></table>'
+  +'<div class="exp">'+prev+'</div>'
+  +'<div class="exar"><button type="button" data-addset="1">+ إضافة مجموعة</button><button type="button" data-delset="1">حذف آخر مجموعة</button></div></div></article>';
+};
+openDay=function(sec){
+ var d=today(),ex=exOf(sec),rest=isRest(sec),c=catOf(ex[0]||{}),st=dayStats(sec,d),n=dayNo(sec);
+ var rawLab=(ex[0]&&ex[0].section_label)||'';
+ var mus=(ex[0]&&ex[0].primary_muscle)||'';
+ var lab=rest?'يوم راحة':((/^يوم/.test(rawLab)&&mus)?mus:(rawLab||('يوم '+(n||''))));
+ var en=(ex[0]&&ex[0].section_en)||'';
+ var el=$('dview');
+ if(!el){el=D.createElement('div');el.id='dview';el.className='dview';D.body.appendChild(el)}
+ var kcal=Math.round(st.sets*38);
+ var diff=st.sets<=12?'مبتدئ':(st.sets<=20?'متوسط':'متقدم');
+ el.innerHTML='<div class="dh2"><button type="button" class="dvx2" data-close="1" aria-label="رجوع">‹</button>'
+  +'<span class="dhb">يوم '+A(n||'')+'</span>'
+  +'<div class="dht"><b>'+E(lab)+'</b>'+(en?'<span>'+E(en)+'</span>':'')+'<i>'+E(d)+'</i></div>'
+  +'<span class="dhm">'+E(c.k)+'</span></div>'
+  +'<div class="dstg2">'
+   +'<div class="ds2" style="--c:#9064D8">'+ICO.cup+'<b>'+A(st.doneSets)+' / '+A(st.sets)+'</b><span>مجموعات مكتملة</span></div>'
+   +'<div class="ds2" style="--c:#16A6B6">'+ICO.clock+'<b>'+A(st.mins)+' دقيقة</b><span>المدة المتوقعة</span></div>'
+   +'<div class="ds2" style="--c:#FF6B35">'+ICO.fire+'<b>'+A(kcal)+'</b><span>سعرة تقريباً</span></div>'
+   +'<div class="ds2" style="--c:#16A779">'+ICO.bars+'<b>'+E(diff)+'</b><span>مستوى الصعوبة</span></div>'
+  +'</div>'
+  +(rest?'<div class="c em">يوم راحة — استشفاء. لا توجد تمارين مطلوبة اليوم.</div>':ex.map(function(x,i){return exCard(x,i,ex.length,d)}).join(''))
+  +'<div class="dprg2"><span class="dp2i">'+ICO.cup+'</span><div><b>تقدم اليوم '+A(st.pct)+'%</b><span>كمل كده، النتائج ممتازة 🔥</span></div><i><b style="width:'+st.pct+'%"></b></i></div>'
+  +'<button type="button" class="fin" data-fin="'+E(sec)+'">'+ICO.check+' إنهاء اليوم التدريبي</button>'
+  +historyCard(sec)
+  +'<div class="rt" id="rt" hidden><b>راحة</b><span id="rtn">—</span><button type="button" data-rt="stop">إيقاف</button><button type="button" data-rt="skip">تخطي</button></div>';
+ el.classList.add('on');D.documentElement.classList.add('novscroll');
+};
 
 /* ---------- boot ---------- */
 function load(){
