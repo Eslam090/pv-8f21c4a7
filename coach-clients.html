@@ -10,6 +10,9 @@
 .cl-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .cl-top .u-h{font-size:22px}
 .cl-sr{flex:1;min-width:200px}
+.cl-add{min-height:48px;padding:0 18px;border:0;border-radius:11px;background:#FF5A1F;color:#fff;font:inherit;font-size:14px;font-weight:900;white-space:nowrap;cursor:pointer;box-shadow:0 6px 16px rgba(255,90,31,.22)}
+.cl-add:hover{background:#F04D13}
+.cl-add:focus-visible{outline:3px solid rgba(255,90,31,.35);outline-offset:2px}
 .cl-sr input{width:100%;border:1px solid var(--line);background:var(--card);border-radius:11px;padding:11px 14px;font:inherit;font-size:14px;font-weight:700;color:var(--ink)}
 .cl-sr input::placeholder{color:var(--mut);font-weight:600}
 .kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
@@ -78,6 +81,7 @@ html.locked #lgate{display:grid}
    <div><h1 class="u-h">المشتركين والعملاء</h1><p class="u-sub" style="margin-top:4px">كل المتدربين في مكان واحد: الالتزام، آخر متابعة، وحالة الخطة.</p></div>
    <span class="u-badge nu" id="cn">—</span>
    <div class="cl-sr"><input id="q" type="search" placeholder="ابحث باسم المتدرب..." autocomplete="off"></div>
+   <button class="cl-add" type="button" id="bAddTop">+ إضافة متدرب</button>
   </header>
   <div class="kpi">
    <div class="k"><span>إجمالي المتدربين</span><b id="k1">—</b></div>
@@ -141,7 +145,8 @@ html.locked #lgate{display:grid}
   document.documentElement.classList.remove('locked');
   $('app').style.display='';
   try{SideWidgets(sb)}catch(e){}
-  $('bAdd').onclick=()=>{location.href='coach-home.html#add'};
+  const goAdd=()=>{location.href='coach-home.html#add'};
+  $('bAdd').onclick=goAdd;$('bAddTop').onclick=goAdd;
   $('bOut').onclick=async()=>{try{await sb.auth.signOut()}catch(e){};location.replace('login.html')};
   $('q').addEventListener('input',e=>{Q=e.target.value.trim();render()});
   $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;
