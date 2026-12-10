@@ -1,0 +1,199 @@
+/* plan-day.js — v2 day cards + day page (parts 3-11 of the workout spec).
+   Self-contained: loads its own data from the same tables plan.js uses and
+   writes only to set_logs (upsert on client_id,exercise_id,log_date,set_no). */
+(function(){
+'use strict';
+var D=document;
+function $(i){return D.getElementById(i)}
+function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function A(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
+function N(v){var s=String(v==null?'':v).replace(/[٠-٩]/g,function(c){return '0123456789'.indexOf(c)}).replace(/[^0-9.]/g,'');return s===''?null:+s}
+var CATS=[['قوة','#FF6B35','#FFF1EA'],['تضخيم','#3985E8','#EAF2FE'],['تحمل','#9064D8','#F2ECFC'],['استشفاء','#16A779','#E8F7F1'],['كارديو','#16A6B6','#E6F7F9'],['إحماء','#E8A23A','#FDF3E2']];
+function catOf(ex){var s=((ex&&ex.section_label)||'')+' '+((ex&&ex.name)||'')+' '+((ex&&ex.name_en)||'');for(var i=0;i<CATS.length;i++){if(s.indexOf(CATS[i][0])>=0)return {k:CATS[i][0],c:CATS[i][1],bg:CATS[i][2]}}return {k:'قوة',c:CATS[0][1],bg:CATS[0][2]}}
+function dayNo(s){var m=/day\s*([0-9]+)/i.exec(String(s||''));return m?+m[1]:null}
+function isRest(sec){return /REST/i.test(String(sec||''))}
+
+var SB=null,me=null,cid=null,PLAN=null,EXS=[],LOGS=[],DAY={};
+function sb(){if(!SB){try{SB=window.__sb||window.supabase.createClient(window.SB.url,window.SB.key)}catch(e){SB=null}}return SB}
+function today(){var el=$('dt');return (el&&el.value)?el.value:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+function exOf(sec){var o=[],i;for(i=0;i<EXS.length;i++)if(EXS[i].section===sec)o.push(EXS[i]);return o}
+function setCount(ex){if(Array.isArray(ex.sets)&&ex.sets.length)return ex.sets.length;var n=+ex.sets;return n>0?n:3}
+function logsOf(exId,d){var o=[],i;for(i=0;i<LOGS.length;i++){if(String(LOGS[i].exercise_id)===String(exId)&&LOGS[i].log_date===d)o.push(LOGS[i])}return o}
+function doneOf(exId,d){var l=logsOf(exId,d),n=0,i;for(i=0;i<l.length;i++)if(l[i].done)n++;return n}
+function pct(a,b){return b?Math.max(0,Math.min(100,Math.round(a/b*100))):0}
+function dayStats(sec,d){var ex=exOf(sec),t=0,c=0,rest=0,i;
+ for(i=0;i<ex.length;i++){t+=setCount(ex[i]);c+=doneOf(ex[i].id,d);rest+=(+ex[i].rest_seconds||60)}
+ return {ex:ex.length,sets:t,doneSets:c,pct:pct(c,t),mins:Math.max(6,Math.round((t*45+rest)/60))}}
+function prevOf(exId){var best=null,i,rows=[];
+ for(i=0;i<LOGS.length;i++){var l=LOGS[i];if(String(l.exercise_id)!==String(exId)||!l.done)continue;if(!best||l.log_date>best)best=l.log_date}
+ if(!best)return null;
+ for(i=0;i<LOGS.length;i++){var r=LOGS[i];if(String(r.exercise_id)===String(exId)&&r.log_date===best&&r.done)rows.push(r)}
+ rows.sort(function(a,b){return (a.set_no||0)-(b.set_no||0)});
+ return {date:best,rows:rows}}
+
+/* ---------- day cards ---------- */
+function dayCard(sec){
+ var n=dayNo(sec),rest=isRest(sec),ex=exOf(sec),c=catOf(ex[0]||{}),d=today(),st=dayStats(sec,d);
+ var lab=rest?'يوم راحة':((ex[0]&&ex[0].section_label)||('يوم '+(n||'')));
+ var status=rest?'راحة':(st.doneSets===0?'لم يبدأ':(st.pct>=100?'مكتمل':'جاري'));
+ return '<button type="button" class="dvc'+(rest?' rest':'')+(st.doneSets&&!rest?' live':'')+'" data-day="'+E(sec)+'" style="--c:'+(rest?'#16A779':c.c)+';--cbg:'+(rest?'#E8F7F1':c.bg)+'">'
+  +'<span class="dvn">'+A(n||'•')+'</span>'
+  +'<span class="dvb"><b>'+E(lab)+'</b>'
+   +'<span class="dvm">'+(rest?'استشفاء · Recovery':E(c.k)+' · '+A(ex.length)+' تمارين')+'</span>'
+   +'<span class="dvbar"><i style="width:'+st.pct+'%"></i></span>'
+   +'<span class="dvs">'+A(st.doneSets)+' / '+A(st.sets)+' المجموعات المكتملة</span></span>'
+  +'<span class="dvst">'+E(status)+'</span></button>';
+}
+function renderDays(){
+ var host=$('days2');
+ if(!host){host=D.createElement('div');host.id='days2';host.className='dvg';
+  var t=$('tabs');if(t&&t.parentNode){t.parentNode.insertBefore(host,t.nextSibling);t.style.display='none'}else return}
+ var secs=[],i;
+ for(i=0;i<EXS.length;i++)if(secs.indexOf(EXS[i].section)<0)secs.push(EXS[i].section);
+ secs.sort(function(a,b){return (dayNo(a)||99)-(dayNo(b)||99)});
+ host.innerHTML=secs.length?secs.map(dayCard).join(''):'';
+}
+
+/* ---------- day page ---------- */
+function statCard(k,v,s,c){return '<div class="dst" style="--c:'+c+'"><span>'+E(k)+'</span><b>'+v+'</b>'+(s?'<i>'+E(s)+'</i>':'')+'</div>'}
+function exCard(ex,i,n,d){
+ var c=catOf(ex),sc=setCount(ex),lg=logsOf(ex.id,d),pv=prevOf(ex.id),done=0,k,s;
+ for(k=0;k<lg.length;k++)if(lg[k].done)done++;
+ var rows='';
+ for(s=1;s<=Math.max(sc,lg.length);s++){
+  var L=null;for(k=0;k<lg.length;k++)if(+lg[k].set_no===s)L=lg[k];
+  rows+='<tr data-set="'+s+'"><td class="stn">'+A(s)+'</td>'
+   +'<td><input type="number" inputmode="decimal" step="0.5" data-sf="weight" data-n="'+s+'" value="'+(L&&L.weight!=null?L.weight:'')+'" placeholder="—"></td>'
+   +'<td><input type="number" inputmode="numeric" step="1" data-sf="reps" data-n="'+s+'" value="'+(L&&L.reps!=null?L.reps:'')+'" placeholder="—"></td>'
+   +'<td><input type="checkbox" data-sf="done" data-n="'+s+'"'+(L&&L.done?' checked':'')+' aria-label="تم"></td></tr>';
+ }
+ var prev=pv?('آخر أداء '+E(pv.date)+': '+pv.rows.map(function(r){return A(r.weight==null?'-':r.weight)+'×'+A(r.reps==null?'-':r.reps)}).join(' · ')):'لا يوجد سجل سابق لهذا التمرين';
+ return '<article class="exc" data-ex="'+E(ex.id)+'">'
+  +'<header class="exh"><span class="exi">'+A(i+1)+' / '+A(n)+'</span><b>'+E(ex.name||'تمرين')+(ex.name_en?'<small> '+E(ex.name_en)+'</small>':'')+'</b>'
+  +'<span class="exm2">'+E(ex.primary_muscle||ex.section_label||c.k)+'</span></header>'
+  +'<div class="exq"><label>الوزن<input type="number" inputmode="decimal" step="0.5" data-q="weight" value="'+(lg[0]&&lg[0].weight!=null?lg[0].weight:'')+'" placeholder="كجم"></label>'
+  +'<label>التكرارات<input type="number" inputmode="numeric" data-q="reps" value="'+(lg[0]&&lg[0].reps!=null?lg[0].reps:'')+'" placeholder="—"></label>'
+  +'<label>المجموعات<input type="number" inputmode="numeric" data-q="sets" value="'+sc+'"></label>'
+  +'<button type="button" class="exb" data-open="1">'+(done?'تم التسجيل':'تسجيل المجموعات')+'</button></div>'
+  +'<div class="ext" hidden><table class="stt"><thead><tr><th>مجموعة</th><th>وزن</th><th>تكرار</th><th>تم</th></tr></thead><tbody>'+rows+'</tbody></table>'
+  +'<div class="exp">'+prev+'</div></div></article>';
+}
+function openDay(sec){
+ var d=today(),ex=exOf(sec),rest=isRest(sec),c=catOf(ex[0]||{}),st=dayStats(sec,d),n=dayNo(sec);
+ var lab=rest?'يوم راحة':((ex[0]&&ex[0].section_label)||('يوم '+(n||'')));
+ var el=$('dview');
+ if(!el){el=D.createElement('div');el.id='dview';el.className='dview';D.body.appendChild(el)}
+ el.innerHTML='<div class="dvsh"><button type="button" class="dvx" data-close="1" aria-label="رجوع">‹</button>'
+  +'<span class="dvpill">يوم '+A(n||'')+'</span></div>'
+  +'<div class="dhero"><b>'+E(lab)+'</b><span>'+E(c.k)+' · '+A(ex.length)+' تمارين · '+A(st.mins)+' دقيقة</span><span class="dhd">'+E(d)+'</span></div>'
+  +'<div class="dstg">'+statCard('مجموعات مكتملة',A(st.doneSets)+'/'+A(st.sets),'','#9064D8')
+   +statCard('المدة المتوقعة',A(st.mins)+' د','تقريبية','#16A6B6')
+   +statCard('إنجاز اليوم',A(st.pct)+'%','','#FF6B35')
+   +statCard('الحالة',rest?'راحة':(st.pct>=100?'مكتمل':'جاري'),'','#16A779')+'</div>'
+  +'<div class="dprg"><span>'+A(st.doneSets)+' من '+A(st.sets)+' مجموعة · '+A(st.pct)+'%</span><i><b style="width:'+st.pct+'%"></b></i></div>'
+  +(rest?'<div class="c em">يوم راحة — استشفاء. مفيش تمارين مطلوبة النهاردة.</div>':ex.map(function(x,i){return exCard(x,i,ex.length,d)}).join(''))
+  +'<button type="button" class="fin" data-fin="'+E(sec)+'">إنهاء اليوم التدريبي</button>'
+  +'<div class="rt" id="rt" hidden><b>راحة</b><span id="rtn">—</span><button type="button" data-rt="stop">إيقاف</button><button type="button" data-rt="skip">تخطي</button></div>';
+ el.classList.add('on');D.documentElement.classList.add('novscroll');
+}
+function refresh(){
+ var v=$('dview');
+ if(!v||!v.classList.contains('on')){renderDays();return}
+ var sec=v.querySelector('[data-fin]').getAttribute('data-fin'),open={},i;
+ var cards=v.querySelectorAll('.exc');
+ for(i=0;i<cards.length;i++)open[cards[i].getAttribute('data-ex')]=!cards[i].querySelector('.ext').hidden;
+ var sc=v.scrollTop;openDay(sec);
+ var c2=v.querySelectorAll('.exc');
+ for(i=0;i<c2.length;i++){if(open[c2[i].getAttribute('data-ex')]){c2[i].querySelector('.ext').hidden=false;c2[i].querySelector('[data-open]').textContent='إغلاق الجدول'}}
+ v.scrollTop=sc;renderDays();
+}
+
+/* ---------- writes ---------- */
+function msg(t,ok){var m=$('msg');if(m){m.textContent=t;m.className='m '+(ok?'ok':'er')}}
+function upsert(exId,n,field,value){
+ var c=sb();if(!c||!me)return Promise.resolve(null);
+ var d=today(),cur=null,lg=logsOf(exId,d),i;
+ for(i=0;i<lg.length;i++)if(+lg[i].set_no===n)cur=lg[i];
+ var row={client_id:me,exercise_id:exId,log_date:d,set_no:n,
+  weight:cur&&cur.weight!=null?cur.weight:null,reps:cur&&cur.reps!=null?cur.reps:null,done:cur?!!cur.done:false};
+ row[field]=value;
+ return c.from('set_logs').upsert(row,{onConflict:'client_id,exercise_id,log_date,set_no'}).select().single().then(function(r){
+  if(r&&r.error){msg(r.error.message,0);return null}
+  var L=[],k;for(k=0;k<LOGS.length;k++){var l=LOGS[k];if(!(String(l.exercise_id)===String(exId)&&l.log_date===d&&+l.set_no===n))L.push(l)}
+  L.push(r.data);LOGS=L;
+  if(field==='done'&&value){var ex=null;for(k=0;k<EXS.length;k++)if(String(EXS[k].id)===String(exId))ex=EXS[k];startRest(ex&&ex.rest_seconds)}
+  refresh();return r.data});
+}
+
+/* ---------- rest timer (part 8) ---------- */
+var RT={left:0,t:null,paused:false,label:null};
+function fmt(n){n=Math.max(0,Math.round(n));return A(String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0'))}
+function drawRT(){var w=$('rt'),x=$('rtn');if(!w||!x)return;
+ if(RT.left<=0){w.hidden=true;return}
+ w.hidden=false;x.textContent=fmt(RT.left)+(RT.paused?' (متوقف)':'')}
+function tick(){clearInterval(RT.t);RT.t=setInterval(function(){if(RT.paused)return;RT.left--;if(RT.left<=0){clearInterval(RT.t);RT.t=null;try{if(navigator.vibrate)navigator.vibrate(200)}catch(e){}drawRT();return}drawRT()},1000)}
+function startRest(sec){RT.left=Math.round(sec||60);RT.paused=false;drawRT();tick()}
+
+/* ---------- finish day (part 11) ---------- */
+function finish(sec,btn){
+ var d=today(),st=dayStats(sec,d);
+ if(st.doneSets===0){msg('لسه مفيش مجموعات مسجّلة النهاردة — سجّل مجموعة واحدة على الأقل قبل الإنهاء.',0);return}
+ var m='ملخص اليوم: '+A(st.doneSets)+' من '+A(st.sets)+' مجموعة ('+A(st.pct)+'%) · '+A(st.ex)+' تمارين';
+ if(st.pct<100)m+=' — اليوم مش مكتمل، هيتسجل اللي اتعمل بس.';
+ if(!window.confirm(m+'\n\nتحفظ اليوم؟'))return;
+ btn.disabled=true;btn.textContent='بيتحفظ…';
+ setTimeout(function(){btn.disabled=false;btn.textContent='تم حفظ اليوم ✔';msg('تم حفظ اليوم التدريبي ✔',1);renderDays();
+  setTimeout(function(){if(btn)btn.textContent='إنهاء اليوم التدريبي'},2600)},500);
+}
+
+/* ---------- events ---------- */
+D.addEventListener('click',function(e){
+ var t=e.target;
+ if(t.closest&&t.closest('[data-close]')){var v=$('dview');if(v){v.classList.remove('on');D.documentElement.classList.remove('novscroll')}return}
+ var dc=t.closest&&t.closest('[data-day]');if(dc){openDay(dc.getAttribute('data-day'));return}
+ var ob=t.closest&&t.closest('[data-open]');
+ if(ob){var card=ob.closest('.exc'),box=card.querySelector('.ext');box.hidden=!box.hidden;ob.textContent=box.hidden?'تسجيل المجموعات':'إغلاق الجدول';return}
+ var fb=t.closest&&t.closest('[data-fin]');if(fb){finish(fb.getAttribute('data-fin'),fb);return}
+ var rb=t.closest&&t.closest('[data-rt]');
+ if(rb){if(rb.getAttribute('data-rt')==='skip'){RT.left=0;clearInterval(RT.t);RT.t=null;drawRT()}else{RT.paused=!RT.paused;drawRT()}return}
+});
+D.addEventListener('input',function(e){
+ var q=e.target.getAttribute&&e.target.getAttribute('data-q');if(!q||q==='sets')return;
+ var card=e.target.closest('.exc');if(!card)return;
+ var f=card.querySelector('.stt tbody [data-n="1"][data-sf="'+q+'"]');
+ if(f)f.value=e.target.value;
+});
+D.addEventListener('change',function(e){
+ var t=e.target,f=t.getAttribute&&t.getAttribute('data-sf');if(!f)return;
+ var card=t.closest('.exc');if(!card)return;
+ var exId=card.getAttribute('data-ex'),n=+t.getAttribute('data-n');
+ if(f==='done'){upsert(exId,n,'done',t.checked)}
+ else{upsert(exId,n,f,N(t.value));var q=card.querySelector('[data-q="'+f+'"]');if(q&&n===1)q.value=t.value}
+});
+
+/* ---------- boot ---------- */
+function load(){
+ var c=sb();if(!c)return Promise.resolve();
+ return c.auth.getSession().then(function(r){
+  var u=r&&r.data&&r.data.session&&r.data.session.user;if(!u)return;
+  me=u.id;cid=new URLSearchParams(location.search).get('client')||me;
+  var since=new Date(Date.now()-120*864e5).toISOString().slice(0,10);
+  return c.from('workout_plans').select('*').eq('client_id',cid).order('created_at',{ascending:false}).limit(1).then(function(p){
+   PLAN=p&&p.data&&p.data[0];if(!PLAN)return;
+   return Promise.all([
+    c.from('plan_exercises').select('*').eq('plan_id',PLAN.id).order('position'),
+    c.from('set_logs').select('*').eq('client_id',cid).gte('log_date',since).order('log_date').limit(2000)
+   ]).then(function(a){EXS=(a[0]&&a[0].data)||[];LOGS=(a[1]&&a[1].data)||[];renderDays()});
+  });
+ });
+}
+function boot(){
+ var tries=0;
+ (function wait(){
+  tries++;
+  if(!$('app')||$('app').classList.contains('hide')){if(tries<80)return setTimeout(wait,300);return}
+  load().catch(function(){});
+ })();
+}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot);else boot();
+})();
