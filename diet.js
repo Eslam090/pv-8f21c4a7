@@ -40,7 +40,7 @@ function notesHtml(s){const parts=(String(s).match(/[^.!؟?…]+[.!؟?…]*/g)||
  const html=accItem('ملاحظات الكوتش',body,`<svg viewBox="0 0 24 24">${IC.fork[1]}</svg>`);
  return `<div class="acc">${html.replace('<div class="acb">','<div class="acb on">').replace('aria-expanded="false"','aria-expanded="true"')}</div>`}
 /* ---------- v2 render ---------- */
-const AN=n=>String(n??'').replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]).replace(/\./g,'٫');
+const AN=n=>String(n??'').replace(/٫/g,'.');
 let clientName='';
 function dispTitle(t,name){let s=String(t||'').trim();const fn=String(name||'').trim().split(/\s+/)[0];
  if(fn){const q=fn.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');s=s.replace(new RegExp('\\s*[-—–·]?\\s*'+q+'\\s*[-—–·]?\\s*','g'),' ')}
@@ -104,7 +104,7 @@ function render(){
  $('top').innerHTML=`<div class="dxcard">
   <div class="dxwh"><span class="dxi">${ICCHART}</span>ملخص التغذية اليومي</div>
   <div class="dxsb">
-   <div class="dxmacs">${dxMac('p','بروتين',eaten.p,tg.p,'جم',0,PH.chicken)}${dxMac('c','كارب',eaten.c,tg.c,'جم',0,PH.rice)}${dxMac('f','دهون',eaten.f,fatT,'جم',fatEst,PH.avocado)}</div>
+   <div class="dxmacs">${dxMac('p','بروتين',eaten.p,tg.p,'g',0,PH.chicken)}${dxMac('c','كارب',eaten.c,tg.c,'g',0,PH.rice)}${dxMac('f','دهون',eaten.f,fatT,'g',fatEst,PH.avocado)}</div>
    <div class="dxsk">${dxDonut(pc,`<span class="fl">${ICFLAME}</span><b>${kg(kD)}</b><span>سعرة حرارية</span>${kT?`<em>من ${kg(kT)}</em>`:''}`)}${kT?`<span class="dxpct">${AN(Math.round(pc*100))}٪</span><span class="dxrem">الباقي ${kg(rem)} سعرة</span>`:'<span class="dxrem">لم يحدّد الكوتش هدف السعرات</span>'}</div>
   </div>
   <div class="dxxs">${xs('ألياف',eaten.fib,tg.fib)}${xs('دهون صحية',eaten.uf,tg.uf)}</div>
