@@ -129,7 +129,7 @@ function render(){
  const wt=+plan.water_l||0,sl=plan.salt_g,pcw=wt?Math.min(100,Math.round(water/1000/wt*100)):(water>0?100:0);
  $('wat').innerHTML=`<div class="dxcard dxwcard"><div class="dxwh"><span class="dxi" style="background:#E4F6FB;color:#16A6B6">${ICDROP}</span>شرب المياه</div>
   <div class="dxwg">
-   <div class="dxwi"><b>${AN(r1(water/1000))} / ${wt?AN(r1(wt)):'—'} <i>لتر</i></b><span>${AN(pcw)}٪ من هدف اليوم</span><div class="dxbar"><i style="width:${pcw}%"></i></div></div>
+   <div class="dxwi"><b>${AN(r1(water/1000))} / ${wt?AN(r1(wt)):'—'} <i>لتر</i></b><span>${AN(pcw)}% من هدف اليوم</span><div class="dxbar"><i style="width:${pcw}%"></i></div></div>
    ${PH.water?`<div class="dxwph"><img src="${PH.water}" alt=""></div>`:''}</div>
   <div class="dxwbtns"><button data-w="1000">+١ لتر</button><button data-w="750">+٧٥٠ مل</button><button data-w="500">+٥٠٠ مل</button><button data-w="250">+٢٥٠ مل</button></div>
   ${sl!=null?`<div class="dxnb">الملح: حد أقصى ${AN(r1(sl))} جم في اليوم · تقدير عام</div>`:''}</div>`;
