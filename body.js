@@ -52,7 +52,7 @@ function bind(){
  ['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('ov')}));
  dz.addEventListener('drop',e=>{const f=e.dataTransfer&&e.dataTransfer.files[0];up(f)})}
 (async()=>{const {data}=await sb.auth.getSession();if(!data.session){location.replace('account.html');return}
- me=data.session.user.id;
+ me=data.session.user.id;const cq=new URLSearchParams(location.search).get('client');if(cq&&cq!==me){me=cq;['qf','ibf'].forEach(i=>{const e=$(i);if(e)e.style.display='none'});const z=$('dz');if(z){const c=z.closest('.card,section')||z;c.style.display='none'}}
  ck=(await sb.from('checkins').select('*').eq('user_id',me).order('week_date',{ascending:true}).limit(300)).data||[];
  draw()})();
 })();
