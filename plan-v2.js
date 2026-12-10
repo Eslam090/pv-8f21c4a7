@@ -36,7 +36,8 @@ sb.auth.getSession().then(async r=>{
  const weekNo=startedDays?Math.min(4,Math.ceil(startedDays/7)):null;
  const consistency=startedDays?Math.min(100,Math.round(sessionsDone/Math.max(1,startedDays/days)*100)):null;
  const totalEx=PE.length, doneEx=new Set(SL.filter(x=>x.done!==false).map(x=>x.exercise_id)).size;
- const phase=(ph&&ph.data&&(ph.data.phase||ph.data.phase_key))||null;
+ const phaseRaw=(ph&&ph.data&&(ph.data.phase||ph.data.phase_key))||null;
+ const phase=phaseRaw?String(phaseRaw).replace(/^phase\s*(\d+)$/i,(m,n)=>'المرحلة '+ar(+n)):null;
  const name=plan.title||plan.name||'برنامج التمرين';
  const stats=[
   ['حصص مخططة',ar(days)+' أيام'],
