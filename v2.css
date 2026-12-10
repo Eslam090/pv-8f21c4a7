@@ -422,3 +422,20 @@ html[data-theme="dark"] .mb .mbd{display:block}
 .hero2 .hdiag{bottom:12px;right:14px;width:78px}
 .hero2 .hdiag .mb{width:78px}
 .hero2 .htit{margin-top:42px}
+/* hero v2: artwork is the main visual, date has its own space */
+.hero2 .herobody{display:flex;align-items:flex-end;gap:10px;min-height:236px;padding-bottom:20px}
+.hero2 .hmain{flex:1;min-width:0;position:relative}
+.hero2 .htit{margin-top:0;max-width:100%}
+.hero2 .hdiag{position:static;flex:0 0 auto;width:150px;margin-bottom:-4px;opacity:1}
+.hero2 .hdiag .mb{width:150px}
+.hero2 .hdiag svg{width:150px;height:auto}
+@media(max-width:759px){.hero2 .hdiag{width:132px}.hero2 .hdiag .mb{width:132px}.hero2 .herobody{min-height:228px}}
+/* desktop: no covering layer behind the open day page */
+@media(min-width:900px){
+ .dview{box-shadow:none!important}
+ html.novscroll>body>*:not(#dview){display:none!important}
+}
+.hero2 .hpill{position:static;display:inline-block;margin-bottom:7px}
+@media(max-width:759px){.hero2 .herobody{min-height:252px}}
+.hero2 .hbk{z-index:6}
+.hero2 .hdiag{margin-inline-end:6px}
