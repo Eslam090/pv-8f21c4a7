@@ -100,7 +100,7 @@ function render(){
  $('hDt').textContent=WD[T.getDay()]+' '+T.getDate()+' '+MO[T.getMonth()]+' '+T.getFullYear();
  if(name){$('hNm').textContent=name}
  if(pkg){$('hPk').lastChild.textContent=String(pkg).replace(/[\u0660-\u0669]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))}
- $('hm').classList.remove('hide');
+ $('app').classList.remove('hide');$('hm').classList.remove('hide');
  bindWater();
 }
 function bindWater(){document.querySelectorAll('#hWater button').forEach(b=>b.onclick=async()=>{
