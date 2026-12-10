@@ -176,7 +176,7 @@
 .pl-ach small{font-size:10px;font-weight:700;color:#9A7440}
 .pl-empty{font-size:11px;font-weight:800;color:#8A93A2;padding:10px 4px}
 @media(min-width:768px){
- .pln2{gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr);grid-template-areas:"hero days" "mini days" "ach days";align-items:start}
+ .pln2{gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr);grid-template-areas:"hero days" "mini days" "ach days";align-items:start;grid-template-rows:max-content max-content 1fr;align-content:start}
  #plHero{grid-area:hero}
  .pl-mini{grid-area:mini}
  .pl-card{grid-area:days}
