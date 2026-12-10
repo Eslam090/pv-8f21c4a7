@@ -46,7 +46,7 @@ function chart(){
  return `<div class="hchart"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
   <path d="${d} L${W} ${H} L0 ${H} Z" fill="rgba(255,107,53,.10)" stroke="none"/>
   <path d="${d}" fill="none" stroke="#FF6B35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>${dots}</svg>
-  ${chg!=null?`<span class="hbub">${chg>0?'+':''}${AN(chg)}%</span>`:''}</div>`;
+  ${chg!=null?`<span class="hbub" dir="ltr">${AN(chg)}%</span>`:''}</div>`;
 }
 
 const SLOT=[['الفطار',0],['الغداء',1],['سناك',2],['العشاء',3]];
@@ -64,20 +64,30 @@ function tmHour(t){
  if(/ص|صباح|AM/i.test(s)&&h===12)h=0;
  return h+mn/60;
 }
+function slotIdx(n){const s=String(n||'');
+ if(/فطار/.test(s))return 0;
+ if(/غدا|غداء/.test(s))return 1;
+ if(/سناك|سناكس|وجبة خفيفة/.test(s))return 2;
+ if(/عشا|عشاء/.test(s))return 3;
+ if(/قبل التمرين/.test(s))return 4;
+ return -1;
+}
+const PHOTO=['breakfast','lunch','snack','dinner','snack','snack'];
 function mealsHtml(){
  const four=pick4();
  if(!four.length)return `<div class="hre">مفيش خطة وجبات متسجلة لسه. <a href="diet.html" style="color:#F66B0E;font-weight:900;text-decoration:none">افتح صفحة التغذية</a></div>`;
- return four.map(({m,i})=>{
+ return four.map((o,pos)=>{
+  const m=o.m,si=slotIdx(m.name)>=0?slotIdx(m.name):pos;
   const done=logs.some(l=>l.meal_id===m.id&&l.done!==false);
   const hr=tmHour(m.time_label),now=T.getHours()+T.getMinutes()/60;
   const st=done?'ok':(hr!=null&&hr>now?'next':'no');
   const txt=done?'مكتملة':(st==='next'?'قادم':'لم تسجل');
   const ic=done?'<path d="M5 12l5 5 9-10"/>':(st==='next'?'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>':'<path d="M6 6l12 12M18 6L6 18"/>');
-  const im=(window.DFOOD&&(window.DFOOD[IMG[(String(m.name||'').split(' ')[0])]||window.DFOOD[['breakfast','lunch','snack','dinner'][i]]]))||'';
-  return `<a class="hmc m${i+1} ${st}" href="diet.html">
+  const key=PHOTO[si%PHOTO.length];
+  const im=(window.DFOOD&&window.DFOOD[key])||'';
+  return `<a class="hmc m${(pos%4)+1} ${st}" href="diet.html">
    ${im?`<img src="${im}" alt="${esc(m.name||'وجبة')}" loading="lazy">`:''}
-   <span class="hmcn">${esc(String(m.name||'وجبة'))}</span>
-   <span class="hmcs"><svg viewBox="0 0 24 24">${ic}</svg>${txt}</span>
+   <span class="hmcl"><span class="hmcn">${esc(String(m.name||'وجبة'))}</span><span class="hmcs"><svg viewBox="0 0 24 24">${ic}</svg>${txt}</span></span>
    <span class="hmct">${esc(m.time_label||'')}</span></a>`}).join('');
 }
 
