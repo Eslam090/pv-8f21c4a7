@@ -380,3 +380,45 @@ html[data-theme="dark"] .pgr{background:rgba(22,167,121,.14);border-color:rgba(2
 html[data-theme="dark"] .pgr b,html[data-theme="dark"] .pgr .pgm{color:#8FE3C4}
 html[data-theme="dark"] .pgr i{background:rgba(255,255,255,.12)}
 html[data-theme="dark"] .ecset .sc{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:#B9C3D2}
+/* field labels (explicit, per usability) */
+.ecf .f .fl{display:flex;align-items:center;gap:3px;font-size:9.5px;font-weight:800;color:var(--mut);font-style:normal;line-height:1.15;white-space:normal}
+.ecf .f .fl svg{width:11px;height:11px;flex:0 0 auto}
+/* set selector row at top of the card */
+.ecsets{display:flex;align-items:center;gap:6px;margin:0 0 9px;flex-wrap:wrap}
+.ecsets .ecsl{font-size:10.5px;font-weight:900;color:var(--mut)}
+.ecsets .sc{position:static;display:inline-grid;place-items:center;width:32px;height:32px;padding:0;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:900;font-size:12.5px;cursor:pointer;min-height:32px}
+.ecsets .sc.on{background:#16A779;border-color:#16A779;color:#fff}
+.ecsets .sc.cur{outline:2px solid #FF6B35;outline-offset:1px}
+html[data-theme="dark"] .ecsets .sc{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:#DCE3EC}
+/* hero anatomy diagram: large, readable on dark */
+.hero2 .hdiag{left:auto;right:16px;bottom:14px;opacity:1;z-index:2}
+.hero2 .hdiag svg{width:92px;height:112px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.5))}
+.hero2 .hdiag svg>g:first-child{fill:#5C6779}
+.hero2 .htit{max-width:56%}
+@media(max-width:759px){.hero2 .hdiag{right:10px;bottom:10px}.hero2 .hdiag svg{width:80px;height:98px}}
+.ecf .f .fl{font-size:8.5px;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.hero2 .herobody{min-height:206px}
+.hero2 .htit{margin-top:44px;max-width:58%}
+/* official muscle-back artwork (light/dark auto-swap) */
+.mb{position:relative;display:inline-block;line-height:0}
+.mb img{display:block;width:100%;height:auto}
+.mb .mbd{display:none}
+html[data-theme="dark"] .mb .mbl{display:none}
+html[data-theme="dark"] .mb .mbd{display:block}
+.hero2 .hdiag{width:86px}
+.hero2 .hdiag .mb{width:86px}
+.ecdiag2 .mb{width:40px}
+.ecdiag .mb{width:62px}
+.heroart .mb{width:120px;opacity:.9}
+@media(max-width:759px){.hero2 .hdiag{width:76px}.hero2 .hdiag .mb{width:76px}}
+.ecf .f{min-width:0;overflow:hidden}
+.ecf .f .fl{display:block;font-size:8.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ecf .f .fl svg{width:10px;height:10px;vertical-align:-1px;margin-inline-end:2px}
+.mb.mbx .mbd{display:block}
+.ecf .f{overflow:visible}
+.ecf .f .fl{display:block;font-size:9px;line-height:1.15;white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all}
+@media(max-width:430px){.ec3{grid-template-columns:80px minmax(0,1fr) 88px!important}}
+.hero2 .herobody{min-height:238px}
+.hero2 .hdiag{bottom:12px;right:14px;width:78px}
+.hero2 .hdiag .mb{width:78px}
+.hero2 .htit{margin-top:42px}
