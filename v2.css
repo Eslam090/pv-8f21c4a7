@@ -833,3 +833,4 @@ html:not([data-theme="light"]) .dx .dxwbtns button{background:#191F2A;border-col
 @media(min-width:900px){.dx2{grid-template-columns:1.2fr 1fr}}
 .dx .dxcard{padding:12px}
 .dx .dxsk{padding-inline:2px}
+@media(min-width:900px){.dx{grid-template-columns:minmax(0,1fr)}.dx #note,.dx #msg{grid-column:1/-1}}
