@@ -12,7 +12,7 @@
   var LS_S = 'inst.solved.v1', LS_F = 'inst.fix.v1';
   var J = null, COACH = null, LAST = '', PREV = {}, KNOWN = {}, FIXES = [], SOLVED = {}, FILTER = '';
   var FILTER_NAME = { open: 'لسه مفتوح', reply: 'مستني ردك', ok: 'تم بنجاح', go: 'جاري العمل', wt: 'في الانتظار' };
-  var WAIT_RE = /(بانتظار الرد|مستني ردك|بانتظار ردك)/;
+  var WAIT_RE = /(بانتظار الرد|مستني|بانتظار ردك|محتاج قرار|متوقف)/;
   var OPENASK = {}, SEL = {};
   var GMODE = ls('inst.gauge.v1', 'doable');
   var SHOWALL = false, MOBILE_LIMIT = 12, LASTMOB = null;
@@ -85,7 +85,7 @@
   }
   function tasks() { return allTasks().filter(function (t) { return !isDaily(t); }); }
   function dailyTasks() { return allTasks().filter(isDaily); }
-  function isOpen(t) { var s = String(t.status || ''); return !(s === 'تم بنجاح' || s === 'خلصت' || s === 'تم ينفذ' || s === 'خلص'); }
+  function isOpen(t) { var s = String(t.status || ''); return !(s === 'تم بنجاح' || s === 'تم ينفذ' || s === 'خلص' || /^(خلصت|اتقفل)/.test(s)); }
   function etaOf(t) { return isTime(t.eta) ? t.eta : ''; }
   function titleOf(id) { var t = tasks().filter(function (x) { return x.id === id; })[0]; return t ? t.title : id; }
   function fixFor(t) {
