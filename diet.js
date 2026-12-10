@@ -24,7 +24,7 @@ const getAlt=m=>(window.MEALSWAPS||[]).find(a=>a.id===(LS(altKey())[m.id]||''));
 const eff=m=>{const a=getAlt(m);if(a){const n=a.nutrition_per_serving;return [{name:a.title,qty:a.portion,kcal:n.kcal,p:n.protein_g,c:n.carbs_g,f:n.fat_g,fib:n.fiber_g,uf:n.healthy_fat_g||0,ufna:n.healthy_fat_g==null?1:0,est:1,icon:'',_alt:a}]}return effItems(m)};
 const shopItems=m=>{const a=getAlt(m);return a?a.ingredients.map(i=>({name:i.name,qty:i.grams+' جم'})):effItems(m)};
 const altHtml=m=>{const op=(window.MEALSWAPS||[]).filter(a=>a.meal===slotOf(m.name));if(!op.length)return '';const cur=getAlt(m);const tot=mt(effItems(m)).kcal;
- return `<div class="sw" style="margin-top:8px"><b>بدائل الوجبة كلها (سعرات قريبة)</b>${cur?`<div style="margin-top:6px"><b>${esc(cur.title)}</b><ul class="sl">${cur.ingredients.map(i=>`<li>${esc(i.name)} - ${esc(i.grams)} جم</li>`).join('')}</ul><ol class="sl">${cur.steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><div class="est">الدهون الصحية غير متاحة لهذا البديل، فإجمالي الدهون الصحية غير مكتمل. تقديري.</div></div>`:''}<div class="row" style="margin-top:6px;justify-content:flex-start">${op.map(a=>`<button class="s" style="min-height:38px;padding:3px 10px" data-alt="${m.id}:${a.id}">${esc(a.title)} · ${r1(a.nutrition_per_serving.kcal)} سعرة${cur&&cur.id===a.id?' ✓':''}</button>`).join('')}${cur?`<button class="s" style="min-height:38px;padding:3px 10px" data-alt="${m.id}:">ارجع للوجبة الأصلية (${r1(tot)} سعرة)</button>`:''}</div></div>`};
+ return `<div class="sw" style="margin-top:8px"><b>بدائل الوجبة كلها (سعرات قريبة)</b>${cur?`<div style="margin-top:6px"><b>${esc(cur.title)}</b><ul class="sl">${cur.ingredients.map(i=>`<li>${esc(i.name)} - ${AN(i.grams)} جم</li>`).join('')}</ul><ol class="sl">${cur.steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><div class="est">الدهون الصحية غير متاحة لهذا البديل، فإجمالي الدهون الصحية غير مكتمل. تقديري.</div></div>`:''}<div class="row" style="margin-top:6px;justify-content:flex-start">${op.map(a=>`<button class="s" style="min-height:38px;padding:3px 10px" data-alt="${m.id}:${a.id}">${esc(a.title)} · ${AN(r1(a.nutrition_per_serving.kcal))} سعرة${cur&&cur.id===a.id?' ✓':''}</button>`).join('')}${cur?`<button class="s" style="min-height:38px;padding:3px 10px" data-alt="${m.id}:">ارجع للوجبة الأصلية (${AN(r1(tot))} سعرة)</button>`:''}</div></div>`};
 const say=(t,ok)=>{$('msg').textContent=t;$('msg').className='m '+(ok?'ok':'er')};
 const mt=its=>its.reduce((a,i)=>({kcal:a.kcal+(+i.kcal||0),p:a.p+(+i.p||0),c:a.c+(+i.c||0),f:a.f+(+i.f||0),fib:a.fib+(+i.fib||0),uf:a.uf+(+i.uf||0),ufna:a.ufna+(i.ufna?1:0)}),{kcal:0,p:0,c:0,f:0,fib:0,uf:0,ufna:0});
 const mi=n=>/فطار/.test(n)?ico('egg'):/قبل/.test(n)?ico('bolt'):/غداء/.test(n)?ico('meat'):/عشاء/.test(n)?ico('moon'):/سناك|سناكس/.test(n)?ico('nut'):ico('fork');
@@ -38,26 +38,50 @@ function notesHtml(s){const parts=(String(s).match(/[^.!؟?…]+[.!؟?…]*/g)||
  const body=sec.filter(x=>x[2].length).map(([t,k,a])=>accItem(t,a.map(p=>`<div>${esc(p)}</div>`).join(''),`<svg viewBox="0 0 24 24">${(IC[k]||IC.fork)[1]}</svg>`)).join('');
  return body?`<div class="acc">${body}</div>`:''}
 /* ---------- v2 render ---------- */
-const AN=n=>String(n??'').replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
+const AN=n=>String(n??'').replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]).replace(/\./g,'٫');
+let clientName='';
+function dispTitle(t,name){let s=String(t||'').trim();const fn=String(name||'').trim().split(/\s+/)[0];
+ if(fn){const q=fn.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');s=s.replace(new RegExp('\\s*[-—–·]?\\s*'+q+'\\s*[-—–·]?\\s*','g'),' ')}
+ s=s.replace(/^خطة\s*تغذية\s*/,'').replace(/^[-—–·]\s*/,'').replace(/\s*[-—–·]\s*$/,'').replace(/\s+/g,' ').trim();
+ return s?('خطة تغذية يومية — '+s.replace(/\s*[—–-]\s*/g,' · ')):'خطة تغذية يومية';}
 const DXM=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const DXD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const dxDate=v=>{try{const d=new Date(v+'T12:00:00');if(isNaN(d))return AN(v||'');return DXD[d.getDay()]+' '+AN(d.getDate())+' '+DXM[d.getMonth()]+' '+AN(d.getFullYear())}catch(e){return AN(v||'')}};
 const fmtD=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const lat=s=>String(s??'').replace(/[\u0660-\u0669]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[\u06F0-\u06F9]/g,c=>String(c.charCodeAt(0)-1776));
 function tmOf(t){const s=lat(t||'');const m=s.match(/(\d{1,2})\s*:\s*(\d{2})/);if(!m)return null;let h=+m[1],mi=+m[2];if(/م|pm/i.test(s)&&h<12)h+=12;if(/ص|am/i.test(s)&&h===12)h=0;return h*60+mi}
-const CRING=2*Math.PI*50;
-function dxRing(pc,val,unit,cls,sub){const off=(CRING*(1-Math.max(0,Math.min(1,+pc||0)))).toFixed(1);
- return `<div class="dxring ${cls||''}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="dxrb" cx="60" cy="60" r="50"/><circle class="dxrv" cx="60" cy="60" r="50" stroke-dasharray="${CRING.toFixed(1)}" stroke-dashoffset="${off}" transform="rotate(-90 60 60)"/></svg><div class="dxrc"><b>${val}</b><span>${unit}</span>${sub?`<em>${sub}</em>`:""}</div></div>`}
-function dxMac(k,l,v,g,u,est){const pct=g?Math.min(100,v/g*100):0,ic={p:'meat',c:'bread',f:'avo'}[k];
- return `<div class="dxm dxm-${k}"><span class="dxmic">${ico(ic)}</span><b>${AN(r1(v))}<i>${u}</i></b><small>${l}</small>${g?`<em>من ${est?'~':''}${AN(r1(g))} ${u}</em><div class="dxbar"><i style="width:${pct.toFixed(0)}%"></i></div><span class="dxpc">${AN(Math.round(pct))}٪</span>`:'<em>الهدف لسه مش محدد</em>'}</div>`}
+const PH=window.DFOOD||{};
+const slotOf2=n=>/فطار/.test(n)?'b':/غداء/.test(n)?'l':/عشاء/.test(n)?'d':/سناك|سناكس/.test(n)?'s':/قبل/.test(n)?'s':'l';
+const MEALPH={b:'breakfast',l:'chicken',s:'snack',d:'dinner'};
+const phOf=n=>PH[MEALPH[slotOf2(n)]]||PH.bowl||'';
+const dayNo=()=>{try{const c=new Date(String(plan.created_at||'').slice(0,10)+'T12:00:00'),d=new Date($('dt').value+'T12:00:00');if(isNaN(c)||isNaN(d))return 1;return Math.max(1,Math.round((d-c)/864e5)+1)}catch(e){return 1}};
+const C=2*Math.PI*50;
+function dxDonut(pct,inner,small){
+ const off=(C*(1-Math.max(0,Math.min(1,+pct||0)))).toFixed(1);
+ return `<div class="dxdonut${small?' sm':''}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="dxdb" cx="60" cy="60" r="50"/><circle class="dxdv" cx="60" cy="60" r="50" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off}" transform="rotate(-90 60 60)"/></svg><div class="dxdc">${inner}</div></div>`}
+function dxSeg(ok,mid,lo,inner){
+ const T=(ok+mid+lo)||1,gap=3;let off=0,out='';
+ [[ok,'#16A779'],[mid,'#E8A23A'],[lo,'#D14343']].forEach(([v,c])=>{if(!v)return;const full=v/T*C,len=Math.max(1.5,full-gap);
+  out+=`<circle cx="60" cy="60" r="50" fill="none" stroke="${c}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${len.toFixed(1)} ${(C-len).toFixed(1)}" stroke-dashoffset="${(-off).toFixed(1)}" transform="rotate(-90 60 60)"/>`;off+=full});
+ if(!ok&&!mid&&!lo)out=`<circle class="dxdb" cx="60" cy="60" r="50"/>`;
+ return `<div class="dxdonut"><svg viewBox="0 0 120 120" aria-hidden="true">${out}</svg><div class="dxdc">${inner}</div></div>`}
+function dxMac(k,l,v,g,u,est,ph){const pct=g?Math.min(100,v/g*100):0;
+ return `<div class="dxm dxm-${k}">${ph?`<img class="dxmp" src="${ph}" alt="">`:''}<b>${AN(r1(v))}</b><small>${l} (${u})</small>${g?`<em>من ${est?'~':''}${AN(r1(g))}</em><div class="dxbar"><i style="width:${pct.toFixed(0)}%"></i></div><span class="dxpc">${AN(Math.round(pct))}٪</span>`:'<em>الهدف غير محدد</em>'}</div>`}
 function dxWeek(){
  const now=new Date(),rows=[];
  for(let i=6;i>=0;i--){const d=new Date(now.getTime()-i*864e5),k=fmtD(d),tot=meals.length;
   const dn=meals.filter(m=>logs.some(l=>l.meal_id===m.id&&l.log_date===k&&l.done)).length;
-  const r=tot?dn/tot:0;rows.push(r)}
- const ok=rows.filter(r=>r>=0.8).length,lo=rows.filter(r=>r<=0).length,mid=rows.length-ok-lo;
- const avg=rows.length?rows.reduce((a,b)=>a+b,0)/rows.length:0;
- return {ok,mid,lo,pct:Math.round(avg*100),any:meals.length>0}};
+  const r=tot?dn/tot:0;rows.push({k,dn,tot,r,cls:r>=0.8?'ok':r<=0?'low':'mid',lab:DXD[d.getDay()]+' '+AN(d.getDate())+' '+DXM[d.getMonth()]})}
+ const ok=rows.filter(r=>r.r>=0.8).length,lo=rows.filter(r=>r.r<=0).length,mid=rows.length-ok-lo;
+ const avg=rows.length?rows.reduce((a,b)=>a+b.r,0)/rows.length:0;
+ return {ok,mid,lo,pct:Math.round(avg*100),any:meals.length>0,rows}};
+const ICFLAME='<svg viewBox="0 0 24 24"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg>';
+const ICCHART='<svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>';
+const ICCAL='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>';
+const ICFORK='<svg viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10"/></svg>';
+const ICDROP='<svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>';
+const ICCHK='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>';
+const ICARROW='<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>';
 function render(){
  const d=$('dt').value,all=mt(meals.flatMap(effItems)),done=meals.filter(m=>logs.some(l=>l.meal_id===m.id&&l.log_date===d&&l.done));
  const tg={kcal:plan.kcal??all.kcal,p:plan.protein_g??all.p,c:plan.carbs_g??all.c,fib:plan.fiber_g??all.fib,uf:plan.healthy_fat_g??all.uf};
@@ -65,47 +89,49 @@ function render(){
  const fatT=plan.fat_g??all.f,fatEst=plan.fat_g==null,kg=n=>AN(r1(n));
  const kT=tg.kcal||0,kD=eaten.kcal||0,rem=Math.max(0,kT-kD),pc=kT?Math.min(1,kD/kT):0;
  if($('dxdate'))$('dxdate').textContent=dxDate(d);
- if($('dxsub')){var _t=String(plan.title||''),_d=String(plan.diet_type||'');$('dxsub').textContent=[_t,(_d&&_t.indexOf(_d)<0)?_d:''].filter(Boolean).join(' · ')||'خطة التغذية'}
+ if($('dxwho'))$('dxwho').textContent=clientName||'';
+ if($('dxtit'))$('dxtit').textContent=dispTitle(plan.title,clientName);
+ if($('dxsub'))$('dxsub').textContent=String(plan.diet_type||'').trim();
+ if($('dxday'))$('dxday').textContent='اليوم '+AN(dayNo());
+ if($('dxhero'))$('dxhero').innerHTML=PH.bowl?`<img src="${PH.bowl}" alt="">`:'';
  const xs=(l,v,g)=>g?`<span>${l} <bdi dir="ltr">${kg(v)} من ${kg(g)}</bdi> جم</span>`:'';
- const ICONSUM='<svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>';
- const ICONCAL='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>';
- $('top').innerHTML=`<div class="dxcard dxsum">
-  <div class="dxwh"><span class="dxi">${ICONSUM}</span>ملخص التغذية اليومي</div>
+ $('top').innerHTML=`<div class="dxcard">
+  <div class="dxwh"><span class="dxi">${ICCHART}</span>ملخص التغذية اليومي</div>
   <div class="dxsb">
-   <div class="dxsk">${dxRing(pc,kg(kD),'سعرة','',kT?('من '+kg(kT)):'')}${kT?`<div class="dxpct">${AN(Math.round(pc*100))}٪</div><div class="dxrem">الباقي ${kg(rem)} سعرة</div>`:'<div class="dxrem">الكوتش لسه ما حدّدش هدف السعرات</div>'}</div>
-   <div class="dxmacs">${dxMac('p','بروتين',eaten.p,tg.p,'جم')}${dxMac('c','كارب',eaten.c,tg.c,'جم')}${dxMac('f','دهون',eaten.f,fatT,'جم',fatEst)}</div>
+   <div class="dxsk">${dxDonut(pc,`<span class="fl">${ICFLAME}</span><b>${kg(kD)}</b><span>سعرة حرارية</span>${kT?`<em>${kg(kT)}</em>`:''}`)}${kT?`<span class="dxpct">${AN(Math.round(pc*100))}٪</span><span class="dxrem">الباقي ${kg(rem)} سعرة</span>`:'<span class="dxrem">الكوتش لسه ما حدّدش هدف السعرات</span>'}</div>
+   <div class="dxmacs">${dxMac('p','بروتين',eaten.p,tg.p,'جم',0,PH.chicken)}${dxMac('c','كارب',eaten.c,tg.c,'جم',0,PH.rice)}${dxMac('f','دهون',eaten.f,fatT,'جم',fatEst,PH.avocado)}</div>
   </div>
   <div class="dxxs">${xs('ألياف',eaten.fib,tg.fib)}${xs('دهون صحية',eaten.uf,tg.uf)}</div>
   <div class="dxnb">${done.length?'اللي اتأكل النهاردة محسوب من الوجبات اللي علّمتها.':'لسه ما علّمتش أي وجبة النهاردة. علّم الوجبة بعد ما تاكلها وهتتحسب هنا.'}</div>
   ${plan.notes?notesHtml(plan.notes):''}
  </div>`;
  const nowD=new Date(),isToday=d===fmtD(nowD),nowM=nowD.getHours()*60+nowD.getMinutes();
- $('meals').innerHTML=`<div class="dxcard dxmeals"><div class="dxwh"><span class="dxi"><svg viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10"/></svg></span>وجبات اليوم</div><div class="dxmlist">${meals.map(m=>{
+ $('meals').innerHTML=`<div class="dxcard"><div class="dxwh"><span class="dxi">${ICFORK}</span>وجبات اليوم</div><div class="dxmlist">${meals.map(m=>{
   const E=eff(m),t=mt(E),dn=done.includes(m),op=OPEN.has(m.id),tm=tmOf(m.time_label);
-  const st=dn?['done','مكتملة']:(isToday&&tm!=null&&tm>nowM)?['next','قادمة']:['todo','لم تُسجّل'];
+  const st=dn?['done','مكتملة']:(isToday&&tm!=null&&tm>nowM)?['next','قادم']:['todo','لم تُسجّل'];
   const prev=E.slice(0,3).map(i=>i.name).join(' · ')+(E.length>3?' …':'');
-  const sw=E.map((i,x)=>i.swap?`<div class="sw"><b>${esc(i.name)}</b><div>${i._swapped?'الأصلي':'بديل'}: ${esc(i.swap.name)}${i.swap.qty?' ('+esc(i.swap.qty)+')':''} <span dir="ltr">${ico('flame')}${r1(i.swap.kcal)}</span></div><button type="button" class="s" data-sw="${m.id}:${x}">${i._swapped?'ارجع للأصلي':'استخدم البديل'}</button></div>`:'').join('');
+  const sw=E.map((i,x)=>i.swap?`<div class="sw"><b>${esc(i.name)}</b><div>${i._swapped?'الأصلي':'بديل'}: ${esc(i.swap.name)}${i.swap.qty?' ('+AN(esc(i.swap.qty))+')':''} <span>${ico('flame')}${AN(r1(i.swap.kcal))}</span></div><button type="button" class="s" data-sw="${m.id}:${x}">${i._swapped?'ارجع للأصلي':'استخدم البديل'}</button></div>`:'').join('');
   const ah=altHtml(m);
-  return `<div class="dxmeal ${dn?'dn':''}"><button type="button" class="dxmh2" data-tsw="${m.id}" aria-expanded="${op}">
-    <span class="dxmico">${mi(m.name)}</span>
-    <span class="dxmn"><b>${esc(m.name)}</b><small>${esc(prev||'—')} · ${AN(r1(t.kcal))} سعرة${m.time_label?' · '+esc(m.time_label):''}</small></span>
-    <span class="dxmst ${st[0]}">${st[1]}</span></button>
-   <div class="dxmb">${op?`<ul class="dxil">${E.map(i=>`<li>${eico(i.icon)}<b>${esc(i.name)}</b>${i.qty?`<span>${esc(i.qty)}</span>`:''}<i>${AN(r1(i.kcal))}</i></li>`).join('')}</ul>
+  return `<div class="dxmeal ${st[0]} m-${slotOf2(m.name)}"><button type="button" class="dxmh2" data-tsw="${m.id}" aria-expanded="${op}">
+    <span class="dxmph"><img src="${phOf(m.name)}" alt="">${m.time_label?`<span class="dxtm">${AN(esc(m.time_label))}</span>`:''}</span>
+    <span class="dxmn"><b>${esc(m.name)}</b><small>${esc(prev||'—')}</small></span>
+    <span class="dxmmeta"><span class="dxmkcal">${AN(r1(t.kcal))} سعرة</span><span class="dxmst ${st[0]}">${st[0]==='done'?ICCHK:''}${st[1]}</span></span></button>
+   <div class="dxmb">${op?`<ul class="dxil">${E.map(i=>`<li><b>${esc(i.name)}</b>${i.qty?`<span>${AN(esc(i.qty))}</span>`:''}<i>${AN(r1(i.kcal))}</i></li>`).join('')}</ul>
    <div class="dxmtt"><span>بروتين ${AN(r1(t.p))}</span><span>كارب ${AN(r1(t.c))}</span><span>دهون ${AN(r1(t.f))}</span><span>ألياف ${AN(r1(t.fib))}</span>${anyEst(E)?'<span class="est">تقديري</span>':''}</div>
    ${sw}${ah}${!sw&&!ah?'<div class="dxnb">مفيش بدائل مسجّلة للوجبة دي.</div>':''}
    <label class="dxchk"><input type="checkbox" data-m="${m.id}" ${dn?'checked':''} ${own?'':'disabled'}> تم التناول</label>`:`<div class="dxnb">${AN(E.length)} مكون · ${AN(r1(t.p))} جم بروتين · ${AN(r1(t.c))} جم كارب · ${AN(r1(t.f))} جم دهون</div>`}</div></div>`}).join('')||'<div class="dxnb">مفيش وجبات مسجّلة في الخطة دي.</div>'}</div></div>`;
- const wt=+plan.water_l||0,sl=plan.salt_g,pcw=wt?Math.min(100,Math.round(water/10/wt)):(water>0?100:0);
- $('wat').innerHTML=`<div class="dxcard dxwcard"><div class="dxwh"><span class="dxi"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span>شرب الماء</div>
-  <div class="dxwg"><div class="wglass"><div class="wfill" id="wfill" data-p="${pcw}" style="height:${window._wp||0}%"><svg class="wv" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6Q25 1 50 6T100 6T150 6T200 6V12H0Z" fill="#8FD4F7"/></svg></div></div>
-   <div class="dxwi"><b>${AN(r1(water/1000))} لتر</b><span>${wt?'من '+AN(r1(wt))+' لتر':'النهاردة'}</span><div class="dxbar"><i style="width:${pcw}%"></i></div></div></div>
-  ${own?`<div class="dxwbtns"><button data-w="250">+٢٥٠ مل</button><button data-w="500">+٥٠٠ مل</button><button data-w="750">+٧٥٠ مل</button><button data-w="1000">+١ لتر</button></div>`:''}
+ const wt=+plan.water_l||0,sl=plan.salt_g,pcw=wt?Math.min(100,Math.round(water/1000/wt*100)):(water>0?100:0);
+ $('wat').innerHTML=`<div class="dxcard dxwcard"><div class="dxwh"><span class="dxi" style="background:#E4F6FB;color:#16A6B6">${ICDROP}</span>شرب المياه</div>
+  <div class="dxwg">${PH.water?`<div class="dxwph"><img src="${PH.water}" alt=""></div>`:''}
+   <div class="dxwi"><b>${AN(r1(water/1000))} / ${wt?AN(r1(wt)):'—'} <i>لتر</i></b><span>${AN(pcw)}٪ من هدف اليوم</span><div class="dxbar"><i style="width:${pcw}%"></i></div></div></div>
+  ${own?`<div class="dxwbtns"><button data-w="1000">+١ لتر</button><button data-w="750">+٧٥٠ مل</button><button data-w="500">+٥٠٠ مل</button><button data-w="250">+٢٥٠ مل</button></div>`:''}
   ${sl!=null?`<div class="dxnb">الملح: حد أقصى ${AN(r1(sl))} جم في اليوم · تقدير عام</div>`:''}</div>`;
- {const f=$('wfill');if(f)requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.height=f.dataset.p+'%';window._wp=+f.dataset.p}))}
  const W=dxWeek();
- $('wk').innerHTML=`<div class="dxcard dxwcard"><div class="dxwh"><span class="dxi">${ICONCAL}</span>تقرير التغذية الأسبوعي</div>
-  <div class="dxwkb">${dxRing(W.pct/100,AN(W.pct),'٪','sm')}
-   <div class="dxwkl"><div><i class="ok"></i><span>أيام ملتزم بها</span><b>${AN(W.ok)}</b></div><div><i class="mid"></i><span>أيام جزئية</span><b>${AN(W.mid)}</b></div><div><i class="low"></i><span>أيام منخفضة</span><b>${AN(W.lo)}</b></div></div></div>
-  <div class="dxnb">محسوب من تسجيلاتك لآخر ٧ أيام على وجبات الخطة الحالية.</div></div>`;
+ $('wk').innerHTML=`<div class="dxcard"><div class="dxwh"><span class="dxi" style="background:#EEF2FB;color:#3985E8">${ICCAL}</span>تقرير التغذية الأسبوعي</div>
+  <div class="dxwkb">${dxSeg(W.ok,W.mid,W.lo,`<b>${AN(W.pct)}٪</b><span>الالتزام العام</span>`)}
+   <div class="dxwkl"><div><span>أيام ملتزمة</span><b>${AN(W.ok)}</b><i class="ok"></i></div><div><span>أيام جزئية</span><b>${AN(W.mid)}</b><i class="mid"></i></div><div><span>أيام منخفضة</span><b>${AN(W.lo)}</b><i class="low"></i></div></div></div>
+  <button type="button" class="dxwfull" id="wkFull">${ICCHART}عرض التقرير الكامل</button>
+  <div class="dxdays hide" id="wkDays">${W.rows.map(r=>`<div class="dxday"><span>${r.lab}</span><b class="${r.cls}">${r.tot?AN(r.dn)+' من '+AN(r.tot):'مفيش وجبات'}</b></div>`).join('')}</div></div>`;
  {const gm=m=>eff(m).reduce((a,i)=>{const x=String(i.qty||'').match(/(\d+(?:\.\d+)?)\s*(?:جم|جرام|g)(?:\s|$)/);return x?a+ +x[1]:a},0);
   const rows=meals.map(m=>({n:m.name,g:gm(m)})).filter(r=>r.g>0);
   $('wgt').innerHTML=rows.length?rows.map(r=>`<div class="wr"><span>${esc(r.n)}</span><b>${AN(r1(r.g))} جم</b></div>`).join('')+'<div class="dxnb">مجموع الأوزان المكتوبة بالجرام في الخطة.</div>':'<div class="em">الكميات في الخطة مش مكتوبة بالجرام.</div>'}
@@ -113,7 +139,8 @@ function render(){
  const ck=LS(shKey());
  const qty=q=>{const M=15,PL={'شريحة':'شرائح','علبة':'علب','معلقة صغيرة':'معالق صغيرة','معلقة كبيرة':'معالق كبيرة'};let g=0,u=new Map(),other=[];q.forEach(v=>{v=String(v).trim();const m1=v.match(/^(\d+(?:\.\d+)?)\s*(?:جم|جرام|g)(?:\s|$)/);if(m1){g+=+m1[1]*M;return}const m2=v.match(/^(\d+)\s+(.+)$/);if(m2){u.set(m2[2],(u.get(m2[2])||0)+ +m2[1]*M);return}if(PL[v]){u.set(v,(u.get(v)||0)+M);return}other.push(v==='حسب الرغبة'?'حسب الرغبة، الكمية غير محددة':v+(M>1?' × '+M:''))});const out=[];if(g)out.push(g>=1000?r1(g/1000)+' كجم':r1(g)+' جم');u.forEach((n,k)=>out.push(n+' '+(n>1&&PL[k]?PL[k]:k)));return out.concat(other).join(' + ')};
  $('shop').innerHTML=`<div class="dxnb" style="margin-top:0">الكميات لـ١٥ يوم حسب الخطة الحالية، بنفس وحدات الخطة. علّم اللي اشتريته.</div><div>${[...seen].map(([n,q])=>`<label class="chk"><input type="checkbox" data-sh="${esc(n)}" ${ck[n]?'checked':''}> <span style="${ck[n]?'text-decoration:line-through;opacity:.6':''}">${esc(n)}${q.length?' - '+esc(qty(q)):''}</span></label>`).join('')}</div>`}
-document.addEventListener('click',e=>{const tb=e.target.closest&&e.target.closest('[data-tsw]');if(tb){const id=tb.dataset.tsw;OPEN.has(id)?OPEN.delete(id):OPEN.add(id);render();return}});
+document.addEventListener('click',e=>{const wf=e.target.closest&&e.target.closest('#wkFull');if(wf){const p=$('wkDays');p.classList.toggle('hide');wf.innerHTML=ICCHART+(p.classList.contains('hide')?'عرض التقرير الكامل':'إخفاء التقرير');return}
+ const tb=e.target.closest&&e.target.closest('[data-tsw]');if(tb){const id=tb.dataset.tsw;OPEN.has(id)?OPEN.delete(id):OPEN.add(id);render();return}});
 document.addEventListener('click',e=>{const al=e.target.dataset&&e.target.dataset.alt;if(al!==undefined){const [mid,aid]=al.split(':'),key=altKey(),st=LS(key);if(aid&&st[mid]!==aid)st[mid]=aid;else delete st[mid];SS(key,st);return render()}const k=e.target.dataset&&e.target.dataset.sw;if(!k)return;const [mid,x]=k.split(':'),key=swKey(),st=LS(key),a=st[mid]||[],n=+x;st[mid]=a.includes(n)?a.filter(v=>v!==n):a.concat(n);SS(key,st);render()});
 document.addEventListener('click',async e=>{const t=e.target,d=t.dataset&&t.dataset.w;if(!d||!own)return;const day=$('dt').value,nv=Math.max(0,Math.min(20000,water+ +d));
  const {error}=await sb.from('diet_water').upsert({client_id:me,log_date:day,ml:nv},{onConflict:'client_id,log_date'});if(error)return say('الحفظ ما تمش. حاول تاني بعد شوية.',0);water=nv;say('تم الحفظ ✔',1);render()});
@@ -135,6 +162,7 @@ document.addEventListener('change',async e=>{const t=e.target;if(t.dataset&&t.da
     est='<div style="margin-top:10px;font-size:15px">احتياجك اليومي التقريبي: <bdi dir="ltr">~'+String(kcal).replace(/\d/g,d=>'0123456789'[d])+'</bdi> كالوري <small>(تقديري من وزنك ونسبة دهونك)</small></div>'}}catch(e){}
   $('app').innerHTML='<div class="c">مفيش خطة تغذية متسجّلة على الحساب ده لسه.'+est+'</div>';return}
  plan=p[0];if(!own)$('who').textContent='عرض المدرّب (قراءة فقط)';
+ try{const pr=await sb.from('profiles').select('full_name').eq('id',cid).maybeSingle();clientName=(pr&&pr.data&&pr.data.full_name)||''}catch(e){clientName=''}
  meals=((await sb.from('diet_meals').select('*').eq('plan_id',plan.id).order('position')).data||[]).map(m=>({...m,items:Array.isArray(m.items)?m.items:[]}));
  logs=(await sb.from('diet_logs').select('*').eq('client_id',cid).limit(5000)).data||[];
  $('dt').value=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);$('dt').onchange=async()=>{await loadWater();render()};$('dt').dispatchEvent(new Event('input'));await loadWater();render()})();
