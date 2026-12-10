@@ -82,6 +82,21 @@ html.dr .hmx .hflr i.ok svg circle{fill:var(--dr-ink)!important}
 html.dr .hmx .hflr i.ok svg path{stroke:var(--dr-y)!important}
 html.dr .hmx .hflr i.no svg circle{stroke:#BCAD8E!important;fill:none!important}
 html.dr .hmx .dl{color:var(--dr-ink)!important}
+/* إصلاحات ٣ عيوب (كروت الإحصائيات + البار السفلي + كارت المياه) */
+@media (max-width:767px){
+ html.dr .hmx{padding-bottom:104px}
+ html.dr .hmx .hsc{min-height:120px!important;height:auto!important;padding:9px 4px 11px!important;align-content:center!important;overflow:hidden!important}
+ html.dr .hmx .hsc b{font-size:12.5px!important;line-height:1.15!important}
+ html.dr .hmx .hsc small{font-size:8.2px!important;line-height:1.3!important}
+ html.dr .hmx .hsc .dl{font-size:8.4px!important;line-height:1.2!important}
+ html.dr .hmx .hsc .ic{width:22px;height:22px;margin-bottom:0}
+ html.dr .hmx .hsc .hring{width:46px;height:46px}
+ html.dr .hmx .hwr{gap:4px!important;overflow:visible!important}
+ html.dr .hmx .hwrr{width:54px!important;height:54px!important}
+ html.dr .hmx .hwrv{min-width:0;flex:1 1 auto}
+ html.dr .hmx .hwrv b{font-size:12.5px!important;white-space:nowrap}
+ html.dr .hmx .hwrv b i{font-size:9.5px!important}
+}
 
 </style>
 </head><body class="t4 hmp">
