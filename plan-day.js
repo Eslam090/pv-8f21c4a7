@@ -301,12 +301,12 @@ exCard=function(ex,i,n,d){
  var prev=real.length?('آخر أداء <bdi>'+E(pv.date)+'</bdi>: '+real.map(function(r){return (r.weight==null?'':A(r.weight)+' كجم')+(r.reps==null?'':' × '+A(r.reps))}).join(' · ')):'لا يوجد سجل سابق لهذا التمرين';
  return '<article class="exc" data-ex="'+E(ex.id)+'" data-cur="'+cur+'">'
   +'<div class="ec3">'
-   +'<div class="ecimg">'+(img?'<img src="'+E(img)+'" alt="'+E(ex.name||'')+'" loading="lazy" decoding="async">':'<span class="ecdiag">'+muscleSVG(ex.primary_muscle||c.k)+'</span>')+'<i class="ecno">'+A(i+1)+'/'+A(n)+'</i></div>'
+   +'<div class="ecimg">'+(img?'<img src="'+E(img)+'" alt="'+E(ex.name||'')+'" loading="lazy" decoding="async">':'<span class="ecdiag">'+muscleSVG(ex.primary_muscle||c.k)+'</span>')+'<i class="ecno">'+A(i+1)+' من '+A(n)+'</i></div>'
    +'<div class="ecmid"><b>'+E(ex.name||'تمرين')+'</b><span class="ecmus">'+E(ex.primary_muscle||ex.section_label||c.k)+'</span>'
     +'<div class="ecf"><div class="f"><span>'+ICO.dumbbell+'</span><input type="number" inputmode="decimal" step="0.5" data-q="weight" value="'+(L&&L.weight!=null?L.weight:'')+'" placeholder="—"></div>'
      +'<div class="f"><span>'+ICO.rep+'</span><input type="number" inputmode="numeric" data-q="reps" value="'+(L&&L.reps!=null?L.reps:'')+'" placeholder="—"></div>'
      +'<div class="f"><span>'+ICO.lock+'</span><input type="number" inputmode="numeric" data-q="sets" value="'+tot+'"></div></div>'
-    +'<div class="ecset">'+chips+'</div></div>'
+    +'<div class="ecset"><span class="ecsl">مجموعات</span>'+chips+'</div></div>'
    +'<div class="ecst"><span class="ecdiag2">'+muscleSVG(ex.primary_muscle||c.k)+'</span>'
     +'<button type="button" class="ecbtn '+state.c+'" data-done="1">'+state.ic+'<span>'+E(state.t)+'</span></button></div>'
   +'</div>'
@@ -320,20 +320,21 @@ openDay=function(sec){
  var el=$('dview');
  if(!el){el=D.createElement('div');el.id='dview';el.className='dview';D.body.appendChild(el)}
  var kcal=Math.round(st.sets*38),diff=st.sets<=12?'مبتدئ':(st.sets<=20?'متوسط':'متقدم');
- el.innerHTML='<div class="hero2"><div class="heroimg"><span class="heroart">'+muscleSVG(mus||c.k)+'</span></div>'
+ var ph=exImg2(ex[0]||{});
+ el.innerHTML='<div class="hero2"><div class="heroimg">'+(ph?'<img src="'+E(ph)+'" alt="">':'<span class="heroart">'+muscleSVG(mus||c.k)+'</span>')+'</div>'
   +'<div class="herobody"><button type="button" class="hbk" data-close="1" aria-label="رجوع">‹</button>'
    +'<span class="hpill">يوم '+A(n||'')+'</span>'
    +'<div class="htit"><b>'+E(lab)+'</b>'+(en?'<span>'+E(en)+'</span>':'')+'<i>'+E(d)+'</i></div>'
    +'<span class="hdiag">'+muscleSVG(mus||c.k)+'</span></div>'
   +'<svg class="hswoosh" viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M0 8 Q 50 -6 100 8 L100 12 L0 12 Z" fill="#FF6B35"/></svg></div>'
   +'<div class="st4">'
-   +'<div class="s4" style="--c:#9064D8;--cbg:#F2ECFC">'+ICO.cup+'<b>'+A(st.doneSets)+' / '+A(st.sets)+'</b><span>مجموعات مكتملة</span></div>'
+   +'<div class="s4" style="--c:#9064D8;--cbg:#F2ECFC">'+ICO.cup+'<b>'+A(st.doneSets)+' من '+A(st.sets)+'</b><span>مجموعات مكتملة</span></div>'
    +'<div class="s4" style="--c:#16A6B6;--cbg:#E6F7F9">'+ICO.clock+'<b>'+A(st.mins)+' دقيقة</b><span>المدة المتوقعة</span></div>'
    +'<div class="s4" style="--c:#FF6B35;--cbg:#FFF1E6">'+ICO.fire+'<b>'+A(kcal)+'</b><span>سعرة تقريباً</span></div>'
    +'<div class="s4" style="--c:#16A779;--cbg:#E8F7F1">'+ICO.bars+'<b>'+E(diff)+'</b><span>مستوى الصعوبة</span></div>'
   +'</div>'
   +(rest?'<div class="c em">يوم راحة — استشفاء. لا توجد تمارين مطلوبة اليوم.</div>':ex.map(function(x,i){return exCard(x,i,ex.length,d)}).join(''))
-  +'<div class="pgr"><span class="pgi">'+ICO.cup+'</span><b>تقدم اليوم '+A(st.pct)+'%</b><span class="pgm">أنت في الطريق الصحيح 💪</span><i><b style="width:'+st.pct+'%"></b></i></div>'
+  +'<div class="pgr"><span class="pgi">'+ICO.cup+'</span><b>تقدم اليوم '+A(st.pct)+'%</b><span class="pgm">أنت في الطريق الصحيح</span><i><b style="width:'+st.pct+'%"></b></i></div>'
   +'<button type="button" class="fin" data-fin="'+E(sec)+'">'+ICO.check+' إنهاء اليوم التدريبي</button>'
   +historyCard(sec)
   +'<div class="rt" id="rt" hidden><b>راحة</b><span id="rtn">—</span><button type="button" data-rt="stop">إيقاف</button><button type="button" data-rt="skip">تخطي</button></div>';
