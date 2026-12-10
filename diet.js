@@ -129,7 +129,7 @@ function render(){
  const wt=+plan.water_l||0,sl=plan.salt_g,pcw=wt?Math.min(100,Math.round(water/1000/wt*100)):(water>0?100:0);
  $('wat').innerHTML=`<div class="dxcard dxwcard"><div class="dxwh"><span class="dxi" style="background:#E4F6FB;color:#16A6B6">${ICDROP}</span>شرب المياه</div>
   <div class="dxwg">
-   <div class="dxwi"><b>${AN(r1(water/1000))} / ${wt?AN(r1(wt)):'—'} <i>لتر</i></b><span>${AN(pcw)}% من هدف اليوم</span></div>
+   <div class="dxwi"><b><bdi>${AN(r1(water/1000))} / ${wt?AN(r1(wt)):'—'}</bdi> <i>لتر</i></b><span>${AN(pcw)}% من هدف اليوم</span></div>
    ${PH.water?`<div class="dxwph"><img src="${PH.water}" alt=""></div>`:''}</div>
   <div class="dxbar dxwbar"><i style="width:${pcw}%"></i></div>
   <div class="dxwbtns"><button data-w="1000" dir="ltr">+1L</button><button data-w="750" dir="ltr">+750ml</button><button data-w="500" dir="ltr">+500ml</button><button data-w="250" dir="ltr">+250ml</button></div>
