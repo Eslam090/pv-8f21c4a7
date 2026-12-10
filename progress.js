@@ -68,7 +68,7 @@ function ppDraw(){const E=D.ex||{},S={};MT.forEach(([m])=>S[m]=ser(m));
  const tb=`<section class="c tbc"><h2>تغييرات مقاسات الجسم</h2>${rows?`<table class="mtb"><thead><tr><th>المنطقة</th><th>البداية</th><th>الحالي</th><th>الفرق</th></tr></thead><tbody>${rows}</tbody></table>`:'<div class="em">لسه مفيش قياسات مسجلة.</div>'}</section>`;
  $('pp').innerHTML=`<div class="ppg"><div class="r1">${wc}${qi}</div><div class="r2"><div class="pcol a">${tb}</div><div class="pcol b">${vc}${pc}</div></div></div>`;
  const bar=$('bar');if(bar){const f=()=>{$('baf').style.clipPath='inset(0 0 0 '+bar.value+'%)';$('bah').style.left=bar.value+'%'};bar.oninput=f;f()}}
-(async function(){const u=(await sb.auth.getUser()).data.user;if(!u){location.replace('account.html');return}
+(async function(){const u0=(await sb.auth.getUser()).data.user;if(!u0){location.replace('account.html');return}const cq=new URLSearchParams(location.search).get('client'),u=cq&&cq!==u0.id?Object.assign({},u0,{id:cq,email:''}):u0;
  const ck=await sb.from('checkins').select('*').eq('user_id',u.id).order('week_date',{ascending:true}).limit(200),wl=await sb.from('weight_logs').select('log_date,weight').eq('user_id',u.id).limit(500);
  let a=null;try{a=(await sb.from('assessments').select('goal').eq('user_id',u.id).maybeSingle()).data}catch(e){}goal=goalOf(a&&a.goal);
  try{const p=(await sb.from('profiles').select('full_name').eq('id',u.id).single()).data||{};const n=p.full_name||u.email||'';$('nm').textContent=n;$('ini').textContent=(n.trim().charAt(0)||'؟').toUpperCase()}catch(e){}
