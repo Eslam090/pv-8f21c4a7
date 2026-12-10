@@ -23,7 +23,7 @@ function accBind(){if(accBind.d)return;accBind.d=1;document.addEventListener('cl
 const ar=n=>String(n).replace(/\d/g,d=>'0123456789'[d]);
 let me,cid,own=true,plan,exs=[],logs=[],sec;
 function say(t,ok){$('msg').textContent=t;$('msg').className='m '+(ok?'ok':'er')}
-function totHide(rows){const w=document.getElementById('tot');if(!w)return;const c=w.parentNode;if(c)c.style.display=rows.length?'':'none'}
+function totHide(rows){const w=document.getElementById('tot');if(!w)return;const c=w.parentNode;if(c)c.style.display=(rows&&rows.length>1)?'':'none'}
 const dayName=x=>{const m=/^day\s*(\d+)$/i.exec(String(x||''));return m?'يوم '+ar(+m[1]):(x||'')};
 function chart(pts,unit){
  if(pts.length<2)return '<div class="m">سجّل في يومين على الأقل عشان يظهر الرسم</div>';
@@ -104,7 +104,7 @@ function render(){setTimeout(tDraw,0);const L=(exs.find(e=>e.section===sec)||{})
  accBind();
  if(String(sec).startsWith('REST')){$('ex').innerHTML='<div class="c"><h2>يوم راحة</h2><div class="tg">مفيش تمارين في اليوم ده حسب الجدول.</div></div>';prog();
   const by={};logs.filter(l=>l.done).forEach(l=>by[l.log_date]=(by[l.log_date]||0)+(+l.weight||0)*(+l.reps||0));
-  {const rr=Object.keys(by).sort().map(k=>({d:k,v:by[k]}));totHide(rr);$('tot').innerHTML=rr.length?chart(rr):''};return}
+  {const rr=Object.keys(by).sort().map(k=>({d:k,v:by[k]}));totHide(rr);$('tot').innerHTML=(rr.length>1)?chart(rr):''};return}
  $('ex').innerHTML=exs.filter(e=>e.section===sec).map(e=>{
   const head='<div class="sr shd"><div>المجموعة</div><div>الوزن</div><div>العدّات</div><div>تم</div></div>';
   const rows=e.sets.map((s,i)=>{const l=logOf(e.id,d,i+1),w=l?l.weight:s.weight,r=l?l.reps:s.reps,dn=l&&l.done;
@@ -115,7 +115,7 @@ function render(){setTimeout(tDraw,0);const L=(exs.find(e=>e.section===sec)||{})
   return `<div class="c ex-card"><div class="exh">${exImgs(e)}<div class="exi2"><h3>${esc(e.name)}</h3>${exSum(e)}</div></div>${rowsAll}${e.note&&e.note.replace(/negative\s*\|?\s*/i,'')?`<div class="warn"><b>ملاحظة الكوتش</b><br>${esc(e.note.replace(/negative\s*\|?\s*/i,''))}</div>`:draftNote(e)}${own?'':`<div class="cn-ed"><b>اكتب ملاحظة الكوتش للتمرين ده</b><textarea data-cn="${e.id}" rows="2" maxlength="500" placeholder="ملاحظتك للمتدرب على التمرين ده">${esc((e.note||'').replace(/negative\s*\|?\s*/i,''))}</textarea><button type="button" data-cns="${e.id}">حفظ الملاحظة</button></div>`}<div class="exa"><button type="button" class="ghost" data-ch="${e.id}">رسم التقدّم</button></div><div id="ch${e.id}"></div></div>`}).join('');
  prog();
  const by={};logs.filter(l=>l.done).forEach(l=>by[l.log_date]=(by[l.log_date]||0)+(+l.weight||0)*(+l.reps||0));
- {const rr=Object.keys(by).sort().map(k=>({d:k,v:by[k]}));totHide(rr);$('tot').innerHTML=rr.length?chart(rr):''};loadAssets()}
+ {const rr=Object.keys(by).sort().map(k=>({d:k,v:by[k]}));totHide(rr);$('tot').innerHTML=(rr.length>1)?chart(rr):''};loadAssets()}
 function chunksOf(p){const v=window.EXIDX&&window.EXIDX[p];return v==null?[]:[].concat(v)}
 function assetFailed(p){const c=chunksOf(p);if(!c.length)return true;return c.some(i=>!loadedAssets.has(i)&&(assetTries[i]||0)>=2&&!(startChunk.p&&startChunk.p[i]))}
 function pathsOfSec(){const o=[];exs.filter(e=>e.section===sec).forEach(e=>[e.image_start,e.image_end].forEach(q=>{if(q&&window.EXIDX&&window.EXIDX[q])o.push(q)}));return o}
@@ -136,7 +136,7 @@ async function save(inp){const e=inp.dataset.e,n=+inp.dataset.n,d=$('dt').value,
  const {data,error}=await sb.from('set_logs').upsert(row,{onConflict:'client_id,exercise_id,log_date,set_no'}).select().single();
  if(error)return say(error.message,0);
  logs=logs.filter(l=>!(l.exercise_id===e&&l.log_date===d&&l.set_no===n));logs.push(data);box.classList.toggle('d',dn);say('تم الحفظ ✔',1);if(dn&&inp.dataset.f==='d'){if(!t0)t0=Date.now();const ex=exs.find(x=>String(x.id)===String(e));tStart(ex&&restSec(ex))}prog();
- const by={};logs.filter(l=>l.done).forEach(l=>by[l.log_date]=(by[l.log_date]||0)+(+l.weight||0)*(+l.reps||0));{const rr=Object.keys(by).sort().map(k=>({d:k,v:by[k]}));totHide(rr);$('tot').innerHTML=rr.length?chart(rr):''}}
+ const by={};logs.filter(l=>l.done).forEach(l=>by[l.log_date]=(by[l.log_date]||0)+(+l.weight||0)*(+l.reps||0));{const rr=Object.keys(by).sort().map(k=>({d:k,v:by[k]}));totHide(rr);$('tot').innerHTML=(rr.length>1)?chart(rr):''}}
 async function saveNote(id){const ex=exs.find(x=>String(x.id)===String(id)),ta=document.querySelector('[data-cn="'+id+'"]');if(!ex||!ta)return;
  const v=ta.value.trim(),neg=/negative/i.test(ex.note||''),val=(neg?'Negative'+(v?' | '+v:''):v)||null;
  const {error}=await sb.from('plan_exercises').update({note:val}).eq('id',ex.id);
