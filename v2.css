@@ -627,13 +627,13 @@ html[data-theme="dark"] .dx .dxdet .chk{color:#C9D0DB}
 .dx .dxdet .chk input{width:20px;height:20px;accent-color:#FF6B35}
 @media(min-width:900px){
  .pl #app.dx{grid-template-columns:minmax(0,1fr) 340px;gap:14px}
- .dx .dxh{grid-column:1/-1}
- .dx #msg{grid-column:1/-1}
- .dx #top{grid-column:1;grid-row:2}
- .dx #meals{grid-column:1;grid-row:3}
- .dx #dwgt{grid-column:1;grid-row:4}
- .dx #dshop{grid-column:1;grid-row:5}
- .dx .dx2{grid-column:2;grid-row:2/span 4;grid-template-columns:1fr;align-content:start}
+ .pl #app.dx>.dxh{grid-column:1/-1}
+ .pl #app.dx>#msg{grid-column:1/-1}
+ .pl #app.dx>#top{grid-column:1;grid-row:2}
+ .pl #app.dx>#meals{grid-column:1;grid-row:3;display:block;grid-template-columns:none}
+ .pl #app.dx>#dwgt{grid-column:1;grid-row:4}
+ .pl #app.dx>#dshop{grid-column:1;grid-row:5}
+ .pl #app.dx>.dx2{grid-column:2;grid-row:2/span 4;grid-template-columns:1fr;align-content:start}
  .dx .dxh{padding:18px 22px 26px;min-height:150px}
  .dx .dxtit{font-size:23px}
  .dx .dxhb{width:130px}
