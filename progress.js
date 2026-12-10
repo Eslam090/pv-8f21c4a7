@@ -63,10 +63,10 @@ function adher(){
  if(!tot&&!days&&!wt.length)return `<div class="pgwh">${ic('target')}نسبة الالتزام</div>${EMP}`;
  const p=tot?Math.round(dn/tot*100):0;
  return `<div class="pgwh">${ic('target')}نسبة الالتزام</div>
- <div class="pgab">${donut(p,`<b>${AN(p)}٪</b><span>من التمارين</span>`)}
+ <div class="pgab">${donut(p,`<b>${AN(p)}%</b><span>من التمارين</span>`)}
   <div class="pgal">
    <div><span>التمارين</span><b>${AN(dn)} من ${AN(tot)}</b><i class="ok"></i></div>
-   <div><span>أيام التغذية</span><b>${AN(days)} من ٣٠</b><i class="mid"></i></div>
+   <div><span>أيام التغذية</span><b>${AN(days)} من 30</b><i class="mid"></i></div>
    <div><span>المياه يوميًا</span><b>${AN(r1(wavg))} من ${AN(wtgt)} لتر</b><i class="low"></i></div>
   </div></div>`;
 }
@@ -77,7 +77,7 @@ function goals(){
  const span=Math.abs(start-target),done=span?Math.min(100,Math.max(0,Math.round(Math.abs(start-cur)/span*100))):(cur===target?100:0);
  return `<div class="pgwh">${ic('target')}هدف الوزن</div>
  <div class="pgg"><b>${AN(r1(target))} <i>كجم</i></b><span>${rem>0?`باقي ${AN(rem)} كجم`:'وصلت للهدف'}</span></div>
- <div class="pgbar"><i style="width:${done}%"></i></div><div class="pggs"><span>${AN(done)}٪ من الطريق</span><span>بدأت من ${AN(r1(start))} كجم</span></div>`;
+ <div class="pgbar"><i style="width:${done}%"></i></div><div class="pggs"><span>${AN(done)}% من الطريق</span><span>بدأت من ${AN(r1(start))} كجم</span></div>`;
 }
 function pho(){
  if(!photos.length)return `<div class="pgwh">${ic('cam')}صور التقدم</div><div class="pge">لا توجد صور محفوظة بعد. أضف صورك من صفحة <a href="checkin.html">متابعة</a> وستظهر هنا للمقارنة.</div>`;
@@ -89,10 +89,10 @@ function render(){
  $('pgwho').textContent=name?name:'';
  $('pgstats').innerHTML=[
   dstat({k:'weight',l:'الوزن الحالي',u:' كجم',c:'c-blu',x:w},' كجم',goal!=='gain'),
-  dstat({k:'body_fat',l:'نسبة الدهون',u:'٪',c:'c-grn',x:bf},'٪',true),
+  dstat({k:'body_fat',l:'نسبة الدهون',u:'%',c:'c-grn',x:bf},'%',true),
   dstat({k:'waist',l:'محيط الخصر',u:' سم',c:'c-pur',x:wa},' سم',true),
   (()=>{const tot=sl.length,dn=sl.filter(x=>x.done).length;if(!tot)return '<div class="pgstat c-org"><span class="pgsl">الالتزام</span><b class="pgsv">—</b><span class="pgse">لا توجد بيانات</span></div>';
-   const p=Math.round(dn/tot*100);return `<div class="pgstat c-org"><span class="pgsl">الالتزام</span><b class="pgsv">${AN(p)}<i>٪</i></b><span class="pgse">${p>=80?'ممتاز':p>=50?'جيد':'محتاج متابعة'}</span></div>`})()
+   const p=Math.round(dn/tot*100);return `<div class="pgstat c-org"><span class="pgsl">الالتزام</span><b class="pgsv">${AN(p)}<i>%</i></b><span class="pgse">${p>=80?'ممتاز':p>=50?'جيد':'محتاج متابعة'}</span></div>`})()
  ].join('');
  $('pgW').innerHTML=chart();
  $('pgC').innerHTML=meas();
