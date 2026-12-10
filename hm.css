@@ -317,3 +317,41 @@ body.hmp .mn{display:block!important}
 .sd .av img{width:100%;height:100%;object-fit:contain;display:block}
 .hmx .hcoav{overflow:hidden}
 .hmx .hcoav img{width:100%;height:100%;object-fit:contain;padding:5px;display:block}
+/* ==== تظبيط المرجع: المياه + كارت التغذية + التشيك ليست ==== */
+.hmx .hwr{display:flex;align-items:center;justify-content:flex-start;gap:4px;margin-bottom:6px;flex-wrap:nowrap;overflow:visible}
+.hmx .hwrv{order:0;display:block;flex:0 0 auto;min-width:0}
+.hmx .hwrv b{display:block;font-size:16px;font-weight:900;color:#171923;line-height:1.15;white-space:nowrap;letter-spacing:-.2px}
+.hmx .hwrv b i{font-style:normal;font-size:10px;font-weight:800;color:#8A93A2;margin-inline-start:1px}
+.hmx .hwrr{order:1;position:relative;width:66px;height:66px;flex:0 0 66px;display:grid;place-items:center}
+.hmx .hwrr svg{position:absolute;inset:0;width:100%;height:100%}
+.hmx .hwrr b{display:none}
+.hmx .hwg{position:relative;z-index:2;order:0;width:27px;height:35px;object-fit:contain;margin:0}
+/* كارت تغذية اليوم: صورة مربعة على الشمال والقائمة على اليمين */
+.hmx #hFood{display:grid;grid-template-columns:1fr 40%;grid-template-areas:"hd hd" "inn im" "bt bt";gap:2px 7px;align-items:start}
+.hmx #hFood .hdch{grid-area:hd;margin-bottom:4px}
+.hmx #hFood .himg{grid-area:im;width:100%;height:auto;aspect-ratio:1/1.08;min-height:0;margin:0}
+.hmx #hFood #hFoodIn{grid-area:inn;display:flex;flex-direction:column;min-width:0}
+.hmx .hflr{display:flex;align-items:center;justify-content:flex-start;gap:6px;padding:3px 0;font-size:10px;font-weight:800;color:#3B4452}
+.hmx .hflr span{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:start}
+.hmx .hflr i{order:-1;width:15px;height:15px;flex:none;display:grid;place-items:center}
+.hmx .hflr i svg{width:14px;height:14px}
+.hmx #hFood .hfb{grid-area:bt;margin-top:8px}
+.hmx #hFood .hfb .hbtn{display:block;width:100%;text-align:center;padding:9px 2px;font-size:10px;white-space:nowrap;overflow:hidden}
+.hmx .hdch{justify-content:flex-start;gap:5px}
+.hmx .hdch b{order:1}.hmx .hdch .hi{order:2}
+@media(min-width:900px){
+ .hmx .hwr{gap:10px;margin-bottom:12px}
+ .hmx .hwrv b{font-size:27px}
+ .hmx .hwrv b i{font-size:14px}
+ .hmx .hwrr{width:86px;height:86px;flex:0 0 86px}
+ .hmx .hwg{width:40px;height:54px}
+ .hmx #hFood{grid-template-columns:1fr 40%;gap:4px 12px}
+ .hmx #hFood .hfb .hbtn{padding:12px 6px;font-size:13px}
+ .hmx #hFood .himg{aspect-ratio:1/1.12}
+ .hmx .hflr{font-size:13px;padding:5px 0;gap:9px}
+ .hmx .hflr i{width:19px;height:19px}
+ .hmx .hflr i svg{width:18px;height:18px}
+ .hmx #hFood .hbtn{margin-top:8px;padding:11px 6px;font-size:12px}
+}
+.hmx .hwc{display:flex;flex-direction:column}
+.hmx .hwc #hWater{margin:auto 0}
