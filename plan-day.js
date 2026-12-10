@@ -287,6 +287,20 @@ function slugOf(ex){
 }
 function exImg2(ex){
  var sl=slugOf(ex);if(sl&&window.EXPHOTOS&&window.EXPHOTOS[sl])return window.EXPHOTOS[sl];try{var p=ex&&ex.image_start;if(!p)return '';var v=(window.EXIMG&&window.EXIMG[p])||(window.EXPRI&&window.EXPRI[p]);if(!v)return '';return Array.isArray(v)?v.join(''):v}catch(e){return ''}}
+function facingOf(mus){
+ var m=String(mus||'');
+ if(/ظهر|back|لاتس|lat |lat$|تراي|tricep|خلفي|rear|هامسترينج|hamstring|جلوت|glute|سماق|calf|ديدليفت|deadlift|تجديف|row|سحب|pull/i.test(m))return 'b';
+ return 'f';
+}
+function mbPair(sm,mus){
+ var M=window.MBACK||{},f=facingOf(mus)==='f';
+ var l,d;
+ if(sm==='h'){l=null;d=f?(M.fd||M.f||M.d):(M.d||M.l)}
+ else if(sm){l=f?(M.fsl||M.f||M.sl):(M.sl||M.l);d=f?(M.fsd||M.fd||M.sd):(M.sd||M.d)}
+ else {l=f?(M.f||M.l):M.l;d=f?(M.fd||M.d):M.d}
+ if(!l&&!d)return '';
+ return '<span class="mb'+(sm==='h'?' mbx':(sm?' mbs':''))+'">'+(l?'<img class="mbl" src="'+l+'" alt="" loading="lazy" decoding="async">':'')+(d?'<img class="mbd" src="'+d+'" alt="" loading="lazy" decoding="async">':'')+'</span>';
+}
 exCard=function(ex,i,n,d){
  var c=catOf(ex),sc=setCount(ex),lg=logsOf(ex.id,d),pv=prevOf(ex.id),k,s,img=exImg2(ex);
  var cur=1;for(k=0;k<lg.length;k++){if(lg[k].done){cur=Math.min(sc,+lg[k].set_no+1)}}
@@ -300,14 +314,14 @@ exCard=function(ex,i,n,d){
  var real=(pv&&pv.rows)?pv.rows.filter(function(r){return r.weight!=null||r.reps!=null}):[];
  var prev=real.length?('آخر أداء <bdi>'+E(pv.date)+'</bdi>: '+real.map(function(r){return (r.weight==null?'':A(r.weight)+' كجم')+(r.reps==null?'':' × '+A(r.reps))}).join(' · ')):'لا يوجد سجل سابق لهذا التمرين';
  return '<article class="exc" data-ex="'+E(ex.id)+'" data-cur="'+cur+'">'
+  +'<div class="ecsets"><span class="ecsl">المجموعة</span>'+chips+'</div>'
   +'<div class="ec3">'
-   +'<div class="ecimg">'+(img?'<img src="'+E(img)+'" alt="'+E(ex.name||'')+'" loading="lazy" decoding="async">':'<span class="ecdiag">'+muscleSVG(ex.primary_muscle||c.k)+'</span>')+'<i class="ecno">'+A(i+1)+' من '+A(n)+'</i></div>'
+   +'<div class="ecimg">'+(img?'<img src="'+E(img)+'" alt="'+E(ex.name||'')+'" loading="lazy" decoding="async">':'<span class="ecdiag">'+(mbPair(true,ex.primary_muscle||c.k)||muscleSVG(ex.primary_muscle||c.k))+'</span>')+'<i class="ecno">'+A(i+1)+' من '+A(n)+'</i></div>'
    +'<div class="ecmid"><b>'+E(ex.name||'تمرين')+'</b><span class="ecmus">'+E(ex.primary_muscle||ex.section_label||c.k)+'</span>'
-    +'<div class="ecf"><div class="f"><span>'+ICO.dumbbell+'</span><input type="number" inputmode="decimal" step="0.5" data-q="weight" value="'+(L&&L.weight!=null?L.weight:'')+'" placeholder="—"></div>'
-     +'<div class="f"><span>'+ICO.rep+'</span><input type="number" inputmode="numeric" data-q="reps" value="'+(L&&L.reps!=null?L.reps:'')+'" placeholder="—"></div>'
-     +'<div class="f"><span>'+ICO.lock+'</span><input type="number" inputmode="numeric" data-q="sets" value="'+tot+'"></div></div>'
-    +'<div class="ecset"><span class="ecsl">مجموعات</span>'+chips+'</div></div>'
-   +'<div class="ecst"><span class="ecdiag2">'+muscleSVG(ex.primary_muscle||c.k)+'</span>'
+    +'<div class="ecf"><div class="f"><em class="fl">'+ICO.dumbbell+'الوزن (كجم)</em><input type="number" inputmode="decimal" step="0.5" data-q="weight" value="'+(L&&L.weight!=null?L.weight:'')+'" placeholder="—"></div>'
+     +'<div class="f"><em class="fl">'+ICO.rep+'التكرارات</em><input type="number" inputmode="numeric" data-q="reps" value="'+(L&&L.reps!=null?L.reps:'')+'" placeholder="—"></div>'
+     +'<div class="f"><em class="fl">'+ICO.lock+'المجموعات</em><input type="number" inputmode="numeric" data-q="sets" value="'+tot+'"></div></div></div>'
+   +'<div class="ecst"><span class="ecdiag2">'+(mbPair(true,ex.primary_muscle||c.k)||muscleSVG(ex.primary_muscle||c.k))+'</span>'
     +'<button type="button" class="ecbtn '+state.c+'" data-done="1">'+state.ic+'<span>'+E(state.t)+'</span></button></div>'
   +'</div>'
   +'<div class="ecprev">'+prev+'</div></article>';
@@ -321,11 +335,11 @@ openDay=function(sec){
  if(!el){el=D.createElement('div');el.id='dview';el.className='dview';D.body.appendChild(el)}
  var kcal=Math.round(st.sets*38),diff=st.sets<=12?'مبتدئ':(st.sets<=20?'متوسط':'متقدم');
  var ph=exImg2(ex[0]||{});
- el.innerHTML='<div class="hero2"><div class="heroimg">'+(ph?'<img src="'+E(ph)+'" alt="">':'<span class="heroart">'+muscleSVG(mus||c.k)+'</span>')+'</div>'
+ el.innerHTML='<div class="hero2"><div class="heroimg">'+(ph?'<img src="'+E(ph)+'" alt="">':'<span class="heroart">'+(mbPair('h',mus||c.k)||muscleSVG(mus||c.k))+'</span>')+'</div>'
   +'<div class="herobody"><button type="button" class="hbk" data-close="1" aria-label="رجوع">‹</button>'
    +'<span class="hpill">يوم '+A(n||'')+'</span>'
    +'<div class="htit"><b>'+E(lab)+'</b>'+(en?'<span>'+E(en)+'</span>':'')+'<i>'+E(d)+'</i></div>'
-   +'<span class="hdiag">'+muscleSVG(mus||c.k)+'</span></div>'
+   +'<span class="hdiag">'+(mbPair('h',mus||c.k)||muscleSVG(mus||c.k))+'</span></div>'
   +'<svg class="hswoosh" viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M0 8 Q 50 -6 100 8 L100 12 L0 12 Z" fill="#FF6B35"/></svg></div>'
   +'<div class="st4">'
    +'<div class="s4" style="--c:#9064D8;--cbg:#F2ECFC">'+ICO.cup+'<b>'+A(st.doneSets)+' من '+A(st.sets)+'</b><span>مجموعات مكتملة</span></div>'
