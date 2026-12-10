@@ -153,12 +153,6 @@ let me=null;
 document.addEventListener('click',e=>{
  const b=e.target.closest&&e.target.closest('#hShr,#hShr2');if(b){share()}
  const bell=e.target.closest&&e.target.closest('#hBell');if(bell){const t=document.getElementById('tchb');if(t)t.click();else window.open('https://wa.me/201094042817','_blank','noopener')}
- const th=e.target.closest&&e.target.closest('#hThm');if(th){
-  const light=document.documentElement.getAttribute('data-theme')==='light';
-  const nx=light?'dark':'light';
-  if(nx==='light')document.documentElement.setAttribute('data-theme','light');else document.documentElement.removeAttribute('data-theme');
-  try{localStorage.setItem('tvtheme',nx);localStorage.setItem('cchTheme',nx)}catch(_){}
- }
  const w=e.target.closest&&e.target.closest('#hWater button');if(w){}
 });
 })();
