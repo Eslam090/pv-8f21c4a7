@@ -262,3 +262,6 @@ body.hmp .mn{display:block!important}
  .hmx .himg{height:130px;margin-bottom:12px}
  .hmx .hmeta{font-size:12px}
 }
+.hmx .hwg{width:46px;height:60px;object-fit:contain;flex:none;margin-inline-end:-6px}
+.hmx .hwr{gap:4px}
+@media(min-width:900px){.hmx .hwg{width:70px;height:92px}}
