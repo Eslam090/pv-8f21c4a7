@@ -110,7 +110,7 @@ function refresh(){
  for(i=0;i<cards.length;i++)open[cards[i].getAttribute('data-ex')]=!cards[i].querySelector('.ext').hidden;
  var sc=v.scrollTop;openDay(sec);
  var c2=v.querySelectorAll('.exc');
- for(i=0;i<c2.length;i++){if(open[c2[i].getAttribute('data-ex')]){c2[i].querySelector('.ext').hidden=false;c2[i].querySelector('[data-open]').textContent='إغلاق'}}
+ for(i=0;i<c2.length;i++){if(open[c2[i].getAttribute('data-ex')]){c2[i].querySelector('.ext').hidden=false;c2[i].querySelector('[data-open]').textContent='إخفاء'}}
  v.scrollTop=sc;renderDays();
 }
 
@@ -243,6 +243,25 @@ var ICO={
  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
  scale:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16M6 8v11h12V8M9 4h6"/><circle cx="12" cy="14" r="2.5"/></svg>'
 };
+
+function muscleSVG(mus){
+ var m=String(mus||'');var hi='#FF6B35';
+ function z(on){return on?hi:'#3A4356'}
+ var chest=/صدر|chest/i.test(m),back=/ظهر|back|لاتس/i.test(m),legs=/رجل|سماق|فخذ|leg|quad|ham/i.test(m),arm=/ذراع|باي|تراي|arm|bicep|tricep/i.test(m),sh=/كتف|shoulder/i.test(m),core=/بطن|بطن|core|abs/i.test(m);
+ return '<svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg" aria-label="'+E(m||'عضلات')+'">'
+  +'<g fill="#2A3242"><circle cx="50" cy="14" r="9"/>'
+  +'<rect x="36" y="25" width="28" height="34" rx="8"/>'
+  +'<rect x="20" y="28" width="12" height="34" rx="6"/><rect x="68" y="28" width="12" height="34" rx="6"/>'
+  +'<rect x="40" y="59" width="9" height="34" rx="4"/><rect x="51" y="59" width="9" height="34" rx="4"/>'
+  +'<rect x="30" y="60" width="10" height="30" rx="5"/><rect x="60" y="60" width="10" height="30" rx="5"/></g>'
+  +'<g fill="'+z(chest)+'"><rect x="38" y="27" width="11" height="11" rx="3"/><rect x="51" y="27" width="11" height="11" rx="3"/></g>'
+  +'<g fill="'+z(back)+'"><rect x="38" y="39" width="24" height="10" rx="4"/></g>'
+  +'<g fill="'+z(sh)+'"><rect x="20" y="28" width="12" height="10" rx="5"/><rect x="68" y="28" width="12" height="10" rx="5"/></g>'
+  +'<g fill="'+z(arm)+'"><rect x="21" y="40" width="10" height="20" rx="5"/><rect x="69" y="40" width="10" height="20" rx="5"/></g>'
+  +'<g fill="'+z(core)+'"><rect x="42" y="50" width="16" height="8" rx="3"/></g>'
+  +'<g fill="'+z(legs)+'"><rect x="40" y="70" width="9" height="22" rx="4"/><rect x="51" y="70" width="9" height="22" rx="4"/><rect x="30" y="70" width="10" height="18" rx="5"/><rect x="60" y="70" width="10" height="18" rx="5"/></g>'
+  +'</svg>';
+}
 function exImg2(ex){try{var p=ex&&ex.image_start;if(!p)return '';var v=(window.EXIMG&&window.EXIMG[p])||(window.EXPRI&&window.EXPRI[p]);if(!v)return '';return Array.isArray(v)?v.join(''):v}catch(e){return ''}}
 exCard=function(ex,i,n,d){
  var c=catOf(ex),sc=setCount(ex),lg=logsOf(ex.id,d),pv=prevOf(ex.id),done=0,k,s,img=exImg2(ex);
@@ -256,17 +275,17 @@ exCard=function(ex,i,n,d){
    +'<td><input type="checkbox" data-sf="done" data-n="'+s+'"'+(L&&L.done?' checked':'')+' aria-label="تم"></td></tr>';
  }
  var tot=Math.max(sc,lg.length),allDone=(tot>0&&done>=tot);
- var state=allDone?{t:'تم',c:'ok',ic:ICO.check}:{t:(done?'جزئي':'تسجيل'),c:'go',ic:ICO.scale};
+ var state=allDone?{t:'تم',c:'ok',ic:ICO.check}:{t:'تسجيل',c:'go',ic:ICO.scale};
  var real=(pv&&pv.rows)?pv.rows.filter(function(r){return r.weight!=null||r.reps!=null}):[];
  var prev=real.length?('آخر أداء <bdi>'+E(pv.date)+'</bdi>: '+real.map(function(r){return (r.weight==null?'':A(r.weight)+' كجم')+(r.reps==null?'':' × '+A(r.reps))}).join(' · ')):'لا يوجد سجل سابق لهذا التمرين';
  return '<article class="exc" data-ex="'+E(ex.id)+'">'
   +'<div class="exc2">'
-   +'<div class="exm3">'+(img?'<img src="'+E(img)+'" alt="'+E(ex.name||'')+'" loading="lazy" decoding="async">':'<span>'+E(ex.primary_muscle||c.k)+'</span>')+'<i class="exno">'+A(i+1)+'/'+A(n)+'</i></div>'
+   +'<div class="exm3">'+(img?'<img src="'+E(img)+'" alt="'+E(ex.name||'')+'" loading="lazy" decoding="async">':'<span class="exms">'+muscleSVG(ex.primary_muscle||c.k)+'</span>')+'<i class="exno">'+A(i+1)+'/'+A(n)+'</i></div>'
    +'<div class="exb2"><b>'+E(ex.name||'تمرين')+'</b><span>'+E(ex.primary_muscle||ex.section_label||c.k)+'</span></div>'
    +'<button type="button" class="exbtn '+state.c+'" data-open="1">'+state.ic+'<span>'+E(state.t)+'</span></button>'
-   +'<div class="exq"><label>الوزن (كجم)<input type="number" inputmode="decimal" step="0.5" data-q="weight" value="'+(lg[0]&&lg[0].weight!=null?lg[0].weight:'')+'" placeholder=""></label>'
-    +'<label>التكرارات<input type="number" inputmode="numeric" data-q="reps" value="'+(lg[0]&&lg[0].reps!=null?lg[0].reps:'')+'" placeholder=""></label>'
-    +'<label>المجموعات<input type="number" inputmode="numeric" data-q="sets" value="'+sc+'"></label></div>'
+   +'<div class="exq"><div class="f"><span>الوزن (كجم)</span><input type="number" inputmode="decimal" step="0.5" data-q="weight" value="'+(lg[0]&&lg[0].weight!=null?lg[0].weight:'')+'" placeholder=""></div>'
+    +'<div class="f"><span>التكرارات</span><input type="number" inputmode="numeric" data-q="reps" value="'+(lg[0]&&lg[0].reps!=null?lg[0].reps:'')+'" placeholder=""></div>'
+    +'<div class="f"><span>المجموعات</span><input type="number" inputmode="numeric" data-q="sets" value="'+sc+'"></div></div>'
   +'</div>'
   +'<div class="ext" hidden><table class="stt"><thead><tr><th>مجموعة</th><th>وزن</th><th>تكرار</th><th>تم</th></tr></thead><tbody>'+rows+'</tbody></table>'
   +'<div class="exp">'+prev+'</div>'
