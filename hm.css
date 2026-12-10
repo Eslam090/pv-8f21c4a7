@@ -178,3 +178,87 @@ html:not([data-theme="light"]) body.hmp .bn{background:#161C26;border-color:#252
 body.hmp .mn{display:block!important}
 @media(min-width:900px){body.hmp .bn{display:none!important}body.hmp .mn{padding-bottom:24px}}
 .hmx{overflow-x:clip}
+/* ==== تخطيط المرجع الأساسي ==== */
+.hmx .hst{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.hmx .hsc{background:#fff;border-radius:15px;padding:9px 5px;box-shadow:0 1px 3px rgba(20,30,50,.06);display:grid;justify-items:center;align-content:center;gap:2px;text-align:center;min-height:94px;overflow:hidden}
+.hmx .hsc b{font-size:12.5px;font-weight:900;color:#171923;line-height:1.2;white-space:nowrap}
+.hmx .hsc small i{font-style:normal}
+.hmx .hsc small .lg{display:none}.hmx .hsc small .sm{display:inline}
+.hmx .hsc small{font-size:8.4px;font-weight:800;color:#6B7280;line-height:1.25;text-wrap:balance}
+.hmx .hsc .dl{font-size:8.6px;font-weight:900;color:#16A779}
+.hmx .hsc .ic{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;margin-bottom:1px}
+.hmx .hsc .ic svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hmx .hsc.ring{padding:7px 4px}
+.hmx .hring{width:58px;height:58px;position:relative;display:grid;place-items:center}
+.hmx .hring svg{position:absolute;inset:0;width:100%;height:100%}
+.hmx .hring b{font-size:14px;font-weight:900;color:#171923}
+.hmx .hduo{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:stretch}
+.hmx .hdc{background:#fff;border-radius:16px;padding:11px;box-shadow:0 1px 3px rgba(20,30,50,.06);display:flex;flex-direction:column;min-height:132px}
+.hmx .hdch{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:7px}
+.hmx .hdch b{font-size:11px;font-weight:900;color:#171923}
+.hmx .hdch .hi{width:20px;height:20px;display:grid;place-items:center;flex:none}
+.hmx .hdch .hi svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hmx .hexn{font-size:11px;font-weight:800;color:#3B4452;line-height:1.5;margin-bottom:6px}
+.hmx .hre2{font-size:10px;font-weight:700;color:#8A93A2;line-height:1.6;margin-bottom:auto}
+.hmx .hbtn{margin-top:auto;display:block;text-align:center;background:#FFF1E8;color:#F66B0E;font-size:10px;font-weight:900;padding:8px 6px;border-radius:10px;text-decoration:none;min-height:32px;line-height:16px}
+.hmx .hfl{display:grid;gap:4px;margin-bottom:8px}
+.hmx .hflr{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:10px;font-weight:800;color:#3B4452}
+.hmx .hflr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hmx .hflr i{width:14px;height:14px;flex:none;display:grid;place-items:center}
+.hmx .hflr i svg{width:13px;height:13px;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hmx .hflr i.ok{color:#16A779;stroke:#16A779}
+.hmx .hflr i.no{color:#C3CAD6}
+.hmx .hflr i.ok svg{stroke:#16A779}.hmx .hflr i.no svg{stroke:#C3CAD6}
+.hmx .hwr{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.hmx .hwrr{width:52px;height:52px;position:relative;display:grid;place-items:center;flex:none}
+.hmx .hwrr svg{position:absolute;inset:0;width:100%;height:100%}
+.hmx .hwrr b{font-size:11px;font-weight:900;color:#171923}
+.hmx .hwrv{display:grid;gap:1px}
+.hmx .hwrv b{font-size:15px;font-weight:900;color:#171923;line-height:1.1}
+.hmx .hwrv b i{font-style:normal;font-size:10px;color:#8A93A2;font-weight:800}
+.hmx .hwrv span{font-size:9px;font-weight:800;color:#8A93A2}
+.hmx .hwbtns{display:flex;flex-wrap:nowrap;gap:3px;margin-top:auto}
+.hmx .hwbtns button{flex:1 1 0;min-width:0;border:0;background:#EAF1FE;color:#3985E8;font-family:inherit;font-weight:900;font-size:7.8px;line-height:1;padding:7px 1px;border-radius:8px;min-height:26px;cursor:pointer;white-space:nowrap}
+.hmx .hchart{margin:2px 0 6px}
+.hmx .hchart svg{width:100%;height:44px;display:block}
+.hmx .hwk{display:grid;gap:3px;margin-bottom:8px}
+.hmx .hwk div{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:9.4px;font-weight:800;color:#6B7280}
+.hmx .hwk b{color:#171923;font-size:9.6px}
+.hmx .hco{background:#EAF1FE;border-radius:16px;padding:11px;display:grid;grid-template-columns:auto 1fr;gap:8px 9px;align-items:center}
+.hmx .hcoav{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;border:2px solid #FF6B35;grid-row:span 2}
+.hmx .hcoav span{font-weight:900;color:#FF6B35;font-size:15px}
+.hmx .hcot{display:grid;gap:2px}
+.hmx .hcot b{font-size:10.6px;font-weight:900;color:#171923}
+.hmx .hcot span{font-size:9.6px;font-weight:700;color:#4A5462;line-height:1.5}
+.hmx .hco .hbtn{grid-column:1/-1;background:#fff;color:#3985E8}
+@media(min-width:900px){
+ .hmx .hst{gap:14px}
+ .hmx .hsc{min-height:132px;padding:14px}
+ .hmx .hsc b{font-size:22px}.hmx .hsc small{font-size:12px}.hmx .hsc .dl{font-size:12px}
+ .hmx .hsc small .lg{display:inline}.hmx .hsc small .sm{display:none}
+ .hmx .hring{width:96px;height:96px}.hmx .hring b{font-size:24px}
+ .hmx .hduo{gap:16px}
+ .hmx .hdc{padding:18px;min-height:210px}
+ .hmx .hdch b{font-size:15px}
+ .hmx .hexn,.hmx .hflr,.hmx .hwk div{font-size:13px}
+ .hmx .hbtn{font-size:13px;padding:12px;min-height:44px;line-height:20px}
+ .hmx .hwk b{font-size:13px}
+ .hmx .hco{padding:18px;grid-template-columns:auto 1fr auto}
+ .hmx .hco .hbtn{grid-column:auto;padding:12px 18px}
+ .hmx .hcoav{width:52px;height:52px;grid-row:auto}
+ .hmx .hcoav span{font-size:20px}
+ .hmx .hcot b{font-size:14px}.hmx .hcot span{font-size:12px}
+ .hmx .hwrr{width:78px;height:78px}.hmx .hwrr b{font-size:15px}
+ .hmx .hwrv b{font-size:24px}.hmx .hwbtns button{font-size:11px;padding:10px}
+ .hmx .hchart svg{height:70px}
+}
+@media(min-width:900px){
+ .hmx .hst,.hmx .hduo,.hmx .hco{grid-column:1/-1}
+}
+.hmx .himg{border-radius:12px;overflow:hidden;margin:2px 0 7px;height:76px;background:#EEF1F6}
+.hmx .himg img{width:100%;height:100%;object-fit:cover;display:block}
+.hmx .hmeta{font-size:9.4px;font-weight:800;color:#6B7280;margin-bottom:8px}
+@media(min-width:900px){
+ .hmx .himg{height:130px;margin-bottom:12px}
+ .hmx .hmeta{font-size:12px}
+}
