@@ -54,11 +54,11 @@ const lat=s=>String(s??'').replace(/[\u0660-\u0669]/g,c=>String(c.charCodeAt(0)-
 function tmOf(t){const s=lat(t||'');const m=s.match(/(\d{1,2})\s*:\s*(\d{2})/);if(!m)return null;let h=+m[1],mi=+m[2];if(/م|pm/i.test(s)&&h<12)h+=12;if(/ص|am/i.test(s)&&h===12)h=0;return h*60+mi}
 const PH=window.DFOOD||{};
 const slotOf2=n=>/فطار/.test(n)?'b':/غداء/.test(n)?'l':/عشاء/.test(n)?'d':/سناك|سناكس/.test(n)?'s':/قبل/.test(n)?'s':'l';
-const MEALPH={b:'breakfast',l:'chicken',s:'snack',d:'dinner'};
+const MEALPH={b:'breakfast',l:'lunch',s:'snack',d:'dinner'};
 const MCOL={b:'#F97316',l:'#16A34A',s:'#3985E8',d:'#9064D8'};
 function tmShort(t){const s=lat(t||'');const m=s.match(/(\d{1,2})/);if(!m)return '';
  const h=+m[1];const per=/صباح/.test(s)?'ص':/(مساء|ظهر|عصر|مغرب|عشا|ليل)/.test(s)?'م':'';
- return AN(h)+':٠٠'+(per?' '+per:'');}
+ return AN(h)+':00'+(per?' '+per:'');}
 const phOf=n=>PH[MEALPH[slotOf2(n)]]||PH.bowl||'';
 const dayNo=()=>{try{const c=new Date(String(plan.created_at||'').slice(0,10)+'T12:00:00'),d=new Date($('dt').value+'T12:00:00');if(isNaN(c)||isNaN(d))return 1;return Math.max(1,Math.round((d-c)/864e5)+1)}catch(e){return 1}};
 const C=2*Math.PI*50;
@@ -72,7 +72,7 @@ function dxSeg(ok,mid,lo,inner){
  if(!ok&&!mid&&!lo)out=`<circle class="dxdb" cx="60" cy="60" r="50"/>`;
  return `<div class="dxdonut"><svg viewBox="0 0 120 120" aria-hidden="true">${out}</svg><div class="dxdc">${inner}</div></div>`}
 function dxMac(k,l,v,g,u,est,ph){const pct=g?Math.min(100,v/g*100):0;
- return `<div class="dxm dxm-${k}">${ph?`<img class="dxmp" src="${ph}" alt="">`:''}<b>${AN(r1(v))}</b><small>${l} (${u})</small>${g?`<em>من ${est?'~':''}${AN(r1(g))}</em><div class="dxbar"><i style="width:${pct.toFixed(0)}%"></i></div><span class="dxpc">${AN(Math.round(pct))}٪</span>`:'<em>الهدف غير محدد</em>'}</div>`}
+ return `<div class="dxm dxm-${k}">${ph?`<img class="dxmp" src="${ph}" alt="">`:''}<b>${AN(r1(v))}</b><small>${l} (${u})</small>${g?`<em>من ${est?'~':''}${AN(r1(g))}</em><div class="dxbar"><i style="width:${pct.toFixed(0)}%"></i></div><span class="dxpc">${AN(Math.round(pct))}%</span>`:'<em>الهدف غير محدد</em>'}</div>`}
 function dxWeek(){
  const now=new Date(),rows=[];
  for(let i=6;i>=0;i--){const d=new Date(now.getTime()-i*864e5),k=fmtD(d),tot=meals.length;
@@ -105,7 +105,7 @@ function render(){
   <div class="dxwh"><span class="dxi">${ICCHART}</span>ملخص التغذية اليومي</div>
   <div class="dxsb">
    <div class="dxmacs">${dxMac('p','بروتين',eaten.p,tg.p,'g',0,PH.chicken)}${dxMac('c','كارب',eaten.c,tg.c,'g',0,PH.rice)}${dxMac('f','دهون',eaten.f,fatT,'g',fatEst,PH.avocado)}</div>
-   <div class="dxsk">${dxDonut(pc,`<span class="fl">${ICFLAME}</span><b>${kg(kD)}</b><span>سعرة حرارية</span>${kT?`<em>من ${kg(kT)}</em>`:''}`)}${kT?`<span class="dxpct">${AN(Math.round(pc*100))}٪</span><span class="dxrem">الباقي ${kg(rem)} سعرة</span>`:'<span class="dxrem">لم يحدّد الكوتش هدف السعرات</span>'}</div>
+   <div class="dxsk">${dxDonut(pc,`<span class="fl">${ICFLAME}</span><b>${kg(kD)}</b><span>سعرة حرارية</span>${kT?`<em>من ${kg(kT)}</em>`:''}`)}${kT?`<span class="dxpct">${AN(Math.round(pc*100))}%</span><span class="dxrem">الباقي ${kg(rem)} سعرة</span>`:'<span class="dxrem">لم يحدّد الكوتش هدف السعرات</span>'}</div>
   </div>
  </div>`;
  if(plan.notes&&$('note'))$('note').innerHTML=notesHtml(plan.notes);
@@ -129,15 +129,16 @@ function render(){
  const wt=+plan.water_l||0,sl=plan.salt_g,pcw=wt?Math.min(100,Math.round(water/1000/wt*100)):(water>0?100:0);
  $('wat').innerHTML=`<div class="dxcard dxwcard"><div class="dxwh"><span class="dxi" style="background:#E4F6FB;color:#16A6B6">${ICDROP}</span>شرب المياه</div>
   <div class="dxwg">
-   <div class="dxwi"><b>${AN(r1(water/1000))} / ${wt?AN(r1(wt)):'—'} <i>لتر</i></b><span>${AN(pcw)}% من هدف اليوم</span><div class="dxbar"><i style="width:${pcw}%"></i></div></div>
+   <div class="dxwi"><b>${AN(r1(water/1000))} / ${wt?AN(r1(wt)):'—'} <i>لتر</i></b><span>${AN(pcw)}% من هدف اليوم</span></div>
    ${PH.water?`<div class="dxwph"><img src="${PH.water}" alt=""></div>`:''}</div>
-  <div class="dxwbtns"><button data-w="1000">+١ لتر</button><button data-w="750">+٧٥٠ مل</button><button data-w="500">+٥٠٠ مل</button><button data-w="250">+٢٥٠ مل</button></div>
+  <div class="dxbar dxwbar"><i style="width:${pcw}%"></i></div>
+  <div class="dxwbtns"><button data-w="1000" dir="ltr">+1L</button><button data-w="750" dir="ltr">+750ml</button><button data-w="500" dir="ltr">+500ml</button><button data-w="250" dir="ltr">+250ml</button></div>
   ${sl!=null?`<div class="dxnb">الملح: حد أقصى ${AN(r1(sl))} جم في اليوم · تقدير عام</div>`:''}</div>`;
  const W=dxWeek();
  $('wk').innerHTML=`<div class="dxcard"><div class="dxwh"><span class="dxi" style="background:#EEF2FB;color:#3985E8">${ICCAL}</span>تقرير التغذية الأسبوعي</div>
   <div class="dxwkb">
-   <div class="dxwkl"><div><span>أيام كاملة</span><b>${AN(W.ok)}</b><i class="ok"></i></div><div><span>أيام جزئية</span><b>${AN(W.mid)}</b><i class="mid"></i></div><div><span>أيام بدون تسجيل</span><b>${AN(W.lo)}</b><i class="low"></i></div></div>${dxSeg(W.ok,W.mid,W.lo,`<b>${AN(W.pct)}٪</b><span>من الوجبات</span>`)}</div>
-  <div class="dxwkc">${AN(W.dn)} من ${AN(W.tot)} وجبة مسجّلة خلال آخر ٧ أيام</div>
+   <div class="dxwkl"><div><span>أيام كاملة</span><b>${AN(W.ok)}</b><i class="ok"></i></div><div><span>أيام جزئية</span><b>${AN(W.mid)}</b><i class="mid"></i></div><div><span>أيام بدون تسجيل</span><b>${AN(W.lo)}</b><i class="low"></i></div></div>${dxSeg(W.ok,W.mid,W.lo,`<b>${AN(W.pct)}%</b><span>من الوجبات</span>`)}</div>
+  <div class="dxwkc">${AN(W.dn)} من ${AN(W.tot)} وجبة مسجّلة خلال آخر 7 أيام</div>
   <button type="button" class="dxwfull" id="wkFull">${ICCHART}عرض التقرير الكامل</button>
   <div class="dxdays hide" id="wkDays">${W.rows.map(r=>`<div class="dxday"><span>${r.lab}</span><b class="${r.cls}">${r.tot?AN(r.dn)+' من '+AN(r.tot)+' وجبة':'لا توجد وجبات'}</b></div>`).join('')}</div></div>`;
  {const gm=m=>eff(m).reduce((a,i)=>{const x=String(i.qty||'').match(/(\d+(?:\.\d+)?)\s*(?:جم|جرام|g)(?:\s|$)/);return x?a+ +x[1]:a},0);
@@ -146,7 +147,7 @@ function render(){
  const seen=new Map();meals.flatMap(shopItems).forEach(i=>{const k=i.name.trim();if(!seen.has(k))seen.set(k,[]);if(i.qty)seen.get(k).push(i.qty)});
  const ck=LS(shKey());
  const qty=q=>{const M=15,PL={'شريحة':'شرائح','علبة':'علب','معلقة صغيرة':'معالق صغيرة','معلقة كبيرة':'معالق كبيرة'};let g=0,u=new Map(),other=[];q.forEach(v=>{v=String(v).trim();const m1=v.match(/^(\d+(?:\.\d+)?)\s*(?:جم|جرام|g)(?:\s|$)/);if(m1){g+=+m1[1]*M;return}const m2=v.match(/^(\d+)\s+(.+)$/);if(m2){u.set(m2[2],(u.get(m2[2])||0)+ +m2[1]*M);return}if(PL[v]){u.set(v,(u.get(v)||0)+M);return}other.push(v==='حسب الرغبة'?'حسب الرغبة، الكمية غير محددة':v+(M>1?' × '+M:''))});const out=[];if(g)out.push(g>=1000?r1(g/1000)+' كجم':r1(g)+' جم');u.forEach((n,k)=>out.push(n+' '+(n>1&&PL[k]?PL[k]:k)));return out.concat(other).join(' + ')};
- $('shop').innerHTML=`<div class="dxnb" style="margin-top:0">الكميات لـ١٥ يوم حسب الخطة الحالية، بنفس وحدات الخطة. علّم ما اشتريته.</div><div>${[...seen].map(([n,q])=>`<label class="chk"><input type="checkbox" data-sh="${esc(n)}" ${ck[n]?'checked':''}> <span style="${ck[n]?'text-decoration:line-through;opacity:.6':''}">${esc(n)}${q.length?' - '+esc(qty(q)):''}</span></label>`).join('')}</div>`}
+ $('shop').innerHTML=`<div class="dxnb" style="margin-top:0">الكميات لـ15 يوم حسب الخطة الحالية، بنفس وحدات الخطة. علّم ما اشتريته.</div><div>${[...seen].map(([n,q])=>`<label class="chk"><input type="checkbox" data-sh="${esc(n)}" ${ck[n]?'checked':''}> <span style="${ck[n]?'text-decoration:line-through;opacity:.6':''}">${esc(n)}${q.length?' - '+esc(qty(q)):''}</span></label>`).join('')}</div>`}
 document.addEventListener('click',e=>{const wf=e.target.closest&&e.target.closest('#wkFull');if(wf){const p=$('wkDays');p.classList.toggle('hide');wf.innerHTML=ICCHART+(p.classList.contains('hide')?'عرض التقرير الكامل':'إخفاء التقرير');return}
  const tb=e.target.closest&&e.target.closest('[data-tsw]');if(tb){const id=tb.dataset.tsw;OPEN.has(id)?OPEN.delete(id):OPEN.add(id);render();return}});
 document.addEventListener('click',e=>{const al=e.target.dataset&&e.target.dataset.alt;if(al!==undefined){const [mid,aid]=al.split(':'),key=altKey(),st=LS(key);if(aid&&st[mid]!==aid)st[mid]=aid;else delete st[mid];SS(key,st);return render()}const k=e.target.dataset&&e.target.dataset.sw;if(!k)return;const [mid,x]=k.split(':'),key=swKey(),st=LS(key),a=st[mid]||[],n=+x;st[mid]=a.includes(n)?a.filter(v=>v!==n):a.concat(n);SS(key,st);render()});
