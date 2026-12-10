@@ -684,3 +684,6 @@ html[data-theme="dark"] .dx .dxdet .chk{color:#C9D0DB}
  .dx .dxpct{font-size:14px}
  .dx .dxrem{font-size:13px}
 }
+.dx .dxd .dxdchip{position:relative;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border-radius:999px;padding:5px 14px;min-height:36px;color:#fff;font-size:12.5px;font-weight:800}
+.dx .dxd .dxdchip span{color:#E7ECF3}
+.dx .dxd .dxdchip input[type=date]{position:absolute;inset:0;opacity:0;width:100%;height:100%;border:0}
