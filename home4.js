@@ -210,7 +210,7 @@ document.addEventListener('click',e=>{
 function hxBlocks(){
  try{
   var hm=document.getElementById('hm'), st=document.getElementById('hSt');
-  if(!hm||!st||document.getElementById('hxTop')) return;
+  if(!hm||!st) return; var old=document.getElementById('hxTop'); if(old&&old.parentNode) old.parentNode.removeChild(old);
   var w=curW(), d=delta(), p=ringPct();
   var dt=new Date();
   var ds=WD[dt.getDay()]+'، '+dt.getDate()+' '+['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][dt.getMonth()];
