@@ -140,13 +140,14 @@ body{overflow-x:hidden;font-family:inherit}
   }).join(''):'<div class="sub">مفيش تركيب جسم مسجّل</div>');
 
   /* measurements */
-  var M=[['chest','الصدر'],['abdomen_cm','البطن'],['waist','الوسط'],['shoulder_cm','الكتف'],['arm','الذراع'],['forearm_cm','الساعد'],['thigh','الفخذ'],['calf_cm','السمانة'],['hips','الأرداف']];
+  var M=[['chest','الصدر','u'],['abdomen_cm','البطن','u'],['waist','الوسط','u'],['shoulder_cm','الكتف','u'],['arm','الذراع','u'],['forearm_cm','الساعد','u'],['thigh','الفخذ','l'],['calf_cm','السمانة','l'],['hips','الأرداف','l']];
   var vals=M.map(function(m){return last&&last[m[0]]!=null?+last[m[0]]:null});
-  var mx=Math.max.apply(null,vals.filter(function(v){return v!=null}).concat([1]));
+  var gmax={u:1,l:1};
+  M.forEach(function(m,i){var v=vals[i];if(v!=null&&v>gmax[m[2]])gmax[m[2]]=v});
   put('#ms',M.map(function(m,i){
    var v=vals[i];
    if(v==null)return '<div class="mrow"><span class="lb">'+m[1]+'</span><span class="bar"><i style="width:0"></i></span><span class="vl none">—</span></div>';
-   return '<div class="mrow"><span class="lb">'+m[1]+'</span><span class="bar"><i style="width:'+Math.round(v/mx*100)+'%"></i></span><span class="vl">'+AN(v)+' سم</span></div>';
+   return '<div class="mrow"><span class="lb">'+m[1]+'</span><span class="bar"><i style="width:'+Math.round(v/gmax[m[2]]*100)+'%"></i></span><span class="vl">'+AN(v)+' سم</span></div>';
   }).join(''));
   put('#mDate',last?('آخر قياس · '+String(last.week_date||'').slice(0,10)):'مفيش قياسات مسجّلة');
   put('#notes',(last&&last.notes)?last.notes:'مفيش ملاحظات مسجّلة');
