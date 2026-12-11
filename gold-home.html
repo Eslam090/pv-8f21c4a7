@@ -14,16 +14,17 @@
   .brand{font-size:20px;font-weight:900;letter-spacing:.4px;line-height:1;
     background:var(--g-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   .top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
-  .who{display:flex;flex-direction:column;gap:5px}
+  .who{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:10px}
   .who .nm{font-size:19px;font-weight:900;color:#F3EFE7;line-height:1.2}
   .who .sub{display:flex;gap:6px;flex-wrap:wrap}
   .ava{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;
     background:rgba(224,176,80,.09);border:1px solid var(--g-line);color:var(--g-gold-pale);
     font-weight:900;font-size:15px}
   .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
-  .herofig{position:relative;height:352px;margin-bottom:-4px;pointer-events:none}
-  .herofig img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);
-    width:252px;display:block;filter:drop-shadow(0 16px 30px rgba(0,0,0,.6))}
+  .stage{position:relative}
+  .heroimg{position:absolute;top:0;right:0;width:240px;z-index:1;pointer-events:none;
+    filter:drop-shadow(0 16px 30px rgba(0,0,0,.6))}
+  .stage>.g-card{position:relative;z-index:2;width:calc(100% - 86px);margin-right:86px;margin-top:174px}
   .chart{position:relative;height:104px}
   .chart svg{width:100%;height:100%;display:block;overflow:visible}
   .ax{display:flex;justify-content:space-between;margin-top:6px}
@@ -46,14 +47,12 @@
 <div class="g-root">
  <div class="wrap">
 
-  <h1 class="g-title" style="margin:2px 0 12px">الرئيسية</h1>
-  <div class="top">
-    <div class="who">
-      <div class="nm" id="nm">—</div>
-      <div class="sub">
-        <span class="g-pill">البرنامج: <b id="pkg">—</b></span>
-        <span class="g-pill">الهدف: <b id="goal">—</b></span>
-      </div>
+  <h1 class="g-title" style="margin:2px 0 6px">الرئيسية</h1>
+  <div class="who">
+    <div class="nm" id="nm">—</div>
+    <div class="sub">
+      <span class="g-pill">البرنامج: <b id="pkg">—</b></span>
+      <span class="g-pill">الهدف: <b id="goal">—</b></span>
     </div>
   </div>
 
@@ -72,9 +71,9 @@
       التقدم</a>
   </div>
 
-  <!-- hero: the character large, leaning his forearm on the top edge of the card -->
-  <div class="herofig"><img id="hero" alt=""></div>
-
+  <!-- hero: the character large on the right, his forearm resting on the card's top edge -->
+  <div class="stage">
+  <img id="hero" class="heroimg" alt="">
   <div class="g-card g-card--glow sec" style="padding-top:14px">
     <div class="g-card__hd">
       <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9"/></svg></span>
@@ -85,6 +84,7 @@
     <div class="chart"><svg id="chart" viewBox="0 0 300 96" preserveAspectRatio="none"></svg></div>
     <div class="ax"><span id="axL">—</span><span id="axR">—</span></div>
     <a class="g-btn g-btn--wide" id="startW" href="day4.html" style="margin-top:12px">ابدأ التمرين</a>
+  </div>
   </div>
 
   <!-- water -->
