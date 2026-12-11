@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>معاينة الجولة التانية — برنامج التمرين</title>
+<link rel="stylesheet" href="ds4.css?v=5">
+<style>
+:root{--sw:#ECE7D5;--ws:#837D75;--dc:#806055;--cr:#A33633;--ov:#30292A;--crL:#C05B52;--card:#F6F2E7;--paper:#FBF8F0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sw);font-family:Alexandria,system-ui,sans-serif;color:var(--ov);padding:10px 10px 40px}
+.sec{margin:0 0 26px}
+.hd{display:flex;align-items:center;gap:7px;margin:0 2px 9px}
+.hd b{font-size:12.5px;font-weight:900;letter-spacing:-.2px}
+.hd span{font-size:9.5px;font-weight:800;color:var(--dc);background:rgba(251,248,240,.75);border-radius:999px;padding:3px 8px;border:1px solid rgba(131,125,117,.28)}
+.empty{padding:14px;text-align:center;color:var(--ws);font-size:11px;font-weight:800}
+
+/* ===== V1 full-bleed ===== */
+.p6v1{display:grid;gap:11px}
+.p6v1 a{position:relative;display:block;height:226px;border-radius:14px;overflow:hidden;text-decoration:none;color:#fff}
+.p6v1 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--card)}
+.p6v1 .sc{position:absolute;inset:0;background:linear-gradient(180deg,rgba(48,41,42,.06) 0%,rgba(48,41,42,.10) 40%,rgba(48,41,42,.72) 78%,rgba(48,41,42,.94) 100%)}
+.p6v1 .ct{position:absolute;inset-inline:0;bottom:0;padding:15px 15px 16px;display:grid;gap:5px}
+.p6v1 .num{font-size:9.5px;font-weight:900;letter-spacing:.24em;color:rgba(236,231,213,.72)}
+.p6v1 .nm{font-size:26px;font-weight:900;line-height:1.14;letter-spacing:-.7px;color:#FBF8F0}
+.p6v1 .mt{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:800;color:rgba(236,231,213,.82)}
+.p6v1 .mt .dot{width:3px;height:3px;border-radius:999px;background:rgba(236,231,213,.5)}
+.p6v1 .pill{position:absolute;top:13px;inset-inline-start:13px;font-size:9px;font-weight:900;letter-spacing:.06em;background:rgba(251,248,240,.94);color:var(--ov);border-radius:6px;padding:5px 9px;display:flex;align-items:center;gap:5px}
+.p6v1 .pill.ok{background:var(--cr);color:#FBF8F0}
+.p6v1 .pb{position:absolute;top:0;inset-inline:0;height:2px;background:rgba(251,248,240,.22)}
+.p6v1 .pb i{display:block;height:100%;background:var(--cr)}
+.p6v1 .pill.ok ~ .pb i{background:var(--sw)}
+
+/* ===== V2 dark ===== */
+.p6v2{background:var(--ov);border-radius:16px;padding:16px 14px 12px}
+.p6v2 .ttl{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 14px}
+.p6v2 .ttl b{color:#FBF8F0;font-size:14px;font-weight:900;letter-spacing:-.3px}
+.p6v2 .ttl span{color:rgba(236,231,213,.55);font-size:9.5px;font-weight:800;letter-spacing:.08em}
+.p6v2 .r{display:grid;grid-template-columns:34px minmax(0,1fr) 56px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(236,231,213,.13);text-decoration:none;color:inherit}
+.p6v2 .r:last-child{border-bottom:0;padding-bottom:2px}
+.p6v2 .n{font-size:26px;font-weight:900;line-height:1;color:rgba(236,231,213,.34);letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.p6v2 .r.ok .n{color:rgba(236,231,213,.9)}
+.p6v2 .r.cur .n{color:var(--crL)}
+.p6v2 .tx b{display:block;color:#FBF8F0;font-size:13px;font-weight:900;letter-spacing:-.2px}
+.p6v2 .tx i{display:block;font-style:normal;color:rgba(236,231,213,.5);font-size:9px;font-weight:800;margin-top:3px;letter-spacing:.05em}
+.p6v2 .bar{height:2px;border-radius:999px;background:rgba(236,231,213,.16);margin-top:8px;overflow:hidden}
+.p6v2 .bar i{display:block;height:100%;background:var(--crL)}
+.p6v2 .r.ok .bar i{background:rgba(236,231,213,.75)}
+.p6v2 .th{width:56px;height:44px;border-radius:7px;object-fit:contain;background:#3A3233;filter:invert(1) grayscale(1) contrast(1.15) brightness(1.08);mix-blend-mode:screen;opacity:.9}
+
+/* ===== V3 deck ===== */
+.p6v3 .deck{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:2px;scrollbar-width:none}
+.p6v3 .deck::-webkit-scrollbar{display:none}
+.p6v3 .sl{flex:0 0 100%;scroll-snap-align:center;height:414px;border-radius:16px;overflow:hidden;position:relative;background:var(--card);text-decoration:none;color:#fff}
+.p6v3 .sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.p6v3 .sc{position:absolute;inset:0;background:linear-gradient(180deg,rgba(48,41,42,.30) 0%,rgba(48,41,42,.04) 34%,rgba(48,41,42,.10) 58%,rgba(48,41,42,.90) 100%)}
+.p6v3 .ct{position:absolute;inset-inline:0;bottom:0;padding:17px 17px 19px}
+.p6v3 .big{font-size:46px;font-weight:900;line-height:.9;letter-spacing:-2.4px;color:rgba(251,248,240,.55);font-variant-numeric:tabular-nums}
+.p6v3 .nm{font-size:21px;font-weight:900;margin-top:6px;letter-spacing:-.5px;color:#FBF8F0}
+.p6v3 .mt{margin-top:9px;display:flex;gap:6px;flex-wrap:wrap}
+.p6v3 .chip{font-size:9px;font-weight:900;color:#FBF8F0;background:rgba(48,41,42,.42);border:1px solid rgba(236,231,213,.3);border-radius:6px;padding:4px 8px;backdrop-filter:blur(6px)}
+.p6v3 .dots{display:flex;justify-content:center;gap:5px;margin-top:10px}
+.p6v3 .dots i{width:4px;height:4px;border-radius:999px;background:rgba(131,125,117,.45);display:block}
+.p6v3 .dots i.on{width:18px;background:var(--cr)}
+
+/* ===== V4 editorial ===== */
+.p6v4{background:var(--paper);padding:22px 16px 16px;border-radius:4px}
+.p6v4 .kicker{font-size:8.5px;font-weight:900;letter-spacing:.26em;color:var(--ws);margin-bottom:16px}
+.p6v4 .r{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:14px;align-items:center;padding:15px 0;border-top:1px solid rgba(131,125,117,.26);text-decoration:none;color:inherit;position:relative}
+.p6v4 .r:last-of-type{border-bottom:1px solid rgba(131,125,117,.26)}
+.p6v4 .idx{font-size:8.5px;font-weight:900;letter-spacing:.2em;color:var(--ws)}
+.p6v4 .nm{display:block;font-size:23px;font-weight:900;letter-spacing:-1.1px;line-height:1.06;margin:5px 0 5px;color:var(--ov)}
+.p6v4 .r.ok .nm{color:var(--dc)}
+.p6v4 .sub{font-size:9.5px;font-weight:800;color:var(--ws);letter-spacing:.02em}
+.p6v4 .im{width:104px;height:66px;object-fit:contain;mix-blend-mode:multiply}
+.p6v4 .cur:after{content:"";position:absolute;inset-inline:0;top:-1px;height:2px;background:var(--cr)}
+.p6v4 .cur .idx{color:var(--cr)}
+.p6v4 .ft{margin-top:16px;display:flex;justify-content:space-between;align-items:center;font-size:9.5px;font-weight:900;letter-spacing:.1em;color:var(--ov)}
+.p6v4 .ft em{font-style:normal;color:var(--cr)}
+
+/* ===== V5 path ===== */
+.p6v5{background:var(--paper);border-radius:14px;padding:14px 12px;position:relative;overflow:hidden}
+.p6v5 .map{position:relative;height:440px}
+.p6v5 svg.path{position:absolute;inset:0;width:100%;height:100%}
+.p6v5 .nd{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:999px;background:var(--paper);border:1.5px solid rgba(131,125,117,.55);display:grid;place-items:center;font-size:10.5px;font-weight:900;color:var(--ws);font-variant-numeric:tabular-nums}
+.p6v5 .nd.ok{background:var(--dc);border-color:var(--dc);color:#FBF8F0}
+.p6v5 .nd.cur{width:42px;height:42px;background:var(--cr);border:3px solid var(--paper);box-shadow:0 0 0 1.5px var(--cr);color:#FBF8F0;font-size:13px}
+.p6v5 .lb{position:absolute;transform:translateY(-50%);font-size:10.5px;font-weight:900;line-height:1.25;max-width:112px;color:var(--ov)}
+.p6v5 .lb i{display:block;font-style:normal;font-size:8.5px;font-weight:800;color:var(--ws);margin-top:3px}
+.p6v5 .lb.r{text-align:right}
+.p6v5 .ch{position:absolute;transform:translate(-50%,-100%);width:74px;height:74px;object-fit:contain;pointer-events:none}
+.p6v5 .you{position:absolute;transform:translate(-50%,-50%);font-size:8px;font-weight:900;letter-spacing:.08em;background:var(--ov);color:var(--sw);border-radius:4px;padding:3px 7px;white-space:nowrap}
+</style></head><body>
+<div style="font-size:15px;font-weight:900;margin:0 2px 14px;letter-spacing:-.4px">خمسة اتجاهات بريميوم — باليت المستخدم</div>
+<div id="out"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js?v=1"></script>
+<script src="ex900.js?v=1"></script>
+<script src="charimg.js?v=1"></script>
+<script>
+(function(){
+ var sb=supabase.createClient(SB.url,SB.key);
+ var cid=new URLSearchParams(location.search).get('client')||'47979e6c-af6e-4113-ad76-540d472c55ce';
+ var esc=function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var num=function(n){return String(n)};
+ function thumb(p){return (window.EX900_THUMB&&window.EX900_THUMB(p))||(window.EX900_PH||'')}
+ function full(p){return (window.EX900_URL&&window.EX900_URL(p))||thumb(p)}
+ (async function(){
+  for(var w=0;w<80 && !(window.EX900T&&Object.keys(window.EX900T).length>=70);w++){ await new Promise(function(r){setTimeout(r,100)}); }
+  var pl=(await sb.from('workout_plans').select('id,created_at').eq('client_id',cid).order('created_at',{ascending:false}).limit(1)).data||[];
+  var pid=pl.length?pl[0].id:null;
+  var ex=pid?((await sb.from('plan_exercises').select('id,section,section_label,name,sets,position,image_start').eq('plan_id',pid).order('position').limit(400)).data||[]):[];
+  var sl=(await sb.from('set_logs').select('exercise_id,done').eq('client_id',cid).limit(3000)).data||[];
+  var logged={};sl.forEach(function(r){if(r.done!==false)logged[r.exercise_id]=1});
+  var by={},order=[];
+  ex.forEach(function(e){var s=e.section||'?';if(!by[s]){by[s]={label:e.section_label||s,ids:[],img:null};order.push(s)}by[s].ids.push(e.id);if(!by[s].img&&e.image_start)by[s].img=e.image_start});
+  order.sort();
+  var days=order.map(function(s,i){var d=by[s],n=d.ids.filter(function(id){return logged[id]}).length,tot=d.ids.length;
+   return {i:i,sec:s,label:(d.label||'').replace(/^[A-Z]:\s*/,''),n:n,tot:tot,state:tot&&n>=tot?'ok':(n>0?'prog':'new'),pct:tot?Math.round(n/tot*100):0,img:thumb(d.img),big:full(d.img)}});
+  if(!days.length){document.getElementById('out').innerHTML='<div class="empty">لا توجد بيانات</div>';window.__ready=1;return;}
+  var cur=days.find(function(d){return d.state!=='ok'})||days[0];
+  var TAG=['قوة · Strength','تضخيم · Hypertrophy','تحمل عضلي · Endurance','قوة · Strength','تضخيم · Hypertrophy','قوة · Strength','تحمل عضلي · Endurance','قوة · Strength'];
+  var CHK='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var done=days.filter(function(d){return d.state==='ok'}).length;
+  var h='';
+  h+='<div class="sec"><div class="hd"><b>١ · كروت صور كاملة العرض</b><span>الصورة تملأ الكارت</span></div><div class="p6v1">'
+   +days.map(function(d){return '<a href="#"><img src="'+d.big+'" alt=""><span class="sc"></span>'
+    +'<span class="pill '+(d.state==='ok'?'ok':'')+'">'+(d.state==='ok'?CHK+' مكتمل':num(d.n)+' / '+num(d.tot))+'</span>'
+    +'<span class="pb"><i style="width:'+d.pct+'%"></i></span>'
+    +'<span class="ct"><span class="num">يوم '+num(d.i+1)+'</span><span class="nm">'+esc(d.label)+'</span>'
+    +'<span class="mt">'+esc(TAG[d.i]||'')+'<span class="dot"></span>'+num(d.tot)+' تمارين</span></span></a>'}).join('')
+   +'</div></div>';
+  h+='<div class="sec"><div class="hd"><b>٢ · داكن فاخر</b><span>أوبسيديان + لهجة النار</span></div><div class="p6v2">'
+   +'<div class="ttl"><b>برنامجك</b><span>'+num(done)+' / '+num(days.length)+' مكتمل</span></div>'
+   +days.map(function(d){return '<a class="r '+d.state+(d.sec===cur.sec?' cur':'')+'" href="#"><span class="n">'+num(d.i+1)+'</span>'
+    +'<span class="tx"><b>'+esc(d.label)+'</b><i>'+esc(TAG[d.i]||'')+'</i><span class="bar"><i style="width:'+d.pct+'%"></i></span></span>'
+    +'<img class="th" src="'+d.img+'" alt=""></a>'}).join('')
+   +'</div></div>';
+  h+='<div class="sec"><div class="hd"><b>٣ · ديك شرائح يتسحب</b><span>يوم واحد في الشاشة</span></div><div class="p6v3"><div class="deck">'
+   +days.map(function(d){return '<a class="sl" href="#"><img src="'+d.big+'" alt=""><span class="sc"></span><span class="ct">'
+    +'<span class="big">'+num(d.i+1)+'</span><span class="nm">'+esc(d.label)+'</span>'
+    +'<span class="mt"><span class="chip">'+esc(TAG[d.i]||'')+'</span><span class="chip">'+num(d.n)+' / '+num(d.tot)+'</span></span></span></a>'}).join('')
+   +'</div><div class="dots">'+days.map(function(d){return '<i class="'+(d.sec===cur.sec?'on':'')+'"></i>'}).join('')+'</div></div></div>';
+  h+='<div class="sec"><div class="hd"><b>٤ · تحريري / مجلة</b><span>خط كبير وخطوط رفيعة</span></div><div class="p6v4">'
+   +'<div class="kicker">PROGRAMME · '+num(days.length)+' DAYS</div>'
+   +days.map(function(d){return '<a class="r '+d.state+(d.sec===cur.sec?' cur':'')+'" href="#">'
+    +'<span><span class="idx">'+String(d.i+1).padStart(2,'0')+'</span><span class="nm">'+esc(d.label)+'</span>'
+    +'<span class="sub">'+esc(TAG[d.i]||'')+' · '+num(d.n)+' / '+num(d.tot)+'</span></span>'
+    +'<img class="im" src="'+d.big+'" alt=""></a>'}).join('')
+   +'<div class="ft"><span>تابع — اليوم '+num(cur.i+1)+'</span><em>'+num(done)+' / '+num(days.length)+'</em></div>'
+   +'</div></div>';
+  var W=346,H=440;
+  var pts=days.map(function(d,i){var y=34+i*Math.round((H-68)/Math.max(days.length-1,1));var x=(i%2===0)?W-66:66;return {x:x,y:y}});
+  var pathD=pts.map(function(p,i){return (i?'L':'M')+p.x+' '+p.y}).join(' ');
+  var v5='<div class="p6v5"><div class="map"><svg class="path" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><path d="'+pathD+'" fill="none" stroke="rgba(131,125,117,.5)" stroke-width="1.5" stroke-dasharray="6 6" stroke-linecap="round"/></svg>';
+  days.forEach(function(d,i){var p=pts[i],isCur=(d.sec===cur.sec);
+   var left=(p.x/W*100).toFixed(2)+'%',top=(p.y/H*100).toFixed(2)+'%';
+   var lbLeft=p.x>W/2?'auto':((p.x+24)/W*100).toFixed(2)+'%';
+   var lbRight=p.x>W/2?((W-p.x+24)/W*100).toFixed(2)+'%':'auto';
+   v5+='<span class="nd '+(d.state==='ok'?'ok':'')+(isCur?' cur':'')+'" style="left:'+left+';top:'+top+'">'+num(d.i+1)+'</span>';
+   v5+='<span class="lb '+(p.x>W/2?'r':'')+'" style="top:'+top+';left:'+lbLeft+';right:'+lbRight+'">'+esc(d.label)+'<i>'+num(d.n)+' / '+num(d.tot)+' تمرين</i></span>';
+  });
+  var cp=pts[cur.i];
+  if(window.HERO_CHAR){v5+='<img class="ch" src="'+window.HERO_CHAR+'" alt="" style="left:'+(cp.x/W*100).toFixed(2)+'%;top:'+((cp.y-24)/H*100).toFixed(2)+'%">';}
+  v5+='<span class="you" style="left:'+(cp.x/W*100).toFixed(2)+'%;top:'+((cp.y+30)/H*100).toFixed(2)+'%">إنت هنا</span>';
+  v5+='</div></div>';
+  h+='<div class="sec"><div class="hd"><b>٥ · مسار / خريطة</b><span>الأسبوع طريق والشخصية على نود النهاردة</span></div>'+v5+'</div>';
+  document.getElementById('out').innerHTML=h;
+  window.__ready=1; window.__days=days.length;
+ })();
+})();
+</script>
+<script src="ex900-1.js?v=1"></script><script src="ex900-2.js?v=1"></script><script src="ex900-3.js?v=1"></script><script src="ex900-4.js?v=1"></script><script src="ex900-5.js?v=1"></script><script src="ex900-6.js?v=1"></script><script src="ex900-7.js?v=1"></script><script src="ex900-8.js?v=1"></script><script src="ex900-9.js?v=1"></script><script src="ex900-10.js?v=1"></script><script src="ex900-11.js?v=1"></script><script src="ex900-12.js?v=1"></script><script src="ex900-13.js?v=1"></script><script src="ex900-14.js?v=1"></script>
+</body></html>
