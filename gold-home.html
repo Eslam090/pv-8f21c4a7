@@ -143,14 +143,14 @@
   .rowB .wcard .water{display:flex;flex-direction:column;gap:5px;margin-top:2px}
   .rowB .wcard .water button{height:30px;font-size:10.5px;border-radius:9px;padding:0}
   .rowB .kcard{position:absolute;left:72px;top:0;bottom:0;width:230px;padding:16px 8px 74px 8px;
-    padding-right:72px;text-align:left;overflow:visible;display:flex;flex-direction:column;justify-content:space-between}
+    padding-right:104px;text-align:left;overflow:visible;display:flex;flex-direction:column;justify-content:space-between}
   .rowB .kcard .ksec{display:flex;flex-direction:column;gap:6px;margin-bottom:4px;flex:1 1 auto;justify-content:center}
   .rowB .kcard .g-h3{text-align:left;font-size:12px;line-height:1.35;margin:0 0 1px}
   .rowB .kcard .g-mut{text-align:left;font-size:8.5px;line-height:1.25;margin:0 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .rowB .kcard .cwrap{display:flex;gap:6px;direction:ltr;width:100%;margin-top:6px}
   .rowB .kcard .yax{width:24px;font-size:7.5px;padding-right:4px;text-align:right;display:flex;flex-direction:column;justify-content:space-between;height:96px}
   .rowB .kcard .ax{display:flex;justify-content:space-between;font-size:7.5px;margin-top:3px;padding-left:2px}
-  .rowB .kcard .bars{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;width:100%;max-width:104px;margin-top:8px;margin-bottom:6px}
+  .rowB .kcard .bars{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;width:100%;max-width:88px;margin-top:8px;margin-bottom:6px}
   .rowB .kcard .bars span{font-size:7.2px;letter-spacing:-.1px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
   .rowB .kcard .bars b{font-size:8px;line-height:1.1}
   .rowB .kcard .bars>*{min-width:0;width:100%}
@@ -202,7 +202,7 @@
     background:radial-gradient(ellipse at center,rgba(224,180,74,.30),rgba(224,180,74,.10) 52%,transparent 76%);
     box-shadow:0 0 0 1.5px rgba(224,180,74,.70),0 0 46px 8px rgba(224,180,74,.34),0 10px 26px rgba(0,0,0,.55)}
   .floor::after{content:"";position:absolute;inset:8px 6%;border-radius:50%;box-shadow:0 0 0 1px rgba(224,180,74,.45),inset 0 0 26px rgba(224,180,74,.18)}
-  .character{position:absolute;z-index:6;right:4px;bottom:18px;height:min(75dvh,700px);width:auto;max-width:none;
+  .character{position:absolute;z-index:6;right:2px;bottom:18px;height:min(72dvh,680px);width:auto;max-width:none;
     pointer-events:none;user-select:none;
     filter:drop-shadow(0 22px 18px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(224,180,74,.22))}
   .character img{height:100%;width:auto;display:block;object-fit:contain;object-position:bottom center}
@@ -323,7 +323,8 @@
  var TODAY=iso(T);
  var AN=function(n){return String(n)};
  function put(id,v){var e=$(id);if(e)e.innerHTML=v}
- if(window.GOLD_CHAR_HERO||window.GOLD_CHAR)$('#hero').src=window.GOLD_CHAR_HERO||window.GOLD_CHAR;
+ var _pose=(function(){try{return new URLSearchParams(location.search).get('pose')||''}catch(e){return ''}})();
+ if(window.GOLD_CHAR_HERO||window.GOLD_CHAR)$('#hero').src=(_pose==='hero'?(window.GOLD_CHAR_HERO||window.GOLD_CHAR):(window.GOLD_CHAR_LEAN||window.GOLD_CHAR_HERO||window.GOLD_CHAR));
  var _w=$('.wrap');
  if(_w){
   var _st=document.createElement('div');_st.className='stage';
@@ -483,7 +484,12 @@
    var tot=DL.length,dn=DL.filter(function(l){return l.done!==false}).length;
    if(tot>0){adh=Math.round(dn/tot*100)}
   }
-  if(adh==null){put('#aNum','—');var _an=$('#aNum');if(_an){_an.style.fontSize='13px';_an.style.color='var(--muted)';_an.style.lineHeight='1'}ring('#aRing',0,0,163.4)}
+  if(adh==null){
+   var _r3=$('.ring3');
+   if(_r3){_r3.outerHTML='<div class="g-mut" id="aEmpty" style="font-size:11px;font-weight:700">لا توجد بيانات التزام بعد</div>'}
+   var _sb=$('#startW');if(_sb){_sb.style.left='12px'}
+   ring('#aRing',0,0,163.4);
+  }
   else{var v2=Math.max(0,Math.min(100,Math.round(adh)));put('#aNum',AN(v2)+'%');ring('#aRing',v2,100,163.4)}
 
   /* water */
