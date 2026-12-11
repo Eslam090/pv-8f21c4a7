@@ -568,7 +568,7 @@ function renderTasks(){
   var rows=tk.filter(function(t){var c=cls(t.status);return filter==="all"||(filter==="blocked"?(c==="blocked"||c==="wait"):c===filter)});
   $("taskSub").innerHTML="إجمالي "+ar(tk.length)+" مهمة مسجّلة · معروض "+ar(rows.length)+" · آخر تحديث للبيانات: "+(t12(DATA.tasks.tasks_updated)||"غير متوفر")+" ("+(genAge()!=null?"منذ "+ar(genAge())+" دقيقة":"غير متوفر")+")";
   $("tlist").innerHTML=rows.length?rows.map(function(t){
-    var c=cls(t.status),p=+t.progress,lab=t.status,st=isStale(t);
+    var c=cls(t.status),p=(t.progress==null||t.progress==="")?null:+t.progress,lab=t.status,st=isStale(t);
     var b= st?'<span class="bdg wait">التوقيت عدّى — محتاج تحديث</span>'
       : c==="done"?'<span class="bdg done">خلصت</span>'
       : c==="run"?'<span class="bdg run">شغال</span>'
