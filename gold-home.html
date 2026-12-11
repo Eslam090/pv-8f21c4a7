@@ -129,7 +129,7 @@
       <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg></span>
       <b class="g-h3">ملاحظات المدرب</b>
     </div>
-    <div class="note" id="coach">مفيش ملاحظات لسه</div>
+    <div class="note" id="coach">لا توجد ملاحظات من المدرب حتى الآن</div>
   </div>
 
   <div class="foot"></div>
@@ -242,11 +242,11 @@
   var target=(TG.length&&TG[0].target!=null)?+TG[0].target:null;
   var last=pts.length?pts[pts.length-1].w:null;
   put('#wNow',last==null?'—':AN(last));
-  if(last==null){put('#wSub','مش متسجل — سجّل وزنك من متابعة الأسبوع')}
+  if(last==null){put('#wSub','غير مسجل — سجّل وزنك من متابعة الأسبوع')}
   else if(target!=null){
    var diff=+(last-target).toFixed(1);
    put('#wSub','الهدف '+AN(target)+' كجم · '+(diff>0?'باقي '+AN(diff)+' كجم':'وصلت الهدف'));
-  } else put('#wSub','مفيش هدف مسجل');
+  } else put('#wSub','لا يوجد هدف مسجل');
   chart(pts);
 
   // water
@@ -264,7 +264,7 @@
    wb.innerHTML='<div class="mini"><b class="g-num" style="font-size:22px">'+AN(n)+'</b><span class="g-mut">تمرين</span></div>'
     +'<div class="g-mut" style="margin-top:6px">'+(title?title:'')+(mins?' · ~'+AN(mins)+' د':(title?'':'مفيش تفاصيل'))+'</div>';
   } else {
-   wb.innerHTML='<div class="g-mut">مفيش تمرين مسجل النهاردة</div>';
+   wb.innerHTML='<div class="g-mut">لا يوجد تمرين مسجل اليوم</div>';
   }
 
   // nutrition summary
@@ -275,15 +275,15 @@
    var totalMeals=0;
    try{var mm=await sb.from('diet_meals').select('id').eq('plan_id',DP[0].id);totalMeals=(mm.data||[]).length}catch(e){}
    db.innerHTML='<div class="mini"><b class="g-num" style="font-size:22px">'+(kcal==null?'—':AN(kcal))+'</b><span class="g-mut">سعرة</span></div>'
-    +'<div class="g-mut" style="margin-top:6px">'+(totalMeals?AN(doneToday)+' من '+AN(totalMeals)+' وجبة':'مفيش وجبات مسجلة')+'</div>';
+    +'<div class="g-mut" style="margin-top:6px">'+(totalMeals?AN(doneToday)+' من '+AN(totalMeals)+' وجبة':'لا توجد وجبات مسجلة')+'</div>';
   } else {
-   db.innerHTML='<div class="g-mut">مفيش خطة تغذية مسجلة</div>';
+   db.innerHTML='<div class="g-mut">لا توجد خطة تغذية مسجلة</div>';
   }
 
   // coach note
   var note='';
   CN.forEach(function(r){var t=String(r.note||r.body||r.text||'').trim();if(t&&t.indexOf('PAY|')!==0&&!note)note=t});
-  put('#coach',note?note.replace(/</g,'&lt;'):'مفيش ملاحظات لسه');
+  put('#coach',note?note.replace(/</g,'&lt;'):'لا توجد ملاحظات من المدرب حتى الآن');
  })();
 })();
 </script>
