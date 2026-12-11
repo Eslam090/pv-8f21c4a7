@@ -148,12 +148,16 @@
 .d4-rest .d4-rt b{font-size:20px;font-weight:900;direction:ltr;line-height:1.1}
 .d4-rest .d4-rt i{font-style:normal;font-size:10px;font-weight:800;color:#C7CDD8}
 .d4-rest button{height:38px;padding:0 12px;border-radius:10px;border:1px solid #ffffff33;background:#ffffff14;color:#fff;font:inherit;font-size:12px;font-weight:900;cursor:pointer}
-.dy-sum{display:none}
+.dy-sum{display:block;background:#fff;border:1px solid #EEF1F6;border-radius:16px;padding:11px;margin-top:10px}
+.dy-sum b{display:block;font-size:12px;font-weight:900;color:#171923;margin-bottom:5px}
+.dy-sum .dy-sr{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-top:1px solid #F2F4F8;font-size:11px;font-weight:800;color:#5A6573}
+.dy-sum .dy-sr span{color:#171923;font-weight:900;direction:ltr}
+.dy-sum .dy-sr.dy-last{color:#B4441A}
+.dy-sum .dy-sr.dy-last span{color:#B4441A;font-size:12.5px}
 @media(min-width:900px){
- .dy-sum{display:block;background:#fff;border:1px solid #EEF1F6;border-radius:16px;padding:14px;margin-top:10px}
- .dy-sum b{display:block;font-size:13px;font-weight:900;color:#171923;margin-bottom:8px}
- .dy-sum .dy-sr{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid #F2F4F8;font-size:12px;font-weight:800;color:#5A6573}
- .dy-sum .dy-sr span{color:#171923;font-weight:900;direction:ltr}
+ .dy-sum{padding:14px}
+ .dy-sum b{font-size:13px;margin-bottom:8px}
+ .dy-sum .dy-sr{font-size:12px;padding:8px 0}
 }
 #d4Coach{grid-column:1/-1}
 .d4-coach{display:flex;align-items:center;gap:8px;background:#FFF6F1;border:1px solid #FFD9C7;color:#B4441A;border-radius:12px;padding:10px 12px;font-size:11.5px;font-weight:900;margin:10px 0}
@@ -398,7 +402,7 @@
     +'<div class="dy-sr">مجموعات مسجلة<span>'+AR(d2)+' من '+AR(tot2)+'</span></div>'
     +'<div class="dy-sr">آخر تسجيل<span>'+(lastD?esc(lastD):'لا توجد بيانات')+'</span></div>';
    var lastS=lastSess;
-   sEl.innerHTML+='<div class="dy-sr">مدة آخر جلسة<span>'+(lastS?fmtD(lastS.ms):'—')+'</span></div>';
+   sEl.innerHTML+='<div class="dy-sr dy-last">مدة آخر جلسة<span>'+(lastS?fmtD(lastS.ms):'—')+'</span></div>';
   }
   document.querySelectorAll('.d4-hd').forEach(h=>h.addEventListener('click',()=>h.parentNode.classList.toggle('open')));
   document.querySelectorAll('.d4-ck').forEach(b=>b.addEventListener('click',()=>saveSet(b.dataset.ex,+b.dataset.set)));
