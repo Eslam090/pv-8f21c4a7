@@ -206,6 +206,15 @@ details.more > summary::-webkit-details-marker{display:none}
  footer.sys{position:fixed;left:0;right:0;bottom:0;z-index:30;margin-top:0;background:#0f0f12;box-shadow:0 -8px 24px rgba(0,0,0,.45)}
  .app{padding-bottom:64px}
 }
+.zbtn{display:inline-flex;align-items:center;gap:6px;margin-inline-start:auto;background:rgba(224,180,74,.12);border:1px solid var(--goldline);color:var(--gold2);font:inherit;font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:9px;cursor:pointer}
+.zbtn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
+.zbtn:hover{background:rgba(224,180,74,.2)}
+.zmodal{display:none;position:fixed;inset:0;z-index:200;background:rgba(6,6,8,.9);backdrop-filter:blur(5px);align-items:center;justify-content:center;padding:18px}
+.zmodal.on{display:flex}
+.zframe{position:relative;overflow:hidden;border-radius:24px;border:1px solid #3a3a44;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.75)}
+.zx{position:absolute;top:14px;inset-inline-start:14px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--goldline);background:rgba(20,20,24,.9);color:var(--gold2);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.zx svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+@media(max-width:1080px){.zmodal{padding:0}.zframe{border-radius:0;border:0}.zx{top:10px;inset-inline-start:10px;background:rgba(20,20,24,.85)}}
 </style>
 </head>
 <body>
@@ -261,11 +270,14 @@ details.more > summary::-webkit-details-marker{display:none}
       <div class="ph">
         <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg>
         عرض مباشر للتطبيق <span class="tag">(جاري التعديل)</span>
+        <button class="zbtn" id="zoomBtn" type="button" title="تكبير المعاينة">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M15 20h5v-5M9 20H4v-5"/></svg>تكبير
+        </button>
       </div>
       <div class="pwrap">
         <div class="phone">
           <div class="notch"><span id="clock">—</span><span>▮▮▮</span></div>
-          <div class="fwrap">
+          <div class="fwrap" id="fwrap">
             <iframe id="frame" src="about:blank" title="معاينة التطبيق" scrolling="no"></iframe>
             <div class="cur2" id="cur"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10.4 19z"/></svg></div>
           </div>
@@ -273,6 +285,13 @@ details.more > summary::-webkit-details-marker{display:none}
       </div>
       <div class="cap2"><span id="cap">—</span></div>
     </section>
+
+    <div class="zmodal" id="zoomModal" role="dialog" aria-modal="true" aria-label="معاينة التطبيق بالحجم الكبير">
+      <button class="zx" id="zoomClose" type="button" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="zframe" id="zmFrame"></div>
+    </div>
   </div>
 
   <nav class="bnav" id="bnav">
@@ -435,8 +454,33 @@ function fitFrame(){
   fr.style.transformOrigin="top center";
   fr.style.transform="scale("+s+")";
   var phone=wrap.parentElement;
-  if(phone)phone.style.width=Math.round(390*s+2)+"px";
+  if(phone&&phone.classList&&phone.classList.contains("phone"))phone.style.width=Math.round(390*s+2)+"px";
   return s;
+}
+function zoomFit(){
+  var fr=$("frame"),h=$("zmFrame");
+  if(!h||!h.clientWidth||!h.clientHeight)return;
+  var s=Math.min(h.clientWidth/390,h.clientHeight/844);
+  fr.style.transformOrigin="top center";
+  fr.style.transform="scale("+s+")";
+  h.style.width=Math.round(390*s+2)+"px";
+  h.style.height=Math.round(844*s+2)+"px";
+}
+function openZoom(){
+  var m=$("zoomModal"),h=$("zmFrame"),fr=$("frame");
+  if(!m||!h||!fr)return;
+  h.appendChild(fr);
+  m.classList.add("on");
+  document.body.style.overflow="hidden";
+  requestAnimationFrame(zoomFit);
+}
+function closeZoom(){
+  var m=$("zoomModal"),fw=$("fwrap"),fr=$("frame");
+  if(!m||!fw||!fr)return;
+  fw.appendChild(fr);
+  m.classList.remove("on");
+  document.body.style.overflow="";
+  fitFrame();setTimeout(placeCursor,200);
 }
 function renderFocus(){
   var f=DATA.focus||{},url=f.url||"";
@@ -548,6 +592,11 @@ document.querySelectorAll("#bnav button").forEach(function(b){
     var el=$(g);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
   });
 });
+$("zoomBtn").addEventListener("click",function(e){e.preventDefault();e.stopPropagation();openZoom();});
+$("zoomClose").addEventListener("click",function(e){e.preventDefault();closeZoom();});
+$("zoomModal").addEventListener("click",function(e){if(e.target===this)closeZoom();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("zoomModal").classList.contains("on"))closeZoom();});
+window.addEventListener("resize",function(){if($("zoomModal").classList.contains("on"))zoomFit();});
 $("allbtn").addEventListener("click",function(e){e.preventDefault();e.stopPropagation();DATA.showAll=!DATA.showAll;renderTasks();});
 if(window.innerWidth<=1080){var ld=$("logd");if(ld)ld.removeAttribute("open");}
 tick();setInterval(tick,1000);setInterval(function(){if(DATA&&DATA.events&&TK().some(function(t){return kind(t.status)==="run"}))renderCur();},30000);
