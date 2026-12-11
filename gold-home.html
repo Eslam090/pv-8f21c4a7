@@ -267,6 +267,32 @@ b,strong,.wnum2 span,.wrow .v,.mrow b,.mnum b,#aNum,.mval,.mval i{font-variant-n
 .cring .fg{stroke:var(--gold);stroke-linecap:round;stroke-dasharray:163.4;stroke-dashoffset:163.4}
 .cring b{font-size:13px;font-weight:700;color:var(--gold2)}
 .crow{display:flex;align-items:center;gap:10px}
+
+/* ---- hero beside character + divided panel ---- */
+body[data-v="C"] .hero{display:grid;grid-template-columns:1fr 160px;gap:0;align-items:stretch}
+body[data-v="C"] .hero .big{min-height:404px;display:flex;flex-direction:column;padding:12px 12px 10px;border-radius:0 22px 0 0;overflow:visible}
+body[data-v="C"] .charside{border-inline-start:1px solid rgba(224,180,74,.12);display:flex;align-items:flex-end;justify-content:center;min-width:0}
+body[data-v="C"] .charside img{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+body[data-v="C"] .panel{margin-top:0;background:var(--card);border:1px solid rgba(224,180,74,.18);border-top:0;border-radius:0 0 22px 22px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+body[data-v="C"] .div{height:1px;background:rgba(224,180,74,.09)}
+body[data-v="C"] .psec{padding:12px}
+body[data-v="C"] .psec--tap{padding:8px 12px}
+body[data-v="C"] .phead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:9px}
+body[data-v="C"] .phead h4{font-size:12.5px;font-weight:600;color:var(--gold);margin:0;letter-spacing:.2px}
+body[data-v="C"] .hdiv{height:1px;background:rgba(224,180,74,.09);margin:10px 0 9px}
+body[data-v="C"] .p4{display:grid;grid-template-columns:1fr 1fr;gap:11px 14px}
+body[data-v="C"] .p4c{display:flex;flex-direction:column;gap:1px;min-width:0}
+body[data-v="C"] .p4c i{font-style:normal;font-size:9px;color:#cfcbc2;font-weight:500}
+body[data-v="C"] .p4c b{font-size:16px;font-weight:700;color:var(--gold2);font-variant-numeric:tabular-nums;line-height:1.2}
+body[data-v="C"] .p4c span{font-size:8.5px;color:var(--muted);line-height:1.4}
+body[data-v="C"] .calrow{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+body[data-v="C"] .calinfo{min-width:0}
+body[data-v="C"] .macbox{margin-top:2px}
+body[data-v="C"] .wbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0;border:0;background:none;border-radius:0;width:100%}
+body[data-v="C"] .wbtns button{width:100%;height:32px;font-size:11px}
+body[data-v="C"] .panel .cstrip{margin:0;box-shadow:none;background:transparent;border:0;padding:4px 24px 4px 0;min-height:0}
+body[data-v="C"] .panel .waterbar{margin-top:9px}
+body[data-v="C"] .panel .wrows{margin-top:0}
 </style><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
@@ -279,123 +305,92 @@ b,strong,.wnum2 span,.wrow .v,.mrow b,.mnum b,#aNum,.mval,.mval i{font-variant-n
   <button class="ico" id="bellBtn" aria-label="ملاحظات المدرب" type="button"><svg viewBox="0 0 24 24"><path d="M18 15V10a6 6 0 1 0-12 0v5l-2 3h16z"/><path d="M10 21h4"/></svg><span class="dot" id="bellDot"></span></button>
  </header>
 
- <div class="grid">
-  <div class="row1">
-   <section class="card big">
-    <div class="toprow">
-    <div class="btop">
+ <div class="hero">
+  <section class="card big">
+   <div class="btop">
     <b class="h3">تقدم الوزن</b>
     <div class="sub" id="wSub">غير مسجل</div>
     <div class="wnum2"><span id="wNow">—</span><i>كجم</i></div>
-    </div>
-    <div class="msec">
-    <div class="mrows" id="bars"></div>
-    <div class="adhrow" id="adhRow">
-     <div class="ring3" id="aRingWrap"><svg viewBox="0 0 60 60"><circle class="bg" cx="30" cy="30" r="26"/><circle class="fg" id="aRing" cx="30" cy="30" r="26"/></svg><b id="aNum">—</b></div>
-     <div class="sub adhsub" id="adhTxt"></div>
-    </div>
-    <div class="sub" id="mSub">لا توجد قياسات مسجلة</div>
-    </div>
-    </div>
-    <div class="cwrap">
-     <div class="yax" id="yax"><span></span><span></span><span></span></div>
-     <div class="chart" id="chartBox">
-      <svg id="chart" viewBox="0 0 300 96" preserveAspectRatio="none"></svg>
-      <span class="vline" id="vLine" style="display:none"></span>
-      <span class="wbig" id="wBig" style="display:none"></span>
-     </div>
-    </div>
-    <div class="ax"><span id="axL">—</span><span id="axR">—</span></div>
-    <div class="character"><img id="hero" alt=""></div>
-   </section>
-
-   <div class="card water" id="waterCard">
-    <span class="wico"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.4 6 10.4A6 6 0 0 1 6 13.4C6 9.4 12 3 12 3z"/></svg></span>
-    <div class="wlab">تذكير بالماء</div>
-    <div class="wline"><b class="wnum" id="wMl">0</b><div class="wtgt" id="wTgt">مل</div></div>
-    <div class="water">
-     <button data-ml="250" type="button">+250</button>
-     <button data-ml="500" type="button">+500</button>
-     <button data-ml="750" type="button">+750</button>
-     <button data-ml="1000" type="button">+1L</button>
-    </div>
-    <div class="waterbar"><i id="wBar"></i></div>
    </div>
-  </div>
-
-  <div class="row2">
-   <div class="card wk">
-    <b>تمرين اليوم</b>
-    <span id="wkSub">من خطتك الأسبوعية</span>
-    <a class="gbtn" id="startW" href="day4.html">ابدأ التمرين</a>
-   </div>
-
-   <a class="card glance" href="diet.html">
-    <b class="h3">نظرة</b>
-    <div class="glbody">
-     <div class="ring"><svg viewBox="0 0 46 46"><circle class="bg" cx="23" cy="23" r="18"/><circle class="fg" id="dRing" cx="23" cy="23" r="18"/></svg><b id="dNum">—</b></div>
-     <span class="sub">وجبات النهاردة</span>
-    </div>
-   </a>
-  </div>
-
-  <div class="dense">
-    <div class="mod" id="calMod">
-     <h4>السعرات النهاردة</h4>
-     <div class="crow">
-      <div class="cring"><svg viewBox="0 0 60 60"><circle class="bg" cx="30" cy="30" r="26"/><circle class="fg" id="calRing" cx="30" cy="30" r="26"/></svg><b id="calPct">—</b></div>
-      <div>
-       <div class="mval" id="calVal">—<i>سعرة</i></div>
-       <div class="mlab" id="calSub">مش متسجل</div>
-      </div>
-     </div>
-    </div>
-    <div class="mod" id="macMod">
-     <h4>الماكروز</h4>
-     <div id="macBox"><div class="mlab">مش متسجل</div></div>
-    </div>
-    <div class="mod">
-     <h4>الخطوات</h4>
-     <div class="mval" id="stepsVal">—</div>
-     <div class="mlab" id="stepsSub">مش متسجل</div>
-    </div>
-    <div class="mod">
-     <h4>الستريك</h4>
-     <div class="mval" id="streakVal">—<i>يوم</i></div>
-     <div class="mlab" id="streakSub">مفيش سلسلة مسجلة</div>
-    </div>
-    <div class="mod">
-     <h4>التزام الأسبوع</h4>
-     <div class="mval" id="adhVal">—</div>
-     <div class="mbar"><i id="adhBar" style="width:0%"></i></div>
-     <div class="mlab" id="adhSub">مفيش بيانات مسجلة</div>
-    </div>
-    <div class="mod">
-     <h4>وجبات النهاردة</h4>
-     <div class="mval" id="mealVal">—</div>
-     <div class="mlab" id="mealSub">مفيش وجبات مسجلة</div>
-    </div>
-    <div class="mod full">
-     <h4>إنجازات</h4>
-     <div class="chips" id="badges"><span class="chip">مفيش إنجازات مسجلة</span></div>
-    </div>
-    <div class="mod full">
-     <h4>وصول سريع</h4>
-     <div class="qgrid">
-      <a href="diet.html"><svg viewBox="0 0 24 24"><path d="M4 3v7a3 3 0 0 0 6 0V3"/><path d="M7 10v11"/><path d="M17 3c-2 3-2 6 0 8v10"/></svg><span>التغذية</span></a>
-      <a href="plan4.html"><svg viewBox="0 0 24 24"><path d="M6 6v12M18 6v12M6 12h12"/></svg><span>البرنامج</span></a>
-      <a href="progress4.html"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 6-7"/><path d="M3 21h18"/></svg><span>التقدم</span></a>
-      <a href="checkin.html"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="4" y="4" width="16" height="16" rx="3"/></svg><span>المهام</span></a>
-     </div>
+   <div class="cwrap">
+    <div class="yax" id="yax"><span></span><span></span><span></span></div>
+    <div class="chart" id="chartBox">
+     <svg id="chart" viewBox="0 0 300 96" preserveAspectRatio="none"></svg>
+     <span class="vline" id="vLine" style="display:none"></span>
+     <span class="wbig" id="wBig" style="display:none"></span>
     </div>
    </div>
-  <div class="card wlog">
-   <b class="h3">سجل الوزن</b>
-   <div class="wrows" id="wRows"><div class="sub">مفيش قراءات وزن مسجلة</div></div>
-  </div>
+   <div class="ax"><span id="axL">—</span><span id="axR">—</span></div>
+   <div class="hdiv"></div>
+   <div class="phead"><h4>القياسات</h4><span class="mlab" id="mSub">لا توجد قياسات مسجلة</span></div>
+   <div class="mrows" id="bars"></div>
+   <div class="adhrow" id="adhRow">
+    <div class="ring3" id="aRingWrap"><svg viewBox="0 0 60 60"><circle class="bg" cx="30" cy="30" r="26"/><circle class="fg" id="aRing" cx="30" cy="30" r="26"/></svg><b id="aNum">—</b></div>
+    <div class="sub adhsub" id="adhTxt"></div>
+   </div>
+  </section>
+  <aside class="charside"><img id="hero" alt=""></aside>
  </div>
 
- <div class="cstrip" id="cstrip" role="button" tabindex="0"><b>ملاحظات المدرب</b><span id="coach1">لا توجد ملاحظات من المدرب حتى الآن</span><i>›</i></div>
+ <div class="panel">
+  <section class="psec">
+   <div class="phead"><h4>السعرات والماكروز</h4></div>
+   <div class="calrow">
+    <div class="cring"><svg viewBox="0 0 60 60"><circle class="bg" cx="30" cy="30" r="26"/><circle class="fg" id="calRing" cx="30" cy="30" r="26"/></svg><b id="calPct">—</b></div>
+    <div class="calinfo"><div class="mval" id="calVal">—<i>سعرة</i></div><div class="mlab" id="calSub">مش متسجل</div></div>
+   </div>
+   <div id="macBox" class="macbox"><div class="mlab">مش متسجل</div></div>
+  </section>
+  <div class="div"></div>
+  <section class="psec">
+   <div class="p4">
+    <div class="p4c"><i>الخطوات</i><b id="stepsVal">—</b><span id="stepsSub">مش متسجل</span></div>
+    <div class="p4c"><i>الستريك</i><b id="streakVal">—</b><span id="streakSub">مفيش سلسلة مسجلة</span></div>
+    <div class="p4c"><i>التزام الأسبوع</i><b id="adhVal">—</b><span id="adhSub">مفيش بيانات مسجلة</span></div>
+    <div class="p4c"><i>وجبات النهاردة</i><b id="mealVal">—</b><span id="mealSub">مفيش وجبات مسجلة</span></div>
+   </div>
+  </section>
+  <div class="div"></div>
+  <section class="psec">
+   <div class="phead"><h4>المياه</h4><span class="mval sm"><b id="wMl">0</b><i id="wTgt">مل</i></span></div>
+   <div class="water wbtns">
+    <button data-ml="250" type="button">+250</button>
+    <button data-ml="500" type="button">+500</button>
+    <button data-ml="750" type="button">+750</button>
+    <button data-ml="1000" type="button">+1L</button>
+   </div>
+   <div class="waterbar"><i id="wBar"></i></div>
+  </section>
+  <div class="div"></div>
+  <section class="psec">
+   <div class="phead"><h4>تمرين اليوم</h4><span class="mlab" id="wkSub">من خطتك الأسبوعية</span></div>
+   <a class="gbtn" id="startW" href="day4.html">ابدأ التمرين</a>
+  </section>
+  <div class="div"></div>
+  <section class="psec">
+   <div class="phead"><h4>إنجازات</h4></div>
+   <div class="chips" id="badges"><span class="chip">مفيش إنجازات مسجلة</span></div>
+  </section>
+  <div class="div"></div>
+  <section class="psec">
+   <div class="phead"><h4>سجل الوزن</h4></div>
+   <div class="wrows" id="wRows"><div class="sub">مفيش قراءات وزن مسجلة</div></div>
+  </section>
+  <div class="div"></div>
+  <section class="psec psec--tap">
+   <div class="cstrip" id="cstrip" role="button" tabindex="0"><b>ملاحظات المدرب</b><span id="coach1">لا توجد ملاحظات من المدرب حتى الآن</span><i>›</i></div>
+  </section>
+  <div class="div"></div>
+  <section class="psec">
+   <div class="phead"><h4>وصول سريع</h4></div>
+   <div class="qgrid">
+    <a href="diet.html"><svg viewBox="0 0 24 24"><path d="M4 3v7a3 3 0 0 0 6 0V3"/><path d="M7 10v11"/><path d="M17 3c-2 3-2 6 0 8v10"/></svg><span>التغذية</span></a>
+    <a href="plan4.html"><svg viewBox="0 0 24 24"><path d="M6 6v12M18 6v12M6 12h12"/></svg><span>البرنامج</span></a>
+    <a href="progress4.html"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 6-7"/><path d="M3 21h18"/></svg><span>التقدم</span></a>
+    <a href="checkin.html"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="4" y="4" width="16" height="16" rx="3"/></svg><span>المهام</span></a>
+   </div>
+  </section>
+ </div>
 </div>
 
 <nav class="g-nav">
