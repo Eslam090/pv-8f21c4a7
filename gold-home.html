@@ -142,7 +142,7 @@
   .rowB .wcard .waterbar{display:none}
   .rowB .wcard .water{display:flex;flex-direction:column;gap:5px;margin-top:2px}
   .rowB .wcard .water button{height:30px;font-size:10.5px;border-radius:9px;padding:0}
-  .rowB .kcard{position:absolute;left:72px;top:64px;width:230px;padding:11px 8px 58px 8px;
+  .rowB .kcard{position:absolute;left:72px;top:64px;width:230px;min-height:626px;padding:11px 8px 58px 8px;
     padding-right:48px;text-align:left;overflow:visible}
   .rowB .kcard .ksec{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}
   .rowB .kcard .g-h3{text-align:left;font-size:12px;line-height:1.35;margin:0 0 1px}
@@ -158,7 +158,7 @@
   .rowB .kcard .g-btn--wide{position:absolute;left:6px;right:26px;bottom:8px;width:auto;height:48px;
     margin:0;font-size:15px;font-weight:900;border-radius:13px;
     box-shadow:0 8px 22px rgba(212,175,55,.38),0 0 0 1px rgba(212,175,55,.5) inset}
-  .rowB .ncard{position:absolute;right:10px;top:392px;width:62px;padding:9px 5px;z-index:7}
+  .rowB .ncard{position:absolute;right:10px;top:470px;width:62px;padding:9px 5px;z-index:7}
   .rowB .ncard .nlab{font-size:10px}
   .cstrip b{white-space:nowrap;line-height:1;font-size:10.5px}
   .cstrip span{font-size:10px;line-height:1}
@@ -202,7 +202,7 @@
     background:radial-gradient(ellipse at center,rgba(224,180,74,.18),transparent 68%);
     box-shadow:0 0 0 1.5px rgba(224,180,74,.55),0 0 28px rgba(224,180,74,.28)}
   .floor::after{content:"";position:absolute;inset:10px 8%;border-radius:50%;box-shadow:0 0 0 1px rgba(224,180,74,.28)}
-  .character{position:absolute;z-index:6;right:-10%;bottom:18px;height:min(74dvh,620px);width:auto;max-width:none;
+  .character{position:absolute;z-index:6;right:-1%;bottom:18px;height:min(70dvh,590px);width:auto;max-width:none;
     pointer-events:none;user-select:none;
     filter:drop-shadow(0 22px 18px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(224,180,74,.22))}
   .character img{height:100%;width:auto;display:block;object-fit:contain;object-position:bottom center}
@@ -358,7 +358,8 @@
   put('#axL',pts[0].d.slice(5).replace('-','/'));put('#axR',last.d.slice(5).replace('-','/'));
   var ya=$('#yax');
   if(ya){var rr=function(v){return Math.round(v*10)/10};
-   ya.children[0].textContent=rr(mx);ya.children[1].textContent=rr((mx+mn)/2);ya.children[2].textContent=rr(mn);}
+   ya.children[0].textContent=rr(mx);ya.children[2].textContent=rr(mn);
+   if(pts.length<4){ya.children[1].style.display='none'}else{ya.children[1].style.display='';ya.children[1].textContent=rr((mx+mn)/2)}}
  }
 
  function renderWater(){
@@ -476,7 +477,7 @@
    var tot=DL.length,dn=DL.filter(function(l){return l.done!==false}).length;
    if(tot>0){adh=Math.round(dn/tot*100)}
   }
-  if(adh==null){put('#aNum','—');ring('#aRing',0,0,163.4)}
+  if(adh==null){put('#aNum','مش متسجل');var _an=$('#aNum');if(_an){_an.style.fontSize='8.5px';_an.style.lineHeight='1.15';_an.style.textAlign='center'}ring('#aRing',0,0,163.4)}
   else{var v2=Math.max(0,Math.min(100,Math.round(adh)));put('#aNum',AN(v2)+'%');ring('#aRing',v2,100,163.4)}
 
   /* water */
