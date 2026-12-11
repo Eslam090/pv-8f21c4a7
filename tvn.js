@@ -24,11 +24,11 @@ const toast=t=>{let e=document.querySelector('.ts');if(e)e.remove();e=document.c
 window.tvTop=function(sb){
  const sh=$('bShr');if(sh)sh.onclick=async()=>{const u='https://dr-eslam.de5.net/',t='د. إسلام راشد: تدريب أونلاين';try{if(navigator.share){await navigator.share({title:t,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(u);toast('اتنسخ لينك الموقع')}catch(e){tvSheet('مشاركة','<a class="li" href="https://wa.me/?text='+encodeURIComponent(t+' '+u)+'" target="_blank" rel="noopener">إرسال على واتساب</a>')}};
- const q=$('q'),box=$('sres');if(q&&box){let t;const PAGES=[['الرئيسية','account.html'],['التمارين','plan.html'],['التغذية','diet.html'],['التقدم','progress.html'],['تسجيل قياس','track.html']];
+ const q=$('q'),box=$('sres');if(q&&box){let t;const PAGES=[['الرئيسية','account.html'],['التمارين','plan4.html'],['التغذية','diet.html'],['التقدم','progress4.html'],['متابعة الأسبوع','checkin.html'],['الجسم','body.html'],['المزيد','more.html']];const cq=(function(){const c=new URLSearchParams(location.search).get('client');return c?'?client='+encodeURIComponent(c):''})();
   q.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(async()=>{const k=q.value.trim();if(!k){box.classList.add('hide');return}
-   let h=PAGES.filter(a=>a[0].includes(k)).map(a=>'<a href="'+a[1]+'">'+a[0]+'<small>صفحة</small></a>').join('');
+   let h=PAGES.filter(a=>a[0].includes(k)).map(a=>'<a href="'+a[1]+cq+'">'+a[0]+'<small>صفحة</small></a>').join('');
    const e=(await sb.from('plan_exercises').select('name').ilike('name','%'+k.replace(/[%,]/g,'')+'%').limit(6)).data||[];const seen={};
-   h+=e.filter(x=>!seen[x.name]&&(seen[x.name]=1)).map(x=>'<a href="plan.html">'+String(x.name).replace(/[<>&"]/g,'')+'<small>تمرين</small></a>').join('');
+   h+=e.filter(x=>!seen[x.name]&&(seen[x.name]=1)).map(x=>'<a href="plan4.html'+cq+'">'+String(x.name).replace(/[<>&"]/g,'')+'<small>تمرين</small></a>').join('');
    box.innerHTML=h||'<a href="#" onclick="return false">مفيش نتيجة</a>';box.classList.remove('hide')},250)});
   document.addEventListener('click',ev=>{if(!ev.target.closest('.srch'))box.classList.add('hide')})}
  sb.auth.getSession().then(async r=>{const u=r.data&&r.data.session&&r.data.session.user;if(!u)return;const p=(await sb.from('profiles').select('full_name').eq('id',u.id).maybeSingle()).data,n=((p&&p.full_name)||'').trim();if($('av')&&n)$('av').textContent=n[0]})};
