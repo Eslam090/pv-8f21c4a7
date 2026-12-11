@@ -1,103 +1,62 @@
 <!doctype html><html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <title>التقدم | د. إسلام راشد</title><meta name="robots" content="noindex">
-<link rel="preconnect" href="https://lgutkwkezliikzqmibih.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="app.css?v=27"><link rel="stylesheet" href="ui3.css?v=18"><link rel="stylesheet" href="dk.css?v=1"><link rel="stylesheet" href="lt.css?v=1"><link rel="stylesheet" href="hdr.css?v=7"><link rel="stylesheet" href="v2.css?v=54">
-<style>
-body{background:#F5F6FA;font-family:Alexandria,system-ui,-apple-system,sans-serif}
-#pg{max-width:1080px;margin:0 auto;padding:10px 12px 92px;display:grid;gap:11px}
-#pg .ph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 0}
-#pg .ph b{font-size:19px;font-weight:900;color:#171923}
-#pg .ph .sub{font-size:11px;font-weight:700;color:#6B7280}
-.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 2px;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:0 0 auto;border:0;background:#fff;color:#4A5568;font-family:inherit;font-weight:800;font-size:11.5px;padding:9px 15px;border-radius:12px;box-shadow:0 1px 3px rgba(16,24,40,.06);cursor:pointer}
-.tabs button.on{background:#FF6B35;color:#fff;box-shadow:0 2px 8px rgba(255,107,53,.32)}
-.row4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.sc{background:#fff;border-radius:18px;padding:9px 7px 10px;box-shadow:0 1px 3px rgba(16,24,40,.06);display:grid;justify-items:center;gap:3px;text-align:center}
-.sc .ic{width:26px;height:26px;border-radius:9px;display:grid;place-items:center}
-.sc .ic svg{width:15px;height:15px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.sc b{font-size:16px;font-weight:900;color:#171923;line-height:1.1;letter-spacing:-.3px}
-.sc b i{font-size:9.5px;font-weight:800;font-style:normal;color:#6B7280;margin-inline-start:1px}
-.sc span{font-size:8.8px;font-weight:800;color:#6B7280;line-height:1.15}
-.sc .dl{font-size:9px;font-weight:900;color:#16A779}
-.sc .dl.up{color:#E5484D}
-.card{background:#fff;border-radius:18px;padding:12px;box-shadow:0 1px 3px rgba(16,24,40,.06)}
-.ch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.ch b{font-size:13px;font-weight:900;color:#171923}
-.ch .mini{font-size:10px;font-weight:800;color:#6B7280;background:#F5F6FA;border-radius:999px;padding:4px 9px}
-.chart{width:100%;height:150px;display:block}
-.axl{display:flex;justify-content:space-between;font-size:8.6px;font-weight:800;color:#9AA3AF;margin-top:2px}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.meas{display:grid;gap:6px}
-.mr{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800;color:#3B4452}
-.mr b{font-size:12px;font-weight:900;color:#171923}
-.mr b i{font-size:9px;font-weight:800;font-style:normal;color:#9AA3AF}
-.mbtn{margin-top:8px;width:100%;border:1px solid #E9EDF4;background:#fff;color:#3985E8;font-family:inherit;font-weight:900;font-size:11px;padding:9px;border-radius:12px;cursor:pointer}
-.pho{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.phb{aspect-ratio:1/1.15;border-radius:12px;background:#F5F6FA;border:1px dashed #D6DCE7;display:grid;place-items:center;text-align:center;font-size:9.5px;font-weight:800;color:#9AA3AF;padding:6px}
-.adh{display:grid;gap:9px}
-.arow{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#3B4452}
-.arow .dot{width:9px;height:9px;border-radius:50%;flex:none}
-.arow b{margin-inline-start:auto;font-size:11.5px;font-weight:900;color:#171923}
-.ringw{display:flex;align-items:center;gap:12px}
-.ringw svg{width:74px;height:74px;flex:none}
-.ringw .rt{display:grid;gap:2px;background:none!important;padding:0!important;border:0!important;box-shadow:none!important;color:#171923}
-.ringw .rt b{font-size:20px;font-weight:900;color:#171923;line-height:1;background:none;padding:0;box-shadow:none;display:block}
-.ringw .rt span{font-size:9.5px;font-weight:800;color:#6B7280;background:none;padding:0}
-.bar{height:9px;border-radius:999px;background:#F1F3F7;overflow:hidden;margin-top:8px}
-.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#FF8A5B,#FF6B35)}
-.gt{display:flex;justify-content:space-between;font-size:10px;font-weight:800;color:#6B7280;margin-top:6px}
-.empty{font-size:11px;font-weight:800;color:#9AA3AF;text-align:center;padding:14px 6px}
-@media(min-width:900px){
- #pg{grid-template-columns:1fr 1fr;align-items:start}
- #pg .ph,#pg .tabs,#pg .row4,#pg .wchart,#pg .gcard{grid-column:1/-1}
- .sc b{font-size:22px}
- .sc span{font-size:10px}
- .chart{height:210px}
-}
-</style></head><body>
-<div id="pg">
-  <div class="ph"><b>التقدم</b><span class="sub" id="since"></span></div>
-  <div class="tabs" id="tabs">
-    <button class="on" data-t="all">الكل</button>
-    <button data-t="weight">الوزن</button>
-    <button data-t="meas">القياسات</button>
-    <button data-t="perf">الأداء</button>
-    <button data-t="photos">الصور</button>
-  </div>
-  <div class="row4" id="stats"></div>
-  <div class="card wchart" data-sec="weight">
-    <div class="ch"><b>تطور الوزن</b><span class="mini" id="wmini">—</span></div>
-    <div id="chartWrap"><div class="empty">لا توجد بيانات</div></div>
-  </div>
-  <div class="duo">
-    <div class="card" data-sec="photos">
-      <div class="ch"><b>صور التقدم</b></div>
-      <div class="pho" id="photos"></div>
-    </div>
-    <div class="card" data-sec="meas">
-      <div class="ch"><b>مقاسات الجسم</b></div>
-      <div class="meas" id="meas"></div>
-      <button class="mbtn" id="mMore" type="button">عرض التفاصيل</button>
+
+<link rel="preconnect" href="https://lgutkwkezliikzqmibih.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cairo-ar.woff2"><link rel="stylesheet" href="app.css?v=27"><link rel="stylesheet" href="ui3.css?v=18"><link rel="stylesheet" href="lt.css?v=1"><link rel="stylesheet" href="hdr.css?v=7"><link rel="stylesheet" href="v2.css?v=54"><link rel="stylesheet" href="ds4.css?v=5"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180.png"><link rel="manifest" href="manifest-trainee.json"><meta name="theme-color" content="#FF6B35"><link rel="stylesheet" href="prog4.css?v=1"></head><body class="t3">
+<div class="tv" id="pg">
+<aside class="sd" id="sd"><a href="account.html"><svg viewBox="0 0 24 24" class="fl"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</a><a href="plan4.html"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="2.5" height="6" rx="1"/><rect x="5.5" y="6.5" width="3" height="11" rx="1"/><rect x="15.5" y="6.5" width="3" height="11" rx="1"/><rect x="18.5" y="9" width="2.5" height="6" rx="1"/><path d="M8.5 12h7"/></svg>التمارين</a><a href="diet.html"><svg viewBox="0 0 24 24"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M12 12c-.5-3.5 1.200-6 5-6.500.300 3.500-1.500 6-5 6.500zM12 12C11.500 9.500 10 8 7 8c0 2.500 1.500 4 5 4z"/></svg>التغذية</a><a href="progress4.html"><svg viewBox="0 0 24 24"><rect x="4" y="13" width="4" height="8" rx=".8"/><rect x="10" y="8" width="4" height="13" rx=".8"/><rect x="16" y="3" width="4" height="18" rx=".8"/></svg>التقدم</a><a href="body.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M8 21v-6.500L6 13V9.500A2.500 2.500 0 0 1 8.500 7h7A2.500 2.500 0 0 1 18 9.500V13l-2 1.500V21h-2.500v-5h-3v5z"/></svg>الجسم</a><button type="button" id="sMore"><svg viewBox="0 0 24 24"><circle cx="5.500" cy="12" r="1.600"/><circle cx="12" cy="12" r="1.600"/><circle cx="18.500" cy="12" r="1.600"/></svg>المزيد</button><div class="me"><div class="av" id="av2">؟</div><span id="nm2"></span><span class="chip" id="pkg">٣ شهور</span></div></aside>
+<main class="mn pl"><div class="tb"><div class="av" id="av">؟</div><div class="bub" id="ttl">التقدم</div>
+<div class="srch"><input id="q" type="search" placeholder="ابحث في صفحاتك وتمارينك..." autocomplete="off"><div class="sres hide" id="sres"></div></div>
+<button class="ib" id="bBell" type="button" aria-label="رسائل الكوتش"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21h4"/></svg><span class="bd hide" id="bdg">0</span></button>
+<button class="ib" id="bShr" type="button" aria-label="مشاركة"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/></svg></button></div>
+<div id="who" class="hide"></div>
+<div class="w"><div id="need" class="bx hide">لازم تسجّل دخول الأول. <a href="login.html"><b>دخول</b></a></div>
+
+<div class="ds4">
+  <div class="ds4-card">
+    <div class="ds4-hd"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 17l5-6 4 3 6-8"/><path d="M15 6h4v4"/></svg></span><b>التقدم</b><span class="ds4-chip grey" id="since">—</span></div>
+    <div class="ds4-tabs" id="tabs">
+      <button class="on" data-t="all" type="button">الكل</button>
+      <button data-t="weight" type="button">الوزن</button>
+      <button data-t="meas" type="button">القياسات</button>
+      <button data-t="perf" type="button">الأداء</button>
+      <button data-t="photos" type="button">الصور</button>
     </div>
   </div>
-  <div class="duo">
-    <div class="card" data-sec="perf">
-      <div class="ch"><b>نسبة الالتزام بالخطة</b></div>
-      <div id="adh"></div>
-    </div>
-    <div class="card gcard">
-      <div class="ch"><b>هدفك القادم</b></div>
-      <div id="goal"></div>
-    </div>
+
+  <div class="ds4-tiles" id="stats"></div>
+
+  <div class="ds4-card" data-sec="weight">
+    <div class="ds4-hd"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v3M8 6h8M6 9h12l-1.5 11H7.5z"/><path d="M12 12v4"/></svg></span><b>تطور الوزن</b><span class="ds4-chip" id="wmini">—</span></div>
+    <div id="chartWrap"><div class="ds4-empty">لا توجد بيانات</div></div>
   </div>
-</div>
-<nav class="bn" id="nv"><a href="account.html"><svg viewBox="0 0 24 24" class="fl"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</a><a href="plan4.html"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="2.5" height="6" rx="1"/><rect x="5.5" y="6.5" width="3" height="11" rx="1"/><rect x="15.5" y="6.5" width="3" height="11" rx="1"/><rect x="18.5" y="9" width="2.5" height="6" rx="1"/><path d="M8.5 12h7"/></svg>التمارين</a><a href="diet.html"><svg viewBox="0 0 24 24"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M12 12c-.5-3.5 1.2-6 5-6.5.3 3.5-1.5 6-5 6.5zM12 12C11.5 9.5 10 8 7 8c0 2.5 1.5 4 5 4z"/></svg>التغذية</a><a href="progress4.html" class="on"><svg viewBox="0 0 24 24"><rect x="4" y="13" width="4" height="8" rx=".8"/><rect x="10" y="8" width="4" height="13" rx=".8"/><rect x="16" y="3" width="4" height="18" rx=".8"/></svg>التقدم</a><a href="account.html"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>متابعة</a><a href="body.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2.5"/><path d="M12 7v6M8.5 9.5h7M9.5 21l2.5-6 2.5 6"/></svg>الجسم</a><button type="button" id="bMore"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg>المزيد</button></nav>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js?v=1"></script>
+
+  <div class="ds4-card" data-sec="meas">
+    <div class="ds4-hd"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 8h18v8H3z"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/></svg></span><b>مقاسات الجسم</b><span class="ds4-chip grey">آخر قياس</span></div>
+    <div class="ds4-mg" id="meas"></div>
+    <button class="ds4-btn ghost" id="mMore" type="button" style="margin-top:9px">عرض التفاصيل</button>
+  </div>
+
+  <div class="ds4-card" data-sec="photos">
+    <div class="ds4-hd"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10.5" r="1.8"/><path d="M4 17l5-4 4 3 3-2 4 3"/></svg></span><b>صور التقدم</b></div>
+    <div id="photos"></div>
+  </div>
+
+  <div class="ds4-card" data-sec="perf">
+    <div class="ds4-hd"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span><b>نسبة الالتزام بالخطة</b></div>
+    <div id="adh"></div>
+  </div>
+
+  <div class="ds4-card">
+    <div class="ds4-hd"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span><b>هدفك القادم</b></div>
+    <div id="goal"></div>
+  </div>
+</div></div></main></div>
+<nav class="bn" id="nv"><a href="account.html"><svg viewBox="0 0 24 24" class="fl"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</a><a href="plan4.html"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="2.5" height="6" rx="1"/><rect x="5.5" y="6.5" width="3" height="11" rx="1"/><rect x="15.5" y="6.5" width="3" height="11" rx="1"/><rect x="18.5" y="9" width="2.5" height="6" rx="1"/><path d="M8.5 12h7"/></svg>التمارين</a><a href="diet.html"><svg viewBox="0 0 24 24"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M12 12c-.5-3.5 1.200-6 5-6.500.300 3.500-1.500 6-5 6.500zM12 12C11.500 9.500 10 8 7 8c0 2.500 1.500 4 5 4z"/></svg>التغذية</a><a href="progress4.html" class="on"><svg viewBox="0 0 24 24"><rect x="4" y="13" width="4" height="8" rx=".8"/><rect x="10" y="8" width="4" height="13" rx=".8"/><rect x="16" y="3" width="4" height="18" rx=".8"/></svg>التقدم</a><a href="body.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M8 21v-6.500L6 13V9.500A2.500 2.500 0 0 1 8.500 7h7A2.500 2.500 0 0 1 18 9.500V13l-2 1.500V21h-2.500v-5h-3v5z"/></svg>الجسم</a><button type="button" id="bMore"><svg viewBox="0 0 24 24"><circle cx="5.500" cy="12" r="1.600"/><circle cx="12" cy="12" r="1.600"/><circle cx="18.500" cy="12" r="1.600"/></svg>المزيد</button></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js?v=1"></script><script src="pwchange.js?v=1"></script><script src="tvn.js?v=24"></script>
 <script>
 (function(){
-var sb=supabase.createClient(SB.url,SB.key);
+var sb=window.__sb=window.__sb||supabase.createClient(SB.url,SB.key);
 var $=function(id){return document.getElementById(id)};
 var AN=function(n){return String(n).replace(/[0-9]/g,function(d){return d})};
 var MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
@@ -205,8 +164,8 @@ function render(WL,CK,TG,SL7,DL,DW,SL){
  // photos
  var ph=(ck&&Array.isArray(ck.photos))?ck.photos.filter(Boolean):[];
  $('photos').innerHTML = ph.length
-  ? '<div class="phb">صور محفوظة عند المدرب<br><b style="font-size:13px;color:#171923">'+AN(ph.length)+'</b></div><div class="phb">العرض قريبًا</div>'
-  : '<div class="phb">لا توجد صور</div><div class="phb">لا توجد صور</div>';
+  ? '<div class="phb">فيه <b style="color:#171923">'+AN(ph.length)+'</b> صورة محفوظة عند المدرب<br>مش متاحة للعرض من هنا</div>'
+  : '<div class="phb">لا توجد صور محفوظة</div>';
  // measurements
  var rows=[['الصدر',ck&&ck.chest,'#3985E8'],['الوسط',ck&&ck.waist,'#FF6B35'],['البطن',ck&&ck.abdomen_cm,'#E5484D'],['الذراع',ck&&ck.arm,'#16A779']];
  var more=[['الأرداف',ck&&ck.hips],['الكتف',ck&&ck.shoulder_cm],['الساعد',ck&&ck.forearm_cm],['السمانة',ck&&ck.calf_cm],['الفخذ',ck&&ck.thigh],['نسبة الدهون %',ck&&ck.body_fat],['العضلات كجم',ck&&ck.skeletal_muscle_kg]];
@@ -245,7 +204,10 @@ function render(WL,CK,TG,SL7,DL,DW,SL){
    var st=$('stats'); if(st) st.style.display=(t==='all')?'grid':'none';
   };
  });
- var bm=$('bMore'); if(bm) bm.onclick=function(){location.href='account.html'};
+ var bm=$('bMore'); if(bm) bm.onclick=function(){location.href='more.html'};
 }
 })();
-</script><script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#bMore");if(b){e.preventDefault();e.stopImmediatePropagation();location.href="more.html";}},true);</script><script>(function(){var c=new URLSearchParams(location.search).get("client");if(!c)return;document.querySelectorAll("a[href]").forEach(function(a){var h=a.getAttribute("href");if(/^[a-z0-9_\-]+\.html$/i.test(h))a.setAttribute("href",h+"?client="+c)});})();</script></body></html>
+</script>
+<script>(function(){const sb=window.__sb||supabase.createClient(SB.url,SB.key);tvWire(sb);tvTop(sb);tvArabic()})()</script>
+<script>(function(){var c=new URLSearchParams(location.search).get("client");if(!c)return;document.querySelectorAll("a[href]").forEach(function(a){var h=a.getAttribute("href");if(/^[a-z0-9_\-]+\.html$/i.test(h))a.setAttribute("href",h+"?client="+c)});})();</script>
+</body></html>
