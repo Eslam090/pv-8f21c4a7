@@ -126,7 +126,6 @@ body{overflow-x:hidden;font-family:inherit}
    <span class="chip">ملح <b id="cSalt">—</b></span>
    <span class="chip">مياه <b id="cWat">—</b></span>
   </div>
-  <div class="sub" id="dType" style="margin-top:8px"></div>
  </section>
 
  <section class="card">
@@ -154,6 +153,7 @@ body{overflow-x:hidden;font-family:inherit}
 
  <section class="card">
   <b class="h3">ملاحظات الخطة</b>
+  <div class="sub" id="dType" style="margin:4px 0 2px"></div>
   <p class="note" id="notes">—</p>
  </section>
 </div>
@@ -242,7 +242,7 @@ body{overflow-x:hidden;font-family:inherit}
   }
   function renderMeals(){
    var box=$('#meals'); if(!box)return;
-   if(!MEALS.length){box.innerHTML='<div class="empty">مفيش وجبات مسجّلة في الخطة</div>';put('#mCount','0 وجبة');return}
+   if(!MEALS.length){box.innerHTML='<div class="empty">مفيش وجبات مسجّلة في الخطة</div>';put('#mCount','0 وجبات');return}
    var doneMeals=0;
    box.innerHTML=MEALS.map(function(m){
     var items=m.items||[];
@@ -257,7 +257,7 @@ body{overflow-x:hidden;font-family:inherit}
     return '<div class="meal"><div class="mhd"><b>'+(m.name||'')+'</b><span>'+(m.time_label||'')+'</span>'
      +'<i class="'+(items.length&&okN===items.length?'full':'')+'">'+okN+'/'+items.length+'</i></div>'+rows+'</div>';
    }).join('');
-   put('#mCount',doneMeals+' من '+MEALS.length+' وجبة');
+   put('#mCount',doneMeals+' من '+MEALS.length+' وجبات');
    box.querySelectorAll('.it').forEach(function(b){
     b.addEventListener('click',function(){toggleItem(b.dataset.mid,+b.dataset.i)});
    });
