@@ -659,6 +659,7 @@ function tickIdle(){
   }
   var a=$("idleAge"),last=lastEventAt();
   if(a)a.textContent=last?agoShort(last):"غير متوفر";
+  if(modeOf(ACT)==="idle"){var c2=$("cap");if(c2)c2.textContent=last?("مفيش نشاط دلوقتي — آخر نشاط "+agoShort(last)):"مفيش نشاط دلوقتي — مفيش حدث مسجّل";}
   var run=runningTasks(),box=$("idleAgents");
   if(box&&run.length){
     var bs=box.querySelectorAll(".ag b");
