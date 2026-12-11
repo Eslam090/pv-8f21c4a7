@@ -1,0 +1,52 @@
+/* prog4.css — مكوّنات صفحة التقدم على نفس توكنز ds4 (18/12/999، Alexandria، ألوان الهوية) */
+#pg{max-width:none}
+.ds4-tabs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px;scrollbar-width:none}
+.ds4-tabs::-webkit-scrollbar{display:none}
+.ds4-tabs button{flex:none;min-height:36px;padding:0 12px;border:1px solid #EEF1F6;border-radius:999px;background:#F9FAFC;color:#5A6573;font-family:inherit;font-size:11px;font-weight:900;cursor:pointer}
+.ds4-tabs button.on{background:#FFE8DD;border-color:#FFD3BE;color:#B4441A}
+
+/* stat tiles (4 per row at 768, 2 at 390) */
+.sc{background:#F9FAFC;border:1px solid #EEF1F6;border-radius:16px;padding:10px;display:grid;gap:3px;justify-items:start;min-width:0}
+.sc .ic{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;justify-self:end;margin-bottom:2px}
+.sc .ic svg{width:15px;height:15px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sc b{font-size:19px;font-weight:900;color:#171923;line-height:1.1;letter-spacing:-.3px;display:flex;align-items:baseline;gap:2px}
+.sc b i{font-size:10px;font-weight:800;font-style:normal;color:#6B7280}
+.sc>span{font-size:9.6px;font-weight:800;color:#6B7280;line-height:1.35}
+.sc .dl{font-size:9px;font-weight:900;color:#0F8A63;background:#E9F7F1;border-radius:999px;padding:2px 7px}
+.sc .dl.up{color:#B43434;background:#FDEDED}
+
+/* chart */
+#chartWrap .chart{width:100%;height:150px;display:block;direction:ltr}
+.axl{display:flex;justify-content:space-between;font-size:8.6px;font-weight:800;color:#9AA3AF;margin-top:4px;direction:ltr}
+.axl span{white-space:nowrap}
+
+/* photos */
+#photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.phb{background:#F9FAFC;border:1px dashed #E4E8EF;border-radius:12px;padding:14px 10px;text-align:center;font-size:10px;font-weight:800;color:#6B7280;line-height:1.6}
+
+/* measurement rows */
+.mr{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#F9FAFC;border:1px solid #EEF1F6;border-radius:12px;padding:8px 10px;min-width:0}
+.mr span{font-size:9.6px;font-weight:800;color:#5A6573}
+.mr b{font-size:12.5px;font-weight:900;color:#171923;white-space:nowrap}
+.mr b i{font-size:8.6px;font-weight:800;font-style:normal;color:#6B7280}
+#mRest{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:7px}
+
+/* adherence ring */
+.ringw{display:flex;align-items:center;gap:12px}
+.ringw svg{width:74px;height:74px;flex:none}
+.rt{display:grid;gap:1px}
+.rt b{font-size:22px;font-weight:900;color:#171923;line-height:1}
+.rt span{font-size:9.6px;font-weight:800;color:#6B7280}
+.arow{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:800;color:#3B4452;padding:4px 0}
+.arow .dot{width:7px;height:7px;border-radius:50%;flex:none}
+.arow b{margin-inline-start:auto;font-size:11px;font-weight:900;color:#171923}
+.gt{display:flex;justify-content:space-between;font-size:9.6px;font-weight:900;color:#6B7280;margin-top:5px}
+
+@media(min-width:768px){
+ .sc b{font-size:22px}
+ .sc>span{font-size:10.5px}
+ #photos{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #mRest{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ds4-tabs button{min-height:40px;font-size:12px}
+ #chartWrap .chart{height:190px}
+}
