@@ -131,9 +131,9 @@ html:not(.locked) #lock{display:none}
 
 /* live activity modes (browser-edit / code-write / image-gen) */
 #mCode,#mImg{display:none}
-.pwrap.m-code #mBrowser,.pwrap.m-img #mBrowser{display:none}
-.pwrap.m-code #mCode{display:flex}
-.pwrap.m-img #mImg{display:flex}
+.pwrap.m-code-write #mBrowser,.pwrap.m-image-gen #mBrowser{display:none}
+.pwrap.m-code-write #mCode{display:flex}
+.pwrap.m-image-gen #mImg{display:flex}
 .term{width:100%;max-width:560px;display:flex;flex-direction:column;background:#0b0b0e;border:1px solid #2b2b33;border-radius:14px;overflow:hidden;height:min(52vh,540px);min-height:260px}
 .term .thead{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#131318;border-bottom:1px solid #23232b;font-size:11.5px;font-weight:800;color:#cfd2da;flex:0 0 auto}
 .term .thead .dots{display:flex;gap:5px;flex:0 0 auto}
