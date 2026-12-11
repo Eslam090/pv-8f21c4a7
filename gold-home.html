@@ -4,12 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>الرئيسية — معاينة الثيم الجديد</title>
+<title>د. ماسل — الرئيسية</title>
 <link rel="stylesheet" href="home-font.css?v=1">
 <link rel="stylesheet" href="goldui.css?v=1">
 <style>
   body{margin:0;background:#0B0C0D}
   .wrap{max-width:430px;margin:0 auto;padding:14px 13px 0}
+  .brandbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .brand{font-size:20px;font-weight:900;letter-spacing:.4px;line-height:1;
+    background:var(--g-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   .top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
   .who{display:flex;flex-direction:column;gap:5px}
   .who .nm{font-size:19px;font-weight:900;color:#F3EFE7;line-height:1.2}
@@ -49,6 +52,10 @@
 <div class="g-root">
  <div class="wrap">
 
+  <div class="brandbar">
+    <div class="brand">د. ماسل</div>
+    <div class="ava" id="ava">—</div>
+  </div>
   <div class="top">
     <div class="who">
       <div class="nm" id="nm">—</div>
@@ -57,7 +64,6 @@
         <span class="g-pill">الهدف: <b id="goal">—</b></span>
       </div>
     </div>
-    <div class="ava" id="ava">—</div>
   </div>
 
   <div class="tiles sec">
