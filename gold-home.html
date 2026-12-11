@@ -151,7 +151,10 @@ body[data-v="C"] .ax span{color:#d8d3c9}
 body[data-v="C"] .msec{padding-right:0}
 body[data-v="C"] .mh{margin-right:112px}
 body[data-v="C"] .mrows{padding-right:112px}
-body[data-v="C"] .mbot{padding-right:112px;justify-content:flex-start}
+body[data-v="C"] .mbot{padding-right:0;justify-content:flex-start}
+body[data-v="C"] .adhrow{display:flex;align-items:center;gap:9px;margin:10px auto 0 0;padding:7px 9px;border-radius:14px;background:rgba(9,9,12,.80);border:1px solid rgba(224,180,74,.20);box-shadow:0 6px 16px rgba(0,0,0,.45);width:-moz-fit-content;width:fit-content;max-width:100%;box-sizing:border-box}
+body[data-v="C"] .adhrow .ring3{margin:0;flex:0 0 40px;width:40px;height:40px}
+body[data-v="C"] .adhrow .adhsub{margin:0;align-items:flex-start;text-align:right;line-height:1.35;white-space:normal}
 body[data-v="C"] #mSub{margin-right:112px;text-align:right}
 body[data-v="C"] .adhsub{margin-right:112px;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 body[data-v="C"] .adhsub a{display:inline-block}
@@ -248,10 +251,12 @@ body[data-v="C"] .big{padding-bottom:14px}
     <div class="mrows" id="bars"></div>
     <div class="mbot">
      <div class="mnum" id="mNums"></div>
-     <div class="ring3" id="aRingWrap"><svg viewBox="0 0 60 60"><circle class="bg" cx="30" cy="30" r="26"/><circle class="fg" id="aRing" cx="30" cy="30" r="26"/></svg><b id="aNum">—</b></div>
     </div>
     <div class="sub" id="mSub">لا توجد قياسات مسجلة</div>
-    <div class="sub adhsub" id="adhTxt"></div>
+    <div class="adhrow" id="adhRow">
+     <div class="ring3" id="aRingWrap"><svg viewBox="0 0 60 60"><circle class="bg" cx="30" cy="30" r="26"/><circle class="fg" id="aRing" cx="30" cy="30" r="26"/></svg><b id="aNum">—</b></div>
+     <div class="sub adhsub" id="adhTxt"></div>
+    </div>
     </div>
     <div class="character"><img id="hero" alt=""></div>
    </section>
