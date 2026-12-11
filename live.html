@@ -185,6 +185,21 @@ body[data-focus="testing"] .blk[data-sec]:not([data-sec="testing"]),
 body[data-focus="errors"] .blk[data-sec]:not([data-sec="errors"]),
 body[data-focus="preview"] .blk[data-sec]:not([data-sec="preview"]){display:none}
 
+
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dl{border:1px solid var(--line);border-radius:13px;padding:14px 16px;background:#FAFBFD}
+.dl .k{font-size:12px;font-weight:800;color:var(--mut)}
+.dl .v{font-size:21px;font-weight:900;margin-top:2px}
+.dl .v small{font-size:12.5px;font-weight:700;color:var(--mut)}
+.dl .t{font-size:12px;color:var(--mut);font-weight:700;margin-top:4px}
+.dl.ok{border-color:#CFEBD9;background:var(--okbg)}
+.dl.ok .v{color:var(--ok)}
+.dl.wa{border-color:#F0DCB4;background:var(--warnbg)}
+.dl.wa .v{color:var(--warn)}
+.dl.na{background:#F7F8FB}
+.dl.na .v{color:#98A0B3;font-size:16px}
+.src{font-size:11.5px;color:var(--mut);font-weight:700;margin-top:10px;border-top:1px solid #F0F2F7;padding-top:8px}
+
 /* responsive */
 @media(max-width:1080px){
  .app{grid-template-columns:1fr}
@@ -197,7 +212,7 @@ body[data-focus="preview"] .blk[data-sec]:not([data-sec="preview"]){display:none
  .hero h1{font-size:21px}
  .pct b{font-size:34px}
  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
- .g2,.g4,.kpi,.prev{grid-template-columns:1fr}
+ .g2,.g4,.kpi,.prev,.g3{grid-template-columns:1fr}
  .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
  .bnav{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:7px 4px 9px;justify-content:space-around}
  .bnav button{appearance:none;border:0;background:transparent;font:inherit;color:var(--mut);font-size:10.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 6px;border-radius:10px;cursor:pointer;flex:1;min-width:0}
@@ -273,14 +288,21 @@ body[data-focus="preview"] .blk[data-sec]:not([data-sec="preview"]){display:none
             <h1>منصة التدريب الأونلاين</h1>
             <div class="meta" id="heroMeta">—</div>
           </div>
-          <div style="min-width:150px">
-            <div class="pct"><b id="ovPct" class="ltn">—</b><span>٪</span></div>
-            <div style="font-size:12px;color:rgba(255,255,255,.6);font-weight:700">متوسط تقدم المهام</div>
-            <div class="bar"><i id="ovBar" style="width:0"></i></div>
+          <div style="min-width:190px">
+            <div class="pct"><b id="ovPct" class="ltn">—</b><span style="font-size:14px">مهمة مسجّلة</span></div>
+            <div style="font-size:12px;color:rgba(255,255,255,.6);font-weight:700" id="ovPctNote">—</div>
           </div>
         </div>
         <div class="stats" id="heroStats"></div>
         <div class="note" id="heroNote"></div>
+      </section>
+
+      <!-- DELIVERY -->
+      <section class="blk" data-sec="overview">
+        <h2><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>اتنفذ / اتجرب / اتعتمد</h2>
+        <p class="sub">تلات حالات منفصلة، كل واحدة بمصدرها ووقتها — من غير أي خلط</p>
+        <div class="grid g3" id="delivery"></div>
+        <div class="src" id="deliverySrc"></div>
       </section>
 
       <!-- CURRENT -->
@@ -403,80 +425,112 @@ function cls(st){
   if(/متأجل|اتقفل/.test(st))return "later";
   return "na";
 }
-var J=null,T=null,filter="all",clockTimer=null;
+var DATA=null, filter="all";
+function TK(){return (DATA&&DATA.tasks&&DATA.tasks.items)||[];}
+function TS(){return (DATA&&DATA.tested)||null;}
+function SH(){return (DATA&&DATA.shipped&&DATA.shipped.items)||[];}
+function isStale(t){
+  var c=cls(t.status); if(c!=="run"&&c!=="queue")return false;
+  var gen=DATA&&DATA.tasks?DATA.tasks.updated_at:null;
+  var end=etaEnd(t.eta,gen); if(!end)return false;
+  return (Date.now()-end.getTime())>30*60000;
+}
+function genAge(){
+  var g=DATA&&DATA.tasks?Date.parse(DATA.tasks.updated_at):NaN;
+  return isNaN(g)?null:Math.round((Date.now()-g)/60000);
+}
 
-/* ---------- render ---------- */
 function renderHero(){
-  var d=J,tk=(d.tasks||[]);
-  var tot=tk.length,sum=0,done=0,run=0,q=0,blk=0,wait=0,later=0;
-  tk.forEach(function(t){var p=+t.progress;if(!isFinite(p))p=0;sum+=p;var c=cls(t.status);
-    if(c==="done")done++;else if(c==="run")run++;else if(c==="queue")q++;else if(c==="blocked")blk++;else if(c==="wait")wait++;else later++;});
-  var avg=tot?Math.round(sum/tot):null;
-  $("ovPct").textContent=avg==null?"—":ar(avg);
-  $("ovBar").style.width=(avg==null?0:Math.min(100,avg))+"%";
-  $("heroMeta").innerHTML="آخر تحديث للمهام: "+(t12(d.tasks_updated)||"غير متوفر")+" · التقرير اتولّد: "+(tsTime(d.generated_at)||"غير متوفر");
-  var lastEta=null;
-  tk.forEach(function(t){var c=cls(t.status);if(c!=="run"&&c!=="queue")return;var e=etaEnd(t.eta,d.generated_at);if(e&&(!lastEta||e>lastEta))lastEta=e;});
+  var tk=TK(), tot=tk.length, done=0,run=0,q=0,blk=0,wait=0,later=0,stale=0;
+  tk.forEach(function(t){var c=cls(t.status);
+    if(c==="done")done++;else if(c==="run"){run++;if(isStale(t))stale++;}else if(c==="queue"){q++;if(isStale(t))stale++;}
+    else if(c==="blocked")blk++;else if(c==="wait")wait++;else later++;});
+  $("ovPct").textContent=ar(tot);
+  $("ovPctNote").innerHTML="آخر تحديث للبيانات: "+(t12(DATA.tasks.tasks_updated)||"غير متوفر");
+  $("heroMeta").innerHTML="مصدر المهام: status.json · اتولّد "+(tsTime(DATA.tasks.updated_at)||"غير متوفر");
+  var tst=TS(), pages=(tst&&tst.pages)||[];
+  var okN=pages.filter(function(x){return x.ok}).length;
+  var cerr=0; pages.forEach(function(x){if(x.console_errors)cerr+=x.console_errors;});
   $("heroStats").innerHTML=[
-    ["مهام مكتملة",ar(done)+" من "+ar(tot)],
+    ["مهام مكتملة (مسجّلة)",ar(done)],
     ["شغال عليها",ar(run)],
     ["في الطابور",ar(q)],
-    ["محتاج قرار",ar(blk+wait)],
-    ["آخر مهمة متوقعة",lastEta?tsTime(lastEta.toISOString()):"غير متوفر"],
+    ["مستنية قرارك",ar(blk+wait)],
     ["متأجل / مقفول",ar(later)],
-    ["مصدر البيانات","status.json"],
-    ["تحديث تلقائي","كل ١٥ ثانية"]
+    ["التوقيت عدّى (محتاجة تحديث)",ar(stale)],
+    ["صفحات لايف",ar(okN)+" من "+ar(pages.length)],
+    ["أخطاء كونسول",ar(cerr)]
   ].map(function(x){return '<div class="stat"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>'}).join("");
-  $("heroNote").innerHTML="ملاحظة الملف: "+esc(d.note||"غير متوفر");
+  $("heroNote").innerHTML="ملاحظة الملف: "+esc(DATA.tasks.note||"غير متوفر");
   var running=run>0||q>0;
   $("projstate").textContent=running?"شغال":"متوقف";
-  $("projchip").className="chip"+(running?"":"");
-  $("livetime").innerHTML=" · "+(t12(d.tasks_updated)||"غير متوفر");
+  $("livetime").innerHTML=" · "+(t12(DATA.tasks.tasks_updated)||"غير متوفر");
+}
+function renderDelivery(){
+  var sh=SH(), tst=TS(), ap=(DATA&&DATA.approved&&DATA.approved.items)||[];
+  var lastCommit=null; sh.forEach(function(x){if(x.at&&(!lastCommit||x.at>lastCommit))lastCommit=x.at;});
+  var pages=(tst&&tst.pages)||[];
+  var tested=pages.filter(function(x){return !x.gated}).length;
+  var cerr=0; pages.forEach(function(x){if(x.console_errors)cerr+=x.console_errors;});
+  var html="";
+  html+='<div class="dl ok"><div class="k">اتنفذ</div><div class="v">'+ar(sh.length)+' <small>صفحة</small></div><div class="t">آخر كوميت: '+(lastCommit?tsFull(lastCommit):"غير متوفر")+'</div></div>';
+  html+='<div class="dl ok"><div class="k">اتجرب</div><div class="v">'+ar(tested)+' <small>صفحة اتفحصت</small></div><div class="t">آخر فحص: '+(tst?tsFull(tst.generated_at):"غير متوفر")+' · أخطاء: '+ar(cerr)+'</div></div>';
+  html+= ap.length
+    ? '<div class="dl ok"><div class="k">اتعتمد</div><div class="v">'+ar(ap.length)+' <small>بند</small></div><div class="t">آخر اعتماد: '+tsFull(ap[0].at)+'</div></div>'
+    : '<div class="dl na"><div class="k">اتعتمد</div><div class="v">مفيش اعتماد مسجّل</div><div class="t">مفيش سجل اعتماد للدكتور لحد دلوقتي</div></div>';
+  $("delivery").innerHTML=html;
+  $("deliverySrc").innerHTML="اتنفذ من "+(DATA.shipped?esc(DATA.shipped.source||"سجل الكوميتس"):"غير متوفر")+" · اتجرب من فحص آلي بـ Chrome على الموقع اللايف · اتعتمد محتاج سجل من الدكتور";
 }
 function renderCur(){
-  var d=J,tk=(d.tasks||[]).filter(function(t){return cls(t.status)==="run"});
-  if(!tk.length){$("cur").innerHTML='<div class="empty">مفيش مهمة شغال عليها دلوقتي في status.json.</div>';return;}
+  var gen=DATA.tasks.updated_at;
+  var tk=TK().filter(function(t){return cls(t.status)==="run"&&!isStale(t)});
+  var stl=TK().filter(function(t){return isStale(t)});
+  if(!tk.length){
+    var msg='<div class="empty">مفيش مهمة شغالة مسجّلة. آخر تحديث للبيانات: '+(t12(DATA.tasks.tasks_updated)||"غير متوفر")+' (فاضل '+(genAge()!=null?ar(genAge())+" دقيقة":"غير متوفر")+').</div>';
+    if(stl.length) msg+='<div class="empty" style="margin-top:8px">'+ar(stl.length)+' مهمة عدّى وقتها ولسه مكتوب عليها شغال في الملف — متعلّمة «التوقيت عدّى» في قائمة المهام.</div>';
+    $("cur").innerHTML=msg;return;
+  }
   $("cur").innerHTML=tk.map(function(t){
     var p=+t.progress;if(!isFinite(p))p=null;
-    var end=etaEnd(t.eta,d.generated_at),left=end?end-Date.now():null;
-    return '<div class="cur"><div class="h"><div><div class="t">'+esc(t.title)+'</div><div class="m">المالك: '+esc(t.owner||"غير متوفر")+(t.eta?' · الوقت المتوقع: '+(t12(t.eta)||"غير متوفر"):' · الوقت المتوقع: غير متوفر')+'</div></div>'+
+    var end=etaEnd(t.eta,gen);
+    return '<div class="cur"><div class="h"><div><div class="t">'+esc(t.title)+'</div><div class="m">المالك: '+esc(t.owner||"غير متوفر")+(t.eta?' · الوقت المتوقع: '+(t12(t.eta)||esc(t.eta)):' · الوقت المتوقع: غير متوفر')+'</div></div>'+
       '<span class="bdg run">شغال عليها</span></div>'+
       '<div class="bar"><i style="width:'+(p==null?0:Math.min(100,p))+'%"></i></div>'+
-      '<div class="m" style="display:flex;justify-content:space-between;gap:8px"><span>التقدم: '+(p==null?"غير متوفر":ar(p)+"٪")+'</span><span class="cd" data-end="'+(end?end.getTime():"")+'">'+(end?(end-Date.now()>0?"باقي "+remain(end-Date.now()):"المدة التقديرية خلصت"):"")+'</span></div>'+
-      '<div class="m">'+esc(t.progress&&isNaN(+t.progress)?t.progress:"")+'</div></div>';
+      '<div class="m" style="display:flex;justify-content:space-between;gap:8px"><span>التقدم المسجّل: '+(p==null?"غير متوفر":ar(p)+"٪")+'</span><span class="cd" data-end="'+(end?end.getTime():"")+'">'+(end?(end-Date.now()>0?"باقي "+remain(end-Date.now()):"المدة التقديرية خلصت"):"")+'</span></div></div>';
   }).join("");
 }
 function renderActivity(){
-  var ups=(J.recent_updates||[]).slice().reverse();
+  var ups=(DATA.tasks.recent_updates||[]).slice().reverse();
   $("tl").innerHTML=ups.length?ups.map(function(u){
     return '<div class="ev"><div class="tm ltn">'+(tsTime(u.ts)||"غير متوفر")+'</div><div class="tx">'+esc(u.text)+'</div></div>';
-  }).join(""):'<div class="empty">مفيش تحديثات مسجّلة في status.json.</div>';
-  var h=(J.history||[]).slice().reverse();
+  }).join(""):'<div class="empty">مفيش تحديثات مسجّلة.</div>';
+  var h=(DATA.tasks.history||[]).slice().reverse();
   $("log").innerHTML=h.length?'<table>'+h.map(function(x){
     return '<tr><td class="t ltn">'+esc(x.time||"")+'</td><td><b>'+esc(x.task||"")+'</b><div style="color:#6C7488;font-size:12.5px">'+esc(x.action||"")+'</div></td></tr>';
-  }).join("")+'</table>':'<div class="empty">مفيش سجل تغييرات في status.json.</div>';
+  }).join("")+'</table>':'<div class="empty">مفيش سجل تغييرات.</div>';
+}
+function pageCard(x){
+  var c=x.gated?"gated":(x.ok?"ok":"bad");
+  var st=x.gated?"محمي بتسجيل دخول":(x.ok?"شغالة":"فيها مشكلة");
+  return '<div class="pg '+c+'"><div class="n"><span class="st"></span>'+esc(x.name)+'</div>'+
+    '<div class="kv"><span>الحالة</span><b>'+st+'</b></div>'+
+    '<div class="kv"><span>زمن التحميل</span><b>'+(x.load_ms==null?"غير متوفر":ar(x.load_ms)+" ms")+'</b></div>'+
+    '<div class="kv"><span>أخطاء كونسول</span><b>'+(x.console_errors==null?"غير متوفر":ar(x.console_errors))+'</b></div>'+
+    '<div class="kv"><span>آخر تعديل</span><b>'+(x.last_commit?tsFull(x.last_commit):"غير متوفر")+'</b></div></div>';
 }
 function renderPages(){
-  var p=(T&&T.pages)||[];
-  $("pgSub").innerHTML=p.length?("فحص حقيقي على dr-eslam.de5.net · آخر فحص: "+tsFull(T.generated_at)):"مفيش ملف فحص لسه";
-  if(!p.length){$("pages").innerHTML='<div class="empty">غير متوفر — ملف الفحص (live-tests.json) مش موجود.</div>';return;}
-  $("pages").innerHTML=p.map(function(x){
-    var c=x.gated?"gated":(x.ok?"ok":"bad");
-    var st=x.gated?"محمي بتسجيل دخول":(x.ok?"شغالة":"فيها مشكلة");
-    return '<div class="pg '+c+'"><div class="n"><span class="st"></span>'+esc(x.name)+'</div>'+
-      '<div class="kv"><span>الحالة</span><b>'+st+'</b></div>'+
-      '<div class="kv"><span>زمن التحميل</span><b>'+(x.load_ms==null?"غير متوفر":ar(x.load_ms)+" ms")+'</b></div>'+
-      '<div class="kv"><span>أخطاء كونسول</span><b>'+(x.console_errors==null?"غير متوفر":ar(x.console_errors))+'</b></div>'+
-      '<div class="kv"><span>آخر تعديل</span><b>'+(x.last_commit?tsFull(x.last_commit):"غير متوفر")+'</b></div></div>';
-  }).join("");
+  var tst=TS(), p=(tst&&tst.pages)||[];
+  $("pgSub").innerHTML=p.length?("فحص حقيقي على الموقع · آخر فحص: "+tsFull(tst.generated_at)):"مفيش ملف فحص لسه";
+  $("pages").innerHTML=p.length?p.map(pageCard).join(""):'<div class="empty">غير متوفر — ملف الفحص مش موجود.</div>';
 }
 function renderTests(){
-  if(!T){$("testSub").textContent="ملف الفحص مش موجود — الأرقام غير متوفرة";$("kpi").innerHTML="";$("tests").innerHTML='<div class="empty">غير متوفر</div>';return;}
-  var p=T.pages||[],ok=p.filter(function(x){return x.ok}).length,gated=p.filter(function(x){return x.gated}).length,bad=p.filter(function(x){return !x.ok&&!x.gated}).length;
+  var tst=TS();
+  if(!tst){$("testSub").textContent="ملف الفحص مش موجود — الأرقام غير متوفرة";$("kpi").innerHTML="";$("tests").innerHTML='<div class="empty">غير متوفر</div>';return;}
+  var p=tst.pages||[],ok=p.filter(function(x){return x.ok}).length,gated=p.filter(function(x){return x.gated}).length,bad=p.filter(function(x){return !x.ok&&!x.gated}).length;
   var errs=0,ms=[],i;
   for(i=0;i<p.length;i++){if(p[i].console_errors)errs+=p[i].console_errors;if(p[i].load_ms!=null&&!p[i].gated)ms.push(p[i].load_ms);}
   var avg=ms.length?Math.round(ms.reduce(function(a,b){return a+b},0)/ms.length):null;
-  $("testSub").innerHTML="فحص آلي بـ Chrome · موبايل ٣٩٠ + ديسكتوب ١٤٤٠ · آخر فحص: "+tsFull(T.generated_at);
+  $("testSub").innerHTML="فحص آلي بـ Chrome · موبايل ٣٩٠ + ديسكتوب ١٤٤٠ · آخر فحص: "+tsFull(tst.generated_at);
   $("kpi").innerHTML=[
     ['<b>'+ar(p.length)+'</b><span>صفحات مفحوصة</span>',""],
     ['<b>'+ar(ok)+'</b><span>شغالة تمام</span>',"ok"],
@@ -484,49 +538,55 @@ function renderTests(){
     ['<b>'+ar(gated)+'</b><span>محمية بتسجيل دخول</span>',""],
     ['<b>'+ar(errs)+'</b><span>أخطاء كونسول</span>',errs?"bad":"ok"],
     ['<b>'+(avg==null?"غير متوفر":ar(avg)+" ms")+'</b><span>متوسط التحميل</span>',""],
-    ['<b>'+ar(T.viewports?T.viewports.length:0)+'</b><span>مقاسات مفحوصة</span>',""],
-    ['<b>'+(T.console_total==null?"غير متوفر":ar(T.console_total))+'</b><span>إجمالي أخطاء الكونسول</span>',""]
+    ['<b>'+ar(tst.viewports?tst.viewports.length:0)+'</b><span>مقاسات مفحوصة</span>',""],
+    ['<b>'+(tst.console_total==null?"غير متوفر":ar(tst.console_total))+'</b><span>إجمالي أخطاء الكونسول</span>',""]
   ].map(function(x){return '<div class="k '+x[1]+'">'+x[0]+'</div>'}).join("");
   $("tests").innerHTML=p.map(function(x){
     var c=x.gated?"gated":(x.ok?"ok":"bad");
     return '<div class="pg '+c+'"><div class="n"><span class="st"></span>'+esc(x.name)+'</div>'+
-      '<div class="kv"><span>٣٩٠</span><b>'+(x.m390==null?"غير متوفر":esc(x.m390))+'</b></div>'+
-      '<div class="kv"><span>١٤٤٠</span><b>'+(x.m1440==null?"غير متوفر":esc(x.m1440))+'</b></div>'+
+      '<div class="kv"><span>٣٩٠</span><b>'+esc(x.m390||"غير متوفر")+'</b></div>'+
+      '<div class="kv"><span>١٤٤٠</span><b>'+esc(x.m1440||"غير متوفر")+'</b></div>'+
       '<div class="kv"><span>أخطاء</span><b>'+(x.console_errors==null?"غير متوفر":ar(x.console_errors))+'</b></div></div>';
   }).join("");
 }
 function renderErrs(){
-  if(!T){$("errs").innerHTML='<div class="empty">غير متوفر — ملف الفحص مش موجود.</div>';return;}
-  var list=(T.errors||[]);
-  if(!list.length){$("errs").innerHTML='<div class="empty">مفيش أخطاء كونسول ولا ريكوستات فاشلة في آخر فحص ('+ar(T.pages?T.pages.length:0)+' صفحة).</div>';return;}
+  var tst=TS();
+  if(!tst){$("errs").innerHTML='<div class="empty">غير متوفر — ملف الفحص مش موجود.</div>';return;}
+  var list=(tst.errors||[]);
+  if(!list.length){$("errs").innerHTML='<div class="empty">مفيش أخطاء كونسول ولا ريكوستات فاشلة في آخر فحص ('+ar(tst.pages?tst.pages.length:0)+' صفحة).</div>';return;}
   $("errs").innerHTML=list.slice(0,40).map(function(e){
     return '<div class="err"><div class="p">'+esc(e.page)+' · '+esc(e.viewport||"")+'</div><div class="m">'+esc(e.message)+'</div></div>';
   }).join("");
 }
 function renderTasks(){
-  var tk=(J.tasks||[]);
+  var tk=TK();
   var f=[["all","الكل"],["run","شغال عليها"],["queue","في الطابور"],["done","خلصت"],["blocked","محتاج قرار"],["later","متأجل"]];
   $("filters").innerHTML=f.map(function(x){
     var n=x[0]==="all"?tk.length:tk.filter(function(t){var c=cls(t.status);return x[0]==="blocked"?(c==="blocked"||c==="wait"):c===x[0]}).length;
     return '<button data-f="'+x[0]+'"'+(filter===x[0]?' class="on"':'')+'>'+x[1]+' ('+ar(n)+')</button>';
   }).join("");
   var rows=tk.filter(function(t){var c=cls(t.status);return filter==="all"||(filter==="blocked"?(c==="blocked"||c==="wait"):c===filter)});
-  $("taskSub").innerHTML="إجمالي "+ar(tk.length)+" مهمة مسجّلة في status.json · معروض "+ar(rows.length);
+  $("taskSub").innerHTML="إجمالي "+ar(tk.length)+" مهمة مسجّلة · معروض "+ar(rows.length)+" · آخر تحديث للملف: "+(t12(DATA.tasks.tasks_updated)||"غير متوفر")+" ("+(genAge()!=null?"منذ "+ar(genAge())+" دقيقة":"غير متوفر")+")";
   $("tlist").innerHTML=rows.length?rows.map(function(t){
-    var c=cls(t.status),p=+t.progress,lab=t.status;
-    var b= c==="done"?'<span class="bdg done">خلصت</span>':c==="run"?'<span class="bdg run">شغال</span>':c==="queue"?'<span class="bdg queue">في الطابور</span>':c==="blocked"?'<span class="bdg blocked">محتاج قرار</span>':c==="wait"?'<span class="bdg wait">مستني ردك</span>':'<span class="bdg na">'+esc(lab)+'</span>';
+    var c=cls(t.status),p=+t.progress,lab=t.status,st=isStale(t);
+    var b= st?'<span class="bdg wait">التوقيت عدّى — محتاج تحديث</span>'
+      : c==="done"?'<span class="bdg done">خلصت</span>'
+      : c==="run"?'<span class="bdg run">شغال</span>'
+      : c==="queue"?'<span class="bdg queue">في الطابور</span>'
+      : c==="blocked"?'<span class="bdg blocked">محتاج قرار</span>'
+      : c==="wait"?'<span class="bdg wait">مستني ردك</span>'
+      :'<span class="bdg na">'+esc(lab)+'</span>';
     return '<div class="tr"><div class="ti">'+esc(t.title)+'<small>'+(t.progress&&isNaN(+t.progress)?esc(t.progress):(t.eta?"الوقت المتوقع: "+(t12(t.eta)||esc(t.eta)):""))+'</small></div>'+
       '<div class="ow">'+esc(t.owner||"غير متوفر")+'</div><div class="pr">'+(isFinite(p)?ar(p)+"٪":"غير متوفر")+'</div>'+
       '<div class="pb '+(c==="done"?"done":"")+'"><i style="width:'+(isFinite(p)?Math.min(100,p):0)+'%"></i></div></div>';
   }).join(""):'<div class="empty">مفيش مهام بالفلتر ده.</div>';
 }
 function renderFoot(){
-  var b=(J.build&&J.build.commit)?J.build.commit:"غير متوفر";
-  $("footNote").innerHTML="كل الأرقام دي من <b>status.json</b> و<b>live-tests.json</b> اللي على نفس الموقع. أي رقم مش مسجّل مكتوب «غير متوفر» ومش متخمّن. البيلد: <bdi dir=\"ltr\">"+esc(b)+"</bdi> · آخر ديبلاي: "+(String(J.last_deploy||"").length<=5?(t12(J.last_deploy)||"غير متوفر"):(tsFull(J.last_deploy)||"غير متوفر"))+" · التقرير اتولّد: "+(tsFull(J.generated_at)||"غير متوفر");
+  var b=(DATA.tasks.build&&DATA.tasks.build.commit)?DATA.tasks.build.commit:"غير متوفر";
+  $("footNote").innerHTML="المصادر: <b>status.json</b> (آخر تحديث "+(tsFull(DATA.tasks.updated_at)||"غير متوفر")+") · <b>سجل الكوميتس</b> · <b>فحص Chrome</b> ("+(TS()?tsFull(TS().generated_at):"غير متوفر")+"). أي رقم مش مسجّل مكتوب «غير متوفر» ومش متخمّن. البيلد: <bdi dir=\"ltr\">"+esc(b)+"</bdi>";
 }
-function renderAll(){ if(!J)return; renderHero();renderCur();renderActivity();renderPages();renderTests();renderErrs();renderTasks();renderFoot(); }
+function renderAll(){ if(!DATA)return; renderHero();renderDelivery();renderCur();renderActivity();renderPages();renderTests();renderErrs();renderTasks();renderFoot(); }
 
-/* ---------- tick ---------- */
 function tickClock(){
   var now=new Date();
   var day=new Intl.DateTimeFormat("ar-EG",{weekday:"long",day:"numeric",month:"long",timeZone:"Africa/Cairo"}).format(now);
@@ -540,41 +600,57 @@ function tickClock(){
     els[i].innerHTML=left>0?"باقي "+remain(left):"المدة التقديرية خلصت";}
 }
 
-/* ---------- data ---------- */
-function staleness(){
-  var g=J&&J.generated_at?Date.parse(J.generated_at):NaN;
-  if(isNaN(g))return null;
-  return Math.round((Date.now()-g)/60000);
+function setConn(ok,msg){$("sdot").className="dot"+(ok?"":" off");$("sconn").textContent=msg;}
+function norm(p){
+  if(!p||!p.tasks)return null;
+  return {
+    tasks:{items:p.tasks.items||[],updated_at:p.tasks.updated_at||null,tasks_updated:p.tasks.tasks_updated||null,note:p.tasks.note||"",build:p.tasks.build||{},recent_updates:p.tasks.recent_updates||[],history:p.tasks.history||[],source:p.tasks.source||"status.json"},
+    tested:p.tested||null, shipped:p.shipped||null, approved:p.approved||{items:[]}
+  };
 }
-function setConn(ok,msg){
-  $("sdot").className="dot"+(ok?"":" off");
-  $("sconn").textContent=msg;
+async function fromTable(){
+  if(!window.supabase||!window.SB)return null;
+  var sb=window.supabase.createClient(SB.url,SB.key);
+  var r=await sb.from("live_status").select("payload,updated_at").eq("id","live").maybeSingle();
+  if(r.error)return null;
+  if(!r.data||!r.data.payload)return null;
+  return norm(r.data.payload);
 }
-async function loadStatus(){
-  try{
-    var r=await fetch("status.json?t="+Date.now(),{cache:"no-store"});
-    if(!r.ok)throw new Error("HTTP "+r.status);
-    J=await r.json(); setConn(true,"متصل بـ status.json"); renderAll();
-    var mins=staleness();
-    if(mins!=null&&mins>=20){
-      $("banner").className="banner on";
-      $("banner").innerHTML="آخر تحديث لملف status.json كان من "+ar(mins)+" دقيقة — الساعة "+(tsTime(J.generated_at)||"غير متوفر")+".. الأرقام المعروضة هي آخر نسخة مسجّلة، مش لحظة دلوقتي.";
-    }else{ $("banner").className="banner"; }
-  }catch(e){
-    setConn(false,"status.json مش بيتقرأ دلوقتي");
-    $("banner").className="banner on";
-    $("banner").textContent="ملف الحالة status.json مش بيتقرأ دلوقتي — الأرقام المعروضة آخر نسخة وصلت. هحاول تاني تلقائيًا.";
+async function loadAll(){
+  var t=null;
+  try{var r2=await fetch("live-tests.json?t="+Date.now(),{cache:"no-store"}); if(r2.ok)t=await r2.json();}catch(e2){}
+  var wantTable=!!(t&&t.table&&t.table.enabled);
+  if(wantTable){
+    var d=null;
+    try{ d=await fromTable(); }catch(e){ d=null; }
+    if(d){
+      DATA=d; DATA.tested=t; setConn(true,"متصل بالجدول المحمي (جلسة الكوتش)");
+      var m0=genAge();
+      if(m0!=null&&m0>=20){$("banner").className="banner on";$("banner").innerHTML="آخر تحديث لبيانات المهام كان من "+ar(m0)+" دقيقة — الساعة "+(t12(DATA.tasks.tasks_updated)||"غير متوفر")+".";}else{$("banner").className="banner";}
+      renderAll(); return;
+    }
   }
-}
-async function loadTests(){
   try{
-    var r=await fetch("live-tests.json?t="+Date.now(),{cache:"no-store"});
-    if(!r.ok)throw new Error("HTTP "+r.status);
-    T=await r.json(); renderPages();renderTests();renderErrs();
-  }catch(e){ T=null; renderPages();renderTests();renderErrs(); }
+    var r1=await fetch("status.json?t="+Date.now(),{cache:"no-store"});
+    if(!r1.ok)throw new Error("HTTP "+r1.status);
+    var j=await r1.json();
+    DATA={tasks:{items:j.tasks||[],updated_at:j.generated_at||null,tasks_updated:j.tasks_updated||null,note:j.note||"",build:j.build||{},recent_updates:j.recent_updates||[],history:j.history||[],source:"status.json"},
+          tested:t, shipped:t?{items:t.shipped||[],source:t.shipped_source||""}:null, approved:{items:[]}};
+    setConn(true,"متصل بملف الحالة");
+  }catch(e){
+    setConn(false,"مفيش بيانات دلوقتي");
+    $("banner").className="banner on";
+    $("banner").textContent="مش قادر أقرأ بيانات المتابعة دلوقتي — بحاول تاني تلقائيًا.";
+    return;
+  }
+  var mins=genAge();
+  if(mins!=null&&mins>=20){
+    $("banner").className="banner on";
+    $("banner").innerHTML="آخر تحديث لبيانات المهام كان من "+ar(mins)+" دقيقة — الساعة "+(t12(DATA.tasks.tasks_updated)||"غير متوفر")+". أي مهمة عدّى وقتها ولسه مكتوب عليها شغال متعلّمة «التوقيت عدّى».";
+  }else{ $("banner").className="banner"; }
+  renderAll();
 }
 
-/* ---------- nav ---------- */
 function go(sec){
   document.body.setAttribute("data-focus",sec);
   var all=document.querySelectorAll("[data-go]");
@@ -587,13 +663,11 @@ document.addEventListener("click",function(e){
   var f=e.target.closest?e.target.closest("[data-f]"):null;
   if(f){filter=f.getAttribute("data-f");renderTasks();}
 });
-$("refresh").addEventListener("click",function(){loadStatus();loadTests();});
-
+$("refresh").addEventListener("click",function(){loadAll();});
 document.body.setAttribute("data-focus","overview");
 tickClock(); setInterval(tickClock,1000);
-loadStatus(); loadTests();
-setInterval(loadStatus,15000);
-setInterval(loadTests,300000);
+loadAll();
+setInterval(loadAll,15000);
 })();
 </script>
 <script>

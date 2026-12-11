@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T03:05:16+02:00",
+ "generated_at": "2026-12-11T09:27:16+02:00",
  "base": "https://dr-eslam.de5.net/",
  "viewports": [
   "390x844",
@@ -11,7 +11,7 @@
    "path": "index.html",
    "ok": true,
    "gated": false,
-   "load_ms": 2180,
+   "load_ms": 2149,
    "console_errors": 0,
    "m390": "تمام",
    "m1440": "تمام",
@@ -22,7 +22,7 @@
    "path": "plan4.html",
    "ok": true,
    "gated": false,
-   "load_ms": 1756,
+   "load_ms": 1867,
    "console_errors": 0,
    "m390": "تمام",
    "m1440": "تمام",
@@ -37,25 +37,25 @@
    "console_errors": 0,
    "m390": "تمام",
    "m1440": "تمام",
-   "last_commit": "2026-12-11T03:00:19+02:00"
+   "last_commit": "2026-12-11T05:53:39+02:00"
   },
   {
    "name": "التغذية",
    "path": "diet.html",
    "ok": true,
    "gated": false,
-   "load_ms": 1590,
+   "load_ms": 1644,
    "console_errors": 0,
    "m390": "تمام",
    "m1440": "تمام",
-   "last_commit": "2026-12-11T02:45:24+02:00"
+   "last_commit": "2026-12-11T06:00:03+02:00"
   },
   {
    "name": "التقدم",
    "path": "progress.html",
    "ok": true,
    "gated": false,
-   "load_ms": 1651,
+   "load_ms": 1653,
    "console_errors": 0,
    "m390": "تمام",
    "m1440": "تمام",
@@ -66,40 +66,40 @@
    "path": "body.html",
    "ok": true,
    "gated": false,
-   "load_ms": 1643,
+   "load_ms": 1591,
    "console_errors": 0,
    "m390": "تمام",
    "m1440": "تمام",
-   "last_commit": "2026-12-11T02:10:59+02:00"
+   "last_commit": "2026-12-11T05:59:50+02:00"
   },
   {
    "name": "المتابعة",
    "path": "checkin.html",
    "ok": false,
    "gated": true,
-   "load_ms": 1711,
+   "load_ms": 1726,
    "console_errors": 0,
    "m390": "محمي بتسجيل دخول",
    "m1440": "محمي بتسجيل دخول",
-   "last_commit": "2026-12-11T02:10:59+02:00"
+   "last_commit": "2026-12-11T06:00:16+02:00"
   },
   {
    "name": "المزيد",
    "path": "more.html",
    "ok": true,
    "gated": false,
-   "load_ms": 1590,
+   "load_ms": 1582,
    "console_errors": 0,
    "m390": "تمام",
    "m1440": "تمام",
-   "last_commit": "2026-12-11T02:45:16+02:00"
+   "last_commit": "2026-12-11T06:00:29+02:00"
   },
   {
    "name": "حسابي",
    "path": "account.html",
    "ok": true,
    "gated": false,
-   "load_ms": 1673,
+   "load_ms": 1649,
    "console_errors": 0,
    "m390": "تمام",
    "m1440": "تمام",
@@ -110,7 +110,7 @@
    "path": "coach-home.html",
    "ok": true,
    "gated": false,
-   "load_ms": 1675,
+   "load_ms": 1782,
    "console_errors": 2,
    "m390": "تمام",
    "m1440": "تمام",
@@ -121,7 +121,7 @@
    "path": "posts.html",
    "ok": true,
    "gated": false,
-   "load_ms": 1644,
+   "load_ms": 1666,
    "console_errors": 0,
    "m390": "تمام",
    "m1440": "تمام",
@@ -132,11 +132,11 @@
    "path": "live.html",
    "ok": true,
    "gated": false,
-   "load_ms": 1675,
+   "load_ms": 1639,
    "console_errors": 0,
    "m390": "تمام",
    "m1440": "تمام",
-   "last_commit": "2026-12-11T03:03:47+02:00"
+   "last_commit": "2026-12-11T03:08:16+02:00"
   }
  ],
  "errors": [
@@ -152,5 +152,80 @@
   }
  ],
  "console_total": 2,
- "note": "فحص آلي بـ Chrome على الموقع اللايف. الصفحات المحمية بتسجيل دخول مش بتتفحص من جوه."
+ "note": "فحص آلي بـ Chrome على الموقع اللايف. الصفحات المحمية بتسجيل دخول مش بتتفحص من جوه.",
+ "shipped": [
+  {
+   "name": "الرئيسية",
+   "file": "index.html",
+   "at": "2026-12-11T02:10:59+02:00",
+   "sha": "1db40a1"
+  },
+  {
+   "name": "خطة التمرين",
+   "file": "plan4.html",
+   "at": "2026-12-11T02:55:39+02:00",
+   "sha": "2017dee"
+  },
+  {
+   "name": "يوم التمرين",
+   "file": "day4.html",
+   "at": "2026-12-11T05:53:39+02:00",
+   "sha": "c47ff0b"
+  },
+  {
+   "name": "التغذية",
+   "file": "diet.html",
+   "at": "2026-12-11T06:00:03+02:00",
+   "sha": "6b7124f"
+  },
+  {
+   "name": "التقدم",
+   "file": "progress.html",
+   "at": "2026-12-11T02:10:59+02:00",
+   "sha": "1db40a1"
+  },
+  {
+   "name": "بيانات الجسم",
+   "file": "body.html",
+   "at": "2026-12-11T05:59:50+02:00",
+   "sha": "52dd40c"
+  },
+  {
+   "name": "المتابعة",
+   "file": "checkin.html",
+   "at": "2026-12-11T06:00:16+02:00",
+   "sha": "e634f02"
+  },
+  {
+   "name": "المزيد",
+   "file": "more.html",
+   "at": "2026-12-11T06:00:29+02:00",
+   "sha": "fcf1068"
+  },
+  {
+   "name": "حسابي",
+   "file": "account.html",
+   "at": "2026-12-11T02:45:33+02:00",
+   "sha": "2ecdef5"
+  },
+  {
+   "name": "لوحة الكوتش",
+   "file": "coach-home.html",
+   "at": "2026-12-11T02:10:59+02:00",
+   "sha": "1db40a1"
+  },
+  {
+   "name": "المنشورات",
+   "file": "posts.html",
+   "at": "2026-12-11T02:10:59+02:00",
+   "sha": "1db40a1"
+  },
+  {
+   "name": "المتابعة المباشرة",
+   "file": "live.html",
+   "at": "2026-12-11T03:08:16+02:00",
+   "sha": "a6cec90"
+  }
+ ],
+ "shipped_source": "سجل الكوميتس في ريبو الموقع (GitHub)"
 }
