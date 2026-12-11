@@ -134,7 +134,7 @@ html:not(.locked) #lock{display:none}
 @keyframes rip{0%{opacity:.95;transform:scale(.5)}70%{opacity:.35}100%{opacity:0;transform:scale(4.4)}}
 .idlebar{position:absolute;inset-inline:0;bottom:0;z-index:5;padding:26px 12px 10px;background:linear-gradient(180deg,rgba(9,9,12,0),rgba(9,9,12,.94) 45%);pointer-events:none;display:flex;flex-direction:column;gap:6px}
 .idlebar .ib-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.idlebar .ib-clock{font-size:20px;font-weight:900;color:var(--gold2);font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.idlebar .ib-clock{font-size:36px;font-weight:900;color:var(--gold2);font-variant-numeric:tabular-nums;letter-spacing:.5px}
 .idlebar .ib-lbl{font-size:11px;font-weight:700;color:#c9ccd4}
 .idlebar .ib-lbl b{color:var(--gold)}
 .idlebar .ib-agents{display:flex;gap:6px;flex-wrap:wrap}
@@ -579,7 +579,7 @@ function renderFocus(){
   if(url&&fr.getAttribute("data-src")!==url){fr.setAttribute("data-src",url);fr.src=url;}
   setTimeout(placeCursor,1200);
 }
-function lastEventAt(){var ev=(DATA&&DATA.events)||[];var t=0;ev.forEach(function(e){var d=Date.parse(e.t);if(d>t)t=d;});return t;}
+function lastEventAt(){var ev=(DATA&&DATA.events)||[];var t=LASTROW||0;ev.forEach(function(e){var d=Date.parse(e.t);if(d>t)t=d;});return t;}
 function ago(ms){
   if(!ms)return "آخر حدث: غير متوفر";
   var m=Math.max(0,Math.round((Date.now()-ms)/60000));
@@ -645,12 +645,17 @@ function agoShort(ms){
   var h=Math.floor(m/60);if(h<24)return "منذ "+ar(h)+" ساعة";
   return "منذ "+ar(Math.floor(h/24))+" يوم";
 }
+function agoSecs(ms){
+  if(!ms)return "غير متوفر";
+  var s=Math.max(0,Math.round((Date.now()-ms)/1000));
+  return "منذ "+ar(s)+" ثانية";
+}
 function runningTasks(){return TK().filter(function(t){return kind(t.status)==="run";});}
 function renderIdle(){
   var bar=$("idlebar");if(bar)bar.style.display="";
   var last=lastEventAt();
   var cap=$("cap");
-  if(cap)cap.textContent=last?("مفيش نشاط دلوقتي — آخر نشاط "+agoShort(last)):"مفيش نشاط دلوقتي — مفيش حدث مسجّل";
+  if(cap)cap.textContent=last?("مفيش نشاط دلوقتي — آخر نشاط "+agoSecs(last)):"مفيش نشاط دلوقتي — مفيش حدث مسجّل";
   var run=runningTasks(),box=$("idleAgents");
   if(box)box.innerHTML=run.length?run.slice(0,3).map(function(t){
     return '<span class="ag"><i></i>'+esc(t.title)+' <b>'+(t.updated_at?agoShort(Date.parse(t.updated_at)):"غير متوفر")+'</b></span>';
@@ -665,8 +670,8 @@ function tickIdle(){
     c.textContent=ar(g("hour")%24+":"+g("minute")+":"+g("second"));
   }
   var a=$("idleAge"),last=lastEventAt();
-  if(a)a.textContent=last?agoShort(last):"غير متوفر";
-  if(modeOf(ACT)==="idle"){var c2=$("cap");if(c2)c2.textContent=last?("مفيش نشاط دلوقتي — آخر نشاط "+agoShort(last)):"مفيش نشاط دلوقتي — مفيش حدث مسجّل";}
+  if(a)a.textContent=last?agoSecs(last):"غير متوفر";
+  if(modeOf(ACT)==="idle"){var c2=$("cap");if(c2)c2.textContent=last?("مفيش نشاط دلوقتي — آخر نشاط "+agoSecs(last)):"مفيش نشاط دلوقتي — مفيش حدث مسجّل";}
   var run=runningTasks(),box=$("idleAgents");
   if(box&&run.length){
     var bs=box.querySelectorAll(".ag b");
@@ -766,6 +771,34 @@ function renderActivity(a){
   }
   renderIdle();
 }
+var Q=[],QID=0,PLAY=null,PLAYT=null,ACC=[],CWS=0,LASTROW=0;
+function liveAct(){var a=(DATA&&DATA.payload&&DATA.payload.activity)||null;return (a&&a.status==="open")?a:null;}
+function pushAct(rows){
+  if(!rows||!rows.length)return;
+  rows.slice().sort(function(a,b){return a.id-b.id;}).forEach(function(r){
+    if(r.id<=QID)return;QID=r.id;
+    var t=Date.parse(r.created_at)||Date.now();if(t>LASTROW)LASTROW=t;
+    Q.push(r);
+  });
+  if(!PLAY)playNext();
+}
+function playNext(){
+  if(PLAYT){clearTimeout(PLAYT);PLAYT=null;}
+  if(!Q.length){PLAY=null;renderActivity(liveAct());return;}
+  var r=Q.shift(),k=r.mode||"log";
+  if(k==="log")k=(r.line||r.caption)?"code-write":"idle";
+  if(k!=="code-write"){ACC=[];CWS=0;}
+  if(k==="code-write"){
+    if(!CWS)CWS=Date.parse(r.created_at)||Date.now();
+    var ln=r.line||r.caption||"";if(ln)ACC.push({t:new Date(CWS+ACC.length*50).toISOString(),line:ln});
+  }
+  PLAY={kind:k,target:(k==="image-gen"?(r.image_url||""):(k==="code-write"?(r.file||"instinct.html"):(r.selector||""))),
+        caption:r.caption||"",agent:r.agent_name||"",status:"open",
+        started_at:new Date(CWS||Date.parse(r.created_at)||Date.now()).toISOString(),
+        steps:ACC.slice(),updated_at:r.created_at};
+  renderActivity(PLAY);
+  PLAYT=setTimeout(playNext,2600);
+}
 function pollAll(){
   if(document.hidden)return;
   var sb=actSB();if(!sb)return;
@@ -791,7 +824,10 @@ function pollAll(){
     var lv=$("lv");if(lv){lv.className="lv";}
     var lt=$("lvtxt");if(lt)lt.textContent="التحديثات متزامنة";
     renderTop();renderCur();renderTasks();renderLog();renderFocus();renderExtra();
-    renderActivity(d.activity||null);
+    if(!PLAY)renderActivity(liveAct());
+  }).catch(function(){});
+  sb.from("live_activity").select("*").order("id",{asc:false}).limit(8).then(function(r){
+    if(r&&r.data)pushAct(r.data);
   }).catch(function(){});
 }
 
