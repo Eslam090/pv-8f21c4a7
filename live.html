@@ -486,7 +486,7 @@ function renderCur(){
   var tk=TK().filter(function(t){return cls(t.status)==="run"&&!isStale(t)});
   var stl=TK().filter(function(t){return isStale(t)});
   if(!tk.length){
-    var msg='<div class="empty">مفيش مهمة شغالة مسجّلة. آخر تحديث للبيانات: '+(t12(DATA.tasks.tasks_updated)||"غير متوفر")+' (فاضل '+(genAge()!=null?ar(genAge())+" دقيقة":"غير متوفر")+').</div>';
+    var msg='<div class="empty">مفيش مهمة شغالة مسجّلة. آخر تحديث للبيانات: '+(t12(DATA.tasks.tasks_updated)||"غير متوفر")+' (منذ '+(genAge()!=null?ar(genAge())+" دقيقة":"غير متوفر")+').</div>';
     if(stl.length) msg+='<div class="empty" style="margin-top:8px">'+ar(stl.length)+' مهمة عدّى وقتها ولسه مكتوب عليها شغال في الملف — متعلّمة «التوقيت عدّى» في قائمة المهام.</div>';
     $("cur").innerHTML=msg;return;
   }
