@@ -14,6 +14,10 @@
     var s=window.EX900_SLUG(src);
     return (s&&window.EX900T&&window.EX900T[s])||'';
   };
+  window.EX900_START=function(src){
+    var s=window.EX900_SLUG(src);
+    return (s&&window.EX900S&&window.EX900S[s])||'';
+  };
   window.EX900_FILL=function(){
     var l=document.querySelectorAll('img[data-ex900]');
     for(var i=0;i<l.length;i++){
