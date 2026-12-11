@@ -193,6 +193,29 @@
   .g-card--glow{box-shadow:0 14px 38px rgba(0,0,0,.6),0 0 0 1px rgba(212,175,55,.12) inset,0 0 26px rgba(212,175,55,.10)}
   .g-nav{left:0;right:0;margin:0 auto;max-width:430px}
   .cstrip{left:0;right:0;margin:0 auto;max-width:406px;width:auto}
+  /* ===== v12 doctor spec ===== */
+  :root{--bg:#0b0b0d;--card:#141418;--gold:#e0b44a;--gold-2:#f6d78a;--line:rgba(224,180,74,.32);--text:#f4f1ea;--muted:#b7b3aa;--nav-h:74px;--safe-b:env(safe-area-inset-bottom,0px)}
+  html,body{background:var(--bg);color:var(--text)}
+  .stage{position:relative;min-height:calc(100dvh - var(--nav-h) - var(--safe-b));overflow:visible}
+  .floor{position:absolute;z-index:1;left:50%;right:auto;bottom:36px;width:78%;height:54px;transform:translateX(-50%);
+    border-radius:50%;pointer-events:none;border:0;
+    background:radial-gradient(ellipse at center,rgba(224,180,74,.18),transparent 68%);
+    box-shadow:0 0 0 1.5px rgba(224,180,74,.55),0 0 28px rgba(224,180,74,.28)}
+  .floor::after{content:"";position:absolute;inset:10px 8%;border-radius:50%;box-shadow:0 0 0 1px rgba(224,180,74,.28)}
+  .character{position:absolute;z-index:6;inset-inline-end:-4%;bottom:18px;height:min(74dvh,620px);width:auto;max-width:none;
+    pointer-events:none;user-select:none;
+    filter:drop-shadow(0 22px 18px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(224,180,74,.22))}
+  .character img{height:100%;width:auto;display:block;object-fit:contain;object-position:bottom center}
+  .hero-card{background:linear-gradient(180deg,#1b1b20,var(--card));border:1px solid var(--line);border-radius:26px;
+    padding:16px 16px 14px;box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04)}
+  .side-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px 8px;text-align:center;
+    box-shadow:0 12px 28px rgba(0,0,0,.35)}
+  .btn-gold{display:block;width:100%;margin-top:12px;border:0;border-radius:14px;padding:12px 16px;
+    background:linear-gradient(180deg,#f0cc6a,#c9962e);color:#1a1408;font-weight:800;font-size:16px;cursor:pointer}
+  .tabbar{position:fixed;z-index:20;inset-inline:0;left:0;right:0;bottom:0;height:calc(var(--nav-h) + var(--safe-b));
+    padding-bottom:var(--safe-b);display:grid;grid-template-columns:repeat(5,1fr);background:#101013;
+    border-top:1px solid rgba(224,180,74,.2);max-width:430px;margin:0 auto}
+  .heroimg{position:static;right:auto;bottom:auto;height:100%;width:auto;filter:none;z-index:auto}
 </style>
 </head>
 <body>
@@ -295,8 +318,20 @@
  var AN=function(n){return String(n)};
  function put(id,v){var e=$(id);if(e)e.innerHTML=v}
  if(window.GOLD_CHAR_HERO||window.GOLD_CHAR)$('#hero').src=window.GOLD_CHAR_HERO||window.GOLD_CHAR;
- var _fr=$('.wrap');
- if(_fr){var _fl=$('.floor'),_hr=$('#hero');if(_fl)_fr.appendChild(_fl);if(_hr)_fr.appendChild(_hr)}
+ var _w=$('.wrap');
+ if(_w){
+  var _st=document.createElement('div');_st.className='stage';
+  while(_w.firstChild){_st.appendChild(_w.firstChild)}
+  _w.appendChild(_st);
+  var _ch=document.createElement('div');_ch.className='character';
+  var _hr=$('#hero');if(_hr)_ch.appendChild(_hr);
+  _st.appendChild(_ch);
+  var _fl=$('.floor');if(_fl)_st.appendChild(_fl);
+  var _k=$('.kcard');if(_k)_k.classList.add('hero-card');
+  var _n=$('.ncard');if(_n)_n.classList.add('side-card');
+  var _b=$('#startW');if(_b)_b.classList.add('btn-gold');
+  var _nv=document.querySelector('.g-nav');if(_nv)_nv.classList.add('tabbar');
+ }
 
  var water=0, waterTarget=null;
 
