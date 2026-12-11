@@ -484,7 +484,7 @@ function renderTests(){
     ['<b>'+ar(errs)+'</b><span>أخطاء كونسول</span>',errs?"bad":"ok"],
     ['<b>'+(avg==null?"غير متوفر":ar(avg)+" ms")+'</b><span>متوسط التحميل</span>',""],
     ['<b>'+ar(T.viewports?T.viewports.length:0)+'</b><span>مقاسات مفحوصة</span>',""],
-    ['<b>'+(T.console_total==null?"غير متوفر":ar(T.console_total))+'</b><span>إجمالي رسائل الكونسول</span>',""]
+    ['<b>'+(T.console_total==null?"غير متوفر":ar(T.console_total))+'</b><span>إجمالي أخطاء الكونسول</span>',""]
   ].map(function(x){return '<div class="k '+x[1]+'">'+x[0]+'</div>'}).join("");
   $("tests").innerHTML=p.map(function(x){
     var c=x.gated?"gated":(x.ok?"ok":"bad");
