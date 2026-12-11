@@ -25,13 +25,13 @@
     stroke-linecap:round;stroke-linejoin:round}
   .tiles a:active{background:var(--g-surface-3)}
 
-  .spacer{height:150px}
+  .spacer{height:140px}
 
   .rowB{display:flex;direction:ltr;gap:6px;align-items:flex-start}
   .rowB>*{direction:rtl}
 
   /* water */
-  .wcard{width:70px;flex:0 0 auto;margin-top:0;padding:10px 6px;display:flex;flex-direction:column;
+  .wcard{width:76px;flex:0 0 auto;margin-top:0;padding:10px 7px;display:flex;flex-direction:column;
     align-items:center;gap:5px;text-align:center;z-index:2}
   .wico{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
     background:rgba(59,130,246,.18);border:1px solid rgba(59,130,246,.36)}
@@ -41,30 +41,33 @@
   .wtgt{font-size:8px;font-weight:800;color:var(--g-muted);margin-top:-2px}
   .waterbar{width:100%;height:5px;border-radius:99px;background:#232428;overflow:hidden}
   .waterbar i{display:block;height:100%;background:var(--g-grad);width:0}
-  .water{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:100%;margin-top:2px}
-  .water button{min-height:30px;border-radius:8px;border:1px solid var(--g-line);
+  .water{display:grid;grid-template-columns:1fr;gap:5px;width:100%;margin-top:2px}
+  .water button{min-height:44px;border-radius:10px;border:1px solid var(--g-line);
     background:rgba(212,175,55,.08);color:var(--g-gold-pale);font-family:inherit;
-    font-size:7.5px;font-weight:900;cursor:pointer;padding:0;overflow:hidden;letter-spacing:-.2px}
+    font-size:10.5px;font-weight:900;cursor:pointer;padding:0}
   .water button:active{background:rgba(212,175,55,.18)}
 
   /* tall main card */
-  .kcard{width:150px;flex:0 0 auto;padding:12px;z-index:2;margin-top:60px}
+  .kcard{width:152px;flex:0 0 auto;padding:11px;z-index:2;margin-top:34px;padding-top:26px}
   .ksec{padding:6px 0;border-top:1px solid rgba(212,175,55,.12)}
   .ksec:first-child{padding-top:0;border-top:0}
   .ksec .g-h3{font-size:12.5px;color:var(--g-gold-bright);display:block;margin-bottom:4px}
   .ksec .g-mut{font-size:9px}
-  .chart{position:relative;height:68px;margin-top:5px}
+  .cwrap{display:flex;gap:3px;direction:ltr;margin-top:5px}
+  .yax{display:flex;flex-direction:column;justify-content:space-between;width:20px;padding:1px 0}
+  .yax span{font-size:7.5px;font-weight:800;color:var(--g-muted);text-align:right;line-height:1}
+  .chart{position:relative;flex:1;min-width:0;height:46px}
   .chart svg{width:100%;height:100%;display:block;overflow:visible}
   .ax{display:flex;justify-content:space-between;margin-top:3px}
   .ax span{font-size:8px;font-weight:800;color:var(--g-muted)}
-  .bars{display:flex;align-items:flex-end;justify-content:space-around;gap:4px;height:60px;margin-top:6px}
+  .bars{display:flex;align-items:flex-end;justify-content:space-around;gap:4px;height:42px;margin-top:5px}
   .bars .b{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;min-width:0}
   .bars .b i{display:block;width:100%;max-width:22px;border-radius:4px 4px 2px 2px;
     background:linear-gradient(180deg,#E8CB6A,#B08F26);box-shadow:0 0 10px rgba(212,175,55,.25)}
   .bars .b u{text-decoration:none;font-size:7.5px;font-weight:800;color:var(--g-muted);
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
   .bars .b s{text-decoration:none;font-size:8px;font-weight:900;color:var(--g-text-2)}
-  .ring3{position:relative;width:58px;height:58px;display:grid;place-items:center;margin:4px auto 0}
+  .ring3{position:relative;width:46px;height:46px;display:grid;place-items:center;margin:4px auto 0}
   .ring3 svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
   .ring3 circle{fill:none;stroke-width:5}
   .ring3 .bg{stroke:#26262E}
@@ -89,23 +92,23 @@
     transition:stroke-dashoffset .4s}
   .ring b{font-size:8.5px;font-weight:900;color:var(--g-text)}
 
-  /* coach strip */
-  .rowC{display:flex;direction:ltr;margin-top:8px;position:relative;z-index:2}
+  /* coach */
+  .rowC{display:block;margin-top:8px;position:relative;z-index:2}
   .rowC>*{direction:rtl}
-  .ccard{width:72%;padding:10px 12px;display:flex;align-items:center;gap:8px}
-  .ccard .g-h3{font-size:11.5px;flex:0 0 auto}
-  .note{font-size:9.5px;font-weight:800;color:var(--g-text-2);line-height:1.5;
+  .ccard{width:auto;padding:10px 11px}
+  .ccard .g-h3{font-size:12.5px;display:block;margin-bottom:6px}
+  .note{font-size:10px;font-weight:800;color:var(--g-text-2);line-height:1.55;max-width:100%;word-break:break-word;
     overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   .de{width:24px;height:24px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
     border:1px solid var(--g-gold);color:var(--g-gold-bright);font-size:7.5px;font-weight:900;
     letter-spacing:.4px;margin-inline-start:auto}
 
-  .floor{position:fixed;right:-24px;bottom:58px;width:280px;height:80px;z-index:0;pointer-events:none;
+  .floor{position:fixed;right:-24px;bottom:100px;width:280px;height:80px;z-index:0;pointer-events:none;
     transform:perspective(240px) rotateX(74deg);border-radius:50%;
     border:1px solid rgba(212,175,55,.28);
     box-shadow:0 0 0 10px rgba(212,175,55,.045),0 0 0 22px rgba(212,175,55,.03),
       inset 0 0 60px rgba(212,175,55,.12)}
-  .heroimg{position:fixed;right:0;bottom:84px;height:520px;width:auto;z-index:3;
+  .heroimg{position:fixed;right:0;bottom:84px;height:600px;width:auto;z-index:3;
     pointer-events:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.65))}
 </style>
 </head>
@@ -150,7 +153,7 @@
       <div class="ksec">
         <b class="g-h3">تقدم الوزن</b>
         <div class="g-mut" id="wSub">غير مسجل</div>
-        <div class="chart"><svg id="chart" viewBox="0 0 300 96" preserveAspectRatio="none"></svg></div>
+        <div class="cwrap"><div class="yax" id="yax"><span></span><span></span><span></span></div><div class="chart"><svg id="chart" viewBox="0 0 300 96" preserveAspectRatio="none"></svg></div></div>
         <div class="ax"><span id="axL">—</span><span id="axR">—</span></div>
       </div>
       <div class="ksec">
@@ -232,6 +235,9 @@
    +'<path d="'+d+'" fill="none" stroke="#E0B050" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl)"/>'
    +'<circle cx="'+lx.toFixed(1)+'" cy="'+ly.toFixed(1)+'" r="4.6" fill="#F2D68E" stroke="#0B0B0D" stroke-width="1.6"/>';
   put('#axL',pts[0].d.slice(5).replace('-','/'));put('#axR',last.d.slice(5).replace('-','/'));
+  var ya=$('#yax');
+  if(ya){var rr=function(v){return Math.round(v*10)/10};
+   ya.children[0].textContent=rr(mx);ya.children[1].textContent=rr((mx+mn)/2);ya.children[2].textContent=rr(mn);}
  }
 
  function renderWater(){
@@ -253,7 +259,7 @@
   if(!rows.length){el.innerHTML='<div class="g-mut" style="align-self:center">لا توجد قياسات مسجلة</div>';return}
   var mx=Math.max.apply(null,rows.map(function(r){return r.v}));
   el.innerHTML=rows.map(function(r){
-   var h=Math.max(10,Math.round(r.v/mx*42));
+   var h=Math.max(9,Math.round(r.v/mx*28));
    return '<div class="b"><s>'+AN(r.v)+'</s><i style="height:'+h+'px"></i><u>'+r.k+'</u></div>';
   }).join('');
  }
