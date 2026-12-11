@@ -123,3 +123,46 @@ html body .mn .tb .srch input{background:#fff!important;border:1px solid #EEF1F6
 .ds4-ph img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#EEF1F6;display:block}
 .ds4-ph figcaption{font-size:8.6px;font-weight:800;color:#6B7280;text-align:center}
 .ds4-m.wide{grid-column:1/-1}
+
+/* diet */
+.ds4-sum{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:center}
+.ds4-ring{position:relative;width:104px;height:104px;display:grid;place-items:center}
+.ds4-ring svg{position:absolute;inset:0;width:100%;height:100%}
+.ds4-rin{position:relative;display:grid;justify-items:center;gap:1px;text-align:center}
+.ds4-rin svg{position:static;width:15px;height:15px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ds4-rin b{font-size:17px;font-weight:900;color:#171923;line-height:1;letter-spacing:-.5px}
+.ds4-rin em{font-size:8px;font-weight:800;font-style:normal;color:#6B7280}
+.ds4-rin i{font-size:7.6px;font-weight:800;font-style:normal;color:#9AA3AF}
+.ds4-pill{position:absolute;inset-inline-start:-2px;bottom:6px;font-size:9px;font-weight:900;color:#B4441A;background:#FFE8DD;border-radius:999px;padding:3px 8px}
+.ds4-meals{display:grid;gap:7px}
+.ds4-meal{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center;background:#F9FAFC;border:1px solid #EEF1F6;border-radius:14px;padding:7px}
+.ds4-meal .dm-pic{width:44px;height:44px;border-radius:11px;overflow:hidden;background:#fff;display:block}
+.ds4-meal .dm-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.ds4-meal .dm-tx{display:grid;gap:2px;min-width:0}
+.ds4-meal .dm-tx b{font-size:11.5px;font-weight:900;color:#171923;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds4-meal .dm-tx i{font-size:8.8px;font-weight:800;font-style:normal;color:#6B7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds4-meal .dm-tx u{font-size:8.4px;font-weight:900;color:#9AA3AF;text-decoration:none;display:inline-flex;align-items:center;gap:3px}
+.ds4-meal .dm-tx u svg{width:10px;height:10px;fill:none;stroke:#9AA3AF;stroke-width:2.4;stroke-linecap:round}
+.ds4-st{border:0;font-family:inherit;cursor:pointer;min-height:34px}
+.ds4-st[disabled]{cursor:default;opacity:.75}
+.ds4-wv{display:grid;gap:7px;margin-bottom:8px}
+.ds4-wv b{font-size:15px;font-weight:900;color:#171923;display:flex;align-items:baseline;gap:4px}
+.ds4-wv b i{font-size:9.5px;font-weight:800;font-style:normal;color:#6B7280}
+.ds4-wb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ds4-wb .ds4-mini{min-height:44px;font-size:10.5px}
+.ds4-wb .ds4-mini[disabled]{opacity:.55;cursor:default}
+.ds4-dot{width:8px;height:8px;border-radius:50%;flex:none}
+@media(min-width:768px){
+ .ds4-sum{grid-template-columns:130px minmax(0,1fr);gap:14px}
+ .ds4-ring{width:130px;height:130px}
+ .ds4-rin b{font-size:21px}
+ .ds4-meal .dm-tx b{font-size:14px}
+ .ds4-meal .dm-tx i{font-size:10.5px}
+ .ds4-meal{grid-template-columns:56px minmax(0,1fr) auto;padding:9px}
+ .ds4-meal .dm-pic{width:56px;height:56px}
+}
+
+/* checkin measurement fields grid */
+.ds4-mgf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:768px){.ds4-mgf{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ds4-grp{display:grid;gap:9px}
