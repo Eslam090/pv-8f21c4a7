@@ -86,6 +86,16 @@
       } else wrap.appendChild(sec);
 
       var art = sec.querySelector('.pchar-art');
+      var el = art.querySelector('img');
+      if (!(window.POSES && window.POSES[cfg.k])) {
+        var sc = document.createElement('script');
+        sc.src = 'pose-' + cfg.k + '.js?v=1';
+        sc.onload = function () {
+          var v = window.POSES && window.POSES[cfg.k];
+          if (v && el) el.src = v;
+        };
+        document.head.appendChild(sc);
+      }
       function bump() {
         art.classList.remove('tap');
         void art.offsetWidth;
