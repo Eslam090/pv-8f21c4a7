@@ -895,6 +895,8 @@ window.__ERR=[];window.addEventListener("error",function(ev){try{window.__ERR.pu
 function liveAct(){var a=(DATA&&DATA.payload&&DATA.payload.activity)||null;return (a&&a.status==="open")?a:null;}
 function pushAct(rows){
   if(!rows||!rows.length)return;
+  RP.rows=rows.slice().sort(function(a,b){return b.id-a.id;});
+  try{rpRender();}catch(e){}
   rows.slice().sort(function(a,b){return a.id-b.id;}).forEach(function(r){
     if(r.id<=QID)return;QID=r.id;
     var t=Date.parse(r.created_at)||Date.now();if(t>LASTROW)LASTROW=t;
@@ -1161,7 +1163,77 @@ function bsStart(){
   bsLoad();bsCount();bsRender();bsTick();
   BS.timer=setInterval(bsNext,4500);BS.clk=setInterval(bsTick,1000);
 }
-tick();setInterval(tick,1000);tickIdle();setInterval(tickIdle,1000);syncPanels();bsStart();fitFrame();setInterval(function(){if(DATA&&DATA.events&&TK().some(function(t){return kind(t.status)==="run"}))renderCur();},30000);
+/* ---- البانل اليمين: نفس صفوف النشاط والكوميتات الحقيقية ---- */
+var RP={rows:[]};
+function rpMode(m){return m==="code-write"?"كتابة كود":m==="browser-edit"?"تعديل في المتصفح":m==="image-gen"?"توليد صورة":"سجل";}
+function rpStatus(){
+  var r=RP.rows[0],c=(BS.d.commits||[])[0],ref=r?Date.parse(r.created_at):(c?Date.parse(c.date):0);
+  if(!ref)return {live:false,txt:"مفيش بيانات"};
+  var age=(Date.now()-ref)/1000;
+  return {live:age<60,txt:age<60?"شغال":"ساكن",age:age};
+}
+function rpRender(){
+  try{
+  var st=rpStatus(),sv=$("sysVal"),ss=$("sysState");
+  if(sv)sv.textContent=st.txt;
+  if(ss)ss.className="st "+(st.live?"ok":"warn");
+
+  var box=$("curBox"),r=RP.rows[0],c=(BS.d.commits||[])[0];
+  if(box){
+    if(r){
+      var where=r.file?(" · "+r.file+(r.line?":"+r.line:"")):"";
+      box.innerHTML='<div class="curt">'+esc(r.caption||rpMode(r.mode))+'</div>'+
+        '<div class="curd">'+esc(r.agent_name||"وكيل")+' · '+esc(rpMode(r.mode))+esc(where)+'</div>'+
+        '<div class="gbtn'+(st.live?"":" off")+'">'+(st.live?"جاري العمل الآن":"آخر نشاط مسجّل")+'</div>'+
+        '<div class="meta"><span>'+esc(rpMode(r.mode))+'</span><span>'+esc(bsAgo(r.created_at))+'</span></div>';
+    }else if(c){
+      box.innerHTML='<div class="curt">'+esc(c.msg)+'</div>'+
+        '<div class="curd">آخر كوميت على الريبو · '+esc(c.sha)+'</div>'+
+        '<div class="gbtn off">مفيش صف نشاط مسجّل — دي آخر خطوة حقيقية</div>'+
+        '<div class="meta"><span>كوميت</span><span>'+esc(bsAgo(c.date))+'</span></div>';
+    }else{
+      box.innerHTML='<div class="empty">بيقرا الجدول والريبو… أول صف أو كوميت هيظهر هنا.</div>';
+    }
+  }
+
+  var list=$("tlist"),cnt=$("tcount"),hour=Date.now()-3600000;
+  var rows=RP.rows.filter(function(x){return (Date.parse(x.created_at)||0)>=hour;}).slice(0,6);
+  var items=rows.map(function(x){
+    var age=(Date.now()-(Date.parse(x.created_at)||0))/1000;
+    return {t:String(x.caption||rpMode(x.mode)),s:(x.agent_name||"وكيل")+" · "+rpMode(x.mode),live:age<60,ago:bsAgo(x.created_at)};
+  });
+  if(items.length<4&&BS.d.commits){
+    BS.d.commits.slice(0,4-items.length).forEach(function(cm){
+      items.push({t:cm.msg,s:"كوميت "+cm.sha,live:false,ago:bsAgo(cm.date)});
+    });
+  }
+  if(cnt)cnt.textContent=ar(items.length);
+  if(list)list.innerHTML=items.length?items.map(function(x){
+    return '<div class="tr"><div class="n">'+esc(x.t)+'<small>'+esc(x.s)+' · '+esc(x.ago)+'</small></div>'+
+      (x.live?'<span class="bdg run">شغالة</span>':'<span class="bdg done">خلصت</span>')+
+      (x.live?'<span class="mk2 run"></span>':'<span class="mk2 done"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>')+'</div>';
+  }).join(""):'<div class="empty">مفيش صفوف في آخر ساعة ولا كوميتات لسه.</div>';
+
+  var lg=$("log"),pk=$("logPeek"),ev=[];
+  RP.rows.slice(0,10).forEach(function(x){ev.push({t:Date.parse(x.created_at)||0,txt:String(x.caption||rpMode(x.mode)),who:(x.agent_name||"وكيل"),site:true});});
+  (BS.d.commits||[]).slice(0,6).forEach(function(cm){ev.push({t:Date.parse(cm.date)||0,txt:cm.msg,who:"كوميت "+cm.sha,site:false});});
+  ev.sort(function(a,b){return b.t-a.t;});
+  ev=ev.slice(0,10);
+  if(pk)pk.innerHTML=ev.length?('<i></i>'+(tsClock(new Date(ev[0].t).toISOString())||"")+' · '+esc(ev[0].txt.slice(0,40))):'';
+  if(lg)lg.innerHTML=ev.length?ev.map(function(e){
+    return '<div class="r'+(e.site?' now':'')+'"><span class="t ltn">'+(tsClock(new Date(e.t).toISOString())||"—")+'</span><span class="d"></span><span class="x">'+esc(e.txt)+'<span class="who'+(e.site?' site':'')+'">'+esc(e.who)+'</span></span></div>';
+  }).join(""):'<div class="empty">مفيش أحداث لسه.</div>';
+  }catch(e){var cc=$("cap");if(cc&&String(cc.textContent).indexOf("خطأ")<0)cc.textContent="خطأ في البانل: "+(e&&e.message?e.message:e);}
+}
+var _rpOn=false;
+function rpInit(){
+  if(_rpOn)return;_rpOn=true;
+  renderCur=function(){rpRender();};
+  renderTasks=function(){rpRender();};
+  renderLog=function(){rpRender();};
+  setInterval(function(){rpRender();},5000);
+}
+tick();setInterval(tick,1000);tickIdle();setInterval(tickIdle,1000);syncPanels();bsStart();fitFrame();rpInit();rpRender();setInterval(function(){if(DATA&&DATA.events&&TK().some(function(t){return kind(t.status)==="run"}))renderCur();},30000);
 pollAll();setInterval(pollAll,1000);
 window.addEventListener("resize",function(){setTimeout(function(){syncPanels();placeCursor();},300);});
 })();
