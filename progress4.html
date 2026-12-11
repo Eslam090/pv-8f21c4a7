@@ -248,4 +248,4 @@ function render(WL,CK,TG,SL7,DL,DW,SL){
  var bm=$('bMore'); if(bm) bm.onclick=function(){location.href='account.html'};
 }
 })();
-</script></body></html>
+</script><script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#bMore");if(b){e.preventDefault();e.stopImmediatePropagation();location.href="more.html";}},true);</script></body></html>
