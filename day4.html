@@ -137,8 +137,9 @@
 .d4-sp{font-size:10px;font-weight:800;color:#9AA3B2;direction:ltr;text-align:center}
 .d4-in input{width:100%;height:38px;border:1px solid #E3E8EF;border-radius:10px;background:#fff;font:inherit;font-size:13px;font-weight:900;color:#171923;text-align:center;padding:0 4px}
 .d4-in input:focus{outline:none;border-color:#FF6B35;box-shadow:0 0 0 3px #FF6B3522}
-.d4-ck{width:34px;height:34px;border-radius:10px;border:1.5px solid #E3E8EF;background:#fff;font-size:15px;font-weight:900;color:#fff;cursor:pointer;display:grid;place-items:center}
+.d4-ck{width:34px;height:34px;border-radius:10px;border:1.5px solid #FF6B3588;background:#FFF6F1;background:#fff;font-size:15px;font-weight:900;color:#fff;cursor:pointer;display:grid;place-items:center}
 .d4-set.on .d4-ck{background:#16A779;border-color:#16A779}
+.d4-hdr{display:grid;grid-template-columns:26px minmax(0,1fr) 74px 62px 34px;gap:6px;align-items:center;font-size:9px;font-weight:900;color:#9AA3B2;padding:6px 0 2px;text-align:center;border-top:1px solid #F2F4F8}
 .d4-rest{position:fixed;inset-inline:0;bottom:0;z-index:90;display:none;align-items:center;gap:8px;padding:10px 12px;background:#171923;color:#fff;border-radius:18px 18px 0 0;box-shadow:0 -6px 20px rgba(16,24,40,.25)}
 .d4-rest.on{display:flex}
 .d4-rest .d4-rt{display:grid;margin-inline-end:auto}
@@ -336,7 +337,7 @@
    '<div class="d4-hd"><div class="d4-im"><img src="'+photo(x.name,x.section)+'" alt=""></div>'+
    '<div class="d4-tx"><b>'+esc(x.name)+'</b><span>'+AR(n)+' مجموعات · '+esc(x.section_label||'')+'</span><em>آخر أداء: '+prevTxt(x.id)+'</em></div>'+
    '<div class="d4-cnt"><b>'+AR(dc)+'/'+AR(n)+'</b></div></div>'+
-   '<div class="d4-body">'+rows.join('')+'</div></div>';
+   '<div class="d4-body"><div class="d4-hdr"><span>المجموعة</span><span>آخر أداء</span><span>كجم</span><span>عدة</span><span></span></div>'+rows.join('')+'</div></div>';
  }
  function progHtml(){
   const tot=ex.reduce((a,x)=>a+((x.sets||[]).length||0),0);
@@ -383,7 +384,7 @@
   const rec={client_id:cid,exercise_id:id,log_date:today,set_no:setNo,weight:wv,reps:rv,done:true};
   const r=await sb.from('set_logs').upsert(rec,{onConflict:'client_id,exercise_id,log_date,set_no'});
   if(r.error){const r2=await sb.from('set_logs').insert(rec);
-   if(r2.error){toast('مش قادر أحفظ — الصلاحية مرفوضة على الحساب ده');return;}}
+   if(r2.error){toast('مش قادر أحفظ — الصلاحية مرفوضة على الحساب ده');startRest();return;}}
   doneSet.add(id+'|'+setNo);
   const i=logs.findIndex(l=>l.exercise_id===id&&l.set_no===setNo);
   if(i>=0) logs[i]=Object.assign({},logs[i],rec); else logs.push(rec);
