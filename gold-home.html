@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="goldui.css?v=1">
 <style>
   body{margin:0;background:#0B0C0D}
-  .wrap{max-width:430px;margin:0 auto;padding:14px 16px 96px;position:relative;z-index:1}
+  .wrap{max-width:430px;margin:0 auto;padding:14px 104px 96px 16px;position:relative;z-index:1}
   .brandbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
   .brand{font-size:20px;font-weight:900;letter-spacing:.4px;line-height:1;
     background:var(--g-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -20,11 +20,11 @@
   .ava{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;
     background:rgba(224,176,80,.09);border:1px solid var(--g-line);color:var(--g-gold-pale);
     font-weight:900;font-size:15px}
-  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
   .stage{position:relative;padding-top:0}
   .heroimg{position:fixed;right:-2px;bottom:80px;height:388px;width:auto;z-index:0;pointer-events:none;
     filter:drop-shadow(0 14px 26px rgba(0,0,0,.55))}
-  .stage>.g-card{position:relative;z-index:2;width:calc(100% - 74px);margin-right:74px}
+  .stage>.g-card{position:relative;z-index:2;width:100%}
   .chart{position:relative;height:104px}
   .chart svg{width:100%;height:100%;display:block;overflow:visible}
   .ax{display:flex;justify-content:space-between;margin-top:6px}
@@ -36,7 +36,7 @@
   .water button:active{background:rgba(224,176,80,.16)}
   .waterbar{height:8px;border-radius:99px;background:#232428;overflow:hidden;margin-top:10px}
   .waterbar i{display:block;height:100%;background:var(--g-grad)}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:9px;position:relative;z-index:2}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative;z-index:2}
   .mini{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .note{font-size:11.5px;font-weight:800;color:var(--g-text-2);line-height:1.65}
   .sec{margin-bottom:10px;position:relative;z-index:2}
