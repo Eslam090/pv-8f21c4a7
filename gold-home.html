@@ -138,10 +138,10 @@ body[data-v="C"] .grid{display:flex;flex-direction:column;gap:10px;position:rela
 body[data-v="C"] .row1{display:grid;grid-template-columns:1fr 68px;gap:9px;align-items:stretch}
 body[data-v="C"] .big{position:relative;padding:11px 11px 10px;border-radius:22px;min-height:620px;box-shadow:0 16px 36px rgba(0,0,0,.55),0 0 26px rgba(224,180,74,.12);overflow:visible}
 body[data-v="C"] .btop{padding-right:0}
-body[data-v="C"] .big .h3{font-size:13.5px}
+body[data-v="C"] .big .h3{font-size:14.5px}
 body[data-v="C"] .big .sub{font-size:9px;line-height:1.6;margin-top:1px}
 body[data-v="C"] .wnum2{display:flex;align-items:baseline;gap:3px;margin:5px 0 2px;direction:rtl;white-space:nowrap;justify-content:flex-start}
-body[data-v="C"] .wnum2 span{font-size:30px;font-weight:900;color:var(--gold2);line-height:1;text-shadow:0 0 18px rgba(224,180,74,.45)}
+body[data-v="C"] .wnum2 span{font-size:32px;font-weight:900;color:var(--gold2);line-height:1;text-shadow:0 0 18px rgba(224,180,74,.45)}
 body[data-v="C"] .wnum2 i{font-style:normal;font-size:11px;font-weight:800;color:var(--muted)}
 body[data-v="C"] .big .wbig{display:none!important}
 body[data-v="C"] .big .cwrap{margin-top:4px}
@@ -175,7 +175,7 @@ body[data-v="C"] .big .mSub,body[data-v="C"] #mSub{margin-top:7px;font-size:8.5p
 body[data-v="C"] .adhsub{margin-top:6px;font-size:10.5px!important;font-weight:900!important;color:var(--gold2)!important;letter-spacing:.2px}
 body[data-v="C"] .adhsub a{color:var(--gold2);font-weight:900;text-decoration:none;border-bottom:1px dashed rgba(224,180,74,.45)}
 body[data-v="C"] .big > *:not(.character){position:relative;z-index:3}
-body[data-v="C"] .big{min-height:876px;padding:9px 11px 8px}
+body[data-v="C"] .big{min-height:886px;padding:9px 11px 8px}
 body[data-v="C"] .toprow{display:flex;align-items:flex-start;gap:9px}
 body[data-v="C"] .toprow .btop{flex:1 1 auto;min-width:0;padding-right:0}
 body[data-v="C"] .toprow .msec{flex:0 0 132px;padding-right:0;margin:0}
@@ -237,7 +237,40 @@ body[data-v="C"] .cstrip{margin-top:10px;border-radius:20px;background:var(--car
 .gbtn--sm{width:auto;padding:7px 14px;font-size:11px;border-radius:10px;background:transparent;color:var(--gold2);border:1px solid rgba(224,180,74,.38);box-shadow:none}
 body[data-v="C"] .big{padding-bottom:14px}
 
-</style></head>
+
+/* ---- dense modules ---- */
+body,button,input,select,textarea{font-family:'IBM Plex Sans Arabic','Cairo',system-ui,-apple-system,'Segoe UI',sans-serif!important}
+b,strong,.wnum2 span,.wrow .v,.mrow b,.mnum b,#aNum,.mval,.mval i{font-variant-numeric:tabular-nums}
+.dense{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.mod{padding:12px;border-radius:18px;background:var(--card);border:1px solid rgba(224,180,74,.18);box-shadow:0 8px 20px rgba(0,0,0,.35);min-width:0}
+.mod.full{grid-column:1/-1}
+.mod h4{font-size:12.5px;font-weight:600;color:var(--gold);margin:0 0 9px;letter-spacing:.2px}
+.mval{font-size:21px;font-weight:700;color:var(--gold2);line-height:1.15;white-space:nowrap}
+.mval i{font-style:normal;font-size:9.5px;color:var(--muted);font-weight:500;margin-inline-start:3px}
+.mlab{font-size:9px;color:var(--muted);font-weight:400;line-height:1.5}
+.mbar{height:6px;border-radius:99px;background:rgba(255,255,255,.07);margin-top:9px;overflow:hidden}
+.mbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#C99A3B,#F2D68E)}
+.mrow2{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.macro{margin-top:8px}
+.macro .mrow2{font-size:9.5px;color:#cfcbc2}
+.macro .mrow2 b{font-size:10.5px;color:var(--gold2);font-weight:700}
+.macro .mbar{height:5px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:9.5px;padding:4px 9px;border-radius:99px;border:1px solid rgba(224,180,74,.28);color:var(--gold2);background:rgba(224,180,74,.06);font-weight:500}
+.qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.qgrid a{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 3px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(224,180,74,.16);font-size:9px;color:#d8d3c9;text-decoration:none;font-weight:500}
+.qgrid a svg{width:18px;height:18px;stroke:var(--gold2);fill:none;stroke-width:1.7}
+.cring{position:relative;width:58px;height:58px;display:grid;place-items:center;flex:0 0 58px}
+.cring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.cring circle{fill:none;stroke-width:5}
+.cring .bg{stroke:#26262E}
+.cring .fg{stroke:var(--gold);stroke-linecap:round;stroke-dasharray:163.4;stroke-dashoffset:163.4}
+.cring b{font-size:13px;font-weight:700;color:var(--gold2)}
+.crow{display:flex;align-items:center;gap:10px}
+</style><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
 <body data-v="C">
 <div class="wrap">
  <header class="hdr">
@@ -306,6 +339,56 @@ body[data-v="C"] .big{padding-bottom:14px}
    </a>
   </div>
 
+  <div class="dense">
+    <div class="mod" id="calMod">
+     <h4>السعرات النهاردة</h4>
+     <div class="crow">
+      <div class="cring"><svg viewBox="0 0 60 60"><circle class="bg" cx="30" cy="30" r="26"/><circle class="fg" id="calRing" cx="30" cy="30" r="26"/></svg><b id="calPct">—</b></div>
+      <div>
+       <div class="mval" id="calVal">—<i>سعرة</i></div>
+       <div class="mlab" id="calSub">مش متسجل</div>
+      </div>
+     </div>
+    </div>
+    <div class="mod" id="macMod">
+     <h4>الماكروز</h4>
+     <div id="macBox"><div class="mlab">مش متسجل</div></div>
+    </div>
+    <div class="mod">
+     <h4>الخطوات</h4>
+     <div class="mval" id="stepsVal">—</div>
+     <div class="mlab" id="stepsSub">مش متسجل</div>
+    </div>
+    <div class="mod">
+     <h4>الستريك</h4>
+     <div class="mval" id="streakVal">—<i>يوم</i></div>
+     <div class="mlab" id="streakSub">مفيش سلسلة مسجلة</div>
+    </div>
+    <div class="mod">
+     <h4>التزام الأسبوع</h4>
+     <div class="mval" id="adhVal">—</div>
+     <div class="mbar"><i id="adhBar" style="width:0%"></i></div>
+     <div class="mlab" id="adhSub">مفيش بيانات مسجلة</div>
+    </div>
+    <div class="mod">
+     <h4>وجبات النهاردة</h4>
+     <div class="mval" id="mealVal">—</div>
+     <div class="mlab" id="mealSub">مفيش وجبات مسجلة</div>
+    </div>
+    <div class="mod full">
+     <h4>إنجازات</h4>
+     <div class="chips" id="badges"><span class="chip">مفيش إنجازات مسجلة</span></div>
+    </div>
+    <div class="mod full">
+     <h4>وصول سريع</h4>
+     <div class="qgrid">
+      <a href="diet.html"><svg viewBox="0 0 24 24"><path d="M4 3v7a3 3 0 0 0 6 0V3"/><path d="M7 10v11"/><path d="M17 3c-2 3-2 6 0 8v10"/></svg><span>التغذية</span></a>
+      <a href="plan4.html"><svg viewBox="0 0 24 24"><path d="M6 6v12M18 6v12M6 12h12"/></svg><span>البرنامج</span></a>
+      <a href="progress4.html"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 6-7"/><path d="M3 21h18"/></svg><span>التقدم</span></a>
+      <a href="checkin.html"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="4" y="4" width="16" height="16" rx="3"/></svg><span>المهام</span></a>
+     </div>
+    </div>
+   </div>
   <div class="card wlog">
    <b class="h3">سجل الوزن</b>
    <div class="wrows" id="wRows"><div class="sub">مفيش قراءات وزن مسجلة</div></div>
@@ -443,6 +526,7 @@ body[data-v="C"] .big{padding-bottom:14px}
    q(sb.from('diet_plans').select('id,kcal,water_l').eq('client_id',CID).order('created_at',{ascending:false}).limit(1)),
    q(sb.from('diet_water').select('ml').eq('client_id',CID).eq('log_date',TODAY).limit(1)),
    q(sb.from('diet_logs').select('meal_id,log_date,done').eq('client_id',CID).eq('log_date',TODAY).limit(300)),
+   q(sb.from('diet_meals').select('id,position,name,items').eq('client_id',CID).limit(200)),
    q(sb.from('coach_notes').select('*').eq('client_id',CID).order('created_at',{ascending:false}).limit(10))
   ]);
   if(R.some(function(r){return r&&r.error})){
@@ -455,13 +539,14 @@ body[data-v="C"] .big{padding-bottom:14px}
     q(sb.from('diet_plans').select('id,kcal,water_l').eq('client_id',CID).order('created_at',{ascending:false}).limit(1)),
     q(sb.from('diet_water').select('ml').eq('client_id',CID).eq('log_date',TODAY).limit(1)),
     q(sb.from('diet_logs').select('meal_id,log_date,done').eq('client_id',CID).eq('log_date',TODAY).limit(300)),
+   q(sb.from('diet_meals').select('id,position,name,items').eq('client_id',CID).limit(200)),
     q(sb.from('coach_notes').select('*').eq('client_id',CID).order('created_at',{ascending:false}).limit(10))
    ]);
   }
   if(R.some(function(r){return r&&r.error})){put('#wSub','تعذر تحميل البيانات — حدّث الصفحة')}
   var p=(R[0]&&R[0].data)||{},WL=(R[1]&&R[1].data)||[],TG=(R[2]&&R[2].data)||[],
       CK=(R[3]&&R[3].data)||[],DP=(R[4]&&R[4].data)||[],DW=(R[5]&&R[5].data)||[],
-      DL=(R[6]&&R[6].data)||[],CN=(R[7]&&R[7].data)||[];
+      DL=(R[6]&&R[6].data)||[],CN=(R[7]&&R[7].data)||[],ML=(R[8]&&R[8].data)||[];
 
   var name=(p.full_name||'').trim();
   put('#nm',name||'—');
@@ -539,6 +624,59 @@ body[data-v="C"] .big{padding-bottom:14px}
     put('#aNum',AN(v2)+'%');ring('#aRing',v2,100,163.4);
     if(_at)_at.innerHTML='<span>'+(adhFromMeals?'التزام اليوم':'التزام آخر متابعة')+'</span>';
   }
+
+  /* dense modules */
+  (function(){
+   var byId=function(i){return document.getElementById(i)};
+   var doneIds=new Set((DL||[]).filter(function(d){return String(d.log_date).slice(0,10)===TODAY&&d.done}).map(function(d){return d.meal_id}));
+   var mm=new Map((ML||[]).map(function(m){return [m.id,m]}));
+   var eaten={kcal:0,p:0,c:0,f:0};
+   doneIds.forEach(function(id){var m=mm.get(id);if(!m)return;(m.items||[]).forEach(function(it){
+     eaten.kcal+=+it.kcal||0;eaten.p+=+it.p||0;eaten.c+=+it.c||0;eaten.f+=+it.f||0;})});
+   var plan=(DP&&DP[0])||{},tKcal=(plan.kcal!=null?+plan.kcal:null);
+   if(tKcal){
+     var pct=Math.max(0,Math.min(100,Math.round(eaten.kcal/tKcal*100)));
+     put('#calVal',AN(Math.round(eaten.kcal))+'<i>من '+AN(tKcal)+' سعرة</i>');
+     put('#calPct',pct+'%');ring('#calRing',pct,100,163.4);
+     put('#calSub',doneIds.size?('من '+AN(doneIds.size)+' وجبة مسجلة النهاردة'):'مفيش وجبات متسجلة النهاردة');
+   }else{put('#calVal','—<i>سعرة</i>');put('#calPct','—');put('#calSub','هدف السعرات مش متسجل')}
+   var macs=[['بروتين','protein_g','p'],['كارب','carbs_g','c'],['دهون','fat_g','f']];
+   if(macs.some(function(m){return plan[m[1]]!=null})){
+     put('#macBox',macs.map(function(m){
+       var t=(plan[m[1]]!=null?+plan[m[1]]:null),v=Math.round(eaten[m[2]]);
+       var w=t?Math.min(100,Math.round(v/t*100)):0;
+       return '<div class="macro"><div class="mrow2"><span>'+m[0]+'</span><b>'+(t!=null?AN(v)+' / '+AN(t)+' جم':'مش متسجل')+'</b></div><div class="mbar"><i style="width:'+w+'%"></i></div></div>';
+     }).join(''));
+   }else put('#macBox','<div class="mlab">الماكروز مش متسجلة</div>');
+   var st=null,std='';
+   (CK||[]).forEach(function(c){if(st==null&&c.steps!=null){st=+c.steps;std=String(c.week_date||'').slice(0,10)}});
+   if(st!=null){put('#stepsVal',AN(st));put('#stepsSub','آخر متابعة · '+std.slice(8,10)+'/'+std.slice(5,7))}
+   else{put('#stepsVal','—');put('#stepsSub','مش متسجل')}
+   var days=new Set();
+   (CK||[]).forEach(function(c){if(c.week_date)days.add(String(c.week_date).slice(0,10))});
+   (DW||[]).forEach(function(w){if(w.log_date&&+w.ml>0)days.add(String(w.log_date).slice(0,10))});
+   (DL||[]).forEach(function(d){if(d.log_date&&d.done)days.add(String(d.log_date).slice(0,10))});
+   var cur=new Date(T),n=0;
+   if(!days.has(iso(cur)))cur.setDate(cur.getDate()-1);
+   while(days.has(iso(cur))){n++;cur.setDate(cur.getDate()-1)}
+   put('#streakVal',AN(n)+'<i>يوم</i>');
+   put('#streakSub',n?'أيام متابعة متتالية':'مفيش سلسلة مسجلة');
+   if(typeof adh!=='undefined'&&adh!=null){
+     var av=Math.max(0,Math.min(100,Math.round(adh)));
+     put('#adhVal',AN(av)+'%');var _ab=byId('adhBar');if(_ab)_ab.style.width=av+'%';
+     put('#adhSub',adhFromMeals?'من وجبات الأسبوع':'من آخر متابعة');
+   }
+   var totalMeals=(ML||[]).length;
+   put('#mealVal',AN(doneIds.size)+'<i>من '+AN(totalMeals)+'</i>');
+   put('#mealSub',doneIds.size?(AN(Math.round(eaten.kcal))+' سعرة من المسجل'):'مفيش وجبات متسجلة النهاردة');
+   var bg=[];
+   if(pts.length)bg.push('قراءات وزن · '+AN(pts.length));
+   if(days.size)bg.push('أيام مسجلة · '+AN(days.size));
+   if(n>1)bg.push('سلسلة · '+AN(n)+' يوم');
+   var mi=(CK||[]).filter(function(c){return c.weight!=null||c.waist!=null}).length;
+   if(mi)bg.push('قياسات مسجلة · '+AN(mi));
+   put('#badges',bg.length?bg.map(function(x){return '<span class="chip">'+x+'</span>'}).join(''):'<span class="chip">مفيش إنجازات مسجلة</span>');
+  })();
 
   /* water */
   water=DW.length?(+DW[0].ml||0):0;
