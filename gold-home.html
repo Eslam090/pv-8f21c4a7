@@ -8,8 +8,8 @@
 <link rel="stylesheet" href="home-font.css?v=1">
 <link rel="stylesheet" href="goldui.css?v=3">
 <style>
-  body{margin:0;background:#0B0B0D;overflow-x:hidden}
-  .wrap{max-width:430px;margin:0 auto;padding:12px 12px 108px;position:relative}
+  body{margin:0;background:#0a0a0a;overflow-x:hidden}
+  .wrap{max-width:430px;margin:0 auto;padding:12px 12px 108px;position:relative;min-height:100vh;box-sizing:border-box}
 
   .top{display:flex;align-items:center;gap:6px;margin:6px 0 0;white-space:nowrap}
   .top .nm{font-size:13.5px;font-weight:900;color:#F3EFE7;flex:0 1 auto;min-width:0;
@@ -103,7 +103,7 @@
     border:1px solid var(--g-gold);color:var(--g-gold-bright);font-size:7.5px;font-weight:900;
     letter-spacing:.4px;margin-inline-start:auto}
 
-  .floor{position:fixed;right:6px;bottom:132px;width:250px;height:86px;z-index:1;pointer-events:none;
+  .floor{position:absolute;right:6px;bottom:132px;width:250px;height:86px;z-index:1;pointer-events:none;
     transform:perspective(240px) rotateX(76deg);border-radius:50%;
     background:radial-gradient(ellipse at 50% 55%,rgba(212,175,55,.20),rgba(212,175,55,.07) 46%,transparent 72%);
     border:1px solid rgba(212,175,55,.14);
@@ -124,8 +124,8 @@
   .shb .g-btn{width:100%;margin-bottom:8px}
   .shb button.cl{width:100%;height:42px;border-radius:12px;border:1px solid var(--g-line-soft);
     background:var(--g-surface-2);color:var(--g-text);font-family:inherit;font-size:13px;font-weight:800}
-  .heroimg{position:fixed;right:-10px;bottom:150px;height:580px;width:auto;z-index:6;
-    pointer-events:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.65))}
+  .heroimg{position:absolute;right:-14px;bottom:150px;height:60vh;min-height:430px;max-height:640px;width:auto;z-index:10;
+    pointer-events:none;filter:drop-shadow(0 22px 40px rgba(212,175,55,.28)) drop-shadow(0 10px 18px rgba(0,0,0,.7))}
 
   /* v6 — doctor reference geometry (390x844) */
   .nmline{text-align:center;margin:0}
@@ -187,6 +187,12 @@
   .rowB .kcard .bars b{font-size:8px!important;display:block!important;text-align:center!important}
   .rowB .kcard .bars span{font-size:6.5px!important;display:block!important;text-align:center!important;
     white-space:nowrap!important;overflow:visible!important;max-width:none!important}
+  /* v12: depth system */
+  .g-card{background:#1a1a1a;border:1px solid rgba(212,175,55,.28);border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.03) inset}
+  .g-card--glow{box-shadow:0 14px 38px rgba(0,0,0,.6),0 0 0 1px rgba(212,175,55,.12) inset,0 0 26px rgba(212,175,55,.10)}
+  .g-nav{left:0;right:0;margin:0 auto;max-width:430px}
+  .cstrip{left:0;right:0;margin:0 auto;max-width:406px;width:auto}
 </style>
 </head>
 <body>
@@ -289,6 +295,8 @@
  var AN=function(n){return String(n)};
  function put(id,v){var e=$(id);if(e)e.innerHTML=v}
  if(window.GOLD_CHAR_HERO||window.GOLD_CHAR)$('#hero').src=window.GOLD_CHAR_HERO||window.GOLD_CHAR;
+ var _fr=$('.wrap');
+ if(_fr){var _fl=$('.floor'),_hr=$('#hero');if(_fl)_fr.appendChild(_fl);if(_hr)_fr.appendChild(_hr)}
 
  var water=0, waterTarget=null;
 
@@ -358,7 +366,7 @@
  document.getElementById('shx').onclick=function(){document.getElementById('sh').classList.remove('on')};
  document.getElementById('sh').onclick=function(e){if(e.target===this)this.classList.remove('on')};
  var CID=null;
- var q=function(p){return Promise.resolve(p).catch(function(){return {data:null}})};
+ var q=function(p){return Promise.resolve(p).catch(function(e){return {data:null,error:e}})};
 
  (async function(){
   var s=await sb.auth.getSession();
@@ -376,6 +384,20 @@
    q(sb.from('diet_logs').select('meal_id,log_date,done').eq('client_id',CID).eq('log_date',TODAY).limit(300)),
    q(sb.from('coach_notes').select('*').eq('client_id',CID).order('created_at',{ascending:false}).limit(10))
   ]);
+  if(R.some(function(r){return r&&r.error})){
+   await new Promise(function(r){setTimeout(r,900)});
+   R=await Promise.all([
+    q(sb.from('profiles').select('*').eq('id',CID).maybeSingle()),
+    q(sb.from('weight_logs').select('log_date,weight').eq('user_id',CID).order('log_date').limit(365)),
+    q(sb.from('coach_targets').select('target').eq('client_id',CID).eq('metric','weight').limit(1)),
+    q(sb.from('checkins').select('*').eq('user_id',CID).order('week_date',{ascending:false}).limit(60)),
+    q(sb.from('diet_plans').select('id,kcal,water_ml').eq('client_id',CID).order('created_at',{ascending:false}).limit(1)),
+    q(sb.from('diet_water').select('ml').eq('client_id',CID).eq('log_date',TODAY).limit(1)),
+    q(sb.from('diet_logs').select('meal_id,log_date,done').eq('client_id',CID).eq('log_date',TODAY).limit(300)),
+    q(sb.from('coach_notes').select('*').eq('client_id',CID).order('created_at',{ascending:false}).limit(10))
+   ]);
+  }
+  if(R.some(function(r){return r&&r.error})){put('#wSub','تعذر تحميل البيانات — حدّث الصفحة')}
   var p=(R[0]&&R[0].data)||{},WL=(R[1]&&R[1].data)||[],TG=(R[2]&&R[2].data)||[],
       CK=(R[3]&&R[3].data)||[],DP=(R[4]&&R[4].data)||[],DW=(R[5]&&R[5].data)||[],
       DL=(R[6]&&R[6].data)||[],CN=(R[7]&&R[7].data)||[];
