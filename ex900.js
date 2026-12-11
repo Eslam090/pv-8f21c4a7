@@ -26,6 +26,13 @@
       if(u){ l[i].src=u; l[i].removeAttribute('data-ph'); l[i].removeAttribute('data-ex900'); }
     }
   };
+  if(window.MutationObserver){
+    var t=0;
+    new MutationObserver(function(){
+      if(t) return;
+      t=setTimeout(function(){t=0;window.EX900_FILL();},60);
+    }).observe(document.documentElement,{childList:true,subtree:true});
+  }
   if(document.readyState!=='loading') setTimeout(window.EX900_FILL,0);
   else document.addEventListener('DOMContentLoaded',window.EX900_FILL);
 })();
