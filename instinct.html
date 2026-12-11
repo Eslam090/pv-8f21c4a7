@@ -831,7 +831,7 @@ function termCtx(ctx){
       if(i>to)return;
       var hot=(i===ctx.line);
       var d=document.createElement("span");d.className="ln"+(hot?" hot":"");
-      d.innerHTML='<span class="num">'+ar(i)+'</span>'+esc(all[i-1]||"")+(hot?'<span class="caret"></span>':'');
+      d.innerHTML='<span class="num">'+i+'</span>'+esc(all[i-1]||"")+(hot?'<span class="caret"></span>':'');
       body.appendChild(d);body.scrollTop=body.scrollHeight;
       i++;setTimeout(step,40);
     })();
@@ -914,7 +914,8 @@ function playNext(){
     if(!CWS)CWS=Date.parse(r.created_at)||Date.now();
     var lnNo=parseInt(r.line,10);
     if(r.file&&lnNo&&String(r.line).trim()!==""&&!isNaN(lnNo)){CTX={file:String(r.file),line:lnNo};}
-    else{var ln=r.line||r.caption||"";if(ln)ACC.push({t:new Date(CWS+ACC.length*50).toISOString(),line:ln});}
+    else{var ln=String(r.line==null?"":r.line).trim();if(ln.length<4)ln=String(r.caption||"").trim()||ln;
+      if(ln)ACC.push({t:new Date(CWS+ACC.length*50).toISOString(),line:ln});}
   }
   PLAY={kind:k,target:(k==="image-gen"?(r.image_url||""):(k==="code-write"?(r.file||"instinct.html"):(r.selector||""))),
         caption:r.caption||"",agent:r.agent_name||"",status:"open",
