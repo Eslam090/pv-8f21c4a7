@@ -11,22 +11,19 @@
 @font-face{font-family:'Cairo';src:url('fonts/cairo-ar.woff2') format('woff2');font-weight:400 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+0020-007E}
 @font-face{font-family:'Cairo';src:url('fonts/cairo-lt.woff2') format('woff2');font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF}
 :root{
- --navy:#202846;--navy2:#2A3358;--orange:#FF6B35;--bg:#F5F6FA;--card:#fff;--line:#E4E7EF;
- --ink:#1B2233;--mut:#6C7488;--ok:#1E9E5A;--okbg:#E8F6EE;--warn:#C77A00;--warnbg:#FDF3E2;
- --bad:#D3341F;--badbg:#FDECEA;--run:#2A3358;--runbg:#EAECF5;
- --r:16px;--sh:0 1px 2px rgba(32,40,70,.06),0 8px 24px rgba(32,40,70,.05);
+ --navy:#202846;--navy2:#2A3358;--gold:#C9A227;--gold2:#E9C558;--orange:#FF6B35;--bg:#F5F6FA;--card:#fff;
+ --line:#E4E7EF;--ink:#1B2233;--mut:#6C7488;--ok:#1E9E5A;--okbg:#E8F6EE;--warn:#C77A00;--warnbg:#FDF3E2;
+ --bad:#D3341F;--badbg:#FDECEA;--run:#2A3358;--runbg:#EAECF5;--r:16px;--sh:0 1px 2px rgba(32,40,70,.06),0 8px 24px rgba(32,40,70,.05);
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 html{overflow-x:hidden;max-width:100%}
-body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 bdi{unicode-bidi:isolate}
 .ltn{font-variant-numeric:tabular-nums}
-html.locked .app,html.locked .bnav{display:none}
+html.locked .app{display:none}
 html:not(.locked) #lock{display:none}
-
-/* lock */
 #lock{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
 #lock .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px 26px;max-width:400px;text-align:center;box-shadow:var(--sh)}
 #lock .logo{width:52px;height:52px;border-radius:14px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-weight:900;font-size:20px}
@@ -34,204 +31,113 @@ html:not(.locked) #lock{display:none}
 #lock p{color:var(--mut);font-size:14px;margin:0 0 20px}
 #lock a.btn{display:inline-block;background:var(--orange);color:#fff;font-weight:800;padding:12px 26px;border-radius:12px;font-size:15px}
 
-/* shell */
-.app{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
-.side{background:var(--navy);color:#fff;padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;overflow:auto}
-.brand{display:flex;align-items:center;gap:10px;padding:0 8px 18px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:14px}
-.brand .mk{width:38px;height:38px;border-radius:11px;background:var(--orange);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
-.brand .mk svg{width:20px;height:20px;stroke:#fff}
-.brand .tx b{display:block;font-size:15px;letter-spacing:.5px;font-weight:900}
-.brand .tx span{display:block;font-size:11.5px;color:rgba(255,255,255,.55);letter-spacing:.4px}
-.nav{display:flex;flex-direction:column;gap:3px}
-.nav button{appearance:none;border:0;background:transparent;color:rgba(255,255,255,.72);font:inherit;font-size:14px;font-weight:600;text-align:right;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;cursor:pointer;width:100%;transition:.15s}
-.nav button svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.75;flex:0 0 auto}
-.nav button:hover{background:rgba(255,255,255,.07);color:#fff}
-.nav button.on{background:rgba(255,255,255,.12);color:#fff}
-.nav button.on svg{stroke:var(--orange)}
-.side .foot{margin-top:auto;padding:14px 12px 4px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:rgba(255,255,255,.55);line-height:1.9}
-.side .foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3ED47F;margin-inline-end:6px;vertical-align:middle}
-.side .foot .dot.off{background:#FF6B35}
-
-/* main */
-main{min-width:0;padding:0 0 40px}
-.top{position:sticky;top:0;z-index:20;background:rgba(245,246,250,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 26px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.top .hi{font-size:17px;font-weight:800}
-.top .hi small{display:block;font-size:12.5px;font-weight:600;color:var(--mut)}
-.top .sp{flex:1}
-.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;color:var(--mut);white-space:nowrap}
-.chip svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
-.chip.live{color:var(--ok);border-color:#CFEBD9;background:var(--okbg)}
-.chip.live .pulse{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:p 1.6s infinite}
+/* top bar */
+.app{padding:0 0 18px}
+.top{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 20px;box-shadow:0 2px 14px rgba(32,40,70,.18)}
+.lv{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:800;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);padding:5px 12px;border-radius:99px}
+.lv .dot{width:8px;height:8px;border-radius:50%;background:#3ED47F;animation:p 1.6s infinite}
+.lv.off .dot{background:var(--orange)}
 @keyframes p{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
-.iconbtn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--navy)}
-.iconbtn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9}
-.iconbtn:active{transform:scale(.96)}
-.ava{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.cnt{display:flex;align-items:center;gap:14px;min-width:270px}
+.cnt .big{display:flex;align-items:baseline;gap:2px;font-weight:900;line-height:1}
+.cnt .big b{font-size:34px}
+.cnt .big span{font-size:16px;color:var(--gold2)}
+.cnt .wrapbar{flex:1;min-width:120px}
+.cnt .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
+.cnt .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .5s}
+.cnt .lb{font-size:11.5px;color:rgba(255,255,255,.62);font-weight:700;margin-top:4px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14)}
+.pill b{font-size:14px}
+.pill.done b{color:#7BE3A6}.pill.run b{color:var(--gold2)}.pill.wait b{color:#FFB199}
+.sp{flex:1}
+.clock{font-size:12px;color:rgba(255,255,255,.66);font-weight:700;text-align:left}
 
-.wrap{padding:20px 26px 0;max-width:1240px}
-.banner{background:var(--warnbg);border:1px solid #F0DCB4;color:#8A5A00;border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:700;margin-bottom:14px;display:none}
-.banner.on{display:block}
-
-.blk{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh);margin-bottom:16px;min-width:0}
-.blk > h2{font-size:18px;margin:0 0 2px;font-weight:800;display:flex;align-items:center;gap:8px}
-.blk > h2 svg{width:18px;height:18px;stroke:var(--orange);fill:none;stroke-width:1.9}
-.blk .sub{font-size:12.5px;color:var(--mut);font-weight:600;margin:0 0 14px}
-.grid{display:grid;gap:14px}
-.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-
-/* hero */
-.hero{background:var(--navy);color:#fff;border:0}
-.hero .row{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-.hero h1{font-size:26px;margin:0;font-weight:900;letter-spacing:.2px}
-.hero .en{font-size:12px;letter-spacing:1.2px;color:rgba(255,255,255,.55);font-weight:700;text-transform:uppercase;margin-bottom:2px}
-.hero .meta{font-size:12.5px;color:rgba(255,255,255,.62);margin-top:4px}
-.pct{display:flex;align-items:baseline;gap:2px;font-weight:900;line-height:1}
-.pct b{font-size:44px}
-.pct span{font-size:23px;color:var(--orange);margin-inline-start:2px;font-weight:800}
-.bar{height:9px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden;margin-top:10px}
-.bar i{display:block;height:100%;border-radius:99px;background:var(--orange);transition:width .5s}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
-.stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 12px}
-.stat b{display:block;font-size:19px;font-weight:900}
-.stat span{display:block;font-size:11.5px;color:rgba(255,255,255,.6);font-weight:600}
-.hero .note{margin-top:14px;font-size:12px;color:rgba(255,255,255,.55);border-top:1px solid rgba(255,255,255,.1);padding-top:10px}
-
-/* current */
-.cur{border:1px solid var(--line);border-radius:13px;padding:13px 15px;background:#FAFBFD}
-.cur + .cur{margin-top:10px}
-.cur .h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
-.cur .t{font-size:15px;font-weight:800}
-.cur .m{font-size:12.5px;color:var(--mut);font-weight:600;margin-top:3px}
-.cur .bar{background:#E7EAF2;margin-top:9px;height:7px}
-.cur .bar i{background:var(--navy2)}
-.cur .bar.done i{background:var(--ok)}
-
-/* badges */
-.bdg{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;white-space:nowrap}
+/* grid */
+.grid{display:grid;grid-template-columns:360px minmax(0,1fr);gap:14px;padding:14px 20px 0;align-items:start;max-width:1560px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:14px 16px;margin-bottom:14px;min-width:0}
+.card h2{font-size:15px;margin:0 0 10px;font-weight:800;display:flex;align-items:center;gap:7px}
+.card h2 svg{width:16px;height:16px;stroke:var(--gold);fill:none;stroke-width:2}
+aside.col{min-width:0}
+.curt{font-size:15.5px;font-weight:800;margin-bottom:4px;overflow-wrap:anywhere}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);font-weight:700}
+.bdg{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:99px;white-space:nowrap}
 .bdg.done{background:var(--okbg);color:var(--ok)}
 .bdg.run{background:var(--runbg);color:var(--run)}
-.bdg.queue{background:#EFF1F6;color:var(--mut)}
-.bdg.blocked{background:var(--badbg);color:var(--bad)}
 .bdg.wait{background:var(--warnbg);color:var(--warn)}
 .bdg.na{background:#F1F2F6;color:#98A0B3}
+.pbar{height:6px;border-radius:99px;background:#EDEFF5;overflow:hidden;margin-top:9px}
+.pbar i{display:block;height:100%;background:var(--navy2)}
+.tlist{max-height:300px;overflow:auto;margin:0 -4px}
+.t{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;align-items:center;padding:8px 4px;border-bottom:1px solid #F0F2F7}
+.t:last-child{border-bottom:0}
+.t .ti{font-size:13.5px;font-weight:700;min-width:0;overflow-wrap:anywhere}
+.t .ti small{display:block;font-size:11px;color:var(--mut);font-weight:600}
+.log{max-height:280px;overflow:auto}
+.ev{position:relative;padding:0 14px 10px 0;border-right:2px solid var(--line);margin-right:4px}
+.ev:last-child{padding-bottom:0;border-right-color:transparent}
+.ev::before{content:"";position:absolute;right:-5px;top:6px;width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid var(--gold)}
+.ev .tm{font-size:11.5px;color:var(--mut);font-weight:700}
+.ev .tx{font-size:13px}
+.empty{font-size:13px;color:var(--mut);background:#FAFBFD;border:1px dashed var(--line);border-radius:11px;padding:10px 12px;font-weight:600}
 
-/* activity */
-.tl{position:relative;padding-inline-start:20px}
-.tl::before{content:"";position:absolute;inset-inline-start:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
-.ev{position:relative;padding:0 0 14px}
-.ev:last-child{padding-bottom:0}
-.ev::before{content:"";position:absolute;inset-inline-start:-19px;top:7px;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid var(--orange)}
-.ev .tm{font-size:12px;color:var(--mut);font-weight:700}
-.ev .tx{font-size:14px;margin-top:1px}
-.log{max-height:320px;overflow:auto}
-.log table{width:100%;border-collapse:collapse;font-size:13.5px}
-.log td{padding:7px 4px;border-bottom:1px solid #F0F2F7;vertical-align:top}
-.log td.t{color:var(--mut);white-space:nowrap;font-weight:700;font-size:12.5px;width:1%}
+/* live screen */
+.screen{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:12px 14px 14px;min-width:0}
+.screen .sh{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:800;margin-bottom:10px;flex-wrap:wrap}
+.screen .sh .u{font-size:11.5px;color:var(--mut);font-weight:600;direction:ltr;unicode-bidi:isolate;background:#F5F6FA;border:1px solid var(--line);border-radius:8px;padding:2px 8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frameWrap{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#EDEFF5}
+#frame{display:block;width:100%;height:min(64vh,640px);border:0;background:#fff}
+.cur{position:absolute;top:30%;right:50%;width:26px;height:26px;pointer-events:none;transition:top .6s ease,right .6s ease;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:3}
+.cur svg{width:26px;height:26px;fill:var(--gold2);stroke:#7A5E00;stroke-width:1.2}
+.cur::after{content:"";position:absolute;top:-8px;left:-8px;width:40px;height:40px;border-radius:50%;border:2px solid var(--gold2);opacity:.55;animation:ring 2.2s infinite}
+@keyframes ring{0%{transform:scale(.6);opacity:.6}100%{transform:scale(1.5);opacity:0}}
+.cap{position:absolute;bottom:10px;right:10px;left:10px;display:flex;justify-content:center;pointer-events:none}
+.cap span{background:rgba(32,40,70,.92);color:#fff;font-size:12.5px;font-weight:700;padding:7px 14px;border-radius:99px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-/* pages / tests */
-.pg{border:1px solid var(--line);border-radius:13px;padding:12px 14px;background:#fff}
-.pg .n{font-size:14px;font-weight:800;display:flex;align-items:center;gap:7px}
-.pg .n .st{width:8px;height:8px;border-radius:50%;background:#C9CEDC;flex:0 0 auto}
-.pg.ok .n .st{background:var(--ok)}
-.pg.bad .n .st{background:var(--bad)}
-.pg.gated .n .st{background:var(--warn)}
-.pg .kv{font-size:12.5px;color:var(--mut);margin-top:5px;display:flex;justify-content:space-between;gap:8px}
+/* bottom */
+.bottom{margin:14px 20px 0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;font-weight:700;max-width:1560px;margin-inline:auto}
+.bottom .k{color:var(--mut)}
+.bottom .v{font-weight:800}
+.bottom .ok{color:var(--ok)}
+.bottom .bad{color:var(--bad)}
+
+details.more{margin:14px auto 0;max-width:1560px;padding:0 20px}
+details.more > summary{cursor:pointer;font-size:13px;font-weight:800;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;list-style:none}
+details.more > summary::-webkit-details-marker{display:none}
+details.more[open] > summary{margin-bottom:12px}
+.extra{padding:0}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh);margin-bottom:14px;min-width:0}
+.blk h2{font-size:16px;margin:0 0 2px;font-weight:800}
+.blk .sub{font-size:12.5px;color:var(--mut);font-weight:600;margin:0 0 12px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pg{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff}
+.pg .n{font-size:13.5px;font-weight:800;display:flex;align-items:center;gap:7px}
+.pg .n .st{width:8px;height:8px;border-radius:50%;background:#C9CEDC}
+.pg.ok .n .st{background:var(--ok)}.pg.bad .n .st{background:var(--bad)}.pg.gated .n .st{background:var(--warn)}
+.pg .kv{font-size:12px;color:var(--mut);margin-top:4px;display:flex;justify-content:space-between;gap:8px}
 .pg .kv b{color:var(--ink);font-weight:700}
-.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.kpi .k{border:1px solid var(--line);border-radius:13px;padding:12px 14px;background:#FAFBFD}
-.kpi .k b{display:block;font-size:22px;font-weight:900;line-height:1.2}
-.kpi .k span{font-size:12px;color:var(--mut);font-weight:700}
-.kpi .k.bad b{color:var(--bad)}
-.kpi .k.ok b{color:var(--ok)}
-.err{border:1px solid #F3D3CE;background:var(--badbg);border-radius:11px;padding:10px 12px;font-size:13px;margin-top:9px}
-.err .p{font-weight:800;font-size:12.5px;color:var(--bad)}
-.err .m{font-family:ui-monospace,Menlo,monospace;font-size:12px;direction:ltr;text-align:left;margin-top:3px;word-break:break-word;color:#7A2A1D}
-.empty{font-size:13.5px;color:var(--mut);background:#FAFBFD;border:1px dashed var(--line);border-radius:11px;padding:12px 14px;font-weight:600}
+.err{border:1px solid #F3D3CE;background:var(--badbg);border-radius:11px;padding:9px 12px;font-size:12.5px;margin-top:8px}
+.err .p{font-weight:800;font-size:12px;color:var(--bad)}
+.err .m{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;direction:ltr;text-align:left;margin-top:3px;word-break:break-word;color:#7A2A1D}
+.prev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.shot .im{background:#EDEFF5;display:flex;align-items:center;justify-content:center;padding:8px;flex:1;min-height:180px}
+.shot img{display:block;max-width:100%;max-height:300px;width:auto;height:auto;border-radius:6px}
+.shot .cp{padding:8px 11px;border-top:1px solid var(--line)}
+.shot .cp b{font-size:12.5px;display:block}
+.shot .cp span{font-size:11px;color:var(--mut);font-weight:600}
+.foot-note{font-size:11.5px;color:var(--mut);font-weight:600;margin:0 0 16px}
 
-/* preview */
-.prev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.shot{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
-.shot .im{background:#EDEFF5;display:flex;align-items:center;justify-content:center;padding:8px;flex:1;min-height:200px}
-.shot img{display:block;max-width:100%;max-height:320px;width:auto;height:auto;border-radius:6px}
-.shot .cap{padding:9px 12px;border-top:1px solid var(--line)}
-.shot .cap b{font-size:13px;font-weight:800;display:block}
-.shot .cap span{font-size:11.5px;color:var(--mut);font-weight:600}
-
-/* tasks */
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.filters button{appearance:none;font:inherit;font-size:12.5px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--mut);padding:6px 13px;border-radius:99px;cursor:pointer}
-.filters button.on{background:var(--navy);border-color:var(--navy);color:#fff}
-.tlist{display:flex;flex-direction:column}
-.tr{display:grid;grid-template-columns:minmax(0,1fr) 96px 78px;gap:12px;align-items:center;padding:11px 2px;border-bottom:1px solid #F0F2F7}
-.tr:last-child{border-bottom:0}
-.tr .ti{font-size:14px;font-weight:700;min-width:0;overflow-wrap:anywhere}
-.tr .ti small{display:block;font-size:11.5px;color:var(--mut);font-weight:600;margin-top:2px}
-.tr .ow{font-size:11.5px;color:var(--mut);font-weight:700;text-align:center}
-.tr .pr{text-align:left;font-size:12.5px;font-weight:800;color:var(--navy)}
-.tr .pb{grid-column:1/-1;height:5px;border-radius:99px;background:#EDEFF5;overflow:hidden;margin-top:-4px}
-.tr .pb i{display:block;height:100%;background:var(--navy2)}
-.tr .pb.done i{background:var(--ok)}
-.foot-note{font-size:12px;color:var(--mut);font-weight:600;margin-top:14px;border-top:1px solid #F0F2F7;padding-top:10px}
-
-/* bottom nav (mobile) */
-.bnav{display:none}
-
-/* focus mode */
-body[data-focus="activity"] .blk[data-sec]:not([data-sec="activity"]),
-body[data-focus="tasks"] .blk[data-sec]:not([data-sec="tasks"]),
-body[data-focus="progress"] .blk[data-sec]:not([data-sec="progress"]),
-body[data-focus="testing"] .blk[data-sec]:not([data-sec="testing"]),
-body[data-focus="errors"] .blk[data-sec]:not([data-sec="errors"]),
-body[data-focus="preview"] .blk[data-sec]:not([data-sec="preview"]){display:none}
-
-
-.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.dl{border:1px solid var(--line);border-radius:13px;padding:14px 16px;background:#FAFBFD}
-.dl .k{font-size:12px;font-weight:800;color:var(--mut)}
-.dl .v{font-size:21px;font-weight:900;margin-top:2px}
-.dl .v small{font-size:12.5px;font-weight:700;color:var(--mut)}
-.dl .t{font-size:12px;color:var(--mut);font-weight:700;margin-top:4px}
-.dl.ok{border-color:#CFEBD9;background:var(--okbg)}
-.dl.ok .v{color:var(--ok)}
-.dl.wa{border-color:#F0DCB4;background:var(--warnbg)}
-.dl.wa .v{color:var(--warn)}
-.dl.na{background:#F7F8FB}
-.dl.na .v{color:#98A0B3;font-size:16px}
-.src{font-size:11.5px;color:var(--mut);font-weight:700;margin-top:10px;border-top:1px solid #F0F2F7;padding-top:8px}
-
-/* responsive */
 @media(max-width:1080px){
- .app{grid-template-columns:1fr}
- .side{display:none}
- main{padding-bottom:86px}
- .top{padding:12px 16px;gap:10px}
- .top .hi{font-size:15px}
- .wrap{padding:14px 16px 0}
- .blk{padding:15px 16px;border-radius:14px}
- .hero h1{font-size:21px}
- .pct b{font-size:34px}
- .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
- .g2,.g4,.kpi,.prev,.g3{grid-template-columns:1fr}
- .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
- .bnav{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:7px 4px 9px;justify-content:space-around}
- .bnav button{appearance:none;border:0;background:transparent;font:inherit;color:var(--mut);font-size:10.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 6px;border-radius:10px;cursor:pointer;flex:1;min-width:0}
- .bnav button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8}
- .bnav button.on{color:var(--orange)}
- .tr{grid-template-columns:minmax(0,1fr) 70px}
- .tr .ow{display:none}
- .shot img{max-height:260px}
- #projchip{display:none}
- #livetime{display:none}
- .chip{font-size:12px;padding:5px 10px}
- .top{gap:8px}
- .ava{display:none}
- .stat:nth-child(7),.stat:nth-child(8){display:none}
- .iconbtn{width:32px;height:32px}
-}
-@media(max-width:420px){
- .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
- .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid{grid-template-columns:1fr;padding:12px 12px 0}
+ .top{gap:10px;padding:10px 12px}
+ .cnt{min-width:0;flex:1}
+ .cnt .big b{font-size:28px}
+ .clock{display:none}
+ #frame{height:52vh}
+ .bottom{margin:12px 12px 0}
+ details.more{padding:0 12px}
+ .g4,.prev{grid-template-columns:1fr}
+ .card,.screen,.blk{border-radius:14px}
 }
 </style>
 </head>
@@ -242,142 +148,93 @@ body[data-focus="preview"] .blk[data-sec]:not([data-sec="preview"]){display:none
     <div class="logo">in</div>
     <h1>الصفحة دي للكوتش بس</h1>
     <p>سجّل دخولك بحساب الكوتش عشان تشوف المتابعة المباشرة.</p>
-    <a class="btn" href="coach.html">تسجيل الدخول</a>
+    <a class="btn" href="login.html">تسجيل الدخول</a>
   </div>
 </div>
 
 <div class="app">
-  <aside class="side">
-    <div class="brand">
-      <div class="mk"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
-      <div class="tx"><b>INSTINCT</b><span>Live Control Center</span></div>
+  <header class="top">
+    <span class="lv" id="lv"><span class="dot"></span><span id="lvtxt">لايف</span></span>
+    <div class="cnt">
+      <div class="big"><b id="pct" class="ltn">—</b><span>٪</span></div>
+      <div class="wrapbar">
+        <div class="bar"><i id="cbar" style="width:0"></i></div>
+        <div class="lb">نسبة الإنجاز من كل المهام</div>
+      </div>
     </div>
-    <nav class="nav" id="nav">
-      <button data-go="overview" class="on"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>نظرة عامة</button>
-      <button data-go="activity"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>النشاط المباشر</button>
-      <button data-go="tasks"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>مهام المشروع</button>
-      <button data-go="progress"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 4-6"/></svg>تقدم التطوير</button>
-      <button data-go="testing"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.5L5.5 18A2 2 0 0 0 7.3 21h9.4a2 2 0 0 0 1.8-3L14 9.5V3"/><path d="M7.5 15h9"/></svg>مركز الاختبار</button>
-      <button data-go="errors"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>مراقبة الأخطاء</button>
-      <button data-go="preview"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>المعاينة والصور</button>
-    </nav>
-    <div class="foot">
-      <div><span class="dot" id="sdot"></span><span id="sconn">متصل بالجدول المحمي</span></div>
-      <div>آخر مزامنة: <span id="ssync" class="ltn">—</span></div>
-    </div>
-  </aside>
+    <span class="pill done">تم <b id="cDone" class="ltn">—</b></span>
+    <span class="pill run">جاري <b id="cRun" class="ltn">—</b></span>
+    <span class="pill wait">في الانتظار <b id="cWait" class="ltn">—</b></span>
+    <div class="sp"></div>
+    <div class="clock" id="clock">—</div>
+  </header>
 
-  <main>
-    <div class="top">
-      <div class="hi">أهلاً دكتور إسلام<small id="today" class="ltn">—</small></div>
-      <div class="sp"></div>
-      <span class="chip" id="projchip">حالة المشروع: <b id="projstate">—</b></span>
-      <span class="chip live"><span class="pulse"></span><span id="livelbl">لايف</span><span id="livetime" class="ltn"></span></span>
-      <button class="iconbtn" id="refresh" title="تحديث"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></button>
-      <div class="ava">إ</div>
-    </div>
-
-    <div class="wrap">
-      <div class="banner" id="banner"></div>
-
-      <!-- HERO -->
-      <section class="blk hero" data-sec="overview">
-        <div class="row">
-          <div style="flex:1;min-width:220px">
-            <div class="en">Online Coaching Platform</div>
-            <h1>منصة التدريب الأونلاين</h1>
-            <div class="meta" id="heroMeta">—</div>
-          </div>
-          <div style="min-width:190px">
-            <div class="pct"><b id="ovPct" class="ltn">—</b><span style="font-size:14px">مهمة مسجّلة</span></div>
-            <div style="font-size:12px;color:rgba(255,255,255,.6);font-weight:700" id="ovPctNote">—</div>
-          </div>
-        </div>
-        <div class="stats" id="heroStats"></div>
-        <div class="note" id="heroNote"></div>
+  <div class="grid">
+    <aside class="col">
+      <section class="card">
+        <h2><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>المهمة الحالية</h2>
+        <div id="curBox"></div>
       </section>
-
-      <!-- DELIVERY -->
-      <section class="blk" data-sec="overview">
-        <h2><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>اتنفذ / اتجرب / اتعتمد</h2>
-        <p class="sub">تلات حالات منفصلة، كل واحدة بمصدرها ووقتها — من غير أي خلط</p>
-        <div class="grid g3" id="delivery"></div>
-        <div class="src" id="deliverySrc"></div>
-      </section>
-
-      <!-- CURRENT -->
-      <section class="blk" data-sec="overview">
-        <h2><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>بعمل ايه دلوقتي</h2>
-        <p class="sub">المهام اللي شغال عليها انستنكت دلوقتي — التقدم والوقت المتوقع من سجل المهام</p>
-        <div id="cur"></div>
-      </section>
-
-      <!-- ACTIVITY -->
-      <section class="blk" data-sec="activity">
-        <h2><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Live Activity Log</h2>
-        <p class="sub">آخر التحديثات المسجّلة — من غير أي تعديل</p>
-        <div class="tl" id="tl"></div>
-      </section>
-
-      <section class="blk" data-sec="activity">
-        <h2><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>سجل التغييرات</h2>
-        <p class="sub">سجل التغييرات من سجل المهام</p>
-        <div class="log" id="log"></div>
-      </section>
-
-      <!-- DEV PROGRESS -->
-      <section class="blk" data-sec="progress">
-        <h2><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 4-6"/></svg>Development Progress</h2>
-        <p class="sub" id="pgSub">حالة كل صفحة من فحص حقيقي على الموقع</p>
-        <div class="grid g4" id="pages"></div>
-      </section>
-
-      <!-- TESTING -->
-      <section class="blk" data-sec="testing">
-        <h2><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.5L5.5 18A2 2 0 0 0 7.3 21h9.4a2 2 0 0 0 1.8-3L14 9.5V3"/><path d="M7.5 15h9"/></svg>Testing Center</h2>
-        <p class="sub" id="testSub">—</p>
-        <div class="kpi" id="kpi"></div>
-        <div class="grid g4" id="tests" style="margin-top:14px"></div>
-      </section>
-
-      <!-- ERRORS -->
-      <section class="blk" data-sec="errors">
-        <h2><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>Error Monitoring</h2>
-        <p class="sub">أخطاء الكونسول والريكوستات الفاشلة اللي ظهرت في الفحص</p>
-        <div id="errs"></div>
-      </section>
-
-      <!-- PREVIEW -->
-      <section class="blk" data-sec="preview">
-        <h2><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>Preview &amp; Screenshots</h2>
-        <p class="sub">سكرين شوتس حقيقية من المتصفح — قبل وبعد</p>
-        <div class="prev">
-          <div class="shot"><div class="im"><img src="live-assets/before-390.png" alt="قبل — موبايل ٣٩٠"></div><div class="cap"><b>قبل · موبايل ٣٩٠</b><span>اتصوّرت ١٢:٤٨ بعد منتصف الليل</span></div></div>
-          <div class="shot"><div class="im"><img src="live-assets/after-390.png" alt="بعد — موبايل ٣٩٠"></div><div class="cap"><b>بعد · موبايل ٣٩٠</b><span>اتصوّرت ١٢:٥٢ بعد منتصف الليل</span></div></div>
-          <div class="shot"><div class="im"><img src="live-assets/after-desktop.png" alt="بعد — ديسكتوب"></div><div class="cap"><b>بعد · ديسكتوب ١٢٨٠</b><span>اتصوّرت ١٢:٥٤ بعد منتصف الليل</span></div></div>
-        </div>
-      </section>
-
-      <!-- TASKS -->
-      <section class="blk" data-sec="tasks">
-        <h2><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Task Management</h2>
-        <p class="sub" id="taskSub">—</p>
-        <div class="filters" id="filters"></div>
+      <section class="card">
+        <h2><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>كل المهام</h2>
         <div class="tlist" id="tlist"></div>
       </section>
+      <section class="card">
+        <h2><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>سجل لايف</h2>
+        <div class="log" id="log"></div>
+      </section>
+    </aside>
 
+    <section class="screen">
+      <div class="sh">
+        <span>شاشة الشغل لايف</span>
+        <span class="u" id="focusUrl">—</span>
+      </div>
+      <div class="frameWrap">
+        <iframe id="frame" src="about:blank" title="شاشة الشغل"></iframe>
+        <div class="cur" id="cur"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10.4 19z"/></svg></div>
+        <div class="cap"><span id="cap">—</span></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="bottom">
+    <span class="k">حالة تضارب الجداول:</span>
+    <span class="v" id="conf">—</span>
+    <span class="k" style="margin-inline-start:auto">آخر تحديث للبيانات: <b id="upd">—</b></span>
+  </div>
+
+  <details class="more">
+    <summary>تفاصيل إضافية — تقدم التطوير · مركز الاختبار · مراقبة الأخطاء · المعاينة</summary>
+    <div class="extra">
+      <section class="blk">
+        <h2>Development Progress</h2>
+        <p class="sub" id="pgSub">—</p>
+        <div class="g4" id="pages"></div>
+      </section>
+      <section class="blk">
+        <h2>Testing Center</h2>
+        <p class="sub" id="testSub">—</p>
+        <div class="g4" id="tests"></div>
+      </section>
+      <section class="blk">
+        <h2>Error Monitoring</h2>
+        <p class="sub">أخطاء الكونسول اللي ظهرت في آخر فحص</p>
+        <div id="errs"></div>
+      </section>
+      <section class="blk">
+        <h2>Preview &amp; Screenshots</h2>
+        <p class="sub">سكرين شوتس حقيقية من المتصفح</p>
+        <div class="prev">
+          <div class="shot"><div class="im"><img src="live-assets/before-390.png" alt="قبل" ></div><div class="cp"><b>قبل · موبايل ٣٩٠</b><span>١٢:٤٨ بعد منتصف الليل</span></div></div>
+          <div class="shot"><div class="im"><img src="live-assets/after-390.png" alt="بعد"></div><div class="cp"><b>بعد · موبايل ٣٩٠</b><span>١٢:٥٢ بعد منتصف الليل</span></div></div>
+          <div class="shot"><div class="im"><img src="live-assets/after-desktop.png" alt="بعد ديسكتوب"></div><div class="cp"><b>بعد · ديسكتوب</b><span>١٢:٥٤ بعد منتصف الليل</span></div></div>
+        </div>
+      </section>
       <div class="foot-note" id="footNote"></div>
     </div>
-  </main>
+  </details>
 </div>
-
-<nav class="bnav" id="bnav">
-  <button data-go="overview" class="on"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>نظرة</button>
-  <button data-go="activity"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>النشاط</button>
-  <button data-go="tasks"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>المهام</button>
-  <button data-go="testing"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.5L5.5 18A2 2 0 0 0 7.3 21h9.4a2 2 0 0 0 1.8-3L14 9.5V3"/><path d="M7.5 15h9"/></svg>الاختبار</button>
-  <button data-go="preview"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>المعاينة</button>
-</nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js?v=1"></script>
@@ -389,294 +246,182 @@ function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d]});}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]});}
 function $(id){return document.getElementById(id);}
 function per(h){h=((h%24)+24)%24;return h<5?"بعد منتصف الليل":h<12?"صباحًا":h===12?"ظهرًا":h<17?"عصرًا":"مساءً";}
-function t12(hhmm){
-  var m=/^(\d{1,2}):(\d{2})$/.exec(String(hhmm||"").trim());
-  if(!m)return null; var h=+m[1]%24;
-  return "<bdi dir=\"ltr\" class=\"ltn\">"+ar((h%12||12)+":"+m[2])+"</bdi> "+per(h);
-}
-function tsTime(iso){
-  var d=new Date(iso); if(isNaN(d))return null;
+function t12(hhmm){var m=/^(\d{1,2}):(\d{2})$/.exec(String(hhmm||"").trim());if(!m)return null;var h=+m[1]%24;
+  return "<bdi dir=\"ltr\" class=\"ltn\">"+ar((h%12||12)+":"+m[2])+"</bdi> "+per(h);}
+function tsTime(iso){var d=new Date(iso);if(isNaN(d))return null;
   var p=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Africa/Cairo"}).formatToParts(d);
-  var h=+p.find(function(x){return x.type==="hour"}).value%24, mm=p.find(function(x){return x.type==="minute"}).value;
-  return "<bdi dir=\"ltr\" class=\"ltn\">"+ar((h%12||12)+":"+mm)+"</bdi> "+per(h);
-}
-function tsFull(iso){
-  var d=new Date(iso); if(isNaN(d))return "غير متوفر";
+  var h=+p.find(function(x){return x.type==="hour"}).value%24,mm=p.find(function(x){return x.type==="minute"}).value;
+  return "<bdi dir=\"ltr\" class=\"ltn\">"+ar((h%12||12)+":"+mm)+"</bdi> "+per(h);}
+function tsFull(iso){var d=new Date(iso);if(isNaN(d))return "غير متوفر";
   var day=new Intl.DateTimeFormat("ar-EG",{day:"numeric",month:"long",timeZone:"Africa/Cairo"}).format(d);
-  return day+" · "+tsTime(iso);
-}
-function etaEnd(eta,gen){
-  var m=/^(\d{1,2}):(\d{2})$/.exec(String(eta||"").trim()); if(!m||!gen)return null;
-  var off=(String(gen).match(/[+-]\d{2}:\d{2}$/)||["+02:00"])[0], day=String(gen).slice(0,10);
-  var t=Date.parse(day+"T"+("0"+m[1]).slice(-2)+":"+m[2]+":00"+off);
-  return isNaN(t)?null:new Date(t);
-}
-function remain(ms){
-  var s=Math.max(0,Math.floor(ms/1000)),p=function(n){return ("0"+n).slice(-2)};
-  return "<bdi dir=\"ltr\" class=\"ltn\">"+ar(p(Math.floor(s/3600))+":"+p(Math.floor(s%3600/60))+":"+p(s%60))+"</bdi>";
-}
-function cls(st){
+  return day+" · "+tsTime(iso);}
+
+function kind(st){
   st=String(st||"");
-  if(/^خلصت/.test(st))return "done";
-  if(/شغال/.test(st))return "run";
-  if(/الطابور/.test(st))return "queue";
-  if(/متوقف|مستني قرار/.test(st))return "blocked";
-  if(/مستني ردك|مستني/.test(st))return "wait";
-  if(/متأجل|اتقفل/.test(st))return "later";
-  return "na";
+  if(/^(خلصت|اتقفل|تم بنجاح)/.test(st))return "done";
+  if(/^(جاري|شغال)/.test(st)||/شغال عليها/.test(st))return "run";
+  return "wait";
 }
-var DATA=null, filter="all";
+var DATA=null,curId=null;
 function TK(){return (DATA&&DATA.tasks&&DATA.tasks.items)||[];}
 function TS(){return (DATA&&DATA.tested)||null;}
-function SH(){return (DATA&&DATA.shipped&&DATA.shipped.items)||[];}
-function isStale(t){
-  var c=cls(t.status); if(c!=="run"&&c!=="queue")return false;
-  var gen=DATA&&DATA.tasks?DATA.tasks.updated_at:null;
-  var end=etaEnd(t.eta,gen); if(!end)return false;
-  return (Date.now()-end.getTime())>30*60000;
-}
-function genAge(){
-  var g=DATA&&DATA.tasks?Date.parse(DATA.tasks.updated_at):NaN;
-  return isNaN(g)?null:Math.round((Date.now()-g)/60000);
-}
 
-function renderHero(){
-  var tk=TK(), tot=tk.length, done=0,run=0,q=0,blk=0,wait=0,later=0,stale=0;
-  tk.forEach(function(t){var c=cls(t.status);
-    if(c==="done")done++;else if(c==="run"){run++;if(isStale(t))stale++;}else if(c==="queue"){q++;if(isStale(t))stale++;}
-    else if(c==="blocked")blk++;else if(c==="wait")wait++;else later++;});
-  $("ovPct").textContent=ar(tot);
-  $("ovPctNote").innerHTML="آخر تحديث للبيانات: "+(t12(DATA.tasks.tasks_updated)||"غير متوفر");
-  $("heroMeta").innerHTML="المصدر: جدول live_status المحمي · اتولّد "+(tsTime(DATA.tasks.updated_at)||"غير متوفر");
-  var tst=TS(), pages=(tst&&tst.pages)||[];
-  var okN=pages.filter(function(x){return x.ok}).length;
-  var cerr=0; pages.forEach(function(x){if(x.console_errors)cerr+=x.console_errors;});
-  $("heroStats").innerHTML=[
-    ["مهام مكتملة (مسجّلة)",ar(done)],
-    ["شغال عليها",ar(run)],
-    ["في الطابور",ar(q)],
-    ["مستنية قرارك",ar(blk+wait)],
-    ["متأجل / مقفول",ar(later)],
-    ["التوقيت عدّى (محتاجة تحديث)",ar(stale)],
-    ["صفحات لايف",ar(okN)+" من "+ar(pages.length)],
-    ["أخطاء كونسول",ar(cerr)]
-  ].map(function(x){return '<div class="stat"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>'}).join("");
-  $("heroNote").innerHTML="ملاحظة الملف: "+esc(DATA.tasks.note||"غير متوفر");
-  var running=run>0||q>0;
-  $("projstate").textContent=running?"شغال":"متوقف";
-  $("livetime").innerHTML=" · "+(t12(DATA.tasks.tasks_updated)||"غير متوفر");
-}
-function renderDelivery(){
-  var sh=SH(), tst=TS(), ap=(DATA&&DATA.approved&&DATA.approved.items)||[];
-  var lastCommit=null; sh.forEach(function(x){if(x.at&&(!lastCommit||x.at>lastCommit))lastCommit=x.at;});
-  var pages=(tst&&tst.pages)||[];
-  var tested=pages.filter(function(x){return !x.gated}).length;
-  var cerr=0; pages.forEach(function(x){if(x.console_errors)cerr+=x.console_errors;});
-  var html="";
-  html+='<div class="dl ok"><div class="k">اتنفذ</div><div class="v">'+ar(sh.length)+' <small>بند مقفول</small></div><div class="t">آخر تحديث: '+(lastCommit?tsFull(lastCommit):"غير متوفر")+'</div></div>';
-  html+='<div class="dl ok"><div class="k">اتجرب</div><div class="v">'+ar(tested)+' <small>صفحة اتفحصت</small></div><div class="t">آخر فحص: '+(tst?tsFull(tst.generated_at):"غير متوفر")+' · أخطاء: '+ar(cerr)+'</div></div>';
-  html+= ap.length
-    ? '<div class="dl ok"><div class="k">اتعتمد</div><div class="v">'+ar(ap.length)+' <small>بند</small></div><div class="t">آخر اعتماد: '+tsFull(ap[0].at)+'</div></div>'
-    : '<div class="dl na"><div class="k">اتعتمد</div><div class="v">مفيش اعتماد مسجّل</div><div class="t">مفيش سجل اعتماد للدكتور لحد دلوقتي</div></div>';
-  $("delivery").innerHTML=html;
-  $("deliverySrc").innerHTML="اتنفذ: "+(DATA.shipped?esc(DATA.shipped.source||"سجل المهام"):"غير متوفر")+" · اتجرب: فحص آلي بـ Chrome على الموقع اللايف · اتعتمد: محتاج سجل من الدكتور";
+function renderTop(){
+  var tk=TK(),done=0,run=0,wait=0;
+  tk.forEach(function(t){var k=kind(t.status);if(k==="done")done++;else if(k==="run")run++;else wait++;});
+  var tot=tk.length;
+  var pct=tot?Math.round(done/tot*100):0;
+  if((run+wait)>0&&pct>=100)pct=99;
+  $("pct").textContent=ar(pct);
+  $("cbar").style.width=pct+"%";
+  $("cDone").textContent=ar(done);
+  $("cRun").textContent=ar(run);
+  $("cWait").textContent=ar(wait);
+  $("upd").innerHTML=(t12(DATA.tasks.tasks_updated)||"غير متوفر");
 }
 function renderCur(){
-  var gen=DATA.tasks.updated_at;
-  var tk=TK().filter(function(t){return cls(t.status)==="run"&&!isStale(t)});
-  var stl=TK().filter(function(t){return isStale(t)});
-  if(!tk.length){
-    var msg='<div class="empty">مفيش مهمة شغالة مسجّلة. آخر تحديث للبيانات: '+(t12(DATA.tasks.tasks_updated)||"غير متوفر")+' (منذ '+(genAge()!=null?ar(genAge())+" دقيقة":"غير متوفر")+').</div>';
-    if(stl.length) msg+='<div class="empty" style="margin-top:8px">'+ar(stl.length)+' مهمة عدّى وقتها ولسه مكتوب عليها شغال في الملف — متعلّمة «التوقيت عدّى» في قائمة المهام.</div>';
-    $("cur").innerHTML=msg;return;
-  }
-  $("cur").innerHTML=tk.map(function(t){
-    var p=(t.progress==null||t.progress==="")?null:+t.progress;if(!isFinite(p))p=null;
-    var end=etaEnd(t.eta,gen);
-    return '<div class="cur"><div class="h"><div><div class="t">'+esc(t.title)+'</div><div class="m">المالك: '+esc(t.owner||"غير متوفر")+(t.eta?' · الوقت المتوقع: '+(t12(t.eta)||esc(t.eta)):' · الوقت المتوقع: غير متوفر')+'</div></div>'+
-      '<span class="bdg run">شغال عليها</span></div>'+
-      '<div class="bar"><i style="width:'+(p==null?0:Math.min(100,p))+'%"></i></div>'+
-      '<div class="m" style="display:flex;justify-content:space-between;gap:8px"><span>التقدم المسجّل: '+(p==null?"غير متوفر":ar(p)+"٪")+'</span><span class="cd" data-end="'+(end?end.getTime():"")+'">'+(end?(end-Date.now()>0?"باقي "+remain(end-Date.now()):"المدة التقديرية خلصت"):"")+'</span></div></div>';
-  }).join("");
+  var tk=TK().filter(function(t){return kind(t.status)==="run";});
+  var t=tk[0]||null;
+  if(!t){$("curBox").innerHTML='<div class="empty">مفيش مهمة جاري تنفيذها دلوقتي.</div>';curId=null;return;}
+  curId=t.id;
+  var p=(t.progress==null||t.progress==="")?null:+t.progress;
+  $("curBox").innerHTML=
+    '<div class="curt">'+esc(t.title)+'</div>'+
+    '<div class="row"><span class="bdg run">جاري</span><span>المالك: '+esc(t.owner||"غير متوفر")+'</span>'+
+    '<span>آخر تحديث: '+(t.updated_at?tsTime(t.updated_at):"غير متوفر")+'</span></div>'+
+    (t.note?'<div class="row" style="margin-top:6px;color:#4A5265">'+esc(t.note)+'</div>':"")+
+    '<div class="pbar"><i style="width:'+(p==null?0:Math.min(100,p))+'%"></i></div>'+
+    '<div class="row" style="margin-top:6px"><span>نسبتها: '+(p==null?"غير متوفر":ar(p)+"٪")+'</span></div>';
 }
-function renderActivity(){
+function renderTasks(){
+  var tk=TK().slice();
+  var order={run:0,wait:1,done:2};
+  tk.sort(function(a,b){var ka=kind(a.status),kb=kind(b.status);if(order[ka]!==order[kb])return order[ka]-order[kb];
+    return (a.order||0)-(b.order||0);});
+  $("tlist").innerHTML=tk.length?tk.map(function(t){
+    var k=kind(t.status);
+    var b=k==="done"?'<span class="bdg done">تم بنجاح</span>':k==="run"?'<span class="bdg run">جاري</span>':'<span class="bdg wait">في الانتظار</span>';
+    var sub=t.note?esc(t.note):(k==="done"&&t.updated_at?("خلصت "+tsTime(t.updated_at)):"");
+    return '<div class="t"><div class="ti">'+esc(t.title)+(sub?'<small>'+sub+'</small>':'')+'</div>'+b+'</div>';
+  }).join(""):'<div class="empty">مفيش مهام مسجّلة.</div>';
+}
+function renderLog(){
   var ups=(DATA.tasks.recent_updates||[]).slice().reverse();
-  $("tl").innerHTML=ups.length?ups.map(function(u){
+  $("log").innerHTML=ups.length?ups.map(function(u){
     return '<div class="ev"><div class="tm ltn">'+(tsTime(u.ts)||"غير متوفر")+'</div><div class="tx">'+esc(u.text)+'</div></div>';
-  }).join(""):'<div class="empty">مفيش تحديثات مسجّلة.</div>';
-  var h=(DATA.tasks.history||[]).slice().reverse();
-  $("log").innerHTML=h.length?'<table>'+h.map(function(x){
-    return '<tr><td class="t ltn">'+esc(x.time||"")+'</td><td><b>'+esc(x.task||"")+'</b><div style="color:#6C7488;font-size:12.5px">'+esc(x.action||"")+'</div></td></tr>';
-  }).join("")+'</table>':'<div class="empty">مفيش سجل تغييرات.</div>';
+  }).join(""):'<div class="empty">مفيش سجل لسه.</div>';
 }
-function pageCard(x){
-  var c=x.gated?"gated":(x.ok?"ok":"bad");
-  var st=x.gated?"محمي بتسجيل دخول":(x.ok?"شغالة":"فيها مشكلة");
-  return '<div class="pg '+c+'"><div class="n"><span class="st"></span>'+esc(x.name)+'</div>'+
-    '<div class="kv"><span>الحالة</span><b>'+st+'</b></div>'+
-    '<div class="kv"><span>زمن التحميل</span><b>'+(x.load_ms==null?"غير متوفر":ar(x.load_ms)+" ms")+'</b></div>'+
-    '<div class="kv"><span>أخطاء كونسول</span><b>'+(x.console_errors==null?"غير متوفر":ar(x.console_errors))+'</b></div>'+
-    '<div class="kv"><span>آخر تعديل</span><b>'+(x.last_commit?tsFull(x.last_commit):"غير متوفر")+'</b></div></div>';
+function renderConf(){
+  var c=(DATA.conflicts||[]);
+  $("conf").className="v "+(c.length?"bad":"ok");
+  $("conf").textContent=c.length?(ar(c.length)+" تضارب مسجّل"):"مفيش تضارب";
 }
-function renderPages(){
-  var tst=TS(), p=(tst&&tst.pages)||[];
-  $("pgSub").innerHTML=p.length?("فحص حقيقي على الموقع · آخر فحص: "+tsFull(tst.generated_at)):"مفيش ملف فحص لسه";
-  $("pages").innerHTML=p.length?p.map(pageCard).join(""):'<div class="empty">غير متوفر — ملف الفحص مش موجود.</div>';
+function renderFocus(){
+  var f=DATA.focus||{};
+  var url=f.url||"";
+  $("focusUrl").textContent=url||"غير متوفر";
+  var fr=$("frame");
+  if(url&&fr.getAttribute("data-src")!==url){fr.setAttribute("data-src",url);fr.src=url;}
+  placeCursor();
 }
-function renderTests(){
-  var tst=TS();
-  if(!tst){$("testSub").textContent="ملف الفحص مش موجود — الأرقام غير متوفرة";$("kpi").innerHTML="";$("tests").innerHTML='<div class="empty">غير متوفر</div>';return;}
-  var p=tst.pages||[],ok=p.filter(function(x){return x.ok}).length,gated=p.filter(function(x){return x.gated}).length,bad=p.filter(function(x){return !x.ok&&!x.gated}).length;
-  var errs=0,ms=[],i;
-  for(i=0;i<p.length;i++){if(p[i].console_errors)errs+=p[i].console_errors;if(p[i].load_ms!=null&&!p[i].gated)ms.push(p[i].load_ms);}
-  var avg=ms.length?Math.round(ms.reduce(function(a,b){return a+b},0)/ms.length):null;
-  $("testSub").innerHTML="فحص آلي بـ Chrome · موبايل ٣٩٠ + ديسكتوب ١٤٤٠ · آخر فحص: "+tsFull(tst.generated_at);
-  $("kpi").innerHTML=[
-    ['<b>'+ar(p.length)+'</b><span>صفحات مفحوصة</span>',""],
-    ['<b>'+ar(ok)+'</b><span>شغالة تمام</span>',"ok"],
-    ['<b>'+ar(bad)+'</b><span>فيها مشكلة</span>',bad?"bad":""],
-    ['<b>'+ar(gated)+'</b><span>محمية بتسجيل دخول</span>',""],
-    ['<b>'+ar(errs)+'</b><span>أخطاء كونسول</span>',errs?"bad":"ok"],
-    ['<b>'+(avg==null?"غير متوفر":ar(avg)+" ms")+'</b><span>متوسط التحميل</span>',""],
-    ['<b>'+ar(tst.viewports?tst.viewports.length:0)+'</b><span>مقاسات مفحوصة</span>',""],
-    ['<b>'+(tst.console_total==null?"غير متوفر":ar(tst.console_total))+'</b><span>إجمالي أخطاء الكونسول</span>',""]
-  ].map(function(x){return '<div class="k '+x[1]+'">'+x[0]+'</div>'}).join("");
+function curTask(){var id=curId;var tk=TK();for(var i=0;i<tk.length;i++)if(tk[i].id===id)return tk[i];return null;}
+
+function placeCursor(){
+  var fr=$("frame"),cu=$("cur"),cap=$("cap");
+  var t=curTask();
+  var title=t?t.title:"";
+  var target=null,doc=null;
+  try{doc=fr.contentDocument;}catch(e){doc=null;}
+  if(doc&&doc.body){
+    var sels=['[data-live-focus]','.hero h1','h1','header','main .wrap','main','body'];
+    for(var i=0;i<sels.length;i++){var el=doc.querySelector(sels[i]);if(el){target=el;break;}}
+  }
+  if(target){
+    var r=target.getBoundingClientRect();
+    var box=fr.getBoundingClientRect();
+    var x=Math.max(6,Math.min(box.width-30,r.left+r.width/2));
+    var y=Math.max(6,Math.min(box.height-40,r.top+Math.min(r.height/2,120)));
+    cu.style.right=(box.width-x-13)+"px";
+    cu.style.top=(y-13)+"px";
+    var label=(target.getAttribute&&(target.getAttribute("aria-label")||target.getAttribute("data-live-label")))||(target.textContent||"").replace(/\s+/g," ").trim().slice(0,48);
+    cap.textContent=label?("بيشتغل على: "+label):("بيشتغل على: "+title);
+  }else{
+    cu.style.right="48%";cu.style.top="32%";
+    cap.textContent=title?("بيشتغل على: "+title):"بيشتغل على: غير متوفر";
+  }
+}
+function renderExtra(){
+  var tst=TS(),p=(tst&&tst.pages)||[];
+  $("pgSub").innerHTML=p.length?("فحص حقيقي على الموقع · آخر فحص: "+tsFull(tst.generated_at)):"مفيش فحص";
+  $("pages").innerHTML=p.map(function(x){
+    var c=x.gated?"gated":(x.ok?"ok":"bad");
+    return '<div class="pg '+c+'"><div class="n"><span class="st"></span>'+esc(x.name)+'</div>'+
+      '<div class="kv"><span>الحالة</span><b>'+(x.gated?"محمي بتسجيل دخول":(x.ok?"شغالة":"فيها مشكلة"))+'</b></div>'+
+      '<div class="kv"><span>تحميل</span><b>'+(x.load_ms==null?"غير متوفر":ar(x.load_ms)+" ms")+'</b></div>'+
+      '<div class="kv"><span>أخطاء</span><b>'+(x.console_errors==null?"غير متوفر":ar(x.console_errors))+'</b></div></div>';
+  }).join("");
+  $("testSub").innerHTML=tst?("فحص آلي بـ Chrome · آخر فحص: "+tsFull(tst.generated_at)+" · أخطاء: "+ar(tst.console_total||0)):"—";
   $("tests").innerHTML=p.map(function(x){
     var c=x.gated?"gated":(x.ok?"ok":"bad");
     return '<div class="pg '+c+'"><div class="n"><span class="st"></span>'+esc(x.name)+'</div>'+
       '<div class="kv"><span>٣٩٠</span><b>'+esc(x.m390||"غير متوفر")+'</b></div>'+
-      '<div class="kv"><span>١٤٤٠</span><b>'+esc(x.m1440||"غير متوفر")+'</b></div>'+
-      '<div class="kv"><span>أخطاء</span><b>'+(x.console_errors==null?"غير متوفر":ar(x.console_errors))+'</b></div></div>';
+      '<div class="kv"><span>١٤٤٠</span><b>'+esc(x.m1440||"غير متوفر")+'</b></div></div>';
   }).join("");
-}
-function renderErrs(){
-  var tst=TS();
-  if(!tst){$("errs").innerHTML='<div class="empty">غير متوفر — ملف الفحص مش موجود.</div>';return;}
-  var list=(tst.errors||[]);
-  if(!list.length){$("errs").innerHTML='<div class="empty">مفيش أخطاء كونسول ولا ريكوستات فاشلة في آخر فحص ('+ar(tst.pages?tst.pages.length:0)+' صفحة).</div>';return;}
-  $("errs").innerHTML=list.slice(0,40).map(function(e){
+  var errs=(tst&&tst.errors)||[];
+  $("errs").innerHTML=errs.length?errs.slice(0,30).map(function(e){
     return '<div class="err"><div class="p">'+esc(e.page)+' · '+esc(e.viewport||"")+'</div><div class="m">'+esc(e.message)+'</div></div>';
-  }).join("");
+  }).join(""):'<div class="empty">مفيش أخطاء كونسول في آخر فحص.</div>';
+  $("footNote").innerHTML="المصدر: <b>جدول live_status</b> المحمي بجلسة الكوتش (آخر تحديث "+(DATA.tasks.updated_at?tsFull(DATA.tasks.updated_at):"غير متوفر")+"). أي رقم مش مسجّل مكتوب «غير متوفر» ومش متخمّن.";
 }
-function renderTasks(){
-  var tk=TK();
-  var f=[["all","الكل"],["run","شغال عليها"],["queue","في الطابور"],["done","خلصت"],["blocked","محتاج قرار"],["later","متأجل"]];
-  $("filters").innerHTML=f.map(function(x){
-    var n=x[0]==="all"?tk.length:tk.filter(function(t){var c=cls(t.status);return x[0]==="blocked"?(c==="blocked"||c==="wait"):c===x[0]}).length;
-    return '<button data-f="'+x[0]+'"'+(filter===x[0]?' class="on"':'')+'>'+x[1]+' ('+ar(n)+')</button>';
-  }).join("");
-  var rows=tk.filter(function(t){var c=cls(t.status);return filter==="all"||(filter==="blocked"?(c==="blocked"||c==="wait"):c===filter)});
-  $("taskSub").innerHTML="إجمالي "+ar(tk.length)+" مهمة مسجّلة · معروض "+ar(rows.length)+" · آخر تحديث للبيانات: "+(t12(DATA.tasks.tasks_updated)||"غير متوفر")+" ("+(genAge()!=null?"منذ "+ar(genAge())+" دقيقة":"غير متوفر")+")";
-  $("tlist").innerHTML=rows.length?rows.map(function(t){
-    var c=cls(t.status),p=(t.progress==null||t.progress==="")?null:+t.progress,lab=t.status,st=isStale(t);
-    var b= st?'<span class="bdg wait">التوقيت عدّى — محتاج تحديث</span>'
-      : c==="done"?'<span class="bdg done">خلصت</span>'
-      : c==="run"?'<span class="bdg run">شغال</span>'
-      : c==="queue"?'<span class="bdg queue">في الطابور</span>'
-      : c==="blocked"?'<span class="bdg blocked">محتاج قرار</span>'
-      : c==="wait"?'<span class="bdg wait">مستني ردك</span>'
-      :'<span class="bdg na">'+esc(lab)+'</span>';
-    return '<div class="tr"><div class="ti">'+esc(t.title)+'<small>'+(t.progress&&isNaN(+t.progress)?esc(t.progress):(t.eta?"الوقت المتوقع: "+(t12(t.eta)||esc(t.eta)):""))+'</small></div>'+
-      '<div class="ow">'+esc(t.owner||"غير متوفر")+'</div><div class="pr">'+(p==null||!isFinite(p)?"غير متوفر":ar(p)+"٪")+'</div>'+
-      '<div class="pb '+(c==="done"?"done":"")+'"><i style="width:'+(p==null||!isFinite(p)?0:Math.min(100,p))+'%"></i></div></div>';
-  }).join(""):'<div class="empty">مفيش مهام بالفلتر ده.</div>';
-}
-function renderFoot(){
-  var b=(DATA.tasks.build&&DATA.tasks.build.commit)?DATA.tasks.build.commit:"غير متوفر";
-  $("footNote").innerHTML="المصدر: <b>جدول live_status</b> المحمي بجلسة الكوتش (آخر تحديث "+(tsFull(DATA.tasks.updated_at)||"غير متوفر")+") · الفحص: ("+(TS()?tsFull(TS().generated_at):"غير متوفر")+"). أي رقم مش مسجّل مكتوب «غير متوفر» ومش متخمّن. البيلد: <bdi dir=\"ltr\">"+esc(b)+"</bdi>";
-}
-function renderAll(){ if(!DATA)return; renderHero();renderDelivery();renderCur();renderActivity();renderPages();renderTests();renderErrs();renderTasks();renderFoot(); }
+function renderAll(){if(!DATA)return;renderTop();renderCur();renderTasks();renderLog();renderConf();renderFocus();renderExtra();}
 
-function tickClock(){
+function tick(){
   var now=new Date();
   var day=new Intl.DateTimeFormat("ar-EG",{weekday:"long",day:"numeric",month:"long",timeZone:"Africa/Cairo"}).format(now);
   var p=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false,timeZone:"Africa/Cairo"}).formatToParts(now);
   var h=+p.find(function(x){return x.type==="hour"}).value%24,mm=p.find(function(x){return x.type==="minute"}).value,ss=p.find(function(x){return x.type==="second"}).value;
-  $("today").innerHTML=day+" · "+ar((h%12||12)+":"+mm+":"+ss)+" "+per(h);
-  $("ssync").innerHTML=ar((h%12||12)+":"+mm+":"+ss)+" "+per(h);
-  var els=document.querySelectorAll(".cd[data-end]");
-  for(var i=0;i<els.length;i++){var en=+els[i].getAttribute("data-end");if(!en)continue;
-    var left=en-Date.now();
-    els[i].innerHTML=left>0?"باقي "+remain(left):"المدة التقديرية خلصت";}
+  $("clock").textContent=day+" · "+ar((h%12||12)+":"+mm+":"+ss)+" "+per(h);
 }
 
-function setConn(ok,msg){$("sdot").className="dot"+(ok?"":" off");$("sconn").textContent=msg;}
-function objVals(o){
-  if(!o)return [];
-  if(Array.isArray(o))return o;
-  return Object.keys(o).map(function(k){var v=o[k];
-    if(v&&typeof v==="object"){if(!v.id)v.id=k;return v;}
-    return {id:k,title:String(v)};});
-}
 function norm(p){
   if(!p)return null;
-  var tasks=objVals(p.tasks);
-  if(!tasks.length&&p.tasks&&p.tasks.items)tasks=p.tasks.items;
+  function vals(o){if(!o)return [];if(Array.isArray(o))return o;return Object.keys(o).map(function(k){var v=o[k];if(v&&typeof v==="object"){if(!v.id)v.id=k;return v;}return {id:k,title:String(v)};});}
+  var tasks=vals(p.tasks);
   if(!tasks.length)return null;
   var tested=null;
-  if(p.tested){
-    tested={pages:objVals(p.tested),errors:p.tests_errors||[],console_total:(p.tests_console_total==null?null:p.tests_console_total),
-            generated_at:p.tests_generated_at||null,viewports:["390x844","1440x900"],note:p.tests_note||""};
-  }
-  var shipped=null;
-  if(p.shipped){
-    shipped={items:objVals(p.shipped).map(function(x){return {name:x.title||x.name||x.id,at:x.updated_at||x.at||null};}),
-             source:"بنود مقفولة في سجل المهام"};
-  }
-  return {tasks:{items:tasks,updated_at:p.generated_at||null,tasks_updated:p.tasks_updated||null,note:p.note||"",
-                 build:p.build||{},recent_updates:p.recent_updates||[],history:p.history||[],source:"live_status"},
-          tested:tested, shipped:shipped, approved:p.approved||{items:[]}};
+  if(p.tested)tested={pages:vals(p.tested),errors:p.tests_errors||[],console_total:(p.tests_console_total==null?null:p.tests_console_total),generated_at:p.tests_generated_at||null};
+  return {tasks:{items:tasks,updated_at:p.generated_at||null,tasks_updated:p.tasks_updated||null},
+          tested:tested,conflicts:p.conflicts||[],focus:p.focus||null};
 }
-async function fromTable(){
-  if(!window.supabase||!window.SB)return null;
+async function load(){
+  if(!window.supabase||!window.SB){blocked();return;}
   var sb=window.supabase.createClient(SB.url,SB.key);
   var sess=null;
-  try{ sess=(await sb.auth.getSession()).data.session; }catch(e){ sess=null; }
-  if(!sess)return null;
-  var r=await sb.from("live_status").select("payload,updated_at").eq("id","live").maybeSingle();
-  if(r.error)return null;
-  if(!r.data||!r.data.payload)return null;
-  return norm(r.data.payload);
-}
-async function loadAll(){
-  var d=null;
-  try{ d=await fromTable(); }catch(e){ d=null; }
-  if(!d){
-    setConn(false,"مفيش جلسة كوتش — البيانات مقفولة");
-    $("banner").className="banner on";
-    $("banner").textContent="البيانات محمية: لازم تسجيل دخول بحساب الكوتش عشان تظهر. مفيش أي رقم بيتبعت لغير المسجل.";
-    $("ovPct").textContent="—";
-    $("heroStats").innerHTML="";
-    ["cur","tl","log","pages","tests","errs","tlist","delivery"].forEach(function(id){var e=$(id);if(e)e.innerHTML='<div class="empty">البيانات مقفولة — محتاجة جلسة كوتش.</div>';});
-    $("deliverySrc").innerHTML="";
-    return;
-  }
-  DATA=d; setConn(true,"متصل بالجدول المحمي (جلسة الكوتش)");
-  var mins=genAge();
-  if(mins!=null&&mins>=20){
-    $("banner").className="banner on";
-    $("banner").innerHTML="آخر تحديث لبيانات المهام كان من "+ar(mins)+" دقيقة — الساعة "+(t12(DATA.tasks.tasks_updated)||"غير متوفر")+". أي مهمة عدّى وقتها ولسه مكتوب عليها شغال متعلّمة «التوقيت عدّى».";
-  }else{ $("banner").className="banner"; }
+  try{sess=(await sb.auth.getSession()).data.session;}catch(e){sess=null;}
+  if(!sess){blocked();return;}
+  var r=await sb.from("live_status").select("payload").eq("id","live").maybeSingle();
+  if(r.error||!r.data||!r.data.payload){blocked();return;}
+  var d=norm(r.data.payload);
+  if(!d){blocked();return;}
+  DATA=d;
+  $("lv").className="lv";
+  $("lvtxt").textContent="لايف";
   renderAll();
 }
-
-function go(sec){
-  document.body.setAttribute("data-focus",sec);
-  var all=document.querySelectorAll("[data-go]");
-  for(var i=0;i<all.length;i++){all[i].classList.toggle("on",all[i].getAttribute("data-go")===sec);}
-  window.scrollTo({top:0,behavior:"smooth"});
+function blocked(){
+  $("lv").className="lv off";
+  $("lvtxt").textContent="مفيش جلسة كوتش";
+  $("pct").textContent="—";
+  ["curBox","tlist","log"].forEach(function(id){var e=$(id);if(e)e.innerHTML='<div class="empty">البيانات مقفولة — محتاجة جلسة كوتش.</div>';});
+  $("conf").textContent="غير متوفر";
 }
+
+tick();setInterval(tick,1000);
+load();setInterval(load,10000);
 document.addEventListener("click",function(e){
-  var b=e.target.closest?e.target.closest("[data-go]"):null;
-  if(b){go(b.getAttribute("data-go"));return;}
-  var f=e.target.closest?e.target.closest("[data-f]"):null;
-  if(f){filter=f.getAttribute("data-f");renderTasks();}
+  var d=e.target.closest?e.target.closest("details.more > summary"):null;
+  if(d){setTimeout(placeCursor,50);}
 });
-$("refresh").addEventListener("click",function(){loadAll();});
-document.body.setAttribute("data-focus","overview");
-tickClock(); setInterval(tickClock,1000);
-loadAll();
-setInterval(loadAll,15000);
 })();
 </script>
 <script>
@@ -686,7 +431,7 @@ setInterval(loadAll,15000);
     var sb=supabase.createClient(SB.url,SB.key);
     (async function(){
       try{
-        var s=(await sb.auth.getSession()).data.session; if(!s)return;
+        var s=(await sb.auth.getSession()).data.session;if(!s)return;
         var p=await sb.from("profiles").select("role").eq("id",s.user.id).maybeSingle();
         if(!p.data||p.data.role!=="coach")return;
         document.documentElement.classList.remove("locked");
