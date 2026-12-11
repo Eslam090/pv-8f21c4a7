@@ -155,6 +155,10 @@
  .dy-sum .dy-sr{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid #F2F4F8;font-size:12px;font-weight:800;color:#5A6573}
  .dy-sum .dy-sr span{color:#171923;font-weight:900;direction:ltr}
 }
+.d4-coach{display:flex;align-items:center;gap:8px;background:#FFF6F1;border:1px solid #FFD9C7;color:#B4441A;border-radius:12px;padding:10px 12px;font-size:11.5px;font-weight:900;margin:10px 0}
+.d4-coach svg{width:16px;height:16px;flex:none;stroke:#FF6B35}
+.d4-ck.off{opacity:.5;border-color:#E3E8EF;color:#B6BEC9;background:#F7F8FA;cursor:not-allowed}
+.dy-cta.off{opacity:.45;pointer-events:none}
 </style><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180.png"><link rel="manifest" href="manifest-trainee.json"><meta name="theme-color" content="#FF6B35"><style>#app.pln2{grid-column:1/-1;justify-self:stretch;width:100%;margin:0}
 .pln2{display:grid;gap:12px;max-width:1080px;margin:0 auto;font-family:inherit;padding-bottom:104px}
 .pl-hero{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(120deg,#FFF4EE 40%,#FFE3D3);border:1px solid #FFD9C4;padding:10px;display:grid;grid-template-columns:1fr 104px;align-items:center;gap:8px;min-height:132px;text-align:start}
@@ -277,7 +281,7 @@
 <div id="who" class="hide"></div>
 <div class="w"><div id="need" class="bx hide">لازم تسجّل دخول الأول. <a href="login.html"><b>دخول</b></a></div>
 <div id="app" class="hide pln2">
-  <div class="dy-top" id="dyStats"></div>
+  <div class="dy-top" id="dyStats"></div><div id="d4Coach"></div>
   <div class="pl-card">
     <div class="pl-hd"><h2><svg viewBox="0 0 24 24"><rect x="3" y="9" width="2.5" height="6" rx="1"/><rect x="5.5" y="6.5" width="3" height="11" rx="1"/><rect x="15.5" y="6.5" width="3" height="11" rx="1"/><rect x="18.5" y="9" width="2.5" height="6" rx="1"/><path d="M8.5 12h7"/></svg> <span id="dyName">يوم التمرين</span></h2><span class="pl-pill" id="dyPill">اليوم</span></div>
     <div class="pl-daterow"><div class="pl-date" id="dyDate"></div></div>
@@ -308,7 +312,7 @@
   return P[fb]||'';
  }
  async function q(p){try{return (await p).data||[]}catch(e){return []}}
- let plan=null,ex=[],logs=[],hist=[],doneSet=new Set(),prev={};
+ let plan=null,ex=[],logs=[],hist=[],doneSet=new Set(),prev={},isCoach=false;
  function statCards(){
   const tot=ex.reduce((a,x)=>a+((x.sets||[]).length||0),0);
   const done=ex.filter(x=>isDone(x)).length;
@@ -343,7 +347,7 @@
     '<span class="d4-sp">'+(ps?((ps.weight!=null?AR(ps.weight):'—')+'×'+(ps.reps!=null?AR(ps.reps):'—')):'أول مرة')+'</span>'+
     '<label class="d4-in"><input type="number" inputmode="decimal" step="0.5" min="0" placeholder="كجم" value="'+(lg&&lg.weight!=null?esc(lg.weight):'')+'"></label>'+
     '<label class="d4-in"><input type="number" inputmode="numeric" step="1" min="0" placeholder="عدة" value="'+(lg&&lg.reps!=null?esc(lg.reps):'')+'"></label>'+
-    '<button class="d4-ck'+(d?' on':'')+'" data-ex="'+x.id+'" data-set="'+k+'" aria-label="تأكيد المجموعة"><svg viewBox="0 0 24 24" width="16" height="16" style="width:16px;height:16px;min-width:16px;display:block" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button></div>');
+    '<button class="d4-ck'+(d?' on':'')+(isCoach?' off':'')+'" data-ex="'+x.id+'" data-set="'+k+'" aria-label="تأكيد المجموعة"'+(isCoach?' disabled':'')+'><svg viewBox="0 0 24 24" width="16" height="16" style="width:16px;height:16px;min-width:16px;display:block" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button></div>');
   }
   return '<div class="d4-ex'+(ok?' ok':'')+'" data-id="'+x.id+'">'+
    '<div class="d4-hd"><div class="d4-im"><img src="'+photo(x.name,x.section)+'" alt=""></div>'+
@@ -361,6 +365,9 @@
   document.getElementById('dyStats').innerHTML=statCards();
   document.getElementById('dyList').innerHTML=ex.length?ex.map(exCard).join(''):'<div class="pl-day"><h3>لا توجد بيانات</h3><span class="st">—</span></div>';
   document.getElementById('dyProg').innerHTML=progHtml();
+  var cEl=document.getElementById('d4Coach');
+  if(cEl){ cEl.innerHTML=isCoach?'<div class="d4-coach"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg> أنت بتشوف كمدرب — التسجيل متاح للمتدرب فقط</div>':''; }
+  var cta=document.getElementById('dyDone'); if(cta) cta.classList.toggle('off',isCoach);
   var sEl=document.getElementById('dySum');
   if(sEl){
    var tot2=ex.reduce(function(a,x){return a+((x.sets||[]).length||0)},0);
@@ -399,6 +406,7 @@
  }
  async function saveSet(id,setNo){
   const x=ex.find(e=>e.id===id); if(!x) return;
+  if(isCoach){toast('أنت بتشوف كمدرب — التسجيل متاح للمتدرب فقط');return;}
   const row=document.querySelector('.d4-set[data-ex="'+id+'"][data-set="'+setNo+'"]');
   if(!row) return;
   const ins=row.querySelectorAll('input');
@@ -417,6 +425,7 @@
  }
  function toast(t){const m=document.getElementById('msg'); if(!m) return; m.textContent=t; m.classList.add('on'); setTimeout(()=>m.classList.remove('on'),2600);}
  document.getElementById('dyDone').addEventListener('click',async()=>{
+  if(isCoach){toast('أنت بتشوف كمدرب — التسجيل متاح للمتدرب فقط');return;}
   const all=[]; ex.forEach(x=>{const n=(x.sets||[]).length; for(let i=1;i<=n;i++) all.push({client_id:cid,exercise_id:x.id,log_date:today,set_no:i,done:true});});
   if(!all.length){toast('لا توجد تمارين في اليوم ده');return;}
   const r=await sb.from('set_logs').upsert(all,{onConflict:'client_id,exercise_id,log_date,set_no'});
@@ -432,6 +441,8 @@
    q(sb.from('set_logs').select('exercise_id,log_date,set_no,weight,reps,done').eq('client_id',cid).eq('log_date',today).limit(500)),
    q(sb.from('set_logs').select('exercise_id,log_date,set_no,weight,reps').eq('client_id',cid).lt('log_date',today).order('log_date',{ascending:false}).limit(800))
   ]);
+  try{const u=await sb.auth.getUser(); const uid=u&&u.data&&u.data.user&&u.data.user.id;
+   if(uid){const pr=await sb.from('profiles').select('role').eq('id',uid).limit(1); isCoach=!!(pr.data&&pr.data[0]&&pr.data[0].role==='coach');}}catch(e){}
   const all=r[0]||[]; logs=r[1]||[]; hist=r[2]||[];
   hist.forEach(h=>{const e=prev[h.exercise_id]||(prev[h.exercise_id]={date:h.log_date,sets:[]}); if(h.log_date===e.date) e.sets.push(h);});
   ex=all.filter(x=>String(x.section||'').trim()===sec);
