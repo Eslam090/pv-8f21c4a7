@@ -377,8 +377,8 @@
  function wideImg(x){
   var sl=window.EX900_SLUG?window.EX900_SLUG(x.image_start):'';
   var u=(window.EX900&&window.EX900[sl])||'';
-  if(u) return '<img src="'+u+'" data-full-slug="'+esc(sl)+'" alt="" loading="lazy">';
-  return '<img src="'+(window.EX900_PH||'')+'" data-ex900="'+esc(x.image_start||'')+'" data-ph="1" alt="" loading="lazy">';
+  if(u) return '<img src="'+u+'" data-full-slug="'+esc(sl)+'" data-zoom alt="" loading="lazy">';
+  return '<img src="'+(window.EX900_PH||'')+'" data-ex900="'+esc(x.image_start||'')+'" data-ph="1" data-zoom alt="" loading="lazy">';
  }
  function exCard(x,i){
   const sets=x.sets||[]; const n=sets.length||0; const ok=isDone(x); const dc=doneCount(x);
