@@ -1,96 +1,239 @@
-<!doctype html><html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<title>متابعة | د. إسلام راشد</title><meta name="robots" content="noindex">
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>المهام</title>
+<link rel="stylesheet" href="home-font.css?v=1">
+<link rel="stylesheet" href="goldui.css?v=3">
+<style>
+:root{--bg:#0b0b0d;--card:#1a1a1c;--gold:#e0b44a;--gold2:#f6d78a;--line:rgba(224,180,74,.30);--text:#f4f1ea;--muted:#c8c4bb;--nav-h:72px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);overflow-x:hidden;max-width:100%}
+body{overflow-x:hidden;font-family:inherit}
+.wrap{max-width:430px;min-height:100dvh;margin:0 auto;padding:8px 10px calc(var(--nav-h) + 16px);position:relative;
+  background:radial-gradient(120% 62% at 72% 14%,rgba(224,180,74,.10),transparent 60%)}
+.hdr{display:flex;align-items:center;gap:8px;padding:2px 2px 8px}
+.ico{width:36px;height:36px;flex:0 0 auto;display:grid;place-items:center;border:0;background:transparent;padding:0;cursor:pointer;text-decoration:none}
+.ico svg{width:22px;height:22px;fill:none;stroke:#f4f1ea;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hname{flex:1 1 auto;min-width:0;text-align:center}
+.hname b{display:block;font-size:22px;font-weight:900;color:var(--gold);line-height:1.2;text-shadow:0 0 16px rgba(224,180,74,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{display:inline-block;margin-top:5px;font-size:10.5px;font-weight:800;color:var(--gold2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:rgba(224,180,74,.07);white-space:nowrap}
+.card{background:var(--card);border:1px solid rgba(224,180,74,.18);border-radius:20px;box-shadow:0 8px 20px rgba(0,0,0,.35);padding:12px 12px 14px;margin-bottom:10px}
+.h3{display:block;font-size:13px;font-weight:900;color:var(--gold);margin:0 0 2px;text-shadow:0 0 12px rgba(224,180,74,.3)}
+.sub{font-size:9.5px;font-weight:800;color:var(--muted);line-height:1.7}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.fld{display:grid;gap:4px}
+.fld label{font-size:9.5px;font-weight:800;color:var(--muted)}
+.fld input,.fld textarea{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(224,180,74,.22);border-radius:12px;color:var(--text);font-family:inherit;font-size:13px;font-weight:800;padding:9px 10px;outline:none}
+.fld input:focus,.fld textarea:focus{border-color:rgba(224,180,74,.6);background:rgba(224,180,74,.06)}
+.fld input.bad{border-color:#e2453c;background:rgba(226,69,60,.08)}
+.fld.full{grid-column:1/-1}
+textarea{resize:vertical;min-height:64px;line-height:1.7}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.chips label{font-size:11px;font-weight:900;color:var(--muted);border:1px solid rgba(224,180,74,.22);background:rgba(255,255,255,.03);border-radius:11px;padding:6px 0;width:34px;text-align:center;cursor:pointer}
+.chips input{display:none}
+.chips input:checked+span{color:#171310}
+.chips label:has(input:checked){background:linear-gradient(180deg,#f6d78a,#d8a63c);border-color:transparent;color:#171310}
+.rng{width:100%;margin-top:6px;accent-color:#e0b44a;direction:ltr}
+.adhval{font-size:12px;font-weight:900;color:var(--gold2)}
+.save{display:block;width:100%;margin-top:4px;border:0;border-radius:14px;padding:13px 0;font-family:inherit;font-size:13px;font-weight:900;color:#171310;background:linear-gradient(180deg,#f6d78a,#d8a63c);cursor:pointer;box-shadow:0 8px 18px rgba(224,180,74,.25)}
+.save[disabled]{opacity:.6}
+.msg{margin-top:8px;font-size:10px;font-weight:800;line-height:1.7;color:var(--gold2)}
+.msg.err{color:#f3a9a2}
+.hrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid rgba(255,255,255,.05);font-size:10px;font-weight:800}
+.hrow:first-of-type{border-top:0}
+.hrow .d{color:var(--muted);width:74px;flex:0 0 auto}
+.hrow .v{color:var(--text)}
+.hrow .v b{color:var(--gold2)}
+.g-nav{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:0 auto;height:var(--nav-h);
+  display:grid;grid-template-columns:repeat(5,1fr);background:rgba(12,12,14,.96);border-top:1px solid rgba(224,180,74,.2);z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+.g-nav a{display:grid;place-items:center;gap:2px;text-decoration:none;color:#9a968d;font-size:9px;font-weight:800;padding-top:8px}
+.g-nav a svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.g-nav a.on{color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="hdr">
+  <a class="ico" href="gold-home.html" aria-label="الرئيسية">
+   <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+  </a>
+  <div class="hname"><b id="nm">—</b><span class="badge">متابعة الأسبوع</span></div>
+  <a class="ico" href="gold-home.html" aria-label="رجوع">
+   <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+  </a>
+ </div>
 
-<link rel="preconnect" href="https://lgutkwkezliikzqmibih.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cairo-ar.woff2"><link rel="stylesheet" href="app.css?v=27"><link rel="stylesheet" href="ui3.css?v=18"><link rel="stylesheet" href="lt.css?v=1"><link rel="stylesheet" href="hdr.css?v=7"><link rel="stylesheet" href="v2.css?v=54"><link rel="stylesheet" href="ds4.css?v=5"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180.png"><link rel="manifest" href="manifest-trainee.json"><meta name="theme-color" content="#FF6B35"></head><body class="t3">
-<div class="tv" id="pg">
-<aside class="sd" id="sd"><a href="account.html"><svg viewBox="0 0 24 24" class="fl"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</a><a href="plan4.html"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="2.5" height="6" rx="1"/><rect x="5.5" y="6.5" width="3" height="11" rx="1"/><rect x="15.5" y="6.5" width="3" height="11" rx="1"/><rect x="18.5" y="9" width="2.5" height="6" rx="1"/><path d="M8.5 12h7"/></svg>التمارين</a><a href="diet.html"><svg viewBox="0 0 24 24"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M12 12c-.5-3.5 1.200-6 5-6.500.300 3.500-1.500 6-5 6.500zM12 12C11.500 9.500 10 8 7 8c0 2.500 1.500 4 5 4z"/></svg>التغذية</a><a href="progress4.html"><svg viewBox="0 0 24 24"><rect x="4" y="13" width="4" height="8" rx=".8"/><rect x="10" y="8" width="4" height="13" rx=".8"/><rect x="16" y="3" width="4" height="18" rx=".8"/></svg>التقدم</a><a href="checkin.html"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>متابعة الأسبوع</a><a href="body.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M8 21v-6.500L6 13V9.500A2.500 2.500 0 0 1 8.500 7h7A2.500 2.500 0 0 1 18 9.500V13l-2 1.500V21h-2.500v-5h-3v5z"/></svg>الجسم</a><button type="button" id="sMore"><svg viewBox="0 0 24 24"><circle cx="5.500" cy="12" r="1.600"/><circle cx="12" cy="12" r="1.600"/><circle cx="18.500" cy="12" r="1.600"/></svg>المزيد</button><div class="me"><div class="av" id="av2">؟</div><span id="nm2"></span><span class="chip" id="pkg">٣ شهور</span></div></aside>
-<main class="mn pl"><div class="tb"><div class="av" id="av">؟</div><div class="bub" id="ttl">متابعة</div>
-<div class="srch"><input id="q" type="search" placeholder="ابحث في صفحاتك وتمارينك..." autocomplete="off"><div class="sres hide" id="sres"></div></div>
-<button class="ib" id="bBell" type="button" aria-label="رسائل الكوتش"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21h4"/></svg><span class="bd hide" id="bdg">0</span></button>
-<button class="ib" id="bShr" type="button" aria-label="مشاركة"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/></svg></button></div>
-<div id="who" class="hide"></div>
-<div class="w"><div id="need" class="bx hide">لازم تسجّل دخول الأول. <a href="login.html"><b>دخول</b></a></div>
+ <form id="f">
+  <section class="card">
+   <b class="h3">الوزن والجسم</b>
+   <div class="sub">اكتب أرقامك الحقيقية — سيب اللي مش متسجل فاضي</div>
+   <div class="grid2">
+    <div class="fld"><label for="weight">الوزن (كجم)</label><input id="weight" type="number" step="0.1" inputmode="decimal" ></div>
+    <div class="fld"><label for="fat">نسبة الدهون %</label><input id="fat" type="number" step="0.1" inputmode="decimal" ></div>
+    <div class="fld"><label for="smm">الكتلة العضلية (كجم)</label><input id="smm" type="number" step="0.1" inputmode="decimal" ></div>
+    <div class="fld"><label for="water">المياه (لتر/يوم)</label><input id="water" type="number" step="0.1" inputmode="decimal" ></div>
+   </div>
+  </section>
 
-<div id="ckapp" class="ds4"><div id="ckBanner" class="ds4-banner hide" style="margin-bottom:11px"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg>أنت بتشوف كمدرب — التسجيل متاح للمتدرب فقط</div><div class="ds4-card"><div class="ds4-hd"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg></span><b>متابعة الأسبوع</b><span class="ds4-chip" id="wk">—</span></div><div class="ds4-l1">اكتب أرقامك الحقيقية</div><p class="ds4-note" style="margin-top:6px">د. إسلام بيقرا الأرقام دي قبل أي تعديل في خطتك. سجّل مرة واحدة كل أسبوع — الأرقام الصادقة هي اللي بتخلي الخطة تمشي.</p></div><form id="f" class="ds4" novalidate style="display:grid;gap:11px"><div class="ds4-card"><div class="ds4-hd"><span class="ic"><svg viewBox="0 0 24 24"><path d="M13 3L5 13h5l-1 8 8-10h-5z"/></svg></span><b>الوزن والجسم</b><span class="ds4-chip grey">الأرقام الأساسية</span></div><div class="ds4-f2"><div class="ds4-fld" id="fweight"><label>الوزن (كجم)</label><input id="weight" type="number" step="0.1" inputmode="decimal" autocomplete="off"></div><div class="ds4-fld" id="ffat"><label>نسبة الدهون %</label><input id="fat" type="number" step="0.1" inputmode="decimal" autocomplete="off"></div><div class="ds4-fld" id="fsmm"><label>الكتلة العضلية (كجم)</label><input id="smm" type="number" step="0.1" inputmode="decimal" autocomplete="off"></div><div class="ds4-fld" id="fwater"><label>المياه (لتر/يوم)</label><input id="water" type="number" step="0.1" inputmode="decimal" autocomplete="off"></div></div></div><div class="ds4-card"><div class="ds4-hd"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 9h18v6H3z"/><path d="M7 9v3M11 9v3M15 9v3M19 9v3"/></svg></span><b>القياسات (سم)</b><span class="ds4-chip grey">اختيارية لكن بتفرق</span></div><div class="ds4-mgf"><div class="ds4-fld" id="fwaist"><label>الوسط</label><input id="waist" type="number" step="0.1" inputmode="decimal" autocomplete="off"></div><div class="ds4-fld" id="fabdomen"><label>البطن</label><input id="abdomen" type="number" step="0.1" inputmode="decimal" autocomplete="off"></div><div class="ds4-fld" id="fchest"><label>الصدر</label><input id="chest" type="number" step="0.1" inputmode="decimal" autocomplete="off"></div><div class="ds4-fld" id="fshoulder"><label>الكتف</label><input id="shoulder" type="number" step="0.1" inputmode="decimal" autocomplete="off"></div><div class="ds4-fld" id="farm"><label>الذراع</label><input id="arm" type="number" step="0.1" inputmode="decimal" autocomplete="off"></div><div class="ds4-fld" id="fforearm"><label>الساعد</label><input id="forearm" type="number" step="0.1" inputmode="decimal" autocomplete="off"></div><div class="ds4-fld" id="fthigh"><label>الفخذ</label><input id="thigh" type="number" step="0.1" inputmode="decimal" autocomplete="off"></div><div class="ds4-fld" id="fcalf"><label>السمانة</label><input id="calf" type="number" step="0.1" inputmode="decimal" autocomplete="off"></div><div class="ds4-fld" id="fhips"><label>الأرداف</label><input id="hips" type="number" step="0.1" inputmode="decimal" autocomplete="off"></div></div></div><div class="ds4-card"><div class="ds4-hd"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg></span><b>الأسبوع اللي فات</b></div><div class="ds4-grp"><div class="ds4-fld"><label>التزامك بالدايت والتمرين</label><div class="ds4-sl"><input type="range" id="adh" min="0" max="100" step="5" value="0"><b id="adhv">—</b></div></div><div class="ds4-fld"><label>طاقتك طول الأسبوع</label><div class="ds4-seg" id="en"><label><input type="radio" name="en" value="1"><span>1</span></label><label><input type="radio" name="en" value="2"><span>2</span></label><label><input type="radio" name="en" value="3"><span>3</span></label><label><input type="radio" name="en" value="4"><span>4</span></label><label><input type="radio" name="en" value="5"><span>5</span></label></div></div><div class="ds4-f2"><div class="ds4-fld" id="fsleep"><label>نومك في اليوم (ساعات)</label><input id="sleep" type="number" step="0.5" inputmode="decimal" autocomplete="off"></div><div class="ds4-fld" id="fsteps"><label>الخطوات اليومية</label><input id="steps" type="number" step="1" inputmode="numeric" autocomplete="off"></div></div><div class="ds4-fld"><label>ملاحظات للدكتور (أكل، إحساس، إصابات، أسئلة)</label><textarea id="notes" placeholder="مثال: الجوع زاد بعد التمرين، الركبة كانت بتوجعني يوم الجمعة…"></textarea></div></div></div><button class="ds4-btn" type="submit" id="go">احفظ متابعة الأسبوع</button><div class="ds4-msg" id="m"></div></form><div class="ds4-card hide" id="histCard"><div class="ds4-hd"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg></span><b>آخر متابعاتك</b></div><div class="ds4-rows" id="hist"></div></div></div></div>
-</div></div></main></div>
-<nav class="bn" id="nv"><a href="account.html"><svg viewBox="0 0 24 24" class="fl"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</a><a href="plan4.html"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="2.5" height="6" rx="1"/><rect x="5.5" y="6.5" width="3" height="11" rx="1"/><rect x="15.5" y="6.5" width="3" height="11" rx="1"/><rect x="18.5" y="9" width="2.5" height="6" rx="1"/><path d="M8.5 12h7"/></svg>التمارين</a><a href="diet.html"><svg viewBox="0 0 24 24"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M12 12c-.5-3.5 1.200-6 5-6.500.300 3.500-1.500 6-5 6.500zM12 12C11.500 9.500 10 8 7 8c0 2.500 1.500 4 5 4z"/></svg>التغذية</a><a href="progress4.html"><svg viewBox="0 0 24 24"><rect x="4" y="13" width="4" height="8" rx=".8"/><rect x="10" y="8" width="4" height="13" rx=".8"/><rect x="16" y="3" width="4" height="18" rx=".8"/></svg>التقدم</a><a href="checkin.html"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>متابعة</a><a href="body.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M8 21v-6.500L6 13V9.500A2.500 2.500 0 0 1 8.500 7h7A2.500 2.500 0 0 1 18 9.500V13l-2 1.500V21h-2.500v-5h-3v5z"/></svg>الجسم</a><button type="button" id="bMore"><svg viewBox="0 0 24 24"><circle cx="5.500" cy="12" r="1.600"/><circle cx="12" cy="12" r="1.600"/><circle cx="18.500" cy="12" r="1.600"/></svg>المزيد</button></nav>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js?v=1"></script><script src="pwchange.js?v=1"></script><script src="tvn.js?v=24"></script><script>/* checkin4 — متابعة الأسبوع على الـDesign System (بيانات حقيقية فقط) */
+  <section class="card">
+   <b class="h3">القياسات (سم)</b>
+   <div class="sub">اختيارية لكن بتفرق</div>
+   <div class="grid2">
+    <div class="fld"><label for="waist">الوسط</label><input id="waist" type="number" step="0.1" inputmode="decimal" ></div>
+    <div class="fld"><label for="abdomen">البطن</label><input id="abdomen" type="number" step="0.1" inputmode="decimal" ></div>
+    <div class="fld"><label for="chest">الصدر</label><input id="chest" type="number" step="0.1" inputmode="decimal" ></div>
+    <div class="fld"><label for="shoulder">الكتف</label><input id="shoulder" type="number" step="0.1" inputmode="decimal" ></div>
+    <div class="fld"><label for="arm">الذراع</label><input id="arm" type="number" step="0.1" inputmode="decimal" ></div>
+    <div class="fld"><label for="forearm">الساعد</label><input id="forearm" type="number" step="0.1" inputmode="decimal" ></div>
+    <div class="fld"><label for="thigh">الفخذ</label><input id="thigh" type="number" step="0.1" inputmode="decimal" ></div>
+    <div class="fld"><label for="calf">السمانة</label><input id="calf" type="number" step="0.1" inputmode="decimal" ></div>
+    <div class="fld full"><label for="hips">الأرداف</label><input id="hips" type="number" step="0.1" inputmode="decimal" ></div>
+   </div>
+  </section>
+
+  <section class="card">
+   <b class="h3">يومك</b>
+   <div class="grid2">
+    <div class="fld"><label for="sleep">النوم (ساعات)</label><input id="sleep" type="number" step="0.5" inputmode="decimal" ></div>
+    <div class="fld"><label for="steps">الخطوات</label><input id="steps" type="number" step="100" inputmode="numeric" ></div>
+    <div class="fld full">
+     <label for="adh">الالتزام بالخطة · <span class="adhval" id="adhv">—</span></label>
+     <input class="rng" id="adh" type="range" min="0" max="100" step="5" value="0">
+    </div>
+    <div class="fld full">
+     <label>الطاقة</label>
+     <div class="chips" id="en">
+      <label><input type="radio" name="en" value="1"><span>1</span></label>
+      <label><input type="radio" name="en" value="2"><span>2</span></label>
+      <label><input type="radio" name="en" value="3"><span>3</span></label>
+      <label><input type="radio" name="en" value="4"><span>4</span></label>
+      <label><input type="radio" name="en" value="5"><span>5</span></label>
+     </div>
+    </div>
+    <div class="fld full"><label for="notes">ملاحظات للكوتش</label><textarea id="notes" placeholder="أي حاجة تحب د. إسلام يعرفها"></textarea></div>
+   </div>
+   <button class="save" id="go" type="submit">احفظ متابعة الأسبوع</button>
+   <div class="msg" id="m"></div>
+  </section>
+ </form>
+
+ <section class="card">
+  <b class="h3">آخر المتابعات</b>
+  <div id="hist" style="margin-top:6px"><div class="sub">جاري التحميل…</div></div>
+ </section>
+</div>
+
+<nav class="g-nav">
+ <a href="gold-home.html"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</a>
+ <a href="plan4.html"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 2v4M16 2v4M4 9h16"/></svg>التمارين</a>
+ <a href="account.html"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>حسابي</a>
+ <a href="checkin.html" class="on"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><path d="M18 17l2 2 3-4"/></svg>المهام</a>
+ <a href="progress4.html"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-6 3 12 2-6h7"/></svg>السجل</a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js?v=1"></script>
+<script>
 (function(){
  var $=function(s){return document.querySelector(s)};
- var sb=(window.__sb=window.__sb||supabase.createClient(SB.url,SB.key));
- var me=null,cid=null,own=false,existing=null;
- function iso(d){var p=function(n){return String(n).padStart(2,"0")};return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())}
- function num(id){var el=$("#"+id);if(!el)return null;var v=String(el.value).trim();return v===""?null:+v}
- function msg(t,ok){var el=$("#m");el.className="ds4-msg "+(ok?"ok":"bad");el.textContent=t;if(!ok)el.scrollIntoView({behavior:"smooth",block:"center"})}
- var today=new Date(),wk=iso(today);
- var DXM=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
- function dfw(d){var x=new Date(d+'T00:00:00');return x.getDate()+' '+DXM[x.getMonth()]+' '+x.getFullYear()}
- $("#wk").textContent=dfw(wk);
+ var AN=function(n){return String(n)};
+ function put(id,v){var e=$(id);if(e)e.innerHTML=v}
+ var sb=supabase.createClient(SB.url,SB.key);
+ var q=function(p){return Promise.resolve(p).catch(function(e){return {data:null,error:e}})};
+ var p2=function(n){return String(n).padStart(2,'0')};
+ var d=new Date();
+ var TODAY=d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+ var CID=null, ME=null, OWN=false, EXISTING=null;
+ function num(id){var e=$('#'+id);if(!e)return null;var v=String(e.value||'').trim();if(!v)return null;var n=+v;return isFinite(n)?n:null}
+ function setv(id,v){var e=$('#'+id);if(e&&v!=null)e.value=v}
+ function msg(t,ok){var e=$('#m');if(!e)return;e.textContent=t;e.className='msg'+(ok?'':' err')}
+ function dfw(s){if(!s)return '—';var x=String(s).slice(0,10).split('-');return x[2]+'/'+x[1]+'/'+x[0]}
 
  (async function(){
   var s=await sb.auth.getSession();
-  if(!s.data.session){location.replace("login.html");return}
-  me=s.data.session.user.id;
-  cid=new URLSearchParams(location.search).get("client")||me;
-  own=cid===me;
-  if(!own){
-   var bn=$("#ckBanner");bn.classList.remove("hide");
-   document.querySelectorAll("#f input,#f textarea,#f button[type=submit]").forEach(function(el){el.disabled=true});
-  }
-  var q=await sb.from("checkins").select("*").eq("user_id",cid).order("week_date",{ascending:false}).limit(12);
-  var rows=q.data||[];
-  var cur=rows.filter(function(r){return r.week_date===wk})[0];
-  if(cur){
-   existing=cur;
-   [["weight","weight"],["fat","body_fat"],["smm","skeletal_muscle_kg"],["water","water"],["waist","waist"],["abdomen","abdomen_cm"],["chest","chest"],["shoulder","shoulder_cm"],["arm","arm"],["forearm","forearm_cm"],["thigh","thigh"],["calf","calf_cm"],["hips","hips"],["sleep","sleep_hours"],["steps","steps"]].forEach(function(p){
-    if(cur[p[1]]!=null&&$("#"+p[0]))$("#"+p[0]).value=cur[p[1]];
+  if(!s.data.session){document.querySelector('.wrap').innerHTML='<div class="card" style="margin-top:40px;text-align:center"><b class="h3">سجّل الدخول أولًا</b><div class="sub" style="margin:8px 0 12px">هذه الصفحة تقرأ بياناتك الحقيقية</div><a class="gbtn" href="login.html">تسجيل الدخول</a></div>';return}
+  ME=s.data.session.user.id;
+  CID=new URLSearchParams(location.search).get('client')||ME;
+  OWN=(CID===ME);
+
+  var R=await Promise.all([
+   q(sb.from('profiles').select('*').eq('id',CID).maybeSingle()),
+   q(sb.from('checkins').select('*').eq('user_id',CID).order('week_date',{ascending:false}).limit(12))
+  ]);
+  var p=(R[0]&&R[0].data)||{}, rows=(R[1]&&R[1].data)||[];
+  put('#nm',((p.full_name||'').trim())||'—');
+
+  EXISTING=rows.filter(function(r){return String(r.week_date).slice(0,10)===TODAY})[0]||null;
+  if(EXISTING){
+   ['weight','fat','smm','water','waist','abdomen','chest','shoulder','arm','forearm','thigh','calf','hips','sleep','steps'].forEach(function(k){
+    var src={weight:'weight',fat:'body_fat',smm:'skeletal_muscle_kg',water:'water',waist:'waist',abdomen:'abdomen_cm',chest:'chest',shoulder:'shoulder_cm',arm:'arm',forearm:'forearm_cm',thigh:'thigh',calf:'calf_cm',hips:'hips',sleep:'sleep_hours',steps:'steps'}[k];
+    setv(k,EXISTING[src]);
    });
-   if(cur.adherence!=null){$("#adh").value=cur.adherence;$("#adhv").textContent=cur.adherence+"%"}else{$("#adh").value=0;$("#adhv").textContent="—"}
-   if(cur.energy!=null){var e=document.querySelector('input[name="en"][value="'+cur.energy+'"]');if(e)e.checked=true}
-   if(cur.notes)$("#notes").value=cur.notes;
-   $("#go").textContent="حدّث متابعة الأسبوع";
+   if(EXISTING.notes)$('#notes').value=EXISTING.notes;
+   if(EXISTING.adherence!=null){$('#adh').value=EXISTING.adherence;$('#adhv').textContent=EXISTING.adherence+'%'}
+   if(EXISTING.energy!=null){var e=document.querySelector('input[name="en"][value="'+EXISTING.energy+'"]');if(e)e.checked=true}
+   $('#go').textContent='حدّث متابعة الأسبوع';
   }
-  var h=$("#hist");
-  if(rows.length){
-   h.innerHTML=rows.slice(0,6).map(function(r){
-    var t=r.weight!=null?'<bdi dir="ltr">'+r.weight+'</bdi> كجم':'مش متسجل';
-    if(r.body_fat!=null)t+=' · <bdi dir="ltr">'+r.body_fat+'</bdi>%';
-    return '<div class="ds4-row"><span class="d4d">'+dfw(r.week_date)+'</span><span class="d4t">'+(r.notes?'ملاحظات مسجّلة':'قياس أسبوعي')+'</span><span class="d4n"><bdi dir="ltr">'+t+'</bdi></span></div>';
-   }).join("");
+
+  if(!OWN){
+   msg('أنت بتشوف كمدرب — التسجيل متاح للمتدرب من حسابه.',false);
+   $('#go').disabled=true;
   }
-  $("#histCard").classList.remove("hide");
+
+  put('#hist',rows.length?rows.slice(0,5).map(function(r){
+   var bits=[];
+   if(r.weight!=null)bits.push('وزن <b>'+AN(r.weight)+' كجم</b>');
+   if(r.waist!=null)bits.push('وسط <b>'+AN(r.waist)+' سم</b>');
+   if(r.water!=null)bits.push('مياه <b>'+AN(r.water)+' لتر</b>');
+   if(r.adherence!=null)bits.push('التزام <b>'+AN(r.adherence)+'%</b>');
+   return '<div class="hrow"><span class="d">'+dfw(r.week_date)+'</span><span class="v">'+(bits.length?bits.join(' · '):'مفيش أرقام مسجلة')+'</span></div>';
+  }).join(''):'<div class="sub">مفيش متابعات مسجّلة</div>');
+
+  $('#adh').addEventListener('input',function(){$('#adhv').textContent=this.value+'%'});
+  if(!EXISTING)$('#adhv').textContent=$('#adh').value+'%';
+
+  $('#f').addEventListener('submit',async function(ev){
+   ev.preventDefault();
+   if(!OWN){msg('أنت بتشوف كمدرب — التسجيل متاح للمتدرب من حسابه.',false);return}
+   var wf=$('#weight');
+   if(num('weight')==null){if(wf)wf.classList.add('bad');msg('اكتب وزنك الحالي — ده أهم رقم في المتابعة.',false);return}
+   if(wf)wf.classList.remove('bad');
+   var en=document.querySelector('input[name="en"]:checked');
+   var row={
+    user_id:ME,week_date:TODAY,
+    weight:num('weight'),body_fat:num('fat'),skeletal_muscle_kg:num('smm'),water:num('water'),
+    waist:num('waist'),abdomen_cm:num('abdomen'),chest:num('chest'),shoulder_cm:num('shoulder'),
+    arm:num('arm'),forearm_cm:num('forearm'),thigh:num('thigh'),calf_cm:num('calf'),hips:num('hips'),
+    sleep_hours:num('sleep'),steps:num('steps'),adherence:+$('#adh').value,
+    energy:en?+en.value:null,notes:$('#notes').value.trim()||null
+   };
+   var b=$('#go');b.disabled=true;b.textContent='بيحفظ…';
+   var r;
+   if(EXISTING&&EXISTING.id){r=await sb.from('checkins').update(row).eq('id',EXISTING.id).eq('user_id',ME)}
+   else{r=await sb.from('checkins').insert(row)}
+   b.disabled=false;
+   if(r.error){msg('مش قادر أحفظ دلوقتي. جرّب تاني، ولو المشكلة فضلت ابعت أرقامك على واتساب.',false);b.textContent=EXISTING?'حدّث متابعة الأسبوع':'احفظ متابعة الأسبوع';return}
+   b.textContent='حدّث متابعة الأسبوع';
+   msg('تم الحفظ ✓ د. إسلام هيشوف الأرقام دي ويرد عليك لو محتاج يعدّل حاجة.',true);
+   EXISTING=Object.assign({},row,{id:(EXISTING&&EXISTING.id)||null});
+   try{
+    var rr=await q(sb.from('checkins').select('*').eq('user_id',CID).order('week_date',{ascending:false}).limit(12));
+    var rows2=(rr&&rr.data)||[];
+    if(rows2.length)put('#hist',rows2.slice(0,5).map(function(x){
+     var bits=[];
+     if(x.weight!=null)bits.push('وزن <b>'+AN(x.weight)+' كجم</b>');
+     if(x.waist!=null)bits.push('وسط <b>'+AN(x.waist)+' سم</b>');
+     if(x.water!=null)bits.push('مياه <b>'+AN(x.water)+' لتر</b>');
+     if(x.adherence!=null)bits.push('التزام <b>'+AN(x.adherence)+'%</b>');
+     return '<div class="hrow"><span class="d">'+dfw(x.week_date)+'</span><span class="v">'+(bits.length?bits.join(' · '):'مفيش أرقام مسجلة')+'</span></div>';
+    }).join(''));
+   }catch(e){}
+  });
  })();
-
- $("#adh").addEventListener("input",function(){$("#adhv").textContent=this.value+"%"});
-
- $("#f").addEventListener("submit",async function(e){
-  e.preventDefault();
-  if(!own){msg("أنت بتشوف كمدرب — التسجيل متاح للمتدرب فقط",false);return}
-  if(!me){location.replace("login.html");return}
-  var wf=$("#fweight");
-  if(num("weight")==null){if(wf)wf.classList.add("bad");msg("اكتب وزنك الحالي — ده أهم رقم في المتابعة.",false);return}
-  if(wf)wf.classList.remove("bad");
-  var en=document.querySelector('input[name="en"]:checked');
-  var row={
-   user_id:me,week_date:wk,
-   weight:num("weight"),body_fat:num("fat"),skeletal_muscle_kg:num("smm"),water:num("water"),
-   waist:num("waist"),abdomen_cm:num("abdomen"),chest:num("chest"),shoulder_cm:num("shoulder"),
-   arm:num("arm"),forearm_cm:num("forearm"),thigh:num("thigh"),calf_cm:num("calf"),hips:num("hips"),
-   sleep_hours:num("sleep"),steps:num("steps"),adherence:+$("#adh").value,
-   energy:en?+en.value:null,notes:$("#notes").value.trim()||null
-  };
-  var b=$("#go");b.disabled=true;b.textContent="بيحفظ…";
-  var r;
-  if(existing&&existing.id){r=await sb.from("checkins").update(row).eq("id",existing.id).eq("user_id",me)}
-  else{r=await sb.from("checkins").insert(row)}
-  b.disabled=false;
-  if(r.error){msg("مش قادر أحفظ دلوقتي. جرّب تاني، ولو المشكلة فضلت ابعت أرقامك على واتساب.",false);b.textContent=existing?"حدّث متابعة الأسبوع":"احفظ متابعة الأسبوع";return}
-  b.textContent="حدّث متابعة الأسبوع";
-  msg("تم الحفظ ✓ د. إسلام هيشوف الأرقام دي ويرد عليك لو محتاج تعديل.",true);
-  window.scrollTo({top:0,behavior:"smooth"});
- });
 })();
-</script><script>(function(){const sb=window.__sb||supabase.createClient(SB.url,SB.key);tvWire(sb);tvTop(sb);tvArabic()})()</script>
-<!--lg0-->
-<script>(function(){var c=new URLSearchParams(location.search).get("client");if(!c)return;document.querySelectorAll("a[href]").forEach(function(a){var hh=a.getAttribute("href");if(/^[a-z0-9_\-]+\.html$/i.test(hh))a.setAttribute("href",hh+"?client="+c)});})();</script></body></html>
+</script>
+</body>
+</html>
