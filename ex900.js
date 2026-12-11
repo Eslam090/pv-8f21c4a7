@@ -10,10 +10,15 @@
     var s=window.EX900_SLUG(src);
     return (s&&window.EX900&&window.EX900[s])||'';
   };
+  window.EX900_THUMB=function(src){
+    var s=window.EX900_SLUG(src);
+    return (s&&window.EX900T&&window.EX900T[s])||'';
+  };
   window.EX900_FILL=function(){
     var l=document.querySelectorAll('img[data-ex900]');
     for(var i=0;i<l.length;i++){
-      var u=window.EX900_URL(l[i].getAttribute('data-ex900'));
+      var a=l[i].getAttribute('data-ex900');
+      var u=window.EX900_THUMB(a)||window.EX900_URL(a);
       if(u){ l[i].src=u; l[i].removeAttribute('data-ph'); l[i].removeAttribute('data-ex900'); }
     }
   };
