@@ -118,10 +118,10 @@ html:not(.locked) #lock{display:none}
 .prev .ph svg{width:16px;height:16px;stroke:var(--gold);fill:none;stroke-width:1.9}
 .prev .ph .tag{font-size:11.5px;color:var(--gold);font-weight:800;background:rgba(224,180,74,.12);border:1px solid var(--goldline);padding:1px 9px;border-radius:99px}
 .pwrap{position:relative;display:flex;justify-content:center;align-items:flex-start;flex:1;background:radial-gradient(ellipse at 50% 0%,#1b1b21,#0f0f12 70%);border-radius:12px;padding:12px 10px}
-.phone{position:relative;width:min(362px,100%);border-radius:26px;overflow:hidden;border:1px solid #33333c;background:#000;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.phone{position:relative;width:auto;max-width:100%;border-radius:26px;overflow:hidden;border:1px solid #33333c;background:#000;box-shadow:0 18px 40px rgba(0,0,0,.55)}
 .phone .notch{height:26px;background:#000;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:11px;color:#cfcfd6;font-weight:700}
 #frame{display:block;width:390px;height:844px;border:0;background:#0d0d0f;transform-origin:top center;flex:0 0 auto}
-.fwrap{position:relative;overflow:hidden;display:flex;justify-content:center;align-items:flex-start;aspect-ratio:390/844;max-height:min(52vh,540px);width:100%}
+.fwrap{position:relative;overflow:hidden;margin:0 auto}
 .cur2{position:absolute;width:26px;height:26px;pointer-events:none;transition:top .6s ease,left .6s ease;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6));z-index:4}
 .cur2 svg{width:26px;height:26px;fill:var(--gold2);stroke:#6b5000;stroke-width:1.2}
 .cur2::after{content:"";position:absolute;top:-9px;left:-9px;width:44px;height:44px;border-radius:50%;border:2px solid var(--gold2);opacity:.5;animation:ring 2.4s infinite}
@@ -286,6 +286,7 @@ details.more > summary::-webkit-details-marker{display:none}
   <footer class="sys">
     <span class="st" id="sysState"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.4-3 8.2-7 9.6C8 20.2 5 16.4 5 12V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>حالة النظام: <b id="sysVal">—</b></span>
     <span class="it"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l2-5 3 10 2-5h5"/></svg>الأداء: <b id="perf">—</b></span>
+    <span class="it"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>التحميل: <b id="load">—</b></span>
     <span class="it"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/></svg>التخزين: <b id="stor">—</b></span>
     <span class="it"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="10" rx="2"/><path d="M9 7v10M15 7v10"/></svg>الذاكرة: <b id="mem">—</b></span>
     <span class="ver"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>إنستنكت <bdi dir="ltr" id="ver">—</bdi></span>
@@ -368,7 +369,8 @@ function renderTop(){
   var okN=0,tot2=0;
   if(st&&st.pages){st.pages.forEach(function(p){if(p.gated)return;tot2++;if(p.ok&&!p.console_errors)okN++;});}
   var okPct=tot2?Math.round(okN/tot2*100):null;
-  $("perf").innerHTML=okPct==null?"غير متوفر":('<span dir="ltr">'+ar(okPct)+"٪"+(avg==null?"":" · "+ar(avg)+" ms")+'</span>');
+  $("perf").innerHTML=okPct==null?"غير متوفر":('<span dir="ltr">'+ar(okPct)+"٪"+'</span>');
+  if($("load"))$("load").innerHTML=avg==null?"غير متوفر":('<span dir="ltr">'+ar(avg)+" ms"+'</span>');
   $("stor").textContent="غير متوفر";
   $("mem").textContent="غير متوفر";
 }
@@ -427,9 +429,17 @@ function renderLog(){
   }).join(""):'<div class="empty">مفيش سجل لسه.</div>';
 }
 function fitFrame(){
-  var fr=$("frame"),wrap=fr.parentElement;
-  if(!wrap||!wrap.clientHeight)return 1;
-  var s=Math.min(wrap.clientWidth/390,wrap.clientHeight/844);
+  var fr=$("frame"),wrap=fr.parentElement,phone=wrap.parentElement;
+  var W=390,H=844;
+  try{var d=fr.contentDocument;if(d&&d.documentElement){W=Math.max(390,d.documentElement.scrollWidth||390);}}catch(e){}
+  var maxW=(phone.parentElement.clientWidth||400)-24;
+  var maxH=Math.max(320,Math.min(window.innerHeight*0.52,540));
+  var s=Math.min(maxW/W,maxH/H,1.2);
+  wrap.style.width=Math.round(W*s)+"px";
+  wrap.style.height=Math.round(H*s)+"px";
+  phone.style.width=(Math.round(W*s)+2)+"px";
+  fr.style.width=W+"px";fr.style.height=H+"px";
+  fr.style.transformOrigin="top left";
   fr.style.transform="scale("+s+")";
   return s;
 }
@@ -461,7 +471,7 @@ function placeCursor(){
   }
   var sc=fitFrame();
   var wrap=fr.parentElement,wr=wrap.getBoundingClientRect();
-  var visW=390*sc, offX=(wr.width-visW)/2;
+  var visW=wr.width, offX=0;
   if(target){
     var r=target.getBoundingClientRect();
     var x=offX+Math.max(4,Math.min(visW-24,(r.left+r.width/2)*sc));
