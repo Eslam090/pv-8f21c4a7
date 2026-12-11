@@ -14,8 +14,8 @@ html body .mn .tb .srch input{background:#fff!important;border:1px solid #EEF1F6
 .ds4{display:grid;gap:11px;align-content:start;font-family:inherit}
 .ds4-card{background:#fff;border-radius:18px;box-shadow:0 1px 3px rgba(16,24,40,.07);padding:11px}
 .ds4-hd{display:flex;align-items:center;gap:6px;margin:0 0 9px}
-.ds4-hd .ic{width:22px;height:22px;border-radius:7px;background:#FFE8DD;display:grid;place-items:center;flex:none}
-.ds4-hd .ic svg{width:14px;height:14px;fill:none;stroke:#FF6B35;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ds4-hd .d4ic{width:22px;height:22px;border-radius:7px;background:#FFE8DD;display:grid;place-items:center;flex:none}
+.ds4-hd .d4ic svg{width:14px;height:14px;fill:none;stroke:#FF6B35;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .ds4-hd b{font-size:13.5px;font-weight:900;color:#171923}
 .ds4-chip{margin-inline-start:auto;font-size:9.5px;font-weight:900;color:#B4441A;background:#FFE8DD;border-radius:999px;padding:4px 9px;white-space:nowrap}
 .ds4-chip.grey{color:#5A6573;background:#EEF1F6}
@@ -34,20 +34,20 @@ html body .mn .tb .srch input{background:#fff!important;border:1px solid #EEF1F6
 /* tiles: 4 per row at 390 (same as plan4) */
 .ds4-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 .ds4-tile{border-radius:16px;padding:8px 7px 7px;display:grid;gap:3px;justify-items:start;min-width:0;background:#F5F6FA}
-.ds4-tile .ti{width:26px;height:26px;border-radius:9px;background:rgba(255,255,255,.78);display:grid;place-items:center;justify-self:end}
-.ds4-tile .ti svg{width:15px;height:15px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ds4-tile .tv{font-size:14px;font-weight:900;color:#171923;line-height:1.1;letter-spacing:-.3px;display:flex;align-items:baseline;gap:2px;flex-wrap:wrap}
-.ds4-tile .tv i{font-size:8.6px;font-weight:800;font-style:normal;color:#6B7280}
-.ds4-tile .tt{font-size:8.4px;font-weight:800;color:#4A5568;line-height:1.2}
-.ds4-tile .ts{font-size:7.8px;font-weight:800;color:#9AA3AF;line-height:1.2}
+.ds4-tile .d4i{width:26px;height:26px;border-radius:9px;background:rgba(255,255,255,.78);display:grid;place-items:center;justify-self:end}
+.ds4-tile .d4i svg{width:15px;height:15px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ds4-tile .d4v{font-size:14px;font-weight:900;color:#171923;line-height:1.1;letter-spacing:-.3px;display:flex;align-items:baseline;gap:2px;flex-wrap:wrap}
+.ds4-tile .d4v i{font-size:8.6px;font-weight:800;font-style:normal;color:#6B7280}
+.ds4-tile .d4l{font-size:8.4px;font-weight:800;color:#4A5568;line-height:1.2}
+.ds4-tile .d4s{font-size:7.8px;font-weight:800;color:#9AA3AF;line-height:1.2}
 
 /* generic rows */
 .ds4-rows{display:grid;gap:6px}
 .ds4-row{display:flex;align-items:center;gap:8px;background:#F9FAFC;border:1px solid #EEF1F6;border-radius:12px;padding:9px 10px;min-height:44px;text-decoration:none;color:inherit;min-width:0}
-.ds4-row .rd{font-size:10.5px;font-weight:900;color:#171923;flex:none}
-.ds4-row .rt{font-size:10px;font-weight:800;color:#6B7280;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ds4-row .rn{margin-inline-start:auto;font-size:12px;font-weight:900;color:#171923;flex:none}
-.ds4-row .rn i{font-size:9px;font-weight:800;font-style:normal;color:#6B7280}
+.ds4-row .d4d{font-size:10.5px;font-weight:900;color:#171923;flex:none}
+.ds4-row .d4t{font-size:10px;font-weight:800;color:#6B7280;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ds4-row .d4n{margin-inline-start:auto;font-size:12px;font-weight:900;color:#171923;flex:none}
+.ds4-row .d4n i{font-size:9px;font-weight:800;font-style:normal;color:#6B7280}
 
 /* measurement grid: 2 per row at 390 */
 .ds4-mg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
@@ -105,12 +105,12 @@ html body .mn .tb .srch input{background:#fff!important;border:1px solid #EEF1F6
 @media(min-width:768px){
  .ds4-mg{grid-template-columns:repeat(3,minmax(0,1fr))}
  .ds4-bw{font-size:42px}
- .ds4-tile .tv{font-size:18px}
- .ds4-tile .tt{font-size:10px}
- .ds4-tile .ts{font-size:9px}
+ .ds4-tile .d4v{font-size:18px}
+ .ds4-tile .d4l{font-size:10px}
+ .ds4-tile .d4s{font-size:9px}
  .ds4-hd b{font-size:16px}
- .ds4-row .rd{font-size:12px}
- .ds4-row .rt{font-size:11.5px}
+ .ds4-row .d4d{font-size:12px}
+ .ds4-row .d4t{font-size:11.5px}
 }
 @media(min-width:1100px){
  .ds4-mg{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -166,3 +166,8 @@ html body .mn .tb .srch input{background:#fff!important;border:1px solid #EEF1F6
 .ds4-mgf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 @media(min-width:768px){.ds4-mgf{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .ds4-grp{display:grid;gap:9px}
+
+/* guard: never stretch grid children to fill the page */
+.ds4,.ds4-tiles,.ds4-rows,.ds4-mg,.ds4-meals,.ds4-sum,.ds4-f2,.ds4-mgf,.ds4-wb,.ds4-grp,.ds4-ph,.ds4-seg{align-content:start}
+.ds4-card,.ds4-hero,.ds4-tile,.ds4-row,.ds4-m,.ds4-meal,.ds4-ring{align-self:start}
+.ds4-tiles>*,.ds4-rows>*,.ds4-mg>*{min-width:0}
