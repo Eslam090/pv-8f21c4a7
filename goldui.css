@@ -223,6 +223,20 @@ body .pc-art img{transform-origin:50% 100%}
 body .pc-card.pc-diet .pc-row{flex-direction:row-reverse}
 body .pc-card.pc-diet .pc-art{border-inline-start:0;border-inline-end:1px solid rgba(224,180,74,.20);padding-inline-start:0;padding-inline-end:9px}
 body .pc-card.pc-diet .pc-art img{transform:translate(-20px,0)}
+/* checkin: character sits on the card's bottom-right edge, half outside, feet level with the card bottom */
+body .pc-card.pc-checkin .pc-row{display:block;position:static}
+body .pc-card.pc-checkin .pc-body{width:100%}
+body .pc-card.pc-checkin .pc-art{position:absolute;right:-8px;bottom:-6px;width:auto;min-width:0;min-height:0;height:200px;
+  padding:0;border:0;background:none;transform-origin:bottom right;justify-content:flex-end}
+body .pc-card.pc-checkin .pc-art img{height:200px;max-height:200px;transform:none}
+body .pc-card.pc-checkin .pc-glow{display:none}
+body .pc-card.pc-checkin{padding-bottom:200px}
+body:has(.pc-card.pc-checkin){padding-bottom:90px}
+body .pc-card.pc-checkin .fld label{font-size:13px;font-weight:700;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* account: shoulder and folded arm cross the card edge from outside */
+body .pc-card.pc-account .pc-art img{transform:translate(44px,0)}
+
 /* progress: pointing finger on the last weight point (chart now on the right) */
 body .pc-card.pc-progress .pc-row{flex-direction:row-reverse}
 body .pc-card.pc-progress .pc-art{border-inline-start:0;border-inline-end:1px solid rgba(224,180,74,.20);padding-inline-start:0;padding-inline-end:9px}
