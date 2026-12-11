@@ -895,7 +895,7 @@ window.__ERR=[];window.addEventListener("error",function(ev){try{window.__ERR.pu
 function liveAct(){var a=(DATA&&DATA.payload&&DATA.payload.activity)||null;return (a&&a.status==="open")?a:null;}
 function pushAct(rows){
   if(!rows||!rows.length)return;
-  RP.rows=rows.slice().sort(function(a,b){return b.id-a.id;});
+  RP.rows=rows.slice().sort(function(a,b){return b.id-a.id;}).slice(0,8);
   try{rpRender();}catch(e){}
   rows.slice().sort(function(a,b){return a.id-b.id;}).forEach(function(r){
     if(r.id<=QID)return;QID=r.id;
@@ -957,7 +957,7 @@ function pollAll(){
     renderTop();renderCur();renderTasks();renderLog();renderFocus();renderExtra();
     if(!PLAY)renderActivity(liveAct());
   }).catch(function(){});
-  sb.from("live_activity").select("*").order("id",{asc:false}).limit(8).then(function(r){
+  sb.from("live_activity").select("*").order("id",{ascending:false}).limit(8).then(function(r){
     if(r&&r.data)pushAct(r.data);
   }).catch(function(){});
 }
