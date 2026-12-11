@@ -157,7 +157,7 @@ body .pc-art.tap img{animation:pcTap .6s ease}
 @keyframes pcIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes pcTap{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-9px) scale(1.03)}65%{transform:translateY(0) scale(.99)}100%{transform:translateY(0) scale(1)}}
 @media (max-width:360px){body .pc-art{flex-basis:84px;width:84px;min-height:214px}body .pc-art img{max-height:222px}}
-@media (prefers-reduced-motion:reduce){body .pc-art img{animation:none}}
+@media (prefers-reduced-motion:reduce){body .pc-art img,body .pc-art.tap img{animation:none!important;transform:none!important}}
 
 /* ---- one icon family: same grid, same stroke, same optical size ---- */
 body .g-ic{display:inline-flex;align-items:center;vertical-align:-3px;margin-inline-end:6px;color:var(--gold,#e0b44a)}
