@@ -319,6 +319,7 @@
  async function q(p){try{return (await p).data||[]}catch(e){return []}}
  let plan=null,ex=[],logs=[],hist=[],doneSet=new Set(),prev={},isCoach=false,sess=null,sessT=null;
  const SKEY='d4sess:'+cid+':'+today;
+ const LKEY='d4last:'+cid+':'+today;
  function fmtD(ms){const s=Math.max(0,Math.floor(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
  function loadSess(){try{const v=localStorage.getItem(SKEY); if(v) sess=JSON.parse(v);}catch(e){}}
  function saveSess(){try{if(sess)localStorage.setItem(SKEY,JSON.stringify(sess)); else localStorage.removeItem(SKEY);}catch(e){}}
@@ -396,6 +397,8 @@
     +'<div class="dy-sr">تمارين مكتملة<span>'+AR(doneEx)+' من '+AR(ex.length)+'</span></div>'
     +'<div class="dy-sr">مجموعات مسجلة<span>'+AR(d2)+' من '+AR(tot2)+'</span></div>'
     +'<div class="dy-sr">آخر تسجيل<span>'+(lastD?esc(lastD):'لا توجد بيانات')+'</span></div>';
+   var lastS=null; try{lastS=JSON.parse(localStorage.getItem(LKEY)||'null')}catch(e){}
+   sEl.innerHTML+='<div class="dy-sr">مدة آخر جلسة<span>'+(lastS?fmtD(lastS.ms||(lastS.end-lastS.start)):'—')+'</span></div>';
   }
   document.querySelectorAll('.d4-hd').forEach(h=>h.addEventListener('click',()=>h.parentNode.classList.toggle('open')));
   document.querySelectorAll('.d4-ck').forEach(b=>b.addEventListener('click',()=>saveSet(b.dataset.ex,+b.dataset.set)));
@@ -443,7 +446,7 @@
  function toast(t){const m=document.getElementById('msg'); if(!m) return; m.textContent=t; m.classList.add('on'); setTimeout(()=>m.classList.remove('on'),2600);}
  document.getElementById('d4Start').addEventListener('click',()=>{
   if(isCoach){toast('أنت بتشوف كمدرب — التسجيل متاح للمتدرب فقط');return;}
-  if(sess){const m=Math.round((Date.now()-sess.start)/60000); sess=null; saveSess(); paintSess(); toast('تم إنهاء التمرين — المدة '+AR(m)+' دقيقة');}
+  if(sess){const dur=Date.now()-sess.start; try{localStorage.setItem(LKEY,JSON.stringify({start:sess.start,end:Date.now(),ms:dur}))}catch(e){} const m=Math.round(dur/60000); sess=null; saveSess(); paintSess(); paint(); toast('تم إنهاء التمرين — المدة '+AR(m)+' دقيقة');}
   else {sess={start:Date.now()}; saveSess(); paintSess(); toast('بدأ التمرين — بالتوفيق');}
  });
  document.getElementById('dyDone').addEventListener('click',async()=>{
