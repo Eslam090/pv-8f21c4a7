@@ -200,7 +200,7 @@ body.hmp .mn{display:block!important}
 .hmx .hdch .hi svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .hmx .hexn{font-size:11px;font-weight:800;color:#3B4452;line-height:1.5;margin-bottom:6px}
 .hmx .hre2{font-size:10px;font-weight:700;color:#8A93A2;line-height:1.6;margin-bottom:auto}
-.hmx .hbtn{margin-top:auto;display:block;text-align:center;background:#FFF1E8;color:#F66B0E;font-size:10px;font-weight:900;padding:8px 6px;border-radius:10px;text-decoration:none;min-height:32px;line-height:16px}
+.hmx .hbtn{margin-top:auto;display:flex;align-items:center;justify-content:center;text-align:center;background:#FFF1E8;color:#F66B0E;font-size:10.5px;font-weight:900;padding:8px 6px;border-radius:10px;text-decoration:none;min-height:44px;line-height:16px}
 .hmx .hfl{display:grid;gap:4px;margin-bottom:8px}
 .hmx .hflr{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:10px;font-weight:800;color:#3B4452}
 .hmx .hflr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -218,7 +218,7 @@ body.hmp .mn{display:block!important}
 .hmx .hwrv b i{font-style:normal;font-size:10px;color:#8A93A2;font-weight:800}
 .hmx .hwrv span{font-size:9px;font-weight:800;color:#8A93A2}
 .hmx .hwbtns{display:flex;flex-wrap:nowrap;gap:3px;margin-top:auto}
-.hmx .hwbtns button{flex:1 1 0;min-width:0;border:0;background:#EAF1FE;color:#3985E8;font-family:inherit;font-weight:900;font-size:7.8px;line-height:1;padding:7px 1px;border-radius:8px;min-height:26px;cursor:pointer;white-space:nowrap}
+.hmx .hwbtns button{flex:1 1 0;min-width:0;border:0;background:#EAF1FE;color:#3985E8;font-family:inherit;font-weight:900;font-size:9.5px;line-height:1;padding:7px 1px;border-radius:8px;min-height:44px;cursor:pointer;white-space:nowrap}
 .hmx .hchart{margin:2px 0 6px}
 .hmx .hchart svg{width:100%;height:44px;display:block}
 .hmx .hwk{display:grid;gap:3px;margin-bottom:8px}
