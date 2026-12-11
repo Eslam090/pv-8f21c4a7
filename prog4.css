@@ -50,3 +50,6 @@
  .ds4-tabs button{min-height:40px;font-size:12px}
  #chartWrap .chart{height:190px}
 }
+/* 4 measurements side-by-side on tablet (2 at 390) */
+#meas{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:768px){#meas{grid-template-columns:repeat(4,minmax(0,1fr))}}
