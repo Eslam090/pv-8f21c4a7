@@ -260,6 +260,9 @@ details.more > summary::-webkit-details-marker{display:none}
 .zx{position:absolute;top:14px;inset-inline-start:14px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--goldline);background:rgba(20,20,24,.9);color:var(--gold2);cursor:pointer;display:flex;align-items:center;justify-content:center}
 .zx svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
 @media(max-width:1080px){.zmodal{padding:0}.zframe{border-radius:0;border:0}.zx{top:10px;inset-inline-start:10px;background:rgba(20,20,24,.85)}}
+.gbtn.off{background:#1b1b21;color:#8b8b96;border:1px solid #2b2b33;box-shadow:none;cursor:default}
+.nowline.off .pulse{background:#555;animation:none}
+.nowline.off b{color:#8b8b96}
 </style>
 </head>
 <body>
@@ -455,14 +458,15 @@ function renderCur(){
   var t=TK().filter(function(x){return kind(x.status)==="run"})[0]||null;
   if(!t){$("curBox").innerHTML='<div class="empty">مفيش مهمة جاري تنفيذها دلوقتي.</div>';curId=null;return;}
   curId=t.id;
+  var live=!!(ACT&&ACT.status==="open");
   var p=(t.progress==null||t.progress==="")?null:+t.progress;
   var desc=t.note||t.live_note||t.evidence||"";
   $("curBox").innerHTML=
     '<div class="curt">'+esc(t.title)+'</div>'+
     (desc?'<div class="curd">'+esc(desc)+'</div>':'')+
-    '<div class="gbtn"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>جاري العمل الآن</div>'+
-    '<div class="meta"><span>المالك: '+esc(t.owner||"غير متوفر")+'</span><span>آخر تحديث: '+(t.updated_at?tsTime(t.updated_at):"غير متوفر")+'</span></div>'+
-    '<div class="nowline"><span class="pulse"></span><b>الآن</b><span>'+esc(t.title)+'</span><span class="ago">'+ago(lastEventAt())+'</span></div>';
+    (live?'<div class="gbtn"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>جاري العمل الآن</div>':'<div class="gbtn off"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/></svg>مفيش نشاط</div>')+
+    '<div class="meta"><span>المالك: '+esc(t.owner||"غير متوفر")+'</span><span>'+(live?("آخر تحديث: "+(t.updated_at?tsTime(t.updated_at):"غير متوفر")):"مفيش نشاط مفتوح")+'</span></div>'+
+    (live?'<div class="nowline"><span class="pulse"></span><b>الآن</b><span>'+esc(t.title)+'</span><span class="ago">'+ago(lastEventAt())+'</span></div>':'<div class="nowline off"><span class="pulse"></span><b>مفيش نشاط</b><span>المربع شغال على المعاينة العادية</span></div>');
 }
 function renderTasks(){
   var all=TK(),cur=all.filter(function(t){return t.scope!=="other";});
@@ -522,12 +526,14 @@ function panelBox(){
   var s=Math.min(avail/390,maxH/844);
   PBOX.w=Math.round(390*s+2);
   PBOX.h=Math.round(nh2+844*s);
+  PBOX.avail=Math.round(avail);
   return PBOX;
 }
 function syncPanels(){
   var b=panelBox()||PBOX;
   if(!b||!b.w||!b.h)return;
-  [$("mCode"),$("mImg")].forEach(function(el){if(!el)return;el.style.width=b.w+"px";el.style.height=b.h+"px";});
+  var fullW=b.avail||b.w;
+  [$("mCode"),$("mImg")].forEach(function(el){if(!el)return;el.style.width=fullW+"px";el.style.height=b.h+"px";});
 }
 function fitFrame(){
   var fr=$("frame"),wrap=fr.parentElement;
