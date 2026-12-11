@@ -324,7 +324,7 @@
  var AN=function(n){return String(n)};
  function put(id,v){var e=$(id);if(e)e.innerHTML=v}
  var _pose=(function(){try{return new URLSearchParams(location.search).get('pose')||''}catch(e){return ''}})();
- if(window.GOLD_CHAR_HERO||window.GOLD_CHAR)$('#hero').src=(_pose==='hero'?(window.GOLD_CHAR_HERO||window.GOLD_CHAR):(window.GOLD_CHAR_LEAN||window.GOLD_CHAR_HERO||window.GOLD_CHAR));
+ if(window.GOLD_CHAR_HERO||window.GOLD_CHAR)$('#hero').src=(_pose==='lean'?(window.GOLD_CHAR_LEAN||window.GOLD_CHAR_HERO||window.GOLD_CHAR):(window.GOLD_CHAR_HERO||window.GOLD_CHAR_LEAN||window.GOLD_CHAR));
  var _w=$('.wrap');
  if(_w){
   var _st=document.createElement('div');_st.className='stage';
