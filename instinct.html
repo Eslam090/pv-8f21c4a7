@@ -584,7 +584,7 @@ function curTask(){var tk=TK();for(var i=0;i<tk.length;i++)if(tk[i].id===curId)r
 function placeCursor(){
   var a=ACT;
   if(a&&a.status==="open"&&a.kind==="browser-edit"){placeCursorAt(a.target,a.caption);return;}
-  if(a&&a.status==="open"&&a.caption)return;
+  if(a)return; /* أي نشاط مسجّل (شغال أو مقفول) بيملك الكابشن — الـidle بيكتبه في التيك */
   var fr=$("frame"),cu=$("cur"),cap=$("cap"),t=curTask();
   var title=t?t.title:"";
   var doc=null;
