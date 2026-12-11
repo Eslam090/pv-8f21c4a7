@@ -26,7 +26,7 @@ function share(){
 
 /* ===== نسب وأرقام ===== */
 function ringPct(){
- if(!pts.length||target==null)return null;
+ if(pts.length<2||target==null)return null;
  const cur=+pts[pts.length-1].weight,start=+pts[0].weight,span=Math.abs(start-target);
  if(!span)return cur===target?100:null;
  return Math.min(100,Math.max(0,Math.round(Math.abs(start-cur)/span*100)));
@@ -218,7 +218,7 @@ function hxBlocks(){
   el.innerHTML='<div class="hx-hdr"><div style="font-weight:700;font-size:16px;color:#171923;line-height:1.2;font-family:Alexandria,system-ui,sans-serif">د. إسلام راشد</div><div class="hx-ha"><button class="hx-ib" id="hxBell" aria-label="الإشعارات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg></button></div></div>'
    +'<div class="hx-bar"><span>'+ds+'</span><b>كابتن إسلام · متابعتك</b></div>'
    +'<div class="hx-w"><div><div class="l">الوزن الحالي</div><div><span class="n">'+(w==null?'—':AN(w))+'</span> <span class="u">كجم</span></div>'
-   +'<div class="pills"><span>'+(p==null?'الهدف غير محدد':'تحقيق الهدف '+AN(p)+'%')+'</span><span>'+(d==null?'لا يوجد تغير':((d>0?'+':'')+AN(d)+' كجم'))+'</span></div></div>'
+   +'<div class="pills"><span>'+(target==null?'الهدف غير محدد':'من هدفك')+'</span><span>'+(d==null?'لا يوجد تغير':((d>0?'+':'')+AN(d)+' كجم'))+'</span></div></div>'
    +'<div class="hx-ring">'+(p==null?'—':AN(p)+'%')+'</div></div>';
   hm.insertBefore(el, st);
   var b=document.getElementById('hxBell'); if(b) b.addEventListener('click',function(){var t=document.getElementById('tchb'); if(t)t.click();});
