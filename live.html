@@ -630,6 +630,9 @@ function norm(p){
 async function fromTable(){
   if(!window.supabase||!window.SB)return null;
   var sb=window.supabase.createClient(SB.url,SB.key);
+  var sess=null;
+  try{ sess=(await sb.auth.getSession()).data.session; }catch(e){ sess=null; }
+  if(!sess)return null;
   var r=await sb.from("live_status").select("payload,updated_at").eq("id","live").maybeSingle();
   if(r.error)return null;
   if(!r.data||!r.data.payload)return null;
