@@ -88,7 +88,7 @@ html:not(.locked) #lock{display:none}
 .mk2 svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:3}
 
 /* log */
-.logd > summary{list-style:none;cursor:pointer;font-size:14.5px;font-weight:800;display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.logd > summary{list-style:none;cursor:pointer;font-size:14.5px;font-weight:800;display:flex;align-items:center;gap:8px;margin-bottom:2px;min-width:0;overflow:hidden}
 .logd > summary::-webkit-details-marker{display:none}
 .logd > summary svg{width:16px;height:16px;stroke:var(--gold);fill:none;stroke-width:1.9}
 .logd[open] > summary{margin-bottom:10px}
@@ -108,7 +108,7 @@ html:not(.locked) #lock{display:none}
 .prog{min-width:0}
 .prog .bar{min-width:40px}
 .pc{white-space:nowrap}
-.peek{margin-inline-start:auto;color:var(--mut);font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62%}
+.peek{margin-inline-start:auto;color:var(--mut);font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1;text-align:left;direction:rtl}
 .peek i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-inline-end:5px;animation:pl 1.6s infinite}
 .lg .last{display:flex;align-items:center;gap:6px;justify-content:flex-end;color:var(--mut);font-size:11px;font-weight:700;margin-top:8px;border-top:1px solid #1e1e24;padding-top:8px}
 
@@ -393,7 +393,7 @@ function renderLog(){
   var running=TK().some(function(t){return kind(t.status)==="run"});
   var pk=$("logPeek");
   var ev=(DATA.events||[]).slice().sort(function(a,b){return Date.parse(b.t)-Date.parse(a.t)}).slice(0,20);
-  if(pk){pk.innerHTML=ev.length?((running?'<i></i>':'')+esc(tsTime(ev[0].t)||"")+' · '+esc(String(ev[0].txt||"").slice(0,42))):'';}
+  if(pk){pk.innerHTML=ev.length?((running?'<i></i>':'')+(tsTime(ev[0].t)||"")+' · '+esc(String(ev[0].txt||"").slice(0,40))):'';}
   if(ev.length){
     $("log").innerHTML=ev.map(function(e,i){
       var w=String(e.who||""),cls=(w.indexOf("الموقع")>-1||w.indexOf("موقع")>-1)?"who site":"who";
