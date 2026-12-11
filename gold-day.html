@@ -213,7 +213,7 @@
   cid=new URLSearchParams(location.search).get('client')||me;
   var day=new URLSearchParams(location.search).get('day')||'';
   var pl=await q(sb.from('workout_plans').select('*').eq('client_id',cid).order('created_at',{ascending:false}).limit(1));
-  plan=(pl&&pl[0])||null;
+  plan=(pl&&pl.data&&pl.data[0])||null;
   var r=await Promise.all([
    plan?q(sb.from('plan_exercises').select('*').eq('plan_id',plan.id).order('position')):Promise.resolve({data:[]}),
    q(sb.from('set_logs').select('exercise_id,log_date,set_no,weight,reps,done').eq('client_id',cid).eq('log_date',today).limit(500))
