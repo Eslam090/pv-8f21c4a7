@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="app.css?v=27"><link rel="stylesheet" href="ui3.css?v=18"><link rel="stylesheet" href="dk.css?v=1"><link rel="stylesheet" href="lt.css?v=1"><link rel="stylesheet" href="hdr.css?v=7"><link rel="stylesheet" href="v2.css?v=54">
 <style>
 body{background:#F5F6FA;font-family:Alexandria,system-ui,-apple-system,sans-serif}
-#pg{max-width:1080px;margin:0 auto;padding:10px 12px 96px;display:grid;gap:11px}
+#pg{max-width:1080px;margin:0 auto;padding:10px 12px 96px;display:grid;gap:11px;align-content:start;align-items:start}
 #pg .ph{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 0}
 #pg .ph b{font-size:19px;font-weight:900;color:#171923}
 #pg .ph .mini{font-size:10px;font-weight:800;color:#6B7280;background:#fff;border-radius:999px;padding:5px 11px;box-shadow:0 1px 3px rgba(16,24,40,.06)}
@@ -22,8 +22,8 @@ body{background:#F5F6FA;font-family:Alexandria,system-ui,-apple-system,sans-seri
 .hero .hp{position:relative;border-radius:14px;overflow:hidden;height:120px;background:#1C2229}
 .hero .hp img{width:100%;height:100%;object-fit:cover;display:block}
 .hero .hp:after{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:24px;background:linear-gradient(90deg,rgba(255,107,53,.8),rgba(255,107,53,0))}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-.tl{border-radius:16px;padding:8px 7px 7px;display:grid;gap:3px;justify-items:start;text-decoration:none;color:inherit;position:relative;min-width:0}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;align-items:start}
+.tl{border-radius:16px;padding:8px 7px 7px;display:grid;gap:3px;align-content:start;justify-items:start;text-decoration:none;color:inherit;position:relative;min-width:0}
 .tl .ti{width:26px;height:26px;border-radius:9px;background:rgba(255,255,255,.72);display:grid;place-items:center;justify-self:end}
 .tl .ti svg{width:15px;height:15px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tl .tv{font-size:14px;font-weight:900;color:#171923;line-height:1.1;letter-spacing:-.3px}
@@ -179,7 +179,7 @@ function render(cid,WL,CK,TG,plan,DL,SL,EX){
   else if(s.total===0){st='راحة';stBg='#E9F7F1';stCol='#0F8A63'}
   else{st='لم يبدأ';stBg='#EEF1F6';stCol='#5A6573'}
   var cls='day'+(i===curIdx?' cur':'')+(s.total===0?' rest':'');
-  var pr=(i===curIdx&&s.total>0)?'<div class="pr"><span>'+s.n+' / '+s.total+' التمارين المكتملة</span><span class="bar2"><i style="width:'+Math.round(s.n/s.total*100)+'%"></i></span></div>':'';
+  var pr=(i===curIdx&&s.total>0)?'<div class="pr"><span><bdi dir="ltr">'+s.n+' / '+s.total+'</bdi> التمارين المكتملة</span><span class="bar2"><i style="width:'+Math.round(s.n/s.total*100)+'%"></i></span></div>':'';
   return '<a class="'+cls+'" href="day4.html?day='+encodeURIComponent(sec)+'&client='+cid+'">'
    +'<span class="num" style="background:'+col+'">'+num2+'</span>'
    +'<span class="tx"><b>يوم '+(i+1)+' — '+s.label+'</b><span>'+(TAG[i]||'قوة • Strength')+'</span></span>'
