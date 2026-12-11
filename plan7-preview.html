@@ -189,7 +189,7 @@ function render(cid,WL,CK,TG,DL,SL,EX){
   var st=s.state==='done'?'مكتمل':(s.state==='prog'?'جاري':(s.total===0?'راحة':'لم يبدأ'));
   var pct=s.total?Math.round(s.n/s.total*100):0;
   var ft=s.total?'<div class="ft"><span class="bar"><i style="width:'+pct+'%"></i></span><span class="cnt"><bdi dir="ltr">'+s.n+' من '+s.total+'</bdi></span></div>':'<div class="ft"><span class="cnt">يوم راحة</span></div>';
-  return '<a class="p7-d" style="--c:'+c[0]+';--e:'+c[1]+';color:'+c[2]+'" href="day4.html?day='+encodeURIComponent(sec)+'&client='+cid+'">'
+  return '<a class="p7-d'+(isCur?' cur':'')+'" style="--c:'+c[0]+';--e:'+c[1]+';color:'+c[2]+'" href="day4.html?day='+encodeURIComponent(sec)+'&client='+cid+'">'
    +(isCur?'<span class="you">إنت هنا</span>':'')
    +'<div class="top"><span class="th">'+imgTag(s)+'</span><span class="st'+(s.state==='done'?' ok':'')+'">'+st+'</span></div>'
    +'<div class="n"><bdi dir="ltr">'+String(i+1).padStart(2,'0')+'</bdi></div>'
