@@ -65,27 +65,30 @@
     var wrap = document.querySelector('.wrap');
     if (!cfg || !wrap) return;
 
-    /* ---------- character slot ---------- */
-    var img = (window.POSES && window.POSES[cfg.k]) || S;
-    if (img) {
-      var sec = document.createElement('section');
-      sec.className = 'pchar';
-      sec.setAttribute('data-pose', cfg.k);
-      sec.innerHTML =
-        '<div class="pchar-txt"><b class="pchar-t">' + cfg.t + '</b>' +
-        '<span class="pchar-s">' + cfg.s + '</span></div>' +
-        '<div class="pchar-art" tabindex="0" role="img" aria-label="شخصية المدرب">' +
-        '<span class="pchar-glow" aria-hidden="true"></span>' +
-        '<img alt="" src="' + img + '"></div>';
-      var anchor = wrap.querySelector('section.card');
-      if (anchor) {
-        var top = anchor;
-        while (top.parentNode && top.parentNode !== wrap) top = top.parentNode;
-        if (top.parentNode === wrap) wrap.insertBefore(sec, top);
-        else wrap.insertBefore(sec, wrap.firstChild);
-      } else wrap.appendChild(sec);
+    /* ---------- character: own column inside the first real card ---------- */
+    var card = wrap.querySelector('section.card');
+    if (card) {
+      var head = card.querySelector('.h3, .g-card__hd');
+      card.classList.add('pc-card');
+      var row = document.createElement('div');
+      row.className = 'pc-row';
+      var body = document.createElement('div');
+      body.className = 'pc-body';
+      var kids = [];
+      for (var c = card.firstChild; c; c = c.nextSibling) if (c !== head) kids.push(c);
+      for (var k = 0; k < kids.length; k++) body.appendChild(kids[k]);
+      var art = document.createElement('div');
+      art.className = 'pc-art';
+      art.setAttribute('tabindex', '0');
+      art.setAttribute('role', 'img');
+      art.setAttribute('aria-label', 'شخصية المدرب');
+      art.innerHTML = '<span class="pc-glow" aria-hidden="true"></span><img alt="" src="' +
+        ((window.POSES && window.POSES[cfg.k]) || S) + '">';
+      row.appendChild(body);
+      row.appendChild(art);
+      if (head && head.nextSibling) card.insertBefore(row, head.nextSibling);
+      else card.appendChild(row);
 
-      var art = sec.querySelector('.pchar-art');
       var el = art.querySelector('img');
       if (!(window.POSES && window.POSES[cfg.k])) {
         var sc = document.createElement('script');
