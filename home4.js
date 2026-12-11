@@ -135,7 +135,8 @@ function coachHtml(){
 
 let kcal=null;
 function render(){
- /* الأفاتار: حروف بس (tvn.js بيحط أول حرف من الاسم) — مفيش صورة لوجو في السلوت */
+ /* الأفاتار: حروف بس — «د.إ» (مفيش صورة لوجو في السلوت) */
+ const av0=document.getElementById('av2'); if(av0&&av0.textContent.trim()!=='د.إ'){av0.textContent='د.إ';}
  $('hSt').innerHTML=statsHtml();
  $('hExIn').innerHTML=exHtml();
  $('hFoodIn').innerHTML=foodHtml();
@@ -218,6 +219,7 @@ function hxBlocks(){
    +'<div class="hx-w"><div><div class="l">الوزن الحالي</div><div><span class="n">'+(w==null?'—':AN(w))+'</span> <span class="u">كجم</span></div>'
    +'<div class="pills"><span>'+(target==null?'الهدف غير محدد':'من هدفك')+'</span><span>'+(d==null?'لا يوجد تغير':((d>0?'+':'')+AN(d)+' كجم'))+'</span></div></div>'
    +'<div class="hx-ring">'+(p==null?'—':AN(p)+'%')+'</div></div>';
+  var avx=document.getElementById('av2'); if(avx&&avx.textContent.trim()!=='د.إ'){avx.textContent='د.إ';}
   hm.insertBefore(el, st);
   var b=document.getElementById('hxBell'); if(b) b.addEventListener('click',function(){var t=document.getElementById('tchb'); if(t)t.click();});
  }catch(e){}
