@@ -1,10 +1,13 @@
 import fs from 'node:fs';
 import { execSync } from 'node:child_process';
 const SUPA0=process.env.SUPABASE_URL, KEY0=process.env.SUPABASE_SERVICE_ROLE_KEY;
-if(!SUPA0||!KEY0){console.error('لازم SUPABASE_URL و SUPABASE_SERVICE_ROLE_KEY');process.exit(1)}
+if(!SUPA0||!KEY0){
+  console.warn('[status-auto] تنبيه: SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY مش موجودين — تم تخطي تحديث الحالة. النشر بيكمل عادي.');
+  process.exit(0);
+}
 const cur=await fetch(SUPA0+'/rest/v1/live_status?id=eq.live&select=payload',{headers:{apikey:KEY0,Authorization:'Bearer '+KEY0}});
 const rows=await cur.json();
-if(!rows.length){console.error('مفيش صف live في live_status');process.exit(1)}
+if(!rows.length){console.warn('[status-auto] مفيش صف live في live_status — تخطي.');process.exit(0)}
 const j=rows[0].payload;
 const now=new Date();
 const cairo=d=>new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',hour12:false}).format(d);
@@ -34,11 +37,11 @@ j.history=h;
 /* الداتا بقت في جدول محمي: public.dashboard_data (kind='status'). مفيش ملف عام. */
 const SUPA=process.env.SUPABASE_URL, KEY=process.env.SUPABASE_SERVICE_ROLE_KEY;
 if(!SUPA||!KEY){
-  console.error('لازم SUPABASE_URL و SUPABASE_SERVICE_ROLE_KEY — مفيش كتابة على ملف عام.');
-  process.exit(1);
+  console.warn('[status-auto] تنبيه: مفاتيح الداتابيز مش موجودة — تم تخطي الكتابة. النشر بيكمل عادي.');
+  process.exit(0);
 }
 const r=await fetch(SUPA+'/rest/v1/rpc/live_status_put',{method:'POST',
   headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},
   body:JSON.stringify({p_id:'live',p_payload:j})});
-if(!r.ok){console.error('live_status_put failed',r.status,await r.text());process.exit(1)}
+if(!r.ok){console.warn('[status-auto] فشل تحديث live_status:',r.status,(await r.text()).slice(0,200),'— النشر بيكمل عادي.');process.exit(0)}
 console.log('live_status(live) updated',j.generated_at,j.build.commit);
