@@ -60,14 +60,19 @@ body{background:#F5F6FA;font-family:Alexandria,system-ui,-apple-system,sans-seri
 .pl4-ach .pl4-tr{width:34px;height:34px;border-radius:10px;background:#FFE8C7;display:grid;place-items:center}
 .pl4-ach .pl4-tr svg{width:20px;height:20px;fill:none;stroke:#D98A1B;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(min-width:900px){
- #pl4pg{grid-template-columns:1fr 1fr;align-items:start}
- #pl4pg .pl4-ph,#pl4pg .pl4-hero,#pl4pg .pl4-tiles,#pl4pg .pl4-card,#pl4pg .pl4-ach{grid-column:1/-1}
- .pl4-hero{grid-template-columns:minmax(0,1fr) 240px}
- .pl4-hero .pl4-hp{height:180px}
- .pl4-hero .pl4-bw{font-size:44px}
- .pl4-day{grid-template-columns:44px minmax(0,1fr) 64px 18px;grid-template-areas:"num tx an go" "st st st st" "pr pr pr pr"}
- .pl4-day .pl4-tx b{font-size:14px}
+ #pl4pg{grid-template-columns:1fr;max-width:820px;margin:0 auto}
+ .pl4-hero{grid-template-columns:minmax(0,1fr) 260px}
+ .pl4-hero .pl4-hp{height:172px}
+ .pl4-hero .pl4-bw{font-size:42px}
+ .pl4-tl .pl4-tv{font-size:18px}
+ .pl4-tl .pl4-tt{font-size:10px}
+ .pl4-day{grid-template-columns:46px auto minmax(0,1fr) 64px 20px;gap:6px 10px;padding:9px}
+ .pl4-day .pl4-tx b{font-size:14.5px}
+ .pl4-day .pl4-tx span{font-size:10px}
  .pl4-day .pl4-an{width:64px;height:64px}
+ .pl4-day .pl4-num{width:46px;height:48px;font-size:16px}
+ .pl4-day .pl4-st{font-size:9.5px}
+ .pl4-ph2 b{font-size:16px}
 }
 </style></head><body>
 <div id="pl4pg">
