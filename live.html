@@ -390,7 +390,7 @@ function norm(p){
   if(!tasks.length)return null;
   var tested=null;
   if(p.tested)tested={pages:vals(p.tested),errors:p.tests_errors||[],console_total:(p.tests_console_total==null?null:p.tests_console_total),generated_at:p.tests_generated_at||null};
-  return {tasks:{items:tasks,updated_at:p.generated_at||null,tasks_updated:p.tasks_updated||null},
+  return {tasks:{items:tasks,updated_at:p.generated_at||null,tasks_updated:p.tasks_updated||null,recent_updates:p.recent_updates||[],history:p.history||[]},
           tested:tested,conflicts:p.conflicts||[],focus:p.focus||null};
 }
 async function load(){
