@@ -108,8 +108,8 @@ html:not(.locked) #lock{display:none}
 .pwrap{position:relative;display:flex;justify-content:center;align-items:center;flex:1;background:radial-gradient(ellipse at 50% 0%,#1b1b21,#0f0f12 70%);border-radius:12px;padding:18px 12px}
 .phone{position:relative;width:min(390px,100%);border-radius:26px;overflow:hidden;border:1px solid #33333c;background:#000;box-shadow:0 18px 40px rgba(0,0,0,.55)}
 .phone .notch{height:26px;background:#000;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:11px;color:#cfcfd6;font-weight:700}
-#frame{display:block;width:100%;height:min(58vh,560px);border:0;background:#0d0d0f}
-.fwrap{position:relative}
+#frame{display:block;width:390px;height:844px;border:0;background:#0d0d0f;transform-origin:top center;flex:0 0 auto}
+.fwrap{position:relative;overflow:hidden;display:flex;justify-content:center}
 .cur2{position:absolute;width:26px;height:26px;pointer-events:none;transition:top .6s ease,left .6s ease;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6));z-index:4}
 .cur2 svg{width:26px;height:26px;fill:var(--gold2);stroke:#6b5000;stroke-width:1.2}
 .cur2::after{content:"";position:absolute;top:-9px;left:-9px;width:44px;height:44px;border-radius:50%;border:2px solid var(--gold2);opacity:.5;animation:ring 2.4s infinite}
@@ -134,7 +134,7 @@ html:not(.locked) #lock{display:none}
  .bnav button{appearance:none;border:0;background:transparent;font:inherit;color:var(--mut);font-size:10px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 6px;border-radius:10px;cursor:pointer;flex:1;min-width:0}
  .bnav button svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8}
  .bnav button.on{color:var(--gold)}
- .app{padding-bottom:64px}
+ .app{padding-bottom:96px}
 }
 
 /* extra */
@@ -185,7 +185,7 @@ details.more > summary::-webkit-details-marker{display:none}
  .prev{padding:10px 10px 12px}
  .prev .ph{font-size:12.5px;margin-bottom:8px}
  .pwrap{padding:8px 6px}
- #frame{height:29vh;min-height:190px}
+ .fwrap{height:34vh;min-height:210px}
  .phone .notch{height:22px;font-size:10px}
  .cap2{margin-top:8px}
  .cap2 span{font-size:11px;padding:5px 12px}
@@ -250,7 +250,7 @@ details.more > summary::-webkit-details-marker{display:none}
         <div class="phone">
           <div class="notch"><span id="clock">—</span><span>▮▮▮</span></div>
           <div class="fwrap">
-            <iframe id="frame" src="about:blank" title="معاينة التطبيق"></iframe>
+            <iframe id="frame" src="about:blank" title="معاينة التطبيق" scrolling="no"></iframe>
             <div class="cur2" id="cur"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10.4 19z"/></svg></div>
           </div>
         </div>
@@ -382,6 +382,14 @@ function renderLog(){
     return '<div class="r"><span class="t ltn">'+(tsTime(u.ts)||"—")+'</span><span class="d"></span><span class="x">'+esc(u.text)+'</span></div>';
   }).join(""):'<div class="empty">مفيش سجل لسه.</div>';
 }
+function fitFrame(){
+  var fr=$("frame"),wrap=fr.parentElement;
+  if(!wrap||!wrap.clientHeight)return 1;
+  var s=Math.min(1,wrap.clientHeight/844);
+  fr.style.transform="scale("+s+")";
+  fr.style.marginBottom=(-(844*(1-s)))+"px";
+  return s;
+}
 function renderFocus(){
   var f=DATA.focus||{},url=f.url||"";
   if(url&&url.indexOf("v=")<0){url+=(url.indexOf("?")>-1?"&":"?")+"v="+(Date.parse(DATA.tasks.updated_at||"")||Date.now());}
@@ -400,17 +408,19 @@ function placeCursor(){
     var sels=['[data-live-focus]','.hero h1','h1','header','main','body'];
     for(var i=0;i<sels.length;i++){var el=doc.querySelector(sels[i]);if(el){target=el;break;}}
   }
-  var fw=fr.getBoundingClientRect();
-  if(target&&fw.width>40){
+  var sc=fitFrame();
+  var wrap=fr.parentElement,wr=wrap.getBoundingClientRect();
+  var visW=390*sc, offX=(wr.width-visW)/2;
+  if(target){
     var r=target.getBoundingClientRect();
-    var x=Math.max(8,Math.min(fw.width-34,r.left+r.width/2));
-    var y=Math.max(8,Math.min(fw.height-44,r.top+Math.min(r.height/2,140)));
+    var x=offX+Math.max(4,Math.min(visW-24,(r.left+r.width/2)*sc));
+    var y=Math.max(4,Math.min(wr.height-30,r.top*sc+Math.min(r.height/2,120)*sc));
     cu.style.left=(x-13)+"px";
     cu.style.top=(y-13)+"px";
     var label=((target.getAttribute&&(target.getAttribute("aria-label")||target.getAttribute("data-live-label")))||(target.textContent||"").replace(/\s+/g," ").trim().slice(0,44));
     cap.textContent=label?("بيشتغل على: "+label):("بيشتغل على: "+title);
   }else{
-    cu.style.left="46%";cu.style.top="28%";
+    cu.style.left=(offX+visW/2-13)+"px";cu.style.top=(wr.height*0.22)+"px";
     cap.textContent=title?("بيشتغل على: "+title):"بيشتغل على: غير متوفر";
   }
 }
