@@ -486,18 +486,28 @@ function renderLog(){
     return '<div class="r"><span class="t ltn">'+(tsTime(u.ts)||"—")+'</span><span class="d"></span><span class="x">'+esc(u.text)+'</span></div>';
   }).join(""):'<div class="empty">مفيش سجل لسه.</div>';
 }
-var PBOX={w:0,h:0};
-function measurePhone(){
-  var ph=$("mBrowser"),fw=$("fwrap");
-  if(!ph||!fw||!fw.clientWidth||!ph.clientWidth)return null;
-  var notch=ph.querySelector(".notch");
-  PBOX.w=Math.round(ph.getBoundingClientRect().width);
-  PBOX.h=Math.round(fw.getBoundingClientRect().height+(notch?notch.getBoundingClientRect().height:0));
+var PBOX={w:0,h:0},NOTCHH=0;
+function panelBox(){
+  var ph=$("mBrowser");
+  if(ph&&ph.clientWidth){
+    var notch=ph.querySelector(".notch");
+    var nh=notch?notch.getBoundingClientRect().height:0;
+    if(nh)NOTCHH=nh;
+  }
+  var nh2=NOTCHH||26;
+  var w=$("pwrap");if(!w)return null;
+  var cs=getComputedStyle(w);
+  var avail=w.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0);
+  if(!avail)return null;
+  var maxH=Math.min(window.innerHeight*0.52,540);
+  var s=Math.min(avail/390,maxH/844);
+  PBOX.w=Math.round(390*s+2);
+  PBOX.h=Math.round(nh2+844*s);
   return PBOX;
 }
 function syncPanels(){
-  var b=measurePhone()||PBOX;
-  if(!b.w||!b.h)return;
+  var b=panelBox()||PBOX;
+  if(!b||!b.w||!b.h)return;
   [$("mCode"),$("mImg")].forEach(function(el){if(!el)return;el.style.width=b.w+"px";el.style.height=b.h+"px";});
 }
 function fitFrame(){
