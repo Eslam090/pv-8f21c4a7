@@ -155,8 +155,8 @@
   .rowB .kcard .bars b{font-size:8px;line-height:1.1}
   .rowB .kcard .bars>*{min-width:0;width:100%}
   .rowB .kcard .ring3{position:absolute;left:6px;bottom:16px;width:52px;height:52px;margin:0}
-  .rowB .kcard .g-btn--wide{position:absolute;left:64px;right:44px;bottom:18px;width:auto;height:48px;
-    margin:0;font-size:15px;font-weight:900;border-radius:13px;
+  .rowB .kcard .g-btn--wide{position:absolute;left:62px;right:34px;bottom:18px;width:auto;height:48px;
+    margin:0;font-size:13.5px;font-weight:900;border-radius:14px;white-space:nowrap;
     box-shadow:0 8px 22px rgba(212,175,55,.38),0 0 0 1px rgba(212,175,55,.5) inset}
   .rowB .ncard{position:absolute;right:0;bottom:0;width:56px;padding:8px 4px;z-index:7}
   .rowB .ncard .nlab{font-size:10px}
@@ -202,7 +202,7 @@
     background:radial-gradient(ellipse at center,rgba(224,180,74,.30),rgba(224,180,74,.10) 52%,transparent 76%);
     box-shadow:0 0 0 1.5px rgba(224,180,74,.70),0 0 46px 8px rgba(224,180,74,.34),0 10px 26px rgba(0,0,0,.55)}
   .floor::after{content:"";position:absolute;inset:8px 6%;border-radius:50%;box-shadow:0 0 0 1px rgba(224,180,74,.45),inset 0 0 26px rgba(224,180,74,.18)}
-  .character{position:absolute;z-index:6;right:4px;bottom:18px;height:62dvh;width:auto;max-width:none;
+  .character{position:absolute;z-index:6;right:4px;bottom:18px;height:min(75dvh,700px);width:auto;max-width:none;
     pointer-events:none;user-select:none;
     filter:drop-shadow(0 22px 18px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(224,180,74,.22))}
   .character img{height:100%;width:auto;display:block;object-fit:contain;object-position:bottom center}
@@ -292,10 +292,8 @@
 
  <nav class="g-nav">
   <a class="on" href="gold-home.html"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</a>
-  <a href="plan4.html"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg>التمارين</a>
-  <a href="diet.html"><svg viewBox="0 0 24 24"><path d="M12 7c-1-2.4-3-3.6-6-3.6 0 3.2 2 5.2 5 5.2-1 4.2-3 6.2-3 10.2"/><path d="M12 7c1-2.4 3-3.6 6-3.6 0 3.2-2 5.2-5 5.2 1 4.2 3 6.2 3 10.2"/></svg>التغذية</a>
-  <a href="progress4.html"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9"/></svg>التقدم</a>
-  <a href="more.html"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>المزيد</a>
+  <a href="plan4.html"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 2v4M16 2v4M4 9h16"/></svg>التمارين</a>
+  <a href="more.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20c.6-4 3.7-6 7.5-6s6.9 2 7.5 6"/></svg>حسابي</a>
  </nav>
 
  <div class="cstrip" id="cstrip" role="button" tabindex="0" aria-label="ملاحظات المدرب">
