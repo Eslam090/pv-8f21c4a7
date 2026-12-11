@@ -33,6 +33,9 @@
       t=setTimeout(function(){t=0;window.EX900_FILL();},60);
     }).observe(document.documentElement,{childList:true,subtree:true});
   }
+  /* the data files (ex900-1..14) arrive after this one; their load is not a DOM mutation,
+     so the observer never sees it. Fill again once everything is in. */
+  window.addEventListener('load',function(){window.EX900_FILL();setTimeout(window.EX900_FILL,400);setTimeout(window.EX900_FILL,1500);});
   if(document.readyState!=='loading') setTimeout(window.EX900_FILL,0);
   else document.addEventListener('DOMContentLoaded',window.EX900_FILL);
 })();
