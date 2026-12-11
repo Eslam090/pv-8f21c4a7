@@ -577,8 +577,8 @@ function renderTasks(){
       : c==="wait"?'<span class="bdg wait">مستني ردك</span>'
       :'<span class="bdg na">'+esc(lab)+'</span>';
     return '<div class="tr"><div class="ti">'+esc(t.title)+'<small>'+(t.progress&&isNaN(+t.progress)?esc(t.progress):(t.eta?"الوقت المتوقع: "+(t12(t.eta)||esc(t.eta)):""))+'</small></div>'+
-      '<div class="ow">'+esc(t.owner||"غير متوفر")+'</div><div class="pr">'+(isFinite(p)?ar(p)+"٪":"غير متوفر")+'</div>'+
-      '<div class="pb '+(c==="done"?"done":"")+'"><i style="width:'+(isFinite(p)?Math.min(100,p):0)+'%"></i></div></div>';
+      '<div class="ow">'+esc(t.owner||"غير متوفر")+'</div><div class="pr">'+(p==null||!isFinite(p)?"غير متوفر":ar(p)+"٪")+'</div>'+
+      '<div class="pb '+(c==="done"?"done":"")+'"><i style="width:'+(p==null||!isFinite(p)?0:Math.min(100,p))+'%"></i></div></div>';
   }).join(""):'<div class="empty">مفيش مهام بالفلتر ده.</div>';
 }
 function renderFoot(){
