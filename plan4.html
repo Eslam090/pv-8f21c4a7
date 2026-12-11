@@ -178,6 +178,14 @@ function render(cid,WL,CK,TG,plan,DL,SL,EX){
   +tile(TI.rec,'#E7F7F9','غير مسجل','لا توجد بيانات')
   +tile(TI.nut,'#E9F7F1',(dPct==null?'—':dPct+'%'),'الالتزام الغذائي')
   +tile(TI.ex,'#FFF1EA',wkDone+' / '+order.length,'حصص الأسبوع');
+ var exById={};EX.forEach(function(e){exById[e.id]=e});
+ function esc9(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ function dayImgTag(s){
+  var f=exById[s.ids[0]]||{}; var ip=f.image_start||'';
+  var u=window.EX900_URL?window.EX900_URL(ip):'';
+  if(u) return '<img class="pl4-an" src="'+u+'" alt="" loading="lazy">';
+  return '<img class="pl4-an" src="'+(window.EX900_PH||'')+'" data-ex900="'+esc9(ip)+'" data-ph="1" alt="" loading="lazy">';
+ }
  var rows=order.map(function(sec,i){
   var s=bySec[sec],num2=String(i+1).padStart(2,'0'),col=COL[i%4],st,stBg,stCol;
   if(s.state==='done'){st='مكتمل';stBg='#E9F7F1';stCol='#0F8A63'}
@@ -189,7 +197,7 @@ function render(cid,WL,CK,TG,plan,DL,SL,EX){
   return '<a class="'+cls+'" href="day4.html?day='+encodeURIComponent(sec)+'&client='+cid+'">'
    +'<span class="pl4-num" style="background:'+col+'">'+num2+'</span>'
    +'<span class="pl4-tx"><b>يوم '+(i+1)+' — '+s.label+'</b><span>'+(TAG[i]||'قوة • Strength')+'</span></span>'
-   +'<img class="pl4-an" src="'+(AN[i]||AN[0])+'" alt="">'
+   +dayImgTag(s)
    +'<span class="pl4-go">‹</span>'
    +'<span class="pl4-st" style="background:'+stBg+';color:'+stCol+'">'+st+'</span>'
    +pr+'</a>';
@@ -199,4 +207,4 @@ function render(cid,WL,CK,TG,plan,DL,SL,EX){
  var ab=$('achB');if(ab)ab.onclick=function(){location.href='progress4.html?client='+cid};
 }
 })();
-</script><script src="imgzoom.js?v=1"></script></body></html>
+</script><script src="imgzoom.js?v=1"></script><script src="ex900-1.js?v=1"></script><script src="ex900-2.js?v=1"></script><script src="ex900-3.js?v=1"></script><script src="ex900-4.js?v=1"></script><script src="ex900-5.js?v=1"></script><script src="ex900-6.js?v=1"></script><script src="ex900-7.js?v=1"></script><script src="ex900-8.js?v=1"></script><script src="ex900-9.js?v=1"></script><script src="ex900-10.js?v=1"></script><script src="ex900-11.js?v=1"></script><script src="ex900-12.js?v=1"></script></body></html>
