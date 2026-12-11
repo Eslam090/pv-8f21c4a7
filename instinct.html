@@ -1019,6 +1019,9 @@ function bsSlideFiles(){
     return {title:"ملفات آخر كوميت"+(BS.d.top?" ("+String(BS.d.top).slice(0,7)+")":""),kind:"GitHub",
       html:f.slice(0,7).map(function(x,i){
         return '<div class="brow mono" style="animation-delay:'+(i*90)+'ms"><span class="x">'+esc(x.name)+'</span><span class="add">+'+ar(x.add)+'</span><span class="del">-'+ar(x.del)+'</span></div>';}).join("")+
+        (!(BS.d.patch&&BS.d.patch.length)?('<div class="bpatch"><span class="cap">GitHub مش بيبعت diff للملفات الكبيرة — دي أوزان التغيير الحقيقية</span>'+
+          f.map(function(x){var tot=Math.max(1,x.add+x.del),w=Math.round(x.add/tot*100);
+            return '<span class="h">'+esc(x.name.slice(-34))+'</span>\n<span class="pl">'+Array(Math.max(1,Math.round(w/4))).join("█")+'</span><span class="mi">'+Array(Math.max(1,Math.round((100-w)/4))).join("█")+'</span> <span class="h">'+ar(w)+'٪ إضافات</span>';}).join("\n\n")+'</div>'):'')+
         (BS.d.patch&&BS.d.patch.length?('<div class="bpatch"><span class="cap">تغيير حقيقي من الكوميت · '+esc(String(BS.d.patchName||"").slice(-38))+'</span>'+
           BS.d.patch.map(function(l){return '<span class="'+l.t+'">'+esc(l.s)+'</span>';}).join("\n")+'</div>'):'')+
         '<div class="bsum">الإجمالي: +'+ar(ta)+' / -'+ar(td)+' في '+ar(f.length)+' ملف</div>'};
@@ -1065,6 +1068,9 @@ function bsTick(){
   if(a)a.textContent=last?agoSecs(last):"غير متوفر";
 }
 function bsCount(){
+  var now=Date.now();
+  if(BS.counted&&now-BS.counted<60000)return;
+  BS.counted=now;
   var sb=actSB();if(!sb)return;
   try{sb.from("live_activity").select("id",{count:"exact",head:true}).then(function(r){
     if(r&&!r.error&&r.count!=null){BS.d.rows=r.count;bsRender();}}).catch(function(){});}catch(e){}
@@ -1109,8 +1115,9 @@ function placeIdleBar(){
   bar.style.insetInline="auto";bar.style.left=Math.round(a.left-b.left)+"px";bar.style.width=Math.round(a.width)+"px";
 }
 function bsStart(){
+  if(BS.timer){bsLoad();bsCount();bsTick();return;}
   bsLoad();bsCount();bsRender();bsTick();
-  if(!BS.timer){BS.timer=setInterval(bsNext,4500);BS.clk=setInterval(bsTick,1000);}
+  BS.timer=setInterval(bsNext,4500);BS.clk=setInterval(bsTick,1000);
 }
 tick();setInterval(tick,1000);tickIdle();setInterval(tickIdle,1000);syncPanels();bsStart();fitFrame();setInterval(function(){if(DATA&&DATA.events&&TK().some(function(t){return kind(t.status)==="run"}))renderCur();},30000);
 pollAll();setInterval(pollAll,1000);
