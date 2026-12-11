@@ -357,7 +357,7 @@ body[data-v="C"] .cstrip{margin-top:10px;border-radius:20px;background:var(--car
 
  function renderWater(){
   put('#wMl',AN(water));
-  put('#wTgt',waterTarget?('من '+AN(waterTarget)):'مل');
+  put('#wTgt',waterTarget?('من '+(waterTarget>=1000?(Math.round(waterTarget/100)/10)+' لتر':AN(waterTarget)+' مل')):'مل');
   var pct=waterTarget?Math.min(100,Math.round(water/waterTarget*100)):0;
   var bar=$('#wBar');if(bar)bar.style.width=pct+'%';
  }
@@ -413,7 +413,7 @@ body[data-v="C"] .cstrip{margin-top:10px;border-radius:20px;background:var(--car
    q(sb.from('weight_logs').select('log_date,weight').eq('user_id',CID).order('log_date').limit(365)),
    q(sb.from('coach_targets').select('target').eq('client_id',CID).eq('metric','weight').limit(1)),
    q(sb.from('checkins').select('*').eq('user_id',CID).order('week_date',{ascending:false}).limit(60)),
-   q(sb.from('diet_plans').select('id,kcal,water_ml').eq('client_id',CID).order('created_at',{ascending:false}).limit(1)),
+   q(sb.from('diet_plans').select('id,kcal,water_l').eq('client_id',CID).order('created_at',{ascending:false}).limit(1)),
    q(sb.from('diet_water').select('ml').eq('client_id',CID).eq('log_date',TODAY).limit(1)),
    q(sb.from('diet_logs').select('meal_id,log_date,done').eq('client_id',CID).eq('log_date',TODAY).limit(300)),
    q(sb.from('coach_notes').select('*').eq('client_id',CID).order('created_at',{ascending:false}).limit(10))
@@ -425,7 +425,7 @@ body[data-v="C"] .cstrip{margin-top:10px;border-radius:20px;background:var(--car
     q(sb.from('weight_logs').select('log_date,weight').eq('user_id',CID).order('log_date').limit(365)),
     q(sb.from('coach_targets').select('target').eq('client_id',CID).eq('metric','weight').limit(1)),
     q(sb.from('checkins').select('*').eq('user_id',CID).order('week_date',{ascending:false}).limit(60)),
-    q(sb.from('diet_plans').select('id,kcal,water_ml').eq('client_id',CID).order('created_at',{ascending:false}).limit(1)),
+    q(sb.from('diet_plans').select('id,kcal,water_l').eq('client_id',CID).order('created_at',{ascending:false}).limit(1)),
     q(sb.from('diet_water').select('ml').eq('client_id',CID).eq('log_date',TODAY).limit(1)),
     q(sb.from('diet_logs').select('meal_id,log_date,done').eq('client_id',CID).eq('log_date',TODAY).limit(300)),
     q(sb.from('coach_notes').select('*').eq('client_id',CID).order('created_at',{ascending:false}).limit(10))
@@ -454,6 +454,17 @@ body[data-v="C"] .cstrip{margin-top:10px;border-radius:20px;background:var(--car
    put('#wSub',(Math.abs(diff)<0.5?'وصلت الهدف':'الهدف '+AN(target)+' كجم · فاضل '+AN(Math.abs(diff))+' كجم'));
   } else put('#wSub',(last!=null?AN(last)+' كجم · ':'')+'لا يوجد هدف مسجل');
   chart(pts);
+
+  /* today's workout: real program section A + counts, and keep client on the link */
+  try{
+   var PE=await q(sb.from('plan_exercises').select('section,section_label,sets').eq('client_id',CID).eq('section','A'));
+   var pe=(PE&&PE.data)||[];
+   if(pe.length){
+    var nsets=0;pe.forEach(function(x){nsets+=(x.sets||[]).length});
+    put('#wkSub',(pe[0].section_label||'')+' · '+AN(pe.length)+' تمارين · '+AN(nsets)+' مجموعة');
+   } else put('#wkSub','مفيش تمرين مسجّل');
+  }catch(e){put('#wkSub','مفيش تمرين مسجّل')}
+  var _sw=document.getElementById('startW');if(_sw)_sw.href='day4.html?day=1&client='+encodeURIComponent(CID);
 
   /* weight log: last 5 real readings */
   (function(){
@@ -503,7 +514,7 @@ body[data-v="C"] .cstrip{margin-top:10px;border-radius:20px;background:var(--car
 
   /* water */
   water=DW.length?(+DW[0].ml||0):0;
-  waterTarget=DP.length&&DP[0].water_ml?+DP[0].water_ml:null;
+  waterTarget=(DP.length&&DP[0].water_l)?Math.round(+DP[0].water_l*1000):null;
   renderWater();
 
   /* nutrition ring = meals done today */
