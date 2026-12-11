@@ -366,7 +366,8 @@
    var tot2=ex.reduce(function(a,x){return a+((x.sets||[]).length||0)},0);
    var d2=0; ex.forEach(function(x){var n=(x.sets||[]).length; for(var i=1;i<=n;i++) if(doneSet.has(x.id+'|'+i)) d2++;});
    var doneEx=ex.filter(isDone).length;
-   var lastD=logs.length?logs.map(function(l){return l.log_date}).sort().pop():null;
+   var allD=logs.map(function(l){return l.log_date}).concat(hist.map(function(l){return l.log_date})).sort();
+   var lastD=allD.length?allD[allD.length-1]:null;
    sEl.innerHTML='<b>ملخص الجلسة</b>'
     +'<div class="dy-sr">تمارين مكتملة<span>'+AR(doneEx)+' من '+AR(ex.length)+'</span></div>'
     +'<div class="dy-sr">مجموعات مسجلة<span>'+AR(d2)+' من '+AR(tot2)+'</span></div>'
