@@ -119,6 +119,32 @@
  .dtx .dwr2 .ic svg{width:11px;height:11px}
  .dtx .dbtn{font-size:13px;padding:12px 8px}
 }
+/* ===== d4: التسجيل الفعلي ===== */
+.d4-ex{border:1px solid #EEF1F6;border-radius:16px;margin-bottom:9px;background:#fff;overflow:hidden}
+.d4-ex.ok{border-color:#16A77955;background:#F7FCFA}
+.d4-hd{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px;cursor:pointer}
+.d4-im{width:64px;height:64px;border-radius:12px;overflow:hidden;background:#EEF1F6}
+.d4-im img{width:100%;height:100%;object-fit:cover;display:block}
+.d4-tx b{display:block;font-size:13.5px;font-weight:900;color:#171923;line-height:1.35}
+.d4-tx span{display:block;font-size:9.5px;color:#7A8290;font-weight:800;margin-top:1px}
+.d4-tx em{display:block;font-style:normal;font-size:10px;font-weight:900;color:#FF6B35;margin-top:3px}
+.d4-cnt b{font-size:12px;font-weight:900;color:#3B4452;background:#F2F4F8;border-radius:999px;padding:5px 9px;direction:ltr;display:inline-block}
+.d4-ex.ok .d4-cnt b{background:#16A7791a;color:#16A779}
+.d4-body{display:none;padding:0 9px 9px}
+.d4-ex.open .d4-body{display:block}
+.d4-set{display:grid;grid-template-columns:26px minmax(0,1fr) 74px 62px 34px;gap:6px;align-items:center;padding:6px 0;border-top:1px solid #F2F4F8}
+.d4-sn{font-size:11px;font-weight:900;color:#7A8290;text-align:center}
+.d4-sp{font-size:10px;font-weight:800;color:#9AA3B2;direction:ltr;text-align:center}
+.d4-in input{width:100%;height:38px;border:1px solid #E3E8EF;border-radius:10px;background:#fff;font:inherit;font-size:13px;font-weight:900;color:#171923;text-align:center;padding:0 4px}
+.d4-in input:focus{outline:none;border-color:#FF6B35;box-shadow:0 0 0 3px #FF6B3522}
+.d4-ck{width:34px;height:34px;border-radius:10px;border:1.5px solid #E3E8EF;background:#fff;font-size:15px;font-weight:900;color:#fff;cursor:pointer;display:grid;place-items:center}
+.d4-set.on .d4-ck{background:#16A779;border-color:#16A779}
+.d4-rest{position:fixed;inset-inline:0;bottom:0;z-index:90;display:none;align-items:center;gap:8px;padding:10px 12px;background:#171923;color:#fff;border-radius:18px 18px 0 0;box-shadow:0 -6px 20px rgba(16,24,40,.25)}
+.d4-rest.on{display:flex}
+.d4-rest .d4-rt{display:grid;margin-inline-end:auto}
+.d4-rest .d4-rt b{font-size:20px;font-weight:900;direction:ltr;line-height:1.1}
+.d4-rest .d4-rt i{font-style:normal;font-size:10px;font-weight:800;color:#C7CDD8}
+.d4-rest button{height:38px;padding:0 12px;border-radius:10px;border:1px solid #ffffff33;background:#ffffff14;color:#fff;font:inherit;font-size:12px;font-weight:900;cursor:pointer}
 </style><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180.png"><link rel="manifest" href="manifest-trainee.json"><meta name="theme-color" content="#FF6B35"><style>#app.pln2{grid-column:1/-1;justify-self:stretch;width:100%;margin:0}
 .pln2{display:grid;gap:12px;max-width:1080px;margin:0 auto;font-family:inherit;padding-bottom:104px}
 .pl-hero{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(120deg,#FFF4EE 40%,#FFE3D3);border:1px solid #FFD9C4;padding:10px;display:grid;grid-template-columns:1fr 104px;align-items:center;gap:8px;min-height:132px;text-align:start}
@@ -272,7 +298,7 @@
   return P[fb]||'';
  }
  async function q(p){try{return (await p).data||[]}catch(e){return []}}
- let plan=null,ex=[],logs=[],doneSet=new Set();
+ let plan=null,ex=[],logs=[],doneSet=new Set(),prev={};
  function statCards(){
   const tot=ex.reduce((a,x)=>a+((x.sets||[]).length||0),0);
   const done=ex.filter(x=>isDone(x)).length;
@@ -287,14 +313,30 @@
  }
  function isDone(x){const n=(x.sets||[]).length; if(!n) return false; let c=0; for(let i=1;i<=n;i++) if(doneSet.has(x.id+'|'+i)) c++; return c>=n;}
  function doneCount(x){const n=(x.sets||[]).length; let c=0; for(let i=1;i<=n;i++) if(doneSet.has(x.id+'|'+i)) c++; return c;}
+ function prevTxt(id){
+  const p=prev[id]; if(!p||!p.sets||!p.sets.length) return 'مش متسجل';
+  const a=p.sets[0]; return (a.weight!=null?AR(a.weight)+' كجم':'—')+' × '+(a.reps!=null?AR(a.reps):'—');
+ }
  function exCard(x,i){
-  const sets=x.sets||[]; const reps=sets[0]?(sets[0].reps||'—'):'—';
-  const w=sets.find(s=>s.weight!=null); const wv=w?w.weight:'—';
-  const ok=isDone(x);
-  return '<div class="dy-ex" data-id="'+x.id+'"><div class="im"><img src="'+photo(x.name,x.section)+'" alt=""><span class="num">'+AR(i+1)+'/'+AR(ex.length)+'</span></div>'+
-   '<div><h3>'+esc(x.name)+'</h3><div class="sub">'+esc(x.section_label||'')+'</div>'+
-   '<div class="dy-fields"><div class="dy-f"><i>الوزن (كجم)</i><b>'+esc(wv)+'</b></div><div class="dy-f"><i>التكرارات</i><b dir="ltr">'+esc(reps)+'</b></div><div class="dy-f"><i>المجموعات</i><b>'+AR(sets.length)+'</b></div></div>'+
-   '<button class="dy-act'+(ok?' ok':'')+'" data-act="'+x.id+'">'+(ok?'تم التسجيل':'سجّل التمرين')+'</button></div></div>';
+  const sets=x.sets||[]; const n=sets.length||0; const ok=isDone(x); const dc=doneCount(x);
+  const pr=prev[x.id];
+  const rows=[];
+  for(let k=1;k<=n;k++){
+   const lg=logs.find(l=>l.exercise_id===x.id&&l.set_no===k);
+   const ps=(pr&&pr.sets||[]).find(s=>s.set_no===k);
+   const d=doneSet.has(x.id+'|'+k);
+   rows.push('<div class="d4-set'+(d?' on':'')+'" data-ex="'+x.id+'" data-set="'+k+'">'+
+    '<span class="d4-sn">'+AR(k)+'</span>'+
+    '<span class="d4-sp">'+(ps?((ps.weight!=null?AR(ps.weight):'—')+'×'+(ps.reps!=null?AR(ps.reps):'—')):'—')+'</span>'+
+    '<label class="d4-in"><input type="number" inputmode="decimal" step="0.5" min="0" placeholder="كجم" value="'+(lg&&lg.weight!=null?esc(lg.weight):'')+'"></label>'+
+    '<label class="d4-in"><input type="number" inputmode="numeric" step="1" min="0" placeholder="عدة" value="'+(lg&&lg.reps!=null?esc(lg.reps):'')+'"></label>'+
+    '<button class="d4-ck" data-ex="'+x.id+'" data-set="'+k+'">'+(d?'✓':'')+'</button></div>');
+  }
+  return '<div class="d4-ex'+(ok?' ok':'')+'" data-id="'+x.id+'">'+
+   '<div class="d4-hd"><div class="d4-im"><img src="'+photo(x.name,x.section)+'" alt=""></div>'+
+   '<div class="d4-tx"><b>'+esc(x.name)+'</b><span>'+AR(n)+' مجموعات · '+esc(x.section_label||'')+'</span><em>آخر أداء: '+prevTxt(x.id)+'</em></div>'+
+   '<div class="d4-cnt"><b>'+AR(dc)+'/'+AR(n)+'</b></div></div>'+
+   '<div class="d4-body">'+rows.join('')+'</div></div>';
  }
  function progHtml(){
   const tot=ex.reduce((a,x)=>a+((x.sets||[]).length||0),0);
@@ -306,19 +348,47 @@
   document.getElementById('dyStats').innerHTML=statCards();
   document.getElementById('dyList').innerHTML=ex.length?ex.map(exCard).join(''):'<div class="pl-day"><h3>لا توجد بيانات</h3><span class="st">—</span></div>';
   document.getElementById('dyProg').innerHTML=progHtml();
-  document.querySelectorAll('.dy-act').forEach(b=>b.addEventListener('click',()=>toggle(b.dataset.act)));
+  document.querySelectorAll('.d4-hd').forEach(h=>h.addEventListener('click',()=>h.parentNode.classList.toggle('open')));
+  document.querySelectorAll('.d4-ck').forEach(b=>b.addEventListener('click',()=>saveSet(b.dataset.ex,+b.dataset.set)));
   const d=new Date(); const t=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][d.getDay()]+'، '+d.getDate()+' '+['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][d.getMonth()]+' '+d.getFullYear();
   document.getElementById('dyDate').innerHTML='<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg> '+t;
   if(ex[0]) document.getElementById('dyName').textContent='يوم '+AR(dayNo)+' — '+(ex[0].section_label||'');
   document.getElementById('app').classList.remove('hide');
  }
- async function toggle(id){
+ let restT=null,restLeft=0; const restLen=90;
+ function fmt(s){return String(Math.floor(Math.max(0,s)/60)).padStart(2,'0')+':'+String(Math.max(0,s)%60).padStart(2,'0')}
+ function restBar(){
+  let b=document.getElementById('d4Rest');
+  if(!b){b=document.createElement('div');b.id='d4Rest';b.className='d4-rest';
+   b.innerHTML='<span class="d4-rt"><b id="d4RestN">01:30</b><i>راحة بين المجموعات</i></span><button data-r="30">+30 ث</button><button data-r="skip">تخطي</button>';
+   document.body.appendChild(b);
+   b.addEventListener('click',e=>{const t=e.target.getAttribute&&e.target.getAttribute('data-r'); if(t==='30'){restLeft+=30;tick();} else if(t==='skip'){stopRest();}});}
+  return b;
+ }
+ function tick(){const n=document.getElementById('d4RestN'); if(n)n.textContent=fmt(restLeft);}
+ function stopRest(){if(restT)clearInterval(restT);restT=null;const b=document.getElementById('d4Rest');if(b)b.classList.remove('on');}
+ function startRest(){
+  const b=restBar(); restLeft=restLen; b.classList.add('on'); tick();
+  if(restT)clearInterval(restT);
+  restT=setInterval(()=>{restLeft--;tick();if(restLeft<=0){stopRest();toast('خلصت الراحة — كمّل المجموعة اللي بعدها');}},1000);
+ }
+ async function saveSet(id,setNo){
   const x=ex.find(e=>e.id===id); if(!x) return;
-  const n=(x.sets||[]).length; const ok=isDone(x);
-  const rows=[]; for(let i=1;i<=n;i++) rows.push({client_id:cid,exercise_id:id,log_date:today,set_no:i,done:!ok});
-  if(ok){ await q(sb.from('set_logs').delete().eq('client_id',cid).eq('exercise_id',id).eq('log_date',today)); rows.forEach(r=>doneSet.delete(id+'|'+r.set_no)); }
-  else { const r=await sb.from('set_logs').upsert(rows,{onConflict:'client_id,exercise_id,log_date,set_no'}); if(r.error){ const r2=await sb.from('set_logs').insert(rows); if(r2.error){ toast(cid?'المعاينة للقراءة فقط — التسجيل بيتاح من حساب المتدرب':'مش قادر أسجّل دلوقتي، جرّب تاني'); return; } } rows.forEach(x=>doneSet.add(id+'|'+x.set_no)); }
-  paint();
+  const row=document.querySelector('.d4-set[data-ex="'+id+'"][data-set="'+setNo+'"]');
+  if(!row) return;
+  const ins=row.querySelectorAll('input');
+  const wv=ins[0].value===''?null:Number(ins[0].value);
+  const rv=ins[1].value===''?null:Number(ins[1].value);
+  if(!cid){toast('افتح الصفحة بحساب المتدرب عشان التسجيل يتحفظ');return;}
+  const rec={client_id:cid,exercise_id:id,log_date:today,set_no:setNo,weight:wv,reps:rv,done:true};
+  const r=await sb.from('set_logs').upsert(rec,{onConflict:'client_id,exercise_id,log_date,set_no'});
+  if(r.error){const r2=await sb.from('set_logs').insert(rec);
+   if(r2.error){toast('مش قادر أحفظ — الصلاحية مرفوضة على الحساب ده');return;}}
+  doneSet.add(id+'|'+setNo);
+  const i=logs.findIndex(l=>l.exercise_id===id&&l.set_no===setNo);
+  if(i>=0) logs[i]=Object.assign({},logs[i],rec); else logs.push(rec);
+  startRest(); paint();
+  const again=document.querySelector('.d4-ex[data-id="'+id+'"]'); if(again) again.classList.add('open');
  }
  function toast(t){const m=document.getElementById('msg'); if(!m) return; m.textContent=t; m.classList.add('on'); setTimeout(()=>m.classList.remove('on'),2600);}
  document.getElementById('dyDone').addEventListener('click',async()=>{
@@ -334,9 +404,11 @@
   plan=pl[0]||null;
   const r=await Promise.all([
    plan?q(sb.from('plan_exercises').select('*').eq('plan_id',plan.id).order('position')):Promise.resolve([]),
-   q(sb.from('set_logs').select('exercise_id,log_date,set_no,done').eq('client_id',cid).eq('log_date',today).limit(500))
+   q(sb.from('set_logs').select('exercise_id,log_date,set_no,weight,reps,done').eq('client_id',cid).eq('log_date',today).limit(500)),
+   q(sb.from('set_logs').select('exercise_id,log_date,set_no,weight,reps').eq('client_id',cid).lt('log_date',today).order('log_date',{ascending:false}).limit(800))
   ]);
-  const all=r[0]||[]; logs=r[1]||[];
+  const all=r[0]||[]; logs=r[1]||[]; const hist=r[2]||[];
+  hist.forEach(h=>{const e=prev[h.exercise_id]||(prev[h.exercise_id]={date:h.log_date,sets:[]}); if(h.log_date===e.date) e.sets.push(h);});
   ex=all.filter(x=>String(x.section||'').trim()===sec);
   logs.forEach(l=>{ if(l.done!==false) doneSet.add(l.exercise_id+'|'+l.set_no); });
   paint();
