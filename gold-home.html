@@ -177,6 +177,10 @@
   .rowB .kcard .bars b{font-size:7.5px!important}
   .rowB .kcard .bars + .g-mut{margin-top:5px!important}
   .rowB .kcard .ksec .g-mut{padding-top:0!important}
+  .rowB .wcard .wval{flex-direction:column!important;gap:1px!important}
+  .rowB .kcard .ksec .g-mut{max-width:104px!important}
+  .rowB .kcard .bars{padding-bottom:9px!important}
+  .rowB .kcard .bars span{white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important}
 </style>
 </head>
 <body>
@@ -191,7 +195,7 @@
     <!-- water -->
     <div class="g-card wcard" id="waterCard">
       <span class="wico"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.4 6 10.4A6 6 0 0 1 6 13.4C6 9.4 12 3 12 3z"/></svg></span>
-      <div class="wlab">تذكير<br>بالماء</div>
+      <div class="wlab">تذكير بالماء</div>
       <b class="wnum" id="wMl">0</b>
       <div class="wtgt" id="wTgt">مل</div>
       <div class="waterbar"><i id="wBar"></i></div>
@@ -385,7 +389,7 @@
   if(last==null){put('#wSub','غير مسجل — سجّل وزنك من متابعة الأسبوع')}
   else if(target!=null){
    var diff=+(target-last).toFixed(1);
-   put('#wSub',(last!=null?AN(last)+' كجم · ':'')+(Math.abs(diff)<0.5?'وصلت الوزن المستهدف':'فاضل '+AN(Math.abs(diff))+' كجم للهدف'));
+   put('#wSub',(last!=null?AN(last)+' كجم':'')+(Math.abs(diff)<0.5?' · وصلت الهدف':' · فاضل '+AN(Math.abs(diff))+' كجم'));
   } else put('#wSub',(last!=null?AN(last)+' كجم · ':'')+'لا يوجد هدف مسجل');
   chart(pts);
 
