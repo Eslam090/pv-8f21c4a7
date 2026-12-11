@@ -572,7 +572,7 @@ function renderFocus(){
   if(url&&fr.getAttribute("data-src")!==url){fr.setAttribute("data-src",url);fr.src=url;}
   setTimeout(placeCursor,1200);
 }
-function lastEventAt(){var ev=DATA.events||[];var t=0;ev.forEach(function(e){var d=Date.parse(e.t);if(d>t)t=d;});return t;}
+function lastEventAt(){var ev=(DATA&&DATA.events)||[];var t=0;ev.forEach(function(e){var d=Date.parse(e.t);if(d>t)t=d;});return t;}
 function ago(ms){
   if(!ms)return "آخر حدث: غير متوفر";
   var m=Math.max(0,Math.round((Date.now()-ms)/60000));
