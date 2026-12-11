@@ -122,7 +122,7 @@ body{background:#ECE7D5}
   </div>
 </div>
 <nav class="bn" id="nv"><a href="account.html"><svg viewBox="0 0 24 24" class="fl"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</a><a href="plan4.html" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="2.5" height="6" rx="1"/><rect x="5.5" y="6.5" width="3" height="11" rx="1"/><rect x="15.5" y="6.5" width="3" height="11" rx="1"/><rect x="18.5" y="9" width="2.5" height="6" rx="1"/><path d="M8.5 12h7"/></svg>التمارين</a><a href="diet.html"><svg viewBox="0 0 24 24"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M12 12c-.5-3.5 1.2-6 5-6.5.3 3.5-1.5 6-5 6.5zM12 12C11.5 9.5 10 8 7 8c0 2.5 1.5 4 5 4z"/></svg>التغذية</a><a href="progress4.html"><svg viewBox="0 0 24 24"><rect x="4" y="13" width="4" height="8" rx=".8"/><rect x="10" y="8" width="4" height="13" rx=".8"/><rect x="16" y="3" width="4" height="18" rx=".8"/></svg>التقدم</a><a href="account.html"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>متابعة</a><a href="body.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2.5"/><path d="M12 7v6M8.5 9.5h7M9.5 21l2.5-6 2.5 6"/></svg>الجسم</a><button type="button" id="bMore"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg>المزيد</button></nav>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="ex900.js?v=1"></script><script src="config.js?v=1"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="ex900.js?v=2"></script><script src="config.js?v=1"></script>
 <script>
 (function(){
  var WSTART=(function(){var d=new Date();d.setDate(d.getDate()-6);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
@@ -234,6 +234,7 @@ function render(cid,WL,CK,TG,plan,DL,SL,EX){
     +(window.HERO_CHAR?'<img class="pm-ch" src="'+window.HERO_CHAR+'" alt="">':'')
     +'<span class="pm-you">إنت هنا</span></div>'
   : '<div class="pm-empty">لا توجد بيانات</div>';
+ if(window.EX900_LOAD){var _nl=[];document.querySelectorAll('.pl4-an').forEach(function(im){var q=im.getAttribute('data-ex900')||im.getAttribute('data-full-slug');if(q)_nl.push(q)});window.EX900_LOAD(_nl.join(','));}
  function drawPath(){
   var box=document.querySelector('.pm-map'); if(!box)return;
   var svg=box.querySelector('.pm-svg'); if(!svg)return;
@@ -257,4 +258,4 @@ function render(cid,WL,CK,TG,plan,DL,SL,EX){
  var ab=$('achB');if(ab)ab.onclick=function(){location.href='progress4.html?client='+cid};
 }
 })();
-</script><script src="charimg.js?v=1"></script><script src="imgzoom.js?v=1"></script><script src="ex900-1.js?v=1"></script><script src="ex900-2.js?v=1"></script><script src="ex900-3.js?v=1"></script><script src="ex900-4.js?v=1"></script><script src="ex900-5.js?v=1"></script><script src="ex900-6.js?v=1"></script><script src="ex900-7.js?v=1"></script><script src="ex900-8.js?v=1"></script><script src="ex900-9.js?v=1"></script><script src="ex900-10.js?v=1"></script><script src="ex900-11.js?v=1"></script><script src="ex900-12.js?v=1"></script><script src="ex900-13.js?v=1"></script><script src="ex900-14.js?v=1"></script><script>(function(){function set(){var im=document.getElementById("pl4char");if(im&&!im.getAttribute("src")&&window.HERO_CHAR)im.src=window.HERO_CHAR}set();window.addEventListener("load",set);setTimeout(set,300);setTimeout(set,1200);setTimeout(set,3000);})();</script></body></html>
+</script><script src="charimg.js?v=1"></script><script src="imgzoom.js?v=1"></script><script>(function(){function set(){var im=document.getElementById("pl4char");if(im&&!im.getAttribute("src")&&window.HERO_CHAR)im.src=window.HERO_CHAR}set();window.addEventListener("load",set);setTimeout(set,300);setTimeout(set,1200);setTimeout(set,3000);})();</script></body></html>
