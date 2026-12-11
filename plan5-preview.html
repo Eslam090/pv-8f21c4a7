@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>معاينة أفكار — برنامج التمرين</title>
+<link rel="stylesheet" href="ds4.css?v=5">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F5F6FA;font-family:Alexandria,system-ui,sans-serif;color:#171923;padding:10px 10px 40px}
+.sec{margin:0 0 22px}
+.hd{display:flex;align-items:center;gap:7px;margin:0 2px 8px}
+.hd b{font-size:12.5px;font-weight:900}
+.hd span{font-size:9.5px;font-weight:800;color:#6B7280;background:#fff;border-radius:999px;padding:3px 8px;border:1px solid #E7EAF0}
+.ttl{font-size:15px;font-weight:900;margin:0 2px 6px}
+.wrap{background:#fff;border-radius:18px;padding:10px;box-shadow:0 1px 3px rgba(16,24,40,.07)}
+/* ---------- V1: شريط الأسبوع الأفقي ---------- */
+.v1{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory}
+.v1 .d{flex:0 0 92px;scroll-snap-align:start;background:#F9FAFC;border:1px solid #EEF1F6;border-radius:16px;padding:7px;display:grid;gap:6px;justify-items:center;text-decoration:none;color:inherit}
+.v1 .d.ok{background:#F1FAF6;border-color:#CFEEDF}
+.v1 .n{font-size:10px;font-weight:900;color:#5A6573}
+.v1 .ring{width:54px;height:54px;border-radius:999px;display:grid;place-items:center;background:conic-gradient(#FF6B35 var(--p),#E9EDF3 0)}
+.v1 .ring i{width:44px;height:44px;border-radius:999px;background:#fff;display:grid;place-items:center;font-style:normal;font-size:15px;font-weight:900}
+.v1 .d.ok .ring{background:conic-gradient(#16A779 var(--p),#DDF1E7 0)}
+.v1 .im{width:70px;height:40px;border-radius:9px;object-fit:contain;background:#fff;border:1px solid #EEF1F6}
+.v1 .lb{font-size:9px;font-weight:900;text-align:center;line-height:1.25;color:#171923;height:23px;overflow:hidden}
+.v1 .c{font-size:8.5px;font-weight:900;color:#9AA3AF}
+/* ---------- V2: خط زمني ---------- */
+.v2{position:relative;padding-inline-start:26px}
+.v2:before{content:"";position:absolute;inset-inline-start:11px;top:6px;bottom:6px;width:2px;background:#E9EDF3;border-radius:2px}
+.v2 .r{position:relative;display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:9px;align-items:center;padding:7px 0;text-decoration:none;color:inherit}
+.v2 .dot{position:absolute;inset-inline-start:-21px;width:14px;height:14px;border-radius:999px;background:#fff;border:2.5px solid #C9D0DA}
+.v2 .r.ok .dot{background:#16A779;border-color:#16A779}
+.v2 .r.cur .dot{border-color:#FF6B35;box-shadow:0 0 0 4px #FF6B3522}
+.v2 .dnum{font-size:11px;font-weight:900;color:#9AA3AF}
+.v2 .tx b{display:block;font-size:12px;font-weight:900}
+.v2 .tx i{font-size:9px;font-weight:800;font-style:normal;color:#6B7280}
+.v2 .th{width:46px;height:46px;border-radius:12px;object-fit:cover;background:#F7F8FB;border:1px solid #EEF1F6}
+/* ---------- V3: يوم البطل + قائمة مضغوطة ---------- */
+.v3 .hero{position:relative;border-radius:16px;background:#FFF6F1;border:1px solid #FFD9C7;padding:11px;display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:9px;align-items:center;margin-bottom:8px}
+.v3 .hero img{width:96px;height:96px;object-fit:contain}
+.v3 .hero .k{font-size:9.5px;font-weight:900;color:#B4441A;background:#FFE8DD;border-radius:999px;padding:3px 8px;display:inline-block}
+.v3 .hero b{display:block;font-size:15px;font-weight:900;margin:5px 0 3px}
+.v3 .hero span{font-size:10px;font-weight:800;color:#6B7280}
+.v3 .mini{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.v3 .m{display:flex;align-items:center;gap:7px;background:#F9FAFC;border:1px solid #EEF1F6;border-radius:12px;padding:6px;text-decoration:none;color:inherit}
+.v3 .m img{width:34px;height:34px;border-radius:9px;object-fit:cover;background:#fff}
+.v3 .m b{font-size:10.5px;font-weight:900;display:block}
+.v3 .m i{font-size:8.5px;font-weight:800;font-style:normal;color:#9AA3AF}
+/* ---------- V4: شبكة تقويم ---------- */
+.v4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.v4 .t{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1/.92;background:#F1F3F7;text-decoration:none;color:inherit;display:block}
+.v4 .t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.v4 .t .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.94) 62%)}
+.v4 .t .ct{position:absolute;inset:0;padding:8px;display:flex;flex-direction:column;justify-content:space-between}
+.v4 .t .n{font-size:22px;font-weight:900;color:#171923;line-height:1}
+.v4 .t .lb{font-size:9.5px;font-weight:900;color:#3B4452;line-height:1.25}
+.v4 .t .bg{position:absolute;top:7px;inset-inline-end:7px;width:22px;height:22px;border-radius:999px;background:#fff;display:grid;place-items:center;box-shadow:0 2px 6px rgba(16,24,40,.14)}
+.v4 .t .bg svg{width:13px;height:13px;fill:none;stroke:#C9D0DA;stroke-width:3;stroke-linecap:round}
+.v4 .t.ok .bg{background:#16A779}.v4 .t.ok .bg svg{stroke:#fff}
+.v4 .t .bar{height:5px;border-radius:999px;background:#E9EDF3;overflow:hidden}
+.v4 .t .bar i{display:block;height:100%;background:#FF6B35}
+.v4 .t.ok .bar i{background:#16A779}
+/* ---------- V5: حلقة لكل يوم ---------- */
+.v5{display:grid;gap:7px}
+.v5 .r{display:grid;grid-template-columns:56px minmax(0,1fr) 60px;gap:10px;align-items:center;background:#fff;border:1px solid #EEF1F6;border-radius:16px;padding:7px;text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.v5 .rr{position:relative;width:56px;height:56px;border-radius:999px;display:grid;place-items:center;background:conic-gradient(var(--c) var(--p),#EDF0F5 0)}
+.v5 .rr i{width:44px;height:44px;border-radius:999px;background:#fff;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:900;color:#171923}
+.v5 .tx b{font-size:12.5px;font-weight:900;display:block}
+.v5 .tx i{font-size:9.5px;font-weight:800;font-style:normal;color:#6B7280;display:block;margin-top:1px}
+.v5 .tx u{font-size:9px;font-weight:900;color:#9AA3AF;text-decoration:none;display:inline-block;margin-top:3px}
+.v5 .th{width:60px;height:44px;border-radius:11px;object-fit:contain;background:#F7F8FB;border:1px solid #EEF1F6}
+.empty{padding:12px;text-align:center;color:#9AA3AF;font-size:11px;font-weight:800}
+</style></head><body>
+<div class="ttl">خمس أفكار مختلفة لصفوف أيام «برنامج التمرين»</div>
+<div id="out"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js?v=1"></script>
+<script src="ex900.js?v=1"></script>
+<script src="charimg.js?v=1"></script>
+<script>
+(function(){
+ var sb=supabase.createClient(SB.url,SB.key);
+ var cid=new URLSearchParams(location.search).get('client')||'47979e6c-af6e-4113-ad76-540d472c55ce';
+ var esc=function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var num=function(n){return String(n)};
+ function slug(p){return window.EX900_SLUG?window.EX900_SLUG(p):''}
+ function thumb(p){return (window.EX900_THUMB&&window.EX900_THUMB(p))||(window.EX900_PH||'')}
+ (async function(){
+  for(var w=0;w<80 && !(window.EX900T&&Object.keys(window.EX900T).length);w++){ await new Promise(function(r){setTimeout(r,100)}); }
+  var pl=(await sb.from('workout_plans').select('id,created_at').eq('client_id',cid).order('created_at',{ascending:false}).limit(1)).data||[];
+  var pid=pl.length?pl[0].id:null;
+  var ex=pid?((await sb.from('plan_exercises').select('id,section,section_label,name,sets,position,image_start').eq('plan_id',pid).order('position').limit(400)).data||[]):[];
+  var sl=(await sb.from('set_logs').select('exercise_id,done').eq('client_id',cid).limit(3000)).data||[];
+  var logged={};sl.forEach(function(r){if(r.done!==false)logged[r.exercise_id]=1});
+  var by={},order=[];
+  ex.forEach(function(e){var s=e.section||'?';if(!by[s]){by[s]={label:e.section_label||s,ids:[],img:null};order.push(s)}by[s].ids.push(e.id);if(!by[s].img&&e.image_start)by[s].img=e.image_start});
+  order.sort();
+  var days=order.map(function(s,i){
+   var d=by[s],n=d.ids.filter(function(id){return logged[id]}).length,tot=d.ids.length;
+   return {i:i,sec:s,label:d.label,n:n,tot:tot,state:tot&&n>=tot?'ok':(n>0?'prog':'new'),pct:tot?Math.round(n/tot*100):0,img:thumb(d.img)};
+  });
+  var TAG=['قوة • Strength','تضخيم • Hypertrophy','تحمل عضلي • Endurance','قوة • Strength','تضخيم • Hypertrophy','قوة • Strength','تحمل عضلي • Endurance','قوة • Strength'];
+  var CHK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var h='';
+  // V1
+  h+='<div class="sec"><div class="hd"><b>١ · شريط أسبوع أفقي</b><span>الأسبوع كله في صف واحد</span></div><div class="wrap"><div class="v1">'
+   +days.map(function(d){return '<a class="d '+(d.state==='ok'?'ok':'')+'" href="#"><span class="n">يوم '+num(d.i+1)+'</span><span class="ring" style="--p:'+d.pct+'%"><i>'+num(d.i+1)+'</i></span><img class="im" src="'+d.img+'" alt=""><span class="lb">'+esc(d.label.replace(/^[A-Z]:\s*/,''))+'</span><span class="c">'+num(d.n)+' من '+num(d.tot)+'</span></a>'}).join('')
+   +'</div></div></div>';
+  // V2
+  var cur=days.find(function(d){return d.state!=='ok'})||days[0];
+  h+='<div class="sec"><div class="hd"><b>٢ · خط زمني</b><span>مسار الأسبوع كخط واحد</span></div><div class="wrap"><div class="v2">'
+   +days.map(function(d){return '<a class="r '+(d.state==='ok'?'ok':'')+(cur&&d.sec===cur.sec?' cur':'')+'" href="#"><span class="dot"></span><span class="dnum">'+num(d.i+1)+'</span><span class="tx"><b>'+esc(d.label)+'</b><i>'+num(d.n)+' من '+num(d.tot)+' تمرين</i></span><img class="th" src="'+d.img+'" alt=""></a>'}).join('')
+   +'</div></div></div>';
+  // V3
+  var hero=cur||days[0];
+  h+='<div class="sec"><div class="hd"><b>٣ · يوم البطل</b><span>يومك الحالي كبير والباقي مختصر</span></div><div class="wrap"><div class="v3">'
+   +'<div class="hero"><div><span class="k">'+(hero.state==='ok'?'مكتمل':'دورك النهاردة')+'</span><b>يوم '+num(hero.i+1)+' — '+esc(hero.label.replace(/^[A-Z]:\s*/,''))+'</b><span>'+num(hero.n)+' من '+num(hero.tot)+' تمرين · '+(TAG[hero.i]||'')+'</span></div>'
+   +(window.HERO_CHAR?'<img src="'+window.HERO_CHAR+'" alt="">':'')+'</div>'
+   +'<div class="mini">'+days.filter(function(d){return d!==hero}).map(function(d){return '<a class="m" href="#"><img src="'+d.img+'" alt=""><span><b>يوم '+num(d.i+1)+'</b><i>'+(d.state==='ok'?'مكتمل':num(d.n)+' من '+num(d.tot))+'</i></span></a>'}).join('')+'</div>'
+   +'</div></div></div>';
+  // V4
+  h+='<div class="sec"><div class="hd"><b>٤ · شبكة تقويم</b><span>الثمانية أيام في شبكة</span></div><div class="wrap"><div class="v4">'
+   +days.map(function(d){return '<a class="t '+(d.state==='ok'?'ok':'')+'" href="#"><img src="'+d.img+'" alt=""><span class="sh"></span><span class="ct"><span class="n">'+num(d.i+1)+'</span><span class="lb">'+esc(d.label.replace(/^[A-Z]:\s*/,''))+'<br>'+num(d.n)+' من '+num(d.tot)+'</span><span class="bar"><i style="width:'+d.pct+'%"></i></span></span><span class="bg">'+CHK+'</span></a>'}).join('')
+   +'</div></div></div>';
+  // V5
+  h+='<div class="sec"><div class="hd"><b>٥ · حلقة تقدم لكل يوم</b><span>الإنجاز هو العنصر الأساسي</span></div><div class="wrap"><div class="v5">'
+   +days.map(function(d){var c=d.state==='ok'?'#16A779':(d.state==='prog'?'#FF6B35':'#C9D0DA');
+    return '<a class="r" href="#"><span class="rr" style="--p:'+d.pct+'%;--c:'+c+'"><i>'+num(d.i+1)+'</i></span><span class="tx"><b>'+esc(d.label)+'</b><i>'+(TAG[d.i]||'')+'</i><u>'+num(d.n)+' من '+num(d.tot)+' تمرين · '+d.pct+'%</u></span><img class="th" src="'+d.img+'" alt=""></a>'}).join('')
+   +'</div></div></div>';
+  document.getElementById('out').innerHTML=h;
+  window.__ready=1;
+ })();
+})();
+</script>
+<script src="ex900-1.js?v=1"></script><script src="ex900-2.js?v=1"></script><script src="ex900-3.js?v=1"></script><script src="ex900-4.js?v=1"></script><script src="ex900-5.js?v=1"></script><script src="ex900-6.js?v=1"></script><script src="ex900-7.js?v=1"></script><script src="ex900-8.js?v=1"></script><script src="ex900-9.js?v=1"></script><script src="ex900-10.js?v=1"></script><script src="ex900-11.js?v=1"></script><script src="ex900-12.js?v=1"></script><script src="ex900-13.js?v=1"></script><script src="ex900-14.js?v=1"></script>
+</body></html>
