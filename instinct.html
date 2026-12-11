@@ -202,6 +202,8 @@ html:not(.locked) #lock{display:none}
 .term .tbody{flex:1;overflow:auto;padding:10px 12px 16px;font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;font-size:11.5px;line-height:1.8;color:#d7dae2}
 .term .ln{white-space:pre-wrap;word-break:break-word;display:block}
 .term .ln .num{color:#4d4d59;display:inline-block;width:26px;user-select:none;-webkit-user-select:none}
+.term .ln.hot{background:rgba(224,180,74,.10);box-shadow:inset 2px 0 0 var(--gold2);border-radius:4px}
+.term .ln.hot .num{color:var(--gold2)}
 .term .ln .caret{display:inline-block;width:7px;height:13px;background:var(--gold2);vertical-align:-2px;margin-left:1px;animation:blink 1s steps(1) infinite}
 @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
 .term .empty{color:var(--mut);font-family:'Cairo',sans-serif;direction:rtl;text-align:right;font-size:12px}
@@ -805,7 +807,38 @@ function termDrain(){
     if(TERM.queue.length)termDrain();
   },180);
 }
+function termCtx(ctx){
+  var body=$("termBody");if(!body)return;
+  var key=String(ctx.file)+":"+ctx.line;
+  if(TERM.ctxKey===key)return;
+  TERM.ctxKey=key;
+  body.innerHTML='<span class="empty">بيقرا '+esc(ctx.file)+' من الريبو…</span>';
+  var path=String(ctx.file).split("/").map(function(x){return encodeURIComponent(x);}).join("/");
+  var url="https://raw.githubusercontent.com/Eslam090/pv-8f21c4a7/main/"+path;
+  fetch(url).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
+    if(TERM.ctxKey!==key)return;
+    var all=String(t).split("\n");
+    var from=Math.max(1,ctx.line-9),to=Math.min(all.length,ctx.line+10);
+    if(!ctx.line||ctx.line>all.length){from=1;to=Math.min(all.length,19);}
+    body.innerHTML="";var i=from;
+    (function step(){
+      if(TERM.ctxKey!==key)return;
+      if(i>to)return;
+      var hot=(i===ctx.line);
+      var d=document.createElement("span");d.className="ln"+(hot?" hot":"");
+      d.innerHTML='<span class="num">'+ar(i)+'</span>'+esc(all[i-1]||"")+(hot?'<span class="caret"></span>':'');
+      body.appendChild(d);body.scrollTop=body.scrollHeight;
+      i++;setTimeout(step,40);
+    })();
+  }).catch(function(){
+    if(TERM.ctxKey!==key)return;
+    body.innerHTML='<span class="ln"><span class="num">$</span>open '+esc(ctx.file)+':'+ar(ctx.line)+'</span><span class="empty">الملف مش في الريبو — السطر '+ar(ctx.line)+' مسجّل في صف النشاط</span>';
+  });
+}
 function renderTerm(a){
+  var f0=$("termFile");if(f0)f0.textContent=(a.ctx&&a.ctx.file)?a.ctx.file:(a.target||"—");
+  if(a.ctx&&!(a.steps&&a.steps.length)){TERM.key="";if(TERM.timer){clearTimeout(TERM.timer);TERM.timer=null;}termCtx(a.ctx);return;}
+  TERM.ctxKey="";
   var steps=(a.steps||[]).slice().sort(function(x,y){return (Date.parse(x&&x.t)||0)-(Date.parse(y&&y.t)||0);});
   var key=String(a.started_at||"")+"|"+String(a.target||"");
   var body=$("termBody");
@@ -871,14 +904,17 @@ function playNext(){
   var r=Q.shift(),k=r.mode||"log";
   if(k==="log")k=(r.line||r.caption)?"code-write":"idle";
   if(k!=="code-write"){ACC=[];CWS=0;}
+  var CTX=null;
   if(k==="code-write"){
     if(!CWS)CWS=Date.parse(r.created_at)||Date.now();
-    var ln=r.line||r.caption||"";if(ln)ACC.push({t:new Date(CWS+ACC.length*50).toISOString(),line:ln});
+    var lnNo=parseInt(r.line,10);
+    if(r.file&&lnNo&&String(r.line).trim()!==""&&!isNaN(lnNo)){CTX={file:String(r.file),line:lnNo};}
+    else{var ln=r.line||r.caption||"";if(ln)ACC.push({t:new Date(CWS+ACC.length*50).toISOString(),line:ln});}
   }
   PLAY={kind:k,target:(k==="image-gen"?(r.image_url||""):(k==="code-write"?(r.file||"instinct.html"):(r.selector||""))),
         caption:r.caption||"",agent:r.agent_name||"",status:"open",
         started_at:new Date(CWS||Date.parse(r.created_at)||Date.now()).toISOString(),
-        steps:ACC.slice(),updated_at:r.created_at};
+        steps:ACC.slice(),ctx:CTX,updated_at:r.created_at};
   renderActivity(PLAY);
   PLAYT=setTimeout(playNext,2600);
   }catch(e){
