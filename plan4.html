@@ -140,7 +140,7 @@ function load(cid){
  ]).then(function(P){
   var WL=P[0].data||[],CK=P[1].data||[],TG=P[2].data||[],WP=P[3].data||[],DL=P[4].data||[],SL=P[5].data||[];
   var plan=WP[0];var pid=plan?plan.id:null;
-  var exQ=pid?sb.from('plan_exercises').select('id,section,section_label,name,sets,position').eq('plan_id',pid).order('position').limit(400):Promise.resolve({data:[]});
+  var exQ=pid?sb.from('plan_exercises').select('id,section,section_label,name,sets,position,image_start').eq('plan_id',pid).order('position').limit(400):Promise.resolve({data:[]});
   Promise.resolve(exQ).catch(function(){return {data:[]}}).then(function(EX){ render(cid,WL,CK,TG,plan,DL,SL,EX.data||[]); });
  });
 }
