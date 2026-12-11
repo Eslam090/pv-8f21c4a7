@@ -122,8 +122,8 @@
 /* ===== d4: التسجيل الفعلي ===== */
 .d4-ex{border:1px solid #EEF1F6;border-radius:16px;margin-bottom:9px;background:#fff;overflow:hidden}
 .d4-ex.ok{border-color:#16A77955;background:#F7FCFA}
-.d4-hd{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px;cursor:pointer}
-.d4-im{width:64px;height:40px;border-radius:10px;overflow:hidden;background:#F7F8FB}
+.d4-hd{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px;cursor:pointer}
+.d4-im{width:76px;height:76px;border-radius:12px;overflow:hidden;background:#F7F8FB}
 .d4-im img{width:100%;height:100%;object-fit:contain;display:block}
 .d4-tx b{display:block;font-size:13.5px;font-weight:900;color:#171923;line-height:1.35}
 .d4-tx span{display:block;font-size:9.5px;color:#7A8290;font-weight:800;margin-top:1px}
@@ -316,8 +316,9 @@
  const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  function exImg(x){
   var ip=(x&&x.image_start)||'';
-  var u=window.EX900_URL?window.EX900_URL(ip):'';
-  if(u) return '<img src="'+u+'" alt="" loading="lazy">';
+  var sl=window.EX900_SLUG?window.EX900_SLUG(ip):'';
+  var t=window.EX900_THUMB?window.EX900_THUMB(ip):'';
+  if(t) return '<img src="'+t+'" data-full-slug="'+esc(sl)+'" alt="" loading="lazy">';
   return '<img src="'+(window.EX900_PH||'')+'" data-ex900="'+esc(ip)+'" data-ph="1" alt="" loading="lazy">';
  }
  async function q(p){try{return (await p).data||[]}catch(e){return []}}
@@ -504,4 +505,4 @@
 <script>(function(){const sb=window.__sb||supabase.createClient(SB.url,SB.key);tvWire(sb);tvTop(sb);tvArabic();
 })()</script>
 <!--d1-->
-<script src="thm.js?v=1" defer></script><script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#bMore");if(b){e.preventDefault();e.stopImmediatePropagation();location.href="more.html";}},true);</script><script>(function(){var c=new URLSearchParams(location.search).get("client");if(!c)return;document.querySelectorAll("a[href]").forEach(function(a){var h=a.getAttribute("href");if(/^[a-z0-9_\-]+\.html$/i.test(h))a.setAttribute("href",h+"?client="+c)});})();</script><script src="imgzoom.js?v=1"></script><script src="ex900-1.js?v=1"></script><script src="ex900-2.js?v=1"></script><script src="ex900-3.js?v=1"></script><script src="ex900-4.js?v=1"></script><script src="ex900-5.js?v=1"></script><script src="ex900-6.js?v=1"></script><script src="ex900-7.js?v=1"></script><script src="ex900-8.js?v=1"></script><script src="ex900-9.js?v=1"></script><script src="ex900-10.js?v=1"></script><script src="ex900-11.js?v=1"></script><script src="ex900-12.js?v=1"></script></body></html>
+<script src="thm.js?v=1" defer></script><script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#bMore");if(b){e.preventDefault();e.stopImmediatePropagation();location.href="more.html";}},true);</script><script>(function(){var c=new URLSearchParams(location.search).get("client");if(!c)return;document.querySelectorAll("a[href]").forEach(function(a){var h=a.getAttribute("href");if(/^[a-z0-9_\-]+\.html$/i.test(h))a.setAttribute("href",h+"?client="+c)});})();</script><script src="imgzoom.js?v=1"></script><script src="ex900-1.js?v=1"></script><script src="ex900-2.js?v=1"></script><script src="ex900-3.js?v=1"></script><script src="ex900-4.js?v=1"></script><script src="ex900-5.js?v=1"></script><script src="ex900-6.js?v=1"></script><script src="ex900-7.js?v=1"></script><script src="ex900-8.js?v=1"></script><script src="ex900-9.js?v=1"></script><script src="ex900-10.js?v=1"></script><script src="ex900-11.js?v=1"></script><script src="ex900-12.js?v=1"></script><script src="ex900-13.js?v=1"></script></body></html>
