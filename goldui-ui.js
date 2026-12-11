@@ -69,7 +69,7 @@
     var card = wrap.querySelector('section.card');
     if (card) {
       var head = card.querySelector('.h3, .g-card__hd');
-      card.classList.add('pc-card');
+      card.classList.add('pc-card','pc-'+cfg.k);
       var row = document.createElement('div');
       row.className = 'pc-row';
       var body = document.createElement('div');
