@@ -389,20 +389,17 @@
 
   async function loadCoach() {
     try {
-      var r = await fetch(`status-coach.json?v=${new Date().getTime()}`, { cache: 'no-store' });
-      COACH = r.ok ? await r.json() : null;
+      COACH = await window.DBGET('coach');
     } catch (e) { COACH = null; }
   }
 
   async function load() {
     try {
-      var r = await fetch(`status.json?v=${new Date().getTime()}`, { cache: 'no-store' });
-      if (!r.ok) throw new Error('http ' + r.status);
-      J = await r.json();
+      J = await window.DBGET('status');
       await loadCoach();
       render();
     } catch (e) {
-      if (!J) $('tb').innerHTML = '<tr><td colspan="4" class="tt" style="color:#b45309">status.json مش بيتقرأ دلوقتي، بحاول تاني تلقائيًا.</td></tr>';
+      if (!J) $('tb').innerHTML = '<tr><td colspan="4" class="tt" style="color:#b45309">داتا المتابعة محتاجة تسجيل دخول بحساب الكوتش — بحاول تاني تلقائيًا.</td></tr>';
     }
   }
 
