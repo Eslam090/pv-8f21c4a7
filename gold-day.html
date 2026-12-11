@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>يوم التمرين</title>
+<link rel="stylesheet" href="home-font.css?v=1">
+<link rel="stylesheet" href="goldui.css?v=2">
+<style>
+  body{margin:0;background:var(--g-bg)}
+  .wrap{max-width:430px;margin:0 auto;padding:14px 16px 110px;position:relative;z-index:1}
+  .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .hd a{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+    background:var(--g-surface-2);border:1px solid var(--g-line-soft);text-decoration:none}
+  .hd a svg{width:18px;height:18px;fill:none;stroke:var(--g-text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .ex{margin-bottom:10px}
+  .exhd{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .exim{width:78px;height:78px;border-radius:12px;overflow:hidden;flex:0 0 auto;background:var(--g-surface-2);
+    border:1px solid var(--g-line-soft);cursor:pointer}
+  .exim img{width:100%;height:100%;object-fit:cover;display:block}
+  .exhd .t{min-width:0;flex:1}
+  .exhd .t b{display:block;font-size:15px;font-weight:700;color:var(--g-text);margin-bottom:3px}
+  .exhd .t span{font-size:12px;color:var(--g-muted)}
+  .set{display:grid;grid-template-columns:26px minmax(0,1fr) minmax(0,1fr) 46px;gap:8px;align-items:center;
+    padding:7px 0;border-top:1px solid rgba(212,175,55,.10)}
+  .set:first-of-type{border-top:0}
+  .set .n{font-size:12px;font-weight:700;color:var(--g-muted);text-align:center}
+  .set input{width:100%;height:44px;border-radius:10px;border:1px solid var(--g-line-soft);
+    background:var(--g-surface-2);color:var(--g-text);font-family:inherit;font-size:15px;font-weight:700;
+    text-align:center;padding:0 4px}
+  .set input::placeholder{color:#5C5C64;font-weight:500;font-size:12px}
+  .set button{height:44px;border-radius:10px;border:1px solid var(--g-line);background:rgba(212,175,55,.10);
+    color:var(--g-gold);display:grid;place-items:center;cursor:pointer}
+  .set button.on{background:var(--g-success);border-color:var(--g-success);color:#08130C}
+  .set button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .herofig{position:fixed;right:-2px;bottom:80px;height:236px;width:auto;z-index:0;pointer-events:none;
+    filter:drop-shadow(0 12px 22px rgba(0,0,0,.55))}
+  .finish{position:fixed;inset-inline:0;bottom:72px;z-index:30;padding:0 16px 10px;
+    background:linear-gradient(180deg,rgba(11,11,13,0),rgba(11,11,13,.96) 42%)}
+  .finish .g-btn{width:100%}
+  .rest{position:fixed;inset-inline:0;bottom:72px;z-index:35;display:none;padding:0 16px 10px}
+  .rest.on{display:block}
+  .rest .box{display:flex;align-items:center;gap:10px;background:var(--g-surface);border:1px solid var(--g-line);
+    border-radius:14px;padding:10px 12px;box-shadow:var(--g-shadow)}
+  .rest b{font-size:20px;font-weight:700;color:var(--g-gold)}
+  .rest .lab{font-size:11px;color:var(--g-muted);font-weight:500}
+  .rest button{height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--g-line-soft);
+    background:var(--g-surface-2);color:var(--g-text);font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
+  .ov{position:fixed;inset:0;z-index:60;background:rgba(4,4,6,.94);display:none;padding:18px;
+    flex-direction:column;gap:12px}
+  .ov.on{display:flex}
+  .ov .im{flex:1;display:grid;place-items:center;min-height:0}
+  .ov .im img{max-width:100%;max-height:100%;border-radius:14px}
+  .ov .sw{display:flex;gap:8px;justify-content:center}
+  .ov .sw button{height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--g-line-soft);
+    background:var(--g-surface-2);color:var(--g-text);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .ov .sw button.on{background:var(--g-gold);border-color:var(--g-gold);color:#111}
+  .ov .cl{height:46px;border-radius:12px;border:1px solid var(--g-line);background:var(--g-surface-2);
+    color:var(--g-text);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+  .toast{position:fixed;inset-inline:0;bottom:150px;z-index:70;display:flex;justify-content:center;pointer-events:none}
+  .toast span{background:var(--g-surface-2);border:1px solid var(--g-line);color:var(--g-text);
+    font-size:12px;font-weight:700;padding:9px 14px;border-radius:999px;opacity:0;transition:opacity .2s}
+  .toast span.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd">
+    <a href="plan4.html" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+    <h1 class="g-title" id="dyName" style="font-size:22px;margin:0">يوم التمرين</h1>
+    <span style="width:40px"></span>
+  </div>
+  <div id="out"></div>
+</div>
+
+<img class="herofig" id="hero" alt="">
+
+<div class="rest" id="rest">
+  <div class="box">
+    <b id="restN">01:30</b>
+    <div class="lab">راحة بين المجموعات</div>
+    <button id="plus30" style="margin-inline-start:auto">+30 ث</button>
+    <button id="skip">تخطي</button>
+  </div>
+</div>
+
+<div class="finish" id="finBar"><button class="g-btn" id="fin">إنهاء التمرين</button></div>
+
+<div class="ov" id="ov">
+  <div class="im"><img id="ovIm" alt=""></div>
+  <div class="sw">
+    <button id="swS">البداية</button>
+    <button id="swE" class="on">النهاية</button>
+  </div>
+  <button class="cl" id="ovCl">إغلاق</button>
+</div>
+
+<div class="toast" id="toast"><span id="toastT"></span></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js?v=1"></script>
+<script src="ex900.js?v=2"></script>
+<script src="gold-char.js?v=1"></script>
+<script>
+(function(){
+ var $=function(s){return document.querySelector(s)};
+ var sb=window.__sb||(window.__sb=supabase.createClient(SB.url,SB.key));
+ var p2=function(n){return String(n).padStart(2,'0')};
+ var d=new Date(), today=d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+ var AN=function(n){return String(n)};
+ var cid=null,plan=null,ex=[],logs=[],done=new Set(),sess=null,restT=null,restLeft=0;
+ if(window.GOLD_CHAR_LEAN||window.GOLD_CHAR)$('#hero').src=window.GOLD_CHAR_SIT||window.GOLD_CHAR;
+
+ function toast(t){var e=$('#toastT');e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},2200)}
+ function q(p){return Promise.resolve(p).catch(function(){return {data:null}})}
+
+ function thumb(x){var ip=(x&&x.image_start)||'';return (window.EX900_THUMB&&window.EX900_THUMB(ip))||(window.EX900_PH||'')}
+ function full(x){var ip=(x&&x.image_start)||'';return (window.EX900_URL&&window.EX900_URL(ip))||''}
+ function start(x){var ip=(x&&x.image_start)||'';return (window.EX900_START&&window.EX900_START(ip))||''}
+
+ function render(){
+  var out=$('#out');
+  if(!ex.length){out.innerHTML='<div class="g-empty">لا توجد تمارين مسجلة في هذا اليوم</div>';$('#finBar').style.display='none';return}
+  out.innerHTML=ex.map(function(x){
+   var n=(x.sets||[]).length||1,rows='';
+   for(var i=1;i<=n;i++){
+    var lg=logs.filter(function(l){return l.exercise_id===x.id&&l.set_no===i})[0]||{};
+    var on=done.has(x.id+'|'+i);
+    rows+='<div class="set" data-ex="'+x.id+'" data-set="'+i+'">'
+      +'<span class="n">'+AN(i)+'</span>'
+      +'<input type="number" inputmode="decimal" step="0.5" min="0" placeholder="كجم" value="'+(lg.weight!=null?lg.weight:'')+'">'
+      +'<input type="number" inputmode="numeric" step="1" min="0" placeholder="عدة" value="'+(lg.reps!=null?lg.reps:'')+'">'
+      +'<button class="'+(on?'on':'')+'" data-ck="'+x.id+'|'+i+'" aria-label="تأكيد المجموعة"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></button>'
+      +'</div>';
+   }
+   return '<div class="g-card ex">'
+    +'<div class="exhd">'
+    +'<div class="exim" data-open="'+x.id+'"><img src="'+thumb(x)+'" alt=""></div>'
+    +'<div class="t"><b>'+String(x.name||'').replace(/[<>&]/g,'')+'</b>'
+    +'<span>'+AN(n)+' مجموعات · '+(x.section_label?String(x.section_label).replace(/[<>&]/g,''):'')+'</span></div>'
+    +'</div>'+rows+'</div>';
+  }).join('');
+  $('#finBar').style.display='';
+  if(window.EX900_LOAD)window.EX900_LOAD(ex.map(function(x){return x.image_start||''}).join(','));
+ }
+
+ document.addEventListener('click',async function(e){
+  var ck=e.target.closest('[data-ck]');
+  if(ck){
+   var parts=ck.getAttribute('data-ck').split('|'),id=parts[0],no=+parts[1];
+   var row=document.querySelector('.set[data-ex="'+id+'"][data-set="'+no+'"]');
+   if(!row)return;
+   var ins=row.querySelectorAll('input');
+   var wv=ins[0].value===''?null:Number(ins[0].value);
+   var rv=ins[1].value===''?null:Number(ins[1].value);
+   if(!cid){toast('سجّل الدخول من حساب المتدرب');return}
+   var rec={client_id:cid,exercise_id:id,log_date:today,set_no:no,weight:wv,reps:rv,done:true};
+   var r=await sb.from('set_logs').upsert(rec,{onConflict:'client_id,exercise_id,log_date,set_no'});
+   if(r.error){var r2=await sb.from('set_logs').insert(rec);if(r2.error){toast('تعذر الحفظ — تحقق من الصلاحية');return}}
+   done.add(id+'|'+no);ck.classList.add('on');
+   var i=logs.findIndex(function(l){return l.exercise_id===id&&l.set_no===no});
+   if(i>=0)logs[i]=rec;else logs.push(rec);
+   startRest();
+   return;
+  }
+  var op=e.target.closest('[data-open]');
+  if(op){var x=ex.filter(function(y){return y.id===op.getAttribute('data-open')})[0];if(x)openOv(x)}
+ });
+
+ var curEx=null;
+ function openOv(x){
+  curEx=x;var s=start(x),f=full(x);
+  $('#ovIm').src=f||s||thumb(x);
+  $('#ov').classList.add('on');
+  $('#swS').classList.toggle('on',!f);
+  $('#swE').classList.toggle('on',!!f);
+ }
+ $('#swS').onclick=function(){if(curEx){$('#ovIm').src=start(curEx)||thumb(curEx);$('#swS').classList.add('on');$('#swE').classList.remove('on')}};
+ $('#swE').onclick=function(){if(curEx){$('#ovIm').src=full(curEx)||thumb(curEx);$('#swE').classList.add('on');$('#swS').classList.remove('on')}};
+ $('#ovCl').onclick=function(){$('#ov').classList.remove('on')};
+
+ function fmt(s){return p2(Math.floor(Math.max(0,s)/60))+':'+p2(Math.max(0,s)%60)}
+ function startRest(){
+  restLeft=90;$('#rest').classList.add('on');$('#restN').textContent=fmt(restLeft);
+  if(restT)clearInterval(restT);
+  restT=setInterval(function(){restLeft--;$('#restN').textContent=fmt(restLeft);
+   if(restLeft<=0){clearInterval(restT);restT=null;$('#rest').classList.remove('on');toast('انتهت الراحة — ابدأ المجموعة التالية')}},1000);
+ }
+ $('#plus30').onclick=function(){restLeft+=30;$('#restN').textContent=fmt(restLeft)};
+ $('#skip').onclick=function(){if(restT)clearInterval(restT);restT=null;$('#rest').classList.remove('on')};
+
+ $('#fin').onclick=async function(){
+  if(!cid){toast('سجّل الدخول من حساب المتدرب');return}
+  var totSets=0,doneEx=0;
+  ex.forEach(function(x){var n=(x.sets||[]).length;totSets+=n;var c=0;for(var i=1;i<=n;i++)if(done.has(x.id+'|'+i))c++;if(n>0&&c>=n)doneEx++});
+  if(!sess){toast('ابدأ التمرين الأول');return}
+  var dur=Date.now()-sess;
+  var row={client_id:cid,plan_id:plan?plan.id:null,section:ex[0]?ex[0].section:null,log_date:today,
+   started_at:new Date(sess).toISOString(),finished_at:new Date().toISOString(),
+   duration_min:Math.round(dur/60000),total_exercises:ex.length,done_exercises:doneEx,
+   total_sets:totSets,done_sets:done.size};
+  var r=await sb.from('workout_sessions').insert(row);
+  if(r.error){toast('تم الإنهاء — لكن المدة لم تُحفظ')}
+  else{toast('تم إنهاء التمرين — '+Math.round(dur/60000)+' دقيقة')}
+  sess=null;setTimeout(function(){location.href='plan4.html?client='+encodeURIComponent(cid)},1200);
+ };
+
+ (async function(){
+  var s=await sb.auth.getSession();
+  if(!s.data.session){location.replace('login.html');return}
+  var me=s.data.session.user.id;
+  cid=new URLSearchParams(location.search).get('client')||me;
+  var day=new URLSearchParams(location.search).get('day')||'';
+  var pl=await q(sb.from('workout_plans').select('*').eq('client_id',cid).order('created_at',{ascending:false}).limit(1));
+  plan=(pl&&pl[0])||null;
+  var r=await Promise.all([
+   plan?q(sb.from('plan_exercises').select('*').eq('plan_id',plan.id).order('position')):Promise.resolve({data:[]}),
+   q(sb.from('set_logs').select('exercise_id,log_date,set_no,weight,reps,done').eq('client_id',cid).eq('log_date',today).limit(500))
+  ]);
+  var all=(r[0]&&r[0].data)||[];
+  logs=(r[1]&&r[1].data)||[];
+  logs.forEach(function(l){if(l.done!==false)done.add(l.exercise_id+'|'+l.set_no)});
+  var secs=[];all.forEach(function(x){var k=String(x.section||'').trim();if(k&&secs.indexOf(k)<0)secs.push(k)});
+  secs.sort();
+  var sec=day&&secs.indexOf(day)>=0?day:(secs[0]||'');
+  ex=all.filter(function(x){return String(x.section||'').trim()===sec});
+  var lbl=(ex[0]&&ex[0].section_label)||sec;
+  $('#dyName').textContent=lbl?('يوم '+lbl):'يوم التمرين';
+  sess=Date.now();
+  render();
+ })();
+})();
+</script>
+</body>
+</html>
