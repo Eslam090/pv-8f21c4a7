@@ -164,42 +164,48 @@ body .g-ic{display:inline-flex;align-items:center;vertical-align:-3px;margin-inl
 body .g-ic svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 body .hdr .ico svg,body .g-nav a svg{stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round}
 
-/* ---- 4D surfaces: gradient hairline, inner bevel, layered shadow, top light ---- */
-body .card{position:relative;border-radius:16px;border:1px solid transparent;
-  background:
-    linear-gradient(180deg,rgba(238,206,120,.34),rgba(238,206,120,.06) 45%,rgba(0,0,0,.45)) border-box,
-    linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,0) 20%),
-    var(--card,#1a1a1c) padding-box;
+/* ---- depth from shadow + border only (no light wash on the card) ---- */
+body .card{position:relative;border-radius:16px;
+  border:1px solid rgba(212,175,95,.16);
+  border-top-color:rgba(212,175,95,.34);
+  background:linear-gradient(180deg,#191510 0%,#120F0B 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.10),
-    inset 0 -1px 0 rgba(0,0,0,.50),
-    0 1px 2px rgba(0,0,0,.60),
-    0 10px 28px rgba(0,0,0,.45),
-    0 0 22px rgba(224,180,74,.055);
+    inset 0 1px 0 rgba(255,255,255,.05),
+    inset 0 -1px 0 rgba(0,0,0,.65),
+    0 2px 4px rgba(0,0,0,.55),
+    0 12px 30px rgba(0,0,0,.45);
   overflow:visible}
-body .card::after{content:"";position:absolute;inset:0 0 auto;height:20%;border-radius:16px 16px 0 0;
-  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,0));pointer-events:none}
 body .card>*{position:relative;z-index:1}
 
-/* buttons: same depth, real pressed state */
-body .gbtn,body .save{box-shadow:
-  inset 0 1px 0 rgba(255,255,255,.55),
-  inset 0 -1px 0 rgba(120,85,10,.45),
-  0 1px 2px rgba(0,0,0,.55),
-  0 10px 24px rgba(224,180,74,.22)}
+/* buttons: same depth language, pressed = inset only, no colour lift */
+body .gbtn,body .save{border:1px solid rgba(212,175,95,.30);border-top-color:rgba(242,214,142,.60);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    inset 0 -1px 0 rgba(0,0,0,.55),
+    0 2px 4px rgba(0,0,0,.55),
+    0 10px 22px rgba(0,0,0,.42)}
 body .gbtn:active,body .save:active{transform:translateY(1px);box-shadow:
-  inset 0 2px 5px rgba(120,85,10,.55),
-  inset 0 -1px 0 rgba(255,255,255,.25),
-  0 2px 6px rgba(0,0,0,.4)}
-body .out,body .lnk,body .day,body .link,body .wbtns button{box-shadow:
-  inset 0 1px 0 rgba(255,255,255,.09),
-  inset 0 -1px 0 rgba(0,0,0,.45),
-  0 1px 2px rgba(0,0,0,.55),
-  0 8px 20px rgba(0,0,0,.35)}
-body .out:active,body .lnk:active,body .day:active,body .link:active,body .wbtns button:active{box-shadow:
-  inset 0 2px 4px rgba(0,0,0,.55),
-  inset 0 -1px 0 rgba(255,255,255,.08),
-  0 1px 3px rgba(0,0,0,.4)}
+  inset 0 2px 5px rgba(0,0,0,.55),
+  inset 0 -1px 0 rgba(255,255,255,.10),
+  0 1px 3px rgba(0,0,0,.45)}
+body .out,body .lnk,body .day,body .link,body .wbtns button,body .qgrid a{border-top-color:rgba(212,175,95,.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.06),
+    inset 0 -1px 0 rgba(0,0,0,.65),
+    0 2px 4px rgba(0,0,0,.50),
+    0 8px 18px rgba(0,0,0,.35)}
+body .out:active,body .link:active,body .wbtns button:active{background-color:rgba(224,180,74,.06);box-shadow:
+  inset 0 2px 5px rgba(0,0,0,.60),
+  inset 0 -1px 0 rgba(255,255,255,.06),
+  0 1px 3px rgba(0,0,0,.45)}
+body .lnk:active,body .qgrid a:active{background-color:var(--card,#141418);box-shadow:
+  inset 0 2px 5px rgba(0,0,0,.60),
+  inset 0 -1px 0 rgba(255,255,255,.06),
+  0 1px 3px rgba(0,0,0,.45)}
+body .day:active{box-shadow:
+  inset 0 2px 5px rgba(0,0,0,.60),
+  inset 0 -1px 0 rgba(255,255,255,.06),
+  0 1px 3px rgba(0,0,0,.45)}
 
 /* ---- character reaching real elements: above content, allowed past the card edge ---- */
 body .pc-row{position:relative;z-index:2}
@@ -212,4 +218,4 @@ body .pc-card.pc-diet .pc-art img{transform:translate(-20px,0)}
 /* progress: pointing finger on the last weight point (chart now on the right) */
 body .pc-card.pc-progress .pc-row{flex-direction:row-reverse}
 body .pc-card.pc-progress .pc-art{border-inline-start:0;border-inline-end:1px solid rgba(224,180,74,.20);padding-inline-start:0;padding-inline-end:9px}
-body .pc-card.pc-progress .pc-art img{transform:translate(4px,0) scaleX(-1)}
+body .pc-card.pc-progress .pc-art img{transform:translate(22px,0)}
