@@ -173,3 +173,23 @@ html body .mn .tb .srch input{background:#fff!important;border:1px solid #EEF1F6
 .ds4,.ds4-tiles,.ds4-rows,.ds4-mg,.ds4-meals,.ds4-sum,.ds4-f2,.ds4-mgf,.ds4-wb,.ds4-grp,.ds4-ph,.ds4-seg{align-content:start}
 .ds4-card,.ds4-hero,.ds4-tile,.ds4-row,.ds4-m,.ds4-meal,.ds4-ring{align-self:start}
 .ds4-tiles>*,.ds4-rows>*,.ds4-mg>*{min-width:0}
+
+/* menu list (more / account) */
+.ds4-list{display:grid;gap:7px}
+.ds4-mi{display:flex;align-items:center;gap:10px;background:#F9FAFC;border:1px solid #EEF1F6;border-radius:12px;padding:9px 10px;min-height:48px;text-decoration:none;color:inherit;font-family:inherit;width:100%;text-align:start;cursor:pointer;box-sizing:border-box}
+.ds4-mi .d4i{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;background:#fff;border:1px solid #EEF1F6}
+.ds4-mi .d4i svg{width:17px;height:17px;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.ds4-mi .d4tx{display:grid;gap:1px;min-width:0}
+.ds4-mi .d4tx b{font-size:12px;font-weight:900;color:#171923}
+.ds4-mi .d4tx span{font-size:10px;font-weight:800;color:#6B7280;line-height:1.45}
+.ds4-mi .d4ch{margin-inline-start:auto;flex:none;color:#C3CAD5;display:grid;place-items:center}
+.ds4-mi .d4ch svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ds4-mi.danger .d4tx b{color:#B43434}
+.ds4-mi:active{background:#F2F4F8}
+@media(min-width:768px){
+ .ds4-mi .d4tx b{font-size:13px}
+ .ds4-mi .d4tx span{font-size:11px}
+ .ds4-mi{padding:11px 12px}
+ .ds4-mi .d4i{width:36px;height:36px;border-radius:11px}
+ .ds4-mi .d4i svg{width:19px;height:19px}
+}
