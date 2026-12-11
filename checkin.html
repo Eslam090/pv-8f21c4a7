@@ -38,6 +38,14 @@ textarea{resize:vertical;min-height:64px;line-height:1.7}
 .chips label:has(input:checked){background:linear-gradient(180deg,#f6d78a,#d8a63c);border-color:transparent;color:#171310}
 .rng{width:100%;margin-top:6px;accent-color:#e0b44a;direction:ltr}
 .adhval{font-size:12px;font-weight:900;color:var(--gold2)}
+.more{margin-top:10px;border:1px solid rgba(224,180,74,.18);border-radius:14px;background:rgba(255,255,255,.015)}
+.more summary{list-style:none;display:flex;align-items:center;gap:8px;padding:11px 10px;cursor:pointer;font-size:10.5px;font-weight:900;color:var(--gold2)}
+.more summary::-webkit-details-marker{display:none}
+.more summary span{flex:1 1 auto}
+.more summary i{font-style:normal;color:var(--gold);transition:transform .2s;display:inline-block}
+.more[open] summary i{transform:rotate(90deg)}
+.more .grid2{padding:0 10px 10px}
+.more .fld.full{padding:0 10px 10px}
 .save{display:block;width:100%;margin-top:4px;border:0;border-radius:14px;padding:13px 0;font-family:inherit;font-size:13px;font-weight:900;color:#171310;background:linear-gradient(180deg,#f6d78a,#d8a63c);cursor:pointer;box-shadow:0 8px 18px rgba(224,180,74,.25)}
 .save[disabled]{opacity:.6}
 .msg{margin-top:8px;font-size:10px;font-weight:800;line-height:1.7;color:var(--gold2)}
@@ -68,42 +76,36 @@ textarea{resize:vertical;min-height:64px;line-height:1.7}
 
  <form id="f">
   <section class="card">
-   <b class="h3">الوزن والجسم</b>
+   <b class="h3">متابعة الأسبوع</b>
    <div class="sub">اكتب أرقامك الحقيقية — سيب اللي مش متسجل فاضي</div>
    <div class="grid2">
-    <div class="fld"><label for="weight">الوزن (كجم)</label><input id="weight" type="number" step="0.1" inputmode="decimal" ></div>
-    <div class="fld"><label for="fat">نسبة الدهون %</label><input id="fat" type="number" step="0.1" inputmode="decimal" ></div>
-    <div class="fld"><label for="smm">الكتلة العضلية (كجم)</label><input id="smm" type="number" step="0.1" inputmode="decimal" ></div>
-    <div class="fld"><label for="water">المياه (لتر/يوم)</label><input id="water" type="number" step="0.1" inputmode="decimal" ></div>
-   </div>
-  </section>
-
-  <section class="card">
-   <b class="h3">القياسات (سم)</b>
-   <div class="sub">اختيارية لكن بتفرق</div>
-   <div class="grid2">
-    <div class="fld"><label for="waist">الوسط</label><input id="waist" type="number" step="0.1" inputmode="decimal" ></div>
-    <div class="fld"><label for="abdomen">البطن</label><input id="abdomen" type="number" step="0.1" inputmode="decimal" ></div>
-    <div class="fld"><label for="chest">الصدر</label><input id="chest" type="number" step="0.1" inputmode="decimal" ></div>
-    <div class="fld"><label for="shoulder">الكتف</label><input id="shoulder" type="number" step="0.1" inputmode="decimal" ></div>
-    <div class="fld"><label for="arm">الذراع</label><input id="arm" type="number" step="0.1" inputmode="decimal" ></div>
-    <div class="fld"><label for="forearm">الساعد</label><input id="forearm" type="number" step="0.1" inputmode="decimal" ></div>
-    <div class="fld"><label for="thigh">الفخذ</label><input id="thigh" type="number" step="0.1" inputmode="decimal" ></div>
-    <div class="fld"><label for="calf">السمانة</label><input id="calf" type="number" step="0.1" inputmode="decimal" ></div>
-    <div class="fld full"><label for="hips">الأرداف</label><input id="hips" type="number" step="0.1" inputmode="decimal" ></div>
-   </div>
-  </section>
-
-  <section class="card">
-   <b class="h3">يومك</b>
-   <div class="grid2">
-    <div class="fld"><label for="sleep">النوم (ساعات)</label><input id="sleep" type="number" step="0.5" inputmode="decimal" ></div>
-    <div class="fld"><label for="steps">الخطوات</label><input id="steps" type="number" step="100" inputmode="numeric" ></div>
-    <div class="fld full">
+    <div class="fld"><label for="weight">الوزن (كجم)</label><input id="weight" type="number" step="0.1" inputmode="decimal"></div>
+    <div class="fld"><label for="waist">الوسط (سم)</label><input id="waist" type="number" step="0.1" inputmode="decimal"></div>
+    <div class="fld"><label for="water">المياه (لتر/يوم)</label><input id="water" type="number" step="0.1" inputmode="decimal"></div>
+    <div class="fld">
      <label for="adh">الالتزام بالخطة · <span class="adhval" id="adhv">—</span></label>
      <input class="rng" id="adh" type="range" min="0" max="100" step="5" value="0">
     </div>
-    <div class="fld full">
+    <div class="fld full"><label for="notes">ملاحظات للكوتش</label><textarea id="notes" placeholder="أي حاجة تحب د. إسلام يعرفها"></textarea></div>
+   </div>
+
+   <details class="more" id="more">
+    <summary><span>قياسات إضافية (اختياري)</span><i>›</i></summary>
+    <div class="grid2" style="margin-top:9px">
+     <div class="fld"><label for="fat">نسبة الدهون %</label><input id="fat" type="number" step="0.1" inputmode="decimal"></div>
+     <div class="fld"><label for="smm">الكتلة العضلية (كجم)</label><input id="smm" type="number" step="0.1" inputmode="decimal"></div>
+     <div class="fld"><label for="abdomen">البطن</label><input id="abdomen" type="number" step="0.1" inputmode="decimal"></div>
+     <div class="fld"><label for="chest">الصدر</label><input id="chest" type="number" step="0.1" inputmode="decimal"></div>
+     <div class="fld"><label for="shoulder">الكتف</label><input id="shoulder" type="number" step="0.1" inputmode="decimal"></div>
+     <div class="fld"><label for="arm">الذراع</label><input id="arm" type="number" step="0.1" inputmode="decimal"></div>
+     <div class="fld"><label for="forearm">الساعد</label><input id="forearm" type="number" step="0.1" inputmode="decimal"></div>
+     <div class="fld"><label for="thigh">الفخذ</label><input id="thigh" type="number" step="0.1" inputmode="decimal"></div>
+     <div class="fld"><label for="calf">السمانة</label><input id="calf" type="number" step="0.1" inputmode="decimal"></div>
+     <div class="fld"><label for="hips">الأرداف</label><input id="hips" type="number" step="0.1" inputmode="decimal"></div>
+     <div class="fld"><label for="sleep">النوم (ساعات)</label><input id="sleep" type="number" step="0.5" inputmode="decimal"></div>
+     <div class="fld"><label for="steps">الخطوات</label><input id="steps" type="number" step="100" inputmode="numeric"></div>
+    </div>
+    <div class="fld full" style="margin-top:8px">
      <label>الطاقة</label>
      <div class="chips" id="en">
       <label><input type="radio" name="en" value="1"><span>1</span></label>
@@ -113,8 +115,8 @@ textarea{resize:vertical;min-height:64px;line-height:1.7}
       <label><input type="radio" name="en" value="5"><span>5</span></label>
      </div>
     </div>
-    <div class="fld full"><label for="notes">ملاحظات للكوتش</label><textarea id="notes" placeholder="أي حاجة تحب د. إسلام يعرفها"></textarea></div>
-   </div>
+   </details>
+
    <button class="save" id="go" type="submit">احفظ متابعة الأسبوع</button>
    <div class="msg" id="m"></div>
   </section>
