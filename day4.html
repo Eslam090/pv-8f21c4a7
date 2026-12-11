@@ -160,6 +160,9 @@
 .d4-coach svg{width:16px;height:16px;flex:none;stroke:#FF6B35}
 .d4-ck.off{opacity:.5;border-color:#E3E8EF;color:#B6BEC9;background:#F7F8FA;cursor:not-allowed}
 .dy-cta.off{opacity:.45;pointer-events:none}
+.d4-start{height:34px;padding:0 14px;border-radius:10px;border:0;background:#FF6B35;color:#fff;font:inherit;font-size:11.5px;font-weight:900;cursor:pointer}
+.d4-start.run{background:#171923}
+.d4-start.off{opacity:.45;pointer-events:none}
 </style><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180.png"><link rel="manifest" href="manifest-trainee.json"><meta name="theme-color" content="#FF6B35"><style>#app.pln2{grid-column:1/-1;justify-self:stretch;width:100%;margin:0}
 .pln2{display:grid;gap:12px;max-width:1080px;margin:0 auto;font-family:inherit;padding-bottom:104px}
 .pl-hero{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(120deg,#FFF4EE 40%,#FFE3D3);border:1px solid #FFD9C4;padding:10px;display:grid;grid-template-columns:1fr 104px;align-items:center;gap:8px;min-height:132px;text-align:start}
@@ -286,7 +289,7 @@
   <div class="pl-card">
     <div id="d4Coach"></div>
     <div class="pl-hd"><h2><svg viewBox="0 0 24 24"><rect x="3" y="9" width="2.5" height="6" rx="1"/><rect x="5.5" y="6.5" width="3" height="11" rx="1"/><rect x="15.5" y="6.5" width="3" height="11" rx="1"/><rect x="18.5" y="9" width="2.5" height="6" rx="1"/><path d="M8.5 12h7"/></svg> <span id="dyName">يوم التمرين</span></h2><span class="pl-pill" id="dyPill">اليوم</span></div>
-    <div class="pl-daterow"><div class="pl-date" id="dyDate"></div></div>
+    <div class="pl-daterow"><div class="pl-date" id="dyDate"></div><button class="d4-start" id="d4Start" type="button">بدء التمرين</button></div>
     <div id="dyList"></div>
   </div>
   <div class="dy-side"><div class="dy-prog" id="dyProg"></div>
@@ -314,7 +317,18 @@
   return P[fb]||'';
  }
  async function q(p){try{return (await p).data||[]}catch(e){return []}}
- let plan=null,ex=[],logs=[],hist=[],doneSet=new Set(),prev={},isCoach=false;
+ let plan=null,ex=[],logs=[],hist=[],doneSet=new Set(),prev={},isCoach=false,sess=null,sessT=null;
+ const SKEY='d4sess:'+cid+':'+today;
+ function fmtD(ms){const s=Math.max(0,Math.floor(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+ function loadSess(){try{const v=localStorage.getItem(SKEY); if(v) sess=JSON.parse(v);}catch(e){}}
+ function saveSess(){try{if(sess)localStorage.setItem(SKEY,JSON.stringify(sess)); else localStorage.removeItem(SKEY);}catch(e){}}
+ function paintSess(){
+  const b=document.getElementById('d4Start'); if(!b) return;
+  b.classList.toggle('off',isCoach);
+  if(sess){ b.textContent='إنهاء التمرين · '+fmtD(Date.now()-sess.start); b.classList.add('run');
+   if(!sessT) sessT=setInterval(paintSess,1000);
+  } else { b.textContent='بدء التمرين'; b.classList.remove('run'); if(sessT){clearInterval(sessT);sessT=null;} }
+ }
  function statCards(){
   const tot=ex.reduce((a,x)=>a+((x.sets||[]).length||0),0);
   const done=ex.filter(x=>isDone(x)).length;
@@ -370,6 +384,7 @@
   var cEl=document.getElementById('d4Coach');
   if(cEl){ cEl.innerHTML=isCoach?'<div class="d4-coach"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg> أنت بتشوف كمدرب — التسجيل متاح للمتدرب فقط</div>':''; }
   var cta=document.getElementById('dyDone'); if(cta) cta.classList.toggle('off',isCoach);
+  paintSess();
   var sEl=document.getElementById('dySum');
   if(sEl){
    var tot2=ex.reduce(function(a,x){return a+((x.sets||[]).length||0)},0);
@@ -426,6 +441,11 @@
   const again=document.querySelector('.d4-ex[data-id="'+id+'"]'); if(again) again.classList.add('open');
  }
  function toast(t){const m=document.getElementById('msg'); if(!m) return; m.textContent=t; m.classList.add('on'); setTimeout(()=>m.classList.remove('on'),2600);}
+ document.getElementById('d4Start').addEventListener('click',()=>{
+  if(isCoach){toast('أنت بتشوف كمدرب — التسجيل متاح للمتدرب فقط');return;}
+  if(sess){const m=Math.round((Date.now()-sess.start)/60000); sess=null; saveSess(); paintSess(); toast('تم إنهاء التمرين — المدة '+AR(m)+' دقيقة');}
+  else {sess={start:Date.now()}; saveSess(); paintSess(); toast('بدأ التمرين — بالتوفيق');}
+ });
  document.getElementById('dyDone').addEventListener('click',async()=>{
   if(isCoach){toast('أنت بتشوف كمدرب — التسجيل متاح للمتدرب فقط');return;}
   const all=[]; ex.forEach(x=>{const n=(x.sets||[]).length; for(let i=1;i<=n;i++) all.push({client_id:cid,exercise_id:x.id,log_date:today,set_no:i,done:true});});
@@ -435,6 +455,7 @@
   all.forEach(a=>doneSet.add(a.exercise_id+'|'+a.set_no)); paint(); toast('تم إنهاء اليوم التدريبي');
  });
  (async function(){
+  loadSess();
   if(!cid){paint();return}
   const pl=await q(sb.from('workout_plans').select('*').eq('client_id',cid).order('created_at',{ascending:false}).limit(1));
   plan=pl[0]||null;
