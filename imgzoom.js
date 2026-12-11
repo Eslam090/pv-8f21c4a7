@@ -45,6 +45,8 @@
     if (!hit) return;
     if (t.hasAttribute('data-ph')) return;
     e.preventDefault(); e.stopPropagation();
-    open(t.currentSrc || t.src, t.alt);
+    var sl = t.getAttribute('data-full-slug');
+    var full = (sl && window.EX900 && window.EX900[sl]) || t.currentSrc || t.src;
+    open(full, t.alt);
   }, true);
 })();
