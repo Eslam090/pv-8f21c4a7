@@ -491,7 +491,7 @@ function renderCur(){
     $("cur").innerHTML=msg;return;
   }
   $("cur").innerHTML=tk.map(function(t){
-    var p=+t.progress;if(!isFinite(p))p=null;
+    var p=(t.progress==null||t.progress==="")?null:+t.progress;if(!isFinite(p))p=null;
     var end=etaEnd(t.eta,gen);
     return '<div class="cur"><div class="h"><div><div class="t">'+esc(t.title)+'</div><div class="m">المالك: '+esc(t.owner||"غير متوفر")+(t.eta?' · الوقت المتوقع: '+(t12(t.eta)||esc(t.eta)):' · الوقت المتوقع: غير متوفر')+'</div></div>'+
       '<span class="bdg run">شغال عليها</span></div>'+
