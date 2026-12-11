@@ -13,14 +13,14 @@ body{margin:0;background:#F5F6FA;font-family:Alexandria,system-ui,sans-serif;col
 .wrap{background:#fff;border-radius:18px;padding:10px;box-shadow:0 1px 3px rgba(16,24,40,.07)}
 /* ---------- V1: شريط الأسبوع الأفقي ---------- */
 .v1{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory}
-.v1 .d{flex:0 0 92px;scroll-snap-align:start;background:#F9FAFC;border:1px solid #EEF1F6;border-radius:16px;padding:7px;display:grid;gap:6px;justify-items:center;text-decoration:none;color:inherit}
+.v1 .d{flex:0 0 112px;scroll-snap-align:start;background:#F9FAFC;border:1px solid #EEF1F6;border-radius:16px;padding:7px;display:grid;gap:6px;justify-items:center;text-decoration:none;color:inherit}
 .v1 .d.ok{background:#F1FAF6;border-color:#CFEEDF}
 .v1 .n{font-size:10px;font-weight:900;color:#5A6573}
 .v1 .ring{width:54px;height:54px;border-radius:999px;display:grid;place-items:center;background:conic-gradient(#FF6B35 var(--p),#E9EDF3 0)}
 .v1 .ring i{width:44px;height:44px;border-radius:999px;background:#fff;display:grid;place-items:center;font-style:normal;font-size:15px;font-weight:900}
 .v1 .d.ok .ring{background:conic-gradient(#16A779 var(--p),#DDF1E7 0)}
-.v1 .im{width:70px;height:40px;border-radius:9px;object-fit:contain;background:#fff;border:1px solid #EEF1F6}
-.v1 .lb{font-size:9px;font-weight:900;text-align:center;line-height:1.25;color:#171923;height:23px;overflow:hidden}
+.v1 .im{width:92px;height:52px;border-radius:9px;object-fit:contain;background:#fff;border:1px solid #EEF1F6}
+.v1 .lb{font-size:9.5px;font-weight:900;text-align:center;line-height:1.3;color:#171923;height:26px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .v1 .c{font-size:8.5px;font-weight:900;color:#9AA3AF}
 /* ---------- V2: خط زمني ---------- */
 .v2{position:relative;padding-inline-start:26px}
@@ -47,8 +47,8 @@ body{margin:0;background:#F5F6FA;font-family:Alexandria,system-ui,sans-serif;col
 /* ---------- V4: شبكة تقويم ---------- */
 .v4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .v4 .t{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1/.92;background:#F1F3F7;text-decoration:none;color:inherit;display:block}
-.v4 .t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
-.v4 .t .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.94) 62%)}
+.v4 .t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1}
+.v4 .t .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 55%,rgba(255,255,255,.96) 100%)}
 .v4 .t .ct{position:absolute;inset:0;padding:8px;display:flex;flex-direction:column;justify-content:space-between}
 .v4 .t .n{font-size:22px;font-weight:900;color:#171923;line-height:1}
 .v4 .t .lb{font-size:9.5px;font-weight:900;color:#3B4452;line-height:1.25}
@@ -84,7 +84,7 @@ body{margin:0;background:#F5F6FA;font-family:Alexandria,system-ui,sans-serif;col
  function slug(p){return window.EX900_SLUG?window.EX900_SLUG(p):''}
  function thumb(p){return (window.EX900_THUMB&&window.EX900_THUMB(p))||(window.EX900_PH||'')}
  (async function(){
-  for(var w=0;w<80 && !(window.EX900T&&Object.keys(window.EX900T).length);w++){ await new Promise(function(r){setTimeout(r,100)}); }
+  for(var w=0;w<80 && !(window.EX900T&&Object.keys(window.EX900T).length>=70);w++){ await new Promise(function(r){setTimeout(r,100)}); }
   var pl=(await sb.from('workout_plans').select('id,created_at').eq('client_id',cid).order('created_at',{ascending:false}).limit(1)).data||[];
   var pid=pl.length?pl[0].id:null;
   var ex=pid?((await sb.from('plan_exercises').select('id,section,section_label,name,sets,position,image_start').eq('plan_id',pid).order('position').limit(400)).data||[]):[];
