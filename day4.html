@@ -446,7 +446,7 @@
  function toast(t){const m=document.getElementById('msg'); if(!m) return; m.textContent=t; m.classList.add('on'); setTimeout(()=>m.classList.remove('on'),2600);}
  document.getElementById('d4Start').addEventListener('click',()=>{
   if(isCoach){toast('أنت بتشوف كمدرب — التسجيل متاح للمتدرب فقط');return;}
-  if(sess){const dur=Date.now()-sess.start; try{localStorage.setItem(LKEY,JSON.stringify({start:sess.start,end:Date.now(),ms:dur}))}catch(e){} const m=Math.round(dur/60000); sess=null; saveSess(); paintSess(); paint(); toast('تم إنهاء التمرين — المدة '+AR(m)+' دقيقة');}
+  if(sess){const dur=Date.now()-sess.start; try{localStorage.setItem(LKEY,JSON.stringify({start:sess.start,end:Date.now(),ms:dur}))}catch(e){} const m=Math.round(dur/60000); sess=null; saveSess(); paintSess(); paint(); toast('تم إنهاء التمرين — المدة '+fmtD(dur));}
   else {sess={start:Date.now()}; saveSess(); paintSess(); toast('بدأ التمرين — بالتوفيق');}
  });
  document.getElementById('dyDone').addEventListener('click',async()=>{
