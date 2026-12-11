@@ -1,5 +1,5 @@
 /* instinct.js — لوحة تحكم الأتمتة.
-   كل الأرقام والصفوف من status.json الحقيقي + مراقبة قاعدة البيانات لايف عبر Supabase Realtime.
+   كل الأرقام والصفوف من جدول live_status المحمي + مراقبة قاعدة البيانات لايف عبر Supabase Realtime.
    الصفحة محمية: مفيش حاجة بتظهر غير لما نتأكد إن الحساب حساب الكوتش. */
 (function () {
   'use strict';
@@ -215,7 +215,7 @@
       }
       return row;
     }).join('');
-    $('tb').innerHTML = html || '<tr><td colspan="4" class="tt" style="color:#7c8899">' + (FILTER ? 'مفيش بنود في الفلتر ده.' : 'مفيش بنود مسجلة في status.json دلوقتي.') + '</td></tr>';
+    $('tb').innerHTML = html || '<tr><td colspan="4" class="tt" style="color:#7c8899">' + (FILTER ? 'مفيش بنود في الفلتر ده.' : 'مفيش بنود مسجلة دلوقتي.') + '</td></tr>';
     var more = $('mMore');
     if (more) {
       var cut = MOB && !SHOWALL && rows.length > MOBILE_LIMIT;
@@ -496,7 +496,7 @@
     $('bSolve').addEventListener('click', showPreview);
     $('bYes').addEventListener('click', confirmPlan);
     $('bNo').addEventListener('click', cancelPlan);
-    $('bReload').addEventListener('click', function () { LAST = ''; load(); toast('بنقرأ status.json من جديد'); });
+    $('bReload').addEventListener('click', function () { LAST = ''; load(); toast('بنقرأ الحالة من جديد'); });
     $('upPill').addEventListener('click', refreshAll);
     [['bsOk', 'ok'], ['bsGo', 'go'], ['bsWt', 'wt'], ['rLeft', 'open'], ['rWait', 'reply']].forEach(function (p) {
       var el = $(p[0]);
