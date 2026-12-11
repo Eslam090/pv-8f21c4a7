@@ -8,307 +8,236 @@
 <link rel="stylesheet" href="home-font.css?v=1">
 <link rel="stylesheet" href="goldui.css?v=3">
 <style>
-  body{margin:0;background:#0a0a0a;overflow-x:hidden}
-  .wrap{max-width:430px;margin:0 auto;padding:16px 16px 104px;position:relative;min-height:100vh;box-sizing:border-box}
+:root{--bg:#0b0b0d;--card:#1a1a1c;--gold:#e0b44a;--gold2:#f6d78a;--line:rgba(224,180,74,.30);--text:#f4f1ea;--muted:#c8c4bb;--nav-h:66px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text)}
+body{overflow-x:hidden;font-family:inherit}
+.wrap{max-width:430px;min-height:100dvh;margin:0 auto;padding:8px 10px calc(var(--nav-h) + 16px);position:relative;
+  background:radial-gradient(120% 62% at 72% 14%,rgba(224,180,74,.10),transparent 60%)}
+.hdr{display:flex;align-items:center;gap:8px;padding:2px 2px 8px;position:relative;z-index:9}
+.ico{width:36px;height:36px;flex:0 0 auto;display:grid;place-items:center;border:0;background:transparent;padding:0;cursor:pointer;position:relative}
+.ico svg{width:22px;height:22px;fill:none;stroke:#f4f1ea;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico .dot{position:absolute;top:5px;left:7px;width:8px;height:8px;border-radius:50%;background:#e2453c;display:none}
+.ico .dot.on{display:block}
+.hname{flex:1 1 auto;min-width:0;text-align:center}
+.hname b{display:block;font-size:22px;font-weight:900;color:var(--gold);line-height:1.2;text-shadow:0 0 16px rgba(224,180,74,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{display:inline-block;margin-top:5px;font-size:10.5px;font-weight:800;color:var(--gold2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:rgba(224,180,74,.07);white-space:nowrap}
+.card{background:var(--card);border:1px solid rgba(224,180,74,.18);border-radius:20px;box-shadow:0 8px 20px rgba(0,0,0,.35);padding:12px 10px}
+.h3{display:block;font-size:13px;font-weight:900;color:var(--gold);margin:0 0 2px;text-shadow:0 0 12px rgba(224,180,74,.3)}
+.sub{font-size:9px;font-weight:800;color:var(--muted)}
+.grid{display:grid;gap:8px;position:relative;align-items:start}
+.character{position:absolute;z-index:6;pointer-events:none}
+.character img{height:100%;width:auto;display:block;object-fit:contain;object-position:bottom right;filter:drop-shadow(0 16px 16px rgba(0,0,0,.5))}
+/* weight */
+.weight{padding:12px 12px 10px}
+.cwrap{display:flex;gap:4px;direction:ltr;position:relative;margin-top:6px}
+.yax{display:flex;flex-direction:column;justify-content:space-between;width:26px;height:84px}
+.yax span{font-size:7.5px;font-weight:800;color:#cfcbc2;text-align:right;line-height:1}
+.chart{position:relative;flex:1;min-width:0;height:84px}
+.chart svg{width:100%;height:100%;display:block;overflow:visible}
+.vline{position:absolute;top:0;bottom:0;border-left:1px dashed rgba(224,180,74,.45);pointer-events:none}
+.wbig{position:absolute;transform:translate(-104%,-46%);font-size:17px;font-weight:900;color:var(--gold2);white-space:nowrap;pointer-events:none;text-shadow:0 0 12px rgba(224,180,74,.5)}
+.wbig i{font-style:normal;font-size:10px;color:var(--muted);font-weight:800;margin-inline-start:2px}
+.ax{display:flex;justify-content:space-between;margin-top:4px;padding:0 4px 0 2px}
+.ax span{font-size:8px;font-weight:800;color:#cfcbc2}
+/* water */
+.wico{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(59,130,246,.16);border:1px solid rgba(59,130,246,.38);margin:0 auto 5px}
+.wico svg{width:19px;height:19px;fill:none;stroke:#60A5FA;stroke-width:1.9}
+.wlab{font-size:9px;font-weight:900;text-align:center;margin-bottom:3px}
+.wnum{display:block;text-align:center;font-size:19px;font-weight:900;color:var(--gold);line-height:1}
+.wtgt{text-align:center;font-size:8px;font-weight:800;color:var(--muted);margin-bottom:6px}
+.water{display:flex;flex-direction:column;gap:6px}
+.water button{height:30px;border-radius:10px;border:1px solid rgba(224,180,74,.38);background:transparent;color:var(--gold2);font-family:inherit;font-size:11px;font-weight:900;cursor:pointer;padding:0}
+.waterbar{width:100%;height:4px;border-radius:99px;background:#232428;overflow:hidden;margin-top:6px}
+.waterbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9962e,#f6d78a)}
+/* measurements */
+.mrows{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.mrow{display:flex;align-items:center;gap:6px}
+.mrow u{text-decoration:none;flex:0 0 28px;text-align:right;font-size:8px;font-weight:800;color:var(--muted)}
+.mrow .tr{flex:1 1 auto;height:10px;border-radius:99px;background:#232428;overflow:hidden}
+.mrow .tr i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c9962e,#f6d78a)}
+.mnum{display:flex;justify-content:space-between;margin-top:7px}
+.mnum div{text-align:center}
+.mnum b{display:block;font-size:12px;font-weight:900;color:var(--gold2);line-height:1.1}
+.mnum span{font-size:7.5px;font-weight:800;color:var(--muted)}
+/* adherence */
+.ringcol{display:flex;flex-direction:column;align-items:center;gap:4px}
+.ring3{position:relative;width:58px;height:58px;display:grid;place-items:center}
+.ring3 svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring3 circle{fill:none;stroke-width:5}
+.ring3 .bg{stroke:#26262E}
+.ring3 .fg{stroke:var(--gold);stroke-linecap:round;stroke-dasharray:163.4;stroke-dashoffset:163.4}
+.ring3 b{font-size:15px;font-weight:900;color:var(--gold2)}
+.ring3.empty .fg{stroke:#3a3a40}
+.ring3.empty b{color:var(--muted)}
+.aempty{font-size:8px;font-weight:800;color:var(--muted);line-height:1.35;text-align:center;max-width:60px}
+.adhbar{height:8px;border-radius:99px;background:#232428;overflow:hidden;margin-top:6px}
+.adhbar i{display:block;height:100%;background:linear-gradient(90deg,#c9962e,#f6d78a)}
+/* workout + nutrition */
+.wk{text-align:center}
+.wk b{display:block;font-size:13px;font-weight:900;color:var(--gold);margin-bottom:3px}
+.wk span{display:block;font-size:9px;font-weight:800;color:var(--muted);margin-bottom:8px}
+.gbtn{display:block;width:100%;border:0;border-radius:12px;padding:11px 8px;text-decoration:none;text-align:center;background:linear-gradient(180deg,#f0cc6a,#c9962e);color:#1a1408;font-weight:900;font-size:13.5px;box-shadow:0 8px 20px rgba(224,180,74,.30)}
+.ncard{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--text)}
+.nhead{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:900;color:var(--gold)}
+.nhead svg{width:14px;height:14px;fill:none;stroke:var(--gold);stroke-width:2}
+.ring{position:relative;width:52px;height:52px;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:4}
+.ring .bg{stroke:#26262E}
+.ring .fg{stroke:var(--gold);stroke-linecap:round;stroke-dasharray:113;stroke-dashoffset:113}
+.ring b{font-size:11px;font-weight:900}
+/* coach + nav */
+.cstrip{display:flex;flex-direction:column;justify-content:center;gap:1px;height:46px;padding:4px 28px 4px 12px;border-radius:12px;background:rgba(22,22,26,.97);border:1px solid rgba(224,180,74,.18);cursor:pointer;text-align:right;position:relative}
+.cstrip b{font-size:9.5px;font-weight:900;color:var(--gold);line-height:1.2}
+.cstrip span{font-size:10px;font-weight:800;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cstrip i{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--muted);font-size:15px}
+.g-nav{position:fixed;z-index:20;left:0;right:0;bottom:0;margin:0 auto;max-width:430px;height:var(--nav-h);display:grid;grid-template-columns:repeat(5,1fr);background:#101013;border-top:1px solid rgba(224,180,74,.20)}
+.g-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:#c8c4bb;font-size:9px;font-weight:800}
+.g-nav a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.g-nav a.on{color:var(--gold)}
+.g-nav a.on svg{stroke:var(--gold);filter:drop-shadow(0 0 8px rgba(224,180,74,.55))}
+.dr{position:fixed;z-index:70;inset:0;background:rgba(4,4,6,.72);display:none}
+.dr.on{display:block}
+.drb{position:absolute;top:0;right:0;bottom:0;width:250px;background:#141417;border-left:1px solid var(--line);padding:18px 14px}
+.drb b{display:block;font-size:13px;font-weight:900;color:var(--gold);margin-bottom:12px}
+.drb a{display:block;padding:12px 10px;border-radius:10px;text-decoration:none;color:var(--text);font-size:13px;font-weight:800}
+.sh{position:fixed;inset:0;z-index:80;background:rgba(4,4,6,.9);display:none;align-items:flex-end;padding:14px}
+.sh.on{display:flex}
+.shb{width:100%;background:#1a1a1c;border:1px solid var(--line);border-radius:16px;padding:16px}
+.shb b{font-size:14px;font-weight:900;color:var(--gold);display:block;margin-bottom:8px}
+.shb p{font-size:12.5px;font-weight:700;line-height:1.8;margin:0 0 14px}
+.shb button.cl{width:100%;height:42px;border-radius:12px;border:1px solid var(--line);background:#232326;color:var(--text);font-family:inherit;font-size:13px;font-weight:800}
+/* ===== variant A: one big card + 2x2 ===== */
+body[data-v="A"] .grid{grid-template-columns:1fr 1fr;grid-template-areas:"weight weight" "water nut" "wk meas" "adh adh"}
+body[data-v="A"] .weight{grid-area:weight;padding-right:150px;position:relative;min-height:196px}
+body[data-v="A"] .water{grid-area:water}
+body[data-v="A"] .nut{grid-area:nut}
+body[data-v="A"] .wk{grid-area:wk}
+body[data-v="A"] .meas{grid-area:meas}
+body[data-v="A"] .adh{grid-area:adh;display:flex;align-items:center;gap:10px}
+body[data-v="A"] .character{right:-6px;top:34px;height:212px}
+/* ===== variant B: bento ===== */
+body[data-v="B"] .grid{grid-template-columns:1fr 1fr;grid-template-areas:"weight weight" "water nut" "wk meas" "adh adh"}
+body[data-v="B"] .weight{grid-area:weight;min-height:196px;padding-right:150px;position:relative}
+body[data-v="B"] .water{grid-area:water;display:grid;grid-template-columns:1fr 1fr;gap:5px;align-items:center}
+body[data-v="B"] .water .wico,body[data-v="B"] .water .wlab,body[data-v="B"] .water .wnum,body[data-v="B"] .water .wtgt{grid-column:1/-1}
+body[data-v="B"] .water .water{flex-direction:row;grid-column:1/-1;gap:4px}
+body[data-v="B"] .water .water button{height:28px;font-size:10px}
+body[data-v="B"] .water .waterbar{grid-column:1/-1}
+body[data-v="B"] .nut{grid-area:nut}
+body[data-v="B"] .wk{grid-area:wk}
+body[data-v="B"] .meas{grid-area:meas}
+body[data-v="B"] .adh{grid-area:adh;display:flex;align-items:center;gap:10px}
+body[data-v="B"] .character{right:-6px;top:30px;height:212px}
+/* ===== variant C: scroll ===== */
+body[data-v="C"] .grid{grid-template-columns:1fr;grid-template-areas:"weight" "wk" "water" "nut" "meas" "adh"}
+body[data-v="C"] .weight{grid-area:weight;padding-right:130px;position:relative;min-height:200px;border-color:var(--line);box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 24px rgba(224,180,74,.10)}
+body[data-v="C"] .water{grid-area:water;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;align-items:center}
+body[data-v="C"] .water .wico{display:none}
+body[data-v="C"] .water .wlab{grid-column:1/-1}
+body[data-v="C"] .water .wnum,body[data-v="C"] .water .wtgt{grid-column:auto;text-align:center}
+body[data-v="C"] .water .water{grid-column:1/-1;flex-direction:row}
+body[data-v="C"] .water .water button{flex:1}
+body[data-v="C"] .water .waterbar{grid-column:1/-1}
+body[data-v="C"] .wk{grid-area:wk}
+body[data-v="C"] .nut{grid-area:nut;flex-direction:row;justify-content:center;gap:12px}
+body[data-v="C"] .meas{grid-area:meas}
+body[data-v="C"] .adh{grid-area:adh;display:flex;align-items:center;gap:10px}
+body[data-v="C"] .character{right:-12px;top:-6px;height:198px}
+body[data-v="C"] .hdr{padding-bottom:12px}
 
-  .top{display:flex;align-items:center;gap:6px;margin:6px 0 0;white-space:nowrap}
-  .top .nm{font-size:11.5px;font-weight:800;color:var(--muted);flex:0 1 auto;min-width:0;
-    overflow:hidden;text-overflow:ellipsis}
-  .top .g-pill{flex:0 1 auto;min-width:0;min-height:24px;font-size:9.5px;padding:0 7px;overflow:hidden}
-  .top .g-pill b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.emptybox{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0}
+.emptybox b{font-size:9.5px;font-weight:800;color:var(--muted);text-align:center;line-height:1.4}
+.gbtn--sm{width:auto;padding:7px 14px;font-size:11px;border-radius:10px;background:transparent;color:var(--gold2);border:1px solid rgba(224,180,74,.38);box-shadow:none}
+</style></head>
+<body data-v="C">
+<div class="wrap">
+ <header class="hdr">
+  <button class="ico" id="menuBtn" aria-label="القائمة" type="button"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <div class="hname"><b id="nm">—</b><span class="badge" id="pkg">مدة البرنامج · مش متسجل</span></div>
+  <button class="ico" id="bellBtn" aria-label="ملاحظات المدرب" type="button"><svg viewBox="0 0 24 24"><path d="M18 15V10a6 6 0 1 0-12 0v5l-2 3h16z"/><path d="M10 21h4"/></svg><span class="dot" id="bellDot"></span></button>
+ </header>
 
-  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:8px 0 0}
-  .tiles a{display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:center;
-    min-height:60px;border-radius:11px;background:var(--g-surface-2);border:1px solid var(--g-line-soft);
-    text-decoration:none;color:var(--g-text);font-size:9.5px;font-weight:900;text-align:center;padding:6px 2px}
-  .tiles a svg{width:18px;height:18px;fill:none;stroke:var(--g-gold-bright);stroke-width:1.8;
-    stroke-linecap:round;stroke-linejoin:round}
-  .tiles a:active{background:var(--g-surface-3)}
-
-  .spacer{height:140px}
-
-  .rowB{display:block;position:relative;height:626px;margin-top:20px}
-  .rowB>*{direction:rtl}
-
-  /* water */
-  .wcard{position:absolute;left:0;top:0;width:80px;height:318px;margin-top:0;padding:10px 7px;display:flex;flex-direction:column;
-    align-items:center;gap:5px;text-align:center;z-index:2}
-  .wico{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
-    background:rgba(59,130,246,.18);border:1px solid rgba(59,130,246,.36)}
-  .wico svg{width:18px;height:18px;fill:none;stroke:#60A5FA;stroke-width:1.9;stroke-linejoin:round}
-  .wlab{font-size:9.5px;font-weight:900;color:var(--g-text-2);line-height:1.5}
-  .wnum{font-size:18px;font-weight:900;color:var(--g-gold-bright);line-height:1}
-  .wtgt{font-size:8px;font-weight:800;color:var(--g-muted);margin-top:-2px}
-  .waterbar{width:100%;height:5px;border-radius:99px;background:#232428;overflow:hidden}
-  .waterbar i{display:block;height:100%;background:var(--g-grad);width:0}
-  .water{display:grid;grid-template-columns:1fr;gap:5px;width:100%;margin-top:2px}
-  .water button{min-height:44px;border-radius:10px;border:1px solid var(--g-line);
-    background:rgba(212,175,55,.08);color:var(--g-gold-pale);font-family:inherit;
-    font-size:10.5px;font-weight:900;cursor:pointer;padding:0}
-  .water button:active{background:rgba(212,175,55,.18)}
-
-  /* tall main card */
-  .kcard{width:152px;flex:0 0 auto;padding:11px;z-index:2;margin-top:34px;padding-top:26px}
-  .ksec{padding:6px 0;border-top:1px solid rgba(212,175,55,.12)}
-  .ksec:first-child{padding-top:0;border-top:0}
-  .ksec .g-h3{font-size:12.5px;color:var(--g-gold-bright);display:block;margin-bottom:4px}
-  .ksec .g-mut{font-size:9px}
-  .cwrap{display:flex;gap:3px;direction:ltr;margin-top:5px}
-  .yax{display:flex;flex-direction:column;justify-content:space-between;width:20px;padding:1px 0}
-  .yax span{font-size:7.5px;font-weight:800;color:var(--g-muted);text-align:right;line-height:1}
-  .chart{position:relative;flex:1;min-width:0;height:46px}
-  .chart svg{width:100%;height:100%;display:block;overflow:visible}
-  .ax{display:flex;justify-content:space-between;margin-top:3px}
-  .ax span{font-size:8px;font-weight:800;color:var(--g-muted)}
-  .bars{display:flex;align-items:flex-end;justify-content:space-around;gap:4px;height:42px;margin-top:5px}
-  .bars .b{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;min-width:0}
-  .bars .b i{display:block;width:100%;max-width:22px;border-radius:4px 4px 2px 2px;
-    background:linear-gradient(180deg,#E8CB6A,#B08F26);box-shadow:0 0 10px rgba(212,175,55,.25)}
-  .bars .b u{text-decoration:none;font-size:7.5px;font-weight:800;color:var(--g-muted);
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-  .bars .b s{text-decoration:none;font-size:8px;font-weight:900;color:var(--g-text-2)}
-  .ring3{position:relative;width:46px;height:46px;display:grid;place-items:center;margin:4px auto 0}
-  .ring3 svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-  .ring3 circle{fill:none;stroke-width:5}
-  .ring3 .bg{stroke:#26262E}
-  .ring3 .fg{stroke:var(--g-gold,#D4AF37);stroke-linecap:round;stroke-dasharray:163.4;stroke-dashoffset:163.4;
-    transition:stroke-dashoffset .5s}
-  .ring3 b{font-size:16px;font-weight:900;color:var(--g-text)}
-  .kcard .g-btn{margin-top:8px;font-size:11.5px;min-height:40px}
-
-  /* nutrition */
-  .ncard{width:66px;flex:0 0 auto;margin-left:auto;margin-top:140px;padding:10px 5px;display:flex;
-    flex-direction:column;align-items:center;gap:6px;text-decoration:none;text-align:center;z-index:4}
-  .nico{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;
-    background:rgba(212,175,55,.10);border:1px solid var(--g-line-soft)}
-  .nico svg{width:16px;height:16px;fill:none;stroke:var(--g-gold-bright);stroke-width:1.8;
-    stroke-linejoin:round;stroke-linecap:round}
-  .nlab{font-size:9.5px;font-weight:900;color:var(--g-text)}
-  .ring{position:relative;width:42px;height:42px;display:grid;place-items:center}
-  .ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-  .ring circle{fill:none;stroke-width:4}
-  .ring .bg{stroke:#26262E}
-  .ring .fg{stroke:var(--g-gold);stroke-linecap:round;stroke-dasharray:113;stroke-dashoffset:113;
-    transition:stroke-dashoffset .4s}
-  .ring b{font-size:8.5px;font-weight:900;color:var(--g-text)}
-
-  /* coach */
-  .rowC{display:block;margin-top:8px;position:relative;z-index:2}
-  .rowC>*{direction:rtl}
-  .ccard{width:auto;padding:10px 11px}
-  .ccard .g-h3{font-size:12.5px;display:block;margin-bottom:6px}
-  .note{font-size:10px;font-weight:800;color:var(--g-text-2);line-height:1.55;max-width:100%;word-break:break-word;
-    overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-  .de{width:24px;height:24px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
-    border:1px solid var(--g-gold);color:var(--g-gold-bright);font-size:7.5px;font-weight:900;
-    letter-spacing:.4px;margin-inline-start:auto}
-
-  .floor{position:absolute;right:6px;bottom:132px;width:250px;height:86px;z-index:1;pointer-events:none;
-    transform:perspective(240px) rotateX(76deg);border-radius:50%;
-    background:radial-gradient(ellipse at 50% 55%,rgba(212,175,55,.20),rgba(212,175,55,.07) 46%,transparent 72%);
-    border:1px solid rgba(212,175,55,.14);
-    box-shadow:0 0 42px 10px rgba(212,175,55,.10)}
-    .cstrip{position:fixed;left:12px;right:12px;bottom:78px;z-index:25;display:flex;align-items:center;gap:8px;
-    height:42px;padding:0 12px;border-radius:12px;background:rgba(22,22,26,.97);
-    border:1px solid var(--g-line-soft);box-shadow:var(--g-shadow);cursor:pointer;
-    font-family:inherit;color:var(--g-text);width:calc(100% - 24px);text-align:right}
-  .cstrip b{font-size:10px;font-weight:900;color:var(--g-gold-bright);flex:0 0 auto}
-  .cstrip span{font-size:10px;font-weight:800;color:var(--g-text-2);flex:1 1 auto;min-width:0;
-    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .cstrip i{flex:0 0 auto;color:var(--g-muted);font-size:11px;font-style:normal}
-  .sh{position:fixed;inset:0;z-index:60;background:rgba(4,4,6,.9);display:none;align-items:flex-end;padding:14px}
-  .sh.on{display:flex}
-  .shb{width:100%;background:var(--g-surface);border:1px solid var(--g-line);border-radius:16px;padding:16px}
-  .shb b{font-size:14px;font-weight:900;color:var(--g-gold-bright);display:block;margin-bottom:8px}
-  .shb p{font-size:12.5px;font-weight:700;color:var(--g-text-2);line-height:1.8;margin:0 0 14px}
-  .shb .g-btn{width:100%;margin-bottom:8px}
-  .shb button.cl{width:100%;height:42px;border-radius:12px;border:1px solid var(--g-line-soft);
-    background:var(--g-surface-2);color:var(--g-text);font-family:inherit;font-size:13px;font-weight:800}
-  .heroimg{position:absolute;right:-14px;bottom:150px;height:60vh;min-height:430px;max-height:640px;width:auto;z-index:10;
-    pointer-events:none;filter:drop-shadow(0 22px 40px rgba(212,175,55,.28)) drop-shadow(0 10px 18px rgba(0,0,0,.7))}
-
-  /* v6 — doctor reference geometry (390x844) */
-  .nmline{text-align:center;margin:0}
-  .nmline .nm{font-size:11px;font-weight:700;color:var(--g-muted)}
-  .rowB{position:relative;display:block;height:640px;margin-top:2px;direction:rtl}
-  .rowB .wcard{position:absolute;left:3px;top:108px;width:80px;padding:10px 7px;gap:4px;overflow:hidden}
-  .rowB .wcard .wico{display:block;text-align:center;line-height:0}
-  .rowB .wcard .wico svg{width:22px;height:22px}
-  .rowB .wcard .wlab{font-size:8.5px;line-height:1.2;text-align:center;color:var(--g-text);font-weight:800;white-space:nowrap;overflow:hidden}
-  .rowB .wcard .wval{display:flex;flex-direction:column;align-items:center;gap:1px;margin:1px 0 3px;line-height:1}
-  .rowB .wcard .wval b{font-size:15px;font-weight:900;color:var(--g-gold-bright);line-height:1}
-  .rowB .wcard .wval span{font-size:8px;color:var(--g-muted);font-weight:700}
-  .rowB .wcard .wval i{font-style:normal}
-  .rowB .wcard .waterbar{display:none}
-  .rowB .wcard .water{display:flex;flex-direction:column;gap:5px;margin-top:2px}
-  .rowB .wcard .water button{height:30px;font-size:10.5px;border-radius:9px;padding:0}
-  .rowB .kcard{position:absolute;left:72px;top:0;bottom:0;width:230px;padding:16px 8px 74px 8px;
-    padding-right:104px;text-align:left;overflow:visible;display:flex;flex-direction:column;justify-content:space-between}
-  .rowB .kcard .ksec{display:flex;flex-direction:column;gap:6px;margin-bottom:4px;flex:1 1 auto;justify-content:center}
-  .rowB .kcard .g-h3{text-align:left;font-size:12px;line-height:1.35;margin:0 0 1px}
-  .rowB .kcard .g-mut{text-align:left;font-size:8.5px;line-height:1.25;margin:0 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .rowB .kcard .cwrap{display:flex;gap:6px;direction:ltr;width:100%;margin-top:6px}
-  .rowB .kcard .yax{width:24px;font-size:7.5px;padding-right:4px;text-align:right;display:flex;flex-direction:column;justify-content:space-between;height:96px}
-  .rowB .kcard .ax{display:flex;justify-content:space-between;font-size:7.5px;margin-top:3px;padding-left:2px}
-  .rowB .kcard .bars{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;width:100%;max-width:88px;margin-top:8px;margin-bottom:6px}
-  .rowB .kcard .bars span{font-size:7.2px;letter-spacing:-.1px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-  .rowB .kcard .bars b{font-size:8px;line-height:1.1}
-  .rowB .kcard .bars>*{min-width:0;width:100%}
-  .rowB .kcard .ring3{position:absolute;left:6px;bottom:16px;width:52px;height:52px;margin:0}
-  .rowB .kcard .g-btn--wide{position:absolute;left:62px;right:34px;bottom:18px;width:auto;height:48px;
-    margin:0;font-size:13.5px;font-weight:900;border-radius:14px;white-space:nowrap;
-    box-shadow:0 8px 22px rgba(212,175,55,.38),0 0 0 1px rgba(212,175,55,.5) inset}
-  .rowB .ncard{position:absolute;right:0;bottom:0;width:56px;padding:8px 4px;z-index:7}
-  .rowB .ncard .nlab{font-size:10px}
-  .cstrip b{white-space:nowrap;line-height:1;font-size:10.5px}
-  .cstrip span{font-size:10px;line-height:1}
-  .cstrip{gap:3px;direction:rtl;flex-direction:column;align-items:stretch;justify-content:center;height:54px;padding:6px 34px 6px 12px}
-  .cstrip i{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:16px}
-  .cstrip b{padding-left:0;font-size:9px;letter-spacing:.2px;line-height:1.3}
-  .cstrip span{text-align:right;font-size:10.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-
-  .rowB .kcard .ksec .g-h3{display:block!important;margin:0 0 3px!important;font-size:12px!important;line-height:1.3!important;text-align:left!important}
-  .rowB .kcard .ksec .g-mut{display:block!important;margin:0!important;font-size:8.5px!important;line-height:1.25!important;
-    white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;text-align:left!important;max-width:100%!important}
-  .rowB .wcard .wlab{white-space:nowrap!important;font-size:8.5px!important;letter-spacing:-.2px!important}
-  .rowB .wcard .wval{flex-direction:row!important;flex-wrap:nowrap!important;gap:2px!important;justify-content:center!important}
-  .rowB .wcard .wval b{font-size:13px!important}
-  .rowB .wcard .wval span{font-size:7.5px!important;white-space:nowrap!important}
-  .rowB .kcard .bars span{font-size:6px!important;letter-spacing:-.3px!important;max-width:100%!important;overflow:hidden!important}
-  .rowB .kcard .bars b{font-size:7.5px!important}
-  .rowB .kcard .bars + .g-mut{margin-top:5px!important}
-  .rowB .kcard .ksec .g-mut{padding-top:0!important}
-  .rowB .wcard .wval{flex-direction:column!important;gap:1px!important}
-  .rowB .kcard .ksec .g-mut{max-width:104px!important}
-  .rowB .kcard .bars{padding-bottom:9px!important}
-  .rowB .kcard .bars span{white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important}
-  .rowB .kcard .bars{max-width:100%!important;gap:9px!important;padding-bottom:12px!important}
-  .rowB .kcard .bars>*{padding:0 1px!important}
-  .rowB .kcard .bars b{font-size:8px!important;display:block!important;text-align:center!important}
-  .rowB .kcard .bars span{font-size:6.5px!important;display:block!important;text-align:center!important;
-    white-space:nowrap!important;overflow:visible!important;max-width:none!important}
-  /* v12: depth system */
-  .g-card{background:#1a1a1a;border:1px solid rgba(212,175,55,.28);border-radius:20px;
-    box-shadow:0 10px 30px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.03) inset}
-  .g-card--glow{box-shadow:0 14px 38px rgba(0,0,0,.6),0 0 0 1px rgba(212,175,55,.12) inset,0 0 26px rgba(212,175,55,.10)}
-  .g-nav{left:0;right:0;margin:0 auto;max-width:430px}
-  .cstrip{left:0;right:0;margin:0 auto;max-width:406px;width:auto}
-  /* ===== v12 doctor spec ===== */
-  :root{--bg:#0b0b0d;--card:#1a1a1c;--gold:#e0b44a;--gold-2:#f6d78a;--line:rgba(224,180,74,.32);--text:#f4f1ea;--muted:#b7b3aa;--nav-h:74px;--safe-b:env(safe-area-inset-bottom,0px)}
-  html,body{background:var(--bg);color:var(--text)}
-  .stage{position:relative;min-height:calc(100dvh - var(--nav-h) - var(--safe-b));overflow:visible}
-  .floor{position:absolute;z-index:1;left:auto;right:2px;bottom:28px;width:226px;height:50px;transform:none;
-    border-radius:50%;pointer-events:none;border:0;
-    background:radial-gradient(ellipse at center,rgba(224,180,74,.30),rgba(224,180,74,.10) 52%,transparent 76%);
-    box-shadow:0 0 0 1.5px rgba(224,180,74,.70),0 0 46px 8px rgba(224,180,74,.34),0 10px 26px rgba(0,0,0,.55)}
-  .floor::after{content:"";position:absolute;inset:8px 6%;border-radius:50%;box-shadow:0 0 0 1px rgba(224,180,74,.45),inset 0 0 26px rgba(224,180,74,.18)}
-  .character{position:absolute;z-index:6;right:2px;bottom:18px;height:min(72dvh,680px);width:auto;max-width:none;
-    pointer-events:none;user-select:none;
-    filter:drop-shadow(0 22px 18px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(224,180,74,.22))}
-  .character img{height:100%;width:auto;display:block;object-fit:contain;object-position:bottom center}
-  .hero-card{background:#1a1a1c;border:1px solid rgba(224,180,74,.22);border-radius:24px;
-    padding:16px 16px 14px;box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04)}
-  .side-card{background:#1a1a1c;border:1px solid rgba(224,180,74,.22);border-radius:24px;padding:12px 8px;text-align:center;
-    box-shadow:0 12px 28px rgba(0,0,0,.35)}
-  .btn-gold{display:block;width:100%;margin-top:12px;border:0;border-radius:14px;padding:12px 16px;
-    background:linear-gradient(180deg,#f0cc6a,#c9962e);color:#1a1408;font-weight:800;font-size:16px;cursor:pointer}
-  .tabbar{position:fixed;z-index:20;inset-inline:0;left:0;right:0;bottom:0;height:calc(var(--nav-h) + var(--safe-b));
-    padding-bottom:var(--safe-b);display:grid;grid-template-columns:repeat(5,1fr);background:#101013;
-    border-top:1px solid rgba(224,180,74,.2);max-width:430px;margin:0 auto}
-  .wrap{background:radial-gradient(120% 70% at 70% 16%,rgba(224,180,74,.09),transparent 58%),var(--bg)}
-  .g-title{text-shadow:0 0 16px rgba(224,180,74,.38),0 0 34px rgba(224,180,74,.18)}
-  .stage::before{content:"";position:absolute;z-index:0;right:-30px;bottom:30px;width:340px;height:560px;
-    pointer-events:none;filter:blur(10px);
-    background:radial-gradient(ellipse at 52% 62%,rgba(224,180,74,.20),rgba(224,180,74,.06) 46%,transparent 72%)}
-  .stage::after{content:"";position:absolute;z-index:0;right:36px;bottom:96px;width:250px;height:250px;
-    pointer-events:none;border-radius:50%;border:1px solid rgba(224,180,74,.14);
-    box-shadow:0 0 60px 12px rgba(224,180,74,.10) inset}
-  .heroimg{position:static;right:auto;bottom:auto;height:100%;width:auto;filter:none;z-index:auto}
-</style>
-</head>
-<body>
-<div class="g-root">
- <div class="wrap">
-
-  <h1 class="g-title" style="margin:2px 0 0;font-size:26px">الرئيسية</h1>
-  <div class="nmline"><span class="nm" id="nm">—</span></div>
-
-
-  <div class="rowB">
-    <!-- water -->
-    <div class="g-card wcard" id="waterCard">
-      <span class="wico"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.4 6 10.4A6 6 0 0 1 6 13.4C6 9.4 12 3 12 3z"/></svg></span>
-      <div class="wlab">تذكير بالماء</div>
-      <b class="wnum" id="wMl">0</b>
-      <div class="wtgt" id="wTgt">مل</div>
-      <div class="waterbar"><i id="wBar"></i></div>
-      <div class="water">
-        <button data-ml="250">+250</button>
-        <button data-ml="500">+500</button>
-        <button data-ml="750">+750</button>
-        <button data-ml="1000">+1 ل</button>
-      </div>
+ <div class="grid">
+  <section class="card weight">
+   <b class="h3">تقدم الوزن</b>
+   <div class="sub" id="wSub">غير مسجل</div>
+   <div class="cwrap">
+    <div class="yax" id="yax"><span></span><span></span><span></span></div>
+    <div class="chart" id="chartBox">
+     <svg id="chart" viewBox="0 0 300 96" preserveAspectRatio="none"></svg>
+     <span class="vline" id="vLine" style="display:none"></span>
+     <span class="wbig" id="wBig" style="display:none"></span>
     </div>
+   </div>
+   <div class="ax"><span id="axL">—</span><span id="axR">—</span></div>
+  </section>
 
-    <!-- tall card: weight / measurements / adherence -->
-    <div class="g-card g-card--glow kcard">
-      <div class="ksec">
-        <b class="g-h3">تقدم الوزن</b>
-        <div class="g-mut" id="wSub">غير مسجل</div>
-        <div class="cwrap"><div class="yax" id="yax"><span></span><span></span><span></span></div><div class="chart"><svg id="chart" viewBox="0 0 300 96" preserveAspectRatio="none"></svg></div></div>
-        <div class="ax"><span id="axL">—</span><span id="axR">—</span></div>
-      </div>
-      <div class="ksec">
-        <b class="g-h3">القياسات</b>
-        <div class="bars" id="bars"></div>
-        <div class="g-mut" id="mSub">لا توجد قياسات مسجلة</div>
-      </div>
-      <div class="ksec">
-        <b class="g-h3">الالتزام</b>
-        <div class="ring3">
-          <svg viewBox="0 0 60 60"><circle class="bg" cx="30" cy="30" r="26"/><circle class="fg" id="aRing" cx="30" cy="30" r="26"/></svg>
-          <b id="aNum">—</b>
-        </div>
-      </div>
-      <a class="g-btn g-btn--wide" id="startW" href="day4.html">ابدأ التمرين</a>
-    </div>
-
-    <!-- nutrition -->
-    <a class="g-card ncard" href="diet.html">
-      <span class="nico"><svg viewBox="0 0 24 24"><path d="M12 7c-1-2.4-3-3.6-6-3.6 0 3.2 2 5.2 5 5.2-1 4.2-3 6.2-3 10.2"/><path d="M12 7c1-2.4 3-3.6 6-3.6 0 3.2-2 5.2-5 5.2 1 4.2 3 6.2 3 10.2"/></svg></span>
-      <div class="nlab">التغذية</div>
-      <div class="ring">
-        <svg viewBox="0 0 46 46"><circle class="bg" cx="23" cy="23" r="18"/><circle class="fg" id="dRing" cx="23" cy="23" r="18"/></svg>
-        <b id="dNum">—</b>
-      </div>
-    </a>
+  <div class="card water" id="waterCard">
+   <span class="wico"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.4 6 10.4A6 6 0 0 1 6 13.4C6 9.4 12 3 12 3z"/></svg></span>
+   <div class="wlab">تذكير بالماء</div>
+   <b class="wnum" id="wMl">0</b>
+   <div class="wtgt" id="wTgt">مل</div>
+   <div class="water">
+    <button data-ml="250" type="button">+250</button>
+    <button data-ml="500" type="button">+500</button>
+    <button data-ml="750" type="button">+750</button>
+    <button data-ml="1000" type="button">+1L</button>
+   </div>
+   <div class="waterbar"><i id="wBar"></i></div>
   </div>
 
+  <a class="card nut ncard" href="diet.html">
+   <span class="nhead"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6c0 3 2 4 2 7h8c0-3 2-4 2-7a6 6 0 0 0-6-6z"/><path d="M9 21h6"/></svg>التغذية</span>
+   <div class="ring"><svg viewBox="0 0 46 46"><circle class="bg" cx="23" cy="23" r="18"/><circle class="fg" id="dRing" cx="23" cy="23" r="18"/></svg><b id="dNum">—</b></div>
+   <span class="sub" style="font-size:8.5px">وجبات اليوم</span>
+  </a>
 
- </div>
-
- <div class="floor"></div>
- <img id="hero" class="heroimg" alt="">
-
- <nav class="g-nav">
-  <a class="on" href="gold-home.html"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</a>
-  <a href="plan4.html"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 2v4M16 2v4M4 9h16"/></svg>التمارين</a>
-  <a href="more.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20c.6-4 3.7-6 7.5-6s6.9 2 7.5 6"/></svg>حسابي</a>
- </nav>
-
- <div class="cstrip" id="cstrip" role="button" tabindex="0" aria-label="ملاحظات المدرب">
-  <b>ملاحظات المدرب</b><span id="coach1">لا توجد ملاحظات حتى الآن</span><i>›</i>
- </div>
-
- <div class="sh" id="sh">
-  <div class="shb">
-   <b>ملاحظات المدرب</b>
-   <p id="coachFull">لا توجد ملاحظات من المدرب حتى الآن</p>
-   <a class="g-btn" href="https://wa.me/16508702892" target="_blank" rel="noopener">تواصل مع المدرب</a>
-   <button class="cl" id="shx">إغلاق</button>
+  <div class="card wk">
+   <b>تمرين اليوم</b>
+   <span id="wkSub">من خطتك الأسبوعية</span>
+   <a class="gbtn" id="startW" href="day4.html">ابدأ التمرين</a>
   </div>
+
+  <section class="card meas">
+   <b class="h3">القياسات</b>
+   <div class="mrows" id="bars"></div>
+   <div class="mnum" id="mNums"></div>
+   <div class="sub" id="mSub" style="margin-top:6px">لا توجد قياسات مسجلة</div>
+  </section>
+
+  <div class="card adh">
+   <div class="ringcol">
+    <div class="ring3" id="aRingWrap"><svg viewBox="0 0 60 60"><circle class="bg" cx="30" cy="30" r="26"/><circle class="fg" id="aRing" cx="30" cy="30" r="26"/></svg><b id="aNum">—</b></div>
+    <div class="aempty" id="aCap" style="display:none">لا توجد بيانات التزام</div>
+   </div>
+   <div style="flex:1 1 auto;min-width:0"><b class="h3">الالتزام</b><div class="sub" id="adhTxt">لا توجد بيانات التزام بعد</div><div class="adhbar"><i id="adhBar" style="width:0"></i></div></div>
+  </div>
+
+  <div class="character"><img id="hero" alt=""></div>
  </div>
+
+ <div class="cstrip" id="cstrip" role="button" tabindex="0"><b>ملاحظات المدرب</b><span id="coach1">لا توجد ملاحظات من المدرب حتى الآن</span><i>›</i></div>
 </div>
+
+<nav class="g-nav">
+ <a class="on" href="gold-home.html"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</a>
+ <a href="plan4.html"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 2v4M16 2v4M4 9h16"/></svg>التمارين</a>
+ <a href="account.html"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>حسابي</a>
+ <a href="checkin.html"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><path d="M18 17l2 2 3-4"/></svg>المهام</a>
+ <a href="progress4.html"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-6 3 12 2-6h7"/></svg>السجل</a>
+</nav>
+
+<div class="dr" id="drawer"><div class="drb">
+ <b>القائمة</b><a href="plan4.html">خطة التمارين</a><a href="diet.html">التغذية</a><a href="checkin.html">متابعة الأسبوع</a><a href="progress4.html">سجل التقدم</a><a href="body.html">صور الجسم</a><a href="account.html">الحساب</a><a href="login.html">تسجيل الخروج</a>
+</div></div>
+
+<div class="sh" id="sh"><div class="shb">
+ <b>ملاحظات المدرب</b><p id="coachFull">لا توجد ملاحظات من المدرب حتى الآن</p>
+ <a class="gbtn" href="https://wa.me/16508702892" target="_blank" rel="noopener">تواصل مع المدرب</a>
+ <button class="cl" id="shx" type="button">إغلاق</button>
+</div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js?v=1"></script>
@@ -324,21 +253,8 @@
  var AN=function(n){return String(n)};
  function put(id,v){var e=$(id);if(e)e.innerHTML=v}
  var _pose=(function(){try{return new URLSearchParams(location.search).get('pose')||''}catch(e){return ''}})();
- if(window.GOLD_CHAR_HERO||window.GOLD_CHAR)$('#hero').src=(_pose==='lean'?(window.GOLD_CHAR_LEAN||window.GOLD_CHAR_HERO||window.GOLD_CHAR):(window.GOLD_CHAR_HERO||window.GOLD_CHAR_LEAN||window.GOLD_CHAR));
- var _w=$('.wrap');
- if(_w){
-  var _st=document.createElement('div');_st.className='stage';
-  while(_w.firstChild){_st.appendChild(_w.firstChild)}
-  _w.appendChild(_st);
-  var _ch=document.createElement('div');_ch.className='character';
-  var _hr=$('#hero');if(_hr)_ch.appendChild(_hr);
-  _st.appendChild(_ch);
-  var _fl=$('.floor');if(_fl)_st.appendChild(_fl);
-  var _k=$('.kcard');if(_k)_k.classList.add('hero-card');
-  var _n=$('.ncard');if(_n)_n.classList.add('side-card');
-  var _b=$('#startW');if(_b)_b.classList.add('btn-gold');
-  var _nv=document.querySelector('.g-nav');if(_nv)_nv.classList.add('tabbar');
- }
+ if(window.GOLD_CHAR_HERO||window.GOLD_CHAR)$('#hero').src=(_pose==='hero'?(window.GOLD_CHAR_HERO||window.GOLD_CHAR_LEAN||window.GOLD_CHAR):(window.GOLD_CHAR_LEAN||window.GOLD_CHAR_HERO||window.GOLD_CHAR));
+ var _nv=document.querySelector('.g-nav');if(_nv)_nv.classList.add('g-nav');
 
  var water=0, waterTarget=null;
 
@@ -363,6 +279,8 @@
    +'<path d="'+d+'" fill="none" stroke="#E0B050" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl)"/>'
    +'<circle cx="'+lx.toFixed(1)+'" cy="'+ly.toFixed(1)+'" r="4.6" fill="#F2D68E" stroke="#0B0B0D" stroke-width="1.6"/>';
   put('#axL',pts[0].d.slice(5).replace('-','/'));put('#axR',last.d.slice(5).replace('-','/'));
+  var _v=$('#vLine'),_b=$('#wBig');
+  if(_v&&_b){_v.style.left=(lx/W*100).toFixed(1)+'%';_v.style.display='';_b.style.left=(lx/W*100).toFixed(1)+'%';_b.style.top=(ly/H*100).toFixed(1)+'%';_b.style.display='';_b.innerHTML=AN(last.w)+'<i>كجم</i>';}
   var ya=$('#yax');
   if(ya){var rr=function(v){return Math.round(v*10)/10};
    ya.children[0].textContent=rr(mx);ya.children[2].textContent=rr(mn);
@@ -385,12 +303,13 @@
 
  function bars(rows){
   var el=$('#bars');if(!el)return;
-  if(!rows.length){el.innerHTML='<div class="g-mut" style="align-self:center">لا توجد قياسات مسجلة</div>';return}
+  if(!rows.length){el.innerHTML='<div class="sub" style="margin:2px 0 0">لا توجد قياسات مسجلة</div>';put('#mNums','');return}
   var mx=Math.max.apply(null,rows.map(function(r){return r.v}));
   el.innerHTML=rows.map(function(r){
-   var h=Math.max(9,Math.round(r.v/mx*28));
-   return '<div class="b"><s>'+AN(r.v)+'</s><i style="height:'+h+'px"></i><u>'+r.k+'</u></div>';
+   var w=Math.max(12,Math.round(r.v/mx*100));
+   return '<div class="mrow"><u>'+r.k+'</u><span class="tr"><i style="width:'+w+'%"></i></span></div>';
   }).join('');
+  put('#mNums',rows.slice(0,4).map(function(r){return '<div><b>'+AN(r.v)+'</b><span>'+r.k+'</span></div>'}).join(''));
  }
 
  document.querySelectorAll('.water button').forEach(function(b){
@@ -405,6 +324,9 @@
   };
  });
 
+ document.getElementById('bellBtn').onclick=function(){document.getElementById('sh').classList.add('on')};
+ document.getElementById('menuBtn').onclick=function(){document.getElementById('drawer').classList.add('on')};
+ document.getElementById('drawer').onclick=function(e){if(e.target===this)this.classList.remove('on')};
  document.getElementById('cstrip').onclick=function(){document.getElementById('sh').classList.add('on')};
  document.getElementById('shx').onclick=function(){document.getElementById('sh').classList.remove('on')};
  document.getElementById('sh').onclick=function(e){if(e.target===this)this.classList.remove('on')};
@@ -447,14 +369,14 @@
 
   var name=(p.full_name||'').trim();
   put('#nm',name||'—');
-  put('#pkg',(p.package_label||p.package||p.plan_name||'مش متسجل'));
+  var _pk=(p.package_label||p.package||p.plan_name||'').trim();if(_pk)put('#pkg','مدة البرنامج · '+_pk);
   put('#goal',(p.goal||p.target_goal||'مش متسجل'));
 
   /* weight series */
   var M=new Map();
   CK.forEach(function(x){if(x.weight!=null&&x.week_date)M.set(String(x.week_date).slice(0,10),+x.weight)});
   WL.forEach(function(x){if(x.weight!=null&&x.log_date)M.set(String(x.log_date).slice(0,10),+x.weight)});
-  var pts=[...M.entries()].sort(function(a,b){return a[0]<b[0]?-1:1}).map(function(e){return {d:e[0],w:e[1]}});
+  var pts=[...M.entries()].filter(function(e){return isFinite(e[1])}).sort(function(a,b){return a[0]<b[0]?-1:1}).map(function(e){return {d:e[0],w:e[1]}});
   var target=(TG.length&&TG[0].target!=null)?+TG[0].target:null;
   var last=pts.length?pts[pts.length-1].w:null;
   if(last==null){put('#wSub','غير مسجل — سجّل وزنك من متابعة الأسبوع')}
@@ -486,9 +408,10 @@
   }
   if(adh==null){
    var _r3=$('.ring3');
-   if(_r3){_r3.outerHTML='<div class="g-mut" id="aEmpty" style="font-size:11px;font-weight:700">لا توجد بيانات التزام بعد</div>'}
-   var _sb=$('#startW');if(_sb){_sb.style.left='12px'}
-   ring('#aRing',0,0,163.4);
+   var _rw=document.getElementById('aRingWrap');if(_rw)_rw.classList.add('empty');var _cp=document.getElementById('aCap');if(_cp)_cp.style.display='';
+   var _at=document.getElementById('adhTxt');if(_at){_at.innerHTML='مفيش بيانات التزام لسه';var _ab=document.getElementById('adhBar');if(_ab)_ab.style.display='none';
+     _at.insertAdjacentHTML('afterend','<a class="gbtn gbtn--sm" href="checkin.html">سجّل متابعة</a>')}
+    ring('#aRing',0,0,163.4);
   }
   else{var v2=Math.max(0,Math.min(100,Math.round(adh)));put('#aNum',AN(v2)+'%');ring('#aRing',v2,100,163.4)}
 
@@ -504,10 +427,13 @@
    try{var mm=await sb.from('diet_meals').select('id').eq('plan_id',DP[0].id);totalMeals=(mm.data||[]).length}catch(e){}
    ring('#dRing',doneToday,totalMeals,113);
    put('#dNum',totalMeals?(AN(doneToday)+'/'+AN(totalMeals)):'—');
-  } else {ring('#dRing',0,0,113);put('#dNum','—')}
+  } else {ring('#dRing',0,0,113);var _rg=document.querySelector('.ring');if(_rg)_rg.classList.add('empty');
+   put('#dNum','');var _nc=document.querySelector('.ncard');
+   if(_nc){_nc.innerHTML='<span class="nhead"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6c0 3 2 4 2 7h8c0-3 2-4 2-7a6 6 0 0 0-6-6z"/><path d="M9 21h6"/></svg>التغذية</span><div class="emptybox"><b>مفيش وجبات مسجلة النهاردة</b><a class="gbtn gbtn--sm" href="diet.html">سجّل وجبة</a></div>'}}
 
   var note='';
   CN.forEach(function(r){var t=String(r.note||r.body||r.text||'').trim();if(t&&t.indexOf('PAY|')!==0&&!note)note=t});
+  if(note){var _d=document.getElementById('bellDot');if(_d)_d.classList.add('on')}
   var nTxt=note?note.replace(/</g,'&lt;'):'لا توجد ملاحظات من المدرب حتى الآن';
   put('#coach',nTxt);put('#coach1',nTxt);put('#coachFull',nTxt);
  })();
@@ -515,3 +441,4 @@
 </script>
 </body>
 </html>
+
