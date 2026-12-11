@@ -434,6 +434,8 @@ function fitFrame(){
   var s=Math.min(wrap.clientWidth/390,wrap.clientHeight/844);
   fr.style.transformOrigin="top center";
   fr.style.transform="scale("+s+")";
+  var phone=wrap.parentElement;
+  if(phone)phone.style.width=Math.round(390*s+2)+"px";
   return s;
 }
 function renderFocus(){
