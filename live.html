@@ -88,6 +88,10 @@ html:not(.locked) #lock{display:none}
 .mk2 svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:3}
 
 /* log */
+.logd > summary{list-style:none;cursor:pointer;font-size:14.5px;font-weight:800;display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.logd > summary::-webkit-details-marker{display:none}
+.logd > summary svg{width:16px;height:16px;stroke:var(--gold);fill:none;stroke-width:1.9}
+.logd[open] > summary{margin-bottom:10px}
 .lg{max-height:132px;overflow:auto}
 .lg .r{display:grid;grid-template-columns:auto 10px minmax(0,1fr);gap:8px;align-items:start;padding:6px 0;font-size:12.5px}
 .lg .t{color:var(--mut);font-weight:700;font-size:11.5px}
@@ -163,6 +167,13 @@ details.more > summary::-webkit-details-marker{display:none}
  details.more{padding:0 12px}
  .g4,.pv{grid-template-columns:1fr}
  .phone{width:100%}
+ .prev{padding:10px 10px 12px}
+ .prev .ph{font-size:12.5px;margin-bottom:8px}
+ .pwrap{padding:8px 6px}
+ #frame{height:29vh;min-height:190px}
+ .phone .notch{height:22px;font-size:10px}
+ .cap2{margin-top:8px}
+ .cap2 span{font-size:11px;padding:5px 12px}
 }
 </style>
 </head>
@@ -207,9 +218,11 @@ details.more > summary::-webkit-details-marker{display:none}
       </section>
 
       <section class="card">
-        <h2><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2-6 4 12 2-6h6"/></svg>سجل مباشر</h2>
-        <div class="lg" id="log"></div>
-        <div class="last" id="lastUpd">—</div>
+        <details class="logd" id="logd" open>
+          <summary><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2-6 4 12 2-6h6"/></svg>سجل مباشر</summary>
+          <div class="lg" id="log"></div>
+          <div class="last" id="lastUpd">—</div>
+        </details>
       </section>
     </aside>
 
@@ -438,6 +451,7 @@ function blocked(){
 }
 
 $("allbtn").addEventListener("click",function(e){e.preventDefault();e.stopPropagation();DATA.showAll=!DATA.showAll;renderTasks();});
+if(window.innerWidth<=1080){var ld=$("logd");if(ld)ld.removeAttribute("open");}
 tick();setInterval(tick,1000);
 load();setInterval(load,10000);
 window.addEventListener("resize",function(){setTimeout(placeCursor,300);});
