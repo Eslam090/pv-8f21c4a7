@@ -56,7 +56,7 @@
    h.innerHTML=rows.slice(0,6).map(function(r){
     var t=r.weight!=null?r.weight+" كجم":"—";
     if(r.body_fat!=null)t+=" · "+r.body_fat+"%";
-    return '<div class="ds4-row"><span class="rd">'+dfw(r.week_date)+'</span><span class="rt">'+(r.notes?'ملاحظات مسجّلة':'قياس أسبوعي')+'</span><span class="rn"><bdi dir="ltr">'+t+'</bdi></span></div>';
+    return '<div class="ds4-row"><span class="d4d">'+dfw(r.week_date)+'</span><span class="d4t">'+(r.notes?'ملاحظات مسجّلة':'قياس أسبوعي')+'</span><span class="d4n"><bdi dir="ltr">'+t+'</bdi></span></div>';
    }).join("");
   }
   $("#histCard").classList.remove("hide");
