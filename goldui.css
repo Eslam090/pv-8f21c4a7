@@ -129,3 +129,16 @@ body .qgrid a{display:flex;flex-direction:column;align-items:center;justify-cont
 body .qgrid a svg{width:22px;height:22px;stroke:#F2D68E;fill:none;stroke-width:1.7}
 body .qgrid a:hover{background:rgba(224,180,74,.06)}
 body .qgrid a:active{background:rgba(224,180,74,.10);transform:translateY(1px)}
+
+/* ---- same button language on every trainee page ---- */
+body .save{display:flex;align-items:center;justify-content:center;height:52px;border-radius:16px;font-size:15px;font-weight:600;letter-spacing:0;background:linear-gradient(180deg,#F2D68E,#D8A94B);color:#1A1508;border:0;box-shadow:0 8px 20px rgba(224,180,74,.26);width:100%;transition:transform .12s ease,box-shadow .12s ease}
+body .save:active{transform:translateY(1px);box-shadow:0 4px 12px rgba(224,180,74,.2)}
+body .out{display:flex;align-items:center;justify-content:center;height:52px;border-radius:16px;font-size:15px;font-weight:600;background:rgba(224,180,74,.06);color:#F2D68E;border:1px solid rgba(224,180,74,.22);box-shadow:0 6px 16px rgba(0,0,0,.28);width:100%;transition:background .12s ease,transform .12s ease}
+body .out:active{background:rgba(224,180,74,.12);transform:translateY(1px)}
+body .lnk{display:flex;align-items:center;justify-content:space-between;min-height:54px;border-radius:16px;font-size:15px;font-weight:500;background:var(--card,#141418);border:1px solid rgba(224,180,74,.18);box-shadow:0 6px 16px rgba(0,0,0,.28);padding:0 16px;color:#E8E3D8;text-decoration:none;transition:background .12s ease,transform .12s ease}
+body .lnk:active{background:rgba(224,180,74,.10);transform:translateY(1px)}
+body .day{border-radius:16px;font-size:15px;border:1px solid rgba(224,180,74,.18);box-shadow:0 6px 16px rgba(0,0,0,.28);transition:background .12s ease,transform .12s ease}
+body .day:active{background:rgba(224,180,74,.10);transform:translateY(1px)}
+body .link{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 16px;border-radius:14px;font-size:14px;font-weight:500;color:#F2D68E;background:rgba(224,180,74,.06);border:1px solid rgba(224,180,74,.22);text-decoration:none}
+body .wbtns button{height:40px;border-radius:12px;font-size:13px;border:1px solid rgba(224,180,74,.22);background:rgba(224,180,74,.06);color:#F2D68E}
+body .wbtns button:active{background:rgba(224,180,74,.14)}
