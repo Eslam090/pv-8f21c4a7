@@ -1,7 +1,12 @@
 import fs from 'node:fs';
 import { execSync } from 'node:child_process';
 const F='status.json';
-const j=JSON.parse(fs.readFileSync(F,'utf8'));
+const SUPA0=process.env.SUPABASE_URL, KEY0=process.env.SUPABASE_SERVICE_ROLE_KEY;
+if(!SUPA0||!KEY0){console.error('لازم SUPABASE_URL و SUPABASE_SERVICE_ROLE_KEY');process.exit(1)}
+const cur=await fetch(SUPA0+'/rest/v1/dashboard_data?kind=eq.status&select=payload',{headers:{apikey:KEY0,Authorization:'Bearer '+KEY0}});
+const rows=await cur.json();
+if(!rows.length){console.error('مفيش صف status في dashboard_data');process.exit(1)}
+const j=rows[0].payload;
 const now=new Date();
 const cairo=d=>new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',hour12:false}).format(d);
 const iso=d=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(d);const g=t=>p.find(x=>x.type===t).value;return `${g('year')}-${g('month')}-${g('day')}T${g('hour')}:${g('minute')}:${g('second')}+02:00`};
@@ -27,5 +32,14 @@ const label=s=>{for(const [re,l] of LABELS)if(re.test(s))return l;return 'تحد
 const log=sh("git log -60 --format=%ct%x09%s").split('\n').filter(Boolean).map(l=>{const i=l.indexOf('\t');return {t:new Date(+l.slice(0,i)*1000),a:label(l.slice(i+1))}});
 const h=[];for(const e of log){if(h.length&&h[h.length-1].action===e.a)continue;h.push({time:cairo(e.t),task:'الموقع',action:e.a});if(h.length>=10)break}
 j.history=h;
-fs.writeFileSync(F,JSON.stringify(j,null,1)+'\n');
-console.log('status.json updated',j.generated_at,j.build.commit);
+/* الداتا بقت في جدول محمي: public.dashboard_data (kind='status'). مفيش ملف عام. */
+const SUPA=process.env.SUPABASE_URL, KEY=process.env.SUPABASE_SERVICE_ROLE_KEY;
+if(!SUPA||!KEY){
+  console.error('لازم SUPABASE_URL و SUPABASE_SERVICE_ROLE_KEY — مفيش كتابة على ملف عام.');
+  process.exit(1);
+}
+const r=await fetch(SUPA+'/rest/v1/rpc/dashboard_put',{method:'POST',
+  headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},
+  body:JSON.stringify({p_kind:'status',p_payload:j,p_by:'status-auto'})});
+if(!r.ok){console.error('dashboard_put failed',r.status,await r.text());process.exit(1)}
+console.log('dashboard_data(status) updated',j.generated_at,j.build.commit);
