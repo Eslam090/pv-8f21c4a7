@@ -323,9 +323,12 @@
  }
  function isDone(x){const n=(x.sets||[]).length; if(!n) return false; let c=0; for(let i=1;i<=n;i++) if(doneSet.has(x.id+'|'+i)) c++; return c>=n;}
  function doneCount(x){const n=(x.sets||[]).length; let c=0; for(let i=1;i<=n;i++) if(doneSet.has(x.id+'|'+i)) c++; return c;}
+ const MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
  function prevTxt(id){
-  const p=prev[id]; if(!p||!p.sets||!p.sets.length) return 'مش متسجل';
-  const a=p.sets[0]; return (a.weight!=null?AR(a.weight)+' كجم':'—')+' × '+(a.reps!=null?AR(a.reps):'—');
+  const p=prev[id]; if(!p||!p.sets||!p.sets.length) return 'أول مرة';
+  const a=p.sets[0];
+  let d=''; if(p.date){const t=p.date.split('-'); if(t.length===3) d=' — '+AR(+t[2])+' '+MON[+t[1]-1];}
+  return (a.weight!=null?AR(a.weight)+' كجم':'—')+' × '+(a.reps!=null?AR(a.reps):'—')+d;
  }
  function exCard(x,i){
   const sets=x.sets||[]; const n=sets.length||0; const ok=isDone(x); const dc=doneCount(x);
@@ -340,7 +343,7 @@
     '<span class="d4-sp">'+(ps?((ps.weight!=null?AR(ps.weight):'—')+'×'+(ps.reps!=null?AR(ps.reps):'—')):'أول مرة')+'</span>'+
     '<label class="d4-in"><input type="number" inputmode="decimal" step="0.5" min="0" placeholder="كجم" value="'+(lg&&lg.weight!=null?esc(lg.weight):'')+'"></label>'+
     '<label class="d4-in"><input type="number" inputmode="numeric" step="1" min="0" placeholder="عدة" value="'+(lg&&lg.reps!=null?esc(lg.reps):'')+'"></label>'+
-    '<button class="d4-ck'+(d?' on':'')+'" data-ex="'+x.id+'" data-set="'+k+'" aria-label="تأكيد المجموعة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button></div>');
+    '<button class="d4-ck'+(d?' on':'')+'" data-ex="'+x.id+'" data-set="'+k+'" aria-label="تأكيد المجموعة"><svg viewBox="0 0 24 24" width="16" height="16" style="width:16px;height:16px;min-width:16px;display:block" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button></div>');
   }
   return '<div class="d4-ex'+(ok?' ok':'')+'" data-id="'+x.id+'">'+
    '<div class="d4-hd"><div class="d4-im"><img src="'+photo(x.name,x.section)+'" alt=""></div>'+
