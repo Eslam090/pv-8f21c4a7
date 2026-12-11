@@ -63,11 +63,11 @@
     <div class="tw">
       <table class="tbl">
         <thead><tr><th>المهمة</th><th>المسؤول</th><th>التوقيت المتوقع</th><th>الحالة</th></tr></thead>
-        <tbody id="tb"><tr><td colspan="4" class="tt" style="color:#9AA5B1">بيقرأ حالة الشغل من status.json…</td></tr></tbody>
+        <tbody id="tb"><tr><td colspan="4" class="tt" style="color:#9AA5B1">بيقرأ حالة الشغل من قاعدة البيانات…</td></tr></tbody>
       </table>
     </div>
     <div class="mMore" id="mMore" hidden><button type="button" id="bShowAll">إظهار الكل</button></div>
-    <div class="lf"><span>المصدر: <b>status.json</b> · بيتحدث لحظيًا</span><span class="db" id="dbw"><i></i><span id="dbT">قاعدة البيانات: بتراقب</span></span></div>
+    <div class="lf"><span>المصدر: <b>قاعدة البيانات (محمي)</b> · بيتحدث لحظيًا</span><span class="db" id="dbw"><i></i><span id="dbT">قاعدة البيانات: بتراقب</span></span></div>
   </section>
 
   <!-- تحليلات + تضارب -->
@@ -121,7 +121,7 @@
       </div>
     </section>
   </div>
-  <p class="src-note">كل الأرقام هنا من <b>status.json</b>، وهو نفس الملف العام اللي بيغذّي صفحة المتابعة <b>live.html</b>. الدخول بحسابك بيفتح الصفحة، لكنه مش بيخفي داتا أصلًا موجودة في ملف عام.</p>
+  <p class="src-note">كل الأرقام هنا من جدول محمي في قاعدة البيانات (<b>live_status</b>)، والقراءة متاحة لحساب الكوتش بس. مفيش أي ملف عام فيه الداتا.</p>
   <div class="selbar" id="selbar" hidden>
     <span class="seln"><b id="selCount">0</b> محدد</span>
     <a class="wab do" id="selDo" href="#" target="_blank" rel="noopener">اعمل المحدد</a>
