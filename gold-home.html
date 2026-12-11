@@ -9,10 +9,10 @@
 <link rel="stylesheet" href="goldui.css?v=3">
 <style>
   body{margin:0;background:#0a0a0a;overflow-x:hidden}
-  .wrap{max-width:430px;margin:0 auto;padding:12px 12px 108px;position:relative;min-height:100vh;box-sizing:border-box}
+  .wrap{max-width:430px;margin:0 auto;padding:16px 16px 104px;position:relative;min-height:100vh;box-sizing:border-box}
 
   .top{display:flex;align-items:center;gap:6px;margin:6px 0 0;white-space:nowrap}
-  .top .nm{font-size:13.5px;font-weight:900;color:#F3EFE7;flex:0 1 auto;min-width:0;
+  .top .nm{font-size:11.5px;font-weight:800;color:var(--muted);flex:0 1 auto;min-width:0;
     overflow:hidden;text-overflow:ellipsis}
   .top .g-pill{flex:0 1 auto;min-width:0;min-height:24px;font-size:9.5px;padding:0 7px;overflow:hidden}
   .top .g-pill b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -27,11 +27,11 @@
 
   .spacer{height:140px}
 
-  .rowB{display:flex;direction:ltr;gap:6px;align-items:flex-start}
+  .rowB{display:block;position:relative;height:626px;margin-top:20px}
   .rowB>*{direction:rtl}
 
   /* water */
-  .wcard{width:76px;flex:0 0 auto;margin-top:0;padding:10px 7px;display:flex;flex-direction:column;
+  .wcard{position:absolute;left:0;top:0;width:80px;height:318px;margin-top:0;padding:10px 7px;display:flex;flex-direction:column;
     align-items:center;gap:5px;text-align:center;z-index:2}
   .wico{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
     background:rgba(59,130,246,.18);border:1px solid rgba(59,130,246,.36)}
@@ -142,23 +142,23 @@
   .rowB .wcard .waterbar{display:none}
   .rowB .wcard .water{display:flex;flex-direction:column;gap:5px;margin-top:2px}
   .rowB .wcard .water button{height:30px;font-size:10.5px;border-radius:9px;padding:0}
-  .rowB .kcard{position:absolute;left:64px;top:64px;width:228px;min-height:626px;padding:11px 8px 58px 8px;
-    padding-right:72px;text-align:left;overflow:visible}
-  .rowB .kcard .ksec{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}
+  .rowB .kcard{position:absolute;left:96px;top:0;bottom:0;width:238px;padding:16px 8px 74px 8px;
+    padding-right:72px;text-align:left;overflow:visible;display:flex;flex-direction:column;justify-content:space-between}
+  .rowB .kcard .ksec{display:flex;flex-direction:column;gap:6px;margin-bottom:6px;flex:1 1 auto;justify-content:center}
   .rowB .kcard .g-h3{text-align:left;font-size:12px;line-height:1.35;margin:0 0 1px}
   .rowB .kcard .g-mut{text-align:left;font-size:8.5px;line-height:1.25;margin:0 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .rowB .kcard .cwrap{display:flex;gap:6px;direction:ltr;width:100%;margin-top:6px}
-  .rowB .kcard .yax{width:24px;font-size:7.5px;padding-right:4px;text-align:right;display:flex;flex-direction:column;justify-content:space-between;height:96px}
+  .rowB .kcard .cwrap{display:flex;gap:12px;direction:ltr;width:100%;margin-top:8px}
+  .rowB .kcard .yax{width:26px;font-size:7px;padding-right:8px;text-align:right;display:flex;flex-direction:column;justify-content:space-between;height:96px}
   .rowB .kcard .ax{display:flex;justify-content:space-between;font-size:7.5px;margin-top:3px;padding-left:2px}
-  .rowB .kcard .bars{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;width:100%;max-width:104px;margin-top:8px;margin-bottom:6px}
+  .rowB .kcard .bars{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;width:100%;max-width:92px;margin-top:8px;margin-bottom:6px}
   .rowB .kcard .bars span{font-size:7.2px;letter-spacing:-.1px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
   .rowB .kcard .bars b{font-size:8px;line-height:1.1}
   .rowB .kcard .bars>*{min-width:0;width:100%}
-  .rowB .kcard .ring3{width:62px;height:62px;margin:3px 0 0}
-  .rowB .kcard .g-btn--wide{position:absolute;left:6px;right:26px;bottom:8px;width:auto;height:48px;
+  .rowB .kcard .ring3{position:absolute;left:8px;bottom:14px;width:56px;height:56px;margin:0}
+  .rowB .kcard .g-btn--wide{position:absolute;left:72px;right:12px;bottom:16px;width:auto;height:48px;
     margin:0;font-size:15px;font-weight:900;border-radius:13px;
     box-shadow:0 8px 22px rgba(212,175,55,.38),0 0 0 1px rgba(212,175,55,.5) inset}
-  .rowB .ncard{position:absolute;right:10px;top:470px;width:62px;padding:9px 5px;z-index:7}
+  .rowB .ncard{position:absolute;right:0;bottom:0;width:56px;padding:8px 4px;z-index:7}
   .rowB .ncard .nlab{font-size:10px}
   .cstrip b{white-space:nowrap;line-height:1;font-size:10.5px}
   .cstrip span{font-size:10px;line-height:1}
@@ -197,18 +197,18 @@
   :root{--bg:#0b0b0d;--card:#141418;--gold:#e0b44a;--gold-2:#f6d78a;--line:rgba(224,180,74,.32);--text:#f4f1ea;--muted:#b7b3aa;--nav-h:74px;--safe-b:env(safe-area-inset-bottom,0px)}
   html,body{background:var(--bg);color:var(--text)}
   .stage{position:relative;min-height:calc(100dvh - var(--nav-h) - var(--safe-b));overflow:visible}
-  .floor{position:absolute;z-index:1;left:50%;right:auto;bottom:36px;width:78%;height:54px;transform:translateX(-50%);
+  .floor{position:absolute;z-index:1;left:auto;right:2px;bottom:30px;width:222px;height:50px;transform:none;
     border-radius:50%;pointer-events:none;border:0;
     background:radial-gradient(ellipse at center,rgba(224,180,74,.30),rgba(224,180,74,.10) 52%,transparent 76%);
     box-shadow:0 0 0 1.5px rgba(224,180,74,.70),0 0 46px 8px rgba(224,180,74,.34),0 10px 26px rgba(0,0,0,.55)}
   .floor::after{content:"";position:absolute;inset:10px 8%;border-radius:50%;box-shadow:0 0 0 1px rgba(224,180,74,.28)}
-  .character{position:absolute;z-index:6;right:8px;bottom:18px;height:min(70dvh,590px);width:auto;max-width:none;
+  .character{position:absolute;z-index:6;right:4px;bottom:18px;height:62dvh;width:auto;max-width:none;
     pointer-events:none;user-select:none;
     filter:drop-shadow(0 22px 18px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(224,180,74,.22))}
   .character img{height:100%;width:auto;display:block;object-fit:contain;object-position:bottom center}
-  .hero-card{background:linear-gradient(180deg,#1b1b20,var(--card));border:1px solid var(--line);border-radius:26px;
+  .hero-card{background:linear-gradient(180deg,#1b1b20,var(--card));border:1px solid var(--line);border-radius:26px;border-color:var(--line);
     padding:16px 16px 14px;box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04)}
-  .side-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px 8px;text-align:center;
+  .side-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 8px;text-align:center;
     box-shadow:0 12px 28px rgba(0,0,0,.35)}
   .btn-gold{display:block;width:100%;margin-top:12px;border:0;border-radius:14px;padding:12px 16px;
     background:linear-gradient(180deg,#f0cc6a,#c9962e);color:#1a1408;font-weight:800;font-size:16px;cursor:pointer}
@@ -229,7 +229,7 @@
 <div class="g-root">
  <div class="wrap">
 
-  <h1 class="g-title" style="margin:2px 0 0">الرئيسية</h1>
+  <h1 class="g-title" style="margin:2px 0 0;font-size:26px">الرئيسية</h1>
   <div class="nmline"><span class="nm" id="nm">—</span></div>
 
 
