@@ -736,6 +736,7 @@ function renderImg(a){
 }
 function renderActivity(a){
   var m=modeOf(a);ACT=a;setMode(m);
+  syncPanels();
   var capEl=$("cap");
   if(capEl&&a&&a.caption)capEl.textContent=a.caption;
   var cap=$("cap"),bar=$("idlebar");
