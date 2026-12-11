@@ -191,7 +191,7 @@ function render(cid,WL,CK,TG,plan,DL,SL,EX){
   rec:'<svg viewBox="0 0 24 24" stroke="#837D75"><path d="M12 21s-7-4.6-7-10a4.5 4.5 0 0 1 7-3.7A4.5 4.5 0 0 1 19 11c0 5.4-7 10-7 10z"/></svg>',
   bod:'<svg viewBox="0 0 24 24" stroke="#A33633"><circle cx="12" cy="4.6" r="2.4"/><path d="M12 7v6M8.6 9.6h6.8M9.6 21l2.4-6 2.4 6"/></svg>'
  };
- function tile(ic,bg,val,lab){return '<a class="pl4-tl" href="#" style="background:'+bg+'"><span class="pl4-ti">'+ic+'</span><span class="pl4-tv"><bdi dir="ltr">'+val+'</bdi></span><span class="pl4-tt">'+lab+'</span><span class="pl4-tg2">‹</span></a>'}
+ function tile(ic,bg,val,lab){return '<a class="pl4-tl" href="progress4.html?client='+encodeURIComponent(cid)+'" style="background:'+bg+'"><span class="pl4-ti">'+ic+'</span><span class="pl4-tv"><bdi dir="ltr">'+val+'</bdi></span><span class="pl4-tt">'+lab+'</span><span class="pl4-tg2">‹</span></a>'}
  $('pl4tiles').innerHTML=tile(TI.bod,'#F1EBDD',(meas||'—'),'مقاس مسجل')
   +tile(TI.rec,'#EFE9DA','غير مسجل','لا توجد بيانات')
   +tile(TI.nut,'#E6E0CE',(dPct==null?'—':dPct+'%'),'الالتزام الغذائي')
@@ -257,4 +257,4 @@ function render(cid,WL,CK,TG,plan,DL,SL,EX){
  var ab=$('achB');if(ab)ab.onclick=function(){location.href='progress4.html?client='+cid};
 }
 })();
-</script><script src="charimg.js?v=1"></script><script src="imgzoom.js?v=1"></script><script src="ex900-1.js?v=1"></script><script src="ex900-2.js?v=1"></script><script src="ex900-3.js?v=1"></script><script src="ex900-4.js?v=1"></script><script src="ex900-5.js?v=1"></script><script src="ex900-6.js?v=1"></script><script src="ex900-7.js?v=1"></script><script src="ex900-8.js?v=1"></script><script src="ex900-9.js?v=1"></script><script src="ex900-10.js?v=1"></script><script src="ex900-11.js?v=1"></script><script src="ex900-12.js?v=1"></script><script src="ex900-13.js?v=1"></script><script src="ex900-14.js?v=1"></script><script>(function(){var im=document.getElementById("pl4char");if(im&&window.HERO_CHAR)im.src=window.HERO_CHAR;})();</script></body></html>
+</script><script src="charimg.js?v=1"></script><script src="imgzoom.js?v=1"></script><script src="ex900-1.js?v=1"></script><script src="ex900-2.js?v=1"></script><script src="ex900-3.js?v=1"></script><script src="ex900-4.js?v=1"></script><script src="ex900-5.js?v=1"></script><script src="ex900-6.js?v=1"></script><script src="ex900-7.js?v=1"></script><script src="ex900-8.js?v=1"></script><script src="ex900-9.js?v=1"></script><script src="ex900-10.js?v=1"></script><script src="ex900-11.js?v=1"></script><script src="ex900-12.js?v=1"></script><script src="ex900-13.js?v=1"></script><script src="ex900-14.js?v=1"></script><script>(function(){function set(){var im=document.getElementById("pl4char");if(im&&!im.getAttribute("src")&&window.HERO_CHAR)im.src=window.HERO_CHAR}set();window.addEventListener("load",set);setTimeout(set,300);setTimeout(set,1200);setTimeout(set,3000);})();</script></body></html>
