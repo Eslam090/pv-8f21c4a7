@@ -108,6 +108,22 @@
     border:1px solid rgba(212,175,55,.28);
     box-shadow:0 0 0 10px rgba(212,175,55,.045),0 0 0 22px rgba(212,175,55,.03),
       inset 0 0 60px rgba(212,175,55,.12)}
+    .cstrip{position:fixed;left:12px;right:12px;bottom:78px;z-index:25;display:flex;align-items:center;gap:8px;
+    height:42px;padding:0 12px;border-radius:12px;background:rgba(22,22,26,.97);
+    border:1px solid var(--g-line-soft);box-shadow:var(--g-shadow);cursor:pointer;
+    font-family:inherit;color:var(--g-text);width:calc(100% - 24px);text-align:right}
+  .cstrip b{font-size:10px;font-weight:900;color:var(--g-gold-bright);flex:0 0 auto}
+  .cstrip span{font-size:10px;font-weight:800;color:var(--g-text-2);flex:1 1 auto;min-width:0;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cstrip i{flex:0 0 auto;color:var(--g-muted);font-size:11px;font-style:normal}
+  .sh{position:fixed;inset:0;z-index:60;background:rgba(4,4,6,.9);display:none;align-items:flex-end;padding:14px}
+  .sh.on{display:flex}
+  .shb{width:100%;background:var(--g-surface);border:1px solid var(--g-line);border-radius:16px;padding:16px}
+  .shb b{font-size:14px;font-weight:900;color:var(--g-gold-bright);display:block;margin-bottom:8px}
+  .shb p{font-size:12.5px;font-weight:700;color:var(--g-text-2);line-height:1.8;margin:0 0 14px}
+  .shb .g-btn{width:100%;margin-bottom:8px}
+  .shb button.cl{width:100%;height:42px;border-radius:12px;border:1px solid var(--g-line-soft);
+    background:var(--g-surface-2);color:var(--g-text);font-family:inherit;font-size:13px;font-weight:800}
   .heroimg{position:fixed;right:0;bottom:84px;height:600px;width:auto;z-index:3;
     pointer-events:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.65))}
 </style>
@@ -195,6 +211,19 @@
   <a href="progress4.html"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9"/></svg>التقدم</a>
   <a href="more.html"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>المزيد</a>
  </nav>
+
+ <div class="cstrip" id="cstrip" role="button" tabindex="0" aria-label="ملاحظات المدرب">
+  <b>ملاحظات المدرب</b><span id="coach1">لا توجد ملاحظات حتى الآن</span><i>›</i>
+ </div>
+
+ <div class="sh" id="sh">
+  <div class="shb">
+   <b>ملاحظات المدرب</b>
+   <p id="coachFull">لا توجد ملاحظات من المدرب حتى الآن</p>
+   <a class="g-btn" href="https://wa.me/16508702892" target="_blank" rel="noopener">تواصل مع المدرب</a>
+   <button class="cl" id="shx">إغلاق</button>
+  </div>
+ </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -276,6 +305,9 @@
   };
  });
 
+ document.getElementById('cstrip').onclick=function(){document.getElementById('sh').classList.add('on')};
+ document.getElementById('shx').onclick=function(){document.getElementById('sh').classList.remove('on')};
+ document.getElementById('sh').onclick=function(e){if(e.target===this)this.classList.remove('on')};
  var CID=null;
  var q=function(p){return Promise.resolve(p).catch(function(){return {data:null}})};
 
@@ -357,7 +389,8 @@
 
   var note='';
   CN.forEach(function(r){var t=String(r.note||r.body||r.text||'').trim();if(t&&t.indexOf('PAY|')!==0&&!note)note=t});
-  put('#coach',note?note.replace(/</g,'&lt;'):'لا توجد ملاحظات من المدرب حتى الآن');
+  var nTxt=note?note.replace(/</g,'&lt;'):'لا توجد ملاحظات من المدرب حتى الآن';
+  put('#coach',nTxt);put('#coach1',nTxt);put('#coachFull',nTxt);
  })();
 })();
 </script>
