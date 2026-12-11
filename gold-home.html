@@ -31,9 +31,9 @@ body{overflow-x:hidden;font-family:inherit}
 /* weight */
 .weight{padding:12px 12px 10px}
 .cwrap{display:flex;gap:4px;direction:ltr;position:relative;margin-top:6px}
-.yax{display:flex;flex-direction:column;justify-content:space-between;width:26px;height:84px}
+.yax{display:flex;flex-direction:column;justify-content:space-between;width:26px;height:104px}
 .yax span{font-size:7.5px;font-weight:800;color:#cfcbc2;text-align:right;line-height:1}
-.chart{position:relative;flex:1;min-width:0;height:84px}
+.chart{position:relative;flex:1;min-width:0;height:104px}
 .chart svg{width:100%;height:100%;display:block;overflow:visible}
 .vline{position:absolute;top:0;bottom:0;border-left:1px dashed rgba(224,180,74,.45);pointer-events:none}
 .wbig{position:absolute;transform:translate(-104%,-46%);font-size:17px;font-weight:900;color:var(--gold2);white-space:nowrap;pointer-events:none;text-shadow:0 0 12px rgba(224,180,74,.5)}
@@ -75,8 +75,8 @@ body{overflow-x:hidden;font-family:inherit}
 .adhbar i{display:block;height:100%;background:linear-gradient(90deg,#c9962e,#f6d78a)}
 /* workout + nutrition */
 .wk{text-align:center}
-.wk b{display:block;font-size:13px;font-weight:900;color:var(--gold);margin-bottom:3px}
-.wk span{display:block;font-size:9px;font-weight:800;color:var(--muted);margin-bottom:8px}
+.wk b{display:block;font-size:16px;font-weight:900;color:var(--gold);margin-bottom:4px}
+.wk span{display:block;font-size:10px;font-weight:800;color:var(--muted);margin-bottom:10px}
 .gbtn{display:block;width:100%;border:0;border-radius:12px;padding:11px 8px;text-decoration:none;text-align:center;background:linear-gradient(180deg,#f0cc6a,#c9962e);color:#1a1408;font-weight:900;font-size:13.5px;box-shadow:0 8px 20px rgba(224,180,74,.30)}
 .ncard{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--text)}
 .nhead{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:900;color:var(--gold)}
@@ -121,7 +121,7 @@ body[data-v="A"] .character{right:-6px;top:34px;height:212px}
 body[data-v="B"] .grid{grid-template-columns:1fr 1fr;grid-template-areas:"weight weight" "water nut" "wk meas" "adh adh"}
 body[data-v="B"] .weight{grid-area:weight;min-height:196px;padding-right:150px;position:relative}
 body[data-v="B"] .water{grid-area:water;display:grid;grid-template-columns:1fr 1fr;gap:5px;align-items:center}
-body[data-v="B"] .water .wico,body[data-v="B"] .water .wlab,body[data-v="B"] .water .wnum,body[data-v="B"] .water .wtgt{grid-column:1/-1}
+body[data-v="B"] .water .wico,body[data-v="B"] .water .wlab,body[data-v="B"] .water .wline{grid-column:1/-1}
 body[data-v="B"] .water .water{flex-direction:row;grid-column:1/-1;gap:4px}
 body[data-v="B"] .water .water button{height:28px;font-size:10px}
 body[data-v="B"] .water .waterbar{grid-column:1/-1}
@@ -132,19 +132,21 @@ body[data-v="B"] .adh{grid-area:adh;display:flex;align-items:center;gap:10px}
 body[data-v="B"] .character{right:-6px;top:30px;height:212px}
 /* ===== variant C: scroll ===== */
 body[data-v="C"] .grid{grid-template-columns:1fr;grid-template-areas:"weight" "wk" "water" "nut" "meas" "adh"}
-body[data-v="C"] .weight{grid-area:weight;padding-right:130px;position:relative;min-height:200px;border-color:var(--line);box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 24px rgba(224,180,74,.10)}
-body[data-v="C"] .water{grid-area:water;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;align-items:center}
-body[data-v="C"] .water .wico{display:none}
-body[data-v="C"] .water .wlab{grid-column:1/-1}
-body[data-v="C"] .water .wnum,body[data-v="C"] .water .wtgt{grid-column:auto;text-align:center}
-body[data-v="C"] .water .water{grid-column:1/-1;flex-direction:row}
+body[data-v="C"] .weight{grid-area:weight;padding-right:120px;position:relative;min-height:242px;border-color:var(--line);box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 24px rgba(224,180,74,.10)}
+body[data-v="C"] .water{grid-area:water;display:flex;flex-direction:column;align-items:center;gap:0}
+body[data-v="C"] .water .wico{display:grid;margin-bottom:6px}
+body[data-v="C"] .water .wlab{margin-bottom:4px}
+body[data-v="C"] .water .wline{display:flex;align-items:baseline;justify-content:center;gap:4px;margin-bottom:8px}
+body[data-v="C"] .water .wnum{font-size:22px;margin:0}
+body[data-v="C"] .water .wtgt{margin:0;font-size:9px}
+body[data-v="C"] .water .water{width:100%;flex-direction:row;gap:6px}
 body[data-v="C"] .water .water button{flex:1}
-body[data-v="C"] .water .waterbar{grid-column:1/-1}
+body[data-v="C"] .water .waterbar{width:100%}
 body[data-v="C"] .wk{grid-area:wk}
 body[data-v="C"] .nut{grid-area:nut;flex-direction:row;justify-content:center;gap:12px}
 body[data-v="C"] .meas{grid-area:meas}
 body[data-v="C"] .adh{grid-area:adh;display:flex;align-items:center;gap:10px}
-body[data-v="C"] .character{right:-12px;top:-6px;height:198px}
+body[data-v="C"] .character{right:-8px;top:-16px;height:262px}
 body[data-v="C"] .hdr{padding-bottom:12px}
 
 .emptybox{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0}
@@ -177,8 +179,7 @@ body[data-v="C"] .hdr{padding-bottom:12px}
   <div class="card water" id="waterCard">
    <span class="wico"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.4 6 10.4A6 6 0 0 1 6 13.4C6 9.4 12 3 12 3z"/></svg></span>
    <div class="wlab">تذكير بالماء</div>
-   <b class="wnum" id="wMl">0</b>
-   <div class="wtgt" id="wTgt">مل</div>
+   <div class="wline"><b class="wnum" id="wMl">0</b><div class="wtgt" id="wTgt">مل</div></div>
    <div class="water">
     <button data-ml="250" type="button">+250</button>
     <button data-ml="500" type="button">+500</button>
