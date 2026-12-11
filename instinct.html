@@ -176,6 +176,12 @@ html:not(.locked) #lock{display:none}
 .bside .bfoot b{color:#c9ccd4;font-variant-numeric:tabular-nums}
 .bside .bfoot .liv{margin-inline-start:auto;color:var(--gold)}
 @media (max-width:1150px){.pwrap.m-idle .bside,.pwrap.m-browser-edit .bside{display:none}}
+.bside .brow{flex:1 1 0;align-items:center;min-height:0}
+.bside .bpatch{flex:0 0 auto;max-height:56%;overflow:hidden;background:#0a0a0d;border:1px solid #1f1f27;border-radius:10px;padding:8px 10px;font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;font-size:10.5px;line-height:1.7;color:#c7ccd6;white-space:pre;margin-top:2px}
+.bside .bpatch .pl{color:#3ddc84}
+.bside .bpatch .mi{color:#e05c4a}
+.bside .bpatch .h{color:#8b93a4}
+.bside .bpatch .cap{display:block;direction:rtl;text-align:right;color:var(--mut);font-family:inherit;font-size:10px;margin-bottom:4px}
 /* live activity modes (browser-edit / code-write / image-gen) */
 #mCode,#mImg{display:none}
 .pwrap.m-code-write #mBrowser,.pwrap.m-image-gen #mBrowser{display:none}
@@ -1009,6 +1015,8 @@ function bsSlideFiles(){
     return {title:"ملفات آخر كوميت"+(BS.d.top?" ("+String(BS.d.top).slice(0,7)+")":""),kind:"GitHub",
       html:f.slice(0,7).map(function(x,i){
         return '<div class="brow mono" style="animation-delay:'+(i*90)+'ms"><span class="x">'+esc(x.name)+'</span><span class="add">+'+ar(x.add)+'</span><span class="del">-'+ar(x.del)+'</span></div>';}).join("")+
+        (BS.d.patch&&BS.d.patch.length?('<div class="bpatch"><span class="cap">تغيير حقيقي من الكوميت · '+esc(String(BS.d.patchName||"").slice(-38))+'</span>'+
+          BS.d.patch.map(function(l){return '<span class="'+l.t+'">'+esc(l.s)+'</span>';}).join("\n")+'</div>'):'')+
         '<div class="bsum">الإجمالي: +'+ar(ta)+' / -'+ar(td)+' في '+ar(f.length)+' ملف</div>'};
   }
   var run=runningTasks();
@@ -1069,7 +1077,15 @@ function bsLoad(force){
      BS.d.top=String(j[0].sha||"");
      return fetch(REPO+"/commits/"+BS.d.top,{headers:{Accept:"application/vnd.github+json"}})
        .then(function(r){return r.json();})
-       .then(function(d){BS.d.files=((d&&d.files)||[]).slice(0,7).map(function(f){return {name:f.filename,add:f.additions||0,del:f.deletions||0};});});
+       .then(function(d){
+         var fs=(d&&d.files)||[];
+         BS.d.files=fs.slice(0,7).map(function(f){return {name:f.filename,add:f.additions||0,del:f.deletions||0};});
+         var big=null;fs.forEach(function(f){if(f.patch&&(!big||f.patch.length>big.patch.length))big=f;});
+         BS.d.patch=null;BS.d.patchName=big?big.filename:null;
+         if(big&&big.patch){BS.d.patch=big.patch.split("\n").slice(0,16).map(function(l){
+           var c=l.charAt(0)==="+"?"pl":(l.charAt(0)==="-")?"mi":(l.indexOf("@@")===0?"h":"");
+           return {t:c,s:l.slice(0,120)};});}
+       });
    })
    .then(function(){return fetch(REPO+"/git/trees/main?recursive=1").then(function(r){return r.json();}).then(function(t){
      var bl=((t&&t.tree)||[]).filter(function(x){return x.type==="blob"});
