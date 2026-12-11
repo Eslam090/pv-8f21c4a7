@@ -68,6 +68,8 @@ body{overflow-x:hidden;font-family:inherit}
 .ring3 .bg{stroke:#26262E}
 .ring3 .fg{stroke:var(--gold);stroke-linecap:round;stroke-dasharray:163.4;stroke-dashoffset:163.4}
 .ring3 b{font-size:15px;font-weight:900;color:var(--gold2)}
+.ring3 .rnum{position:relative;display:grid;justify-items:center;gap:0}
+.ring3 .rnum i{font-style:normal;font-size:6px;font-weight:800;color:var(--muted);line-height:1.1;margin-top:1px;white-space:nowrap}
 .ring3.empty .fg{stroke:#3a3a40}
 .ring3.empty b{color:var(--muted)}
 .aempty{font-size:8px;font-weight:800;color:var(--muted);line-height:1.35;text-align:center;max-width:60px}
@@ -495,9 +497,10 @@ body[data-v="C"] .cstrip{margin-top:10px;border-radius:20px;background:var(--car
   /* adherence from the newest checkin that has it */
   var adh=null;
   for(var j=0;j<CK.length;j++){if(CK[j].adherence!=null){adh=+CK[j].adherence;break}}
+  var adhFromMeals=false;
   if(adh==null){
    var tot=DL.length,dn=DL.filter(function(l){return l.done!==false}).length;
-   if(tot>0){adh=Math.round(dn/tot*100)}
+   if(tot>0){adh=Math.round(dn/tot*100);adhFromMeals=true}
   }
   var _rw=document.getElementById('aRingWrap'),_at=document.getElementById('adhTxt');
   if(adh==null){
@@ -509,7 +512,7 @@ body[data-v="C"] .cstrip{margin-top:10px;border-radius:20px;background:var(--car
     var v2=Math.max(0,Math.min(100,Math.round(adh)));
     if(_rw)_rw.style.display='';
     put('#aNum',AN(v2)+'%');ring('#aRing',v2,100,163.4);
-    if(_at)_at.innerHTML='';
+    if(_at)_at.innerHTML='<span>'+(adhFromMeals?'التزام اليوم':'التزام آخر متابعة')+'</span>';
   }
 
   /* water */
