@@ -68,8 +68,9 @@
   e.preventDefault();
   if(!own){msg("أنت بتشوف كمدرب — التسجيل متاح للمتدرب فقط",false);return}
   if(!me){location.replace("login.html");return}
-  if(num("weight")==null){$("#fw").classList.add("bad");msg("اكتب وزنك الحالي — ده أهم رقم في المتابعة.",false);return}
-  $("#fw").classList.remove("bad");
+  var wf=$("#fweight");
+  if(num("weight")==null){if(wf)wf.classList.add("bad");msg("اكتب وزنك الحالي — ده أهم رقم في المتابعة.",false);return}
+  if(wf)wf.classList.remove("bad");
   var en=document.querySelector('input[name="en"]:checked');
   var row={
    user_id:me,week_date:wk,
