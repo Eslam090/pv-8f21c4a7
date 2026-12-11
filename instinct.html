@@ -122,12 +122,26 @@ html:not(.locked) #lock{display:none}
 .phone .notch{height:26px;background:#000;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:11px;color:#cfcfd6;font-weight:700}
 #frame{display:block;width:390px;height:844px;border:0;background:#0d0d0f;transform-origin:top center;flex:0 0 auto}
 .fwrap{position:relative;overflow:hidden;display:flex;justify-content:center;align-items:flex-start;aspect-ratio:390/844;max-height:min(52vh,540px);width:100%}
-.cur2{position:absolute;width:26px;height:26px;pointer-events:none;transition:top .35s cubic-bezier(.4,0,.2,1),left .35s cubic-bezier(.4,0,.2,1);filter:drop-shadow(0 2px 6px rgba(0,0,0,.6));z-index:4;will-change:top,left}
+.cur2{position:absolute;width:26px;height:26px;pointer-events:none;transition:top .7s cubic-bezier(.22,.85,.24,1),left .7s cubic-bezier(.22,.85,.24,1);filter:drop-shadow(0 2px 6px rgba(0,0,0,.6));z-index:6;will-change:top,left}
 .cur2 svg{width:26px;height:26px;fill:var(--gold2);stroke:#6b5000;stroke-width:1.2}
 .cur2::after{content:"";position:absolute;top:-9px;left:-9px;width:44px;height:44px;border-radius:50%;border:2px solid var(--gold2);opacity:.5;animation:ring 2.4s infinite}
 @keyframes ring{0%{transform:scale(.55);opacity:.55}100%{transform:scale(1.6);opacity:0}}
 .cap2{display:flex;justify-content:center;margin-top:12px}
 .cap2 span{background:rgba(224,180,74,.1);border:1px solid var(--goldline);color:var(--gold);font-size:12px;font-weight:800;padding:6px 16px;border-radius:99px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.ripple{position:absolute;width:14px;height:14px;border-radius:50%;border:2px solid var(--gold2);opacity:0;pointer-events:none;z-index:5}
+.ripple.on{animation:rip .95s ease-out}
+@keyframes rip{0%{opacity:.95;transform:scale(.5)}70%{opacity:.35}100%{opacity:0;transform:scale(4.4)}}
+.idlebar{position:absolute;inset-inline:0;bottom:0;z-index:5;padding:26px 12px 10px;background:linear-gradient(180deg,rgba(9,9,12,0),rgba(9,9,12,.94) 45%);pointer-events:none;display:flex;flex-direction:column;gap:6px}
+.idlebar .ib-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.idlebar .ib-clock{font-size:20px;font-weight:900;color:var(--gold2);font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.idlebar .ib-lbl{font-size:11px;font-weight:700;color:#c9ccd4}
+.idlebar .ib-lbl b{color:var(--gold)}
+.idlebar .ib-agents{display:flex;gap:6px;flex-wrap:wrap}
+.idlebar .ag{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:#d6d8de;background:rgba(224,180,74,.1);border:1px solid var(--goldline);border-radius:99px;padding:2px 8px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.idlebar .ag i{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pl 1.6s infinite;flex:0 0 auto}
+.idlebar .ag b{color:var(--mut);font-weight:700}
+.idlebar .ag.none{background:rgba(255,255,255,.05);border-color:#2b2b33;color:var(--mut)}
 
 /* live activity modes (browser-edit / code-write / image-gen) */
 #mCode,#mImg{display:none}
@@ -311,11 +325,16 @@ details.more > summary::-webkit-details-marker{display:none}
           <div class="fwrap" id="fwrap">
             <iframe id="frame" src="about:blank" title="معاينة التطبيق" scrolling="no"></iframe>
             <div class="cur2" id="cur"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10.4 19z"/></svg></div>
+            <div class="ripple" id="rip"></div>
           </div>
         </div>
         <div class="term" id="mCode" aria-live="polite">
           <div class="thead"><span class="dots"><i></i><i></i><i></i></span><b id="termFile">—</b><span class="tlang">code-write</span></div>
           <div class="tbody" id="termBody"><span class="empty">بيستنى أول سطر…</span></div>
+        </div>
+        <div class="idlebar" id="idlebar">
+          <div class="ib-top"><span class="ib-clock" id="idleClock">—</span><span class="ib-lbl">مفيش نشاط دلوقتي · آخر نشاط <b id="idleAge">—</b></span></div>
+          <div class="ib-agents" id="idleAgents"></div>
         </div>
         <div class="igen" id="mImg">
           <div class="iprompt"><b>prompt</b><span id="imgPrompt">—</span></div>
@@ -591,8 +610,8 @@ function placeCursor(){
   }
 }
 
-/* ---- live activity box: browser-edit / code-write / image-gen ---- */
-var ACT=null,ACTKEY="",ACTSB=null;
+/* ---- live activity box: browser-edit / code-write / image-gen / idle ---- */
+var ACT=null,ACTKEY="",ACTSB=null,LASTFULL=0,FULL={},RIPKEY="";
 var TERM={key:"",shown:0,queue:[],timer:null};
 function actSB(){
   if(!ACTSB&&window.supabase&&window.SB){try{ACTSB=supabase.createClient(SB.url,SB.key);}catch(e){ACTSB=null;}}
@@ -608,7 +627,42 @@ function setMode(m){
   var cls="pwrap m-"+m;
   if(w.className!==cls)w.className=cls;
   var tag=$("modeTag");
-  if(tag){var txt=m==="browser-edit"?"(تعديل في المتصفح)":m==="code-write"?"(كتابة كود)":m==="image-gen"?"(توليد صورة)":"(جاري التعديل)";if(tag.textContent!==txt)tag.textContent=txt;}
+  if(tag){var txt=m==="browser-edit"?"(تعديل في المتصفح)":m==="code-write"?"(كتابة كود)":m==="image-gen"?"(توليد صورة)":"(خمول)";if(tag.textContent!==txt)tag.textContent=txt;}
+}
+function agoShort(ms){
+  if(!ms)return "غير متوفر";
+  var s=Math.max(0,Math.round((Date.now()-ms)/1000));
+  if(s<60)return "منذ "+ar(s)+" ثانية";
+  var m=Math.floor(s/60);if(m<60)return "منذ "+ar(m)+" دقيقة";
+  var h=Math.floor(m/60);if(h<24)return "منذ "+ar(h)+" ساعة";
+  return "منذ "+ar(Math.floor(h/24))+" يوم";
+}
+function runningTasks(){return TK().filter(function(t){return kind(t.status)==="run";});}
+function renderIdle(){
+  var bar=$("idlebar");if(bar)bar.style.display="";
+  var last=lastEventAt();
+  var cap=$("cap");
+  if(cap)cap.textContent=last?("مفيش نشاط دلوقتي — آخر نشاط "+agoShort(last)):"مفيش نشاط دلوقتي — مفيش حدث مسجّل";
+  var run=runningTasks(),box=$("idleAgents");
+  if(box)box.innerHTML=run.length?run.slice(0,3).map(function(t){
+    return '<span class="ag"><i></i>'+esc(t.title)+' <b>'+(t.updated_at?agoShort(Date.parse(t.updated_at)):"غير متوفر")+'</b></span>';
+  }).join(""):'<span class="ag none">مفيش وكلاء شغالين دلوقتي</span>';
+  tickIdle();
+}
+function tickIdle(){
+  var c=$("idleClock");
+  if(c){
+    var p=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false,timeZone:"Africa/Cairo"}).formatToParts(new Date());
+    function g(k){return p.find(function(x){return x.type===k}).value;}
+    c.textContent=ar(g("hour")%24+":"+g("minute")+":"+g("second"));
+  }
+  var a=$("idleAge"),last=lastEventAt();
+  if(a)a.textContent=last?agoShort(last):"غير متوفر";
+  var run=runningTasks(),box=$("idleAgents");
+  if(box&&run.length){
+    var bs=box.querySelectorAll(".ag b");
+    for(var i=0;i<bs.length&&i<run.length;i++){bs[i].textContent=run[i].updated_at?agoShort(Date.parse(run[i].updated_at)):"غير متوفر";}
+  }
 }
 function placeCursorAt(sel,caption){
   var fr=$("frame"),cu=$("cur"),cap=$("cap");
@@ -620,17 +674,26 @@ function placeCursorAt(sel,caption){
   var doc=null,target=null;
   try{doc=fr.contentDocument;}catch(e){doc=null;}
   if(doc&&sel){try{target=doc.querySelector(String(sel));}catch(e){target=null;}}
+  var x,y;
   if(target&&target.getBoundingClientRect){
     var r=target.getBoundingClientRect();
-    var x=offX+Math.max(4,Math.min(visW-24,(r.left+r.width/2)*sc));
-    var y=Math.max(4,Math.min(wr.height-30,r.top*sc+Math.min(r.height/2,120)*sc));
-    cu.style.left=(x-13)+"px";
-    cu.style.top=(y-13)+"px";
+    x=offX+Math.max(4,Math.min(visW-24,(r.left+r.width/2)*sc));
+    y=Math.max(4,Math.min(wr.height-30,r.top*sc+Math.min(r.height/2,120)*sc));
   }else{
-    cu.style.left=(offX+visW/2-13)+"px";
-    cu.style.top=(wr.height*0.28)+"px";
+    x=offX+visW/2-13;y=wr.height*0.28;
   }
+  cu.style.left=(x-13)+"px";
+  cu.style.top=(y-13)+"px";
   if(caption&&cap)cap.textContent=caption;
+  var key=String(sel||"")+"|"+Math.round(x)+","+Math.round(y);
+  if(key!==RIPKEY){
+    RIPKEY=key;
+    setTimeout(function(){
+      var rip=$("rip");if(!rip)return;
+      rip.style.left=(x-7)+"px";rip.style.top=(y-7)+"px";
+      rip.classList.remove("on");void rip.offsetWidth;rip.classList.add("on");
+    },720);
+  }
 }
 function termDrain(){
   if(TERM.timer)return;
@@ -674,23 +737,51 @@ function renderActivity(a){
   var m=modeOf(a);ACT=a;setMode(m);
   var capEl=$("cap");
   if(capEl&&a&&a.caption)capEl.textContent=a.caption;
+  var cap=$("cap"),bar=$("idlebar");
   if(m==="browser-edit"){
+    if(bar)bar.style.display="none";
     renderFocus();
-    setTimeout(function(){placeCursorAt(a.target,a.caption);},600);
-    var cap=$("cap");if(cap&&a.caption)cap.textContent=a.caption;
+    placeCursorAt(a.target,a.caption);
     return;
   }
-  if(m==="code-write"){renderTerm(a);return;}
-  if(m==="image-gen"){renderImg(a);return;}
-  var c=$("cap");if(c)c.textContent="—";
+  if(m==="code-write"){
+    if(bar)bar.style.display="none";
+    if(cap&&a.caption)cap.textContent=a.caption;
+    renderTerm(a);return;
+  }
+  if(m==="image-gen"){
+    if(bar)bar.style.display="none";
+    if(cap&&a.caption)cap.textContent=a.caption;
+    renderImg(a);return;
+  }
+  renderIdle();
 }
-function pollActivity(){
+function pollAll(){
+  if(document.hidden)return;
   var sb=actSB();if(!sb)return;
-  sb.from("live_status").select("payload->activity").eq("id","live").maybeSingle().then(function(r){
-    var a=(r&&r.data&&r.data.activity)||null;
-    var key=a?(String(a.kind||"")+"|"+String(a.started_at||"")+"|"+String(a.status||"")+"|"+String(a.updated_at||"")+"|"+String((a.steps||[]).length)):"none";
-    if(key!==ACTKEY){ACTKEY=key;renderActivity(a);return;}
-    if(a&&a.status==="open")renderActivity(a);
+  var now=Date.now(),full=(now-LASTFULL>5000);
+  var cols="payload->activity,payload->events,payload->generated_at";
+  if(full)cols+=",payload->tasks,payload->tested,payload->tests_errors,payload->tests_console_total,payload->tests_generated_at,payload->focus,payload->build,payload->recent_updates,payload->history,payload->conflicts";
+  sb.from("live_status").select(cols).eq("id","live").maybeSingle().then(function(r){
+    if(r&&r.error){blocked();return;}
+    if(!r||!r.data){blocked();return;}
+    var d=r.data;
+    if(full){
+      LASTFULL=now;
+      ["tasks","tested","tests_errors","tests_console_total","tests_generated_at","focus","build","recent_updates","history","conflicts"].forEach(function(k){FULL[k]=d[k];});
+    }
+    var p={};
+    for(var k in FULL){if(Object.prototype.hasOwnProperty.call(FULL,k))p[k]=FULL[k];}
+    p.activity=d.activity||null;
+    p.events=d.events||[];
+    p.generated_at=d.generated_at;
+    var nd=norm(p);
+    if(!nd){blocked();return;}
+    DATA=nd;
+    var lv=$("lv");if(lv){lv.className="lv";}
+    var lt=$("lvtxt");if(lt)lt.textContent="التحديثات متزامنة";
+    renderTop();renderCur();renderTasks();renderLog();renderFocus();renderExtra();
+    renderActivity(d.activity||null);
   }).catch(function(){});
 }
 
@@ -769,8 +860,8 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("zoomModa
 window.addEventListener("resize",function(){if($("zoomModal").classList.contains("on"))zoomFit();});
 $("allbtn").addEventListener("click",function(e){e.preventDefault();e.stopPropagation();DATA.showAll=!DATA.showAll;renderTasks();});
 if(window.innerWidth<=1080){var ld=$("logd");if(ld)ld.removeAttribute("open");}
-tick();setInterval(tick,1000);syncPanels();setInterval(function(){if(DATA&&DATA.events&&TK().some(function(t){return kind(t.status)==="run"}))renderCur();},30000);
-load();setInterval(load,10000);pollActivity();setInterval(pollActivity,2000);
+tick();setInterval(tick,1000);tickIdle();setInterval(tickIdle,1000);syncPanels();setInterval(function(){if(DATA&&DATA.events&&TK().some(function(t){return kind(t.status)==="run"}))renderCur();},30000);
+pollAll();setInterval(pollAll,1000);
 window.addEventListener("resize",function(){setTimeout(function(){syncPanels();placeCursor();},300);});
 })();
 </script>
