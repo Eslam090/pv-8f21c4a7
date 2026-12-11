@@ -187,10 +187,11 @@ body{overflow-x:hidden;font-family:inherit}
   else{
    var first=pts[0].w,last=pts[pts.length-1].w,diff=+(last-first).toFixed(1);
    put('#wSub',pts.length+' قراءة مسجلة');
+   var dcol=diff>0?'#8fe0b4':(diff<0?'#f3a9a2':'#f6d78a');
    put('#wStats',
     '<div class="wst"><b>'+AN(first)+' <i>كجم</i></b><span>البداية</span></div>'
    +'<div class="wst"><b>'+AN(last)+' <i>كجم</i></b><span>آخر قراءة</span></div>'
-   +'<div class="wst"><b>'+(diff>0?'+':'')+AN(diff)+' <i>كجم</i></b><span>الفرق</span></div>');
+   +'<div class="wst"><b style="color:'+dcol+'">'+(diff>0?'+':'')+AN(diff)+' <i>كجم</i></b><span>الفرق</span></div>');
    if(target!=null)put('#wSub','الهدف '+AN(target)+' كجم · '+(Math.abs(+(target-last).toFixed(1))<0.5?'وصلت الهدف':'فاضل '+AN(Math.abs(+(target-last).toFixed(1)))+' كجم'));
   }
 
