@@ -76,7 +76,7 @@ body{background:#F5F6FA;font-family:Alexandria,system-ui,-apple-system,sans-seri
 }
 </style></head><body>
 <div id="pl4pg">
-  <div class="pl4-ph"><b>التمارين</b><span class="pl4-mini" id="wkNum">—</span></div>
+  <div class="pl4-ph"><b>التمارين</b></div>
   <div class="pl4-hero">
     <div class="pl4-hb">
       <span class="pl4-cw">الوزن الحالي</span>
@@ -107,6 +107,7 @@ body{background:#F5F6FA;font-family:Alexandria,system-ui,-apple-system,sans-seri
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js?v=1"></script>
 <script>
 (function(){
+ var WSTART=(function(){var d=new Date();d.setDate(d.getDate()-6);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
 var sb=supabase.createClient(SB.url,SB.key);
 var $=function(i){return document.getElementById(i)};
 var MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
@@ -135,7 +136,7 @@ function load(cid){
   q(sb.from('coach_targets').select('*').eq('client_id',cid).limit(5)),
   q(sb.from('workout_plans').select('*').eq('client_id',cid).order('created_at',{ascending:false}).limit(1)),
   q(sb.from('diet_logs').select('log_date,done').eq('client_id',cid).gte('log_date',W7).limit(500)),
-  q(sb.from('set_logs').select('exercise_id,log_date').eq('client_id',cid).limit(2000))
+  q(sb.from('set_logs').select('exercise_id,log_date,done').eq('client_id',cid).gte('log_date',WSTART).limit(2000))
  ]).then(function(P){
   var WL=P[0].data||[],CK=P[1].data||[],TG=P[2].data||[],WP=P[3].data||[],DL=P[4].data||[],SL=P[5].data||[];
   var plan=WP[0];var pid=plan?plan.id:null;
@@ -153,7 +154,7 @@ function render(cid,WL,CK,TG,plan,DL,SL,EX){
  $('hT').textContent=tgt==null?'الهدف: مش متسجل':'الهدف: '+num(tgt)+' كجم';
  var bySec={};
  EX.forEach(function(e){(bySec[e.section]=bySec[e.section]||{label:e.section_label,ids:[],sets:0});bySec[e.section].ids.push(e.id);bySec[e.section].sets+=(Array.isArray(e.sets)?e.sets.length:0)});
- var logged={};SL.forEach(function(r){if(r.exercise_id)logged[r.exercise_id]=1});
+ var logged={};SL.forEach(function(r){if(r.exercise_id&&r.done!==false)logged[r.exercise_id]=1});
  var order=Object.keys(bySec).sort();
  var done=0,curIdx=-1;
  order.forEach(function(sec){var s=bySec[sec];var n=s.ids.filter(function(i){return logged[i]}).length;s.n=n;s.total=s.ids.length;
@@ -165,7 +166,7 @@ function render(cid,WL,CK,TG,plan,DL,SL,EX){
  var ck=null;for(var i=CK.length-1;i>=0;i--){if(CK[i].waist!=null||CK[i].chest!=null){ck=CK[i];break}}
  var meas=0;if(ck){['waist','chest','arm','thigh','abdomen_cm','shoulder_cm','forearm_cm','calf_cm','hips'].forEach(function(k){if(ck[k]!=null)meas++})}
  var wkDone=order.filter(function(s){return bySec[s].state==='done'}).length;
- $('wkNum').textContent=wkDone+' / '+order.length;
+ var wEl=$('wkNum');if(wEl)wEl.textContent=wkDone+' / '+order.length;
  var TI={
   ex:'<svg viewBox="0 0 24 24" stroke="#FF6B35"><rect x="3" y="9" width="2.5" height="6" rx="1"/><rect x="5.5" y="6.5" width="3" height="11" rx="1"/><rect x="15.5" y="6.5" width="3" height="11" rx="1"/><rect x="18.5" y="9" width="2.5" height="6" rx="1"/><path d="M8.5 12h7"/></svg>',
   nut:'<svg viewBox="0 0 24 24" stroke="#16A779"><path d="M12 6c-1-2-3-3-6-3 0 3 2 5 5 5-1 4-3 6-3 10 0 2 2 4 4 4s4-2 4-4c0-4-2-6-3-10 3 0 5-2 5-5-3 0-5 1-6 3z"/></svg>',
