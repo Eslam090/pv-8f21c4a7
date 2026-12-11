@@ -46,6 +46,7 @@ html:not(.locked) #lock{display:none}
 .prog .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c69a2e,var(--gold2));transition:width .6s}
 .prog .pc{font-size:12.5px;font-weight:800;color:var(--mut);white-space:nowrap}
 .prog .pc b{color:var(--gold);font-size:15px}
+.prog .pc .pcs{color:var(--gold);font-weight:800;margin-inline-start:1px}
 .hr{display:flex;align-items:center;gap:12px;margin-inline-start:auto}
 .lv{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:var(--green)}
 .lv i{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(46,204,113,.15);animation:p 1.8s infinite}
@@ -55,10 +56,12 @@ html:not(.locked) #lock{display:none}
 .gear svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8}
 
 /* body grid */
-.body{display:grid;grid-template-columns:380px minmax(0,1fr);gap:14px;padding:14px 22px 0;flex:1;align-items:start;max-width:1600px;width:100%;margin:0 auto}
+.body{display:grid;grid-template-columns:380px minmax(0,1fr);gap:14px;padding:14px 22px 0;flex:1;align-items:stretch;max-width:1600px;width:100%;margin:0 auto}
 .card{background:var(--card);border:1px solid var(--goldline);border-radius:14px;padding:14px 16px;margin-bottom:14px;min-width:0}
 .card h2{font-size:14.5px;margin:0 0 12px;font-weight:800;display:flex;align-items:center;gap:8px}
 .card h2 svg{width:16px;height:16px;stroke:var(--gold);fill:none;stroke-width:1.9}
+.allbtn{margin-inline-start:6px;font:inherit;font-size:10.5px;font-weight:800;color:var(--mut);background:transparent;border:1px solid #2e2e36;border-radius:7px;padding:2px 8px;cursor:pointer}
+.allbtn.on{color:var(--gold);border-color:var(--goldline)}
 .card h2 .cnt{margin-inline-start:auto;font-size:11.5px;font-weight:800;color:var(--gold);background:rgba(224,180,74,.12);border:1px solid var(--goldline);padding:1px 9px;border-radius:99px}
 
 /* current task */
@@ -94,14 +97,14 @@ html:not(.locked) #lock{display:none}
 .lg .last{display:flex;align-items:center;gap:6px;justify-content:flex-end;color:var(--mut);font-size:11px;font-weight:700;margin-top:8px;border-top:1px solid #1e1e24;padding-top:8px}
 
 /* live preview */
-.prev{background:var(--card);border:1px solid var(--goldline);border-radius:14px;padding:12px 14px 16px;min-width:0}
+.prev{background:var(--card);border:1px solid var(--goldline);border-radius:14px;padding:12px 14px 16px;min-width:0;display:flex;flex-direction:column}
 .prev .ph{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;margin-bottom:12px;flex-wrap:wrap}
 .prev .ph svg{width:16px;height:16px;stroke:var(--gold);fill:none;stroke-width:1.9}
 .prev .ph .tag{font-size:11.5px;color:var(--gold);font-weight:800;background:rgba(224,180,74,.12);border:1px solid var(--goldline);padding:1px 9px;border-radius:99px}
-.pwrap{position:relative;display:flex;justify-content:center;background:radial-gradient(ellipse at 50% 0%,#1b1b21,#0f0f12 70%);border-radius:12px;padding:18px 12px}
+.pwrap{position:relative;display:flex;justify-content:center;align-items:center;flex:1;background:radial-gradient(ellipse at 50% 0%,#1b1b21,#0f0f12 70%);border-radius:12px;padding:18px 12px}
 .phone{position:relative;width:min(390px,100%);border-radius:26px;overflow:hidden;border:1px solid #33333c;background:#000;box-shadow:0 18px 40px rgba(0,0,0,.55)}
 .phone .notch{height:26px;background:#000;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:11px;color:#cfcfd6;font-weight:700}
-#frame{display:block;width:100%;height:min(50vh,470px);border:0;background:#0d0d0f}
+#frame{display:block;width:100%;height:min(58vh,560px);border:0;background:#0d0d0f}
 .fwrap{position:relative}
 .cur2{position:absolute;width:26px;height:26px;pointer-events:none;transition:top .6s ease,left .6s ease;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6));z-index:4}
 .cur2 svg{width:26px;height:26px;fill:var(--gold2);stroke:#6b5000;stroke-width:1.2}
@@ -183,7 +186,7 @@ details.more > summary::-webkit-details-marker{display:none}
     <div class="prog">
       <div class="lb">تقدم ذكي</div>
       <div class="bar"><i id="cbar" style="width:0"></i></div>
-      <div class="pc"><b id="pct" class="ltn">—</b> من جميع المهام</div>
+      <div class="pc"><b id="pct" class="ltn">—</b><span class="pcs">٪</span> من جميع المهام</div>
     </div>
     <div class="hr">
       <span class="lv" id="lv"><i></i><span id="lvtxt">مباشر</span></span>
@@ -199,7 +202,7 @@ details.more > summary::-webkit-details-marker{display:none}
       </section>
 
       <section class="card">
-        <h2><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>قائمة المهام<span class="cnt ltn" id="tcount">—</span></h2>
+        <h2><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>قائمة المهام<span class="cnt ltn" id="tcount">—</span><button class="allbtn" id="allbtn">كل المهام</button></h2>
         <div class="tl" id="tlist"></div>
       </section>
 
@@ -323,7 +326,11 @@ function renderCur(){
     '<div class="meta"><span>المالك: '+esc(t.owner||"غير متوفر")+'</span><span>آخر تحديث: '+(t.updated_at?tsTime(t.updated_at):"غير متوفر")+'</span><span>نسبتها: '+(p==null?"غير متوفر":ar(p)+"٪")+'</span></div>';
 }
 function renderTasks(){
-  var tk=TK().slice(),order={run:0,wait:1,done:2};
+  var all=TK(),cur=all.filter(function(t){return t.scope!=="other";});
+  var tk=(DATA.showAll?all:cur).slice(),order={run:0,wait:1,done:2};
+  $("tcount").textContent=ar(tk.length);
+  $("allbtn").textContent=DATA.showAll?("المهام الحالية ("+ar(cur.length)+")"):("كل المهام ("+ar(all.length)+")");
+  $("allbtn").className="allbtn"+(DATA.showAll?" on":"");
   tk.sort(function(a,b){var ka=kind(a.status),kb=kind(b.status);if(order[ka]!==order[kb])return order[ka]-order[kb];return (a.order||0)-(b.order||0);});
   $("tlist").innerHTML=tk.map(function(t){
     var k=kind(t.status);
@@ -341,6 +348,7 @@ function renderLog(){
 }
 function renderFocus(){
   var f=DATA.focus||{},url=f.url||"";
+  if(url&&url.indexOf("v=")<0){url+=(url.indexOf("?")>-1?"&":"?")+"v="+(Date.parse(DATA.tasks.updated_at||"")||Date.now());}
   var fr=$("frame");
   if(url&&fr.getAttribute("data-src")!==url){fr.setAttribute("data-src",url);fr.src=url;}
   setTimeout(placeCursor,1200);
@@ -408,6 +416,7 @@ function norm(p){
   var tasks=vals(p.tasks);if(!tasks.length)return null;
   var tested=null;
   if(p.tested)tested={pages:vals(p.tested),errors:p.tests_errors||[],console_total:(p.tests_console_total==null?null:p.tests_console_total),generated_at:p.tests_generated_at||null};
+  tasks.forEach(function(t){if(!t.scope)t.scope="other";});
   return {tasks:{items:tasks,updated_at:p.generated_at||null,tasks_updated:p.tasks_updated||null,recent_updates:p.recent_updates||[],history:p.history||[]},
           tested:tested,conflicts:p.conflicts||[],focus:p.focus||null,build:p.build||null};
 }
@@ -428,6 +437,7 @@ function blocked(){
   $("sysVal").textContent="غير متوفر";
 }
 
+$("allbtn").addEventListener("click",function(e){e.preventDefault();e.stopPropagation();DATA.showAll=!DATA.showAll;renderTasks();});
 tick();setInterval(tick,1000);
 load();setInterval(load,10000);
 window.addEventListener("resize",function(){setTimeout(placeCursor,300);});
