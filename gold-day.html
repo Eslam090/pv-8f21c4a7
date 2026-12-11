@@ -14,7 +14,8 @@
   .hd a{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
     background:var(--g-surface-2);border:1px solid var(--g-line-soft);text-decoration:none}
   .hd a svg{width:18px;height:18px;fill:none;stroke:var(--g-text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .spacer{height:256px}
+  .dyl{font-size:14px;font-weight:900;color:var(--g-gold-bright);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .spacer{height:196px}
 
   .daygrid{display:flex;direction:ltr;gap:6px;align-items:flex-start}
   .daygrid>*{direction:rtl}
@@ -39,10 +40,7 @@
 
   /* main card */
   .mcard{padding:12px}
-  .mhd{margin-bottom:10px}
-  .mhd .g-h3{font-size:15px;color:var(--g-gold-bright)}
-  .mhd .g-mut{font-size:10.5px;margin-top:2px}
-
+  
   .ex{background:var(--g-surface-2);border:1px solid rgba(212,175,55,.16);border-radius:12px;
     padding:10px;margin-bottom:8px}
   .ex:last-child{margin-bottom:0}
@@ -68,7 +66,7 @@
   .set button.on{background:var(--g-success);border-color:var(--g-success);color:#08130C}
   .set button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 
-  .herofig{position:fixed;right:0;bottom:84px;height:520px;width:auto;max-width:88vw;
+  .herofig{position:fixed;right:0;bottom:130px;height:520px;width:auto;max-width:88vw;
     object-fit:contain;object-position:right bottom;z-index:0;pointer-events:none;
     filter:drop-shadow(0 16px 30px rgba(0,0,0,.6))}
 
@@ -96,6 +94,7 @@
 <div class="wrap">
   <div class="hd">
     <a href="plan4.html" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+    <span class="dyl" id="dyName">—</span>
   </div>
 
   <div class="spacer"></div>
@@ -117,10 +116,6 @@
 
     <div class="mcol">
       <div class="g-card mcard">
-        <div class="mhd">
-          <b class="g-h3">يوم التمرين</b>
-          <div class="g-mut" id="dyName">—</div>
-        </div>
         <div id="out"></div>
       </div>
     </div>
