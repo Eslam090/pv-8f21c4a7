@@ -43,6 +43,7 @@
       hit = t.closest('.d4-im') || t.closest('.himg') || t.classList.contains('pl4-an') || t.closest('[data-zoom]') || t.hasAttribute('data-zoom');
     } catch (err) { hit = t.classList.contains('pl4-an') || t.hasAttribute('data-zoom'); }
     if (!hit) return;
+    if (t.hasAttribute('data-ph')) return;
     e.preventDefault(); e.stopPropagation();
     open(t.currentSrc || t.src, t.alt);
   }, true);
