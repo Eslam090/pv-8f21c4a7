@@ -2,12 +2,14 @@
 (function(){
 function pulse(){
  var p=document.getElementById('pulse'),tx=document.getElementById('instTxt');if(!p)return;
- fetch('status.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+ var sb=window.__sb||((window.supabase&&window.SB)?supabase.createClient(SB.url,SB.key):null);
+ if(!sb){p.className='cch-pulse warn';tx.textContent='حالة انستنكت محتاجة تسجيل دخول';return}
+ sb.auth.getSession().then(function(ss){var ses=ss&&ss.data&&ss.data.session;if(!ses)throw 0;return window.DBGET('status')}).then(function(j){
   var up=new Date(j.updated_at||j.generated_at||0),mins=Math.round((Date.now()-up.getTime())/60000);
   if(!isFinite(mins)||mins<0||mins>1440){p.className='cch-pulse warn';tx.textContent='الحالة مش مقروءة · مفيش وقت تحديث'}
   else if(mins<=15){p.className='cch-pulse on';tx.textContent='متصل وبيحدث لحظياً · قبل '+mins+' دقيقة'}
   else{p.className='cch-pulse warn';tx.textContent='البيانات قديمة · آخر تحديث قبل '+mins+' دقيقة'}
- }).catch(function(){p.className='cch-pulse warn';tx.textContent='مش قادر أقرأ حالة انستنكت'});
+ }).catch(function(){p.className='cch-pulse warn';tx.textContent='حالة انستنكت محتاجة تسجيل دخول'});
 }
 function setPerf(pct,sub){var a=document.getElementById('pfPct'),b=document.getElementById('pfSub');if(!a)return;a.textContent=pct;if(b)b.textContent=sub}
 async function perf(sb){
