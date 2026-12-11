@@ -218,4 +218,4 @@ body .pc-card.pc-diet .pc-art img{transform:translate(-20px,0)}
 /* progress: pointing finger on the last weight point (chart now on the right) */
 body .pc-card.pc-progress .pc-row{flex-direction:row-reverse}
 body .pc-card.pc-progress .pc-art{border-inline-start:0;border-inline-end:1px solid rgba(224,180,74,.20);padding-inline-start:0;padding-inline-end:9px}
-body .pc-card.pc-progress .pc-art img{transform:translate(22px,0)}
+body .pc-card.pc-progress .pc-art img{transform:translate(17px,0)}
