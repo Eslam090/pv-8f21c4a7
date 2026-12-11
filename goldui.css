@@ -207,6 +207,14 @@ body .day:active{box-shadow:
   inset 0 -1px 0 rgba(255,255,255,.06),
   0 1px 3px rgba(0,0,0,.45)}
 
+/* body / plan / checkin / account: same rule, tool reaches a real edge, no mirror */
+body .pc-card.pc-body .pc-row,body .pc-card.pc-plan .pc-row,body .pc-card.pc-checkin .pc-row,body .pc-card.pc-account .pc-row{flex-direction:row-reverse}
+body .pc-card.pc-body .pc-art,body .pc-card.pc-plan .pc-art,body .pc-card.pc-checkin .pc-art,body .pc-card.pc-account .pc-art{border-inline-start:0;border-inline-end:1px solid rgba(224,180,74,.20);padding-inline-start:0;padding-inline-end:9px}
+body .pc-card.pc-body .pc-art img{transform:translate(20px,0)}
+body .pc-card.pc-plan .pc-art img{transform:translate(18px,0)}
+body .pc-card.pc-checkin .pc-art img{transform:translate(-6px,0)}
+body .pc-card.pc-account .pc-art img{transform:translate(33px,0)}
+
 /* ---- character reaching real elements: above content, allowed past the card edge ---- */
 body .pc-row{position:relative;z-index:2}
 body .pc-art{z-index:5;overflow:visible}
