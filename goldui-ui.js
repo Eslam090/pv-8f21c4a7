@@ -31,7 +31,8 @@
     chart:  '<path d="M4 19.5h16"/><path d="M7 19.5v-6M12 19.5v-10M17 19.5v-4"/>',
     heart:  '<path d="M12 20s-7-4.3-7-9.2A4.1 4.1 0 0 1 12 8a4.1 4.1 0 0 1 7 2.8C19 15.7 12 20 12 20z"/>',
     clock:  '<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>',
-    list:   '<path d="M4.5 7h2M4.5 12h2M4.5 17h2M9.5 7h10M9.5 12h10M9.5 17h10"/>'
+    list:   '<path d="M4.5 7h2M4.5 12h2M4.5 17h2M9.5 7h10M9.5 12h10M9.5 17h10"/>',
+    cal:    '<rect x="3.5" y="5.5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'
   };
   function svg(name, size) {
     var d = IC[name] || IC.check;
@@ -43,7 +44,7 @@
   var RULES = [
     [/سعرات|سعرة|ملخص/, 'flame'], [/وجب|أكل|اكل|طعام/, 'bowl'], [/مياه|ماء|سائل/, 'drop'],
     [/تمرين|تمارين|مجموع/, 'dumbbell'], [/وزن/, 'scale'], [/قياس/, 'ruler'], [/صور/, 'camera'],
-    [/تقدم|أسبوعي|تحسن|شارت|رسم/, 'trend'], [/برنامج|خطة|أيام|يوم/, 'clip'], [/ملاحظ|رسال|مدرب/, 'note'],
+    [/أيام|يوم/, 'cal'], [/تقدم|أسبوعي|تحسن|شارت|رسم/, 'trend'], [/برنامج|خطة/, 'clip'], [/ملاحظ|رسال|مدرب/, 'note'],
     [/هدف|أهداف/, 'target'], [/شار|إنجاز|انجاز/, 'medal'], [/متابع|سجل|تاريخ/, 'list'],
     [/حساب|بيانات/, 'user'], [/روابط|رابط/, 'link'], [/تقرير|إحصا/, 'chart'], [/نبض|قلب|صحة/, 'heart'],
     [/وقت|مدة|مؤقت/, 'clock'], [/مهم|مهام/, 'check']
@@ -77,8 +78,12 @@
         '<span class="pchar-glow" aria-hidden="true"></span>' +
         '<img alt="" src="' + img + '"></div>';
       var anchor = wrap.querySelector('section.card');
-      if (anchor && anchor.parentNode === wrap) wrap.insertBefore(sec, anchor);
-      else wrap.appendChild(sec);
+      if (anchor) {
+        var top = anchor;
+        while (top.parentNode && top.parentNode !== wrap) top = top.parentNode;
+        if (top.parentNode === wrap) wrap.insertBefore(sec, top);
+        else wrap.insertBefore(sec, wrap.firstChild);
+      } else wrap.appendChild(sec);
 
       var art = sec.querySelector('.pchar-art');
       function bump() {
