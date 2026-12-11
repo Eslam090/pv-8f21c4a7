@@ -309,7 +309,8 @@
  const P=window.EXPHOTOS||{};
  const SEC='ABCDEFGH';
  const today=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
- const dayNo=Math.max(1,Math.min(8,parseInt(new URLSearchParams(location.search).get('day')||'1',10)||1));
+ const qd=new URLSearchParams(location.search).get('day')||'1';
+ const dayNo=Math.max(1,Math.min(8,/^[A-Ha-h]$/.test(qd)?(qd.toUpperCase().charCodeAt(0)-64):(parseInt(qd,10)||1)));
  const sec=SEC[dayNo-1];
  const AR=n=>String(n);
  const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
