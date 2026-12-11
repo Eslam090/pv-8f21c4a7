@@ -14,6 +14,13 @@
   --g-success:#22C55E;
   --g-shadow:0 8px 24px rgba(0,0,0,0.35);
   --g-grad:linear-gradient(180deg,#E8CB6A 0%,#D4AF37 55%,#B08F26 100%);
+  --g-text-2:#D4D4D8;
+  --g-gold-bright:#E8CB6A;
+  --g-gold-pale:#F2D68E;
+  --g-surface-3:#26262E;
+  --g-water:#3B82F6;
+  --g-h2:20px; --g-h3:15px; --g-num:32px; --g-small:12px;
+  --g-glow:0 0 0 1px rgba(212,175,55,.30),0 10px 30px rgba(212,175,55,.10);
   --g-r-xs:10px; --g-r-sm:12px; --g-r:16px; --g-r-lg:20px; --g-pill:999px;
   --g-s1:4px; --g-s2:8px; --g-s3:12px; --g-s4:14px; --g-s5:20px; --g-s6:28px;
   --g-font:'Cairo','Alexandria',system-ui,-apple-system,'Segoe UI',sans-serif;
