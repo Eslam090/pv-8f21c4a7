@@ -106,4 +106,4 @@ $('rOut').onclick=function(){
 };
 $('rClose').onclick=function(){ if(history.length>1) history.back(); else location.href='account.html' };
 })();
-</script></body></html>
+</script><script>(function(){var c=new URLSearchParams(location.search).get("client");if(!c)return;document.querySelectorAll("a[href]").forEach(function(a){var h=a.getAttribute("href");if(/^[a-z0-9_\-]+\.html$/i.test(h))a.setAttribute("href",h+"?client="+c)});})();</script></body></html>
