@@ -193,3 +193,8 @@ html body .mn .tb .srch input{background:#fff!important;border:1px solid #EEF1F6
  .ds4-mi .d4i{width:36px;height:36px;border-radius:11px}
  .ds4-mi .d4i svg{width:19px;height:19px}
 }
+
+/* header icon: same treatment for .ic as .d4ic (pages that use .ic in ds4-hd) */
+.ds4-hd .ic{width:22px;height:22px;border-radius:7px;background:#FFE8DD;display:grid;place-items:center;flex:none}
+.ds4-hd .ic svg{width:14px;height:14px;fill:none;stroke:#FF6B35;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:768px){.ds4-hd .ic{width:26px;height:26px;border-radius:8px}.ds4-hd .ic svg{width:16px;height:16px}}
