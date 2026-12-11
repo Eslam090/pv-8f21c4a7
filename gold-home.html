@@ -132,7 +132,7 @@ body[data-v="B"] .adh{grid-area:adh;display:flex;align-items:center;gap:10px}
 body[data-v="B"] .character{right:-6px;top:30px;height:212px}
 /* ===== variant C: reference layout ===== */
 body[data-v="C"] .wrap{display:flex;flex-direction:column}
-body[data-v="C"] .grid{display:flex;flex-direction:column;gap:10px;position:relative;align-items:stretch;flex:1 1 auto}
+body[data-v="C"] .grid{display:flex;flex-direction:column;gap:10px;position:relative;align-items:stretch}
 body[data-v="C"] .row1{display:grid;grid-template-columns:1fr 68px;gap:9px;align-items:stretch}
 body[data-v="C"] .big{position:relative;padding:11px 11px 10px;border-radius:22px;min-height:302px;box-shadow:0 16px 36px rgba(0,0,0,.55),0 0 26px rgba(224,180,74,.12);overflow:visible}
 body[data-v="C"] .btop{padding-right:138px}
@@ -149,12 +149,15 @@ body[data-v="C"] .ax span{color:#d8d3c9}
 body[data-v="C"] .msec{padding-right:0}
 body[data-v="C"] .mh{margin-right:112px}
 body[data-v="C"] .mrows{padding-right:112px}
-body[data-v="C"] .mbot{padding-right:118px}
-body[data-v="C"] #mSub,body[data-v="C"] .adhsub{margin-right:112px;text-align:right}
+body[data-v="C"] .mbot{padding-right:112px;justify-content:flex-start}
+body[data-v="C"] #mSub{margin-right:112px;text-align:right}
+body[data-v="C"] .adhsub{margin-right:112px;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+body[data-v="C"] .adhsub a{display:inline-block}
 body[data-v="C"] .msep{height:1px;background:rgba(224,180,74,.16);margin:9px 112px 7px 0}
 body[data-v="C"] .big .h3.mh{margin-bottom:5px}
 body[data-v="C"] .mrows{gap:6px;margin-top:0;max-width:100%}
-body[data-v="C"] .mrow u{flex:0 0 30px;font-size:8.5px}
+body[data-v="C"] .mrow u{flex:0 0 34px;font-size:9px;color:#d8d3c9}
+body[data-v="C"] .mrow b{flex:0 0 32px;text-align:left;font-size:11px;font-weight:900;color:var(--gold2);direction:ltr}
 body[data-v="C"] .mrow .tr{height:9px}
 body[data-v="C"] .mbot{display:flex;align-items:center;gap:6px;margin-top:9px}
 body[data-v="C"] .mnum{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;flex:1 1 auto;min-width:0;margin-top:0}
@@ -178,10 +181,10 @@ body[data-v="C"] .water .wtgt{font-size:7.5px;margin:2px 0 0}
 body[data-v="C"] .water .water{display:flex;flex-direction:column;gap:6px;width:100%}
 body[data-v="C"] .water .water button{flex:0 0 auto;width:100%;height:30px;font-size:10.5px;border-radius:9px;padding:0;letter-spacing:0;direction:ltr}
 body[data-v="C"] .water .waterbar{width:100%;margin-top:8px}
-body[data-v="C"] .row2{display:grid;grid-template-columns:1fr 104px;gap:10px;align-items:stretch;flex:1 1 auto;min-height:110px}
+body[data-v="C"] .row2{display:grid;grid-template-columns:1fr 104px;gap:10px;align-items:stretch}
 body[data-v="C"] .row2.solo{grid-template-columns:1fr}
 body[data-v="C"] .wk{padding:14px 10px 12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:2px}
-body[data-v="C"] .wk .gbtn{margin-top:auto}
+
 body[data-v="C"] .wk b{font-size:14px;margin:0 0 2px}
 body[data-v="C"] .wk span{font-size:9px;margin:0 0 9px;line-height:1.5}
 body[data-v="C"] .wk .gbtn{height:40px;line-height:40px;padding:0;font-size:13px;border-radius:12px;width:100%}
@@ -193,6 +196,15 @@ body[data-v="C"] .hdr{padding-bottom:12px}
 body[data-v="C"] .g-nav{padding:7px 2px calc(9px + env(safe-area-inset-bottom,0px));height:auto}
 body[data-v="C"] .g-nav a{font-size:8.5px;line-height:1.45;white-space:normal;text-align:center;padding:0 1px}
 body[data-v="C"] .g-nav a svg{width:19px;height:19px}
+body[data-v="C"] .wlog{padding:11px 12px}
+body[data-v="C"] .wrows{display:flex;flex-direction:column;gap:5px;margin-top:7px}
+body[data-v="C"] .wrow{display:flex;align-items:center;gap:8px}
+body[data-v="C"] .wrow .d{font-size:9px;font-weight:800;color:#b9b4aa;flex:0 0 auto;direction:ltr}
+body[data-v="C"] .wrow .v{font-size:12px;font-weight:900;color:var(--gold2);direction:ltr}
+body[data-v="C"] .wrow .t{font-size:8.5px;font-weight:900;min-width:42px;text-align:center;border-radius:999px;padding:2px 6px;direction:ltr;margin-right:auto}
+body[data-v="C"] .wrow .t.up{color:#f3a9a2;background:rgba(226,69,60,.15)}
+body[data-v="C"] .wrow .t.dn{color:#8fe0b4;background:rgba(22,167,121,.15)}
+body[data-v="C"] .wrow .t.eq{color:#b9b4aa;background:rgba(255,255,255,.05)}
 body[data-v="C"] .cstrip{margin-top:10px;border-radius:20px;background:var(--card);border:1px solid rgba(224,180,74,.18);box-shadow:0 8px 20px rgba(0,0,0,.35);padding:9px 26px 9px 12px}
 .ring3.empty{display:none!important}
 .emptybox{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0}
@@ -268,6 +280,10 @@ body[data-v="C"] .cstrip{margin-top:10px;border-radius:20px;background:var(--car
    </a>
   </div>
 
+  <div class="card wlog">
+   <b class="h3">سجل الوزن</b>
+   <div class="wrows" id="wRows"><div class="sub">مفيش قراءات وزن مسجلة</div></div>
+  </div>
  </div>
 
  <div class="cstrip" id="cstrip" role="button" tabindex="0"><b>ملاحظات المدرب</b><span id="coach1">لا توجد ملاحظات من المدرب حتى الآن</span><i>›</i></div>
@@ -358,11 +374,11 @@ body[data-v="C"] .cstrip{margin-top:10px;border-radius:20px;background:var(--car
   if(!rows.length){el.innerHTML='';put('#mNums','');return}
   var mx=Math.max.apply(null,rows.map(function(r){return r.v}));
   el.innerHTML=rows.map(function(r){
-   var w=Math.max(12,Math.round(r.v/mx*100));
-   return '<div class="mrow"><u>'+r.k+'</u><span class="tr"><i style="width:'+w+'%"></i></span></div>';
+   var w=Math.max(10,Math.round(r.v/mx*100));
+   return '<div class="mrow"><u>'+r.k+'</u><span class="tr"><i style="width:'+w+'%"></i></span><b>'+AN(r.v)+'</b></div>';
   }).join('');
   var _mn=document.getElementById('mNums');
-  if(_mn){_mn.innerHTML=rows.map(function(r){return '<div><b>'+AN(r.v)+'</b><span>'+r.k+'</span></div>'}).join('')}
+  if(_mn){_mn.innerHTML='';_mn.style.display='none'}
  }
 
  document.querySelectorAll('.water button').forEach(function(b){
@@ -439,6 +455,19 @@ body[data-v="C"] .cstrip{margin-top:10px;border-radius:20px;background:var(--car
   } else put('#wSub',(last!=null?AN(last)+' كجم · ':'')+'لا يوجد هدف مسجل');
   chart(pts);
 
+  /* weight log: last 5 real readings */
+  (function(){
+   var el=document.getElementById('wRows');if(!el)return;
+   if(!pts.length){el.innerHTML='<div class="sub">مفيش قراءات وزن مسجلة</div>';return}
+   var last5=pts.slice(-5).reverse();
+   el.innerHTML=last5.map(function(p,i){
+    var prev=last5[i+1],d=prev?+(p.w-prev.w).toFixed(1):null;
+    var cls=d==null?'eq':(d>0?'up':(d<0?'dn':'eq'));
+    var txt=d==null?'—':(d>0?'+'+d:(d<0?String(d):'0'));
+    return '<div class="wrow"><span class="d">'+p.d.slice(8,10)+'/'+p.d.slice(5,7)+'</span><span class="v">'+AN(p.w)+' كجم</span><span class="t '+cls+'">'+txt+'</span></div>';
+   }).join('');
+  })();
+
   /* measurements from the newest checkin that has any */
   var MAP=[['chest','صدر'],['waist','وسط'],['arm_cm','ذراع'],['thigh','فخذ'],['hips','أرداف'],['calf_cm','ساق']];
   var row=null;
@@ -462,7 +491,7 @@ body[data-v="C"] .cstrip{margin-top:10px;border-radius:20px;background:var(--car
   var _rw=document.getElementById('aRingWrap'),_at=document.getElementById('adhTxt');
   if(adh==null){
     if(_rw)_rw.style.display='none';
-    if(_at)_at.innerHTML='مفيش بيانات التزام لسه · <a href="checkin.html">سجّل متابعة</a>';
+    if(_at)_at.innerHTML='<span>مفيش بيانات التزام مسجّلة</span><a href="checkin.html">سجّل متابعة</a>';
     ring('#aRing',0,0,163.4);
   }
   else{
