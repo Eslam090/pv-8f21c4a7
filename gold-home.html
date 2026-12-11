@@ -523,7 +523,7 @@ b,strong,.wnum2 span,.wrow .v,.mrow b,.mnum b,#aNum,.mval,.mval i{font-variant-n
    q(sb.from('weight_logs').select('log_date,weight').eq('user_id',CID).order('log_date').limit(365)),
    q(sb.from('coach_targets').select('target').eq('client_id',CID).eq('metric','weight').limit(1)),
    q(sb.from('checkins').select('*').eq('user_id',CID).order('week_date',{ascending:false}).limit(60)),
-   q(sb.from('diet_plans').select('id,kcal,water_l').eq('client_id',CID).order('created_at',{ascending:false}).limit(1)),
+   q(sb.from('diet_plans').select('id,kcal,water_l,protein_g,carbs_g,fat_g,title').eq('client_id',CID).order('created_at',{ascending:false}).limit(1)),
    q(sb.from('diet_water').select('ml').eq('client_id',CID).eq('log_date',TODAY).limit(1)),
    q(sb.from('diet_logs').select('meal_id,log_date,done').eq('client_id',CID).eq('log_date',TODAY).limit(300)),
    q(sb.from('diet_meals').select('id,position,name,items').eq('client_id',CID).limit(200)),
@@ -536,7 +536,7 @@ b,strong,.wnum2 span,.wrow .v,.mrow b,.mnum b,#aNum,.mval,.mval i{font-variant-n
     q(sb.from('weight_logs').select('log_date,weight').eq('user_id',CID).order('log_date').limit(365)),
     q(sb.from('coach_targets').select('target').eq('client_id',CID).eq('metric','weight').limit(1)),
     q(sb.from('checkins').select('*').eq('user_id',CID).order('week_date',{ascending:false}).limit(60)),
-    q(sb.from('diet_plans').select('id,kcal,water_l').eq('client_id',CID).order('created_at',{ascending:false}).limit(1)),
+    q(sb.from('diet_plans').select('id,kcal,water_l,protein_g,carbs_g,fat_g,title').eq('client_id',CID).order('created_at',{ascending:false}).limit(1)),
     q(sb.from('diet_water').select('ml').eq('client_id',CID).eq('log_date',TODAY).limit(1)),
     q(sb.from('diet_logs').select('meal_id,log_date,done').eq('client_id',CID).eq('log_date',TODAY).limit(300)),
    q(sb.from('diet_meals').select('id,position,name,items').eq('client_id',CID).limit(200)),
@@ -546,7 +546,7 @@ b,strong,.wnum2 span,.wrow .v,.mrow b,.mnum b,#aNum,.mval,.mval i{font-variant-n
   if(R.some(function(r){return r&&r.error})){put('#wSub','تعذر تحميل البيانات — حدّث الصفحة')}
   var p=(R[0]&&R[0].data)||{},WL=(R[1]&&R[1].data)||[],TG=(R[2]&&R[2].data)||[],
       CK=(R[3]&&R[3].data)||[],DP=(R[4]&&R[4].data)||[],DW=(R[5]&&R[5].data)||[],
-      DL=(R[6]&&R[6].data)||[],CN=(R[7]&&R[7].data)||[],ML=(R[8]&&R[8].data)||[];
+      DL=(R[6]&&R[6].data)||[],ML=(R[7]&&R[7].data)||[],CN=(R[8]&&R[8].data)||[];
 
   var name=(p.full_name||'').trim();
   put('#nm',name||'—');
