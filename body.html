@@ -78,9 +78,9 @@ function tiles(){
  const bmi=(w&&h)?r1(w.v/Math.pow(h.v/100,2)):null;
  const tag=bmi==null?'':(bmi<18.5?'نحافة':bmi<25?'طبيعي':bmi<30?'زيادة':'سمنة');
  return '<div class="ds4-tiles">'
-  +tile({ic:'fat',c:'#9064D8',bg:'#F3EEFC',v:fat?r1(fat.v):null,u:'%',l:'نسبة الدهون',s:fat?'آخر قياس':'مش متسجل'})
-  +tile({ic:'muscle',c:'#16A779',bg:'#E9F7F1',v:mus?r1(mus.v):null,u:'كجم',l:'الكتلة العضلية',s:mus?'آخر قياس':'مش متسجل'})
-  +tile({ic:'waist',c:'#3985E8',bg:'#EDF4FE',v:wa?r1(wa.v):null,u:'سم',l:'محيط الخصر',s:wa?'آخر قياس':'مش متسجل'})
+  +tile({ic:'fat',c:'#9064D8',bg:'#F3EEFC',v:fat?r1(fat.v):null,u:'%',l:'نسبة الدهون',s:fat?df(fat.d):'مش متسجل'})
+  +tile({ic:'muscle',c:'#16A779',bg:'#E9F7F1',v:mus?r1(mus.v):null,u:'كجم',l:'الكتلة العضلية',s:mus?df(mus.d):'مش متسجل'})
+  +tile({ic:'waist',c:'#3985E8',bg:'#EDF4FE',v:wa?r1(wa.v):null,u:'سم',l:'محيط الخصر',s:wa?df(wa.d):'مش متسجل'})
   +tile({ic:'bmi',c:'#FF6B35',bg:'#FFF1EA',v:bmi,u:'',l:'مؤشر كتلة الجسم',s:tag||'مش متسجل'})
   +'</div>';
 }
@@ -105,7 +105,7 @@ function hist(){
   if(num(r.body_fat)!=null)p.push('الدهون '+r1(r.body_fat)+'%');
   if(num(r.waist)!=null)p.push('الخصر '+r1(r.waist)+' سم');
   if(num(r.water)!=null)p.push('ماء '+r1(r.water)+' لتر');
-  return '<div class="ds4-row"><span class="d4d">'+df(r.week_date)+'</span><span class="d4t">'+esc(p.length?p.join(' · '):'قياس مسجّل')+'</span></div>';
+  return '<div class="ds4-row wrap"><span class="d4d">'+df(r.week_date)+'</span><span class="d4t">'+esc(p.length?p.join(' · '):'قياس مسجّل')+'</span></div>';
  }).join('');
  return '<div class="ds4-card"><div class="ds4-hd"><span class="d4ic">'+ic('bmi','#FF6B35')+'</span><b>سجل القياسات</b><span class="ds4-chip">'+ck.length+' قياس</span></div><div class="ds4-rows">'+rows+'</div></div>';
 }
