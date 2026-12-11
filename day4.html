@@ -308,7 +308,7 @@
   return P[fb]||'';
  }
  async function q(p){try{return (await p).data||[]}catch(e){return []}}
- let plan=null,ex=[],logs=[],doneSet=new Set(),prev={};
+ let plan=null,ex=[],logs=[],hist=[],doneSet=new Set(),prev={};
  function statCards(){
   const tot=ex.reduce((a,x)=>a+((x.sets||[]).length||0),0);
   const done=ex.filter(x=>isDone(x)).length;
@@ -432,7 +432,7 @@
    q(sb.from('set_logs').select('exercise_id,log_date,set_no,weight,reps,done').eq('client_id',cid).eq('log_date',today).limit(500)),
    q(sb.from('set_logs').select('exercise_id,log_date,set_no,weight,reps').eq('client_id',cid).lt('log_date',today).order('log_date',{ascending:false}).limit(800))
   ]);
-  const all=r[0]||[]; logs=r[1]||[]; const hist=r[2]||[];
+  const all=r[0]||[]; logs=r[1]||[]; hist=r[2]||[];
   hist.forEach(h=>{const e=prev[h.exercise_id]||(prev[h.exercise_id]={date:h.log_date,sets:[]}); if(h.log_date===e.date) e.sets.push(h);});
   ex=all.filter(x=>String(x.section||'').trim()===sec);
   logs.forEach(l=>{ if(l.done!==false) doneSet.add(l.exercise_id+'|'+l.set_no); });
