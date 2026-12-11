@@ -32,20 +32,21 @@ html body .mn .tb .srch input{background:#fff!important;border:1px solid #EEF1F6
 .ds4-sw{width:100%;height:30px;display:block}
 
 /* tiles: 4 per row at 390 (same as plan4) */
-.ds4-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-.ds4-tile{border-radius:16px;padding:8px 7px 7px;display:grid;gap:3px;justify-items:start;min-width:0;background:#F5F6FA}
+.ds4-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ds4-tile{border-radius:16px;padding:10px;display:grid;gap:4px;justify-items:start;min-width:0;background:#F5F6FA}
 .ds4-tile .d4i{width:26px;height:26px;border-radius:9px;background:rgba(255,255,255,.78);display:grid;place-items:center;justify-self:end}
 .ds4-tile .d4i svg{width:15px;height:15px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ds4-tile .d4v{font-size:14px;font-weight:900;color:#171923;line-height:1.1;letter-spacing:-.3px;display:flex;align-items:baseline;gap:2px;flex-wrap:wrap}
-.ds4-tile .d4v i{font-size:8.6px;font-weight:800;font-style:normal;color:#6B7280}
-.ds4-tile .d4l{font-size:8.4px;font-weight:800;color:#4A5568;line-height:1.2}
-.ds4-tile .d4s{font-size:7.8px;font-weight:800;color:#9AA3AF;line-height:1.2}
+.ds4-tile .d4v{font-size:19px;font-weight:900;color:#171923;line-height:1.1;letter-spacing:-.3px;display:flex;align-items:baseline;gap:2px;flex-wrap:wrap}
+.ds4-tile .d4v i{font-size:10px;font-weight:800;font-style:normal;color:#6B7280}
+.ds4-tile .d4l{font-size:9.6px;font-weight:800;color:#4A5568;line-height:1.2}
+.ds4-tile .d4s{font-size:8.8px;font-weight:800;color:#9AA3AF;line-height:1.2}
 
 /* generic rows */
 .ds4-rows{display:grid;gap:6px}
 .ds4-row{display:flex;align-items:center;gap:8px;background:#F9FAFC;border:1px solid #EEF1F6;border-radius:12px;padding:9px 10px;min-height:44px;text-decoration:none;color:inherit;min-width:0}
 .ds4-row .d4d{font-size:10.5px;font-weight:900;color:#171923;flex:none}
 .ds4-row .d4t{font-size:10px;font-weight:800;color:#6B7280;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ds4-row.wrap .d4t{white-space:normal;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .ds4-row .d4n{margin-inline-start:auto;font-size:12px;font-weight:900;color:#171923;flex:none}
 .ds4-row .d4n i{font-size:9px;font-weight:800;font-style:normal;color:#6B7280}
 
@@ -103,9 +104,10 @@ html body .mn .tb .srch input{background:#fff!important;border:1px solid #EEF1F6
 
 /* desktop */
 @media(min-width:768px){
+ .ds4-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
  .ds4-mg{grid-template-columns:repeat(3,minmax(0,1fr))}
  .ds4-bw{font-size:42px}
- .ds4-tile .d4v{font-size:18px}
+ .ds4-tile .d4v{font-size:20px}
  .ds4-tile .d4l{font-size:10px}
  .ds4-tile .d4s{font-size:9px}
  .ds4-hd b{font-size:16px}
