@@ -772,6 +772,7 @@ function renderActivity(a){
   renderIdle();
 }
 var Q=[],QID=0,PLAY=null,PLAYT=null,ACC=[],CWS=0,LASTROW=0;
+window.__ERR=[];window.addEventListener("error",function(ev){try{window.__ERR.push(String(ev.message));}catch(x){}});
 function liveAct(){var a=(DATA&&DATA.payload&&DATA.payload.activity)||null;return (a&&a.status==="open")?a:null;}
 function pushAct(rows){
   if(!rows||!rows.length)return;
@@ -783,6 +784,7 @@ function pushAct(rows){
   if(!PLAY)playNext();
 }
 function playNext(){
+  try{
   if(PLAYT){clearTimeout(PLAYT);PLAYT=null;}
   if(!Q.length){PLAY=null;renderActivity(liveAct());return;}
   var r=Q.shift(),k=r.mode||"log";
@@ -798,6 +800,10 @@ function playNext(){
         steps:ACC.slice(),updated_at:r.created_at};
   renderActivity(PLAY);
   PLAYT=setTimeout(playNext,2600);
+  }catch(e){
+    var c=$("cap");if(c)c.textContent="خطأ في صف نشاط: "+(e&&e.message?e.message:e);
+    PLAYT=setTimeout(playNext,1200);
+  }
 }
 function pollAll(){
   if(document.hidden)return;
