@@ -119,7 +119,15 @@ html.locked #lgate{display:grid}
 :root,[data-theme="dark"],[data-theme="light"]{--bg:#0b0b0d;--card:#141418;--ink:#f4f1ea;--ink2:#f4f1ea;--mut:#b7b3aa;--line:rgba(224,180,74,.32);--rd:#e0b44a;--gn:#e0b44a;--gnink:#141418;--lim:#e0b44a;--cy:#e0b44a;--bl:#e0b44a;--rad:22px;--rad2:22px;--sh:0 1px 2px rgba(0,0,0,.5),0 12px 28px -18px rgba(0,0,0,.8);--sh2:0 2px 8px rgba(0,0,0,.55),0 20px 44px -24px rgba(0,0,0,.9)}
 html,body{background:#0b0b0d!important;color:#f4f1ea}
 .u-card,.cch-search input,.cch-ib,.u-li,.cch-sres{background:#141418;border-color:rgba(224,180,74,.32);border-radius:22px}
-.u-card{box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.03)}
+.u-card{box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.03);background:#141418!important;border:1px solid rgba(224,180,74,.32)!important}
+.cch-side b,.cch-side strong{color:#e0b44a}
+header,.cch-top,.u-bar{background:#101013!important;background-image:none!important;border:1px solid rgba(224,180,74,.32)!important;border-radius:16px}
+.u-card,.u-card *{background-image:none!important}
+.u-card{background:#141418!important}
+.u-card [style*="linear-gradient"]{background-image:none!important;background-color:rgba(224,180,74,.9)!important}
+#cchChar{position:absolute;z-index:3;left:30%;bottom:-6px;width:280px;pointer-events:none;
+  filter:drop-shadow(0 22px 34px rgba(0,0,0,.6)) drop-shadow(0 0 18px rgba(224,180,74,.20))}
+#cchChar img{width:100%;height:auto;display:block}
 .u-btn.pri{background:linear-gradient(180deg,#f0cc6a,#c9962e);border-color:#e0b44a;color:#141418}
 nav a.on{background:#e0b44a!important;color:#141418!important;border-color:#e0b44a!important;border-radius:12px!important;font-weight:900}
 nav a{color:#f4f1ea}
@@ -559,4 +567,7 @@ function bellSheet(){
 <script src="side-widgets.js?v=3"></script>
 <script>try{SideWidgets(window.__sb||sb)}catch(e){}</script>
 <script src="cthm.js?v=1"></script>
+<div id="cchChar"><img id="cchCharImg" alt=""></div>
+<script src="gold-char.js?v=2"></script>
+<script>try{document.getElementById('cchCharImg').src=window.GOLD_CHAR_LEAN||window.GOLD_CHAR_HERO||window.GOLD_CHAR}catch(e){}</script>
 </body></html>
