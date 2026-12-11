@@ -110,7 +110,7 @@ body{overflow-x:hidden;font-family:inherit}
   var R=await Promise.all([
    q(sb.from('profiles').select('*').eq('id',CID).maybeSingle()),
    q(sb.from('weight_logs').select('log_date,weight').eq('user_id',CID).order('log_date',{ascending:false}).limit(1)),
-   q(sb.from('checkins').select('week_date').eq('user_id',CID).order('week_date',{ascending:false}).limit(1))
+   q(sb.from('checkins').select('week_date,weight').eq('user_id',CID).order('week_date',{ascending:false}).limit(60))
   ]);
   var p=(R[0]&&R[0].data)||{}, WL=(R[1]&&R[1].data)||[], CK=(R[2]&&R[2].data)||[];
   var name=(p.full_name||'').trim()||'—';
@@ -118,7 +118,10 @@ body{overflow-x:hidden;font-family:inherit}
   put('#av',name&&name!=='—'?name.slice(0,1):'—');
   put('#sub2',(p.role==='trainee'?'متدرب':'حساب'));
 
-  var lastW=WL.length&&WL[0].weight!=null?WL[0].weight:null;
+  var W=null,Wd='';
+  WL.forEach(function(x){if(x.weight!=null&&x.log_date){var d=String(x.log_date).slice(0,10);if(d>Wd){Wd=d;W=+x.weight}}});
+  CK.forEach(function(x){if(x.weight!=null&&x.week_date){var d=String(x.week_date).slice(0,10);if(d>Wd){Wd=d;W=+x.weight}}});
+  var lastW=W;
   var lastCk=CK.length?CK[0].week_date:null;
   put('#info',
    '<div class="irow"><span>آخر وزن مسجّل</span><b>'+(lastW!=null?lastW+' كجم':'مش متسجل')+'</b></div>'
