@@ -130,7 +130,7 @@ html:not(.locked) #lock{display:none}
 .cap2 span{background:rgba(224,180,74,.1);border:1px solid var(--goldline);color:var(--gold);font-size:12px;font-weight:800;padding:6px 16px;border-radius:99px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* system bar */
-.sys{position:sticky;bottom:0;z-index:20;display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px 22px;margin-top:14px;border-top:1px solid var(--line);background:#0f0f12;font-size:12.5px;font-weight:700;color:var(--mut)}
+.sys{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px 22px;margin-top:14px;border-top:1px solid var(--line);background:#0f0f12;font-size:12.5px;font-weight:700;color:var(--mut)}
 .sys .st{display:flex;align-items:center;gap:8px;color:var(--green);font-weight:800}
 .sys .st svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
 .sys .it{display:flex;align-items:center;gap:6px}
@@ -181,9 +181,9 @@ details.more > summary::-webkit-details-marker{display:none}
  .body{display:flex;flex-direction:column}
  aside{display:contents}
  #cardCur{order:1}
- #cardPrev{order:2}
- #cardTasks{order:3}
- #cardLog{order:4}
+ #cardTasks{order:2}
+ #cardLog{order:3}
+ #cardPrev{order:4}
  #cardCur,#cardPrev,#cardTasks,#cardLog{margin-bottom:12px}
  .hdr{padding:12px;gap:12px}
  .brand b{font-size:16px}
@@ -201,6 +201,10 @@ details.more > summary::-webkit-details-marker{display:none}
  .phone .notch{height:22px;font-size:10px}
  .cap2{margin-top:8px}
  .cap2 span{font-size:11px;padding:5px 12px}
+}
+@media(min-width:1081px){
+ footer.sys{position:fixed;left:0;right:0;bottom:0;z-index:30;margin-top:0;background:#0f0f12;box-shadow:0 -8px 24px rgba(0,0,0,.45)}
+ .app{padding-bottom:64px}
 }
 </style>
 </head>
@@ -273,7 +277,7 @@ details.more > summary::-webkit-details-marker{display:none}
 
   <nav class="bnav" id="bnav">
     <button data-go="top"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>نظرة</button>
-    <button data-go="cardCur"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>المهمة</button>
+    <button data-go="cardCur"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>الحالية</button>
     <button data-go="cardPrev"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>الشغل</button>
     <button data-go="cardTasks"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>المهام</button>
     <button data-go="cardLog"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2-6 4 12 2-6h6"/></svg>السجل</button>
@@ -378,7 +382,7 @@ function renderCur(){
     '<div class="curt">'+esc(t.title)+'</div>'+
     (desc?'<div class="curd">'+esc(desc)+'</div>':'')+
     '<div class="gbtn"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>جاري العمل الآن</div>'+
-    '<div class="meta"><span>المالك: '+esc(t.owner||"غير متوفر")+'</span><span>آخر تحديث: '+(t.updated_at?tsTime(t.updated_at):"غير متوفر")+'</span><span>نسبتها: '+(p==null?"غير متوفر":ar(p)+"٪")+'</span></div>'+
+    '<div class="meta"><span>المالك: '+esc(t.owner||"غير متوفر")+'</span><span>آخر تحديث: '+(t.updated_at?tsTime(t.updated_at):"غير متوفر")+'</span></div>'+
     '<div class="nowline"><span class="pulse"></span><b>الآن</b><span>'+esc(t.title)+'</span><span class="ago">'+ago(lastEventAt())+'</span></div>';
 }
 function renderTasks(){
@@ -399,7 +403,15 @@ function renderTasks(){
 function renderLog(){
   var running=TK().some(function(t){return kind(t.status)==="run"});
   var pk=$("logPeek");
-  var ev=(DATA.events||[]).slice().sort(function(a,b){return Date.parse(b.t)-Date.parse(a.t)}).slice(0,20);
+  var raw=(DATA.events||[]).slice().sort(function(a,b){return Date.parse(b.t)-Date.parse(a.t)});
+  var seen={},uniq=[];
+  for(var i=0;i<raw.length;i++){
+    var e0=raw[i],key=String(e0.txt||"")+"|"+String(e0.who||"");
+    var t0=Date.parse(e0.t)||0;
+    if(seen[key]!=null&&Math.abs(seen[key]-t0)<600000)continue;
+    seen[key]=t0;uniq.push(e0);
+  }
+  var ev=uniq.slice(0,20);
   if(pk){pk.innerHTML=ev.length?((running?'<i></i>':'')+(tsClock(ev[0].t)||"")+' · '+esc(String(ev[0].txt||"").slice(0,40))):'';}
   if(ev.length){
     $("log").innerHTML=ev.map(function(e,i){
