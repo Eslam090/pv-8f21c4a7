@@ -269,8 +269,8 @@ b,strong,.wnum2 span,.wrow .v,.mrow b,.mnum b,#aNum,.mval,.mval i{font-variant-n
 .crow{display:flex;align-items:center;gap:10px}
 
 /* ---- hero beside character + divided panel ---- */
-body[data-v="C"] .hero{display:grid;grid-template-columns:1fr 160px;gap:0;align-items:stretch}
-body[data-v="C"] .hero .big{min-height:404px;display:flex;flex-direction:column;padding:12px 12px 10px;border-radius:0 22px 0 0;overflow:visible}
+body[data-v="C"] .hero{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:0;align-items:stretch}
+body[data-v="C"] .hero .big{min-height:404px;min-width:0;display:flex;flex-direction:column;padding:12px 12px 10px;border-radius:0 22px 0 0;overflow:visible}
 body[data-v="C"] .charside{border-inline-start:1px solid rgba(224,180,74,.12);display:flex;align-items:flex-end;justify-content:center;min-width:0}
 body[data-v="C"] .charside img{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
 body[data-v="C"] .panel{margin-top:0;background:var(--card);border:1px solid rgba(224,180,74,.18);border-top:0;border-radius:0 0 22px 22px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.4)}
