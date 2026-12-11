@@ -142,20 +142,20 @@
   .rowB .wcard .waterbar{display:none}
   .rowB .wcard .water{display:flex;flex-direction:column;gap:5px;margin-top:2px}
   .rowB .wcard .water button{height:30px;font-size:10.5px;border-radius:9px;padding:0}
-  .rowB .kcard{position:absolute;left:96px;top:0;bottom:0;width:238px;padding:16px 8px 74px 8px;
+  .rowB .kcard{position:absolute;left:72px;top:0;bottom:0;width:230px;padding:16px 8px 74px 8px;
     padding-right:72px;text-align:left;overflow:visible;display:flex;flex-direction:column;justify-content:space-between}
-  .rowB .kcard .ksec{display:flex;flex-direction:column;gap:6px;margin-bottom:6px;flex:1 1 auto;justify-content:center}
+  .rowB .kcard .ksec{display:flex;flex-direction:column;gap:6px;margin-bottom:4px;flex:1 1 auto;justify-content:center}
   .rowB .kcard .g-h3{text-align:left;font-size:12px;line-height:1.35;margin:0 0 1px}
   .rowB .kcard .g-mut{text-align:left;font-size:8.5px;line-height:1.25;margin:0 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .rowB .kcard .cwrap{display:flex;gap:12px;direction:ltr;width:100%;margin-top:8px}
-  .rowB .kcard .yax{width:26px;font-size:7px;padding-right:8px;text-align:right;display:flex;flex-direction:column;justify-content:space-between;height:96px}
+  .rowB .kcard .cwrap{display:flex;gap:6px;direction:ltr;width:100%;margin-top:6px}
+  .rowB .kcard .yax{width:24px;font-size:7.5px;padding-right:4px;text-align:right;display:flex;flex-direction:column;justify-content:space-between;height:96px}
   .rowB .kcard .ax{display:flex;justify-content:space-between;font-size:7.5px;margin-top:3px;padding-left:2px}
-  .rowB .kcard .bars{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;width:100%;max-width:92px;margin-top:8px;margin-bottom:6px}
+  .rowB .kcard .bars{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;width:100%;max-width:104px;margin-top:8px;margin-bottom:6px}
   .rowB .kcard .bars span{font-size:7.2px;letter-spacing:-.1px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
   .rowB .kcard .bars b{font-size:8px;line-height:1.1}
   .rowB .kcard .bars>*{min-width:0;width:100%}
-  .rowB .kcard .ring3{position:absolute;left:8px;bottom:14px;width:56px;height:56px;margin:0}
-  .rowB .kcard .g-btn--wide{position:absolute;left:72px;right:12px;bottom:16px;width:auto;height:48px;
+  .rowB .kcard .ring3{position:absolute;left:8px;bottom:16px;width:56px;height:56px;margin:0}
+  .rowB .kcard .g-btn--wide{position:absolute;left:70px;right:12px;bottom:18px;width:auto;height:48px;
     margin:0;font-size:15px;font-weight:900;border-radius:13px;
     box-shadow:0 8px 22px rgba(212,175,55,.38),0 0 0 1px rgba(212,175,55,.5) inset}
   .rowB .ncard{position:absolute;right:0;bottom:0;width:56px;padding:8px 4px;z-index:7}
@@ -197,7 +197,7 @@
   :root{--bg:#0b0b0d;--card:#141418;--gold:#e0b44a;--gold-2:#f6d78a;--line:rgba(224,180,74,.32);--text:#f4f1ea;--muted:#b7b3aa;--nav-h:74px;--safe-b:env(safe-area-inset-bottom,0px)}
   html,body{background:var(--bg);color:var(--text)}
   .stage{position:relative;min-height:calc(100dvh - var(--nav-h) - var(--safe-b));overflow:visible}
-  .floor{position:absolute;z-index:1;left:auto;right:2px;bottom:30px;width:222px;height:50px;transform:none;
+  .floor{position:absolute;z-index:1;left:auto;right:2px;bottom:28px;width:226px;height:50px;transform:none;
     border-radius:50%;pointer-events:none;border:0;
     background:radial-gradient(ellipse at center,rgba(224,180,74,.30),rgba(224,180,74,.10) 52%,transparent 76%);
     box-shadow:0 0 0 1.5px rgba(224,180,74,.70),0 0 46px 8px rgba(224,180,74,.34),0 10px 26px rgba(0,0,0,.55)}
@@ -206,7 +206,7 @@
     pointer-events:none;user-select:none;
     filter:drop-shadow(0 22px 18px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(224,180,74,.22))}
   .character img{height:100%;width:auto;display:block;object-fit:contain;object-position:bottom center}
-  .hero-card{background:linear-gradient(180deg,#1b1b20,var(--card));border:1px solid var(--line);border-radius:26px;border-color:var(--line);
+  .hero-card{background:linear-gradient(180deg,#1b1b20,var(--card));border:1px solid var(--line);border-radius:26px;
     padding:16px 16px 14px;box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04)}
   .side-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 8px;text-align:center;
     box-shadow:0 12px 28px rgba(0,0,0,.35)}
