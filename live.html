@@ -127,6 +127,16 @@ html:not(.locked) #lock{display:none}
 .sys .ver{margin-inline-start:auto;display:flex;align-items:center;gap:7px;color:var(--gold);font-weight:900}
 .sys .ver svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8}
 
+/* bottom nav */
+.bnav{display:none}
+@media(max-width:1080px){
+ .bnav{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:50;background:rgba(20,20,24,.97);border-top:1px solid var(--goldline);padding:7px 4px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;backdrop-filter:blur(8px)}
+ .bnav button{appearance:none;border:0;background:transparent;font:inherit;color:var(--mut);font-size:10px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 6px;border-radius:10px;cursor:pointer;flex:1;min-width:0}
+ .bnav button svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8}
+ .bnav button.on{color:var(--gold)}
+ .app{padding-bottom:64px}
+}
+
 /* extra */
 details.more{margin:12px auto 18px;max-width:1600px;padding:0 22px;width:100%}
 details.more > summary{cursor:pointer;font-size:12px;font-weight:800;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 13px;list-style:none}
@@ -156,8 +166,13 @@ details.more > summary::-webkit-details-marker{display:none}
 
 @media(max-width:1080px){
  .body{grid-template-columns:1fr;padding:12px 12px 0}
- .body > aside{order:2}
- .body > .prev{order:1}
+ .body{display:flex;flex-direction:column}
+ aside{display:contents}
+ #cardCur{order:1}
+ #cardPrev{order:2}
+ #cardTasks{order:3}
+ #cardLog{order:4}
+ #cardCur,#cardPrev,#cardTasks,#cardLog{margin-bottom:12px}
  .hdr{padding:12px;gap:12px}
  .brand b{font-size:16px}
  .prog{order:3;flex-basis:100%;justify-content:flex-start}
@@ -207,17 +222,17 @@ details.more > summary::-webkit-details-marker{display:none}
 
   <div class="body">
     <aside>
-      <section class="card">
+      <section class="card" id="cardCur">
         <h2><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>المهمة الحالية</h2>
         <div id="curBox"></div>
       </section>
 
-      <section class="card">
+      <section class="card" id="cardTasks">
         <h2><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>قائمة المهام<span class="cnt ltn" id="tcount">—</span><button class="allbtn" id="allbtn">كل المهام</button></h2>
         <div class="tl" id="tlist"></div>
       </section>
 
-      <section class="card">
+      <section class="card" id="cardLog">
         <details class="logd" id="logd" open>
           <summary><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2-6 4 12 2-6h6"/></svg>سجل مباشر</summary>
           <div class="lg" id="log"></div>
@@ -226,7 +241,7 @@ details.more > summary::-webkit-details-marker{display:none}
       </section>
     </aside>
 
-    <section class="prev">
+    <section class="prev" id="cardPrev">
       <div class="ph">
         <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg>
         عرض مباشر للتطبيق <span class="tag">(جاري التعديل)</span>
@@ -243,6 +258,14 @@ details.more > summary::-webkit-details-marker{display:none}
       <div class="cap2"><span id="cap">—</span></div>
     </section>
   </div>
+
+  <nav class="bnav" id="bnav">
+    <button data-go="top"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>نظرة</button>
+    <button data-go="cardCur"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>المهمة</button>
+    <button data-go="cardPrev"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>الشغل</button>
+    <button data-go="cardTasks"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>المهام</button>
+    <button data-go="cardLog"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2-6 4 12 2-6h6"/></svg>السجل</button>
+  </nav>
 
   <footer class="sys">
     <span class="st" id="sysState"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.4-3 8.2-7 9.6C8 20.2 5 16.4 5 12V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>حالة النظام: <b id="sysVal">—</b></span>
@@ -450,6 +473,15 @@ function blocked(){
   $("sysVal").textContent="غير متوفر";
 }
 
+document.querySelectorAll("#bnav button").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll("#bnav button").forEach(function(x){x.classList.remove("on");});
+    b.classList.add("on");
+    var g=b.getAttribute("data-go");
+    if(g==="top"){window.scrollTo({top:0,behavior:"smooth"});return;}
+    var el=$(g);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+});
 $("allbtn").addEventListener("click",function(e){e.preventDefault();e.stopPropagation();DATA.showAll=!DATA.showAll;renderTasks();});
 if(window.innerWidth<=1080){var ld=$("logd");if(ld)ld.removeAttribute("open");}
 tick();setInterval(tick,1000);
