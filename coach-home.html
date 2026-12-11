@@ -46,7 +46,7 @@
 .cch-wn{font-size:34px;font-weight:900;line-height:1;letter-spacing:-1px}
 .cch-wn small{font-size:14px;font-weight:800;color:var(--mut)}
 .cch-wbar{height:10px;border-radius:6px;background:rgba(34,211,238,.22);overflow:hidden;margin-top:12px}
-.cch-wbar b{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#FF7A47,#FF7A47)}
+.cch-wbar b{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#f0cc6a,#f0cc6a)}
 .cch-ring{position:relative;width:132px;height:132px;margin:4px auto 0}
 .cch-ring svg{transform:rotate(-90deg)}
 .cch-ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:26px;font-weight:900}
@@ -66,15 +66,15 @@
 .cch-bn{display:none}
 @media(max-width:1240px){.cch-grid{grid-template-columns:minmax(0,1fr)}.cch-side{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 /* ===== زرار إنستنكت على واتساب ===== */
-.cch-nav .cch-wa{min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;border:1px solid rgba(255,90,31,.45);background:rgba(255,90,31,.10);color:#FF7A47;font-weight:900;font-size:13.5px;padding:9px 12px;margin-top:10px;transition:.15s}
-.cch-nav .cch-wa:hover{background:rgba(255,90,31,.18);border-color:rgba(255,90,31,.7);color:#FF8A3D}
+.cch-nav .cch-wa{min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;border:1px solid rgba(224,180,74,.45);background:rgba(224,180,74,.10);color:#f0cc6a;font-weight:900;font-size:13.5px;padding:9px 12px;margin-top:10px;transition:.15s}
+.cch-nav .cch-wa:hover{background:rgba(224,180,74,.18);border-color:rgba(224,180,74,.7);color:#f0cc6a}
 .cch-nav .cch-wa svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
-[data-theme="dark"] .cch-nav .cch-wa{background:rgba(255,90,31,.14);color:#FF9A5C;border-color:rgba(255,90,31,.4)}
+[data-theme="dark"] .cch-nav .cch-wa{background:rgba(224,180,74,.14);color:#f6d78a;border-color:rgba(224,180,74,.4)}
 /* ===== إضافة متدرب: شات ===== */
 .acsh{position:fixed;inset:0;background:rgba(8,12,16,.62);display:grid;place-items:center;padding:14px;z-index:70}
 .acs{width:min(520px,100%);height:min(640px,88vh);background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh2);display:flex;flex-direction:column;overflow:hidden}
-.acs-h{display:flex;align-items:center;gap:10px;padding:13px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(255,90,31,.10),transparent)}
-.acs-av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#FF8A3D,#FF5A1F);color:#fff;display:grid;place-items:center;font-weight:900;font-size:17px;flex:0 0 auto}
+.acs-h{display:flex;align-items:center;gap:10px;padding:13px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(224,180,74,.10),transparent)}
+.acs-av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#f0cc6a,#e0b44a);color:#fff;display:grid;place-items:center;font-weight:900;font-size:17px;flex:0 0 auto}
 .acs-tt{flex:1;min-width:0}
 .acs-tt b{display:block;font-size:15.5px;font-weight:900}
 .acs-tt small{display:block;color:var(--mut);font-size:11.5px;font-weight:700}
@@ -82,11 +82,11 @@
 .acs-b{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
 .acs-bub{max-width:88%;padding:10px 13px;border-radius:16px;font-size:13.5px;font-weight:700;line-height:1.75;word-break:break-word}
 .acs-bub.bot{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-end-start-radius:5px}
-.acs-bub.me{align-self:flex-end;background:rgba(255,90,31,.16);border:1px solid rgba(255,90,31,.3);border-end-end-radius:5px}
+.acs-bub.me{align-self:flex-end;background:rgba(224,180,74,.16);border:1px solid rgba(224,180,74,.3);border-end-end-radius:5px}
 .acs-bub.err{background:rgba(255,107,107,.13);border-color:rgba(255,107,107,.42);color:#FF9B9B}
 .acs-bub.ok{background:rgba(61,214,140,.13);border-color:rgba(61,214,140,.42)}
 .acs-bub .hint{display:block;margin-top:5px;font-size:11.5px;font-weight:700;color:var(--mut)}
-.acs-bub a{color:#FF8A3D;text-decoration:underline}
+.acs-bub a{color:#f0cc6a;text-decoration:underline}
 .acs-sum{margin-top:9px;border-top:1px dashed var(--line);padding-top:8px;display:grid;gap:5px}
 .acs-sum div{display:flex;justify-content:space-between;gap:10px;font-size:12.5px}
 .acs-sum span{color:var(--mut);font-weight:700;flex:0 0 auto}
@@ -115,6 +115,16 @@ html.locked #lgate{display:grid}
 #lgate p{margin:0 0 16px;font-weight:700;line-height:1.8;color:#9AA5B1;font-size:14px}
 #lgate a{display:inline-block;background:#0F1317;color:#F2F5F8;font-weight:800;padding:12px 24px;border-radius:10px;text-decoration:none}
 </style><link rel="stylesheet" href="mobile-pass.css?v=1">
+<style id="gold-theme">
+:root,[data-theme="dark"],[data-theme="light"]{--bg:#0b0b0d;--card:#141418;--ink:#f4f1ea;--ink2:#f4f1ea;--mut:#b7b3aa;--line:rgba(224,180,74,.32);--rd:#e0b44a;--gn:#e0b44a;--gnink:#141418;--lim:#e0b44a;--cy:#e0b44a;--bl:#e0b44a;--rad:22px;--rad2:22px;--sh:0 1px 2px rgba(0,0,0,.5),0 12px 28px -18px rgba(0,0,0,.8);--sh2:0 2px 8px rgba(0,0,0,.55),0 20px 44px -24px rgba(0,0,0,.9)}
+html,body{background:#0b0b0d!important;color:#f4f1ea}
+.u-card,.cch-search input,.cch-ib,.u-li,.cch-sres{background:#141418;border-color:rgba(224,180,74,.32);border-radius:22px}
+.u-card{box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.03)}
+.u-btn.pri{background:linear-gradient(180deg,#f0cc6a,#c9962e);border-color:#e0b44a;color:#141418}
+nav a.on{background:#e0b44a!important;color:#141418!important;border-color:#e0b44a!important;border-radius:12px!important;font-weight:900}
+nav a{color:#f4f1ea}
+.u-h2,h1,h2,h3{color:#e0b44a}
+</style>
 </head><body><div id="lgate"><div><h1>الصفحة دي للكوتش بس</h1><p>سجّل دخولك بحساب الكوتش عشان تفتح الصفحة.</p><a href="login.html">تسجيل الدخول</a></div></div>
 
 <div class="cch">
@@ -162,13 +172,13 @@ html.locked #lgate{display:grid}
     </section>
     <section class="u-card">
      <h2 class="u-h" style="font-size:15px">الالتزام اليومي</h2>
-     <div class="cch-ring"><svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="rgba(100,116,139,.18)" stroke-width="12"/><circle id="ring" cx="66" cy="66" r="56" fill="none" stroke="#ff9a6b" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 352"/></svg><span id="score">—</span></div>
+     <div class="cch-ring"><svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="rgba(100,116,139,.18)" stroke-width="12"/><circle id="ring" cx="66" cy="66" r="56" fill="none" stroke="#f6d78a" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 352"/></svg><span id="score">—</span></div>
      <p class="u-sub" id="scoreSub" style="text-align:center;margin-top:6px">—</p>
     </section>
     <section class="u-card">
      <div class="u-between"><h2 class="u-h" style="font-size:15px">إيراد الشهر</h2><span style="display:flex;align-items:center;gap:8px"><button class="pv-eye" type="button" data-pv-eye aria-label="إظهار المبالغ" title="إظهار المبالغ"></button><button class="u-btn" type="button" id="bPay" style="padding:6px 11px;font-size:12.5px">المدفوعات</button></span></div>
      <div class="cch-wt"><div class="cch-wn" id="rev" data-pv>—</div><span class="u-badge nu" id="revLeft">—</span></div>
-     <div class="cch-wbar" style="background:rgba(255,90,31,.14)"><b id="revFill" style="width:0%;background:linear-gradient(90deg,#FF7A47,#FF5A1F)"></b></div>
+     <div class="cch-wbar" style="background:rgba(224,180,74,.14)"><b id="revFill" style="width:0%;background:linear-gradient(90deg,#f0cc6a,#e0b44a)"></b></div>
      <p class="u-sub" id="revSub" data-pv-scan style="margin-top:9px">—</p>
     </section>
     <section class="u-card">
@@ -330,7 +340,7 @@ function renderSide(){
  $('score').textContent=sc!=null?ar(sc)+'%':'—';
  const C2=2*Math.PI*56,off=C2*(1-(sc||0)/100);
  $('ring').setAttribute('stroke-dasharray',(sc!=null?C2-off:0)+' 352');
- $('ring').setAttribute('stroke',sc==null?'#94a3b8':sc>=80?'#ff9a6b':sc>=50?'#f59e0b':'#ff5a1f');
+ $('ring').setAttribute('stroke',sc==null?'#94a3b8':sc>=80?'#f6d78a':sc>=50?'#e0b44a':'#e0b44a');
  $('scoreSub').textContent=sc!=null?'محسوب من الوجبات والتمرين والمياه المسجلة النهاردة':'مفيش بيانات كفاية النهاردة';
 }
 function renderMoney(){
