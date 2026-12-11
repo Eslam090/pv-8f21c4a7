@@ -88,7 +88,7 @@ main{min-width:0;padding:0 0 40px}
 .hero .meta{font-size:12.5px;color:rgba(255,255,255,.62);margin-top:4px}
 .pct{display:flex;align-items:baseline;gap:2px;font-weight:900;line-height:1}
 .pct b{font-size:44px}
-.pct span{font-size:18px;color:var(--orange)}
+.pct span{font-size:23px;color:var(--orange);margin-inline-start:2px;font-weight:800}
 .bar{height:9px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden;margin-top:10px}
 .bar i{display:block;height:100%;border-radius:99px;background:var(--orange);transition:width .5s}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
@@ -151,8 +151,8 @@ main{min-width:0;padding:0 0 40px}
 
 /* preview */
 .prev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.shot{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fff}
-.shot .im{background:#EDEFF5;display:flex;align-items:center;justify-content:center;padding:8px}
+.shot{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.shot .im{background:#EDEFF5;display:flex;align-items:center;justify-content:center;padding:8px;flex:1;min-height:200px}
 .shot img{display:block;max-width:100%;max-height:320px;width:auto;height:auto;border-radius:6px}
 .shot .cap{padding:9px 12px;border-top:1px solid var(--line)}
 .shot .cap b{font-size:13px;font-weight:800;display:block}
@@ -210,7 +210,8 @@ body[data-focus="preview"] .blk[data-sec]:not([data-sec="preview"]){display:none
  #livetime{display:none}
  .chip{font-size:12px;padding:5px 10px}
  .top{gap:8px}
- .ava{width:32px;height:32px;font-size:13px}
+ .ava{display:none}
+ .stat:nth-child(7),.stat:nth-child(8){display:none}
  .iconbtn{width:32px;height:32px}
 }
 @media(max-width:420px){
@@ -329,9 +330,9 @@ body[data-focus="preview"] .blk[data-sec]:not([data-sec="preview"]){display:none
         <h2><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>Preview &amp; Screenshots</h2>
         <p class="sub">سكرين شوتس حقيقية من المتصفح — قبل وبعد</p>
         <div class="prev">
-          <div class="shot"><div class="im"><img src="live-assets/before-390.png" alt="قبل — موبايل ٣٩٠" loading="lazy"></div><div class="cap"><b>قبل · موبايل ٣٩٠</b><span>اتصوّرت ١٢:٤٨ بعد منتصف الليل</span></div></div>
-          <div class="shot"><div class="im"><img src="live-assets/after-390.png" alt="بعد — موبايل ٣٩٠" loading="lazy"></div><div class="cap"><b>بعد · موبايل ٣٩٠</b><span>اتصوّرت ١٢:٥٢ بعد منتصف الليل</span></div></div>
-          <div class="shot"><div class="im"><img src="live-assets/after-desktop.png" alt="بعد — ديسكتوب" loading="lazy"></div><div class="cap"><b>بعد · ديسكتوب ١٢٨٠</b><span>اتصوّرت ١٢:٥٤ بعد منتصف الليل</span></div></div>
+          <div class="shot"><div class="im"><img src="live-assets/before-390.png" alt="قبل — موبايل ٣٩٠"></div><div class="cap"><b>قبل · موبايل ٣٩٠</b><span>اتصوّرت ١٢:٤٨ بعد منتصف الليل</span></div></div>
+          <div class="shot"><div class="im"><img src="live-assets/after-390.png" alt="بعد — موبايل ٣٩٠"></div><div class="cap"><b>بعد · موبايل ٣٩٠</b><span>اتصوّرت ١٢:٥٢ بعد منتصف الليل</span></div></div>
+          <div class="shot"><div class="im"><img src="live-assets/after-desktop.png" alt="بعد — ديسكتوب"></div><div class="cap"><b>بعد · ديسكتوب ١٢٨٠</b><span>اتصوّرت ١٢:٥٤ بعد منتصف الليل</span></div></div>
         </div>
       </section>
 
@@ -417,7 +418,7 @@ function renderHero(){
   var lastEta=null;
   tk.forEach(function(t){var c=cls(t.status);if(c!=="run"&&c!=="queue")return;var e=etaEnd(t.eta,d.generated_at);if(e&&(!lastEta||e>lastEta))lastEta=e;});
   $("heroStats").innerHTML=[
-    ["مهام مكتملة",ar(done)+" / "+ar(tot)],
+    ["مهام مكتملة",ar(done)+" من "+ar(tot)],
     ["شغال عليها",ar(run)],
     ["في الطابور",ar(q)],
     ["محتاج قرار",ar(blk+wait)],
@@ -514,7 +515,7 @@ function renderTasks(){
   $("tlist").innerHTML=rows.length?rows.map(function(t){
     var c=cls(t.status),p=+t.progress,lab=t.status;
     var b= c==="done"?'<span class="bdg done">خلصت</span>':c==="run"?'<span class="bdg run">شغال</span>':c==="queue"?'<span class="bdg queue">في الطابور</span>':c==="blocked"?'<span class="bdg blocked">محتاج قرار</span>':c==="wait"?'<span class="bdg wait">مستني ردك</span>':'<span class="bdg na">'+esc(lab)+'</span>';
-    return '<div class="tr"><div class="ti">'+esc(t.title)+'<small>'+esc(t.progress&&isNaN(+t.progress)?t.progress:(t.eta?"الوقت المتوقع: "+(t12(t.eta)||""):""))+'</small></div>'+
+    return '<div class="tr"><div class="ti">'+esc(t.title)+'<small>'+(t.progress&&isNaN(+t.progress)?esc(t.progress):(t.eta?"الوقت المتوقع: "+(t12(t.eta)||esc(t.eta)):""))+'</small></div>'+
       '<div class="ow">'+esc(t.owner||"غير متوفر")+'</div><div class="pr">'+(isFinite(p)?ar(p)+"٪":"غير متوفر")+'</div>'+
       '<div class="pb '+(c==="done"?"done":"")+'"><i style="width:'+(isFinite(p)?Math.min(100,p):0)+'%"></i></div></div>';
   }).join(""):'<div class="empty">مفيش مهام بالفلتر ده.</div>';
@@ -557,7 +558,7 @@ async function loadStatus(){
     var mins=staleness();
     if(mins!=null&&mins>=20){
       $("banner").className="banner on";
-      $("banner").textContent="آخر تحديث لملف status.json كان من "+ar(mins)+" دقيقة ("+(tsTime(J.generated_at)||"غير متوفر")+"). الأرقام المعروضة هي آخر نسخة مسجّلة، مش لحظة دلوقتي.";
+      $("banner").innerHTML="آخر تحديث لملف status.json كان من "+ar(mins)+" دقيقة — الساعة "+(tsTime(J.generated_at)||"غير متوفر")+".. الأرقام المعروضة هي آخر نسخة مسجّلة، مش لحظة دلوقتي.";
     }else{ $("banner").className="banner"; }
   }catch(e){
     setConn(false,"status.json مش بيتقرأ دلوقتي");
