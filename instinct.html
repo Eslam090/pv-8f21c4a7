@@ -153,7 +153,7 @@ html:not(.locked) #lock{display:none}
 .bside .btitle .k{font-size:10px;color:var(--mut);font-weight:700;border:1px solid #2b2b33;border-radius:99px;padding:1px 8px}
 .bside .bslides{flex:1 1 auto;min-height:0;overflow:hidden;position:relative}
 .bside .bslides::after{content:"";position:absolute;inset-inline:0;height:60px;bottom:-60px;background:linear-gradient(180deg,rgba(224,180,74,0),rgba(224,180,74,.07));animation:bsScan 5.5s linear infinite;pointer-events:none}
-@keyframes bsScan{0%{transform:translateY(-520px)}100%{transform:translateY(0)}}
+@keyframes bsScan{0%{transform:translateY(-560px)}100%{transform:translateY(0)}}
 .bside .bslide{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s;pointer-events:none}
 .bside .bslide.on{opacity:1;transform:none}
 .bside .brow{display:flex;gap:9px;align-items:baseline;font-size:12.5px;line-height:1.5;color:#d7dae2;border-bottom:1px dashed #1f1f27;padding-bottom:7px;animation:bsIn .5s both}
@@ -576,6 +576,7 @@ function panelBox(){
   return PBOX;
 }
 function syncPanels(){
+  if(!FITTING){fitFrame();return;}
   var ph=$("mBrowser"),pw=$("pwrap");
   var notch=ph&&ph.querySelector(".notch");
   var nh=notch?Math.round(notch.getBoundingClientRect().height):26;
@@ -589,16 +590,18 @@ function syncPanels(){
   }
   if(window.requestAnimationFrame)requestAnimationFrame(placeIdleBar);
 }
-var FIT=0.78;
+var FIT=0.78,FITTING=false;
 function fitFrame(){
+  if(FITTING)return FIT;
   var fr=$("frame"),wrap=fr&&fr.parentElement,pw=$("pwrap");
   if(!fr||!wrap||!pw)return FIT;
+  FITTING=true;
   var cs=getComputedStyle(pw);
   var avail=pw.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0);
-  if(!avail)return FIT;
+  if(!avail){FITTING=false;return FIT;}
   var side=$("mSide"),sideOn=!!(side&&side.offsetWidth>0);
-  var phoneMaxW=sideOn?Math.max(300,Math.min(avail*0.44,470)):Math.min(avail,470);
-  var maxH=Math.min(window.innerHeight*0.66,700);
+  var phoneMaxW=sideOn?Math.max(300,Math.min(avail*0.46,480)):Math.min(avail,480);
+  var maxH=Math.min(window.innerHeight*0.68,720);
   var s=Math.min(phoneMaxW/390,maxH/844);
   FIT=s;
   wrap.style.width=Math.round(390*s)+"px";
@@ -611,6 +614,7 @@ function fitFrame(){
   var phone=wrap.parentElement;
   if(phone&&phone.classList&&phone.classList.contains("phone"))phone.style.width=Math.round(390*s+2)+"px";
   syncPanels();
+  FITTING=false;
   return s;
 }
 function zoomFit(){
@@ -981,7 +985,7 @@ $("allbtn").addEventListener("click",function(e){e.preventDefault();e.stopPropag
 if(window.innerWidth<=1080){var ld=$("logd");if(ld)ld.removeAttribute("open");}
 /* ---- كواليس الشغل: عمود لايف حقيقي بدل الفراغ ---- */
 var BS={i:0,timer:null,clk:null,fetched:0,d:{commits:null,files:null,top:null,filesCount:null,tree:null,rows:null,err:0}};
-var BSK="bs_cache_v3",REPO="https://api.github.com/repos/Eslam090/pv-8f21c4a7";
+var BSK="bs_cache_v4",REPO="https://api.github.com/repos/Eslam090/pv-8f21c4a7";
 function bsAgo(iso){var t=Date.parse(iso);if(!t)return "";var s2=Math.max(0,Math.round((Date.now()-t)/1000));
   if(s2<60)return "منذ "+ar(s2)+" ث";var m=Math.floor(s2/60);if(m<60)return "منذ "+ar(m)+" دقيقة";
   var h=Math.floor(m/60);if(h<24)return "منذ "+ar(h)+" ساعة";return "منذ "+ar(Math.floor(h/24))+" يوم";}
@@ -1085,7 +1089,7 @@ function bsStart(){
   bsLoad();bsCount();bsRender();bsTick();
   if(!BS.timer){BS.timer=setInterval(bsNext,4500);BS.clk=setInterval(bsTick,1000);}
 }
-tick();setInterval(tick,1000);tickIdle();setInterval(tickIdle,1000);syncPanels();bsStart();setInterval(function(){if(DATA&&DATA.events&&TK().some(function(t){return kind(t.status)==="run"}))renderCur();},30000);
+tick();setInterval(tick,1000);tickIdle();setInterval(tickIdle,1000);syncPanels();bsStart();fitFrame();setInterval(function(){if(DATA&&DATA.events&&TK().some(function(t){return kind(t.status)==="run"}))renderCur();},30000);
 pollAll();setInterval(pollAll,1000);
 window.addEventListener("resize",function(){setTimeout(function(){syncPanels();placeCursor();},300);});
 })();
