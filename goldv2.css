@@ -285,3 +285,9 @@ html body.d4p .d4-ck{background:#17171B!important;border:1px solid rgba(212,175,
 html body.d4p .d4-ck.on{background:#35C48F!important;border-color:#35C48F!important}
 html body.d4p .d4-seg button.on{background:#E0B44A!important;color:#1A1508!important}
 html body.d4p .dy-bar{background:#1E1E24!important}
+
+/* ===== المجسم في الجسم وحسابي: تكبير + عمق ===== */
+.card.pc-body .pc-art,.card.pc-account .pc-art{overflow:visible!important;perspective:800px!important}
+.card.pc-body .pc-art img,.card.pc-account .pc-art img{
+  height:300px!important;width:auto!important;max-width:none!important;max-height:none!important;
+  filter:drop-shadow(0 18px 22px rgba(0,0,0,.55)) drop-shadow(0 3px 8px rgba(0,0,0,.45))!important}
