@@ -230,7 +230,10 @@ html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;max-w
     }
     if(EX.section_label){
       set('woName',EX.section_label);
-      set('woSub',EX.sets?String(EX.sets).slice(0,40):'');
+      var st=EX.sets;
+      if(Array.isArray(st)){st=st.length+' مجموعات';}
+      else if(st&&typeof st==='object'){st=Object.keys(st).length+' مجموعات';}
+      set('woSub',st?String(st).slice(0,48):'');
       set('woPill','جاهز');
     }
     if(W.length){var last=W[W.length-1];
