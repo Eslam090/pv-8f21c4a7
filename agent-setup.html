@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0B0D">
+<title>إعداد الأدوات</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=El+Messiri:wght@400;500;600;700&family=Zain:wght@700;800&display=swap');
+:root{--bg:#0B0B0D;--card:#131316;--card2:#0F0F12;--gold:#E0B44A;--gold2:#F6D78A;--line:rgba(224,180,74,.24);--text:#F4F1EA;--muted:#A8A091}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);overflow-x:hidden;max-width:100%}
+body{font-family:'Almarai',system-ui,sans-serif;font-size:14px;line-height:1.7;-webkit-text-size-adjust:100%}
+.wrap{max-width:430px;margin:0 auto;min-height:100dvh;padding:14px 16px 40px;
+  background:radial-gradient(120% 60% at 70% 8%,rgba(224,180,74,.10),transparent 60%)}
+.hdr{display:flex;align-items:center;gap:10px;padding:6px 0 18px}
+.back{width:38px;height:38px;flex:0 0 auto;display:grid;place-items:center;border:1px solid var(--line);
+  border-radius:12px;background:var(--card);text-decoration:none}
+.back svg{width:18px;height:18px;fill:none;stroke:var(--gold2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ttl{flex:1 1 auto;text-align:center;font-family:'El Messiri',serif;font-weight:700;font-size:24px;line-height:1.25;color:var(--gold);margin:0}
+.spacer{width:38px;flex:0 0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.lead{font-size:14px;font-weight:700;color:var(--text);margin:0 0 16px;line-height:1.6}
+.cp{width:100%;height:52px;border:0;border-radius:16px;cursor:pointer;display:flex;align-items:center;
+  justify-content:center;gap:8px;font-family:'Almarai',sans-serif;font-size:16px;font-weight:800;
+  background:linear-gradient(180deg,#F2D68E,#D8A94B);color:#1A1508;
+  box-shadow:0 8px 20px rgba(224,180,74,.26);transition:transform .12s ease,box-shadow .12s ease}
+.cp:active{transform:translateY(1px);box-shadow:0 4px 12px rgba(224,180,74,.20)}
+.cp svg{width:18px;height:18px;fill:none;stroke:#1A1508;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cp.ok{background:linear-gradient(180deg,#7FE0B4,#35C48F);color:#07130E}
+.cp.ok svg{stroke:#07130E}
+pre{margin:16px 0 0;direction:ltr;text-align:left;white-space:pre;overflow-x:auto;background:var(--card2);
+  border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--text);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
+  font-size:12.5px;line-height:1.85;tab-size:2;-webkit-user-select:all;user-select:all;
+  -webkit-overflow-scrolling:touch}
+.hint{font-size:13px;font-weight:500;color:var(--muted);margin:14px 0 0;line-height:1.6}
+.foot{margin-top:22px;text-align:center}
+.foot a{font-size:13px;font-weight:700;color:var(--gold2);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <a class="back" href="gold-home.html" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+    <h1 class="ttl">إعداد الأدوات</h1>
+    <span class="spacer"></span>
+  </div>
+  <div class="card">
+    <p class="lead">افتح PowerShell والصق الكلام كله مرة واحدة</p>
+    <button class="cp" id="cp" type="button">
+      <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15"/></svg>
+      <span id="lab">انسخ الكلام</span>
+    </button>
+    <pre id="cmds">winget install astral-sh.uv -e --accept-source-agreements --accept-package-agreements
+winget install OpenJS.NodeJS.LTS -e --accept-source-agreements --accept-package-agreements
+winget install yt-dlp -e --accept-source-agreements --accept-package-agreements
+winget install Gyan.FFmpeg -e --accept-source-agreements --accept-package-agreements
+$env:Path = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")
+agy plugin install gmail
+agy plugin install gdrive
+agy plugin install gcalendar
+agy mcp add youtube-transcript -- uvx --from git+https://github.com/jkawamoto/mcp-youtube-transcript mcp-youtube-transcript
+agy mcp add markitdown -- uvx markitdown-mcp
+agy mcp add yt-dlp -- npx -y @kevinwatt/yt-dlp-mcp@latest</pre>
+    <p class="hint">لو الزرار مش بينسخ، اضغط على البلوك نفسه واختار «تحديد الكل» بعدين «نسخ».</p>
+  </div>
+  <div class="foot"><a href="gold-home.html">رجوع للرئيسية</a></div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('cp'),lab=document.getElementById('lab'),box=document.getElementById('cmds'),t0=null;
+  function done(){lab.textContent='اتنسخ ✓';btn.classList.add('ok');clearTimeout(t0);t0=setTimeout(function(){lab.textContent='انسخ الكلام';btn.classList.remove('ok')},2200)}
+  function fail(){lab.textContent='مقدرتش أنسخ — حدد الكلام بإيدك';clearTimeout(t0);t0=setTimeout(function(){lab.textContent='انسخ الكلام'},2600)}
+  function legacy(t){
+    var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;';
+    document.body.appendChild(ta);ta.focus();ta.select();
+    try{ta.setSelectionRange(0,t.length)}catch(e){}
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){ok=false}
+    document.body.removeChild(ta);return ok;
+  }
+  btn.addEventListener('click',function(){
+    var t=box.textContent;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(done,function(){legacy(t)?done():fail()});
+    }else{legacy(t)?done():fail()}
+  });
+})();
+</script>
+</body>
+</html>
