@@ -71,7 +71,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;max-w
 .wbar{height:10px;border-radius:99px;background:#F1ECDE;overflow:hidden;margin-top:10px}
 .wbar i{display:block;height:100%;background:linear-gradient(90deg,#E6C77A,#C9A227);border-radius:99px;transition:width .25s}
 /* character */
-.charbox{position:absolute;left:-4px;bottom:-10px;width:132px;pointer-events:none;z-index:3;
+.charbox{position:absolute;left:-2px;bottom:-6px;width:126px;pointer-events:none;z-index:3;
   transform-origin:bottom center;will-change:transform}
 .charbox img{width:100%;height:auto;max-height:240px;object-fit:contain;object-position:bottom;display:block;
   filter:drop-shadow(0 16px 18px rgba(20,25,40,.35)) drop-shadow(0 3px 8px rgba(20,25,40,.22))}
@@ -191,11 +191,11 @@ html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;max-w
     q('diet_plans',function(b){return withCid(b.select('id,kcal,water_l,protein_g,carbs_g,fat_g,title')).order('id',{ascending:false}).limit(1)}),
     q('diet_water',function(b){return withCid(b.select('ml')).eq('log_date',today).limit(1)}),
     q('diet_meals',function(b){return withCid(b.select('id,position,name,items')).limit(200)}),
-    q('plan_exercises',function(b){return withCid(b.select('id,position,name,items')).order('position',{ascending:true}).limit(1)}),
+    q('plan_exercises',function(b){return withCid(b.select('section,section_label,sets')).eq('section','A').limit(1)}),
     q('coach_notes',function(b){return withCid(b.select('*')).order('created_at',{ascending:false}).limit(1)})
   ]).then(function(r){
     var P=r[0][0]||{},W=r[1]||[],T=r[2][0]||{},DP=r[3][0]||{},WA=r[4][0]||{},ME=r[5]||[],EX=r[6][0]||{},CN=r[7][0]||{};
-    if(P.name) set('pname',P.name);
+    var nm=P.full_name||P.name||P.display_name;if(nm) set('pname',nm);
     if(P.subtitle||P.plan_name) set('psub',P.subtitle||P.plan_name);
     var cur=W.length?Number(W[W.length-1].weight):null;
     var start=W.length>1?Number(W[0].weight):null;
@@ -225,9 +225,9 @@ html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;max-w
         return '<div class="row"><div><div class="t">'+m.name+'</div><div class="s">'+items+'</div></div><span class="pill">'+(m.items?'مسجلة':'مش مسجلة')+'</span></div>';
       }).join('');
     }
-    if(EX.name){
-      set('woName',EX.name);
-      set('woSub',(EX.items?String(EX.items).slice(0,40):''));
+    if(EX.section_label){
+      set('woName',EX.section_label);
+      set('woSub',EX.sets?String(EX.sets).slice(0,40):'');
       set('woPill','جاهز');
     }
     if(W.length){var last=W[W.length-1];
