@@ -175,4 +175,32 @@ $('rClose').onclick=function(){ if(history.length>1) history.back(); else locati
 (function(){function go(){var b=document.querySelector('.hero3 .charbox');if(b&&window.HERO_CHAR)window.HERO_CHAR.mount();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
 </script>
+<script>
+(function(){
+  function paint(){
+    var B='#F5F6FA',T='#202846',W='#fff',M='#5C6678';
+    [document.documentElement,document.body].forEach(function(e){e.style.setProperty('background',B,'important');e.style.setProperty('color',T,'important')});
+    ['.tv','#pg','.mn','.pl','.w','.tb','.hdr'].forEach(function(sel){
+      document.querySelectorAll(sel).forEach(function(e){e.style.setProperty('background',B,'important')});
+    });
+    document.querySelectorAll('.tb *,.hdr *').forEach(function(e){e.style.setProperty('color',T,'important')});
+    document.querySelectorAll('.ds4-card').forEach(function(c){
+      c.style.setProperty('background',W,'important');
+      c.querySelectorAll('*').forEach(function(e){e.style.setProperty('color',T,'important')});
+      c.querySelectorAll('svg').forEach(function(e){e.style.setProperty('stroke','#F2610C','important')});
+    });
+    document.querySelectorAll('.ds4-mi').forEach(function(m){
+      m.querySelectorAll('*').forEach(function(e){e.style.setProperty('color',T,'important')});
+      m.querySelectorAll('svg').forEach(function(e){e.style.setProperty('stroke',T,'important')});
+    });
+    document.querySelectorAll('.ib').forEach(function(e){e.style.setProperty('background',W,'important');e.style.setProperty('border','1px solid #EDF0F5','important')});
+    document.querySelectorAll('.ib svg').forEach(function(e){e.style.setProperty('stroke',T,'important')});
+    var bn=document.querySelector('.bn'); if(bn){bn.style.setProperty('background',W,'important');
+      bn.querySelectorAll('a,button').forEach(function(a){if(!a.classList.contains('on'))a.style.setProperty('color','#98A2B3','important')});}
+  }
+  function start(){paint();setTimeout(paint,600);setTimeout(paint,1600);
+    try{new MutationObserver(function(){paint()}).observe(document.body,{childList:true,subtree:true});}catch(e){}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
 </body></html>
