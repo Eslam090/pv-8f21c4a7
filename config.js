@@ -6,9 +6,10 @@ window.SB={url:"https://lgutkwkezliikzqmibih.supabase.co",key:"sb_publishable_pU
     var h=a.getAttribute('href'); if(!h)return;
     if(/^(https?:|mailto:|tel:|#|javascript:)/i.test(h))return;
     if(!/\.html(\?|#|$)/i.test(h))return;
-    if(/(^|[?&])client=/.test(h))return;
-    if(/^(login|logout)\.html/i.test(h))return;
-    a.setAttribute('href', h + (h.indexOf('?')>=0?'&':'?') + 'client=' + encodeURIComponent(c));
+    var i=h.indexOf('#'), hash=i>=0?h.slice(i):'', base=i>=0?h.slice(0,i):h;
+    if(/(^|[?&])client=/.test(base))return;
+    if(/^(login|logout)\.html/i.test(base))return;
+    a.setAttribute('href', base + (base.indexOf('?')>=0?'&':'?') + 'client=' + encodeURIComponent(c) + hash);
   }catch(e){}}
   function all(){var n=document.querySelectorAll('a[href]');for(var i=0;i<n.length;i++)add(n[i]);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();
