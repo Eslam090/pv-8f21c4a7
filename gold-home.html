@@ -383,6 +383,10 @@ html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;max-w
 })();
 </script>
 <script src="poses/pose-flex.js"></script>
-<script>(function(){var i=document.querySelector(".charbox img");if(i&&window.POSE_FLEX)i.src=window.POSE_FLEX;})();</script>
+<script>
+(function(){var n=0,t=setInterval(function(){var i=document.querySelector(".charbox img");if(!i){if(++n>40)clearInterval(t);return;}
+if(i.getAttribute("data-pose")==="flex"){clearInterval(t);return;}
+if(window.POSE_FLEX){i.src=window.POSE_FLEX;i.setAttribute("data-pose","flex");}clearInterval(t);},250);})();
+</script>
 </body>
   </html>
