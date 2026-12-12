@@ -166,3 +166,10 @@ html body.gv2 .mn .tb .ib svg{stroke:#F2D68E!important;fill:none!important}
 html body.gv2 .mn .tb .srch input{background:#141418!important;border:1px solid rgba(212,175,95,.22)!important;color:#F4F1EA!important}
 
 html:has(body.gv2){background:#08080A!important}
+
+/* ---- الرئيسية: كارت الوزن في عمود 108px — ضبط تفاصيل الشارت ---- */
+body[data-v="C"] .card.big .wnum2{flex-wrap:nowrap!important;white-space:nowrap!important;gap:8px!important}
+body[data-v="C"] .card.big .sub{font-size:var(--t-small)!important;font-weight:500!important;line-height:var(--lh-small)!important}
+body[data-v="C"] .card.big .ax span{font-size:11px!important}
+body[data-v="C"] .card.big .yax span{font-size:10px!important}
+body[data-v="C"] .card.big .msub,body[data-v="C"] .card.big .mlab{font-size:var(--t-small)!important}
