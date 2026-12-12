@@ -1,11 +1,19 @@
-/* hero-char.js v11 - shared interactive character component
+/* hero-char.js v12 - shared interactive character component
    Pose files define window.POSE_<NAME> (data URI) + window.POSE_<NAME>_WH ("WxH").
    Usage: <div data-char="flex" ...></div><script src="hero-char.js?v=11"></script> */
 (function(){
   var P={},WH={};
-  ['flex','dumbbell','shake','clipboard','measure','calm','cartoon'].forEach(function(k){
-    var U=k.toUpperCase(), v=window['POSE_'+U];
-    if(v){P[k]=v;WH[k]=window['POSE_'+U+'_WH']||'';}
+  Object.keys(window).forEach(function(key){
+    if(key.indexOf('POSE_')!==0) return;
+    if(/_WH$/.test(key)) return;
+    var v=window[key];
+    if(typeof v!=='string'||v.indexOf('data:image')!==0) return;
+    var k=key.slice(5).toLowerCase();
+    P[k]=v; WH[k]=window[key+'_WH']||'';
+  });
+  ['flex','dumbbell','shake','clipboard','measure','calm','cartoon','coach'].forEach(function(k){
+    var v=window['POSE_'+k.toUpperCase()];
+    if(v&&!P[k]){P[k]=v;WH[k]=window['POSE_'+k.toUpperCase()+'_WH']||'';}
   });
   var st=document.createElement('style');
   st.textContent='[data-char]{position:absolute;pointer-events:none;z-index:3;will-change:transform}'
