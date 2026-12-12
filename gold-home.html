@@ -28,7 +28,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;max-w
 .card h3 .dot{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:var(--goldsoft);border:1px solid var(--goldline)}
 .card h3 .dot svg{width:15px;height:15px;fill:none;stroke:#B08D22;stroke-width:2}
 /* hero */
-.hero{background:#fff;border:1px solid var(--goldline);border-radius:24px;padding:18px 16px;color:var(--ink);
+.hero{background:#fff;border:1px solid var(--goldline);border-radius:24px;padding:26px 16px 18px;color:var(--ink);
   box-shadow:0 10px 24px rgba(160,130,40,.14);position:relative;overflow:visible;margin-bottom:14px}
 .hero .lbl{font-size:12px;font-weight:700;color:var(--muted);margin:0}
 .hero .big{font-family:'Zain',system-ui,sans-serif;font-size:52px;font-weight:800;line-height:1;margin:4px 0 0;letter-spacing:-1px}
@@ -71,7 +71,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;max-w
 .wbar{height:10px;border-radius:99px;background:#F1ECDE;overflow:hidden;margin-top:10px}
 .wbar i{display:block;height:100%;background:linear-gradient(90deg,#E6C77A,#C9A227);border-radius:99px;transition:width .25s}
 /* character */
-.charbox{position:absolute;left:-2px;bottom:-6px;width:126px;pointer-events:none;z-index:3;
+.charbox{position:absolute;left:-2px;bottom:-8px;width:118px;pointer-events:none;z-index:3;
   transform-origin:bottom center;will-change:transform}
 .charbox img{width:100%;height:auto;max-height:240px;object-fit:contain;object-position:bottom;display:block;
   filter:drop-shadow(0 16px 18px rgba(20,25,40,.35)) drop-shadow(0 3px 8px rgba(20,25,40,.22))}
@@ -86,6 +86,75 @@ html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;max-w
 .bn a.on{color:#B08D22}
 .bn a.on svg{stroke:#B08D22}
 .note{font-size:12px;font-weight:600;color:var(--muted);margin:6px 0 0;line-height:1.6}
+</style>
+
+<style id="polish">
+:root{
+  --sp:8px;
+  --sh:0 1px 2px rgba(32,40,70,.04), 0 8px 24px rgba(32,40,70,.06);
+  --sh2:0 2px 6px rgba(32,40,70,.05), 0 14px 32px rgba(32,40,70,.08);
+  --ease:cubic-bezier(.2,.7,.3,1);
+}
+.wrap{padding:16px 16px calc(var(--nav) + 24px)}
+.hdr{padding:0 0 16px;gap:12px}
+.hdr .ic{width:40px;height:40px;border-radius:14px;box-shadow:var(--sh);border:1px solid var(--line);transition:transform .16s var(--ease),box-shadow .16s}
+.hdr .ic:active{transform:scale(.94)}
+.hdr .tt b{font-size:20px;letter-spacing:.2px}
+.hdr .tt span{font-size:11px;letter-spacing:.3px}
+.card{border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:16px;box-shadow:var(--sh)}
+.card h3{font-size:17px;margin:0 0 16px;gap:8px;letter-spacing:.2px}
+.card h3 .dot{width:28px;height:28px;border-radius:10px}
+.card h3 .dot svg{width:16px;height:16px;stroke-width:1.75}
+.hero{min-height:296px;padding:16px;border-radius:24px;display:flex;align-items:center;
+  box-shadow:0 2px 6px rgba(160,130,40,.10), 0 18px 40px rgba(160,130,40,.12);margin-bottom:16px;overflow:hidden}
+.hero .lbl{font-size:12px;letter-spacing:.3px}
+.hero .big{font-size:44px;letter-spacing:-.5px;font-variant-numeric:tabular-nums;line-height:1.05}
+.hero .big small{font-size:14px}
+.hero .goal{margin-top:12px;padding:6px 12px;font-size:12px;font-variant-numeric:tabular-nums}
+.ring{width:92px;height:92px}
+.ring i{font-size:22px;font-variant-numeric:tabular-nums}
+.hrow{padding-inline-end:96px}
+.tiles{grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.tile{border:1px solid var(--line);border-radius:16px;padding:12px 4px;box-shadow:var(--sh);
+  transition:transform .16s var(--ease),box-shadow .16s}
+.tile:active{transform:scale(.97);box-shadow:var(--sh2)}
+.tile .em{display:flex;align-items:center;justify-content:center;height:18px}
+.tile .em svg{width:17px;height:17px;fill:none;stroke:#B08D22;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.tile b{font-size:17px;margin-top:8px;font-variant-numeric:tabular-nums}
+.tile span{font-size:11px;margin-top:4px;letter-spacing:.2px}
+.qs{gap:8px;margin-bottom:16px}
+.qs a{border-radius:16px;padding:14px 8px;font-size:12px;box-shadow:var(--sh);border:1px solid var(--line);
+  transition:transform .16s var(--ease),box-shadow .16s,border-color .16s}
+.qs a:active{transform:scale(.96);box-shadow:var(--sh2);border-color:var(--goldline)}
+.qs a .e{display:flex;align-items:center;justify-content:center;height:22px;margin-bottom:8px}
+.qs a .e svg{width:21px;height:21px;fill:none;stroke:#B08D22;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.row{padding:12px 0}
+.row .t{font-size:13px;font-variant-numeric:tabular-nums}
+.row .s{font-size:11px;margin-top:4px;font-variant-numeric:tabular-nums}
+.pill{font-size:11px;padding:4px 10px;font-variant-numeric:tabular-nums}
+.btn{height:48px;border-radius:14px;margin-top:16px;font-size:15px;box-shadow:0 4px 10px rgba(190,150,50,.18),0 12px 26px rgba(190,150,50,.18);
+  transition:transform .16s var(--ease),box-shadow .16s,filter .16s}
+.btn:hover{filter:brightness(1.03)}
+.btn:active{transform:scale(.98);box-shadow:0 2px 6px rgba(190,150,50,.2)}
+.wbtns{gap:8px;margin-top:16px}
+.wbtns button{height:44px;border-radius:12px;font-size:12px;font-variant-numeric:tabular-nums;
+  transition:transform .16s var(--ease),background .16s,color .16s}
+.wbtns button:active{transform:scale(.94);background:var(--gold);color:#fff;border-color:var(--gold)}
+.wbar{height:8px;margin-top:12px}
+.note{font-size:12px;line-height:1.7;margin:8px 0 0;font-variant-numeric:tabular-nums}
+/* character: full body, safe margin from top */
+.charbox{top:16px;bottom:16px;left:4px;width:auto;height:auto;display:flex;align-items:flex-end;
+  transition:transform .5s var(--ease)}
+.charbox img{height:100%;width:auto;max-height:none;max-width:118px;object-fit:contain;object-position:bottom}
+.charbox.react img{animation:charReact .62s var(--ease)}
+@keyframes charReact{
+  0%{transform:translateY(0) scale(1);filter:drop-shadow(0 16px 18px rgba(20,25,40,.30)) drop-shadow(0 0 0 rgba(201,162,39,0))}
+  35%{transform:translateY(-10px) scale(1.04);filter:drop-shadow(0 20px 22px rgba(20,25,40,.26)) drop-shadow(0 0 14px rgba(201,162,39,.75))}
+  70%{transform:translateY(2px) scale(.99);filter:drop-shadow(0 14px 16px rgba(20,25,40,.32)) drop-shadow(0 0 6px rgba(201,162,39,.45))}
+  100%{transform:translateY(0) scale(1)}
+}
+.hero.glow{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.14),0 18px 40px rgba(160,130,40,.16);transition:box-shadow .4s,border-color .4s}
+@media (prefers-reduced-motion: reduce){.charbox,.charbox img,.btn,.qs a,.tile,.wbtns button{transition:none;animation:none!important}}
 </style>
 </head>
 <body>
@@ -109,19 +178,19 @@ html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;max-w
   </div>
 
   <div class="tiles">
-    <div class="tile"><div class="em">⚖️</div><b id="tW">—</b><span>الوزن الحالي</span></div>
-    <div class="tile"><div class="em">🎯</div><b id="tT">—</b><span>الهدف</span></div>
-    <div class="tile"><div class="em">🔥</div><b id="tK">—</b><span>سعرة اليوم</span></div>
-    <div class="tile"><div class="em">💧</div><b id="tH">—</b><span>المياه (لتر)</span></div>
+    <div class="tile"><div class="em"><svg viewBox="0 0 24 24"><path d="M6 20h12M12 20V9M5 9h14M12 9 8.5 5.5M12 9l3.5-3.5"/></svg></div><b id="tW">—</b><span>الوزن الحالي</span></div>
+    <div class="tile"><div class="em"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.4"/></svg></div><b id="tT">—</b><span>الهدف</span></div>
+    <div class="tile"><div class="em"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9z"/></svg></div><b id="tK">—</b><span>سعرة اليوم</span></div>
+    <div class="tile"><div class="em"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div><b id="tH">—</b><span>المياه (لتر)</span></div>
   </div>
 
   <div class="qs">
-    <a class="q1" href="progress4.html"><span class="e">🏆</span>التقدم</a>
-    <a class="q2" href="checkin.html"><span class="e">📈</span>متابعة</a>
-    <a class="q3" href="diet.html"><span class="e">💧</span>المياه</a>
-    <a class="q4" href="diet.html"><span class="e">🍎</span>التغذية</a>
-    <a class="q5" href="plan4.html"><span class="e">🏋️</span>التمارين</a>
-    <a class="q6" href="body.html"><span class="e">🧍</span>الجسم</a>
+    <a class="q1" href="progress4.html"><span class="e"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 5H5v2a3 3 0 0 0 3 3M16 5h3v2a3 3 0 0 1-3 3M10 20h4M12 13v7"/></svg></span>التقدم</a>
+    <a class="q2" href="checkin.html"><span class="e"><svg viewBox="0 0 24 24"><path d="M4 19h16M7 16v-4M12 16V8M17 16v-6"/></svg></span>متابعة</a>
+    <a class="q3" href="diet.html"><span class="e"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span>المياه</a>
+    <a class="q4" href="diet.html"><span class="e"><svg viewBox="0 0 24 24"><path d="M12 8c-3-2-6 0-6 4a6 6 0 0 0 6 6 6 6 0 0 0 6-6c0-4-3-6-6-4zM12 8V5"/></svg></span>التغذية</a>
+    <a class="q5" href="plan4.html"><span class="e"><svg viewBox="0 0 24 24"><path d="M4 9v6M20 9v6M7 7v10M17 7v10M7 12h10"/></svg></span>التمارين</a>
+    <a class="q6" href="body.html"><span class="e"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><path d="M12 8v6m0 0-3 6m3-6 3 6M7 11h10"/></svg></span>الجسم</a>
   </div>
 
   <div class="card">
@@ -279,6 +348,50 @@ html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;max-w
     paint();
     window.addEventListener('touchstart',function(){scale=1.06;base=-2;paint();setTimeout(function(){scale=1;base=-5;paint()},420)},{passive:true});
   }
+})();
+</script>
+
+<script>
+(function(){
+  var box=document.getElementById('charbox'),hero=document.querySelector('.hero');
+  if(!box||!hero)return;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var tilt=0,lastY=window.scrollY||0,raf=null;
+  function apply(){
+    raf=null;
+    var y=window.scrollY||0;
+    var off=Math.min(y*0.06,22);
+    box.style.transform='translateY('+(-off).toFixed(1)+'px) rotate('+tilt.toFixed(2)+'deg)';
+  }
+  function schedule(){if(!raf)raf=requestAnimationFrame(apply)}
+  if(!reduce){
+    window.addEventListener('scroll',function(){
+      var y=window.scrollY||0,d=y-lastY;lastY=y;
+      tilt=Math.max(-3,Math.min(3,tilt+d*0.12));
+      schedule();
+      clearTimeout(window.__tt);window.__tt=setTimeout(function(){tilt*=0.2;schedule()},140);
+    },{passive:true});
+    hero.addEventListener('mousemove',function(e){
+      var r=hero.getBoundingClientRect();
+      var px=(e.clientX-r.left)/r.width-0.5;
+      tilt=Math.max(-4,Math.min(4,px*8));
+      schedule();
+    });
+    hero.addEventListener('mouseleave',function(){tilt=0;schedule()});
+  }
+  function react(){
+    if(reduce)return;
+    box.classList.remove('react');void box.offsetWidth;box.classList.add('react');
+    hero.classList.add('glow');setTimeout(function(){hero.classList.remove('glow')},520);
+  }
+  window.__charReact=react;
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('.btn, .wbtns button, .qs a');
+    if(t)react();
+  },true);
+  document.querySelectorAll('.wbtns button').forEach(function(b){
+    b.addEventListener('click',function(){var d=+b.dataset.add||0;if(d)react();});
+  });
 })();
 </script>
 </body>
