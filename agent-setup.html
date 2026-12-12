@@ -35,6 +35,8 @@ pre{margin:16px 0 0;direction:ltr;text-align:left;white-space:pre;overflow-x:aut
   font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
   font-size:12.5px;line-height:1.85;tab-size:2;-webkit-user-select:all;user-select:all;
   -webkit-overflow-scrolling:touch}
+.card.sec{margin-top:16px}
+.sub{font-family:'El Messiri',serif;font-weight:600;font-size:18px;line-height:1.35;color:var(--gold);margin:0 0 16px}
 .hint{font-size:13px;font-weight:500;color:var(--muted);margin:14px 0 0;line-height:1.6}
 .foot{margin-top:22px;text-align:center}
 .foot a{font-size:13px;font-weight:700;color:var(--gold2);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
@@ -49,11 +51,11 @@ pre{margin:16px 0 0;direction:ltr;text-align:left;white-space:pre;overflow-x:aut
   </div>
   <div class="card">
     <p class="lead">افتح PowerShell والصق الكلام كله مرة واحدة</p>
-    <button class="cp" id="cp" type="button">
+    <button class="cp" type="button" data-for="cmds1">
       <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15"/></svg>
-      <span id="lab">انسخ الكلام</span>
+      <span class="lab">انسخ الكلام</span>
     </button>
-    <pre id="cmds">winget install astral-sh.uv -e --accept-source-agreements --accept-package-agreements
+    <pre id="cmds1">winget install astral-sh.uv -e --accept-source-agreements --accept-package-agreements
 winget install OpenJS.NodeJS.LTS -e --accept-source-agreements --accept-package-agreements
 winget install yt-dlp -e --accept-source-agreements --accept-package-agreements
 winget install Gyan.FFmpeg -e --accept-source-agreements --accept-package-agreements
@@ -66,13 +68,27 @@ agy mcp add markitdown -- uvx markitdown-mcp
 agy mcp add yt-dlp -- npx -y @kevinwatt/yt-dlp-mcp@latest</pre>
     <p class="hint">لو الزرار مش بينسخ، اضغط على البلوك نفسه واختار «تحديد الكل» بعدين «نسخ».</p>
   </div>
+  <div class="card sec">
+    <h2 class="sub">اتأكد إن كله اتركب</h2>
+    <button class="cp" type="button" data-for="cmds2">
+      <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15"/></svg>
+      <span class="lab">انسخ الكلام</span>
+    </button>
+    <pre id="cmds2">$c=@('uv','node','yt-dlp','ffmpeg','agy'); foreach($x in $c){ if(Get-Command $x -ErrorAction SilentlyContinue){"$x OK"}else{"$x MISSING"} }
+agy mcp list</pre>
+    <p class="hint">لازم كلهم OK، والليستة فيها youtube-transcript وmarkitdown وyt-dlp</p>
+  </div>
   <div class="foot"><a href="gold-home.html">رجوع للرئيسية</a></div>
 </div>
 <script>
 (function(){
-  var btn=document.getElementById('cp'),lab=document.getElementById('lab'),box=document.getElementById('cmds'),t0=null;
-  function done(){lab.textContent='اتنسخ ✓';btn.classList.add('ok');clearTimeout(t0);t0=setTimeout(function(){lab.textContent='انسخ الكلام';btn.classList.remove('ok')},2200)}
-  function fail(){lab.textContent='مقدرتش أنسخ — حدد الكلام بإيدك';clearTimeout(t0);t0=setTimeout(function(){lab.textContent='انسخ الكلام'},2600)}
+  var timers={};
+  function flash(btn,lab,txt,ok){
+    lab.textContent=txt;
+    if(ok)btn.classList.add('ok');
+    clearTimeout(timers[btn.dataset.for]);
+    timers[btn.dataset.for]=setTimeout(function(){lab.textContent='انسخ الكلام';btn.classList.remove('ok')},2200);
+  }
   function legacy(t){
     var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');
     ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;';
@@ -81,11 +97,14 @@ agy mcp add yt-dlp -- npx -y @kevinwatt/yt-dlp-mcp@latest</pre>
     var ok=false;try{ok=document.execCommand('copy')}catch(e){ok=false}
     document.body.removeChild(ta);return ok;
   }
-  btn.addEventListener('click',function(){
-    var t=box.textContent;
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(t).then(done,function(){legacy(t)?done():fail()});
-    }else{legacy(t)?done():fail()}
+  document.querySelectorAll('.cp').forEach(function(btn){
+    var box=document.getElementById(btn.dataset.for), lab=btn.querySelector('.lab');
+    btn.addEventListener('click',function(){
+      var t=box.textContent;
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(t).then(function(){flash(btn,lab,'اتنسخ ✓',true)},function(){legacy(t)?flash(btn,lab,'اتنسخ ✓',true):flash(btn,lab,'مقدرتش أنسخ — حدد الكلام بإيدك',false)});
+      }else{legacy(t)?flash(btn,lab,'اتنسخ ✓',true):flash(btn,lab,'مقدرتش أنسخ — حدد الكلام بإيدك',false)}
+    });
   });
 })();
 </script>
