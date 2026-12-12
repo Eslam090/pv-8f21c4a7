@@ -175,12 +175,6 @@ body[data-v="C"] .card.big .yax span{font-size:10px!important}
 body[data-v="C"] .card.big .msub,body[data-v="C"] .card.big .mlab{font-size:var(--t-small)!important}
 
 /* ===== يوم التمرين: تحويل كامل للثيم الغامق (نفس نظام goldv2) ===== */
-html body.d4p .dy-cta{background:linear-gradient(180deg,#F2D68E,#D8A94B)!important;color:#1A1508!important;border:0!important}
-html body.d4p .dy-cta svg{stroke:#1A1508!important;fill:none!important}
-html body.d4p #app.dtx .dy-cta{background:linear-gradient(180deg,#F2D68E,#D8A94B)!important;color:#1A1508!important}
-html body.d4p .d4-ex.ok{background:#101512!important}
-html body.d4p .d4-wide img,html body.d4p .dy-ex .im,html body.d4p .pl-hero .ph-img{background:#17171B!important}
-html body.d4p .d4-in input{background:#17171B!important;color:#F4F1EA!important;border:1px solid rgba(212,175,95,.22)!important}
 html body.d4p .dtx .dc{background:#131316!important}
 html body.d4p .dtx .dch b{color:#F4F1EA!important}
 html body.d4p .dtx .drin b{color:#F4F1EA!important}
@@ -268,16 +262,26 @@ html body.d4p .dy-ex .sub{color:#8C8678!important}
 html body.d4p .dy-f{background:#1C1C21!important;border:1px solid rgba(212,175,95,.16)!important}
 html body.d4p .dy-f i{color:#8C8678!important}
 html body.d4p .dy-f b{color:#F4F1EA!important}
-html body.d4p #app .dy-act{background:#E0B44A !important!important;color:#131316 !important!important}
+html body.d4p #app .dy-act{background:#E0B44A!important;color:#1A1508!important}
 html body.d4p #app .dy-act.ok{color:#35C48F!important}
 html body.d4p .dy-prog{background:#131316!important;border:1px solid rgba(212,175,95,.16)!important}
 html body.d4p .dy-prog .rw{color:#F4F1EA!important}
 html body.d4p .dy-prog .rw span{color:#35C48F!important}
 html body.d4p .dy-bar{background:#1E1E24!important}
 html body.d4p .dy-bar i{background:#35C48F!important}
-html body.d4p #app .dy-cta{background:#E0B44A !important!important;color:#131316 !important!important}
+html body.d4p #app .dy-cta{background:#E0B44A!important;color:#1A1508!important}
 html body.d4p #app .dy-cta svg{stroke:#131316!important}
 html body.d4p .d4-seg{background:rgba(212,175,95,.16)!important}
 html body.d4p .d4-seg button{color:#A8A091!important}
 html body.d4p .d4-seg button.on{background:#131316!important;color:#E0B44A!important}
 html body.d4p .d4-wide img{background:#1C1C21!important}
+html body.d4p .dy-cta,html body.d4p #app .dy-cta{background:linear-gradient(180deg,#F2D68E,#D8A94B)!important;color:#1A1508!important;border:0!important;box-shadow:0 8px 20px rgba(224,180,74,.26)!important}
+html body.d4p .dy-cta svg,html body.d4p #app .dy-cta svg{stroke:#1A1508!important;fill:none!important}
+html body.d4p .dy-cta.off{opacity:.45!important}
+html body.d4p .d4-ex.ok{background:#101512!important}
+html body.d4p .d4-wide img,html body.d4p .dy-ex .im,html body.d4p .pl-hero .ph-img{background:#17171B!important}
+html body.d4p .d4-in input{background:#17171B!important;color:#F4F1EA!important;border:1px solid rgba(212,175,95,.22)!important}
+html body.d4p .d4-ck{background:#17171B!important;border:1px solid rgba(212,175,95,.30)!important}
+html body.d4p .d4-ck.on{background:#35C48F!important;border-color:#35C48F!important}
+html body.d4p .d4-seg button.on{background:#E0B44A!important;color:#1A1508!important}
+html body.d4p .dy-bar{background:#1E1E24!important}
