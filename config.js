@@ -15,3 +15,10 @@ window.SB={url:"https://lgutkwkezliikzqmibih.supabase.co",key:"sb_publishable_pU
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();
   document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(t)add(t);},true);
 })();
+
+/* bottom nav: home at the far right */
+(function(){try{
+  var st=document.createElement('style');
+  st.textContent='nav.bn{flex-direction:row-reverse!important}';
+  (document.head||document.documentElement).appendChild(st);
+}catch(e){}})();
