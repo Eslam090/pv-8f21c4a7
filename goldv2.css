@@ -1,0 +1,86 @@
+/* goldv2.css — type system v2 for the trainee pages.
+   Approved: El Messiri (titles) + Almarai (text) + Zain (Latin numerals).
+   One type scale, one 8px spacing grid. Loaded last on every page. */
+
+@import url('https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=El+Messiri:wght@400;500;600;700&family=Zain:wght@700;800&display=swap');
+
+:root{
+  --f-disp:'El Messiri','Cairo',serif;
+  --f-text:'Almarai','Cairo',sans-serif;
+  --f-num:'Zain','Almarai',sans-serif;
+
+  --t-page:24px;  --lh-page:1.3;
+  --t-sec:20px;   --lh-sec:1.35;
+  --t-card:18px;  --lh-card:1.4;
+  --t-body:14px;  --lh-body:1.6;
+  --t-small:13px; --lh-small:1.5;
+  --t-unit:20px;
+
+  --num-hero:118px; --num-2:34px; --num-3:28px;
+
+  --sp-card:20px; --sp-cards:16px; --sp-in:12px; --sp-in2:8px; --sp-sec:24px;
+
+  /* bridge the old token names so every shell picks the new family up */
+  --g-font:var(--f-text);
+  --ft:var(--f-text);
+  --font:var(--f-text);
+}
+
+/* ---------- base ---------- */
+html,body,button,input,select,textarea{font-family:var(--f-text)!important;font-synthesis:none}
+body{font-size:var(--t-body);font-weight:600;line-height:var(--lh-body)}
+
+/* ---------- titles ---------- */
+.hname b,.tb .bub,.g-title{
+  font-family:var(--f-disp)!important;font-size:var(--t-page)!important;
+  font-weight:700!important;line-height:var(--lh-page)!important;letter-spacing:0!important;
+  text-shadow:none!important;
+}
+.phead h4,.g-h,.ds4-hd b{
+  font-family:var(--f-disp)!important;font-size:var(--t-sec)!important;
+  font-weight:700!important;line-height:var(--lh-sec)!important;letter-spacing:0!important;
+}
+.h3,.g-h3,.mhd b,.cstrip b,.ds4-card .ds4-hd b{
+  font-family:var(--f-disp)!important;font-size:var(--t-card)!important;
+  font-weight:600!important;line-height:var(--lh-card)!important;letter-spacing:0!important;
+  text-shadow:none!important;
+}
+
+/* ---------- body text / labels ---------- */
+.sub,.note,.msg,.empty,.emptybox b,.hrow,.more summary,.adhval,
+.mlab,.mrow .lb,.mrow .lb2,.mrow u,
+.mac .l,.trow,.it .nm,.irow,.lnk b,.cstrip span,.shb p,.wk .r,.arow,.ci,
+.fld label,.fld input,.fld textarea,.chips label,
+.gbtn,.save,.out,.link,.wbtns button,.water button,.qgrid a,
+.day .tx b,.mval i,.wbig i,.mnum span,.who .tx b,.lbox button,.badge{
+  font-family:var(--f-text)!important;
+  font-size:var(--t-body)!important;font-weight:600!important;line-height:var(--lh-body)!important;
+}
+
+/* ---------- secondary text / dates ---------- */
+.it .q,.it .k,.mcount,.mhd span,.mhd i,.ax span,.yax span,
+.wst span,.wst b i,.cbox span,.cbox b i,.ring2 i,.ring3 b,
+.pst span,.day .tx span,.day .n,.who .tx span,.g-nav a,
+.wk span,.wk b,.mnum b,.mval i,.wbig i,.ph span,.p4c i,.p4c span,
+.chip,.wrow2 span,.wrow .d,.wrow .v,.wrow .t,.msub,.adhsub,.gfall,.drb b,.drb a,.shb button.cl{
+  font-family:var(--f-text)!important;
+  font-size:var(--t-small)!important;font-weight:500!important;line-height:var(--lh-small)!important;
+}
+
+/* ---------- units + Latin numerals ---------- */
+.wnum2 i,.mval i{
+  font-family:var(--f-text)!important;font-size:var(--t-unit)!important;font-weight:600!important;
+}
+.wnum2 span,.mnum b,.cbox b,.ring2 b,.ring3 b,.wbig,.wst b,.wrow2 b,.p4c b,.mval b,.calrow b,.wrow .v,
+.g-num,.pgcard b{
+  font-family:var(--f-num)!important;font-variant-numeric:tabular-nums;letter-spacing:0!important;
+}
+
+/* ---------- spacing: 8px grid ---------- */
+body .card{padding:var(--sp-card)!important;margin-bottom:var(--sp-cards)!important}
+.grid2,.chips,.qa,.wbtns,.mrows,.wrows{gap:var(--sp-in)!important}
+.fld{gap:var(--sp-in2)!important}
+.panel .psec{padding-block:var(--sp-sec)!important}
+.panel .div{margin-block:var(--sp-sec)!important}
+.gbtn,.save,.out,.link{height:52px}
+.fld input,.fld textarea{padding:10px 12px}
