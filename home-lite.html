@@ -71,9 +71,9 @@ html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;max-w
 .wbar{height:10px;border-radius:99px;background:#F1ECDE;overflow:hidden;margin-top:10px}
 .wbar i{display:block;height:100%;background:linear-gradient(90deg,#E6C77A,#C9A227);border-radius:99px;transition:width .25s}
 /* character */
-.charbox{position:absolute;left:-6px;bottom:-14px;width:150px;pointer-events:none;z-index:3;
+.charbox{position:absolute;left:-4px;bottom:-10px;width:132px;pointer-events:none;z-index:3;
   transform-origin:bottom center;will-change:transform}
-.charbox img{width:100%;height:auto;display:block;
+.charbox img{width:100%;height:auto;max-height:240px;object-fit:contain;object-position:bottom;display:block;
   filter:drop-shadow(0 16px 18px rgba(20,25,40,.35)) drop-shadow(0 3px 8px rgba(20,25,40,.22))}
 .charbox::after{content:"";position:absolute;left:18%;right:14%;bottom:2px;height:16px;border-radius:50%;
   background:radial-gradient(ellipse at 50% 50%,rgba(20,25,40,.35),rgba(20,25,40,.12) 55%,rgba(20,25,40,0) 78%);
@@ -185,9 +185,9 @@ html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;max-w
   function q(table,build){try{return build(db.from(table)).then(function(r){return r.data||[]}).catch(function(){return []})}catch(e){return Promise.resolve([])}}
   var withCid=function(b){return CID?b.eq('client_id',CID):b};
   Promise.all([
-    q('profiles',function(b){return withCid(b.select('*')).limit(1)}),
-    q('weight_logs',function(b){return withCid(b.select('log_date,weight')).order('log_date',{ascending:true}).limit(400)}),
-    q('coach_targets',function(b){return withCid(b.select('target')).limit(1)}),
+    q('profiles',function(b){return CID?b.select('*').eq('id',CID).limit(1):b.select('*').limit(1)}),
+    q('weight_logs',function(b){return CID?b.select('log_date,weight').eq('user_id',CID).order('log_date',{ascending:true}).limit(400):b.select('log_date,weight').limit(400)}),
+    q('coach_targets',function(b){return withCid(b.select('target')).eq('metric','weight').limit(1)}),
     q('diet_plans',function(b){return withCid(b.select('id,kcal,water_l,protein_g,carbs_g,fat_g,title')).order('id',{ascending:false}).limit(1)}),
     q('diet_water',function(b){return withCid(b.select('ml')).eq('log_date',today).limit(1)}),
     q('diet_meals',function(b){return withCid(b.select('id,position,name,items')).limit(200)}),
