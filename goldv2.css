@@ -84,3 +84,85 @@ body .card{padding:var(--sp-card)!important;margin-bottom:var(--sp-cards)!import
 .panel .div{margin-block:var(--sp-sec)!important}
 .gbtn,.save,.out,.link{height:52px}
 .fld input,.fld textarea{padding:10px 12px}
+
+/* ================= الرئيسية: عمود الشخصية 108px + الرقم 118 ================= */
+body[data-v="C"] .hero{grid-template-columns:minmax(0,1fr) 108px!important}
+body[data-v="C"] .charside img{width:108px!important;max-width:108px!important}
+body[data-v="C"] .card.big{min-height:0!important;padding:var(--sp-card)!important}
+body[data-v="C"] .card.big .wnum2 span{font-size:var(--num-hero)!important;line-height:.82!important}
+body[data-v="C"] .card.big .wnum2 i{font-size:16px!important;font-weight:600!important}
+
+/* ================= متابعة: مساحة تحت الكارت للشخصية ================= */
+.card.pc-checkin{margin-bottom:56px!important}
+.card.pc-checkin .pc-art{min-height:170px!important}
+.card.pc-checkin .pc-art img{max-height:176px!important}
+
+/* ================= الثيم الغامق لصفحات الشِل القديم (المزيد · يوم التمرين) ================= */
+html[data-theme="dark"] body.gv2,
+html[data-theme="light"] body.gv2{
+  --bg:#08080A;--card:#0B0B0C;--ink:#F4F1EA;--ink2:#F4F1EA;--mut:#A8A091;
+  --line:rgba(212,175,95,.20);--chip:#141418;--fi:#141418;
+  --rd:#D4AF37;--gn:#D4AF37;--v-gld:#D4AF37;--v-org:#D4AF37;--v-blu:#D4AF37;
+  --sh:0 8px 22px rgba(0,0,0,.45);
+  background:#08080A!important;color:#F4F1EA!important;
+}
+body.gv2 .tv,body.gv2 .mn{background:#08080A!important;color:#F4F1EA!important}
+body.gv2 .tb{background:#0B0B0C!important;border-bottom:1px solid rgba(212,175,95,.20)!important;box-shadow:none!important;border-radius:0 0 18px 18px!important}
+body.gv2 .tb .bub{color:#F2D68E!important}
+body.gv2 .av{background:linear-gradient(180deg,#F2D68E,#D8A94B)!important;color:#1A1508!important;border:0!important}
+body.gv2 .chip{background:rgba(224,180,74,.10)!important;color:#F2D68E!important;border:1px solid rgba(212,175,95,.24)!important}
+body.gv2 .sd{background:#0B0B0C!important;border-inline-end:1px solid rgba(212,175,95,.18)!important}
+body.gv2 .sd a,body.gv2 .sd button{color:#A8A091!important;border:0!important;background:transparent!important}
+body.gv2 .sd a.on,body.gv2 .sd button.on{color:#F2D68E!important;background:rgba(224,180,74,.10)!important}
+body.gv2 .sd .me{border-top:1px solid rgba(212,175,95,.16)!important}
+body.gv2 .ds4-card,body.gv2 .card,body.gv2 .bx{
+  background:#0B0B0C!important;border:1px solid rgba(212,175,95,.18)!important;
+  border-radius:16px!important;box-shadow:0 8px 22px rgba(0,0,0,.45)!important;
+  padding:var(--sp-card)!important;margin-bottom:var(--sp-cards)!important;color:#F4F1EA!important}
+body.gv2 .ds4-hd{border:0!important;background:transparent!important;padding:0 0 12px!important}
+body.gv2 .ds4-hd b{color:#F2D68E!important}
+body.gv2 .ds4-list{gap:var(--sp-in)!important}
+body.gv2 .ds4-mi{background:#141418!important;border:1px solid rgba(212,175,95,.16)!important;
+  border-radius:14px!important;color:#F4F1EA!important}
+body.gv2 .ds4-mi .d4tx b{color:#F4F1EA!important}
+body.gv2 .ds4-mi .d4tx span{color:#A8A091!important}
+body.gv2 .ds4-mi .d4i{background:rgba(224,180,74,.10)!important;color:#F2D68E!important;
+  border:1px solid rgba(212,175,95,.22)!important;border-radius:12px!important}
+body.gv2 .ds4-fld label{color:#A8A091!important}
+body.gv2 .ds4-fld select,body.gv2 .ds4-fld textarea,body.gv2 .ds4-fld input{
+  background:#141418!important;border:1px solid rgba(212,175,95,.22)!important;color:#F4F1EA!important}
+body.gv2 .ds4-btn{background:linear-gradient(180deg,#F2D68E,#D8A94B)!important;color:#1A1508!important;border:0!important}
+body.gv2 .ds4-mini{background:#141418!important;border:1px solid rgba(212,175,95,.20)!important;color:#F2D68E!important}
+body.gv2 .srch input,body.gv2 .dy-sr input,body.gv2 .src input{
+  background:#141418!important;border:1px solid rgba(212,175,95,.22)!important;color:#F4F1EA!important}
+body.gv2 .d4-in,body.gv2 .pl-pill,body.gv2 .sres,body.gv2 .pln2{
+  background:#141418!important;border:1px solid rgba(212,175,95,.18)!important;color:#F4F1EA!important}
+body.gv2 .pl-pill.on,body.gv2 .d4-in.on{background:rgba(224,180,74,.14)!important;color:#F2D68E!important;border-color:rgba(212,175,95,.40)!important}
+body.gv2 .rw{color:#F4F1EA!important;border-bottom:1px solid rgba(212,175,95,.12)!important}
+body.gv2 .rw .t{background:rgba(224,180,74,.12)!important;color:#F2D68E!important}
+body.gv2 .st,body.gv2 .ib,body.gv2 .fl{color:#A8A091!important}
+body.gv2 .dy-sr,body.gv2 .sres,body.gv2 .srch{background:transparent!important}
+body.gv2 .hide{display:none!important}
+
+/* ---- old shell: icons, chips, search ---- */
+body.gv2 .srch input,body.gv2 input[type="search"]{
+  background:#141418!important;color:#F4F1EA!important;
+  border:1px solid rgba(212,175,95,.22)!important;box-shadow:none!important;-webkit-appearance:none;appearance:none}
+body.gv2 .srch input::placeholder{color:#8C8678!important}
+body.gv2 .ds4-mi .d4i{background:rgba(224,180,74,.10)!important;border:1px solid rgba(212,175,95,.22)!important;border-radius:12px!important}
+body.gv2 .ds4-mi .d4i svg{stroke:#F2D68E!important}
+body.gv2 .ds4-hd .ic{width:34px;height:34px;display:inline-grid;place-items:center;border-radius:11px;
+  background:rgba(224,180,74,.10)!important;border:1px solid rgba(212,175,95,.22)!important}
+body.gv2 .ds4-hd .ic svg{width:17px;height:17px;fill:none;stroke:#F2D68E!important;stroke-width:1.8}
+body.gv2 .ds4-chip{background:rgba(224,180,74,.10)!important;color:#F2D68E!important;border:1px solid rgba(212,175,95,.22)!important}
+body.gv2 .ds4-chip.grey{background:rgba(224,180,74,.10)!important;color:#F2D68E!important}
+body.gv2 .d4ch svg{stroke:#A8A091!important;fill:none}
+
+/* ---- old shell: top bar (high specificity to beat the light shell rules) ---- */
+html body.gv2 .mn .tb{background:#0B0B0C!important;border-bottom:1px solid rgba(212,175,95,.20)!important;box-shadow:none!important}
+html body.gv2 .mn .tb .bub{background:transparent!important;color:#F2D68E!important;box-shadow:none!important}
+html body.gv2 .mn .tb .ib{background:#141418!important;border:1px solid rgba(212,175,95,.20)!important;box-shadow:none!important}
+html body.gv2 .mn .tb .ib svg{stroke:#F2D68E!important;fill:none!important}
+html body.gv2 .mn .tb .srch input{background:#141418!important;border:1px solid rgba(212,175,95,.22)!important;color:#F4F1EA!important}
+
+html:has(body.gv2){background:#08080A!important}
