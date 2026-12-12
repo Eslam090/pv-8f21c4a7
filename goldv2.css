@@ -173,3 +173,111 @@ body[data-v="C"] .card.big .sub{font-size:var(--t-small)!important;font-weight:5
 body[data-v="C"] .card.big .ax span{font-size:11px!important}
 body[data-v="C"] .card.big .yax span{font-size:10px!important}
 body[data-v="C"] .card.big .msub,body[data-v="C"] .card.big .mlab{font-size:var(--t-small)!important}
+
+/* ===== يوم التمرين: تحويل كامل للثيم الغامق (نفس نظام goldv2) ===== */
+html body.d4p .dy-cta{background:linear-gradient(180deg,#F2D68E,#D8A94B)!important;color:#1A1508!important;border:0!important}
+html body.d4p .dy-cta svg{stroke:#1A1508!important;fill:none!important}
+html body.d4p #app.dtx .dy-cta{background:linear-gradient(180deg,#F2D68E,#D8A94B)!important;color:#1A1508!important}
+html body.d4p .d4-ex.ok{background:#101512!important}
+html body.d4p .d4-wide img,html body.d4p .dy-ex .im,html body.d4p .pl-hero .ph-img{background:#17171B!important}
+html body.d4p .d4-in input{background:#17171B!important;color:#F4F1EA!important;border:1px solid rgba(212,175,95,.22)!important}
+html body.d4p .dtx .dc{background:#131316!important}
+html body.d4p .dtx .dch b{color:#F4F1EA!important}
+html body.d4p .dtx .drin b{color:#F4F1EA!important}
+html body.d4p .dtx .dpill{background:#E0B44A!important;color:#1A1508!important}
+html body.d4p .dtx .dmc b{color:#F4F1EA!important}
+html body.d4p .dtx .dmc u{color:#A8A091!important}
+html body.d4p .dtx .dmch{color:#F4F1EA!important}
+html body.d4p .dtx .dmch svg{stroke:#131316!important}
+html body.d4p .dtx .dmpic{background:#131316!important}
+html body.d4p .dtx .dmtx b{color:#F4F1EA!important}
+html body.d4p .dtx .dmk{color:#F4F1EA!important}
+html body.d4p .dtx .dmk i{color:#A8A091!important}
+html body.d4p .dtx .dmst.ok .ic{background:#35C48F!important}
+html body.d4p .dtx .dmst.ok .ic svg{stroke:#131316!important}
+html body.d4p .dtx .dmst.ok{color:#35C48F!important}
+html body.d4p .dtx .dmst.no .ic svg{stroke:#131316!important}
+html body.d4p .dtx .dmst.next .ic svg{stroke:#A8A091!important}
+html body.d4p .dtx .dmst.next{color:#A8A091!important}
+html body.d4p .dtx .dwat .dwv b{color:#F4F1EA!important}
+html body.d4p .dtx .dwat .dwv b i{color:#A8A091!important}
+html body.d4p .dtx .ddon b{color:#F4F1EA!important}
+html body.d4p .dtx .ddon b i{color:#A8A091!important}
+html body.d4p .dtx .dwr2 b{color:#F4F1EA!important}
+html body.d4p .dtx .dwr2 .ic svg{stroke:#131316!important}
+html body.d4p .dtx .dbtn{background:#131316!important;color:#F4F1EA!important}
+html body.d4p /* ===== d4: التسجيل الفعلي ===== */
+.d4-ex{border:1px solid rgba(212,175,95,.16)!important;background:#131316!important}
+html body.d4p .d4-ex.ok{border-color:rgba(53,196,143,.35)!important;background:#101512!important}
+html body.d4p .d4-im{background:#1C1C21!important}
+html body.d4p .d4-tx b{color:#F4F1EA!important}
+html body.d4p .d4-tx span{color:#8C8678!important}
+html body.d4p .d4-tx em{color:#E0B44A!important}
+html body.d4p .d4-cnt b{background:#1C1C21!important}
+html body.d4p .d4-ex.ok .d4-cnt b{background:rgba(53,196,143,.16)!important;color:#35C48F!important}
+html body.d4p .d4-set{border-top:1px solid #1C1C21!important}
+html body.d4p .d4-sn{color:#8C8678!important}
+html body.d4p .d4-in input{background:#131316!important;color:#F4F1EA!important}
+html body.d4p .d4-in input:focus{border-color:#E0B44A!important;box-shadow:0 0 0 3px #E0B44A22!important}
+html body.d4p .d4-ck{border:1.5px solid #E0B44A88!important;background:#1313166F1!important;color:#E0B44A!important}
+html body.d4p .d4-ck.on{background:#35C48F!important;border-color:#35C48F!important;color:#1A1508!important}
+html body.d4p .d4-hdr{border-top:1px solid #1C1C21!important}
+html body.d4p .d4-rest{background:#F4F1EA!important;color:#F4F1EA!important}
+html body.d4p .d4-rest button{border:1px solid #13131633!important;background:#13131614!important;color:#F4F1EA!important}
+html body.d4p .dy-sum{background:#131316!important;border:1px solid rgba(212,175,95,.16)!important}
+html body.d4p .dy-sum b{color:#F4F1EA!important}
+html body.d4p .dy-sum .dy-sr{border-top:1px solid #1C1C21!important;color:#A8A091!important}
+html body.d4p .dy-sum .dy-sr span{color:#F4F1EA!important}
+html body.d4p .d4-coach{background:#1313166F1!important}
+html body.d4p .d4-coach svg{stroke:#E0B44A!important}
+html body.d4p .d4-start{background:#E0B44A!important;color:#1A1508!important}
+html body.d4p .d4-start.run{background:#F4F1EA!important}
+html body.d4p .pl-hero{background:linear-gradient(120deg,#1313164EE 40%,#FFE3D3)!important}
+html body.d4p .pl-hero .ph-n b{color:#F4F1EA!important}
+html body.d4p .pl-chip{background:#131316!important;color:#E0B44A!important}
+html body.d4p .pl-hero .ph-img{background:linear-gradient(155deg,#E0B44A,#E8A23A)!important}
+html body.d4p .pl-hero .ph-img svg{stroke:#131316!important}
+html body.d4p .plm{background:#131316!important;border:1px solid rgba(212,175,95,.16)!important}
+html body.d4p .plm .plm-t{color:#F4F1EA!important}
+html body.d4p .plm b{color:#F4F1EA!important}
+html body.d4p .plm .plm-go svg{stroke:#131316!important}
+html body.d4p .pl-card{background:#131316!important;border:1px solid rgba(212,175,95,.16)!important}
+html body.d4p .pl-hd h2{color:#F4F1EA!important}
+html body.d4p .pl-hd h2 svg{stroke:#E0B44A!important}
+html body.d4p .pl-date{background:#17171B!important;border:1px solid rgba(212,175,95,.20)!important;color:#C9C2B2!important}
+html body.d4p .pl-date svg{stroke:#A8A091!important}
+html body.d4p .pl-pill{background:#1313161EA!important;color:#E0B44A!important}
+html body.d4p .pl-day{border:1px solid rgba(212,175,95,.16)!important;background:#131316!important}
+html body.d4p .pl-day .plnum{color:#F4F1EA!important}
+html body.d4p .pl-day h3{color:#F4F1EA!important}
+html body.d4p .pl-chev svg{stroke:#131316!important}
+html body.d4p .pl-ex .exr{border-bottom:1px dashed rgba(212,175,95,.16)!important}
+html body.d4p .pl-ex .exr b{color:#F4F1EA!important}
+html body.d4p .pl-ex .exr span{color:#A8A091!important}
+html body.d4p .pl-ach{background:linear-gradient(135deg,#1313167EA,#FFE7C2)!important}
+html body.d4p .pl-ach .tro{background:#131316!important}
+html body.d4p .pl-empty{color:#A8A091!important}
+html body.d4p .dy-stat{background:#131316!important;border:1px solid rgba(212,175,95,.16)!important}
+html body.d4p .dy-stat b{color:#F4F1EA!important}
+html body.d4p .dy-stat u{color:#8C8678!important}
+html body.d4p .dy-ex{border:1px solid rgba(212,175,95,.16)!important;background:#131316!important}
+html body.d4p .dy-ex .im{background:rgba(212,175,95,.16)!important}
+html body.d4p .dy-ex .num{background:#E0B44A!important;color:#1A1508!important}
+html body.d4p .dy-ex h3{color:#F4F1EA!important}
+html body.d4p .dy-ex .sub{color:#8C8678!important}
+html body.d4p .dy-f{background:#1C1C21!important;border:1px solid rgba(212,175,95,.16)!important}
+html body.d4p .dy-f i{color:#8C8678!important}
+html body.d4p .dy-f b{color:#F4F1EA!important}
+html body.d4p #app .dy-act{background:#E0B44A !important!important;color:#131316 !important!important}
+html body.d4p #app .dy-act.ok{color:#35C48F!important}
+html body.d4p .dy-prog{background:#131316!important;border:1px solid rgba(212,175,95,.16)!important}
+html body.d4p .dy-prog .rw{color:#F4F1EA!important}
+html body.d4p .dy-prog .rw span{color:#35C48F!important}
+html body.d4p .dy-bar{background:#1E1E24!important}
+html body.d4p .dy-bar i{background:#35C48F!important}
+html body.d4p #app .dy-cta{background:#E0B44A !important!important;color:#131316 !important!important}
+html body.d4p #app .dy-cta svg{stroke:#131316!important}
+html body.d4p .d4-seg{background:rgba(212,175,95,.16)!important}
+html body.d4p .d4-seg button{color:#A8A091!important}
+html body.d4p .d4-seg button.on{background:#131316!important;color:#E0B44A!important}
+html body.d4p .d4-wide img{background:#1C1C21!important}
