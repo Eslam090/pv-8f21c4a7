@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F5F6FA">
+<title>الرئيسية</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=El+Messiri:wght@400;500;600;700&display=swap');
+:root{
+  --bg:#F5F6FA;--card:#FFFFFF;--ink:#202846;--muted:#7C8698;--line:#E8EBF2;
+  --orange:#FF6B35;--orange2:#FF8A5C;--green:#16A779;--blue:#3985E8;--purple:#9064D8;--teal:#16A6B6;--gold:#D8A94B;
+  --nav:74px;--sh:0 6px 18px rgba(32,40,70,.07);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;max-width:100%;
+  font-family:'Almarai',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:430px;margin:0 auto;padding:10px 12px calc(var(--nav)+18px);position:relative}
+.hdr{display:flex;align-items:center;gap:10px;padding:6px 2px 12px}
+.hdr .ic{width:38px;height:38px;border-radius:12px;background:#fff;box-shadow:var(--sh);display:grid;place-items:center;border:0}
+.hdr .ic svg{width:19px;height:19px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hdr .tt{flex:1 1 auto;text-align:center}
+.hdr .tt b{display:block;font-family:'El Messiri',serif;font-size:20px;line-height:1.2;color:var(--ink)}
+.hdr .tt span{font-size:11px;font-weight:700;color:var(--muted)}
+.card{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:16px;margin-bottom:14px;position:relative}
+.card h3{font-family:'El Messiri',serif;font-size:17px;font-weight:600;margin:0 0 12px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.card h3 .dot{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:#FFF1EA}
+.card h3 .dot svg{width:15px;height:15px;fill:none;stroke:var(--orange);stroke-width:2}
+/* hero */
+.hero{background:linear-gradient(135deg,#FF7A45,#F25E28 60%,#E8541F);border-radius:24px;padding:18px 16px;color:#fff;
+  box-shadow:0 12px 26px rgba(242,94,40,.28);position:relative;overflow:visible;margin-bottom:14px}
+.hero .lbl{font-size:12px;font-weight:700;opacity:.92;margin:0}
+.hero .big{font-family:'Zain',system-ui,sans-serif;font-size:52px;font-weight:800;line-height:1;margin:4px 0 0;letter-spacing:-1px}
+.hero .big small{font-size:15px;font-weight:700;margin-inline-start:4px;opacity:.9}
+.hero .goal{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;margin-top:10px}
+.ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+  background:conic-gradient(#fff var(--p,0%), rgba(255,255,255,.28) 0);position:relative}
+.ring i{position:absolute;inset:9px;background:#F4652F;border-radius:50%;display:grid;place-items:center;
+  font-family:'Zain',sans-serif;font-size:22px;font-weight:800;font-style:normal;color:#fff}
+.ring i span{display:block;font-family:'Almarai',sans-serif;font-size:9px;font-weight:700;opacity:.9;margin-top:-2px}
+.hrow{display:flex;align-items:center;gap:14px;position:relative;z-index:2}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.tile{background:#fff;border-radius:16px;padding:12px 6px;text-align:center;box-shadow:var(--sh)}
+.tile .em{font-size:17px;line-height:1}
+.tile b{display:block;font-family:'Zain',sans-serif;font-size:18px;font-weight:800;margin-top:6px;color:var(--ink);line-height:1.1}
+.tile span{display:block;font-size:10px;font-weight:700;color:var(--muted);margin-top:2px}
+/* shortcuts */
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.qs a{text-decoration:none;border-radius:18px;padding:14px 8px;text-align:center;font-size:12px;font-weight:800;color:#fff;display:block}
+.qs a .e{display:block;font-size:20px;margin-bottom:6px}
+.q1{background:linear-gradient(150deg,#FFB199,#FF7A45)}
+.q2{background:linear-gradient(150deg,#8FD6C4,#16A779)}
+.q3{background:linear-gradient(150deg,#9CCBF5,#3985E8)}
+.q4{background:linear-gradient(150deg,#C9B3F2,#9064D8)}
+.q5{background:linear-gradient(150deg,#9FE0E8,#16A6B6)}
+.q6{background:linear-gradient(150deg,#F0C89A,#D8A94B)}
+/* rows */
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .t{font-size:13px;font-weight:700}
+.row .s{font-size:11px;font-weight:600;color:var(--muted);margin-top:2px}
+.pill{font-size:11px;font-weight:800;border-radius:999px;padding:4px 10px;background:#EEF1F7;color:#5A6573}
+.pill.ok{background:#E6F7F1;color:#16A779}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:16px;border:0;
+  background:linear-gradient(180deg,#FF8A5C,#F25E28);color:#fff;font-family:'Almarai',sans-serif;font-size:15px;font-weight:800;
+  text-decoration:none;box-shadow:0 8px 18px rgba(242,94,40,.28);margin-top:12px}
+.wbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.wbtns button{height:42px;border-radius:12px;border:1px solid #DCE3F0;background:#F7F9FC;color:#3985E8;font-family:'Almarai',sans-serif;font-size:12px;font-weight:800}
+.wbar{height:10px;border-radius:99px;background:#E7ECF5;overflow:hidden;margin-top:10px}
+.wbar i{display:block;height:100%;background:linear-gradient(90deg,#39A8E8,#3985E8);border-radius:99px;transition:width .25s}
+/* character */
+.charbox{position:absolute;left:-6px;bottom:-14px;width:150px;pointer-events:none;z-index:3;
+  transform-origin:bottom center;will-change:transform}
+.charbox img{width:100%;height:auto;display:block;
+  filter:drop-shadow(0 16px 18px rgba(20,25,40,.35)) drop-shadow(0 3px 8px rgba(20,25,40,.22))}
+.charbox::after{content:"";position:absolute;left:18%;right:14%;bottom:2px;height:16px;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 50%,rgba(20,25,40,.35),rgba(20,25,40,.12) 55%,rgba(20,25,40,0) 78%);
+  filter:blur(2px);z-index:-1}
+/* nav */
+.bn{position:fixed;left:0;right:0;bottom:0;height:var(--nav);background:#fff;border-top:1px solid var(--line);
+  display:flex;justify-content:space-around;align-items:center;padding-bottom:env(safe-area-inset-bottom);z-index:20}
+.bn a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:800;color:#8A94A6;text-decoration:none}
+.bn a svg{width:21px;height:21px;fill:none;stroke:#8A94A6;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bn a.on{color:var(--orange)}
+.bn a.on svg{stroke:var(--orange)}
+.note{font-size:12px;font-weight:600;color:var(--muted);margin:6px 0 0;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <button class="ic" aria-label="تنبيهات"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
+    <div class="tt"><b id="pname">المتدرب</b><span id="psub">لوحة المتابعة</span></div>
+    <button class="ic" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+
+  <div class="hero">
+    <div class="hrow">
+      <div class="ring" id="ring"><i id="ringTxt">—<span>من هدفك</span></i></div>
+      <div style="flex:1 1 auto;min-width:0">
+        <p class="lbl">الوزن الحالي</p>
+        <div class="big"><span id="wNow">—</span><small>كجم</small></div>
+        <div class="goal" id="goalTxt">الهدف: مش متسجل</div>
+      </div>
+    </div>
+    <div class="charbox" id="charbox"><img id="hero" alt=""></div>
+  </div>
+
+  <div class="tiles">
+    <div class="tile"><div class="em">⚖️</div><b id="tW">—</b><span>الوزن الحالي</span></div>
+    <div class="tile"><div class="em">🎯</div><b id="tT">—</b><span>الهدف</span></div>
+    <div class="tile"><div class="em">🔥</div><b id="tK">—</b><span>سعرة اليوم</span></div>
+    <div class="tile"><div class="em">💧</div><b id="tH">—</b><span>المياه (لتر)</span></div>
+  </div>
+
+  <div class="qs">
+    <a class="q1" href="progress4.html"><span class="e">🏆</span>التقدم</a>
+    <a class="q2" href="checkin.html"><span class="e">📈</span>متابعة</a>
+    <a class="q3" href="diet.html"><span class="e">💧</span>المياه</a>
+    <a class="q4" href="diet.html"><span class="e">🍎</span>التغذية</a>
+    <a class="q5" href="plan4.html"><span class="e">🏋️</span>التمارين</a>
+    <a class="q6" href="body.html"><span class="e">🧍</span>الجسم</a>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot"><svg viewBox="0 0 24 24"><path d="M6 7h12M6 12h12M6 17h8"/></svg></span>تمرين اليوم</h3>
+    <div class="row"><div><div class="t" id="woName">مش متسجل</div><div class="s" id="woSub">مفيش تمرين مسجل النهاردة</div></div><span class="pill" id="woPill">—</span></div>
+    <a class="btn" href="day4.html">ابدأ التمرين</a>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot"><svg viewBox="0 0 24 24"><path d="M4 12h16a8 8 0 0 1-16 0z"/></svg></span>تغذية اليوم</h3>
+    <div id="meals"><div class="row"><div class="t">مفيش وجبات مسجلة</div></div></div>
+    <a class="btn" href="diet.html" style="background:#fff;color:var(--orange);border:1px solid #FFD9C7;box-shadow:none">عرض خطة التغذية</a>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span>المياه</h3>
+    <div class="row" style="border:0;padding-bottom:0"><div class="t">شرب المياه</div><div class="t"><span id="wTxt">—</span> لتر</div></div>
+    <div class="wbar"><i id="wFill" style="width:0%"></i></div>
+    <div class="wbtns">
+      <button data-add="250">+250</button><button data-add="500">+500</button>
+      <button data-add="750">+750</button><button data-add="1000">+1L</button>
+    </div>
+    <p class="note" id="wNote">الهدف اليومي: مش متسجل</p>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot"><svg viewBox="0 0 24 24"><path d="M4 19V9m5 10V5m5 14v-7m5 7V8"/></svg></span>ملخص الأسبوع</h3>
+    <div class="row"><div class="t">فرق الوزن</div><span class="pill" id="sDiff">مش متسجل</span></div>
+    <div class="row"><div class="t">آخر قياس</div><span class="pill" id="sDate">مش متسجل</span></div>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>رسالة المدرب</h3>
+    <p class="note" id="noteTxt">مفيش رسالة مسجلة</p>
+  </div>
+</div>
+
+<nav class="bn">
+  <a href="gold-home.html" class="on"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</a>
+  <a href="plan4.html"><svg viewBox="0 0 24 24"><path d="M4 9v6M20 9v6M7 7v10M17 7v10M7 12h10"/></svg>التمارين</a>
+  <a href="diet.html"><svg viewBox="0 0 24 24"><path d="M4 12h16a8 8 0 0 1-16 0z"/></svg>التغذية</a>
+  <a href="progress4.html"><svg viewBox="0 0 24 24"><path d="M5 19V11m5 8V6m5 13v-6m5 6V9"/></svg>التقدم</a>
+  <a href="checkin.html"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>متابعة</a>
+  <a href="body.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.4"/><path d="M12 8v6m0 0-3 6m3-6 3 6M7 11h10"/></svg>الجسم</a>
+  <a href="more.html"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>المزيد</a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js?v=1"></script>
+<script src="gold-char.js?v=3"></script>
+<script>
+(function(){
+  var CID=new URLSearchParams(location.search).get('client')||null;
+  var hero=document.getElementById('hero');
+  if(window.GOLD_CHAR_LEAN) hero.src=window.GOLD_CHAR_LEAN;
+  var today=new Date().toISOString().slice(0,10);
+  function set(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}
+  function num(v,d){return (v===null||v===undefined||v==='')?'—':(d===undefined?String(v):Number(v).toFixed(d));}
+  if(!window.supabase||!window.SB) return;
+  var db=supabase.createClient(window.SB.url,window.SB.key);
+  function q(table,build){try{return build(db.from(table)).then(function(r){return r.data||[]}).catch(function(){return []})}catch(e){return Promise.resolve([])}}
+  var withCid=function(b){return CID?b.eq('client_id',CID):b};
+  Promise.all([
+    q('profiles',function(b){return withCid(b.select('*')).limit(1)}),
+    q('weight_logs',function(b){return withCid(b.select('log_date,weight')).order('log_date',{ascending:true}).limit(400)}),
+    q('coach_targets',function(b){return withCid(b.select('target')).limit(1)}),
+    q('diet_plans',function(b){return withCid(b.select('id,kcal,water_l,protein_g,carbs_g,fat_g,title')).order('id',{ascending:false}).limit(1)}),
+    q('diet_water',function(b){return withCid(b.select('ml')).eq('log_date',today).limit(1)}),
+    q('diet_meals',function(b){return withCid(b.select('id,position,name,items')).limit(200)}),
+    q('plan_exercises',function(b){return withCid(b.select('id,position,name,items')).order('position',{ascending:true}).limit(1)}),
+    q('coach_notes',function(b){return withCid(b.select('*')).order('created_at',{ascending:false}).limit(1)})
+  ]).then(function(r){
+    var P=r[0][0]||{},W=r[1]||[],T=r[2][0]||{},DP=r[3][0]||{},WA=r[4][0]||{},ME=r[5]||[],EX=r[6][0]||{},CN=r[7][0]||{};
+    if(P.name) set('pname',P.name);
+    if(P.subtitle||P.plan_name) set('psub',P.subtitle||P.plan_name);
+    var cur=W.length?Number(W[W.length-1].weight):null;
+    var start=W.length>1?Number(W[0].weight):null;
+    var tgt=(T.target!==undefined&&T.target!==null)?Number(T.target):null;
+    set('wNow',num(cur,cur!==null&&cur%1!==0?1:0));
+    set('tW',num(cur,cur!==null&&cur%1!==0?1:0));
+    set('tT',num(tgt));
+    set('tK',num(DP.kcal));
+    var wl=WA.ml?Number(WA.ml)/1000:null;
+    set('tH',num(wl,1));
+    set('wTxt',num(wl,1));
+    var wt=DP.water_l?Number(DP.water_l):null;
+    document.getElementById('wFill').style.width=(wl!==null&&wt)?Math.min(100,wl/wt*100)+'%':'0%';
+    set('wNote',wt?('الهدف اليومي: '+wt+' لتر'):'الهدف اليومي: مش متسجل');
+    var goal=document.getElementById('goalTxt');
+    if(tgt!==null&&cur!==null){var d=Math.abs(cur-tgt);goal.textContent='الهدف: '+tgt+' كجم · فاضل '+d.toFixed(1)+' كجم';}
+    else goal.textContent='الهدف: مش متسجل';
+    var ring=document.getElementById('ring'),rt=document.getElementById('ringTxt');
+    var pct=null;
+    if(start!==null&&cur!==null&&tgt!==null&&start!==tgt){pct=Math.max(0,Math.min(100,Math.round((start-cur)/(start-tgt)*100)));}
+    if(pct===null){ring.style.setProperty('--p','0%');rt.innerHTML=num(cur)+'<span>كجم</span>';}
+    else{ring.style.setProperty('--p',pct+'%');rt.innerHTML=pct+'%<span>من هدفك</span>';}
+    var meals=document.getElementById('meals');
+    if(ME.length){
+      meals.innerHTML=ME.slice(0,4).map(function(m){
+        var items=(m.items||'').toString().slice(0,42);
+        return '<div class="row"><div><div class="t">'+m.name+'</div><div class="s">'+items+'</div></div><span class="pill">'+(m.items?'مسجلة':'مش مسجلة')+'</span></div>';
+      }).join('');
+    }
+    if(EX.name){
+      set('woName',EX.name);
+      set('woSub',(EX.items?String(EX.items).slice(0,40):''));
+      set('woPill','جاهز');
+    }
+    if(W.length){var last=W[W.length-1];
+      set('sDate',last.log_date||'مش متسجل');
+      if(W.length>1){var diff=Number(last.weight)-Number(W[0].weight);set('sDiff',(diff>0?'+':'')+diff.toFixed(1)+' كجم');}
+    }
+    var nt=(CN.note||CN.body||CN.text||'').toString().trim();
+    if(nt) set('noteTxt',nt);
+    window.__CHARDATA={pct:pct};
+  }).catch(function(){});
+
+  /* water buttons: real upsert */
+  var busy=false;
+  document.querySelectorAll('.wbtns button').forEach(function(b){
+    b.addEventListener('click',function(){
+      if(busy||!window.supabase||!window.SB) return;
+      busy=true;
+      var add=Number(b.getAttribute('data-add'))||0;
+      var client=supabase.createClient(window.SB.url,window.SB.key);
+      var base=Number((document.getElementById('wTxt').textContent||'0').replace('—','0'))*1000;
+      var nv=Math.max(0,Math.round(base+add));
+      withCid(client.from('diet_water')).upsert({client_id:CID,log_date:today,ml:nv},{onConflict:'client_id,log_date'}).then(function(res){
+        busy=false;
+        if(res.error) return;
+        set('wTxt',(nv/1000).toFixed(1)); set('tH',(nv/1000).toFixed(1));
+        var wt=Number((document.getElementById('wNote').textContent.match(/([\d.]+)/)||[])[1]||0);
+        if(wt) document.getElementById('wFill').style.width=Math.min(100,(nv/1000)/wt*100)+'%';
+      },function(){busy=false});
+    });
+  });
+
+  /* interactive character: parallax + tap */
+  var box=document.getElementById('charbox');
+  if(box){
+    var raf=false,base=-5,scale=1;
+    function paint(){
+      raf=false;
+      var y=window.scrollY||0;
+      var dy=Math.max(-10,Math.min(8,y*-0.04));
+      box.style.transform='translate3d(0,'+dy.toFixed(1)+'px,0) rotate('+base.toFixed(2)+'deg) scale('+scale.toFixed(3)+')';
+    }
+    window.addEventListener('scroll',function(){if(!raf){raf=true;requestAnimationFrame(paint)}},{passive:true});
+    paint();
+    window.addEventListener('touchstart',function(){scale=1.06;base=-2;paint();setTimeout(function(){scale=1;base=-5;paint()},420)},{passive:true});
+  }
+})();
+</script>
+</body>
+</html>
