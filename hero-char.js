@@ -1,4 +1,4 @@
-/* hero-char.js v12 - shared interactive character component
+/* hero-char.js v14 - shared interactive character component
    Pose files define window.POSE_<NAME> (data URI) + window.POSE_<NAME>_WH ("WxH").
    Usage: <div data-char="flex" ...></div><script src="hero-char.js?v=11"></script> */
 (function(){
@@ -25,7 +25,7 @@
     var els=[].slice.call(document.querySelectorAll('[data-char]'));
     els.forEach(function(el){
       var name=el.getAttribute('data-char')||'flex';
-      var src=P[name]||P.flex||P.cartoon; if(!src) return;
+      var src=P[name]||P.flex||P.cartoon||(Object.keys(P).length?P[Object.keys(P)[0]]:null); if(!src) return;
       if(!el.querySelector('img')){
         var img=new Image();img.alt='';img.decoding='async';
         var wh=(WH[name]||WH.flex||'').split('x');
