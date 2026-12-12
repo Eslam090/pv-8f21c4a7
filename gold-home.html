@@ -201,7 +201,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;max-w
 
   <div class="card">
     <h3><span class="dot"><svg viewBox="0 0 24 24"><path d="M4 12h16a8 8 0 0 1-16 0z"/></svg></span>تغذية اليوم</h3>
-    <div id="meals"><div class="row"><div class="t">مفيش وجبات مسجلة</div></div></div>
+    <div id="meals"><div class="row"><div class="t">مفيش وجبات في الخطة</div></div></div>
     <a class="btn" href="diet.html" style="background:#fff;color:#8A6D1F;border:1px solid var(--goldline);box-shadow:none">عرض خطة التغذية</a>
   </div>
 
@@ -294,7 +294,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;max-w
         if(Array.isArray(it)){it=it.map(function(x){return (x&&(x.name||x.title||x.item))||String(x)}).join(' · ');}
         else if(it&&typeof it==='object'){it=Object.values(it).join(' · ');}
         var items=(it||'').toString().slice(0,60);
-        return '<div class="row"><div><div class="t">'+m.name+'</div><div class="s">'+items+'</div></div><span class="pill">'+(m.items?'مسجلة':'مش مسجلة')+'</span></div>';
+        return '<div class="row"><div><div class="t">'+m.name+'</div><div class="s">'+items+'</div></div><span class="pill">في الخطة</span></div>';
       }).join('');
     }
     if(EX.section_label){
