@@ -80,7 +80,7 @@ html,body{background:#F5F6FA!important;color:#202846!important}
     <p class="ttl" id="ptitle">—</p>
     <p class="sub2" id="psub2">البرنامج الحالي</p>
     <div class="pstats" id="pstats"></div>
-    <div class="charbox" id="charbox"><img id="hero" alt=""></div>
+    <div class="charbox" data-char="coach"></div>
   </section>
 
   <section class="card">
@@ -107,7 +107,6 @@ html,body{background:#F5F6FA!important;color:#202846!important}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js?v=1"></script>
 <script>/*client-nav*/(function(){var c=new URLSearchParams(location.search).get('client');if(!c)return;function add(a){try{var h=a.getAttribute('href');if(!h)return;if(/^(https?:|mailto:|tel:|#|javascript:)/i.test(h))return;if(!/\.html(\?|#|$)/i.test(h))return;if(/(^|[?&])client=/.test(h))return;if(/^(login|logout)\.html/i.test(h))return;a.setAttribute('href',h+(h.indexOf('?')>=0?'&':'?')+'client='+encodeURIComponent(c));}catch(e){}}function all(){var n=document.querySelectorAll('a[href]');for(var i=0;i<n.length;i++)add(n[i]);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(t)add(t);},true);})();</script>
-<script src="char-sm.js?v=1"></script>
 <script>
 (function(){
  var $=function(s){return document.querySelector(s)};
@@ -153,30 +152,14 @@ html,body{background:#F5F6FA!important;color:#202846!important}
    var steps=(c.steps||[]).map(function(t){return '<div class="ci"><i></i><span>'+t+'</span></div>'}).join('');
    return '<p class="cardio-t">'+(c.title||'')+'</p>'+steps;
   }).join(''):'<p class="note">مفيش تعليمات مسجّلة</p>');
-  // character
-  var box=$('#charbox'),img=$('#hero');
-  var art=window.GOLD_CHAR_SM||window.GOLD_CHAR_LEAN||'';
-  if(box&&img&&art){img.src=art;box.style.display='flex'}
-  if(box){var tilt=0,raf=null,reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-   function apply(){raf=null;var y=window.scrollY||0,off=Math.min(y*0.05,16);
-    box.style.transform='translateY('+(-off).toFixed(1)+'px) rotate('+(5+tilt).toFixed(2)+'deg)';}
-   if(!reduce){window.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(apply)},{passive:true});
-    var card=document.querySelector('.hero-plan');
-    card.addEventListener('mousemove',function(e){var r=card.getBoundingClientRect();tilt=Math.max(-3,Math.min(3,((e.clientX-r.left)/r.width-.5)*6));if(!raf)raf=requestAnimationFrame(apply)});
-    card.addEventListener('mouseleave',function(){tilt=0;if(!raf)raf=requestAnimationFrame(apply)});
-    document.addEventListener('click',function(e){var t=e.target.closest('.day,.btn');if(!t)return;
-      box.classList.remove('react');void box.offsetWidth;box.classList.add('react');
-      card.classList.add('glow');setTimeout(function(){card.classList.remove('glow')},500);},true);
-   }
-   apply();
-  }
  })();
 })();
 </script>
-<style>
-.hero-plan .charbox{position:absolute;top:12px;bottom:12px;left:8px;width:auto;display:flex;align-items:flex-end;pointer-events:none;z-index:2;transform-origin:bottom center}
-.hero-plan .charbox img{height:100%;width:auto;max-width:92px;object-fit:contain;object-position:bottom;display:block;filter:drop-shadow(0 12px 14px rgba(20,25,40,.22))}
-.hero-plan .charbox.react img{animation:charReact .6s var(--ease)}
-</style>
+<script src="poses/pose-coach.js"></script>
+<script src="hero-char.js?v=11"></script>
+<script>
+(function(){function go(){var b=document.querySelector('.hero-plan .charbox');if(b&&window.HERO_CHAR)window.HERO_CHAR.mount();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
+</script>
 </body>
 </html>
