@@ -16,10 +16,13 @@ window.SB={url:"https://lgutkwkezliikzqmibih.supabase.co",key:"sb_publishable_pU
   document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(t)add(t);},true);
 })();
 
-/* bottom nav: home at the far right (account.html markup is reversed) */
+/* bottom nav safety: flip only if the markup starts with المزيد (older order) */
 (function(){try{
-  if(!/account\.html$/.test(location.pathname))return;
-  var st=document.createElement('style');
-  st.textContent='nav.bn{flex-direction:row-reverse!important}';
-  (document.head||document.documentElement).appendChild(st);
+  function fix(){var n=document.querySelector('nav.bn');if(!n||!n.children.length)return;
+    var f=(n.children[0].textContent||'').trim();
+    if(f!=='المزيد')return;
+    var st=document.createElement('style');
+    st.textContent='nav.bn{flex-direction:row-reverse!important}';
+    document.head.appendChild(st);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
 }catch(e){}})();
