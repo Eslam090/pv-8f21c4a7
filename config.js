@@ -16,8 +16,9 @@ window.SB={url:"https://lgutkwkezliikzqmibih.supabase.co",key:"sb_publishable_pU
   document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(t)add(t);},true);
 })();
 
-/* bottom nav: home at the far right */
+/* bottom nav: home at the far right (account.html markup is reversed) */
 (function(){try{
+  if(!/account\.html$/.test(location.pathname))return;
   var st=document.createElement('style');
   st.textContent='nav.bn{flex-direction:row-reverse!important}';
   (document.head||document.documentElement).appendChild(st);
