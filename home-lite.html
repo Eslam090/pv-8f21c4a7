@@ -221,7 +221,10 @@ html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;max-w
     var meals=document.getElementById('meals');
     if(ME.length){
       meals.innerHTML=ME.slice(0,4).map(function(m){
-        var items=(m.items||'').toString().slice(0,42);
+        var it=m.items;
+        if(Array.isArray(it)){it=it.map(function(x){return (x&&(x.name||x.title||x.item))||String(x)}).join(' · ');}
+        else if(it&&typeof it==='object'){it=Object.values(it).join(' · ');}
+        var items=(it||'').toString().slice(0,60);
         return '<div class="row"><div><div class="t">'+m.name+'</div><div class="s">'+items+'</div></div><span class="pill">'+(m.items?'مسجلة':'مش مسجلة')+'</span></div>';
       }).join('');
     }
