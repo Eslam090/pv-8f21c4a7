@@ -114,9 +114,14 @@ html,body{background:#F5F6FA!important;color:#202846!important}
   var R=await Promise.all([
    q(sb.from('profiles').select('*').eq('id',CID).maybeSingle()),
    q(sb.from('workout_plans').select('*').eq('client_id',CID).order('created_at',{ascending:false}).limit(1)),
-   q(sb.from('plan_exercises').select('section,section_label,sets,name').eq('client_id',CID).order('position'))
+   q(sb.from('plan_exercises').select('id,section,section_label,sets,name').eq('client_id',CID).order('position')),
+   q(sb.from('set_logs').select('exercise_id,log_date').eq('client_id',CID).eq('done',true).order('log_date',{ascending:false}).limit(300))
   ]);
-  var p=(R[0]&&R[0].data)||{}, PL=(R[1]&&R[1].data)||[], EX=(R[2]&&R[2].data)||[];
+  var p=(R[0]&&R[0].data)||{}, PL=(R[1]&&R[1].data)||[], EX=(R[2]&&R[2].data)||[], SL=(R[3]&&R[3].data)||[];
+  var lastDate=SL.length?SL[0].log_date:null;
+  var lastSec={};
+  if(lastDate){var ids={};SL.forEach(function(r){if(r.log_date===lastDate)ids[r.exercise_id]=1});
+   EX.forEach(function(x){if(ids[x.id]&&x.section)lastSec[String(x.section).trim()]=1});}
   put('#nm',((p.full_name||'').trim())||'—');
   var plan=PL[0]||null;
   put('#ptitle',plan&&plan.title?plan.title:'مفيش برنامج مسجّل');
@@ -132,11 +137,15 @@ html,body{background:#F5F6FA!important;color:#202846!important}
    +'<div class="pstat"><b>'+totalEx+'</b><span>تمرين</span></div>'
    +'<div class="pstat"><b>'+totalSets+'</b><span>مجموعة</span></div>');
   put('#psub2',order.length?('برنامج من '+order.length+' أيام'):'مفيش أيام مسجّلة');
+  var MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  function dAr(d){if(!d)return '';var t=String(d).split('-');if(t.length!==3)return d;return (+t[2])+' '+(MON[+t[1]-1]||'')}
   put('#days',order.length?order.map(function(k,i){
    var g=groups[k];
-   return '<a class="day" href="day4.html?day='+(i+1)+'&client='+encodeURIComponent(CID)+'">'
+   var isLast=!!lastSec[k];
+   return '<a class="day'+(isLast?' last':'')+'" href="day4.html?day='+(i+1)+'&client='+encodeURIComponent(CID)+'">'
     +'<span class="n">'+(i+1)+'</span>'
-    +'<span class="tx"><b>'+(g.label||('يوم '+(i+1)))+'</b><span>'+g.n+' تمارين · '+g.sets+' مجموعة</span></span>'
+    +'<span class="tx"><b>'+(g.label||('يوم '+(i+1)))+(isLast?' <em class="lasttag">آخر تمرين</em>':'')+'</b>'
+    +'<span>'+g.n+' تمارين · '+g.sets+' مجموعة'+(isLast&&lastDate?' · '+dAr(lastDate):'')+'</span></span>'
     +'<span class="go">‹</span></a>';
   }).join(''):'<p class="note">مفيش أيام مسجلة في البرنامج</p>');
   var cardio=(plan&&plan.cardio)||[];
@@ -153,5 +162,10 @@ html,body{background:#F5F6FA!important;color:#202846!important}
 (function(){function go(){var b=document.querySelector('.hero-plan .charbox');if(b&&window.HERO_CHAR)window.HERO_CHAR.mount();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
 </script>
+<style id="lastday">
+.day.last{border:2px solid #FF6B35!important;background:linear-gradient(180deg,#FFF3EC,#FFFFFF)!important;box-shadow:0 8px 20px rgba(255,107,53,.18)!important}
+.day.last .n{background:#FF6B35!important;color:#fff!important}
+.lasttag{font-style:normal;font-size:10px;font-weight:900;color:#fff;background:#FF6B35;border-radius:8px;padding:2px 7px;margin-inline-start:6px;display:inline-block;vertical-align:middle}
+</style>
 </body>
 </html>
