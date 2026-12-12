@@ -177,5 +177,13 @@ if(a.getAttribute("data-char")==="calm"&&a.querySelector("img")){clearInterval(t
 a.innerHTML="";a.setAttribute("data-char","calm");a.style.width="132px";a.style.height="auto";a.style.left="auto";a.style.right="0";a.style.bottom="0";
 if(window.HE0O_CHA0)window.HE0O_CHA0.mount();},250);})();
 </script>
+<script src="poses/pose-calm.js"></script>
+<script src="hero-char.js?v=4"></script>
+<script>
+(function(){var n=0,t=setInterval(function(){var a=document.querySelector(".pc-art");if(a){var i=a.querySelector("img");
+if(!i||i.getAttribute("data-pose")!=="calm"){a.innerHTML="";a.setAttribute("data-char","calm");a.style.width="132px";a.style.height="auto";a.style.left="auto";a.style.right="0";a.style.bottom="0";
+if(window.HERO_CHAR)window.HERO_CHAR.mount();var ni=a.querySelector("img");if(ni)ni.setAttribute("data-pose","calm");}}
+if(++n>70)clearInterval(t);},120);})();
+</script>
 </body>
 </html>
