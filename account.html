@@ -64,6 +64,48 @@ html,body{background:#F5F6FA!important;color:#202846!important}
 .g-nav a.on{color:#B08D22!important}
 input,select,textarea{background:#fff!important;color:#202846!important;border:1px solid #E8EBF2!important}
 </style>
+
+<style id="ref3">
+:root{--bg:#F5F6FA;--card:#fff;--line:#EDF0F5;--text:#202846;--muted:#8A94A6;--gold:#F2610C;--gold2:#F2610C;--ink:#202846}
+html,body{background:#F5F6FA!important;color:#202846!important}
+.wrap{max-width:520px!important;padding:14px 14px 104px!important;background:none!important}
+.hname b{color:#202846!important;font-size:16px!important;text-shadow:none!important}
+.badge{background:#FFF4EC!important;color:#F2610C!important;border:0!important;border-radius:999px!important;font-size:10.5px!important;padding:4px 10px!important}
+.ico{background:#fff!important;border:1px solid var(--line)!important;border-radius:13px!important;box-shadow:0 6px 16px rgba(32,40,70,.06)!important}
+.ico svg{stroke:#202846!important}
+.card{background:#fff!important;border:1px solid var(--line)!important;border-radius:22px!important;padding:14px!important;box-shadow:0 6px 18px rgba(32,40,70,.06)!important;margin:0 0 12px!important}
+.h3{color:#202846!important;font-size:14px!important;font-weight:700!important;text-shadow:none!important}
+.sub{color:var(--muted)!important;font-size:10.5px!important}
+.av{background:linear-gradient(135deg,#FF8A3D,#F2610C)!important;color:#fff!important;border-radius:18px!important}
+.info>*{background:#F7F8FC!important;border:1px solid #EDF0F5!important;border-radius:14px!important;color:#202846!important}
+#links a,.out{display:flex!important;align-items:center!important;gap:10px!important;width:100%!important;
+ border:0!important;border-radius:16px!important;padding:12px 12px!important;margin-top:8px!important;text-decoration:none!important;
+ color:#202846!important;font-weight:700!important;font-size:13px!important;background:#FFF4EC!important}
+#links a:nth-child(2){background:#DFF3FB!important}
+#links a:nth-child(3){background:#F3E8FF!important}
+#links a:nth-child(4){background:#E3EEFD!important}
+#links a:nth-child(5){background:#E4F7E7!important}
+#links a:nth-child(6){background:#EDE7FB!important}
+#links a svg{width:20px!important;height:20px!important;stroke:#202846!important;fill:none!important;stroke-width:1.9!important}
+.out{background:#fff!important;border:1px solid #FFD9C2!important;color:#F2610C!important;justify-content:center!important;margin-top:14px!important}
+.hero3{position:relative;overflow:hidden;border-radius:24px;margin:0 0 12px;min-height:176px;
+ background:linear-gradient(135deg,#FF9A4D 0%,#F97316 45%,#EF5A0B 100%);box-shadow:0 12px 26px rgba(242,97,12,.24);
+ color:#fff;padding:16px 14px 16px 104px;display:flex;flex-direction:column;justify-content:center}
+.hero3:after{content:"";position:absolute;right:-40px;bottom:-50px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.10)}
+.hero3 .t1{font-size:17px;font-weight:800;margin:0}
+.hero3 .t2{font-size:11.5px;opacity:.95;margin:6px 0 0;line-height:1.6}
+.hero3 .charbox{position:absolute!important;left:0!important;right:auto!important;bottom:0!important;top:auto!important;height:172px!important;width:auto!important;z-index:1;pointer-events:none!important;display:block!important}
+.hero3 .charbox img{height:172px!important;width:auto!important;display:block!important;filter:drop-shadow(0 10px 16px rgba(120,40,0,.22))}
+.pc-art{display:none!important}
+.bn{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #EDF0F5;display:flex;justify-content:space-around;
+ padding:8px 2px 10px;z-index:50;box-shadow:0 -6px 20px rgba(32,40,70,.07);max-width:520px;margin:0 auto}
+.bn a{flex:1 1 0;min-width:0;text-decoration:none;color:#98A2B3;display:grid;justify-items:center;gap:3px;font-size:9px;font-weight:600}
+.bn a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bn a span{font-size:9px;white-space:nowrap}
+.bn a.on .nw{background:linear-gradient(135deg,#FF8A3D,#F2610C);border-radius:12px;padding:5px 9px;display:grid;place-items:center;box-shadow:0 6px 14px rgba(242,97,12,.3)}
+.bn a.on svg{stroke:#fff}
+.bn a.on span{color:#F2610C}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -77,6 +119,11 @@ input,select,textarea{background:#fff!important;color:#202846!important;border:1
   </a>
  </div>
 
+<div class="hero3">
+  <p class="t1">حسابي</p>
+  <p class="t2">بياناتك وروابطك السريعة</p>
+  <div class="charbox" data-char="calm"></div>
+ </div>
  <section class="card">
   <b class="h3">بيانات الحساب</b>
   <div class="who">
@@ -93,12 +140,14 @@ input,select,textarea{background:#fff!important;color:#202846!important;border:1
  </section>
 </div>
 
-<nav class="g-nav">
- <a href="gold-home.html"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</a>
- <a href="plan4.html"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 2v4M16 2v4M4 9h16"/></svg>التمارين</a>
- <a href="account.html" class="on"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>حسابي</a>
- <a href="checkin.html"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><path d="M18 17l2 2 3-4"/></svg>المهام</a>
- <a href="progress4.html"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-6 3 12 2-6h7"/></svg>السجل</a>
+<nav class="bn">
+  <a href="more.html"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>المزيد</span></a>
+  <a href="body.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.4"/><path d="M12 8v6m0 0-3 6m3-6 3 6M7 11h10"/></svg><span>الجسم</span></a>
+  <a href="checkin.html"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span>متابعة</span></a>
+  <a href="progress4.html"><svg viewBox="0 0 24 24"><path d="M5 19V11m5 8V6m5 13v-6m5 6V9"/></svg><span>التقدم</span></a>
+  <a href="diet.html"><svg viewBox="0 0 24 24"><path d="M4 12h16a8 8 0 0 1-16 0z"/></svg><span>التغذية</span></a>
+  <a href="plan4.html"><svg viewBox="0 0 24 24"><path d="M4 9v6M20 9v6M7 7v10M17 7v10M7 12h10"/></svg><span>التمارين</span></a>
+  <a href="gold-home.html"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></a>
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -184,6 +233,12 @@ if(window.HE0O_CHA0)window.HE0O_CHA0.mount();},250);})();
 if(!i||i.getAttribute("data-pose")!=="calm"){a.innerHTML="";a.setAttribute("data-char","calm");a.style.width="132px";a.style.height="auto";a.style.left="auto";a.style.right="0";a.style.bottom="0";
 if(window.HERO_CHAR)window.HERO_CHAR.mount();var ni=a.querySelector("img");if(ni)ni.setAttribute("data-pose","calm");}}
 if(++n>70)clearInterval(t);},120);})();
+</script>
+<script src="poses/pose-calm.js"></script>
+<script src="hero-char.js?v=10"></script>
+<script>
+(function(){function go(){var b=document.querySelector('.hero3 .charbox');if(b&&window.HERO_CHAR)window.HERO_CHAR.mount();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
 </script>
 </body>
 </html>
