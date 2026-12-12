@@ -347,5 +347,12 @@ html,body{background:#F5F6FA!important;color:#202846!important}
 (function(){var a=document.querySelector('.pc-art')||document.querySelector('.charbox')||document.querySelector('#char');
 if(a){a.innerHTML='';a.setAttribute('data-char','cartoon');a.style.width='128px';a.style.height='auto';window.HERO_CHAR.mount();}})();
 </script>
+<script src="poses/pose-shake.js"></script>
+<script src="hero-char.js?v=2"></script>
+<script>
+(function(){var a=document.querySelector(".pc-art")||document.querySelector(".charbox")||document.querySelector("#char");
+if(!a){var c=document.querySelector(".card")||document.querySelector(".wrap");if(c){c.style.position=c.style.position||"relative";a=document.createElement("div");a.style.cssText="position:absolute;left:0;bottom:0;width:132px";c.appendChild(a);}}
+if(a){a.innerHTML="";a.setAttribute("data-char","shake");a.style.width="132px";a.style.height="auto";a.style.left="auto";a.style.right="0";a.style.bottom="0";window.HE0O_CHA0.mount();}})();
+</script>
 </body>
 </html>
