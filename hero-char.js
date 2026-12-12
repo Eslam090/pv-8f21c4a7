@@ -1,10 +1,11 @@
-/* hero-char.js v2 - shared interactive character component
-   Pose files are separate: <script src="poses/pose-flex.js"></script> defines window.POSE_FLEX
-   Usage: <div data-char="flex" ...></div><script src="hero-char.js?v=2"></script> */
+/* hero-char.js v11 - shared interactive character component
+   Pose files define window.POSE_<NAME> (data URI) + window.POSE_<NAME>_WH ("WxH").
+   Usage: <div data-char="flex" ...></div><script src="hero-char.js?v=11"></script> */
 (function(){
-  var P={};
+  var P={},WH={};
   ['flex','dumbbell','shake','clipboard','measure','calm','cartoon'].forEach(function(k){
-    var v=window['POSE_'+k.toUpperCase()]; if(v) P[k]=v;
+    var U=k.toUpperCase(), v=window['POSE_'+U];
+    if(v){P[k]=v;WH[k]=window['POSE_'+U+'_WH']||'';}
   });
   var st=document.createElement('style');
   st.textContent='[data-char]{position:absolute;pointer-events:none;z-index:3;will-change:transform}'
@@ -17,7 +18,12 @@
     els.forEach(function(el){
       var name=el.getAttribute('data-char')||'flex';
       var src=P[name]||P.flex||P.cartoon; if(!src) return;
-      if(!el.querySelector('img')){var img=new Image();img.alt='';img.decoding='async';img.src=src;el.appendChild(img);}
+      if(!el.querySelector('img')){
+        var img=new Image();img.alt='';img.decoding='async';
+        var wh=(WH[name]||WH.flex||'').split('x');
+        if(wh.length===2){img.width=parseInt(wh[0],10)||0;img.height=parseInt(wh[1],10)||0;}
+        img.src=src;el.appendChild(img);
+      }
       var base=el.style.transform||'', sy=0, tmx=0, tmy=0, raf=null;
       function draw(){ raf=null;
         var dy=Math.max(-22,Math.min(22,sy*0.06));
@@ -34,12 +40,12 @@
       }
       el.addEventListener('click',function(){el.classList.add('bump');setTimeout(function(){el.classList.remove('bump');},340);});
       document.addEventListener('click',function(e){
-        var t=e.target.closest&&e.target.closest('.btn,.wbtns button,.qs a,.it');
+        var t=e.target.closest&&e.target.closest('.btn,.wbtns button,.qs a,.it,.save');
         if(t){el.classList.add('ok');setTimeout(function(){el.classList.remove('ok');},700);}
       },{passive:true});
       req();
     });
     return els.length;
   }
-  window.HERO_CHAR={poses:P,mount:mount,count:mount()};
+  window.HERO_CHAR={poses:P,wh:WH,mount:mount,count:mount()};
 })();
