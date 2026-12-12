@@ -64,7 +64,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);
  border-radius:999px;padding:6px 10px}
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .mc{min-width:0;border:1px solid var(--line);border-radius:15px;padding:9px;display:flex;gap:8px;align-items:center;background:#fff}
-.mc .mi{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto;background:#FFF4EC}
+.mc .mi{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;background:#FFE9DC;border:1px solid #FFD9C4}
 .mc .mi svg{width:18px;height:18px;fill:none;stroke:#F2610C;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .mc .mt{min-width:0;flex:1}
 .mc .mt b{display:block;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -239,7 +239,7 @@ html,body{overflow-x:hidden}
         if(Array.isArray(it)){it=it.map(function(x){return (x&&(x.name||x.title||x.item))||String(x)}).join(' · ');}
         else if(it&&typeof it==='object'){it=Object.values(it).join(' · ');}
         var items=(it||'').toString().slice(0,42);
-        return '<div class="mc"><div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="#F2610C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="3.4"/></svg></div>'+
+        return '<div class="mc"><div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="#F2610C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v8a2 2 0 0 0 4 0V3M8 11v10"/><path d="M17 3c-1.6 1.6-2.4 3.4-2.4 5.4 0 1.7.9 2.8 2.4 3.1V21"/></svg></div>'+
                '<div class="mt"><b>'+m.name+'</b><span>'+(items||'في الخطة')+'</span></div></div>';
       }).join('');
     }
