@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F5F6FA">
+<title>خطة التمارين</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lite.css?v=1">
+<style>
+.hero-plan{min-height:auto;padding:20px;display:block}
+.hero-plan .ttl{font-family:'El Messiri',serif;font-size:19px;font-weight:600;color:var(--ink);margin:0 0 4px;padding-inline-end:96px}
+.hero-plan .sub2{font-size:12px;font-weight:700;color:var(--muted);margin:0;padding-inline-end:96px}
+.pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.pstat{border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center;background:#fff}
+.pstat b{display:block;font-family:'Zain',system-ui,sans-serif;font-size:22px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
+.pstat span{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-top:4px}
+.day{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:16px;margin-bottom:8px;text-decoration:none;color:inherit;background:#fff;transition:transform .16s var(--ease),box-shadow .16s,border-color .16s}
+.day:last-child{margin-bottom:0}
+.day:active{transform:scale(.98);border-color:var(--goldline);box-shadow:var(--sh2)}
+.day .n{width:36px;height:36px;flex:0 0 auto;border-radius:12px;display:grid;place-items:center;font-family:'Zain',sans-serif;font-size:15px;font-weight:800;color:#3A2F08;background:linear-gradient(180deg,#F0DFAE,#D9BC6A);font-variant-numeric:tabular-nums}
+.day .tx{flex:1 1 auto;min-width:0}
+.day .tx b{display:block;font-size:14px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day .tx span{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
+.day .go{flex:0 0 auto;color:var(--gold);font-size:18px;line-height:1}
+.ci{display:flex;gap:10px;margin-top:12px;font-size:13px;font-weight:700;color:var(--ink);line-height:1.7}
+.ci i{flex:0 0 auto;width:6px;height:6px;border-radius:99px;background:var(--gold);margin-top:9px}
+.cardio-t{font-family:'El Messiri',serif;font-size:14px;font-weight:600;color:var(--ink);margin:16px 0 0}
+.cardio-t:first-child{margin-top:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <a class="ic" href="gold-home.html" aria-label="الرئيسية"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <div class="tt"><b id="nm">—</b><span>خطة التمارين</span></div>
+    <a class="ic" href="gold-home.html" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+  </div>
+
+  <section class="card hero-plan">
+    <p class="ttl" id="ptitle">—</p>
+    <p class="sub2" id="psub2">البرنامج الحالي</p>
+    <div class="pstats" id="pstats"></div>
+    <div class="charbox" id="charbox"><img id="hero" alt=""></div>
+  </section>
+
+  <section class="card">
+    <h3><span class="dot"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span>أيام البرنامج</h3>
+    <div id="days"><div class="note">—</div></div>
+  </section>
+
+  <section class="card">
+    <h3><span class="dot"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9z"/></svg></span>الكارديو والإحماء</h3>
+    <div id="cardio"><p class="note">مفيش تعليمات مسجّلة</p></div>
+  </section>
+</div>
+
+<nav class="bn">
+  <a href="gold-home.html"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</a>
+  <a href="plan-lite.html" class="on"><svg viewBox="0 0 24 24"><path d="M4 9v6M20 9v6M7 7v10M17 7v10M7 12h10"/></svg>التمارين</a>
+  <a href="diet.html"><svg viewBox="0 0 24 24"><path d="M4 12h16a8 8 0 0 1-16 0z"/></svg>التغذية</a>
+  <a href="progress4.html"><svg viewBox="0 0 24 24"><path d="M5 19V11m5 8V6m5 13v-6m5 6V9"/></svg>التقدم</a>
+  <a href="checkin.html"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>متابعة</a>
+  <a href="body.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.4"/><path d="M12 8v6m0 0-3 6m3-6 3 6M7 11h10"/></svg>الجسم</a>
+  <a href="more.html"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>المزيد</a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js?v=1"></script>
+<script>/*client-nav*/(function(){var c=new URLSearchParams(location.search).get('client');if(!c)return;function add(a){try{var h=a.getAttribute('href');if(!h)return;if(/^(https?:|mailto:|tel:|#|javascript:)/i.test(h))return;if(!/\.html(\?|#|$)/i.test(h))return;if(/(^|[?&])client=/.test(h))return;if(/^(login|logout)\.html/i.test(h))return;a.setAttribute('href',h+(h.indexOf('?')>=0?'&':'?')+'client='+encodeURIComponent(c));}catch(e){}}function all(){var n=document.querySelectorAll('a[href]');for(var i=0;i<n.length;i++)add(n[i]);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(t)add(t);},true);})();</script>
+<script src="char-sm.js?v=1"></script>
+<script>
+(function(){
+ var $=function(s){return document.querySelector(s)};
+ function put(s,v){var e=$(s);if(e)e.innerHTML=v}
+ var sb=supabase.createClient(SB.url,SB.key);
+ var q=function(p){return Promise.resolve(p).catch(function(e){return {data:null,error:e}})};
+ var CID=null;
+ (async function(){
+  var s=await sb.auth.getSession();
+  if(!s.data.session){$('.wrap').innerHTML='<div class="card" style="margin-top:40px;text-align:center"><h3 style="justify-content:center">سجّل الدخول أولًا</h3><p class="note">هذه الصفحة تقرأ بياناتك الحقيقية</p><a class="btn" href="login.html">تسجيل الدخول</a></div>';return}
+  var me=s.data.session.user.id;
+  CID=new URLSearchParams(location.search).get('client')||me;
+  var R=await Promise.all([
+   q(sb.from('profiles').select('*').eq('id',CID).maybeSingle()),
+   q(sb.from('workout_plans').select('*').eq('client_id',CID).order('created_at',{ascending:false}).limit(1)),
+   q(sb.from('plan_exercises').select('section,section_label,sets,name').eq('client_id',CID).order('position'))
+  ]);
+  var p=(R[0]&&R[0].data)||{}, PL=(R[1]&&R[1].data)||[], EX=(R[2]&&R[2].data)||[];
+  put('#nm',((p.full_name||'').trim())||'—');
+  var plan=PL[0]||null;
+  put('#ptitle',plan&&plan.title?plan.title:'مفيش برنامج مسجّل');
+  var groups={},order=[];
+  EX.forEach(function(x){
+   var k=String(x.section||'').trim();
+   if(!k)return;
+   if(!groups[k]){groups[k]={label:x.section_label||'',n:0,sets:0};order.push(k)}
+   groups[k].n++; groups[k].sets+=(x.sets||[]).length;
+  });
+  var totalEx=EX.length,totalSets=EX.reduce(function(a,x){return a+((x.sets||[]).length)},0);
+  put('#pstats','<div class="pstat"><b>'+order.length+'</b><span>أيام</span></div>'
+   +'<div class="pstat"><b>'+totalEx+'</b><span>تمرين</span></div>'
+   +'<div class="pstat"><b>'+totalSets+'</b><span>مجموعة</span></div>');
+  put('#psub2',order.length?('برنامج من '+order.length+' أيام'):'مفيش أيام مسجّلة');
+  put('#days',order.length?order.map(function(k,i){
+   var g=groups[k];
+   return '<a class="day" href="day4.html?day='+(i+1)+'&client='+encodeURIComponent(CID)+'">'
+    +'<span class="n">'+(i+1)+'</span>'
+    +'<span class="tx"><b>'+(g.label||('يوم '+(i+1)))+'</b><span>'+g.n+' تمارين · '+g.sets+' مجموعة</span></span>'
+    +'<span class="go">‹</span></a>';
+  }).join(''):'<p class="note">مفيش أيام مسجلة في البرنامج</p>');
+  var cardio=(plan&&plan.cardio)||[];
+  put('#cardio',cardio.length?cardio.map(function(c){
+   var steps=(c.steps||[]).map(function(t){return '<div class="ci"><i></i><span>'+t+'</span></div>'}).join('');
+   return '<p class="cardio-t">'+(c.title||'')+'</p>'+steps;
+  }).join(''):'<p class="note">مفيش تعليمات مسجّلة</p>');
+  // character
+  var box=$('#charbox'),img=$('#hero');
+  var art=window.GOLD_CHAR_SM||window.GOLD_CHAR_LEAN||'';
+  if(box&&img&&art){img.src=art;box.style.display='flex'}
+  if(box){var tilt=0,raf=null,reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+   function apply(){raf=null;var y=window.scrollY||0,off=Math.min(y*0.05,16);
+    box.style.transform='translateY('+(-off).toFixed(1)+'px) rotate('+(5+tilt).toFixed(2)+'deg)';}
+   if(!reduce){window.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(apply)},{passive:true});
+    var card=document.querySelector('.hero-plan');
+    card.addEventListener('mousemove',function(e){var r=card.getBoundingClientRect();tilt=Math.max(-3,Math.min(3,((e.clientX-r.left)/r.width-.5)*6));if(!raf)raf=requestAnimationFrame(apply)});
+    card.addEventListener('mouseleave',function(){tilt=0;if(!raf)raf=requestAnimationFrame(apply)});
+    document.addEventListener('click',function(e){var t=e.target.closest('.day,.btn');if(!t)return;
+      box.classList.remove('react');void box.offsetWidth;box.classList.add('react');
+      card.classList.add('glow');setTimeout(function(){card.classList.remove('glow')},500);},true);
+   }
+   apply();
+  }
+ })();
+})();
+</script>
+<style>
+.hero-plan .charbox{position:absolute;top:12px;bottom:12px;left:8px;width:auto;display:flex;align-items:flex-end;pointer-events:none;z-index:2;transform-origin:bottom center}
+.hero-plan .charbox img{height:100%;width:auto;max-width:92px;object-fit:contain;object-position:bottom;display:block;filter:drop-shadow(0 12px 14px rgba(20,25,40,.22))}
+.hero-plan .charbox.react img{animation:charReact .6s var(--ease)}
+</style>
+</body>
+</html>
