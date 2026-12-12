@@ -110,7 +110,8 @@ html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;max-w
 .hero .lbl{font-size:13px;letter-spacing:.3px;font-weight:700}
 .hero .big{font-size:50px;letter-spacing:-.5px;font-variant-numeric:tabular-nums;line-height:1.05}
 .hero .big small{font-size:14px}
-.hero .goal{margin-top:12px;padding:8px 14px;font-size:12px;line-height:1.5;font-variant-numeric:tabular-nums;text-align:center;border-radius:14px}
+.goalwrap{padding-inline-end:140px;margin-top:16px;display:flex;justify-content:flex-start}
+.hero .goal{margin-top:0;padding:8px 14px;font-size:12px;line-height:1.5;font-variant-numeric:tabular-nums;text-align:center;border-radius:14px}
 .ring{width:88px;height:88px}
 .ring i{font-size:22px;font-variant-numeric:tabular-nums}
 .hrow{padding-inline-end:112px;gap:12px}
@@ -171,9 +172,9 @@ html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;max-w
       <div style="flex:1 1 auto;min-width:0">
         <p class="lbl">الوزن الحالي</p>
         <div class="big"><span id="wNow">—</span><small>كجم</small></div>
-        <div class="goal" id="goalTxt">الهدف: مش متسجل</div>
       </div>
     </div>
+    <div class="goalwrap"><div class="goal" id="goalTxt">الهدف: مش متسجل</div></div>
     <div class="charbox" id="charbox"><img id="hero" alt=""></div>
   </div>
 
@@ -382,4 +383,4 @@ html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;max-w
 })();
 </script>
 </body>
-      </html>
+  </html>
