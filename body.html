@@ -206,5 +206,12 @@ input,select,textarea{background:#fff!important;color:#202846!important;border:1
 </script>
 <script src="char-sm.js?v=1"></script>
 <script src="goldui-ui.js?v=5"></script>
+<script src="poses/pose-measure.js"></script>
+<script src="hero-char.js?v=2"></script>
+<script>
+(function(){var a=document.querySelector(".pc-art")||document.querySelector(".charbox")||document.querySelector("#char");
+if(!a){var c=document.querySelector(".card")||document.querySelector(".wrap");if(c){c.style.position=c.style.position||"relative";a=document.createElement("div");a.style.cssText="position:absolute;left:0;bottom:0;width:118px";c.appendChild(a);}}
+if(a){a.innerHTML="";a.setAttribute("data-char","measure");a.style.width="118px";a.style.height="auto";a.style.left="auto";a.style.right="0";a.style.bottom="0";window.HE0O_CHA0.mount();}})();
+</script>
 </body>
 </html>
