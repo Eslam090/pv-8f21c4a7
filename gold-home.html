@@ -208,13 +208,19 @@ html,body{overflow-x:hidden}
     q('diet_water',function(b){return withCid(b.select('ml')).eq('log_date',today).limit(1)}),
     q('diet_meals',function(b){return withCid(b.select('id,position,name,items')).limit(200)}),
     q('plan_exercises',function(b){return withCid(b.select('section,section_label,sets')).eq('section','A').limit(1)}),
-    q('coach_notes',function(b){return withCid(b.select('*')).order('created_at',{ascending:false}).limit(1)})
+    q('coach_notes',function(b){return withCid(b.select('*')).order('created_at',{ascending:false}).limit(1)}),
+    q('checkins',function(b){return CID?b.select('week_date,weight').eq('user_id',CID).order('week_date',{ascending:true}).limit(200):b.select('week_date,weight').limit(200)})
   ]).then(function(r){
     var P=r[0][0]||{},W=r[1]||[],T=r[2][0]||{},DP=r[3][0]||{},WA=r[4][0]||{},ME=r[5]||[],EX=r[6][0]||{},CN=r[7][0]||{};
     var nm=P.full_name||P.name||P.display_name;if(nm) set('pname',nm);
     if(P.subtitle||P.plan_name) set('psub',P.subtitle||P.plan_name);
-    var cur=W.length?Number(W[W.length-1].weight):null;
-    var start=W.length>1?Number(W[0].weight):null;
+    var CK=r[8]||[];
+    var MM=new Map();
+    CK.forEach(function(x){if(x.weight!=null&&x.week_date)MM.set(String(x.week_date).slice(0,10),Number(x.weight));});
+    W.forEach(function(x){if(x.weight!=null&&x.log_date)MM.set(String(x.log_date).slice(0,10),Number(x.weight));});
+    var SER=[...MM.entries()].sort(function(a,b){return a[0]<b[0]?-1:1});
+    var cur=SER.length?SER[SER.length-1][1]:null;
+    var start=SER.length>1?SER[0][1]:null;
     var tgt=(T.target!==undefined&&T.target!==null)?Number(T.target):null;
     set('wNow',num(cur,cur!==null&&cur%1!==0?1:0));
     set('tW',num(cur,cur!==null&&cur%1!==0?1:0)+' كجم');
@@ -229,7 +235,7 @@ html,body{overflow-x:hidden}
     if(tgt!==null&&cur!==null){var d=Math.abs(cur-tgt);goal.textContent='الهدف: '+tgt+' كجم · فاضل '+d.toFixed(1)+' كجم';}
     else goal.textContent='الهدف: مش متسجل';
     var ring=document.getElementById('ring'),rt=document.getElementById('ringTxt'),pct=null;
-    if(start!==null&&cur!==null&&tgt!==null&&start!==tgt){pct=Math.max(0,Math.min(100,Math.round((start-cur)/(start-tgt)*100)));}
+    if(start!==null&&cur!==null&&tgt!==null){var sp=Math.abs(start-tgt);pct=sp>0?Math.max(0,Math.min(100,Math.round(Math.abs(start-cur)/sp*100))):(Math.abs(cur-tgt)<0.5?100:0);}
     if(pct===null){ring.style.setProperty('--p','0%');rt.innerHTML='—<span>من هدفك</span>';}
     else{ring.style.setProperty('--p',pct+'%');rt.innerHTML=pct+'%<span>من هدفك</span>';}
     var meals=document.getElementById('meals');
