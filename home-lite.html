@@ -10,7 +10,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=El+Messiri:wght@400;500;600;700&display=swap');
 :root{
   --bg:#F5F6FA;--card:#FFFFFF;--ink:#202846;--muted:#7C8698;--line:#E8EBF2;
-  --orange:#FF6B35;--orange2:#FF8A5C;--green:#16A779;--blue:#3985E8;--purple:#9064D8;--teal:#16A6B6;--gold:#D8A94B;
+  --gold:#C9A227;--gold2:#E6C77A;--goldsoft:#FBF6E7;--goldline:#EFE3C4;--ink2:#2A2F3A;
   --nav:74px;--sh:0 6px 18px rgba(32,40,70,.07);
 }
 *{box-sizing:border-box}
@@ -25,20 +25,20 @@ html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;max-w
 .hdr .tt span{font-size:11px;font-weight:700;color:var(--muted)}
 .card{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:16px;margin-bottom:14px;position:relative}
 .card h3{font-family:'El Messiri',serif;font-size:17px;font-weight:600;margin:0 0 12px;color:var(--ink);display:flex;align-items:center;gap:8px}
-.card h3 .dot{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:#FFF1EA}
-.card h3 .dot svg{width:15px;height:15px;fill:none;stroke:var(--orange);stroke-width:2}
+.card h3 .dot{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:var(--goldsoft);border:1px solid var(--goldline)}
+.card h3 .dot svg{width:15px;height:15px;fill:none;stroke:#B08D22;stroke-width:2}
 /* hero */
-.hero{background:linear-gradient(135deg,#FF7A45,#F25E28 60%,#E8541F);border-radius:24px;padding:18px 16px;color:#fff;
-  box-shadow:0 12px 26px rgba(242,94,40,.28);position:relative;overflow:visible;margin-bottom:14px}
-.hero .lbl{font-size:12px;font-weight:700;opacity:.92;margin:0}
+.hero{background:#fff;border:1px solid var(--goldline);border-radius:24px;padding:18px 16px;color:var(--ink);
+  box-shadow:0 10px 24px rgba(160,130,40,.14);position:relative;overflow:visible;margin-bottom:14px}
+.hero .lbl{font-size:12px;font-weight:700;color:var(--muted);margin:0}
 .hero .big{font-family:'Zain',system-ui,sans-serif;font-size:52px;font-weight:800;line-height:1;margin:4px 0 0;letter-spacing:-1px}
-.hero .big small{font-size:15px;font-weight:700;margin-inline-start:4px;opacity:.9}
-.hero .goal{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;margin-top:10px}
+.hero .big small{font-size:15px;font-weight:700;margin-inline-start:4px;color:var(--muted)}
+.hero .goal{display:inline-flex;align-items:center;gap:6px;background:var(--goldsoft);border:1px solid var(--goldline);color:#8A6D1F;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;margin-top:10px}
 .ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
-  background:conic-gradient(#fff var(--p,0%), rgba(255,255,255,.28) 0);position:relative}
-.ring i{position:absolute;inset:9px;background:#F4652F;border-radius:50%;display:grid;place-items:center;
-  font-family:'Zain',sans-serif;font-size:22px;font-weight:800;font-style:normal;color:#fff}
-.ring i span{display:block;font-family:'Almarai',sans-serif;font-size:9px;font-weight:700;opacity:.9;margin-top:-2px}
+  background:conic-gradient(#C9A227 var(--p,0%), #F1ECDE 0);position:relative}
+.ring i{position:absolute;inset:9px;background:#fff;border-radius:50%;display:grid;place-items:center;
+  font-family:'Zain',sans-serif;font-size:22px;font-weight:800;font-style:normal;color:var(--ink)}
+.ring i span{display:block;font-family:'Almarai',sans-serif;font-size:9px;font-weight:700;color:var(--muted);margin-top:-2px}
 .hrow{display:flex;align-items:center;gap:14px;position:relative;z-index:2}
 /* tiles */
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
@@ -48,28 +48,28 @@ html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;max-w
 .tile span{display:block;font-size:10px;font-weight:700;color:var(--muted);margin-top:2px}
 /* shortcuts */
 .qs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.qs a{text-decoration:none;border-radius:18px;padding:14px 8px;text-align:center;font-size:12px;font-weight:800;color:#fff;display:block}
+.qs a{text-decoration:none;border-radius:18px;padding:14px 8px;text-align:center;font-size:12px;font-weight:800;color:var(--ink);display:block;background:#fff;border:1px solid var(--goldline);box-shadow:0 4px 12px rgba(160,130,40,.10)}
 .qs a .e{display:block;font-size:20px;margin-bottom:6px}
-.q1{background:linear-gradient(150deg,#FFB199,#FF7A45)}
-.q2{background:linear-gradient(150deg,#8FD6C4,#16A779)}
-.q3{background:linear-gradient(150deg,#9CCBF5,#3985E8)}
-.q4{background:linear-gradient(150deg,#C9B3F2,#9064D8)}
-.q5{background:linear-gradient(150deg,#9FE0E8,#16A6B6)}
-.q6{background:linear-gradient(150deg,#F0C89A,#D8A94B)}
+.q1 .e{filter:none}
+.q2{}
+.q3{}
+.q4{}
+.q5{}
+.q6{}
 /* rows */
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .row:last-child{border-bottom:0}
 .row .t{font-size:13px;font-weight:700}
 .row .s{font-size:11px;font-weight:600;color:var(--muted);margin-top:2px}
 .pill{font-size:11px;font-weight:800;border-radius:999px;padding:4px 10px;background:#EEF1F7;color:#5A6573}
-.pill.ok{background:#E6F7F1;color:#16A779}
+.pill.ok{background:var(--goldsoft);color:#8A6D1F}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:16px;border:0;
-  background:linear-gradient(180deg,#FF8A5C,#F25E28);color:#fff;font-family:'Almarai',sans-serif;font-size:15px;font-weight:800;
-  text-decoration:none;box-shadow:0 8px 18px rgba(242,94,40,.28);margin-top:12px}
+  background:linear-gradient(180deg,#EBD69A,#C9A227);color:#1F1A08;font-family:'Almarai',sans-serif;font-size:15px;font-weight:800;
+  text-decoration:none;box-shadow:0 8px 18px rgba(190,150,50,.28);margin-top:12px}
 .wbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-.wbtns button{height:42px;border-radius:12px;border:1px solid #DCE3F0;background:#F7F9FC;color:#3985E8;font-family:'Almarai',sans-serif;font-size:12px;font-weight:800}
-.wbar{height:10px;border-radius:99px;background:#E7ECF5;overflow:hidden;margin-top:10px}
-.wbar i{display:block;height:100%;background:linear-gradient(90deg,#39A8E8,#3985E8);border-radius:99px;transition:width .25s}
+.wbtns button{height:42px;border-radius:12px;border:1px solid var(--goldline);background:var(--goldsoft);color:#8A6D1F;font-family:'Almarai',sans-serif;font-size:12px;font-weight:800}
+.wbar{height:10px;border-radius:99px;background:#F1ECDE;overflow:hidden;margin-top:10px}
+.wbar i{display:block;height:100%;background:linear-gradient(90deg,#E6C77A,#C9A227);border-radius:99px;transition:width .25s}
 /* character */
 .charbox{position:absolute;left:-6px;bottom:-14px;width:150px;pointer-events:none;z-index:3;
   transform-origin:bottom center;will-change:transform}
@@ -83,8 +83,8 @@ html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;max-w
   display:flex;justify-content:space-around;align-items:center;padding-bottom:env(safe-area-inset-bottom);z-index:20}
 .bn a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:800;color:#8A94A6;text-decoration:none}
 .bn a svg{width:21px;height:21px;fill:none;stroke:#8A94A6;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.bn a.on{color:var(--orange)}
-.bn a.on svg{stroke:var(--orange)}
+.bn a.on{color:#B08D22}
+.bn a.on svg{stroke:#B08D22}
 .note{font-size:12px;font-weight:600;color:var(--muted);margin:6px 0 0;line-height:1.6}
 </style>
 </head>
@@ -133,7 +133,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;max-w
   <div class="card">
     <h3><span class="dot"><svg viewBox="0 0 24 24"><path d="M4 12h16a8 8 0 0 1-16 0z"/></svg></span>تغذية اليوم</h3>
     <div id="meals"><div class="row"><div class="t">مفيش وجبات مسجلة</div></div></div>
-    <a class="btn" href="diet.html" style="background:#fff;color:var(--orange);border:1px solid #FFD9C7;box-shadow:none">عرض خطة التغذية</a>
+    <a class="btn" href="diet.html" style="background:#fff;color:#8A6D1F;border:1px solid var(--goldline);box-shadow:none">عرض خطة التغذية</a>
   </div>
 
   <div class="card">
