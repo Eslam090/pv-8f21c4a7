@@ -154,7 +154,7 @@ html,body{overflow-x:hidden}
   <div class="two">
     <div class="card">
       <div class="chd"><span class="ci"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span><h3>المياه</h3></div>
-      <div class="kv"><span>اليوم</span><b><span id="wTxt">—</span> لتر</b></div>
+      <div class="kv"><span>اليوم</span><b id="wTxt">—</b></div>
       <div class="wbar"><i id="wFill" style="width:0%"></i></div>
       <div class="wbtns"><button data-add="250">+250</button><button data-add="500">+500</button><button data-add="750">+750</button><button data-add="1000">+1L</button></div>
       <p class="note" id="wNote">الهدف اليومي: مش متسجل</p>
@@ -221,7 +221,7 @@ html,body{overflow-x:hidden}
     set('tT',tgt!==null?tgt+' كجم':'—');
     set('tK',num(DP.kcal));
     var wl=WA.ml?Number(WA.ml)/1000:null;
-    set('wTxt',num(wl,1));
+    set('wTxt',wl===null?'مش متسجل':wl.toFixed(1)+' لتر');
     var wt=DP.water_l?Number(DP.water_l):null;
     document.getElementById('wFill').style.width=(wl!==null&&wt)?Math.min(100,wl/wt*100)+'%':'0%';
     set('wNote',wt?('الهدف اليومي: '+wt+' لتر'):'الهدف اليومي: مش متسجل');
@@ -269,7 +269,7 @@ html,body{overflow-x:hidden}
       var nv=Math.max(0,Math.round(base+add));
       withCid(db.from('diet_water')).upsert({client_id:CID,log_date:today,ml:nv},{onConflict:'client_id,log_date'}).then(function(res){
         busy=false; if(res.error) return;
-        set('wTxt',(nv/1000).toFixed(1));
+        set('wTxt',(nv/1000).toFixed(1)+' لتر');
         var wt=Number((document.getElementById('wNote').textContent.match(/([\d.]+)/)||[])[1]||0);
         if(wt) document.getElementById('wFill').style.width=Math.min(100,(nv/1000)/wt*100)+'%';
       },function(){busy=false});
