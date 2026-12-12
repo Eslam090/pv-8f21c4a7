@@ -219,7 +219,7 @@ html,body{overflow-x:hidden!important}
    <div class="sumright">
     <div class="ring2">
      <svg viewBox="0 0 60 60"><circle class="bg" cx="30" cy="30" r="25"/><circle class="fg" id="kRing" cx="30" cy="30" r="25" stroke-dasharray="157" stroke-dashoffset="157"/></svg>
-     <b id="kNum">—</b><i>سعرة</i>
+     <b id="kNum">—</b><i>سعرة الهدف · <span id="kDone">—</span> محقق</i>
     </div>
     <div class="chips">
      <span class="chip">ألياف <b id="cFib">—</b></span>
@@ -310,20 +310,19 @@ html,body{overflow-x:hidden!important}
 
   /* summary */
   var kcal=PLAN&&PLAN.kcal?+PLAN.kcal:null;
-  var kcalDone=0;
-  MEALS.forEach(function(m){
-   var l=LOGS[m.id]; if(!l||!l.done) return;
-   (m.items||[]).forEach(function(it){kcalDone+=+(it.kcal||0)});
-  });
+  var CK0=sumChecked();
+  var kcalDone=CK0.kcal;
   put('#kNum',kcal?AN(kcal):'—');
+  put('#kDone',AN(Math.round(kcalDone)));
   var pct=kcal?Math.min(1,kcalDone/kcal):0;
   var ring=$('#kRing'); if(ring)ring.style.strokeDashoffset=(157*(1-pct)).toFixed(1);
   var kcalT=kcal||0;
   var macros=[['protein_g','mP','bP',4],['carbs_g','mC','bC',4],['fat_g','mF','bF',9]];
   macros.forEach(function(m){
    var v=PLAN&&PLAN[m[0]]!=null?+PLAN[m[0]]:null;
-   put('#'+m[1],v!=null?AN(v)+' جم':'—');
-   var share=(v!=null&&kcalT)?Math.round(v*m[3]/kcalT*100):0;
+   var got=CK0[m[1]==='mP'?'p':(m[1]==='mC'?'c':'f')];
+   put('#'+m[1],v!=null?('<span dir="rtl">'+AN(Math.round(got))+' من '+AN(v)+'</span> جم'):AN(Math.round(got))+' جم');
+   var share=(v!=null&&v>0)?Math.round(got/v*100):0;
    var b=$('#'+m[2]); if(b)b.style.width=Math.min(100,share)+'%';
   });
   put('#cFib',(PLAN&&PLAN.fiber_g!=null)?AN(PLAN.fiber_g)+' جم':'—');
@@ -342,6 +341,18 @@ html,body{overflow-x:hidden!important}
   function itemOk(mid,idx){
    var l=LOGS[mid]; var arr=(l&&Array.isArray(l.items_done))?l.items_done.map(Number):[];
    return arr.indexOf(idx)>-1;
+  }
+  function sumChecked(){
+   var o={kcal:0,p:0,c:0,f:0,n:0};
+   MEALS.forEach(function(m){
+    var l=LOGS[m.id]; var arr=(l&&Array.isArray(l.items_done))?l.items_done.map(Number):[];
+    if(!arr.length)return;
+    (m.items||[]).forEach(function(it,i){
+     if(arr.indexOf(i)<0)return;
+     o.kcal+=+(it.kcal||0); o.p+=+(it.p||0); o.c+=+(it.c||0); o.f+=+(it.f||0); o.n++;
+    });
+   });
+   return o;
   }
   function renderMeals(){
    var box=$('#meals'); if(!box)return;
@@ -383,8 +394,8 @@ html,body{overflow-x:hidden!important}
   }
   function refreshRing(){
    var kcal=PLAN&&PLAN.kcal?+PLAN.kcal:0; if(!kcal)return;
-   var sum=0;
-   MEALS.forEach(function(m){var l=LOGS[m.id]; if(!l||!l.done)return; (m.items||[]).forEach(function(it){sum+=+(it.kcal||0)})});
+   var sum=sumChecked().kcal;
+   put('#kDone',AN(Math.round(sum)));
    var ring=$('#kRing'); if(ring)ring.style.strokeDashoffset=(157*(1-Math.min(1,sum/kcal))).toFixed(1);
   }
   function renderWater(){
@@ -395,7 +406,8 @@ html,body{overflow-x:hidden!important}
   function renderToday(CK){
    var box=$('#today'); if(!box)return;
    var n=MEALS.length, doneN=0, kcal=PLAN&&PLAN.kcal?+PLAN.kcal:0, sum=0;
-   MEALS.forEach(function(m){var l=LOGS[m.id]; if(l&&l.done){doneN++;(m.items||[]).forEach(function(it){sum+=+(it.kcal||0)})}});
+   MEALS.forEach(function(m){var l=LOGS[m.id]; if(l&&l.done)doneN++;});
+   sum=sumChecked().kcal;
    var wl=WTGT?Math.round(WATER/WTGT*100):0;
    var rows=[
     ['وجبات',doneN+' من '+n,n?Math.round(doneN/n*100):0],
