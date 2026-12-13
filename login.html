@@ -52,7 +52,7 @@ async function land(session){
   let role='';
   try{const r=await sb.from('profiles').select('role').eq('id',session.user.id).maybeSingle();role=(r.data&&r.data.role)||''}catch(e){}
   if(role==='coach'){location.replace('coach-home.html');return true}
-  location.replace('account.html');return true;
+  location.replace('gold-home.html');return true;
 }
 (async()=>{const {data}=await sb.auth.getSession();if(data&&data.session){await land(data.session)}})();
 $('f').addEventListener('submit',async e=>{
