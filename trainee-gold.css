@@ -1563,3 +1563,36 @@ body.tg-dark .tg-nav a.on{background:linear-gradient(165deg,#FFD34D,#F5A623);col
   box-shadow:0 8px 20px rgba(245,166,35,.35),inset 0 1px 0 rgba(255,255,255,.5)}
 body.tg-dark .tg-nav a.on svg{stroke:#241A04;stroke-width:2}
 body.tg-dark .tg-nav-char{width:24px;height:24px;border-radius:50%;object-fit:cover;object-position:top;display:block}
+
+/* no cover banners: tighten spacing, character chips stay */
+body.tg-dark .tg-life-char{position:static;margin-bottom:2px}
+body.tg-dark .tg-life-card .tg-fld{margin-top:8px}
+body.tg-dark .tg-check-hero .tg-form-grid{margin-top:4px!important}
+body.tg-dark .tg-side-flex{gap:0}
+
+/* global compact pass: smaller coordinated boxes, nothing big and empty */
+body.tg-dark .tg-wrap{padding:14px 14px 128px}
+body.tg-dark .tg-card{padding:13px}
+body.tg-dark .tg-half{padding:12px}
+body.tg-dark .tg-pair{gap:10px;margin-top:10px;align-items:start}
+body.tg-dark .tg-half{height:auto}
+body.tg-dark .tg-card-head{margin-bottom:9px}
+body.tg-dark .tg-glass{width:60px;height:84px}
+body.tg-dark .tg-glass-btn{gap:0;padding:2px}
+body.tg-dark .tg-water-big{font-size:19px;margin:4px 0 2px}
+body.tg-dark .tg-water-btns{grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+body.tg-dark .tg-water-btns button{min-height:48px;padding:4px 1px;font-size:11.5px;white-space:nowrap;border-radius:12px}
+body.tg-dark .tg-week-rows{gap:5px}
+body.tg-dark .tg-coach{padding:11px 13px}
+body.tg-dark .tg-coach-avatar{height:84px;margin-bottom:-10px}
+body.tg-dark .tg-ref-workout{min-height:396px}
+body.tg-dark .tg-char-wo{width:92px;bottom:56px}
+body.tg-dark .tg-char-tap-wo{width:92px;height:230px;bottom:56px}
+body.tg-dark .tg-day-hero{min-height:0}
+body.tg-dark .tg-body-map{height:260px}
+@media(min-width:560px){
+  body.tg-dark .tg-half{padding:14px}
+  body.tg-dark .tg-ref-workout{min-height:436px}
+  body.tg-dark .tg-char-wo{width:110px}
+  body.tg-dark .tg-char-tap-wo{width:110px;height:274px}
+}
