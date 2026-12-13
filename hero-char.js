@@ -1,6 +1,8 @@
-/* hero-char.js v14 - shared interactive character component
+/* hero-char.js v15 - shared interactive character component (gender aware)
    Pose files define window.POSE_<NAME> (data URI) + window.POSE_<NAME>_WH ("WxH").
-   Usage: <div data-char="flex" ...></div><script src="hero-char.js?v=11"></script> */
+   Female trainee poses load lazily from poses/pose-f-<name>.js when
+   window.TRAINEE_GENDER === 'female' (falls back to the male pose if missing).
+   Usage: <div data-char="flex" ...></div><script src="hero-char.js?v=15"></script> */
 (function(){
   var P={},WH={};
   Object.keys(window).forEach(function(key){
@@ -15,6 +17,40 @@
     var v=window['POSE_'+k.toUpperCase()];
     if(v&&!P[k]){P[k]=v;WH[k]=window['POSE_'+k.toUpperCase()+'_WH']||'';}
   });
+  function female(){ return (window.TRAINEE_GENDER||'male')==='female'; }
+  var loading={};
+  function ensureFemale(name){
+    if(!female()) return;
+    var K='POSE_F_'+String(name).toUpperCase();
+    if(window[K]||loading[name]) return;
+    loading[name]=1;
+    var s=document.createElement('script');
+    s.src='poses/pose-f-'+name+'.js?v=1';
+    s.onload=function(){ refresh(); };
+    s.onerror=function(){ loading[name]=0; };
+    document.head.appendChild(s);
+  }
+  function pick(name){
+    if(female()){
+      var K='POSE_F_'+String(name).toUpperCase();
+      if(window[K]) return {src:window[K],wh:window[K+'_WH']||''};
+      ensureFemale(name);
+    }
+    return {src:P[name]||P.flex||P.cartoon||null,wh:WH[name]||WH.flex||''};
+  }
+  function refresh(){
+    [].slice.call(document.querySelectorAll('[data-char]')).forEach(function(el){
+      var name=el.getAttribute('data-char')||'flex';
+      var p=pick(name); if(!p.src) return;
+      var img=el.querySelector('img');
+      if(!img){ img=new Image(); img.alt=''; img.decoding='async'; el.appendChild(img); }
+      if(img.getAttribute('src')!==p.src){
+        var wh=String(p.wh||'').split('x');
+        if(wh.length===2){ img.width=parseInt(wh[0],10)||0; img.height=parseInt(wh[1],10)||0; }
+        img.src=p.src;
+      }
+    });
+  }
   var st=document.createElement('style');
   st.textContent='[data-char]{position:absolute;pointer-events:none;z-index:3;will-change:transform}'
    +'[data-char] img{display:block;width:100%;height:auto;filter:drop-shadow(0 12px 18px rgba(32,40,70,.18));transition:transform .38s cubic-bezier(.22,1,.36,1);transform-origin:50% 92%}'
@@ -23,15 +59,10 @@
   document.head.appendChild(st);
   function mount(){
     var els=[].slice.call(document.querySelectorAll('[data-char]'));
+    refresh();
     els.forEach(function(el){
-      var name=el.getAttribute('data-char')||'flex';
-      var src=P[name]||P.flex||P.cartoon||(Object.keys(P).length?P[Object.keys(P)[0]]:null); if(!src) return;
-      if(!el.querySelector('img')){
-        var img=new Image();img.alt='';img.decoding='async';
-        var wh=(WH[name]||WH.flex||'').split('x');
-        if(wh.length===2){img.width=parseInt(wh[0],10)||0;img.height=parseInt(wh[1],10)||0;}
-        img.src=src;el.appendChild(img);
-      }
+      if(el.getAttribute('data-char-bound')==='1') return;
+      el.setAttribute('data-char-bound','1');
       var base=el.style.transform||'', sy=0, tmx=0, tmy=0, raf=null;
       function draw(){ raf=null;
         var dy=Math.max(-22,Math.min(22,sy*0.06));
@@ -55,5 +86,10 @@
     });
     return els.length;
   }
-  window.HERO_CHAR={poses:P,wh:WH,mount:mount,count:mount()};
+  window.HERO_CHAR={poses:P,wh:WH,mount:mount,refresh:refresh,count:mount()};
+  /* pages set window.TRAINEE_GENDER after fetching the profile — pick it up and swap */
+  var tries=0,t=setInterval(function(){
+    if(window.TRAINEE_GENDER){ clearInterval(t); refresh(); }
+    else if(++tries>30){ clearInterval(t); }
+  },200);
 })();
