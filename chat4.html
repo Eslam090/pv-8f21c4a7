@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#0A0A12">
-<link rel="stylesheet" href="trainee-gold.css?v=25">
+<link rel="stylesheet" href="trainee-gold.css?v=26">
 <link rel="manifest" href="manifest-trainee.json"><link rel="icon" type="image/png" sizes="192x192" href="icon-trainee-192.svg?v=brand1"><link rel="apple-touch-icon" sizes="180x180" href="icon-trainee-180.svg?v=brand1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"></head>
 <body class="tg tg-dark">
 <div class="tg-wrap">
@@ -24,24 +24,21 @@
     </a>
   </header>
   <section class="tg-card tg-empty" id="emptyState" hidden>
-    <img class="tg-empty-img" src="assets/char-scenes/char-waiting.svg" alt="" width="278" height="720" loading="lazy" decoding="async">
+    
     <p id="emptyTxt">سجّل الدخول أولًا لعرض بياناتك.</p>
     <a class="tg-btn" href="login.html">تسجيل الدخول</a>
   </section>
   <main id="appMain" hidden>
     <section class="tg-card tg-acc tg-acc-teal tg-scene-hero" aria-label="مدربك معك">
       <div class="tg-card-head">
-        <span class="tg-head-ico"><img src="assets/icons-char/char-coach.svg" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+        
         <h2>مدربك معك</h2>
         <span class="tg-pill" id="heroPill" style="margin-inline-start:auto">—</span>
       </div>
-      <div class="tg-char tg-char-scene" id="heroChar" data-char="coach" aria-hidden="true"></div>
-      <button type="button" class="tg-char-tap tg-char-tap-scene" id="charTap" aria-label="رسالة تحفيزية من الشخصية"></button>
-      <div class="tg-bubble" id="charBubble" aria-live="polite"></div>
     </section>
     <section class="tg-card tg-acc tg-acc-teal" aria-label="المحادثة">
       <div class="tg-card-head">
-        <span class="tg-head-ico"><img src="assets/icons-char/char-coach.svg" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+        
         <h2 id="coachName">مدربك</h2>
         <span class="tg-pill" style="margin-inline-start:auto">رد المدرب يظهر هنا</span>
       </div>
@@ -73,7 +70,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js?v=1"></script>
 <script src="poses/pose-coach.js"></script>
-<script src="hero-char.js?v=14"></script>
 <script>
 (function(){
   "use strict";
@@ -106,13 +102,13 @@
     return (h%12||12)+":"+m+(h<12?" ص":" م")}
   function paint(msgs){
     if(!msgs.length){
-      html("chatList",'<div class="tg-side-flex"><img src="assets/char-scenes/char-waiting.svg" alt="" width="278" height="720" loading="lazy" decoding="async"><div class="grow"><p class="tg-note">مفيش رسايل لسه. ابعت أول رسالة لمدربك من تحت.</p></div></div>');
+      html("chatList",'<div class="tg-side-flex"><div class="grow"><p class="tg-note">مفيش رسايل لسه. ابعت أول رسالة لمدربك من تحت.</p></div></div>');
       return;
     }
     html("chatList",msgs.map(function(m){
       var mine=m.sender_id===me;
       return '<div class="tg-msg '+(mine?"me":"")+'">'
-        +(mine?"":'<img src="assets/icons-char/char-coach.svg" alt="" width="240" height="240" loading="lazy" decoding="async">')
+        +(mine?"":'')
         +'<div class="bub">'+esc(m.body)+'<time>'+fmtTime(m.created_at)+'</time></div></div>';
     }).join(""));
     var list=$("chatList");list.scrollTop=list.scrollHeight;

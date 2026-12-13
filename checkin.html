@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#0A0A12">
-<link rel="stylesheet" href="trainee-gold.css?v=25">
+<link rel="stylesheet" href="trainee-gold.css?v=26">
 <link rel="manifest" href="manifest-trainee.json"><link rel="icon" type="image/png" sizes="192x192" href="icon-trainee-192.svg?v=brand1"><link rel="apple-touch-icon" sizes="180x180" href="icon-trainee-180.svg?v=brand1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"><style>@media(max-width:900px){.tg-wrap,body.tg-dark .tg-wrap{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}</style></head>
 <body class="tg tg-dark">
 <div class="tg-wrap">
@@ -27,7 +27,7 @@
   </header>
 
   <section class="tg-card tg-empty" id="emptyState" hidden>
-    <img class="tg-empty-img" src="assets/checkin/checkin-hero.svg" alt="" width="640" height="640" loading="lazy" decoding="async">
+    
     <p id="emptyTxt">سجّل الدخول أولًا لعرض متابعة الأسبوع.</p>
     <a class="tg-btn" href="login.html">تسجيل الدخول</a>
   </section>
@@ -37,7 +37,7 @@
 
       <section class="tg-card tg-acc tg-acc-teal tg-check-hero" id="heroCard" aria-label="بيانات الأسبوع الأساسية">
         <div class="tg-card-head">
-          <span class="tg-head-ico"><img src="assets/icons-char/char-measure.svg" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+          
           <h2>بيانات الأسبوع</h2>
           <span class="tg-pill" id="statePill" style="margin-inline-start:auto">جاري التحميل</span>
         </div>
@@ -68,14 +68,11 @@
             <span class="prev" id="prev-smm"></span>
           </div>
         </div>
-        <div class="tg-char tg-char-check" id="heroChar" data-char="measure" aria-hidden="true"></div>
-        <button type="button" class="tg-char-tap tg-char-tap-check" id="charTap" aria-label="رسالة تحفيزية من الشخصية"></button>
-        <div class="tg-bubble" id="charBubble" aria-live="polite"></div>
       </section>
 
       <section class="tg-card tg-acc tg-acc-rose" aria-label="قياسات الجسم">
         <div class="tg-card-head">
-          <span class="tg-head-ico"><img src="assets/icons-char/char-hip.svg" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+          
           <h2>قياسات الجسم</h2>
           <span class="tg-pill" style="margin-inline-start:auto">بالسنتيمتر</span>
         </div>
@@ -124,7 +121,7 @@
 
       <div class="tg-pair">
         <section class="tg-card tg-acc tg-acc-blue tg-half tg-life-card" aria-label="النوم">
-          <img class="tg-life-char" src="assets/icons-char/char-calm.svg" alt="" width="240" height="240" loading="lazy" decoding="async">
+          
           <div class="tg-fld tg-acc-blue">
             <label for="sleep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>النوم <span class="u">ساعات</span></label>
             <input id="sleep" type="number" step="0.5" inputmode="decimal" placeholder="غير مسجل">
@@ -132,7 +129,7 @@
           </div>
         </section>
         <section class="tg-card tg-acc tg-acc-teal tg-half tg-life-card" aria-label="الخطوات">
-          <img class="tg-life-char" src="assets/icons-char/char-flex.svg" alt="" width="240" height="240" loading="lazy" decoding="async">
+          
           <div class="tg-fld tg-acc-teal">
             <label for="steps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16.5c3.5.3 6.5-.5 9-2.5l3-2.5c.8-.7 2-.6 2.7.2l1.8 2c.6.7 1.6 1 2.5 1.1"/><path d="M3 16.5V20h18v-2.2"/></svg>الخطوات <span class="u">في اليوم</span></label>
             <input id="steps" type="number" step="100" inputmode="numeric" placeholder="غير مسجل">
@@ -196,7 +193,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js?v=1"></script>
 <script src="poses/pose-measure.js"></script>
-<script src="hero-char.js?v=14"></script>
 <script>
 (function(){
   "use strict";
@@ -244,7 +240,7 @@
     if(bubble&&text){bubble.textContent=text;bubble.classList.add("show");
       clearTimeout(bubbleT);bubbleT=setTimeout(function(){bubble.classList.remove("show")},3600)}
   }
-  $("charTap").addEventListener("click",function(){charReact(LINES[lineIdx++%LINES.length])});
+  var _ct2=$("charTap");if(_ct2)_ct2.addEventListener("click",function(){charReact(LINES[lineIdx++%LINES.length])});
   $("adh").addEventListener("input",function(){set("adhv",this.value+"%")});
 
   function paintHist(rows){
