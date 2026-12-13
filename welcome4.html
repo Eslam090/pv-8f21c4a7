@@ -6,7 +6,7 @@
 <title>أول مرة — Dr Fit</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0A0A12">
-<link rel="stylesheet" href="trainee-gold.css?v=25">
+<link rel="stylesheet" href="trainee-gold.css?v=26">
 <link rel="manifest" href="manifest-trainee.json"><link rel="icon" type="image/png" sizes="192x192" href="icon-trainee-192.svg?v=brand1"><link rel="apple-touch-icon" sizes="180x180" href="icon-trainee-180.svg?v=brand1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit">
 <style>@media(max-width:900px){.tg-wrap,body.tg-dark .tg-wrap{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}</style></head>
 <body class="tg tg-dark">
@@ -24,7 +24,7 @@
   </header>
 
   <section class="tg-card tg-empty" id="emptyState" hidden>
-    <img class="tg-empty-img" src="assets/char-scenes/char-waiting.svg" alt="" width="278" height="720" loading="lazy" decoding="async">
+    
     <p id="emptyTxt">سجّل الدخول أولًا لبدء رحلتك.</p>
     <a class="tg-btn" href="login.html">تسجيل الدخول</a>
   </section>
@@ -32,12 +32,9 @@
   <main id="appMain" hidden>
     <section class="tg-card tg-acc tg-acc-green tg-scene-hero" aria-label="مرحبًا بك">
       <div class="tg-card-head">
-        <span class="tg-head-ico"><img src="assets/icons-char/char-flex.svg" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+        
         <h2>هدفك هو البداية</h2>
       </div>
-      <div class="tg-char tg-char-scene" id="heroChar" data-char="flex" aria-hidden="true"></div>
-      <button type="button" class="tg-char-tap tg-char-tap-scene" id="charTap" aria-label="رسالة تحفيزية من الشخصية"></button>
-      <div class="tg-bubble" id="charBubble" aria-live="polite"></div>
     </section>
 
     <section class="tg-card tg-acc tg-acc-orange" aria-label="اختيار الهدف">
@@ -47,15 +44,15 @@
       </div>
       <div class="tg-goal-grid" id="goalGrid">
         <button type="button" class="tg-goal tg-acc tg-acc-rose" data-goal="خسارة الدهون" aria-pressed="false">
-          <img src="assets/icons-char/char-measure.svg" alt="" width="240" height="240" loading="lazy" decoding="async">
+          
           <b>خسارة الدهون</b><span>نزول وزن ودهون بثبات</span>
         </button>
         <button type="button" class="tg-goal tg-acc tg-acc-orange" data-goal="بناء العضلات" aria-pressed="false">
-          <img src="assets/icons-char/char-dumbbell.svg" alt="" width="240" height="240" loading="lazy" decoding="async">
+          
           <b>بناء العضلات</b><span>قوة وكتلة عضلية</span>
         </button>
         <button type="button" class="tg-goal tg-acc tg-acc-teal" data-goal="الحفاظ على الوزن" aria-pressed="false">
-          <img src="assets/icons-char/char-calm.svg" alt="" width="240" height="240" loading="lazy" decoding="async">
+          
           <b>الحفاظ على الوزن</b><span>ثبات ولياقة عامة</span>
         </button>
       </div>
@@ -99,7 +96,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js?v=1"></script>
 <script src="poses/pose-flex.js"></script>
-<script src="hero-char.js?v=14"></script>
 <script>
 (function(){
   "use strict";
@@ -115,7 +111,7 @@
       b.setAttribute("aria-pressed","true");goal=b.dataset.goal;
     });
   });
-  $("charTap").addEventListener("click",function(){
+  var _ct2=$("charTap");if(_ct2)_ct2.addEventListener("click",function(){
     var char=$("heroChar"),bubble=$("charBubble");
     if(char){char.classList.remove("is-flex");void char.offsetWidth;
       char.classList.add("is-flex");
