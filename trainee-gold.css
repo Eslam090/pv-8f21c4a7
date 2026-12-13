@@ -2007,3 +2007,17 @@ body.tg-dark #workoutCard .tg-wo-details,body.tg-dark #workoutCard .tg-wo-btns{p
  body.tg-dark #workoutCard .tg-wo-details,body.tg-dark #workoutCard .tg-wo-btns{padding-inline-end:160px!important}
 }
 @media(max-width:380px){body.tg-dark .tg-char.is-female{width:104px}body.tg-dark .tg-char-wo.is-female{width:110px}}
+
+
+/* ===== v45: bold female character (owner 2026-12-13) ===== */
+body.tg-dark .tg-char.is-female{width:150px}
+body.tg-dark .tg-char-wo.is-female{width:158px;bottom:14px}
+body.tg-dark #workoutCard .tg-wo-details,body.tg-dark #workoutCard .tg-wo-btns{padding-inline-end:162px!important}
+body.tg-dark #workoutCard{overflow:visible}
+@media(min-width:561px){
+ body.tg-dark .tg-char.is-female{width:205px}
+ body.tg-dark .tg-char-wo.is-female{width:215px;bottom:10px}
+ body.tg-dark #workoutCard .tg-wo-details,body.tg-dark #workoutCard .tg-wo-btns{padding-inline-end:222px!important}
+}
+@media(max-width:380px){body.tg-dark .tg-char.is-female{width:136px}body.tg-dark .tg-char-wo.is-female{width:142px}body.tg-dark #workoutCard .tg-wo-details,body.tg-dark #workoutCard .tg-wo-btns{padding-inline-end:148px!important}}
+html,body{overflow-x:hidden}
