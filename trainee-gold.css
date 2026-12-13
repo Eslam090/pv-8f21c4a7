@@ -2041,3 +2041,9 @@ body.tg-dark .tg-char.in-header{width:150px;bottom:-58px}
 body.tg-dark .tg-header.has-hero-char{padding-bottom:74px}
 @media(min-width:561px){body.tg-dark .tg-char.in-header{width:196px;bottom:-96px}body.tg-dark .tg-header.has-hero-char{padding-bottom:104px}}
 @media(max-width:380px){body.tg-dark .tg-char.in-header{width:130px;bottom:-48px}body.tg-dark .tg-header.has-hero-char{padding-bottom:66px}}
+
+
+/* ===== v48: female avatar + female day poses (owner 2026-12-13) ===== */
+body.tg-dark .is-female-avatar{border-radius:50%!important;object-fit:cover!important;object-position:center top!important}
+body.tg-dark .tg-day .tg-muscle-ico.is-female-pose{object-fit:contain!important;object-position:center center!important;background:transparent!important}
+body.tg-dark .tg-day .tg-muscle-ico.is-female-pose{max-height:100%;max-width:100%}
