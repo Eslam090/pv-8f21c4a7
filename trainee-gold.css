@@ -1952,3 +1952,6 @@ body.tg-dark .tg-wo-chip{display:flex;align-items:center;justify-content:center;
   white-space:normal;overflow:visible;text-overflow:clip;word-break:normal}
 body.tg-dark .tg-ex-title{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.5}
 @media(max-width:380px){body.tg-dark .tg-wo-chip{font-size:11.5px;min-height:36px}}
+
+/* v29: exercise names in English, coordinated chips */
+body.tg-dark .tg-wo-chip,body.tg-dark .tg-ex-title{direction:ltr;unicode-bidi:isolate}
