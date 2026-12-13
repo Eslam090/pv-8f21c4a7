@@ -36,13 +36,17 @@ window.SB={url:"https://lgutkwkezliikzqmibih.supabase.co",key:"sb_publishable_pU
     var fem=(g==='female');
     var m=document.querySelector('link[rel="manifest"]');
     if(m&&/manifest-trainee/.test(m.getAttribute('href')||''))
-      m.setAttribute('href',fem?'manifest-trainee-female.json':'manifest-trainee.json');
-    var a=document.querySelector('link[rel="apple-touch-icon"]');
-    if(a&&/icon-(trainee|female)-180/.test(a.getAttribute('href')||''))
-      a.setAttribute('href',fem?'icon-female-180.svg?v=fem2':'icon-trainee-180.svg?v=brand1');
-    var i=document.querySelector('link[rel="icon"][sizes="192x192"]');
-    if(i&&/icon-(trainee|female)-192/.test(i.getAttribute('href')||''))
-      i.setAttribute('href',fem?'icon-female-192.svg?v=fem2':'icon-trainee-192.svg?v=brand1');
+      m.setAttribute('href',fem?'manifest-trainee-female.json?v=face3':'manifest-trainee.json?v=face3');
+    function swap(sel,femHref,maleHref){
+      var el=document.querySelector(sel); if(!el)return;
+      if(/icon-(face|trainee|female)/.test(el.getAttribute('href')||''))
+        el.setAttribute('href',fem?femHref:maleHref);
+    }
+    swap('link[rel="apple-touch-icon"]','icon-face-180.png?v=face3','icon-face-male-180.svg?v=face3');
+    swap('link[rel="icon"][sizes="192x192"]','icon-face-192.png?v=face3','icon-face-male-192.svg?v=face3');
+    swap('link[rel="icon"][sizes="32x32"]','icon-face-32.png?v=face3','icon-face-male-32.svg?v=face3');
+    var sc=document.querySelector('link[rel="shortcut icon"]');
+    if(sc)sc.setAttribute('href',fem?'icon-face-32.png?v=face3':'icon-face-male-32.svg?v=face3');
   }
   var sess=null;
   for(var k=0;k<localStorage.length;k++){var key=localStorage.key(k);
