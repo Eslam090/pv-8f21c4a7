@@ -34,22 +34,6 @@
 
   <main id="appMain" hidden>
 
-    <section class="tg-card tg-acc tg-acc-rose tg-body-hero" id="heroCard" aria-label="خريطة الجسم">
-      <div class="tg-card-head">
-        <span class="tg-head-ico"><img src="assets/icons-char/char-measure.svg" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
-        <h2>خريطة جسمك</h2>
-        <span class="tg-pill" id="mDate" style="margin-inline-start:auto">—</span>
-      </div>
-      <img class="tg-body-map" id="bodyMapImg" src="assets/body/body-map.svg" alt="عضلات الجسم من الأمام والخلف" width="640" height="640" loading="lazy" decoding="async">
-      <div class="tg-body-map-tags" role="group" aria-label="اتجاه صورة الجسم">
-        <button type="button" class="tg-map-toggle on" id="mapFront">من الأمام</button>
-        <button type="button" class="tg-map-toggle" id="mapBack">من الخلف</button>
-      </div>
-      <p class="tg-note tg-map-note" id="mapNote">صور جسمك ستظهر هنا بعد رفعها من متابعة الأسبوع.</p>
-      <div class="tg-char tg-char-body" id="heroChar" data-char="measure" aria-hidden="true"></div>
-      <button type="button" class="tg-char-tap tg-char-tap-body" id="charTap" aria-label="رسالة تحفيزية من الشخصية"></button>
-      <div class="tg-bubble" id="charBubble" aria-live="polite"></div>
-    </section>
 
     <section class="tg-card tg-acc tg-acc-blue" aria-label="تركيب الجسم" style="margin-top:26px">
       <div class="tg-card-head">
@@ -168,7 +152,7 @@
     if(bubble&&text){bubble.textContent=text;bubble.classList.add("show");
       clearTimeout(bubbleT);bubbleT=setTimeout(function(){bubble.classList.remove("show")},3400)}
   }
-  $("charTap").addEventListener("click",function(){charReact(LINES[lineIdx++%LINES.length])});
+  var _ct=$("charTap");if(_ct)_ct.addEventListener("click",function(){charReact(LINES[lineIdx++%LINES.length])});
 
   $("lbx").addEventListener("click",function(){$("lb").classList.remove("on")});
   $("lb").addEventListener("click",function(e){if(e.target===this)this.classList.remove("on")});
@@ -288,25 +272,6 @@
         .filter(function(x){return x.u&&x.l}).slice(0,3);
       set("phDate","قياس "+dfw(lastPhoto.week_date));
       if(keep.length){
-        /* client's own photos in the body-map area, front/back toggle */
-        var front=keep.filter(function(x){return x.l==="أمامي"})[0],
-            back=keep.filter(function(x){return x.l==="خلفي"})[0],
-            mapImg=$("bodyMapImg");
-        function showMap(x,btn){
-          if(!x)return;
-          mapImg.src=x.u;mapImg.alt="صورة جسمك "+x.l;
-          mapImg.classList.add("is-client");
-          $("mapFront").classList.toggle("on",btn==="front");
-          $("mapBack").classList.toggle("on",btn==="back");
-        }
-        if(front||back){
-          showMap(front||back,front?"front":"back");
-          set("mapNote","صور جسمك من قياس "+dfw(lastPhoto.week_date)+".");
-          $("mapFront").disabled=!front;
-          $("mapBack").disabled=!back;
-          $("mapFront").addEventListener("click",function(){showMap(front,"front")});
-          $("mapBack").addEventListener("click",function(){showMap(back,"back")});
-        }
         html("photos",keep.map(function(x){
           return '<button type="button" class="tg-photo-btn" data-src="'
             +esc(x.u)+'"><img src="'+esc(x.u)+'" alt="صورة تقدم '+esc(x.l)
