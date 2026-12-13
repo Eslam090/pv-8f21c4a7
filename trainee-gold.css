@@ -1932,8 +1932,8 @@ body.tg-dark .tg-goal{padding:10px 8px}
    Kept only: brand logo face (header/nav), login character, muscle anatomy,
    meal photos, client progress photos. No reserved space for figures. */
 body.tg-dark .tg-coach-avatar,body.tg-dark .tg-life-char,body.tg-dark .tg-empty-img,
-body.tg-dark [data-char],body.tg-dark img[src*="assets/icons-char/"],
-body.tg-dark img[src*="assets/char-scenes/"],body.tg-dark img[src*="poses/"]{display:none!important}
+body.tg-dark img[src*="assets/icons-char/"],
+body.tg-dark img[src*="assets/char-scenes/"]{display:none!important}
 body.tg-dark .tg-coach{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:none}
 body.tg-dark .tg-coach-text{grid-column:1;grid-row:1}
 body.tg-dark .tg-coach-btn{grid-column:2;grid-row:1;align-self:center}
