@@ -1,6 +1,10 @@
 (function(){
   var F='assets/female/';
   function female(){ return (window.TRAINEE_GENDER||'male')==='female'; }
+  function srcFor(n){
+    if(n>=3&&n<=5) return F+'dance'+n+'.png';
+    return F+'day'+(n>6?6:n)+'.png';
+  }
   function dayNo(){
     var q=new URLSearchParams(location.search).get('day');
     var n=parseInt((q||'').replace(/\D/g,''),10);
@@ -24,8 +28,7 @@
       if(!n) return;
       var im=tile.querySelector('.tg-muscle-ico');
       if(!im) return;
-      var idx=n>6?6:n;
-      var want=F+'day'+idx+'.png';
+      var want=srcFor(n);
       if(im.getAttribute('data-fem')===want) return;
       im.setAttribute('data-fem',want);
       im.src=want;
@@ -34,7 +37,7 @@
     document.querySelectorAll('.tg-ex-fig').forEach(function(fg){
       var im=fg.querySelector('img');
       if(!im) return;
-      var want=F+'day'+dn+'.png';
+      var want=srcFor(dn);
       if(im.getAttribute('data-fem')===want) return;
       im.setAttribute('data-fem',want);
       im.src=want;
@@ -46,5 +49,5 @@
   var tries=0;
   setInterval(function(){ apply(); if(++tries>80) return; },300);
   if(document.readyState!=='loading') apply(); else document.addEventListener('DOMContentLoaded',apply);
-  window.FEMALE_UI={apply:apply};
+  window.FEMALE_UI={apply:apply,srcFor:srcFor};
 })();
