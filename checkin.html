@@ -270,13 +270,13 @@
     OWN=!!ME&&CID===ME;
 
     var R=await Promise.all([
-      q(db.from("profiles").select("id,full_name").eq("id",CID).maybeSingle()),
+      q(db.from("profiles").select("id,full_name,gender").eq("id",CID).maybeSingle()),
       q(db.from("checkins").select("*").eq("user_id",CID)
         .order("week_date",{ascending:false}).limit(12))
     ]);
     var prof=(R[0]&&R[0].data)||{};
     var rows=(R[1]&&R[1].data)||[];
-    set("pname",prof.full_name?("إزيك يا "+String(prof.full_name).trim().split(/\s+/)[0]):"متابعة الأسبوع");
+    window.TRAINEE_GENDER=(window.TRAINEE_GENDER||(function(){try{if(typeof prof!=="undefined"&&prof&&prof.gender)return prof.gender;if(typeof P!=="undefined"&&P&&P.gender)return P.gender}catch(e){}return "male"})());set("pname",prof.full_name?("إزيك يا "+String(prof.full_name).trim().split(/\s+/)[0]):"متابعة الأسبوع");
     $("appMain").hidden=false;
 
     EXISTING=rows.filter(function(r){

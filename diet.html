@@ -403,7 +403,7 @@
     if(!sess){location.replace('login.html');return}
     if(!CID)CID=sess.user.id;
     var R=await Promise.all([
-      q(db.from("profiles").select("id,full_name").eq("id",CID).maybeSingle()),
+      q(db.from("profiles").select("id,full_name,gender").eq("id",CID).maybeSingle()),
       q(db.from("diet_plans").select("*").eq("client_id",CID)
         .order("created_at",{ascending:false}).limit(1)),
       q(db.from("diet_logs").select("meal_id,done,items_done")
@@ -425,7 +425,7 @@
       var mm=await q(db.from("diet_meals").select("*").eq("plan_id",PLAN.id).order("position"));
       MEALS=(mm&&mm.data)||[];
     }
-    set("pname",(prof&&prof.full_name)?("إزيك يا "+String(prof.full_name).trim().split(/\s+/)[0]):"التغذية");
+    window.TRAINEE_GENDER=(window.TRAINEE_GENDER||(function(){try{if(typeof prof!=="undefined"&&prof&&prof.gender)return prof.gender;if(typeof P!=="undefined"&&P&&P.gender)return P.gender}catch(e){}return "male"})());set("pname",(prof&&prof.full_name)?("إزيك يا "+String(prof.full_name).trim().split(/\s+/)[0]):"التغذية");
     set("planMeta",PLAN&&PLAN.diet_type?("خطة التغذية · "+PLAN.diet_type):"خطة التغذية");
     set("planNotes",PLAN&&PLAN.notes?PLAN.notes:"لا توجد ملاحظات مسجلة على الخطة.");
     $("appMain").hidden=false;

@@ -143,7 +143,7 @@
     ]);
     var P=(R[0]&&R[0].data)||{},TG=(R[1]&&R[1].data)||[],WL=(R[2]&&R[2].data)||[];
     var name=String(P.full_name||P.name||P.display_name||"").trim();
-    if(name){var _fn=String(name).trim().split(/\s+/)[0];set("pname","إزيك يا "+_fn);}
+    if(name){var _fn=String(name).trim().split(/\s+/)[0];window.TRAINEE_GENDER=(window.TRAINEE_GENDER||(function(){try{if(typeof prof!=="undefined"&&prof&&prof.gender)return prof.gender;if(typeof P!=="undefined"&&P&&P.gender)return P.gender}catch(e){}return "male"})());set("pname","إزيك يا "+_fn);}
     var curGoal=String(P.goal||P.target_goal||"").trim();
     if(curGoal)document.querySelectorAll(".tg-goal").forEach(function(b){
       if(b.dataset.goal===curGoal){b.setAttribute("aria-pressed","true");goal=curGoal}});

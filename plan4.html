@@ -139,7 +139,7 @@
     var SL=(R[2]&&R[2].data)||[];
 
     var name=String(P.full_name||P.name||P.display_name||"").trim();
-    if(name){var _fn=String(name).trim().split(/\s+/)[0];set("pname","إزيك يا "+_fn);}
+    if(name){var _fn=String(name).trim().split(/\s+/)[0];window.TRAINEE_GENDER=(window.TRAINEE_GENDER||(function(){try{if(typeof prof!=="undefined"&&prof&&prof.gender)return prof.gender;if(typeof P!=="undefined"&&P&&P.gender)return P.gender}catch(e){}return "male"})());set("pname","إزيك يا "+_fn);}
 
     /* Exercises of the latest plan only, scoped to this trainee.
        (day4.html reads the same plan_id; older plans never mix in.) */

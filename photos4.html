@@ -140,12 +140,12 @@
     if(!sess){location.replace('login.html');return}
     if(!CID)CID=sess.user.id;
     var R=await Promise.all([
-      q(db.from("profiles").select("full_name").eq("id",CID).maybeSingle()),
+      q(db.from("profiles").select("full_name,gender").eq("id",CID).maybeSingle()),
       q(db.from("checkins").select("*").eq("user_id",CID)
         .order("week_date",{ascending:false}).limit(60))
     ]);
     var prof=(R[0]&&R[0].data)||{}, CK=(R[1]&&R[1].data)||[];
-    if(prof.full_name)set("pname",prof.full_name?("إزيك يا "+String(prof.full_name).trim().split(/\s+/)[0]):"صورك");
+    if(prof.full_name)window.TRAINEE_GENDER=(window.TRAINEE_GENDER||(function(){try{if(typeof prof!=="undefined"&&prof&&prof.gender)return prof.gender;if(typeof P!=="undefined"&&P&&P.gender)return P.gender}catch(e){}return "male"})());set("pname",prof.full_name?("إزيك يا "+String(prof.full_name).trim().split(/\s+/)[0]):"صورك");
     $("appMain").hidden=false;
 
     /* photo sets: every checkin that has photos, newest first.
