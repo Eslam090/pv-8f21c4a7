@@ -2021,3 +2021,16 @@ body.tg-dark #workoutCard{overflow:visible}
 }
 @media(max-width:380px){body.tg-dark .tg-char.is-female{width:136px}body.tg-dark .tg-char-wo.is-female{width:142px}body.tg-dark #workoutCard .tg-wo-details,body.tg-dark #workoutCard .tg-wo-btns{padding-inline-end:148px!important}}
 html,body{overflow-x:hidden}
+
+
+/* ===== v46: character in the page header, bold (owner 2026-12-13) ===== */
+body.tg-dark .tg-header{position:relative;overflow:visible}
+body.tg-dark .tg-header.has-hero-char{padding-bottom:96px}
+body.tg-dark .tg-char.in-header{position:absolute;left:8px;bottom:-6px;width:150px;z-index:5}
+body.tg-dark .tg-char.in-header img{width:100%;height:auto}
+body.tg-dark .tg-header-text{position:relative;z-index:6}
+@media(min-width:561px){
+ body.tg-dark .tg-header.has-hero-char{padding-bottom:130px}
+ body.tg-dark .tg-char.in-header{width:200px;left:16px;bottom:-10px}
+}
+@media(max-width:380px){body.tg-dark .tg-char.in-header{width:132px}body.tg-dark .tg-header.has-hero-char{padding-bottom:86px}}

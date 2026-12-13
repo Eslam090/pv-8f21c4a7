@@ -1,4 +1,4 @@
-/* hero-char.js v16 - shared interactive character component (gender aware)
+/* hero-char.js v17 - shared interactive character component (gender aware)
    Pose files define window.POSE_<NAME> (data URI) + window.POSE_<NAME>_WH ("WxH").
    Female trainee poses load lazily from poses/pose-f-<name>.js when
    window.TRAINEE_GENDER === 'female' (falls back to the male pose if missing).
@@ -58,7 +58,17 @@
    +'[data-char].bump img{transform:scale(1.035) rotate(-1.2deg)}'
    +'[data-char].ok img{filter:drop-shadow(0 0 14px rgba(201,162,39,.5)) drop-shadow(0 12px 18px rgba(32,40,70,.18))}';
   document.head.appendChild(st);
+  function toHeader(){
+    var hdr=document.querySelector('.tg-header');
+    if(!hdr) return;
+    hdr.classList.add('has-hero-char');
+    [].slice.call(document.querySelectorAll('[data-char]')).forEach(function(el){
+      if(el.parentElement!==hdr){ hdr.appendChild(el); }
+      el.classList.add('in-header');
+    });
+  }
   function mount(){
+    toHeader();
     var els=[].slice.call(document.querySelectorAll('[data-char]'));
     refresh();
     els.forEach(function(el){
