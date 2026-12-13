@@ -1805,3 +1805,22 @@ body.tg-dark .tg-menu-row,body.tg-dark .tg-item-row{min-height:48px}
   body.tg-dark .tg-wo-chip{font-size:10.5px;padding:3px 8px}
   body.tg-dark .tg-topstat{min-height:74px}
 }
+
+/* ===== desktop side navigation + mobile safe bottom v23 (owner 2026-12-13) ===== */
+/* mobile/tablet: bottom nav stays, last card/buttons always clear of it */
+body.tg-dark .tg-wrap{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}
+body.tg-dark .tg-nav{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+/* desktop >900px: no bottom bar at all — same nav becomes a left side rail,
+   content shifted clear of it so nothing (start workout / diet buttons) is covered */
+@media(min-width:901px){
+  body.tg-dark .tg-wrap{padding-bottom:36px;padding-left:118px}
+  body.tg-dark .tg-nav{
+    left:16px;right:auto;top:50%;bottom:auto;transform:translateY(-50%);
+    width:86px;max-width:86px;margin:0;padding:8px 6px;
+    flex-direction:column;gap:4px;border-radius:22px;
+  }
+  body.tg-dark .tg-nav a{flex:0 0 auto;width:100%;min-height:58px;padding:7px 2px 6px;border-radius:15px}
+  body.tg-dark .tg-nav a span{font-size:11px}
+  body.tg-dark .tg-save{bottom:18px}
+  body.tg-dark .tg-toast{bottom:28px}
+}
