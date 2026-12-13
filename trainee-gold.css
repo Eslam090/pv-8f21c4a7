@@ -2069,3 +2069,8 @@ body.tg-dark .tg-muscle-ico.is-female-pose{display:block!important;object-fit:co
 
 /* ===== v51: female pose inside the exercise figure square ===== */
 body.tg-dark .tg-ex-fig img.is-female-pose{object-fit:contain!important;object-position:center bottom!important;background:transparent!important}
+
+
+/* ===== v52: female poses fully inside their squares (contain, no crop) ===== */
+body.tg-dark .tg-ex-fig img.is-female-pose{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important;background:transparent!important}
+body.tg-dark .tg-day .tg-muscle-ico.is-female-pose{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important}
