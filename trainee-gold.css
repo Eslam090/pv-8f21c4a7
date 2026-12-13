@@ -1955,3 +1955,10 @@ body.tg-dark .tg-ex-title{white-space:normal;overflow:visible;text-overflow:clip
 
 /* v29: exercise names in English, coordinated chips */
 body.tg-dark .tg-wo-chip,body.tg-dark .tg-ex-title{direction:ltr;unicode-bidi:isolate}
+
+/* v29b: exercise chips are buttons opening the exercise */
+body.tg-dark a.tg-wo-chip{text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+body.tg-dark a.tg-wo-chip:active{transform:scale(.98)}
+body.tg-dark .tg-ex{scroll-margin-top:84px}
+body.tg-dark .tg-ex.is-target{outline:2px solid #FFC93C;outline-offset:2px;
+  box-shadow:0 0 0 4px rgba(255,201,60,.18),0 18px 40px rgba(0,0,0,.45)}

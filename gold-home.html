@@ -388,10 +388,10 @@
       $("woPill").className="tg-pill"+(doneCount===0?"":(doneCount>=g.ex.length?" is-done":" is-doing"));
       var det=$("woDetails");
       if(det){
-        var names=g.ex.map(function(x){return String(x.name||"").trim()}).filter(Boolean);
-        var chips=names.slice(0,5).map(function(n){
-          return '<span class="tg-wo-chip">'+esc(window.EX_SIMPLE?EX_SIMPLE(n):n)+"</span>"}).join("");
-        if(names.length>5)chips+='<span class="tg-wo-chip is-more">+'+(names.length-5)+" تمارين</span>";
+        var names=g.ex.filter(function(x){return String(x.name||"").trim()});
+        var chips=names.slice(0,5).map(function(x){
+          return '<a class="tg-wo-chip" href="day4.html?day='+(idx+1)+'&client='+encodeURIComponent(CID)+'#ex-'+encodeURIComponent(x.id)+'">'+esc(window.EX_SIMPLE?EX_SIMPLE(x.name):x.name)+"</a>"}).join("");
+        if(names.length>5)chips+='<a class="tg-wo-chip is-more" href="day4.html?day='+(idx+1)+'&client='+encodeURIComponent(CID)+'">+'+(names.length-5)+" تمارين</a>";
         det.innerHTML='<div class="tg-wo-stats"><span><b>'+g.ex.length+'</b> تمرين</span>'
           +'<span><b>'+sets+'</b> مجموعة</span>'
           +'<span><b>'+doneCount+"/"+g.ex.length+'</b> منجز اليوم</span></div>'

@@ -345,6 +345,11 @@
        +'<p>لا توجد تمارين مسجلة في هذا اليوم بعد.</p>'
        +'<a class="tg-btn" href="plan4.html">عرض أيام البرنامج</a></section>';
     ekFill();
+    (function(){var h=decodeURIComponent((location.hash||"").replace(/^#ex-/,""));
+      if(h){var el=document.getElementById("ex-"+h);
+        if(el){el.classList.add("is-target");
+          setTimeout(function(){el.scrollIntoView({behavior:"smooth",block:"start"})},350);
+          setTimeout(function(){el.classList.remove("is-target")},3500)}}})();
     $("finishBanner").hidden=!(t.tot&&t.done>=t.tot);
     var cn=$("coachNote");
     if(isCoach){cn.hidden=false;
