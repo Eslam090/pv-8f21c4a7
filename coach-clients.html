@@ -155,7 +155,7 @@ html.locked #lgate{display:grid}
   $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;
    F=b.dataset.f;document.querySelectorAll('#chips button').forEach(x=>x.classList.toggle('on',x===b));render()});
   const today=iso(new Date()),f8=iso(new Date(Date.now()-56*DAY));
-  const pq=await sb.from('profiles').select('id,full_name,created_at').eq('role','trainee'));if(pq.error){$('list').innerHTML='<div class="emp">تعذر تحميل بيانات المتدربين، حدّث الصفحة.</div>';return}const profs=pq.data||[];
+  const pq=await sb.from('profiles').select('id,full_name,created_at').eq('role','trainee');if(pq.error){$('list').innerHTML='<div class="emp">تعذر تحميل بيانات المتدربين، حدّث الصفحة.</div>';return}const profs=pq.data||[];
   if(!profs.length){$('list').innerHTML='<div class="emp">مفيش متدربين مسجلين لحد دلوقتي. اضغط «إضافة متدرب».</div>';counts();return}
   const ids=profs.map(p=>p.id);
   const [ck,dp,wp,ph,dl,sl,dw]=await Promise.all([
