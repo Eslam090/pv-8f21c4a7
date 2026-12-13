@@ -218,7 +218,7 @@ function render(){
  var txx=$('tx');
  if(txx&&!$('addPayBtn')){
   var bb=document.createElement('button');bb.id='addPayBtn';bb.type='button';bb.className='u-btn pri';
-  bb.textContent='+ سجّل دفعة';bb.style.cssText='width:100%;min-height:48px;font-weight:800;margin:0 0 10px';
+  bb.textContent='+ سجّل دفعة';bb.style.cssText='width:100%;min-height:48px;font-weight:800;margin:0 0 10px;background:#ff5a1f;color:#fff;border:0;border-radius:14px;font-size:15px';
   txx.parentNode.insertBefore(bb,txx);bb.onclick=paySheet;
  }
  render();
