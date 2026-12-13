@@ -2047,3 +2047,13 @@ body.tg-dark .tg-header.has-hero-char{padding-bottom:74px}
 body.tg-dark .is-female-avatar{border-radius:50%!important;object-fit:cover!important;object-position:center top!important}
 body.tg-dark .tg-day .tg-muscle-ico.is-female-pose{object-fit:contain!important;object-position:center center!important;background:transparent!important}
 body.tg-dark .tg-day .tg-muscle-ico.is-female-pose{max-height:100%;max-width:100%}
+
+
+/* ===== v49: header character inline, no empty gap (owner 2026-12-13) ===== */
+body.tg-dark .tg-header{position:relative;display:flex;align-items:flex-start;gap:10px;padding-bottom:0!important}
+body.tg-dark .tg-header.has-hero-char{padding-bottom:0!important}
+body.tg-dark .tg-char.in-header{position:static!important;order:9;align-self:flex-end;width:124px;margin-inline-start:2px;margin-bottom:-8px;flex:0 0 auto}
+body.tg-dark .tg-header-text{flex:1 1 auto;min-width:0}
+body.tg-dark .tg-bell{align-self:flex-start}
+@media(min-width:561px){body.tg-dark .tg-char.in-header{width:160px;margin-bottom:-10px}}
+@media(max-width:380px){body.tg-dark .tg-char.in-header{width:112px}}
