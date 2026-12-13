@@ -2057,3 +2057,11 @@ body.tg-dark .tg-header-text{flex:1 1 auto;min-width:0}
 body.tg-dark .tg-bell{align-self:flex-start}
 @media(min-width:561px){body.tg-dark .tg-char.in-header{width:160px;margin-bottom:-10px}}
 @media(max-width:380px){body.tg-dark .tg-char.in-header{width:112px}}
+
+
+/* ===== v50: no anatomy art in day cards, character stays inside the header ===== */
+body.tg-dark .tg-char.in-header{margin-bottom:0!important;align-self:flex-end}
+body.tg-dark .tg-header{overflow:visible}
+body.tg-dark .tg-day-hero-img,body.tg-dark img[src*="assets/day/muscle-hero"],body.tg-dark img[src*="muscle-hero"]{display:none!important}
+body.tg-dark .tg-muscle-ico{display:none!important}
+body.tg-dark .tg-muscle-ico.is-female-pose{display:block!important;object-fit:contain!important;object-position:center center!important}
