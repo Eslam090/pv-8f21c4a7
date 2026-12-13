@@ -425,8 +425,9 @@ html,body{background:#F5F6FA!important;color:#202846!important}
   }
   return '<div class="d4-ex open'+(ok?' ok':'')+'" data-id="'+x.id+'">'+
    '<div class="d4-hd">'+
-   '<div class="d4-tx"><b>'+esc(x.name)+'</b><span>'+AR(n)+' مجموعات · '+esc(x.section_label||'')+'</span><em>آخر أداء: '+prevTxt(x.id)+'</em></div>'+
    '<div class="d4-fig" data-ek="'+esc(fsl)+'"><img alt="" loading="lazy"><b>بداية</b></div>'+
+   
+   '<div class="d4-tx"><b>'+esc(x.name)+'</b><span>'+AR(n)+' مجموعات · '+esc(x.section_label||'')+'</span><em>آخر أداء: '+prevTxt(x.id)+'</em></div>'+
    '<div class="d4-cnt"><b>'+AR(dc)+'/'+AR(n)+'</b></div></div>'+
    '<div class="d4-body"><div class="d4-hdr"><span>المجموعة</span><span>آخر أداء</span><span>كجم</span><span>عدة</span><span></span></div>'+rows.join('')+'</div></div>';
  }
