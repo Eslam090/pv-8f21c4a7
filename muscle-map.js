@@ -22,6 +22,16 @@
     return null;
   };
   window.MUSCLE_ICON=function(name,label){
+    var t=String(name||"")+" "+String(label||"");
+    /* day combos: anatomy character, yellow mask, target muscles red,
+       front/back view chosen anatomically */
+    if(/صدر|chest/i.test(t)&&/تراي|tricep/i.test(t))return "assets/anat/chest-triceps.svg";
+    if(/ظهر|back/i.test(t)&&/باي|bicep/i.test(t))return "assets/anat/back-biceps.svg";
+    if(/أكتاف|اكتاف|كتف|shoulder/i.test(t)&&/بطن|abs|كور|core/i.test(t))return "assets/anat/shoulders-abs.svg";
+    if(/أرجل|ارجل|رجل|legs/i.test(t))return "assets/anat/legs.svg";
+    if(/صدر|chest/i.test(t))return "assets/anat/chest-triceps.svg";
+    if(/ظهر|back/i.test(t))return "assets/anat/back-biceps.svg";
+    if(/أكتاف|اكتاف|كتف|shoulder|بطن|abs/i.test(t))return "assets/anat/shoulders-abs.svg";
     var m=window.MUSCLE_OF(name,label);
     return "assets/icons-muscle/"+(m||"chest")+".svg";
   };
