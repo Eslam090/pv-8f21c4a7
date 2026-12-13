@@ -69,8 +69,9 @@ transition:opacity .25s,transform .25s;box-shadow:0 12px 24px -8px rgba(0,0,0,.6
 const $=id=>document.getElementById(id);
 const sb=supabase.createClient(SB.url,SB.key);
 const msg=(t,ok)=>{$('am').textContent=t||'';$('am').style.color=ok?'#3DDC97':'#FF9B8A'};
+const normId=v=>{v=String(v||'').trim();return v.indexOf('@')<0?(v.toLowerCase()+'@trainees.dr-eslam.de5.net'):v};
 $('fg').onclick=async()=>{
-  const em=$('em').value.trim();
+  const em=normId($('em').value);
   if(!em)return msg('اكتب إيميلك في خانة الإيميل الأول، وبعد كده اضغط نسيت كلمة المرور.');
   $('fg').disabled=true;
   const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+'/pwchange.html'});
@@ -94,6 +95,7 @@ async function land(session){
 }
 (async()=>{try{const {data}=await withTimeout(sb.auth.getSession(),4000);if(data&&data.session){await land(data.session)}}catch(e){}})();
 async function directLogin(em,pw){
+  em=normId(em);
   const r=await fetch(SB.url+'/auth/v1/token?grant_type=password',{method:'POST',
     headers:{'apikey':SB.key,'Content-Type':'application/json'},
     body:JSON.stringify({email:em,password:pw})});
@@ -105,7 +107,7 @@ async function directLogin(em,pw){
 }
 $('f').addEventListener('submit',async e=>{
   e.preventDefault();msg('');
-  const em=$('em').value.trim(),pw=$('pw').value;
+  const em=normId($('em').value),pw=$('pw').value;
   if(!em||!pw)return msg('اكتب الإيميل وكلمة المرور');
   $('go').disabled=true;$('go').textContent='بيدخل...';
   try{
