@@ -1,0 +1,31 @@
+{
+ "name": "Dr Fit",
+ "short_name": "Dr Fit",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "/gold-home.html",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#0A0A12",
+ "theme_color": "#0A0A12",
+ "icons": [
+  {
+   "src": "/icon-female-512.svg?v=fem1",
+   "sizes": "512x512",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  },
+  {
+   "src": "/icon-female-192.svg?v=fem1",
+   "sizes": "192x192",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  },
+  {
+   "src": "/icon-female-maskable-512.svg?v=fem1",
+   "sizes": "512x512",
+   "type": "image/svg+xml",
+   "purpose": "maskable"
+  }
+ ]
+}
