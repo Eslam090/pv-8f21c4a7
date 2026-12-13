@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>اختيار الأسبوع — Dr Fit</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0A0A12">
+<link rel="stylesheet" href="trainee-gold.css?v=15">
+<link rel="manifest" href="manifest-trainee.json"><link rel="icon" type="image/png" sizes="192x192" href="icon-trainee-192.svg"><link rel="apple-touch-icon" sizes="180x180" href="icon-trainee-180.svg"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"></head>
+<body class="tg tg-dark">
+<div class="tg-wrap">
+  <header class="tg-header">
+    <div class="tg-header-text">
+      <p class="tg-date" id="todayTxt">—</p>
+      <h1 class="tg-name">اختيار الأسبوع</h1>
+      <div class="tg-meta"><span class="tg-chip">أسابيعك من نشاطك الحقيقي</span></div>
+    </div>
+    <a class="tg-bell" href="notifications.html" aria-label="الإشعارات">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+    </a>
+  </header>
+  <section class="tg-card tg-empty" id="emptyState" hidden>
+    <img class="tg-empty-img" src="assets/char-scenes/char-waiting.svg" alt="" width="278" height="720" loading="lazy" decoding="async">
+    <p id="emptyTxt">سجّل الدخول أولًا لعرض بياناتك.</p>
+    <a class="tg-btn" href="login.html">تسجيل الدخول</a>
+  </section>
+  <main id="appMain" hidden>
+    <section class="tg-card tg-acc tg-acc-orange tg-scene-hero" aria-label="رحلة الأسابيع">
+      <div class="tg-card-head">
+        <span class="tg-head-ico"><img src="assets/icons-char/char-clipboard.svg" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+        <h2>رحلة الأسابيع</h2>
+        <span class="tg-pill" id="heroPill" style="margin-inline-start:auto">—</span>
+      </div>
+      <img class="tg-scene-img" src="assets/char-scenes/char-week.svg" alt="الشخصية تشير إلى تقويم الأسبوع" width="720" height="309" loading="lazy" decoding="async">
+      <div class="tg-char tg-char-scene" id="heroChar" data-char="clipboard" aria-hidden="true"></div>
+      <button type="button" class="tg-char-tap tg-char-tap-scene" id="charTap" aria-label="رسالة تحفيزية من الشخصية"></button>
+      <div class="tg-bubble" id="charBubble" aria-live="polite"></div>
+    </section>
+    <section class="tg-card tg-acc tg-acc-purple" aria-label="قائمة الأسابيع">
+      <div class="tg-card-head">
+        <span class="tg-head-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 15h3M13 15h3"/></svg></span>
+        <h2>اختار أسبوعًا</h2>
+        <span class="tg-pill" style="margin-inline-start:auto">اضغط الأسبوع للتفاصيل</span>
+      </div>
+      <div class="tg-week-grid" id="weekGrid"><p class="tg-note">جاري التحميل…</p></div>
+      <p class="tg-note">نسبة الإنجاز متوسط: أيام التمرين من أيام خطتك، وأيام التغذية المعلّمة من 7، وتسجيل المتابعة الأسبوعية.</p>
+    </section>
+  </main>
+</div>
+<nav class="tg-nav" aria-label="التنقل الرئيسي">
+  <a href="gold-home.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></a>
+  <a href="plan4.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6M20 9v6M7 7v10M17 7v10M7 12h10"/></svg><span>التمارين</span></a>
+  <a href="diet.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16a8 8 0 0 1-16 0z"/></svg><span>التغذية</span></a>
+  <a href="progress4.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v15.5h16"/><path d="M7.5 15.5l3.5-4 3 2.5 4.5-5.5"/></svg><span>التقدم</span></a>
+  <a href="checkin.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span>متابعة</span></a>
+  <a href="body.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.8" r="2.1"/><path d="M12 8.2v5.3M7.8 10.5h8.4M12 13.5l-2.7 6.3M12 13.5l2.7 6.3"/></svg><span>الجسم</span></a>
+  <a href="more.html" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>المزيد</span></a>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js?v=1"></script>
+<script src="poses/pose-clipboard.js"></script>
+<script src="hero-char.js?v=14"></script>
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+  function set(id,v){var e=$(id);if(e)e.textContent=v}
+  function html(id,v){var e=$(id);if(e)e.innerHTML=v}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  try{set("todayTxt",new Intl.DateTimeFormat("ar-EG-u-nu-latn",
+    {weekday:"long",day:"numeric",month:"long"}).format(new Date()))}catch(e){}
+  var lineIdx=0,bubbleT=null,flexT=null;
+  function charReact(text){
+    var char=$("heroChar"),bubble=$("charBubble");
+    if(char){char.classList.remove("is-flex");void char.offsetWidth;
+      char.classList.add("is-flex");
+      clearTimeout(flexT);flexT=setTimeout(function(){char.classList.remove("is-flex")},760)}
+    if(bubble&&text){bubble.textContent=text;bubble.classList.add("show");
+      clearTimeout(bubbleT);bubbleT=setTimeout(function(){bubble.classList.remove("show")},3400)}
+  }
+  function bindChar(lines){var t=$("charTap");if(t)t.addEventListener("click",function(){charReact(lines[lineIdx++%lines.length])})}
+  function showEmpty(txt){$("emptyState").hidden=false;var m=$("appMain");if(m)m.hidden=true;if(txt)set("emptyTxt",txt)}
+  function q(p){return Promise.resolve(p).catch(function(e){return {data:null,error:e}})}
+  var ACCS=["tg-acc-orange","tg-acc-green","tg-acc-blue","tg-acc-purple","tg-acc-rose","tg-acc-teal"];
+  function fmtDate(d){try{return new Intl.DateTimeFormat("ar-EG-u-nu-latn",{day:"numeric",month:"long"}).format(d)}catch(e){return d.toISOString().slice(0,10)}}
+
+  bindChar(["اختار أسبوعك وشوف إنجازك فيه.","كل أسبوع بيقرّبك من هدفك، كمّل.","الأسبوع الحالي ذهبي، خلّيه الأقوى."]);
+  var CID=new URLSearchParams(location.search).get("client")||null;
+  function monday(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+    var day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);return x}
+  function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+  (async function init(){
+    if(!window.supabase||!window.SB){showEmpty("تعذر تحميل أسابيعك، حدّث الصفحة.");return}
+    var db=supabase.createClient(SB.url,SB.key);
+    /* security gate (main): session required even with ?client=; no unfiltered fallback */
+    var s=await q(db.auth.getSession());
+    var sess=s&&s.data&&s.data.session;
+    if(!sess){location.replace('login.html');return}
+    if(!CID)CID=sess.user.id;
+    $("appMain").hidden=false;
+    var R=await Promise.all([
+      q(db.from("set_logs").select("log_date,done").eq("client_id",CID).eq("done",true).order("log_date").limit(2000)),
+      q(db.from("diet_logs").select("log_date,items_done").eq("client_id",CID).order("log_date").limit(2000)),
+      q(db.from("checkins").select("week_date,weight").eq("user_id",CID).order("week_date").limit(200)),
+      q(db.from("plan_exercises").select("section,section_label,plan_id,created_at").eq("client_id",CID).order("created_at",{ascending:false}).limit(500))
+    ]);
+    var sets=(R[0].data)||[],diet=(R[1].data)||[],checks=(R[2].data)||[],plan=(R[3].data)||[];
+    var latestPlan=plan.length?plan[0].plan_id:null;
+    var sections={};
+    plan.forEach(function(x){if(x.plan_id!==latestPlan)return;
+      var lbl=String(x.section_label||"").trim();
+      if(x.section==="REST"||lbl==="يوم راحة")return;
+      sections[x.section||lbl]=1});
+    var targetDays=Math.max(1,Object.keys(sections).length||3);
+    var curMon=monday(new Date());
+    var earliest=curMon;
+    sets.concat(diet).forEach(function(x){if(!x.log_date)return;
+      var m=monday(new Date(x.log_date+"T00:00:00"));if(m<earliest)earliest=m});
+    checks.forEach(function(x){if(!x.week_date)return;
+      var m=monday(new Date(x.week_date+"T00:00:00"));if(m<earliest)earliest=m});
+    var weeks=[];
+    for(var d=new Date(curMon);d>=earliest&&weeks.length<12;d.setDate(d.getDate()-7)){
+      var start=new Date(d),end=new Date(d);end.setDate(end.getDate()+7);
+      var sIso=iso(start),eIso=iso(end);
+      var wDays={},dDays={},hasCheck=false,weight=null;
+      sets.forEach(function(x){if(x.log_date>=sIso&&x.log_date<eIso)wDays[x.log_date]=1});
+      diet.forEach(function(x){if(x.log_date>=sIso&&x.log_date<eIso&&x.items_done&&x.items_done.length)dDays[x.log_date]=1});
+      checks.forEach(function(x){if(x.week_date>=sIso&&x.week_date<eIso){hasCheck=true;if(x.weight)weight=x.weight}});
+      var nw=Object.keys(wDays).length,nd=Object.keys(dDays).length;
+      var pct=Math.round(100*(Math.min(1,nw/targetDays)+Math.min(1,nd/7)+(hasCheck?1:0))/3);
+      weeks.push({start:start,sIso:sIso,nw:nw,nd:nd,check:hasCheck,weight:weight,pct:pct,cur:sIso===iso(curMon)});
+    }
+    set("heroPill","أسابيع مسجلة: "+weeks.length);
+    if(!weeks.length||(weeks.length===1&&weeks[0].nw===0&&weeks[0].nd===0&&!weeks[0].check)){
+      html("weekGrid",'<div class="tg-side-flex" style="grid-column:1/-1"><img src="assets/char-scenes/char-waiting.svg" alt="" width="278" height="720" loading="lazy" decoding="async"><div class="grow"><p class="tg-note">لسه مفيش نشاط مسجل. أول تمرين أو وجبة تعلّمها هيبدأ أسبوعك الأول هنا.</p></div></div>');
+      return;
+    }
+    html("weekGrid",weeks.map(function(w,i){
+      var end=new Date(w.start);end.setDate(end.getDate()+6);
+      return '<button type="button" class="tg-week '+ACCS[i%ACCS.length]+(w.cur?" is-cur":"")+'" data-i="'+i+'" aria-expanded="false">'
+        +'<span class="tg-ring" style="--p:'+w.pct+'%"><i>'+w.pct+'%</i></span>'
+        +'<b>'+(w.cur?"الأسبوع الحالي":"أسبوع "+fmtDate(w.start))+'</b>'
+        +'<span>'+fmtDate(w.start)+" – "+fmtDate(end)+'</span>'
+        +'<span>تمرين '+w.nw+" من "+targetDays+" · تغذية "+w.nd+" من 7"+'</span></button>';
+    }).join(""));
+    document.querySelectorAll(".tg-week").forEach(function(b){
+      b.addEventListener("click",function(){
+        var open=b.getAttribute("aria-expanded")==="true";
+        document.querySelectorAll(".tg-week").forEach(function(x){x.setAttribute("aria-expanded","false")});
+        var old=document.querySelector(".tg-week-detail");if(old)old.remove();
+        if(open)return;
+        b.setAttribute("aria-expanded","true");
+        var w=weeks[+b.getAttribute("data-i")];
+        var end=new Date(w.start);end.setDate(end.getDate()+6);
+        var det=document.createElement("div");det.className="tg-week-detail";
+        det.innerHTML='<p class="tg-note" style="margin:0 0 10px">'
+          +"تمرين: "+w.nw+" من "+targetDays+" أيام · تغذية: "+w.nd+" من 7 أيام · متابعة أسبوعية: "+(w.check?"مسجلة":"غير مسجلة")
+          +(w.weight?" · وزن المتابعة: "+esc(w.weight)+" كجم":"")+'</p>'
+          +'<div class="tg-btn-row"><a class="tg-btn tg-btn-secondary" href="log4.html?week='+w.sIso+'">سجل تمارين الأسبوع</a>'
+          +'<a class="tg-btn tg-btn-primary" href="progress4.html">تقرير التقدم</a></div>';
+        b.after(det);
+        charReact(w.cur?"ده أسبوعك الحالي، خلّيه الأقوى.":"أسبوع "+fmtDate(w.start)+" إنجازه "+w.pct+"%.");
+      });
+    });
+  })().catch(function(){showEmpty("تعذر تحميل أسابيعك، حدّث الصفحة.")});
+})();
+</script>
+</body>
+</html>

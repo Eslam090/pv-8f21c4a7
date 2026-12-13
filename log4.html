@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سجل التمارين — Dr Fit</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0A0A12">
+<link rel="stylesheet" href="trainee-gold.css?v=15">
+<link rel="manifest" href="manifest-trainee.json"><link rel="icon" type="image/png" sizes="192x192" href="icon-trainee-192.svg"><link rel="apple-touch-icon" sizes="180x180" href="icon-trainee-180.svg"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"></head>
+<body class="tg tg-dark">
+<div class="tg-wrap">
+  <header class="tg-header">
+    <div class="tg-header-text">
+      <p class="tg-date" id="todayTxt">—</p>
+      <h1 class="tg-name">سجل التمارين</h1>
+      <div class="tg-meta"><span class="tg-chip">جلساتك وحجم تدريبك</span></div>
+    </div>
+    <a class="tg-bell" href="notifications.html" aria-label="الإشعارات">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+    </a>
+  </header>
+  <section class="tg-card tg-empty" id="emptyState" hidden>
+    <img class="tg-empty-img" src="assets/char-scenes/char-waiting.svg" alt="" width="278" height="720" loading="lazy" decoding="async">
+    <p id="emptyTxt">سجّل الدخول أولًا لعرض بياناتك.</p>
+    <a class="tg-btn" href="login.html">تسجيل الدخول</a>
+  </section>
+  <main id="appMain" hidden>
+    <section class="tg-card tg-acc tg-acc-purple tg-scene-hero" aria-label="تاريخ تدريبك">
+      <div class="tg-card-head">
+        <span class="tg-head-ico"><img src="assets/icons-char/char-dumbbell.svg" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+        <h2>تاريخ تدريبك</h2>
+        <span class="tg-pill" id="heroPill" style="margin-inline-start:auto">—</span>
+      </div>
+      <img class="tg-scene-img" src="assets/char-scenes/char-log.svg" alt="الشخصية بجانب لوحة سجل التدريب" width="720" height="309" loading="lazy" decoding="async">
+      <div class="tg-char tg-char-scene" id="heroChar" data-char="dumbbell" aria-hidden="true"></div>
+      <button type="button" class="tg-char-tap tg-char-tap-scene" id="charTap" aria-label="رسالة تحفيزية من الشخصية"></button>
+      <div class="tg-bubble" id="charBubble" aria-live="polite"></div>
+    </section>
+    <section class="tg-card tg-acc tg-acc-orange" aria-label="قائمة الجلسات">
+      <div class="tg-card-head">
+        <span class="tg-head-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6M20 9v6M7 7v10M17 7v10M7 12h10"/></svg></span>
+        <h2>الجلسات</h2>
+        <span class="tg-pill" style="margin-inline-start:auto">اضغط الجلسة للتفاصيل</span>
+      </div>
+      <div class="tg-chips" role="group" aria-label="تصفية الفترة">
+        <button type="button" class="tg-fchip on" data-f="all">الكل</button>
+        <button type="button" class="tg-fchip" data-f="week">آخر 7 أيام</button>
+        <button type="button" class="tg-fchip" data-f="month">آخر 30 يومًا</button>
+      </div>
+      <p class="tg-note" id="filterNote"></p>
+      <div class="tg-log-list" id="logList"><p class="tg-note">جاري التحميل…</p></div>
+    </section>
+  </main>
+</div>
+<nav class="tg-nav" aria-label="التنقل الرئيسي">
+  <a href="gold-home.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></a>
+  <a href="plan4.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6M20 9v6M7 7v10M17 7v10M7 12h10"/></svg><span>التمارين</span></a>
+  <a href="diet.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16a8 8 0 0 1-16 0z"/></svg><span>التغذية</span></a>
+  <a href="progress4.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v15.5h16"/><path d="M7.5 15.5l3.5-4 3 2.5 4.5-5.5"/></svg><span>التقدم</span></a>
+  <a href="checkin.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span>متابعة</span></a>
+  <a href="body.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.8" r="2.1"/><path d="M12 8.2v5.3M7.8 10.5h8.4M12 13.5l-2.7 6.3M12 13.5l2.7 6.3"/></svg><span>الجسم</span></a>
+  <a href="more.html" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>المزيد</span></a>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js?v=1"></script>
+<script src="muscle-map.js?v=1"></script>
+<script src="poses/pose-dumbbell.js"></script>
+<script src="hero-char.js?v=14"></script>
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+  function set(id,v){var e=$(id);if(e)e.textContent=v}
+  function html(id,v){var e=$(id);if(e)e.innerHTML=v}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  try{set("todayTxt",new Intl.DateTimeFormat("ar-EG-u-nu-latn",
+    {weekday:"long",day:"numeric",month:"long"}).format(new Date()))}catch(e){}
+  var lineIdx=0,bubbleT=null,flexT=null;
+  function charReact(text){
+    var char=$("heroChar"),bubble=$("charBubble");
+    if(char){char.classList.remove("is-flex");void char.offsetWidth;
+      char.classList.add("is-flex");
+      clearTimeout(flexT);flexT=setTimeout(function(){char.classList.remove("is-flex")},760)}
+    if(bubble&&text){bubble.textContent=text;bubble.classList.add("show");
+      clearTimeout(bubbleT);bubbleT=setTimeout(function(){bubble.classList.remove("show")},3400)}
+  }
+  function bindChar(lines){var t=$("charTap");if(t)t.addEventListener("click",function(){charReact(lines[lineIdx++%lines.length])})}
+  function showEmpty(txt){$("emptyState").hidden=false;var m=$("appMain");if(m)m.hidden=true;if(txt)set("emptyTxt",txt)}
+  function q(p){return Promise.resolve(p).catch(function(e){return {data:null,error:e}})}
+  var ACCS=["tg-acc-orange","tg-acc-green","tg-acc-blue","tg-acc-purple","tg-acc-rose","tg-acc-teal"];
+  function fmtDate(d){try{return new Intl.DateTimeFormat("ar-EG-u-nu-latn",{day:"numeric",month:"long"}).format(d)}catch(e){return d.toISOString().slice(0,10)}}
+
+  bindChar(["سجلّك بيقول إنك ملتزم، كمّل.","كل جلسة هنا خطوة لقدام.","برافو، راجع حجم تدريبك وافتخر."]);
+  var CID=new URLSearchParams(location.search).get("client")||null;
+  var WEEK=new URLSearchParams(location.search).get("week")||null;
+  var sessions=[],filter="all";
+  function render(){
+    var now=new Date(),from=null;
+    if(WEEK){from=new Date(WEEK+"T00:00:00")}
+    else if(filter==="week"){from=new Date(now);from.setDate(from.getDate()-7)}
+    else if(filter==="month"){from=new Date(now);from.setDate(from.getDate()-30)}
+    var to=WEEK?new Date(from.getTime()+7*864e5):null;
+    var list=sessions.filter(function(s){
+      var d=new Date(s.date+"T00:00:00");
+      if(from&&d<from)return false;
+      if(to&&d>=to)return false;
+      return true;
+    });
+    set("heroPill","جلسات: "+list.length);
+    if(!list.length){
+      html("logList",'<div class="tg-side-flex"><img src="assets/char-scenes/char-waiting.svg" alt="" width="278" height="720" loading="lazy" decoding="async"><div class="grow"><p class="tg-note">لا توجد جلسات مسجلة في الفترة دي. ابدأ تمرينك من صفحة التمارين.</p></div></div>');
+      return;
+    }
+    html("logList",list.map(function(s,i){
+      return '<div class="tg-log-wrap"><button type="button" class="tg-log '+ACCS[i%ACCS.length]+'" aria-expanded="false">'
+        +'<img class="tg-muscle-ico" src="'+window.MUSCLE_ICON(s.title,s.exs.map(function(e){return e.name}).join(" "))+'" alt="عضلة الجلسة" width="240" height="240" loading="lazy" decoding="async">'
+        +'<span><b>'+esc(s.title)+'</b><span>'+fmtDate(new Date(s.date+"T00:00:00"))
+        +" · "+s.exCount+" تمارين · "+s.sets+" مجموعات"+(s.dur?" · "+s.dur+" دقيقة":"")+'</span></span>'
+        +'<span class="vol"><b>'+Math.round(s.vol).toLocaleString("en-US")+'</b><span>كجم حجم</span></span></button>'
+        +'<div class="tg-log-ex">'+s.exs.map(function(e){
+          return '<div><span>'+esc(e.name)+'</span><em>'+e.sets+" مجموعات"
+            +(e.best?" · أفضل "+esc(e.best):"")+'</em></div>'}).join("")+'</div></div>';
+    }).join(""));
+    document.querySelectorAll(".tg-log").forEach(function(b){
+      b.addEventListener("click",function(){
+        var w=b.parentElement,open=w.classList.toggle("is-open");
+        b.setAttribute("aria-expanded",open?"true":"false");
+      });
+    });
+  }
+  (async function init(){
+    if(!window.supabase||!window.SB){showEmpty("تعذر تحميل سجل تمارينك، حدّث الصفحة.");return}
+    var db=supabase.createClient(SB.url,SB.key);
+    /* security gate (main): session required even with ?client=; no unfiltered fallback */
+    var s=await q(db.auth.getSession());
+    var sess=s&&s.data&&s.data.session;
+    if(!sess){location.replace('login.html');return}
+    if(!CID)CID=sess.user.id;
+    $("appMain").hidden=false;
+    var R=await Promise.all([
+      q(db.from("set_logs").select("exercise_id,log_date,set_no,weight,reps,done").eq("client_id",CID).eq("done",true).order("log_date",{ascending:false}).limit(3000)),
+      q(db.from("plan_exercises").select("id,name,section_label").eq("client_id",CID).limit(1000)),
+      q(db.from("workout_sessions").select("log_date,section,duration_min").eq("client_id",CID).order("log_date",{ascending:false}).limit(500))
+    ]);
+    var logs=(R[0].data)||[],plan=(R[1].data)||[],ws=(R[2].data)||[];
+    var exMap={};plan.forEach(function(x){exMap[x.id]={name:x.name||"تمرين",label:x.section_label||""}});
+    var durMap={},secMap={};
+    ws.forEach(function(x){if(x.log_date&&durMap[x.log_date]==null){durMap[x.log_date]=x.duration_min;secMap[x.log_date]=x.section}});
+    var byDate={};
+    logs.forEach(function(x){
+      if(!x.log_date)return;
+      var s=byDate[x.log_date]||(byDate[x.log_date]={date:x.log_date,vol:0,sets:0,exs:{},labels:{}});
+      var w=parseFloat(x.weight)||0,r=parseInt(x.reps,10)||0;
+      s.vol+=w*r;s.sets++;
+      var info=exMap[x.exercise_id]||{name:"تمرين",label:""};
+      if(info.label)s.labels[info.label]=1;
+      var e=s.exs[x.exercise_id]||(s.exs[x.exercise_id]={name:info.name,sets:0,best:"",bestW:-1});
+      e.sets++;
+      if(w>e.bestW){e.bestW=w;e.best=w+" كجم × "+r}
+    });
+    sessions=Object.keys(byDate).sort().reverse().map(function(d){
+      var s=byDate[d],exs=Object.keys(s.exs).map(function(k){return s.exs[k]});
+      var labels=Object.keys(s.labels);
+      return {date:d,vol:s.vol,sets:s.sets,exs:exs,exCount:exs.length,
+        dur:durMap[d]||null,title:labels.length?labels.join(" + "):"جلسة تمرين"};
+    });
+    if(WEEK)set("filterNote","عرض جلسات أسبوع "+fmtDate(new Date(WEEK+"T00:00:00"))+" فقط.");
+    document.querySelectorAll(".tg-fchip").forEach(function(c){
+      c.addEventListener("click",function(){
+        document.querySelectorAll(".tg-fchip").forEach(function(x){x.classList.remove("on")});
+        c.classList.add("on");filter=c.getAttribute("data-f");WEEK=null;set("filterNote","");render();
+      });
+    });
+    render();
+  })().catch(function(){showEmpty("تعذر تحميل سجل تمارينك، حدّث الصفحة.")});
+})();
+</script>
+</body>
+</html>

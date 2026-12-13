@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الإنجازات — Dr Fit</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0A0A12">
+<link rel="stylesheet" href="trainee-gold.css?v=15">
+<link rel="manifest" href="manifest-trainee.json"><link rel="icon" type="image/png" sizes="192x192" href="icon-trainee-192.svg"><link rel="apple-touch-icon" sizes="180x180" href="icon-trainee-180.svg"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"></head>
+<body class="tg tg-dark">
+<div class="tg-wrap">
+
+  <header class="tg-header">
+    <div class="tg-header-text">
+      <p class="tg-date" id="todayTxt">—</p>
+      <h1 class="tg-name" id="pname">الإنجازات</h1>
+      <div class="tg-meta"><span class="tg-chip">شاراتك من أرقامك الحقيقية، من غير أي تقدير</span></div>
+    </div>
+    <a class="tg-bell" href="notifications.html" aria-label="الإشعارات">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+      <span class="tg-dot" aria-hidden="true"></span>
+    </a>
+  </header>
+
+  <section class="tg-card tg-empty" id="emptyState" hidden>
+    <img class="tg-empty-img" src="assets/char-scenes/char-waiting.svg" alt="" width="278" height="720" loading="lazy" decoding="async">
+    <p id="emptyTxt">سجّل الدخول أولًا لعرض إنجازاتك.</p>
+    <a class="tg-btn" href="login.html">تسجيل الدخول</a>
+  </section>
+
+  <main id="appMain" hidden>
+
+    <section class="tg-card tg-acc tg-scene-hero" aria-label="ملخص الإنجازات">
+      <div class="tg-card-head">
+        <span class="tg-head-ico"><img src="assets/icons-char/char-flex.svg" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+        <h2>كأسك بيقرب</h2>
+        <span class="tg-pill" id="unlockedPill" style="margin-inline-start:auto">—</span>
+      </div>
+      <img class="tg-scene-img" src="assets/char-scenes/char-trophy.svg" alt="الشخصية تحتفل وترفع الكأس" width="720" height="360" loading="lazy" decoding="async">
+      <div class="tg-statgrid" id="heroStats" style="margin-top:14px"></div>
+      <div class="tg-char tg-char-scene" id="heroChar" data-char="flex" aria-hidden="true"></div>
+      <button type="button" class="tg-char-tap tg-char-tap-scene" id="charTap" aria-label="رسالة تحفيزية من الشخصية"></button>
+      <div class="tg-bubble" id="charBubble" aria-live="polite"></div>
+    </section>
+
+    <section class="tg-card tg-acc tg-acc-orange" aria-label="الشارات">
+      <div class="tg-card-head">
+        <span class="tg-head-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 5H5a3 3 0 0 0 3.2 3M16 5h3a3 3 0 0 1-3.2 3M12 13v3M8.5 20h7M10 16h4l.7 4H9.3z"/></svg></span>
+        <h2>شاراتك</h2>
+        <span class="tg-pill" style="margin-inline-start:auto">من بياناتك الفعلية</span>
+      </div>
+      <div class="tg-badge-grid" id="badges"><p class="tg-note">جاري التحميل…</p></div>
+      <div class="tg-btn-row">
+        <a class="tg-btn tg-btn-secondary" href="progress4.html">تقرير التقدم</a>
+        <a class="tg-btn tg-btn-primary" href="plan4.html">تمرين اليوم</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<nav class="tg-nav" aria-label="التنقل الرئيسي">
+  <a href="gold-home.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></a>
+  <a href="plan4.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6M20 9v6M7 7v10M17 7v10M7 12h10"/></svg><span>التمارين</span></a>
+  <a href="diet.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16a8 8 0 0 1-16 0z"/></svg><span>التغذية</span></a>
+  <a href="progress4.html" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v15.5h16"/><path d="M7.5 15.5l3.5-4 3 2.5 4.5-5.5"/></svg><span>التقدم</span></a>
+  <a href="checkin.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span>متابعة</span></a>
+  <a href="body.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.8" r="2.1"/><path d="M12 8.2v5.3M7.8 10.5h8.4M12 13.5l-2.7 6.3M12 13.5l2.7 6.3"/></svg><span>الجسم</span></a>
+  <a href="more.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>المزيد</span></a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js?v=1"></script>
+<script src="poses/pose-flex.js"></script>
+<script src="hero-char.js?v=14"></script>
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+  function set(id,v){var e=$(id);if(e)e.textContent=v}
+  function html(id,v){var e=$(id);if(e)e.innerHTML=v}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function num(v){return (v==null||v===""||isNaN(+v))?null:+v}
+  function fmt(v){var n=num(v);return n==null?null:String(Math.round(n*10)/10)}
+  try{set("todayTxt",new Intl.DateTimeFormat("ar-EG-u-nu-latn",
+    {weekday:"long",day:"numeric",month:"long"}).format(new Date()))}catch(e){}
+
+  var LINES=["كل شارة وراها أيام شغل حقيقية، كمّل.",
+    "الشارة الجاية أقرب مما تفتكر.",
+    "برافو، الاستمرارية هي الكأس الحقيقي.",
+    "سجّل تمرينك ومياهك ووجباتك والشارات هتتفتح لوحدها."];
+  var lineIdx=0,bubbleT=null,flexT=null;
+  function charReact(text){
+    var char=$("heroChar"),bubble=$("charBubble");
+    if(char){char.classList.remove("is-flex");void char.offsetWidth;
+      char.classList.add("is-flex");
+      clearTimeout(flexT);flexT=setTimeout(function(){char.classList.remove("is-flex")},760)}
+    if(bubble&&text){bubble.textContent=text;bubble.classList.add("show");
+      clearTimeout(bubbleT);bubbleT=setTimeout(function(){bubble.classList.remove("show")},3400)}
+  }
+  $("charTap").addEventListener("click",function(){charReact(LINES[lineIdx++%LINES.length])});
+  function showEmpty(txt){
+    $("emptyState").hidden=false;$("appMain").hidden=true;
+    if(txt)set("emptyTxt",txt);
+  }
+  function q(p){return Promise.resolve(p).catch(function(e){return {data:null,error:e}})}
+
+  var IC={
+    flame:'<path d="M12 3c1 3.2-1.6 4.8-2.8 6.6C8 11.4 7.4 13 7.4 14.8A4.9 4.9 0 0 0 12.3 20a4.9 4.9 0 0 0 4.9-5c0-2-1-3.6-2-5-.3 1-.9 1.8-1.8 2.3.4-3-.4-6.4-1.4-9.3z"/>',
+    dumbbell:'<path d="M4 9v6M20 9v6M7 7v10M17 7v10M7 12h10"/>',
+    scale:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15l2.5-3.5 2 2L16 9"/>',
+    drop:'<path d="M12 3.5c3 3.8 5.5 7.2 5.5 10.3a5.5 5.5 0 0 1-11 0C6.5 10.7 9 7.3 12 3.5z"/>',
+    meal:'<path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M8 8.5c1-1.4 2.6-2 4-2s3 .6 4 2"/>',
+    camera:'<path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/>',
+    check:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M9 15.5l2 2 4-4.5"/>',
+    trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 5H5a3 3 0 0 0 3.2 3M16 5h3a3 3 0 0 1-3.2 3M12 13v3M8.5 20h7M10 16h4l.7 4H9.3z"/>'
+  };
+  function badge(acc,icon,title,sub,cur,target,unit){
+    var on=cur>=target;
+    var pct=Math.min(100,Math.round(cur/target*100));
+    return '<div class="tg-badge '+acc+(on?" is-on":" is-locked")+'">'
+      +'<span class="tg-tile-ico"><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[icon]+'</svg></span>'
+      +'<b>'+esc(title)+'</b><span>'+esc(sub)+'</span>'
+      +'<div class="tg-mbar"><i style="width:'+pct+'%"></i></div>'
+      +'<em>'+fmt(cur)+' / '+fmt(target)+' '+esc(unit)+'</em>'
+      +'<span class="tg-badge-state">'+(on?"مفتوحة":"لسه مقفولة")+'</span></div>';
+  }
+
+  var CID=new URLSearchParams(location.search).get("client")||null;
+  (async function init(){
+    if(!window.supabase||!window.SB){showEmpty("تعذر تحميل إنجازاتك، حدّث الصفحة.");return}
+    var db=supabase.createClient(SB.url,SB.key);
+    /* security gate (main): session required even with ?client=; no unfiltered fallback */
+    var s=await q(db.auth.getSession());
+    var sess=s&&s.data&&s.data.session;
+    if(!sess){location.replace('login.html');return}
+    if(!CID)CID=sess.user.id;
+    var R=await Promise.all([
+      q(db.from("profiles").select("full_name").eq("id",CID).maybeSingle()),
+      q(db.from("set_logs").select("log_date,done").eq("client_id",CID)
+        .eq("done",true).order("log_date",{ascending:false}).limit(2000)),
+      q(db.from("diet_logs").select("log_date,items_done").eq("client_id",CID)
+        .order("log_date",{ascending:false}).limit(1000)),
+      q(db.from("diet_water").select("log_date,ml").eq("client_id",CID)
+        .order("log_date",{ascending:false}).limit(500)),
+      q(db.from("diet_plans").select("water_l").eq("client_id",CID)
+        .order("created_at",{ascending:false}).limit(1)),
+      q(db.from("checkins").select("week_date,weight,photos").eq("user_id",CID)
+        .order("week_date",{ascending:true}).limit(120)),
+      q(db.from("weight_logs").select("log_date,weight").eq("user_id",CID)
+        .order("log_date",{ascending:true}).limit(400))
+    ]);
+    var prof=(R[0]&&R[0].data)||{};
+    if(prof.full_name)set("pname","إنجازات "+prof.full_name);
+    $("appMain").hidden=false;
+
+    var SL=(R[1]&&R[1].data)||[], DL=(R[2]&&R[2].data)||[],
+        DW=(R[3]&&R[3].data)||[], CK=(R[5]&&R[5].data)||[],
+        WL=(R[6]&&R[6].data)||[];
+    var plan=(R[4]&&R[4].data&&R[4].data[0])||{};
+    var waterGoalMl=num(plan.water_l)?num(plan.water_l)*1000:null;
+
+    /* real counts only */
+    var trainDays={},setsDone=SL.length;
+    SL.forEach(function(x){if(x.log_date)trainDays[String(x.log_date).slice(0,10)]=1});
+    var sessions=Object.keys(trainDays).length;
+    /* current streak: consecutive training days ending today or yesterday */
+    function dayKey(d){return d.getFullYear()+"-"
+      +String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+    var streak=0,cur=new Date();
+    if(!trainDays[dayKey(cur)])cur.setDate(cur.getDate()-1);
+    while(trainDays[dayKey(cur)]){streak++;cur.setDate(cur.getDate()-1)}
+    var dietDays={};
+    DL.forEach(function(x){
+      if(x.log_date&&Array.isArray(x.items_done)&&x.items_done.length)
+        dietDays[String(x.log_date).slice(0,10)]=1});
+    var dietDayCount=Object.keys(dietDays).length;
+    var waterDays=DW.filter(function(x){
+      var ml=num(x.ml);if(ml==null||ml<=0)return false;
+      return waterGoalMl?ml>=waterGoalMl:true}).length;
+    var wpts=[];
+    WL.forEach(function(x){var w=num(x.weight);if(w!=null&&x.log_date)wpts.push({d:String(x.log_date).slice(0,10),w:w})});
+    CK.forEach(function(c){var w=num(c.weight);if(w!=null&&c.week_date)wpts.push({d:String(c.week_date).slice(0,10),w:w})});
+    wpts.sort(function(a,b){return a.d<b.d?-1:1});
+    var weights=wpts.map(function(x){return x.w});
+    var lost=weights.length>=2?Math.max(0,+(weights[0]-weights[weights.length-1]).toFixed(1)):0;
+    var photoSets=CK.filter(function(c){return Array.isArray(c.photos)&&c.photos.length}).length;
+
+    var badges=[
+      badge("tg-acc-orange","flame","سلسلة نارية","أيام تمرين متتالية حتى اليوم",streak,7,"يوم"),
+      badge("tg-acc-orange","dumbbell","بطل الجلسات","أيام تمرين مسجلة بمجموعات منجزة",sessions,20,"جلسة"),
+      badge("tg-acc-purple","trophy","ماكينة مجموعات","مجموعات منجزة ومسجلة",setsDone,200,"مجموعة"),
+      badge("tg-acc-green","scale","نزول حقيقي","كيلوجرامات نزلتها من أول وزن مسجل",lost,5,"كجم"),
+      badge("tg-acc-blue","drop","ملك المياه",
+        waterGoalMl?"أيام وصلت فيها لهدف المياه اليومي":"أيام سجلت فيها مياهك",
+        waterDays,14,"يوم"),
+      badge("tg-acc-green","meal","التزام التغذية","أيام علّمت فيها وجباتك",dietDayCount,14,"يوم"),
+      badge("tg-acc-teal","check","متابع منتظم","متابعات أسبوعية مسجلة",CK.length,8,"متابعة"),
+      badge("tg-acc-rose","camera","توثيق التقدم","مجموعات صور تقدم مرفوعة",photoSets,4,"مجموعة")
+    ];
+    var unlocked=badges.filter(function(b){return b.indexOf("is-on")>-1}).length;
+    set("unlockedPill","مفتوحة "+unlocked+" من "+badges.length);
+    html("heroStats",
+      '<div class="tg-tile tg-acc-orange"><b>'+streak+' <small>يوم</small></b><span>سلسلة التمرين الحالية</span></div>'
+      +'<div class="tg-tile tg-acc-purple"><b>'+sessions+'</b><span>جلسة تمرين مسجلة</span></div>'
+      +'<div class="tg-tile tg-acc-green"><b>'+fmt(lost)+' <small>كجم</small></b><span>نزول الوزن الكلي</span></div>');
+    html("badges",badges.join(""));
+    if(unlocked>0)charReact("برافو، عندك "+unlocked+" شارة مفتوحة من شغلك الحقيقي.");
+  })().catch(function(){showEmpty("تعذر تحميل إنجازاتك، حدّث الصفحة.")});
+})();
+</script>
+</body>
+</html>

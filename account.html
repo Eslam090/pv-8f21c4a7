@@ -1,213 +1,175 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حسابي — Dr Fit</title>
 <meta name="robots" content="noindex">
-<title>حسابي</title>
-<link rel="stylesheet" href="home-font.css?v=1">
-<link rel="stylesheet" href="goldui.css?v=12">
-<style>
-:root{--bg:#0b0b0d;--card:#1a1a1c;--gold:#e0b44a;--gold2:#f6d78a;--line:rgba(224,180,74,.30);--text:#f4f1ea;--muted:#c8c4bb;--nav-h:72px}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--text);overflow-x:hidden;max-width:100%}
-body{overflow-x:hidden;font-family:inherit}
-.wrap{max-width:430px;min-height:100dvh;margin:0 auto;padding:8px 10px calc(var(--nav-h) + 16px);position:relative;
-  background:radial-gradient(120% 62% at 72% 14%,rgba(224,180,74,.10),transparent 60%)}
-.hdr{display:flex;align-items:center;gap:8px;padding:2px 2px 8px}
-.ico{width:36px;height:36px;flex:0 0 auto;display:grid;place-items:center;border:0;background:transparent;padding:0;cursor:pointer;text-decoration:none}
-.ico svg{width:22px;height:22px;fill:none;stroke:#f4f1ea;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.hname{flex:1 1 auto;min-width:0;text-align:center}
-.hname b{display:block;font-size:22px;font-weight:900;color:var(--gold);line-height:1.2;text-shadow:0 0 16px rgba(224,180,74,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.badge{display:inline-block;margin-top:5px;font-size:10.5px;font-weight:800;color:var(--gold2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:rgba(224,180,74,.07);white-space:nowrap}
-.card{background:var(--card);border:1px solid rgba(224,180,74,.18);border-radius:20px;box-shadow:0 8px 20px rgba(0,0,0,.35);padding:12px 12px 14px;margin-bottom:10px}
-.h3{display:block;font-size:13px;font-weight:900;color:var(--gold);margin:0 0 2px;text-shadow:0 0 12px rgba(224,180,74,.3)}
-.sub{font-size:9.5px;font-weight:800;color:var(--muted);line-height:1.7}
-.who{display:flex;align-items:center;gap:12px;margin-top:10px}
-.av{width:62px;height:62px;flex:0 0 auto;border-radius:20px;display:grid;place-items:center;font-size:24px;font-weight:900;color:#171310;background:linear-gradient(180deg,#f6d78a,#d8a63c);box-shadow:0 8px 18px rgba(224,180,74,.25)}
-.who .tx{flex:1 1 auto;min-width:0}
-.who .tx b{display:block;font-size:16px;font-weight:900;color:var(--text)}
-.who .tx span{display:block;font-size:12px;font-weight:900;color:var(--gold2);margin-top:3px}
-.info{display:grid;gap:6px;margin-top:12px}
-.irow{display:flex;align-items:center;gap:8px;font-size:10.5px;font-weight:800;padding:7px 0;border-top:1px solid rgba(255,255,255,.05)}
-.irow:first-of-type{border-top:0}
-.irow span{color:var(--muted)}
-.irow b{margin-inline-start:auto;color:var(--gold2);font-weight:900}
-.lnk{display:flex;align-items:center;gap:9px;padding:11px 10px;border:1px solid rgba(224,180,74,.16);border-radius:14px;margin-top:8px;text-decoration:none;color:inherit;background:rgba(255,255,255,.015)}
-.lnk .ic{width:30px;height:30px;flex:0 0 auto;border-radius:10px;display:grid;place-items:center;background:rgba(224,180,74,.12)}
-.lnk .ic svg{width:16px;height:16px;fill:none;stroke:var(--gold2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.lnk b{font-size:11.5px;font-weight:900;color:var(--text)}
-.lnk .go{margin-inline-start:auto;color:var(--gold);font-size:15px}
-.out{display:block;width:100%;margin-top:10px;border:1px solid rgba(226,69,60,.45);border-radius:14px;padding:12px 0;text-align:center;font-family:inherit;font-size:12.5px;font-weight:900;color:#f3a9a2;background:rgba(226,69,60,.08);text-decoration:none}
-.g-nav{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:0 auto;height:var(--nav-h);
-  display:grid;grid-template-columns:repeat(5,1fr);background:rgba(12,12,14,.96);border-top:1px solid rgba(224,180,74,.2);z-index:20;padding-bottom:env(safe-area-inset-bottom)}
-.g-nav a{display:grid;place-items:center;gap:2px;text-decoration:none;color:#9a968d;font-size:9px;font-weight:800;padding-top:8px}
-.g-nav a svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.g-nav a.on{color:var(--gold)}
-</style>
-<link rel="stylesheet" href="goldv2.css?v=1">
-<style id="light">
-:root{--bg:#F5F6FA;--card:#FFFFFF;--gold:#C9A227;--gold2:#8A6D1F;--line:#E8EBF2;--text:#202846;--muted:#7C8698;--ink:#202846}
-html,body{background:#F5F6FA!important;color:#202846!important}
-.wrap{background:radial-gradient(120% 62% at 72% 14%,rgba(201,162,39,.07),transparent 60%)!important}
-.hdr,.hname b,.hname{color:#202846!important;text-shadow:none!important}
-.ico svg{stroke:#202846!important}
-.badge,.badge *{color:#8A6D1F!important;border-color:#EFE3C4!important;background:#FBF6E7!important;text-shadow:none!important}
-.card{background:#fff!important;border:1px solid #E8EBF2!important;box-shadow:0 1px 2px rgba(32,40,70,.04),0 8px 24px rgba(32,40,70,.06)!important}
-.card .h3,.card b,.card .t{color:#202846!important;text-shadow:none!important}
-.sub,.note,.mhd,.trow{color:#7C8698!important}
-.chip{background:#FBF6E7!important;border:1px solid #EFE3C4!important;color:#5A4A16!important}
-.it{background:#fff!important;border-color:#E8EBF2!important;color:#202846!important}
-.it.ok .bx{background:#C9A227!important;border-color:#C9A227!important;color:#fff!important}
-.g-nav{background:#fff!important;border-top:1px solid #E8EBF2!important}
-.g-nav a{color:#8A94A6!important}
-.g-nav a.on{color:#B08D22!important}
-input,select,textarea{background:#fff!important;color:#202846!important;border:1px solid #E8EBF2!important}
-</style>
-
-<style id="ref3">
-:root{--bg:#F5F6FA;--card:#fff;--line:#EDF0F5;--text:#202846;--muted:#8A94A6;--gold:#F2610C;--gold2:#F2610C;--ink:#202846}
-html,body{background:#F5F6FA!important;color:#202846!important}
-.wrap{max-width:520px!important;padding:14px 14px 104px!important;background:none!important}
-.hname b{color:#202846!important;font-size:16px!important;text-shadow:none!important}
-.badge{background:#FFF4EC!important;color:#F2610C!important;border:0!important;border-radius:999px!important;font-size:10.5px!important;padding:4px 10px!important}
-.ico{background:#fff!important;border:1px solid var(--line)!important;border-radius:13px!important;box-shadow:0 6px 16px rgba(32,40,70,.06)!important}
-.ico svg{stroke:#202846!important}
-.card{background:#fff!important;border:1px solid var(--line)!important;border-radius:22px!important;padding:14px!important;box-shadow:0 6px 18px rgba(32,40,70,.06)!important;margin:0 0 12px!important}
-.h3{color:#202846!important;font-size:14px!important;font-weight:700!important;text-shadow:none!important}
-.sub{color:var(--muted)!important;font-size:10.5px!important}
-.av{background:linear-gradient(135deg,#FF8A3D,#F2610C)!important;color:#fff!important;border-radius:18px!important}
-.info>*{background:#F7F8FC!important;border:1px solid #EDF0F5!important;border-radius:14px!important;color:#202846!important}
-#links a,.out{display:flex!important;align-items:center!important;gap:10px!important;width:100%!important;
- border:0!important;border-radius:16px!important;padding:12px 12px!important;margin-top:8px!important;text-decoration:none!important;
- color:#202846!important;font-weight:700!important;font-size:13px!important;background:#FFF4EC!important}
-#links a:nth-child(2){background:#DFF3FB!important}
-#links a:nth-child(3){background:#F3E8FF!important}
-#links a:nth-child(4){background:#E3EEFD!important}
-#links a:nth-child(5){background:#E4F7E7!important}
-#links a:nth-child(6){background:#EDE7FB!important}
-#links a svg{width:20px!important;height:20px!important;stroke:#202846!important;fill:none!important;stroke-width:1.9!important}
-.out{background:#fff!important;border:1px solid #FFD9C2!important;color:#F2610C!important;justify-content:center!important;margin-top:14px!important}
-.hero3{position:relative;overflow:visible!important;border-radius:24px;margin:0 0 12px;min-height:176px;
- background:linear-gradient(135deg,#FF9A4D 0%,#F97316 45%,#EF5A0B 100%);box-shadow:0 12px 26px rgba(242,97,12,.24);
- color:#fff;padding:16px 14px 16px 104px;display:flex;flex-direction:column;justify-content:center}
-
-.hero3 .t1{font-size:17px;font-weight:800;margin:0}
-.hero3 .t2{font-size:11.5px;opacity:.95;margin:6px 0 0;line-height:1.6}
-.hero3 .charbox{position:absolute!important;left:-6px!important;right:auto!important;bottom:-12px!important;top:auto!important;height:235px!important;width:auto!important;z-index:1;pointer-events:none!important;display:block!important}
-.hero3 .charbox img{height:235px!important;width:auto!important;display:block!important;filter:drop-shadow(0 10px 16px rgba(120,40,0,.22))}
-.pc-art{display:none!important}
-.bn{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #EDF0F5;display:flex;justify-content:space-around;
- padding:8px 2px 10px;z-index:50;box-shadow:0 -6px 20px rgba(32,40,70,.07);max-width:520px;margin:0 auto}
-.bn a{flex:1 1 0;min-width:0;text-decoration:none;color:#98A2B3;display:grid;justify-items:center;gap:3px;font-size:9px;font-weight:600}
-.bn a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.bn a span{font-size:9px;white-space:nowrap}
-.bn a.on .nw{background:linear-gradient(135deg,#FF8A3D,#F2610C);border-radius:12px;padding:5px 9px;display:grid;place-items:center;box-shadow:0 6px 14px rgba(242,97,12,.3)}
-.bn a.on svg{stroke:#fff}
-.bn a.on span{color:#F2610C}
-</style>
+<meta name="theme-color" content="#0A0A12">
+<link rel="stylesheet" href="trainee-gold.css?v=15">
+<link rel="manifest" href="manifest-trainee.json"><link rel="icon" type="image/png" sizes="192x192" href="icon-trainee-192.svg"><link rel="apple-touch-icon" sizes="180x180" href="icon-trainee-180.svg"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit">
 </head>
-<body>
-<div class="wrap">
- <div class="hdr">
-  <a class="ico" href="gold-home.html" aria-label="الرئيسية">
-   <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
-  </a>
-  <div class="hname"><b id="nm">—</b><span class="badge">حسابي</span></div>
-  <a class="ico" href="gold-home.html" aria-label="رجوع">
-   <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
-  </a>
- </div>
+<body class="tg tg-dark">
+<div class="tg-wrap">
+  <div class="tg-brand"><img src="icon-trainee-192.svg" alt="" width="192" height="192"><b>Dr Fit</b><span>حسابي</span></div>
+  <header class="tg-header">
+    <div class="tg-header-text">
+      <p class="tg-date" id="todayTxt">—</p>
+      <h1 class="tg-name" id="pname">حسابي</h1>
+      <div class="tg-meta"><span class="tg-chip" id="pkgTxt">البرنامج: غير مسجل</span><span class="tg-sep" aria-hidden="true">·</span><span class="tg-chip" id="goalTxt">الهدف: غير مسجل</span></div>
+    </div>
+    <a class="tg-bell" href="notifications.html" aria-label="الإشعارات">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+    </a>
+  </header>
 
-<div class="hero3">
-  <p class="t1">حسابي</p>
-  <p class="t2">بياناتك وروابطك السريعة</p>
-  <div class="charbox" data-char="explain"></div>
- </div>
- <section class="card">
-  <b class="h3">بيانات الحساب</b>
-  <div class="who">
-   <div class="av" id="av">—</div>
-   <div class="tx"><b id="nm2">—</b><span id="sub2">—</span></div>
-  </div>
-  <div class="info" id="info"></div>
- </section>
+  <section class="tg-card tg-empty" id="emptyState" hidden>
+    <img class="tg-empty-img" src="assets/char-scenes/char-waiting.svg" alt="" width="278" height="720" loading="lazy" decoding="async">
+    <p id="emptyTxt">سجّل الدخول أولًا لعرض حسابك.</p>
+    <a class="tg-btn" href="login.html">تسجيل الدخول</a>
+  </section>
 
- <section class="card">
-  <b class="h3">روابط سريعة</b>
-  <div id="links"></div>
-  <a class="out" href="login.html">تسجيل الخروج</a>
- </section>
+  <main id="appMain" hidden>
+    <section class="tg-card tg-acc tg-acc-purple tg-scene-hero" aria-label="بيانات الحساب">
+      <div class="tg-card-head">
+        <span class="tg-head-ico"><img src="assets/icons-char/char-coach.svg" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+        <h2 id="nm2">—</h2>
+        <span class="tg-pill" id="rolePill" style="margin-inline-start:auto">متدرب</span>
+      </div>
+      <img class="tg-scene-img" src="assets/char-scenes/char-account.svg" alt="الشخصية بجانب بطاقة الحساب" width="720" height="360" loading="lazy" decoding="async">
+      <div class="tg-char tg-char-scene" id="heroChar" data-char="coach" aria-hidden="true"></div>
+      <button type="button" class="tg-char-tap tg-char-tap-scene" id="charTap" aria-label="رسالة تحفيزية من الشخصية"></button>
+      <div class="tg-bubble" id="charBubble" aria-live="polite"></div>
+      <div class="tg-statgrid" style="margin-top:12px">
+        <div class="tg-tile tg-acc tg-acc-blue"><b id="wNow">غير مسجل</b><span>آخر وزن</span></div>
+        <div class="tg-tile tg-acc tg-acc-rose"><b id="wGoal">غير مسجل</b><span>الوزن المستهدف</span></div>
+        <div class="tg-tile tg-acc tg-acc-teal"><b id="memberSince">غير مسجل</b><span>عضو من</span></div>
+      </div>
+      <p class="tg-note" id="lastCk" style="margin-top:10px">آخر متابعة أسبوعية: غير مسجل</p>
+    </section>
+
+    <section class="tg-card tg-acc tg-acc-orange" aria-label="إعدادات الحساب">
+      <div class="tg-card-head">
+        <span class="tg-head-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg></span>
+        <h2>إعدادات وروابط</h2>
+      </div>
+      <div class="tg-menu">
+        <a class="tg-menu-row tg-acc-green" href="https://wa.me/201094042817" target="_blank" rel="noopener">
+          <img class="tg-menu-thumb" src="assets/icons-char/char-coach.svg" alt="" width="240" height="240" loading="lazy" decoding="async">
+          <span class="tg-menu-text"><b>تواصل مع المدرب</b><span>واتساب د. إسلام مباشرة</span></span>
+          <span class="tg-menu-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>
+        </a>
+        <a class="tg-menu-row tg-acc-blue" href="welcome4.html">
+          <img class="tg-menu-thumb" src="assets/icons-char/char-flex.svg" alt="" width="240" height="240" loading="lazy" decoding="async">
+          <span class="tg-menu-text"><b>هدفي ووزن البداية</b><span>تعديل الهدف والوزن المستهدف</span></span>
+          <span class="tg-menu-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>
+        </a>
+        <a class="tg-menu-row tg-acc-purple" href="more.html">
+          <span class="tg-menu-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+          <span class="tg-menu-text"><b>تغيير كلمة المرور</b><span>من صفحة المزيد والإعدادات</span></span>
+          <span class="tg-menu-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>
+        </a>
+        <a class="tg-menu-row tg-acc-teal" href="gold-home.html">
+          <span class="tg-menu-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
+          <span class="tg-menu-text"><b>الرئيسية</b><span>رجوع لملخص اليوم</span></span>
+          <span class="tg-menu-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>
+        </a>
+        <button type="button" class="tg-menu-row tg-acc-rose is-danger" id="logoutBtn">
+          <span class="tg-menu-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"/></svg></span>
+          <span class="tg-menu-text"><b>تسجيل الخروج</b><span>إنهاء الجلسة على هذا الجهاز</span></span>
+          <span class="tg-menu-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>
+        </button>
+      </div>
+    </section>
+  </main>
 </div>
 
-<nav class="bn"><a href="gold-home.html"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></a><a href="plan4.html"><svg viewBox="0 0 24 24"><path d="M4 9v6M20 9v6M7 7v10M17 7v10M7 12h10"/></svg><span>التمارين</span></a><a href="diet.html"><svg viewBox="0 0 24 24"><path d="M4 12h16a8 8 0 0 1-16 0z"/></svg><span>التغذية</span></a><a href="progress4.html"><svg viewBox="0 0 24 24"><path d="M5 19V11m5 8V6m5 13v-6m5 6V9"/></svg><span>التقدم</span></a><a href="checkin.html"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span>متابعة</span></a><a href="body.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.4"/><path d="M12 8v6m0 0-3 6m3-6 3 6M7 11h10"/></svg><span>الجسم</span></a><a href="more.html"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>المزيد</span></a></nav>
+<nav class="tg-nav" aria-label="التنقل الرئيسي">
+  <a href="gold-home.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></a>
+  <a href="plan4.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6M20 9v6M7 7v10M17 7v10M7 12h10"/></svg><span>التمارين</span></a>
+  <a href="diet.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16a8 8 0 0 1-16 0z"/></svg><span>التغذية</span></a>
+  <a href="progress4.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v15.5h16"/><path d="M7.5 15.5l3.5-4 3 2.5 4.5-5.5"/></svg><span>التقدم</span></a>
+  <a href="checkin.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span>متابعة</span></a>
+  <a href="body.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.8" r="2.1"/><path d="M12 8.2v5.3M7.8 10.5h8.4M12 13.5l-2.7 6.3M12 13.5l2.7 6.3"/></svg><span>الجسم</span></a>
+  <a href="more.html" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>المزيد</span></a>
+</nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js?v=1"></script>
-<script>/*client-nav*/(function(){var c=new URLSearchParams(location.search).get('client');if(!c)return;function add(a){try{var h=a.getAttribute('href');if(!h)return;if(/^(https?:|mailto:|tel:|#|javascript:)/i.test(h))return;if(!/\.html(\?|#|$)/i.test(h))return;if(/(^|[?&])client=/.test(h))return;if(/^(login|logout)\.html/i.test(h))return;a.setAttribute('href',h+(h.indexOf('?')>=0?'&':'?')+'client='+encodeURIComponent(c));}catch(e){}}function all(){var n=document.querySelectorAll('a[href]');for(var i=0;i<n.length;i++)add(n[i]);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(t)add(t);},true);})();</script>
+<script src="poses/pose-coach.js"></script>
+<script src="hero-char.js?v=14"></script>
 <script>
 (function(){
- var $=function(s){return document.querySelector(s)};
- function put(id,v){var e=$(id);if(e)e.innerHTML=v}
- var sb=supabase.createClient(SB.url,SB.key);
- var q=function(p){return Promise.resolve(p).catch(function(e){return {data:null,error:e}})};
- function dfw(s){if(!s)return '—';var x=String(s).slice(0,10).split('-');return x[2]+'/'+x[1]+'/'+x[0]}
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+  function set(id,v){var e=$(id);if(e)e.textContent=v}
+  try{set("todayTxt",new Intl.DateTimeFormat("ar-EG-u-nu-latn",
+    {weekday:"long",day:"numeric",month:"long"}).format(new Date()))}catch(e){}
+  var LINES=["حسابك وهدفك في مكان واحد.","راجع هدفك كل أسبوع وكمّل.","برافو، الاستمرارية هي السر."];
+  var lineIdx=0,bubbleT=null,flexT=null;
+  $("charTap").addEventListener("click",function(){
+    var char=$("heroChar"),bubble=$("charBubble");
+    if(char){char.classList.remove("is-flex");void char.offsetWidth;
+      char.classList.add("is-flex");
+      clearTimeout(flexT);flexT=setTimeout(function(){char.classList.remove("is-flex")},760)}
+    if(bubble){bubble.textContent=LINES[lineIdx++%LINES.length];bubble.classList.add("show");
+      clearTimeout(bubbleT);bubbleT=setTimeout(function(){bubble.classList.remove("show")},3400)}
+  });
+  function showEmpty(txt){
+    $("emptyState").hidden=false;$("appMain").hidden=true;
+    if(txt)set("emptyTxt",txt);
+  }
+  function q(p){return Promise.resolve(p).catch(function(e){return {data:null,error:e}})}
+  function dfw(s){if(!s)return null;
+    try{return new Intl.DateTimeFormat("ar-EG-u-nu-latn",
+      {day:"numeric",month:"long",year:"numeric"}).format(new Date(String(s).slice(0,10)+"T00:00:00"))}
+    catch(e){return String(s).slice(0,10)}}
 
- var LINKS=[
-  ['الرئيسية','gold-home.html','<path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],
-  ['خطة التمارين','plan4.html','<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 2v4M16 2v4M4 9h16"/>'],
-  ['التغذية','diet.html','<path d="M5 3v18M19 3v18M5 12h14"/>'],
-  ['السجل','progress4.html','<path d="M3 12h4l2-6 3 12 2-6h7"/>'],
-  ['متابعة الأسبوع','checkin.html','<path d="M4 6h16M4 12h16M4 18h10"/><path d="M18 17l2 2 3-4"/>'],
-  ['الجسم والقياسات','body.html','<circle cx="12" cy="6" r="3"/><path d="M6 21v-3a6 6 0 0 1 12 0v3"/>']
- ];
+  (async function init(){
+    if(!window.supabase||!window.SB){showEmpty("تعذر تحميل حسابك، حدّث الصفحة.");return}
+    var db=supabase.createClient(SB.url,SB.key);
+    /* auth entry preserved: session required, ?client= overrides for coach view */
+    var s=await q(db.auth.getSession());
+    var sess=s&&s.data&&s.data.session;
+    if(!sess){location.replace('login.html');return}
+    var me=sess.user.id;
+    var CID=new URLSearchParams(location.search).get("client")||me;
 
- (async function(){
-  var s=await sb.auth.getSession();
-  if(!s.data.session){location.replace('login.html');return}
-  var me=s.data.session.user.id;
-  var CID=new URLSearchParams(location.search).get('client')||me;
+    $("logoutBtn").addEventListener("click",function(){
+      var go=function(){location.href="login.html"};
+      db.auth.signOut().then(go).catch(go);
+    });
 
-  var R=await Promise.all([
-   q(sb.from('profiles').select('*').eq('id',CID).maybeSingle()),
-   q(sb.from('weight_logs').select('log_date,weight').eq('user_id',CID).order('log_date',{ascending:false}).limit(1)),
-   q(sb.from('checkins').select('week_date,weight').eq('user_id',CID).order('week_date',{ascending:false}).limit(60))
-  ]);
-  var p=(R[0]&&R[0].data)||{}, WL=(R[1]&&R[1].data)||[], CK=(R[2]&&R[2].data)||[];
-  var name=(p.full_name||'').trim()||'—';
-  put('#nm',name);put('#nm2',name);
-  put('#av',name&&name!=='—'?name.slice(0,1):'—');
-  put('#sub2',(p.role==='trainee'?'متدرب':'حساب'));
+    var R=await Promise.all([
+      q(db.from("profiles").select("*").eq("id",CID).maybeSingle()),
+      q(db.from("weight_logs").select("log_date,weight").eq("user_id",CID).order("log_date",{ascending:false}).limit(1)),
+      q(db.from("checkins").select("week_date,weight").eq("user_id",CID).order("week_date",{ascending:false}).limit(60)),
+      q(db.from("coach_targets").select("target").eq("client_id",CID).eq("metric","weight").limit(1))
+    ]);
+    var data=function(i){return (R[i]&&R[i].data)||null};
+    var P=data(0)||{},WL=data(1)||[],CK=data(2)||[],TG=data(3)||[];
+    var name=String(P.full_name||P.name||P.display_name||"").trim();
+    if(name){set("pname",name);set("nm2",name)}
+    set("rolePill",P.role==="trainee"?"متدرب":"حساب");
+    var pkg=String(P.package_label||P.package||P.plan_name||"").trim();
+    if(pkg)set("pkgTxt","البرنامج: "+pkg);
+    var goal=String(P.goal||P.target_goal||"").trim();
+    if(goal)set("goalTxt","الهدف: "+goal);
 
-  var W=null,Wd='';
-  WL.forEach(function(x){if(x.weight!=null&&x.log_date){var d=String(x.log_date).slice(0,10);if(d>Wd){Wd=d;W=+x.weight}}});
-  CK.forEach(function(x){if(x.weight!=null&&x.week_date){var d=String(x.week_date).slice(0,10);if(d>Wd){Wd=d;W=+x.weight}}});
-  var lastW=W;
-  var lastCk=CK.length?CK[0].week_date:null;
-  put('#info',
-   '<div class="irow"><span>آخر وزن مسجّل</span><b>'+(lastW!=null?lastW+' كجم':'مش متسجل')+'</b></div>'
-  +'<div class="irow"><span>آخر متابعة أسبوعية</span><b>'+(lastCk?dfw(lastCk):'مش متسجل')+'</b></div>'
-  +'<div class="irow"><span>عضو من</span><b>'+(p.created_at?dfw(p.created_at):'مش متسجل')+'</b></div>');
-
-  var Q='?client='+encodeURIComponent(CID);
-  put('#links',LINKS.map(function(l){
-   return '<a class="lnk" href="'+l[1]+Q+'"><span class="ic"><svg viewBox="0 0 24 24">'+l[2]+'</svg></span><b>'+l[0]+'</b><span class="go">›</span></a>';
-  }).join(''));
- })();
+    var W=null,Wd="";
+    WL.forEach(function(x){if(x.weight!=null&&x.log_date){
+      var d=String(x.log_date).slice(0,10);if(d>Wd){Wd=d;W=+x.weight}}});
+    CK.forEach(function(x){if(x.weight!=null&&x.week_date){
+      var d=String(x.week_date).slice(0,10);if(d>Wd){Wd=d;W=+x.weight}}});
+    if(W!=null)set("wNow",W+" كجم");
+    if(TG.length&&TG[0].target!=null&&TG[0].target!=="")
+      set("wGoal",(+TG[0].target)+" كجم");
+    if(P.created_at&&dfw(P.created_at))set("memberSince",dfw(P.created_at));
+    if(CK.length&&dfw(CK[0].week_date))
+      set("lastCk","آخر متابعة أسبوعية: "+dfw(CK[0].week_date));
+    $("appMain").hidden=false;
+  })().catch(function(){showEmpty("تعذر تحميل حسابك، حدّث الصفحة.")});
 })();
-</script>
-<script src="char-sm.js?v=1"></script>
-<script src="goldui-ui.js?v=5"></script>
-<script src="hero-char.js?v=14"></script>
-<script>
-(function(){var a=document.querySelector('.pc-art')||document.querySelector('.charbox')||document.querySelector('#char');
-if(a){a.innerHTML='';a.setAttribute('data-char','cartoon');a.style.width='128px';a.style.height='auto';window.HERO_CHAR.mount();}})();
-</script>
-<script src="poses/pose-explain.js"></script>
-<script src="hero-char.js?v=14"></script>
-<script>
-(function(){function go(){var b=document.querySelector('.hero3 .charbox');if(b&&window.HERO_CHAR)window.HERO_CHAR.mount();}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
 </script>
 </body>
 </html>

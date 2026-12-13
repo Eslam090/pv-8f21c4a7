@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>صور التقدم — Dr Fit</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0A0A12">
+<link rel="stylesheet" href="trainee-gold.css?v=15">
+<link rel="manifest" href="manifest-trainee.json"><link rel="icon" type="image/png" sizes="192x192" href="icon-trainee-192.svg"><link rel="apple-touch-icon" sizes="180x180" href="icon-trainee-180.svg"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"></head>
+<body class="tg tg-dark">
+<div class="tg-wrap">
+
+  <header class="tg-header">
+    <div class="tg-header-text">
+      <p class="tg-date" id="todayTxt">—</p>
+      <h1 class="tg-name" id="pname">صور التقدم</h1>
+      <div class="tg-meta"><span class="tg-chip">صورك الأمامية والجانبية والخلفية عبر الأسابيع</span></div>
+    </div>
+    <a class="tg-bell" href="notifications.html" aria-label="الإشعارات">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+      <span class="tg-dot" aria-hidden="true"></span>
+    </a>
+  </header>
+
+  <section class="tg-card tg-empty" id="emptyState" hidden>
+    <img class="tg-empty-img" src="assets/char-scenes/char-waiting.svg" alt="" width="278" height="720" loading="lazy" decoding="async">
+    <p id="emptyTxt">سجّل الدخول أولًا لعرض صور تقدمك.</p>
+    <a class="tg-btn" href="login.html">تسجيل الدخول</a>
+  </section>
+
+  <main id="appMain" hidden>
+
+    <section class="tg-card tg-acc tg-acc-purple tg-scene-hero" aria-label="صور التقدم">
+      <div class="tg-card-head">
+        <span class="tg-head-ico"><img src="assets/icons-char/char-flex.svg" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+        <h2>رحلتك بالصور</h2>
+        <span class="tg-pill" id="setsPill" style="margin-inline-start:auto">—</span>
+      </div>
+      <img class="tg-scene-img" src="assets/char-scenes/char-camera.svg" alt="الشخصية تصور تقدم الجسم" width="720" height="309" loading="lazy" decoding="async">
+      <div class="tg-statgrid" id="heroStats" style="margin-top:14px"></div>
+      <div class="tg-char tg-char-scene" id="heroChar" data-char="flex" aria-hidden="true"></div>
+      <button type="button" class="tg-char-tap tg-char-tap-scene" id="charTap" aria-label="رسالة تحفيزية من الشخصية"></button>
+      <div class="tg-bubble" id="charBubble" aria-live="polite"></div>
+    </section>
+
+    <section class="tg-card tg-acc tg-acc-rose" id="baCard" aria-label="قبل وبعد" hidden>
+      <div class="tg-card-head">
+        <span class="tg-head-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="8" height="14" rx="2"/><rect x="13" y="5" width="8" height="14" rx="2"/><path d="M9.5 12h5"/></svg></span>
+        <h2>قبل وبعد</h2>
+        <span class="tg-pill" id="baPill" style="margin-inline-start:auto">—</span>
+      </div>
+      <div class="tg-ba" id="baGrid"></div>
+      <p class="tg-note tg-note-gap">أول صورة أمامية مسجلة جنب أحدث صورة أمامية. اضغط أي صورة لتكبيرها.</p>
+    </section>
+
+    <section class="tg-card tg-acc tg-acc-teal" aria-label="كل الصور">
+      <div class="tg-card-head">
+        <span class="tg-head-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></svg></span>
+        <h2>كل مجموعات الصور</h2>
+      </div>
+      <div id="sets"><p class="tg-note">جاري التحميل…</p></div>
+      <div class="tg-btn-row">
+        <a class="tg-btn tg-btn-secondary" href="body.html">صفحة الجسم</a>
+        <a class="tg-btn tg-btn-primary" href="checkin.html">ارفع صور الأسبوع</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="tg-lbox" id="lb" role="dialog" aria-label="عرض الصورة">
+  <button type="button" id="lbx">إغلاق</button>
+  <img id="lbi" alt="">
+</div>
+
+<nav class="tg-nav" aria-label="التنقل الرئيسي">
+  <a href="gold-home.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></a>
+  <a href="plan4.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6M20 9v6M7 7v10M17 7v10M7 12h10"/></svg><span>التمارين</span></a>
+  <a href="diet.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16a8 8 0 0 1-16 0z"/></svg><span>التغذية</span></a>
+  <a href="progress4.html" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v15.5h16"/><path d="M7.5 15.5l3.5-4 3 2.5 4.5-5.5"/></svg><span>التقدم</span></a>
+  <a href="checkin.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span>متابعة</span></a>
+  <a href="body.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.8" r="2.1"/><path d="M12 8.2v5.3M7.8 10.5h8.4M12 13.5l-2.7 6.3M12 13.5l2.7 6.3"/></svg><span>الجسم</span></a>
+  <a href="more.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>المزيد</span></a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js?v=1"></script>
+<script src="poses/pose-flex.js"></script>
+<script src="hero-char.js?v=14"></script>
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+  function set(id,v){var e=$(id);if(e)e.textContent=v}
+  function html(id,v){var e=$(id);if(e)e.innerHTML=v}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function num(v){return (v==null||v===""||isNaN(+v))?null:+v}
+  function fmt(v){var n=num(v);return n==null?null:String(Math.round(n*10)/10)}
+  function dfw(s){if(!s)return "—";var x=String(s).slice(0,10).split("-");
+    return x.length===3?(x[2]+"/"+x[1]+"/"+x[0]):String(s).slice(0,10)}
+  try{set("todayTxt",new Intl.DateTimeFormat("ar-EG-u-nu-latn",
+    {weekday:"long",day:"numeric",month:"long"}).format(new Date()))}catch(e){}
+
+  var LINES=["صوّر نفسك كل أسبوع، الفرق بيبان في الصور قبل الميزان.",
+    "قارن أول صورة بآخر صورة وهتشوف شغلك.",
+    "نفس الإضاءة ونفس الوقفة كل مرة عشان المقارنة تبقى عادلة.",
+    "برافو، كل مجموعة صور خطوة في رحلتك."];
+  var lineIdx=0,bubbleT=null,flexT=null;
+  function charReact(text){
+    var char=$("heroChar"),bubble=$("charBubble");
+    if(char){char.classList.remove("is-flex");void char.offsetWidth;
+      char.classList.add("is-flex");
+      clearTimeout(flexT);flexT=setTimeout(function(){char.classList.remove("is-flex")},760)}
+    if(bubble&&text){bubble.textContent=text;bubble.classList.add("show");
+      clearTimeout(bubbleT);bubbleT=setTimeout(function(){bubble.classList.remove("show")},3400)}
+  }
+  $("charTap").addEventListener("click",function(){charReact(LINES[lineIdx++%LINES.length])});
+  $("lbx").addEventListener("click",function(){$("lb").classList.remove("on")});
+  $("lb").addEventListener("click",function(e){if(e.target===this)this.classList.remove("on")});
+  function bindPhotos(scope){
+    (scope||document).querySelectorAll(".tg-photo-btn").forEach(function(b){
+      b.addEventListener("click",function(){
+        $("lbi").src=b.getAttribute("data-src");
+        $("lb").classList.add("on");
+      });
+    });
+  }
+  function showEmpty(txt){
+    $("emptyState").hidden=false;$("appMain").hidden=true;
+    if(txt)set("emptyTxt",txt);
+  }
+  function q(p){return Promise.resolve(p).catch(function(e){return {data:null,error:e}})}
+
+  var CID=new URLSearchParams(location.search).get("client")||null;
+  (async function init(){
+    if(!window.supabase||!window.SB){showEmpty("تعذر تحميل صورك، حدّث الصفحة.");return}
+    var db=supabase.createClient(SB.url,SB.key);
+    /* security gate (main): session required even with ?client=; no unfiltered fallback */
+    var s=await q(db.auth.getSession());
+    var sess=s&&s.data&&s.data.session;
+    if(!sess){location.replace('login.html');return}
+    if(!CID)CID=sess.user.id;
+    var R=await Promise.all([
+      q(db.from("profiles").select("full_name").eq("id",CID).maybeSingle()),
+      q(db.from("checkins").select("*").eq("user_id",CID)
+        .order("week_date",{ascending:false}).limit(60))
+    ]);
+    var prof=(R[0]&&R[0].data)||{}, CK=(R[1]&&R[1].data)||[];
+    if(prof.full_name)set("pname","صور تقدم "+prof.full_name);
+    $("appMain").hidden=false;
+
+    /* photo sets: every checkin that has photos, newest first.
+       Order inside photos[] follows body page convention: أمامي، خلفي، جانبي */
+    var LABELS=["أمامي","خلفي","جانبي"];
+    var withP=CK.filter(function(c){return Array.isArray(c.photos)&&c.photos.length});
+    var totalPhotos=withP.reduce(function(a,c){return a+Math.min(c.photos.length,3)},0);
+    set("setsPill",withP.length?("مجموعات: "+withP.length):"لا صور بعد");
+    var firstW=null,lastW=null;
+    CK.slice().reverse().forEach(function(c){var w=num(c.weight);
+      if(w!=null){if(firstW==null)firstW=w;lastW=w}});
+    var dw=(firstW!=null&&lastW!=null&&firstW!==lastW)?+(lastW-firstW).toFixed(1):null;
+    html("heroStats",
+      '<div class="tg-tile tg-acc-purple"><b>'+withP.length+'</b><span>مجموعة صور</span></div>'
+      +'<div class="tg-tile tg-acc-rose"><b>'+totalPhotos+'</b><span>صورة مرفوعة</span></div>'
+      +'<div class="tg-tile tg-acc-green"><b>'+(dw==null?"غير مسجل":((dw>0?"+":"")+fmt(dw)+' <small>كجم</small>'))
+      +'</b><span>تغير الوزن الكلي</span></div>');
+
+    if(!withP.length){
+      html("sets",'<div class="tg-side-flex"><img src="assets/char-scenes/char-waiting.svg" alt="" '
+        +'width="278" height="720" loading="lazy" decoding="async">'
+        +'<div class="grow"><p class="tg-note">مفيش صور مرفوعة لسه. ارفع صور أمامي وخلفي وجانبي '
+        +'من متابعة الأسبوع وستظهر هنا مرتبة بالتاريخ، مع مقارنة قبل وبعد.</p></div></div>');
+      return;
+    }
+
+    /* sign every photo url (checkin-photos bucket, same as body/progress) */
+    var sets=[];
+    for(var i=0;i<withP.length;i++){
+      var c=withP[i],keys=c.photos.slice(0,3),items=[];
+      for(var j=0;j<keys.length;j++){
+        var r=await q(db.storage.from("checkin-photos").createSignedUrl(keys[j],900));
+        var u=(r&&r.data&&r.data.signedUrl)||null;
+        if(u)items.push({u:u,l:LABELS[j]||("صورة "+(j+1))});
+      }
+      if(items.length)sets.push({date:c.week_date,weight:num(c.weight),items:items});
+    }
+    if(!sets.length){
+      html("sets",'<p class="tg-note">تعذر تحميل الصور الآن، حدّث الصفحة.</p>');
+      return;
+    }
+
+    /* before/after: earliest front vs latest front, only with 2+ sets */
+    if(sets.length>=2){
+      var latest=sets[0],earliest=sets[sets.length-1];
+      var lf=latest.items.filter(function(x){return x.l==="أمامي"})[0]||latest.items[0];
+      var ef=earliest.items.filter(function(x){return x.l==="أمامي"})[0]||earliest.items[0];
+      $("baCard").hidden=false;
+      var days=Math.round((new Date(latest.date)-new Date(earliest.date))/864e5);
+      set("baPill",days>0?("بينهما "+days+" يوم"):"مقارنة مباشرة");
+      html("baGrid",
+        '<figure><button type="button" class="tg-photo-btn" data-src="'+esc(ef.u)+'">'
+        +'<img src="'+esc(ef.u)+'" alt="قبل" loading="lazy" decoding="async"></button>'
+        +'<figcaption>قبل · <b>'+esc(dfw(earliest.date))+'</b>'
+        +(earliest.weight!=null?(" · "+fmt(earliest.weight)+" كجم"):"")+'</figcaption></figure>'
+        +'<figure><button type="button" class="tg-photo-btn" data-src="'+esc(lf.u)+'">'
+        +'<img src="'+esc(lf.u)+'" alt="بعد" loading="lazy" decoding="async"></button>'
+        +'<figcaption>بعد · <b>'+esc(dfw(latest.date))+'</b>'
+        +(latest.weight!=null?(" · "+fmt(latest.weight)+" كجم"):"")+'</figcaption></figure>');
+      bindPhotos($("baGrid"));
+    }
+
+    html("sets",sets.map(function(s,idx){
+      return '<div class="tg-photo-set">'
+        +'<div class="tg-photo-set-head"><b>'+esc(dfw(s.date))+'</b>'
+        +(idx===0?'<span class="tg-pill is-done">الأحدث</span>':"")
+        +(s.weight!=null?'<span class="tg-pill" style="margin-inline-start:auto">'
+          +fmt(s.weight)+' كجم</span>':"")
+        +'</div><div class="tg-photo-grid">'
+        +s.items.map(function(x){
+          return '<button type="button" class="tg-photo-btn" data-src="'+esc(x.u)+'">'
+            +'<img src="'+esc(x.u)+'" alt="صورة تقدم '+esc(x.l)+'" loading="lazy" decoding="async">'
+            +'<span>'+esc(x.l)+'</span></button>';
+        }).join("")
+        +'</div></div>';
+    }).join(""));
+    bindPhotos($("sets"));
+  })().catch(function(){showEmpty("تعذر تحميل صورك، حدّث الصفحة.")});
+})();
+</script>
+</body>
+</html>
