@@ -10,19 +10,19 @@
 .cl-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .cl-top .u-h{font-size:22px}
 .cl-sr{flex:1;min-width:200px}
-.cl-add{min-height:48px;padding:0 18px;border:0;border-radius:11px;background:#FF5A1F;color:#fff;font:inherit;font-size:14px;font-weight:900;white-space:nowrap;cursor:pointer;box-shadow:0 6px 16px rgba(255,90,31,.22)}
-.cl-add:hover{background:#F04D13}
-.cl-add:focus-visible{outline:3px solid rgba(255,90,31,.35);outline-offset:2px}
+.cl-add{min-height:48px;padding:0 18px;border:0;border-radius:11px;background:#C9932B;color:#fff;font:inherit;font-size:14px;font-weight:900;white-space:nowrap;cursor:pointer;box-shadow:0 6px 16px rgba(201,147,43,.22)}
+.cl-add:hover{background:#B57F1F}
+.cl-add:focus-visible{outline:3px solid rgba(201,147,43,.35);outline-offset:2px}
 .cl-sr input{width:100%;border:1px solid var(--line);background:var(--card);border-radius:11px;padding:11px 14px;font:inherit;font-size:14px;font-weight:700;color:var(--ink)}
 .cl-sr input::placeholder{color:var(--mut);font-weight:600}
 .kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
 .kpi .k{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);box-shadow:var(--sh);padding:13px 14px;min-width:0}
 .kpi .k span{display:block;font-size:11.5px;font-weight:800;color:var(--mut)}
 .kpi .k b{display:block;font-size:26px;font-weight:900;line-height:1.2;margin-top:4px}
-.kpi .k.acc b{color:#FF5A1F}
+.kpi .k.acc b{color:#C9932B}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .chips button{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:8px 14px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
-.chips button.on{background:rgba(255,90,31,.15);color:#FF9A5C;border-color:rgba(255,90,31,.45)}
+.chips button.on{background:rgba(201,147,43,.15);color:#C9932B;border-color:rgba(201,147,43,.45)}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
 .cl{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);box-shadow:var(--sh);padding:14px;min-width:0}
 .cl-h{display:flex;align-items:center;gap:10px;margin-bottom:11px}
@@ -35,7 +35,7 @@
 .cl-g b{display:block;font-size:13px;font-weight:900;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cl-a{display:flex;gap:7px;flex-wrap:wrap}
 .cl-a a{flex:1;min-width:88px;text-align:center;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:12.5px;font-weight:800;color:var(--ink)}
-.cl-a a.pri{background:rgba(255,90,31,.12);border-color:rgba(255,90,31,.4);color:#FF9A5C}
+.cl-a a.pri{background:rgba(201,147,43,.12);border-color:rgba(201,147,43,.4);color:#C9932B}
 .cl-a a:hover{border-color:#3A424C}
 .emp{background:var(--card);border:1px dashed var(--line);border-radius:var(--rad);padding:26px;text-align:center;color:var(--mut);font-weight:700;font-size:13.5px}
 .cch-bn{display:none}
@@ -43,9 +43,9 @@
 @media(max-width:900px){
  .cch{grid-template-columns:1fr}.cch-nav{display:none}
  .cch-main{padding:14px 13px 92px}
- .cch-bn{display:grid;grid-template-columns:repeat(7,1fr);position:fixed;inset-inline:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 4px 10px;z-index:40}
+ .cch-bn{display:grid;grid-template-columns:repeat(8,1fr);position:fixed;inset-inline:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 4px 10px;z-index:40}
  .cch-bn a,.cch-bn button{display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:800;color:var(--mut);background:none;border:0;padding:4px}
- .cch-bn .on{color:#FF9A5C}
+ .cch-bn .on{color:#C9932B}
 }
 @media(max-width:560px){.list{grid-template-columns:1fr}.cl-top .u-h{font-size:19px}}
 </style><style>html.locked body>*:not(#lgate){display:none!important}
@@ -65,6 +65,7 @@ html.locked #lgate{display:grid}
   <a href="coach-programs.html">البرامج والتمارين</a>
   <a href="coach-diet.html">التغذية والماكروز</a>
   <a href="coach-analytics.html">التحليلات</a>
+  <a href="live.html">المتابعة الحية</a>
   <a href="coach-money.html">المبيعات والمالية</a>
   <a href="coach-settings.html">الإعدادات</a>
  </nav>
@@ -86,7 +87,7 @@ html.locked #lgate{display:grid}
   <div class="kpi">
    <div class="k"><span>إجمالي المتدربين</span><b id="k1">—</b></div>
    <div class="k acc"><span>سجّلوا النهاردة</span><b id="k2">—</b></div>
-   <div class="k"><span>متأخرين (مفيش متابعة ٧ أيام)</span><b id="k3">—</b></div>
+   <div class="k"><span>متأخرين (مفيش متابعة 7 أيام)</span><b id="k3">—</b></div>
    <div class="k"><span>من غير خطة</span><b id="k4">—</b></div>
   </div>
   <div class="chips" id="chips">
@@ -104,6 +105,7 @@ html.locked #lgate{display:grid}
  <a class="on" href="coach-clients.html">المتدربين</a>
  <a href="coach-programs.html">البرامج</a>
  <a href="coach-diet.html">التغذية</a>
+ <a href="live.html">الحية</a>
  <a href="coach-money.html">المالية</a>
  <a href="coach-settings.html">الإعدادات</a>
  <button type="button" class="bn-thm" data-thm aria-label="الوضع الفاتح" title="الوضع الفاتح"></button>
@@ -121,15 +123,16 @@ html.locked #lgate{display:grid}
  let R=[],F='all',Q='';
  function ago(days){if(days==null)return 'مفيش';if(days<=0)return 'النهاردة';if(days===1)return 'إمبارح';return 'قبل '+days+' يوم'}
  function render(){
-  const rows=R.filter(r=>(!Q||r.name.includes(Q))&&(F==='all'||(F==='today'&&r.today)||(F==='late'&&r.late)||(F==='noplan'&&!r.plan)));
+  const norm=t=>String(t||'').toLowerCase().replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ً-ٟ]/g,'');
+  const rows=R.filter(r=>(!Q||norm(r.name).includes(norm(Q)))&&(F==='all'||(F==='today'&&r.today)||(F==='late'&&r.late)||(F==='noplan'&&!r.plan)));
   $('list').innerHTML=rows.length?rows.map(r=>`<article class="cl">
-   <div class="cl-h"><span class="u-av">${esc(r.ini)}</span><div><b><bdi>${esc(r.name)}</bdi></b><small>${r.plan?esc(r.plan):'مفيش خطة'}${r.phase?' · مرحلة '+r.phase:''}</small></div><span class="u-dot ${r.today?'g':r.late?'o':'n'}"></span></div>
+   <div class="cl-h"><span class="u-av">${esc(r.ini)}</span><div><b><a href="coach-home.html?c=${r.id}" style="color:inherit;text-decoration:none"><bdi>${esc(r.name)}</bdi></a></b><small>${r.plan?esc(r.plan):'مفيش خطة'}${r.phase?' · مرحلة '+r.phase:''}${r.joined?' · انضم '+esc(r.joined):''}</small></div><span class="u-dot ${r.today?'g':r.late?'o':'n'}"></span></div>
    <div class="cl-g">
     <div><span>الوزن</span><b>${r.weight!=null?r.weight+' كجم':'—'}</b></div>
     <div><span>النهاردة</span><b>${r.today?'سجّل':'لسه'}</b></div>
     <div><span>آخر متابعة</span><b>${ago(r.days)}</b></div>
    </div>
-   <div class="cl-a"><a class="pri" href="coach-home.html?c=${r.id}">التقرير</a><a href="coach-programs.html">الخطة</a><a href="coach-diet.html">التغذية</a></div>
+   <div class="cl-a"><a class="pri" href="coach-home.html?c=${r.id}">التقرير</a><a href="coach-programs.html?client=${r.id}">الخطة</a><a href="coach-diet.html?client=${r.id}">التغذية</a></div>
   </article>`).join(''):'<div class="emp">مفيش متدرب مطابق للفلتر ده.</div>';
  }
  function counts(){
@@ -152,7 +155,7 @@ html.locked #lgate{display:grid}
   $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;
    F=b.dataset.f;document.querySelectorAll('#chips button').forEach(x=>x.classList.toggle('on',x===b));render()});
   const today=iso(new Date()),f8=iso(new Date(Date.now()-56*DAY));
-  const profs=(await sb.from('profiles').select('id,full_name').eq('role','trainee')).data||[];
+  const pq=await sb.from('profiles').select('id,full_name,created_at').eq('role','trainee'));if(pq.error){$('list').innerHTML='<div class="emp">تعذر تحميل بيانات المتدربين، حدّث الصفحة.</div>';return}const profs=pq.data||[];
   if(!profs.length){$('list').innerHTML='<div class="emp">مفيش متدربين مسجلين لحد دلوقتي. اضغط «إضافة متدرب».</div>';counts();return}
   const ids=profs.map(p=>p.id);
   const [ck,dp,wp,ph,dl,sl,dw]=await Promise.all([
@@ -173,7 +176,7 @@ html.locked #lgate{display:grid}
    const ph1=PH.find(x=>x.client_id===p.id);
    const name=(p.full_name||'').trim()||'بدون اسم';
    return {id:p.id,name,ini:name[0],plan:dpl?dpl.title:(wpl?wpl.title:''),phase:ph1?ph1.phase:null,
-    weight:mine[0]&&mine[0].weight!=null?mine[0].weight:null,days,
+    joined:p.created_at?new Date(p.created_at).toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'}):'',weight:mine[0]&&mine[0].weight!=null?mine[0].weight:null,days,
     late:days==null||days>7,today:act.has(p.id)};
   }).sort((a,b)=>a.name.localeCompare(b.name,'ar'));
   counts();render();
