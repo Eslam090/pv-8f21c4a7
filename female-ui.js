@@ -34,6 +34,13 @@
       im.src=want;
       im.classList.add('is-female-pose');
     });
+    document.querySelectorAll('.tg-muscle-chip img').forEach(function(im){
+      var want=srcFor(dn);
+      if(im.getAttribute('data-fem')===want) return;
+      im.setAttribute('data-fem',want);
+      im.src=want;
+      im.classList.add('is-female-pose');
+    });
     document.querySelectorAll('.tg-ex-fig').forEach(function(fg){
       var im=fg.querySelector('img');
       if(!im) return;
