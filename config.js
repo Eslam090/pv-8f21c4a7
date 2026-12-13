@@ -38,10 +38,10 @@ window.SB={url:"https://lgutkwkezliikzqmibih.supabase.co",key:"sb_publishable_pU
       m.setAttribute('href',fem?'manifest-trainee-female.json':'manifest-trainee.json');
     var a=document.querySelector('link[rel="apple-touch-icon"]');
     if(a&&/icon-(trainee|female)-180/.test(a.getAttribute('href')||''))
-      a.setAttribute('href',fem?'icon-female-180.svg?v=fem1':'icon-trainee-180.svg?v=brand1');
+      a.setAttribute('href',fem?'icon-female-180.svg?v=fem2':'icon-trainee-180.svg?v=brand1');
     var i=document.querySelector('link[rel="icon"][sizes="192x192"]');
     if(i&&/icon-(trainee|female)-192/.test(i.getAttribute('href')||''))
-      i.setAttribute('href',fem?'icon-female-192.svg?v=fem1':'icon-trainee-192.svg?v=brand1');
+      i.setAttribute('href',fem?'icon-female-192.svg?v=fem2':'icon-trainee-192.svg?v=brand1');
   }
   var sess=null;
   for(var k=0;k<localStorage.length;k++){var key=localStorage.key(k);
