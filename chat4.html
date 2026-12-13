@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>محادثة الكوتش — Dr Fit</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0A0A12">
+<link rel="stylesheet" href="trainee-gold.css?v=15">
+<link rel="manifest" href="manifest-trainee.json"><link rel="icon" type="image/png" sizes="192x192" href="icon-trainee-192.svg"><link rel="apple-touch-icon" sizes="180x180" href="icon-trainee-180.svg"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"></head>
+<body class="tg tg-dark">
+<div class="tg-wrap">
+  <header class="tg-header">
+    <div class="tg-header-text">
+      <p class="tg-date" id="todayTxt">—</p>
+      <h1 class="tg-name">محادثة الكوتش</h1>
+      <div class="tg-meta"><span class="tg-chip">كلم مدربك مباشرة</span></div>
+    </div>
+    <a class="tg-bell" href="notifications.html" aria-label="الإشعارات">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+    </a>
+  </header>
+  <section class="tg-card tg-empty" id="emptyState" hidden>
+    <img class="tg-empty-img" src="assets/char-scenes/char-waiting.svg" alt="" width="278" height="720" loading="lazy" decoding="async">
+    <p id="emptyTxt">سجّل الدخول أولًا لعرض بياناتك.</p>
+    <a class="tg-btn" href="login.html">تسجيل الدخول</a>
+  </section>
+  <main id="appMain" hidden>
+    <section class="tg-card tg-acc tg-acc-teal tg-scene-hero" aria-label="مدربك معك">
+      <div class="tg-card-head">
+        <span class="tg-head-ico"><img src="assets/icons-char/char-coach.svg" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+        <h2>مدربك معك</h2>
+        <span class="tg-pill" id="heroPill" style="margin-inline-start:auto">—</span>
+      </div>
+      <img class="tg-scene-img" src="assets/char-scenes/char-chat.svg" alt="الشخصية تحمل هاتفًا برسائل المحادثة" width="720" height="309" loading="lazy" decoding="async">
+      <div class="tg-char tg-char-scene" id="heroChar" data-char="coach" aria-hidden="true"></div>
+      <button type="button" class="tg-char-tap tg-char-tap-scene" id="charTap" aria-label="رسالة تحفيزية من الشخصية"></button>
+      <div class="tg-bubble" id="charBubble" aria-live="polite"></div>
+    </section>
+    <section class="tg-card tg-acc tg-acc-teal" aria-label="المحادثة">
+      <div class="tg-card-head">
+        <span class="tg-head-ico"><img src="assets/icons-char/char-coach.svg" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+        <h2 id="coachName">مدربك</h2>
+        <span class="tg-pill" style="margin-inline-start:auto">رد المدرب يظهر هنا</span>
+      </div>
+      <div class="tg-chat-list" id="chatList"><p class="tg-note">جاري التحميل…</p></div>
+      <p class="tg-note" id="chatErr" role="alert"></p>
+      <div class="tg-composer">
+        <input id="chatInput" type="text" maxlength="2000" placeholder="اكتب رسالة لمدربك…" aria-label="اكتب رسالة لمدربك">
+        <button type="button" class="tg-send" id="sendBtn" aria-label="إرسال الرسالة">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg>
+        </button>
+      </div>
+      <a class="tg-menu-row tg-acc-green" style="margin-top:12px" href="https://wa.me/201094042817" target="_blank" rel="noopener">
+        <span class="tg-menu-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg></span>
+        <span class="tg-menu-text"><b>واتساب المدرب</b><span>لو الموضوع مستعجل</span></span>
+        <span class="tg-menu-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>
+      </a>
+    </section>
+  </main>
+</div>
+<nav class="tg-nav" aria-label="التنقل الرئيسي">
+  <a href="gold-home.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></a>
+  <a href="plan4.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6M20 9v6M7 7v10M17 7v10M7 12h10"/></svg><span>التمارين</span></a>
+  <a href="diet.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16a8 8 0 0 1-16 0z"/></svg><span>التغذية</span></a>
+  <a href="progress4.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v15.5h16"/><path d="M7.5 15.5l3.5-4 3 2.5 4.5-5.5"/></svg><span>التقدم</span></a>
+  <a href="checkin.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span>متابعة</span></a>
+  <a href="body.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.8" r="2.1"/><path d="M12 8.2v5.3M7.8 10.5h8.4M12 13.5l-2.7 6.3M12 13.5l2.7 6.3"/></svg><span>الجسم</span></a>
+  <a href="more.html" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>المزيد</span></a>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js?v=1"></script>
+<script src="poses/pose-coach.js"></script>
+<script src="hero-char.js?v=14"></script>
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+  function set(id,v){var e=$(id);if(e)e.textContent=v}
+  function html(id,v){var e=$(id);if(e)e.innerHTML=v}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  try{set("todayTxt",new Intl.DateTimeFormat("ar-EG-u-nu-latn",
+    {weekday:"long",day:"numeric",month:"long"}).format(new Date()))}catch(e){}
+  var lineIdx=0,bubbleT=null,flexT=null;
+  function charReact(text){
+    var char=$("heroChar"),bubble=$("charBubble");
+    if(char){char.classList.remove("is-flex");void char.offsetWidth;
+      char.classList.add("is-flex");
+      clearTimeout(flexT);flexT=setTimeout(function(){char.classList.remove("is-flex")},760)}
+    if(bubble&&text){bubble.textContent=text;bubble.classList.add("show");
+      clearTimeout(bubbleT);bubbleT=setTimeout(function(){bubble.classList.remove("show")},3400)}
+  }
+  function bindChar(lines){var t=$("charTap");if(t)t.addEventListener("click",function(){charReact(lines[lineIdx++%lines.length])})}
+  function showEmpty(txt){$("emptyState").hidden=false;var m=$("appMain");if(m)m.hidden=true;if(txt)set("emptyTxt",txt)}
+  function q(p){return Promise.resolve(p).catch(function(e){return {data:null,error:e}})}
+  var ACCS=["tg-acc-orange","tg-acc-green","tg-acc-blue","tg-acc-purple","tg-acc-rose","tg-acc-teal"];
+  function fmtDate(d){try{return new Intl.DateTimeFormat("ar-EG-u-nu-latn",{day:"numeric",month:"long"}).format(d)}catch(e){return d.toISOString().slice(0,10)}}
+
+  bindChar(["مدربك على بعد رسالة، اسأل براحتك.","سؤال صغير النهاردة يوفّر تعب بكرة.","برافو إنك بتتابع مع مدربك."]);
+  var CLIENT=new URLSearchParams(location.search).get("client")||null;
+  var db=null,me=null,coach=null,pollT=null;
+  function fmtTime(t){var d=new Date(t);var h=d.getHours(),m=String(d.getMinutes()).padStart(2,"0");
+    return (h%12||12)+":"+m+(h<12?" ص":" م")}
+  function paint(msgs){
+    if(!msgs.length){
+      html("chatList",'<div class="tg-side-flex"><img src="assets/char-scenes/char-waiting.svg" alt="" width="278" height="720" loading="lazy" decoding="async"><div class="grow"><p class="tg-note">مفيش رسايل لسه. ابعت أول رسالة لمدربك من تحت.</p></div></div>');
+      return;
+    }
+    html("chatList",msgs.map(function(m){
+      var mine=m.sender_id===me;
+      return '<div class="tg-msg '+(mine?"me":"")+'">'
+        +(mine?"":'<img src="assets/icons-char/char-coach.svg" alt="" width="240" height="240" loading="lazy" decoding="async">')
+        +'<div class="bub">'+esc(m.body)+'<time>'+fmtTime(m.created_at)+'</time></div></div>';
+    }).join(""));
+    var list=$("chatList");list.scrollTop=list.scrollHeight;
+  }
+  function load(){
+    return q(db.from("messages").select("id,sender_id,recipient_id,body,created_at,read_at")
+      .or("and(sender_id.eq."+me+",recipient_id.eq."+coach.id+"),and(sender_id.eq."+coach.id+",recipient_id.eq."+me+")")
+      .order("created_at",{ascending:true}).limit(300))
+      .then(function(r){paint((r&&r.data)||[])});
+  }
+  function markRead(){
+    return q(db.from("messages").update({read_at:new Date().toISOString()})
+      .eq("recipient_id",me).eq("sender_id",coach.id).is("read_at",null).select("id"));
+  }
+  function send(){
+    var inp=$("chatInput"),t=inp.value.trim();if(!t)return;
+    inp.value="";$("sendBtn").disabled=true;
+    q(db.from("messages").insert({sender_id:me,recipient_id:coach.id,body:t})).then(function(r){
+      $("sendBtn").disabled=false;
+      if(r&&r.error){inp.value=t;set("chatErr","مقدرتش أبعت، جرّب تاني.");return}
+      set("chatErr","");charReact("وصلت لمدربك، برافو.");load();
+    });
+  }
+  (async function init(){
+    if(!window.supabase||!window.SB){showEmpty("تعذر تحميل المحادثة، حدّث الصفحة.");return}
+    db=supabase.createClient(SB.url,SB.key);
+    var s=await q(db.auth.getSession());
+    var sess=s&&s.data&&s.data.session;
+    if(!sess){location.replace('login.html');return}
+    me=sess.user.id;
+    if(CLIENT&&CLIENT!==me){showEmpty("المحادثة متاحة من حساب المتدرب نفسه فقط.");return}
+    var pr=await q(db.from("profiles").select("role").eq("id",me).maybeSingle());
+    if(!pr.data||pr.data.role!=="trainee"){showEmpty("المحادثة متاحة لحساب المتدرب فقط.");return}
+    var cr=await q(db.from("profiles").select("id,full_name").eq("role","coach").limit(1));
+    coach=cr.data&&cr.data[0];
+    if(!coach){showEmpty("تعذر الوصول لمدربك حاليًا.");return}
+    $("appMain").hidden=false;
+    set("heroPill",coach.full_name||"مدربك");
+    set("coachName",coach.full_name||"مدربك");
+    await load();await markRead();
+    $("sendBtn").addEventListener("click",send);
+    $("chatInput").addEventListener("keydown",function(e){
+      if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
+    pollT=setInterval(function(){if(document.hidden)return;load();markRead()},15000);
+  })().catch(function(){showEmpty("تعذر تحميل المحادثة، حدّث الصفحة.")});
+})();
+</script>
+</body>
+</html>
