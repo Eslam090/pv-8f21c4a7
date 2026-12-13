@@ -51,9 +51,9 @@ transition:opacity .25s,transform .25s;box-shadow:0 12px 24px -8px rgba(0,0,0,.6
 <a class="back" href="index.html">← الموقع الرئيسي</a>
 <div class="brand"><div><div class="wm">Dr Fit</div><div class="tag">تطبيق متدربي د. إسلام راشد</div></div></div>
 <div class="hero"><h1>أهلا بعودتك!</h1>
-<p class="sub">سجّل دخولك بالإيميل وكلمة المرور، وتفتح على الرئيسية على طول.</p></div>
-<label for="em">الإيميل</label>
-<input id="em" type="email" autocomplete="email" dir="ltr" required>
+<p class="sub">سجّل دخولك بالإيميل أو اسم المستخدم وكلمة المرور، وتفتح على الرئيسية على طول.</p></div>
+<label for="em">الإيميل أو اسم المستخدم</label>
+<input id="em" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" dir="ltr" required>
 <label for="pw">كلمة المرور</label>
 <div class="pwr" dir="ltr"><input id="pw" type="password" autocomplete="current-password" dir="ltr" required>
 <button type="button" class="eye" id="eye" aria-label="إظهار كلمة المرور"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
@@ -70,8 +70,13 @@ const $=id=>document.getElementById(id);
 const sb=supabase.createClient(SB.url,SB.key,window.SB_OPTS);
 const msg=(t,ok)=>{$('am').textContent=t||'';$('am').style.color=ok?'#3DDC97':'#FF9B8A'};
 const normId=v=>{v=String(v||'').trim();return v.indexOf('@')<0?(v.toLowerCase()+'@trainees.dr-eslam.de5.net'):v};
+const resolveId=async v=>{v=String(v||'').trim();if(!v)return '';if(v.indexOf('@')>=0)return v;
+  const low=v.toLowerCase().replace(/\s+/g,'');
+  try{const {data}=await withTimeout(sb.rpc('alias_email',{a:low}),5000);
+    if(data&&String(data).indexOf('@')>=0)return String(data).trim();}catch(e){}
+  return normId(low);};
 $('fg').onclick=async()=>{
-  const em=normId($('em').value);
+  const em=await resolveId($('em').value);
   if(!em)return msg('اكتب إيميلك في خانة الإيميل الأول، وبعد كده اضغط نسيت كلمة المرور.');
   $('fg').disabled=true;
   const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+'/pwchange.html'});
@@ -95,7 +100,7 @@ async function land(session){
 }
 (async()=>{try{const {data}=await withTimeout(sb.auth.getSession(),4000);if(data&&data.session){await land(data.session)}}catch(e){}})();
 async function directLogin(em,pw){
-  em=normId(em);
+  if(String(em).indexOf('@')<0)em=normId(em);
   const r=await fetch(SB.url+'/auth/v1/token?grant_type=password',{method:'POST',
     headers:{'apikey':SB.key,'Content-Type':'application/json'},
     body:JSON.stringify({email:em,password:pw})});
@@ -107,7 +112,7 @@ async function directLogin(em,pw){
 }
 $('f').addEventListener('submit',async e=>{
   e.preventDefault();msg('');
-  const em=normId($('em').value),pw=$('pw').value;
+  const em=await resolveId($('em').value),pw=$('pw').value;
   if(!em||!pw)return msg('اكتب الإيميل وكلمة المرور');
   $('go').disabled=true;$('go').textContent='بيدخل...';
   try{
