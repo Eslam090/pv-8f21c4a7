@@ -28,4 +28,17 @@
   window.MUSCLE_NAME={chest:"الصدر",back:"الظهر",shoulders:"الأكتاف",
     biceps:"البايسبس",triceps:"الترايسبس",abs:"البطن",legs:"الأرجل",
     glutes:"الجلوتس",calves:"السمانة",cardio:"الكارديو"};
+  /* all muscles of a day: every keyword in the day label (e.g.
+     «صدر + ترايسبس») plus each exercise's own muscle, unique, in order */
+  window.MUSCLES_OF=function(label,names){
+    var out=[],seen={};
+    function add(m){if(m&&!seen[m]){seen[m]=1;out.push(m)}}
+    var l=String(label||"");
+    RULES.map(function(r){var m=l.match(r[1]);return [r[0],m?m.index:-1]})
+      .filter(function(p){return p[1]>=0})
+      .sort(function(a,b){return a[1]-b[1]})
+      .forEach(function(p){add(p[0])});
+    (names||[]).forEach(function(n){add(window.MUSCLE_OF(n,""))});
+    return out;
+  };
 })();

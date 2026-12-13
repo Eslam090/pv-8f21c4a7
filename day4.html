@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#0B0B0F">
-<link rel="stylesheet" href="trainee-gold.css?v=15">
+<link rel="stylesheet" href="trainee-gold.css?v=16">
 <link rel="manifest" href="manifest-trainee.json"><link rel="icon" type="image/png" sizes="192x192" href="icon-trainee-192.svg"><link rel="apple-touch-icon" sizes="180x180" href="icon-trainee-180.svg"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"></head>
 <body class="tg tg-dark">
 <div class="tg-wrap">
@@ -35,11 +35,12 @@
   <main id="appMain" hidden>
 
     <section class="tg-card tg-acc tg-acc-orange tg-day-hero" id="heroCard" aria-label="ملخص يوم التمرين">
-      <img class="tg-day-hero-img" src="assets/day/muscle-hero.svg" alt="" width="427" height="640" loading="lazy" decoding="async">
+      <img class="tg-day-hero-img" id="dayHeroImg" src="assets/day/muscle-hero.svg" alt="العضلات المستهدفة اليوم" width="427" height="640" loading="lazy" decoding="async">
       <div class="tg-day-body">
         <p class="tg-plan-kicker" id="dayKicker">يوم التمرين</p>
         <h2 class="tg-plan-title" id="dyName">يوم التمرين</h2>
         <p class="tg-plan-sub" id="dySub">سجّل كل مجموعة بعد ما تخلصها.</p>
+        <div class="tg-day-muscles" id="dayMuscles" aria-label="عضلات اليوم"></div>
         <div class="tg-day-ringrow">
           <div class="tg-ring tg-day-ring" id="dayRing"><i id="dayRingTxt">—<span>من اليوم</span></i></div>
           <div>
@@ -132,7 +133,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js?v=1"></script>
-<script src="muscle-map.js?v=1"></script>
+<script src="muscle-map.js?v=2"></script>
 <script src="poses/pose-explain.js"></script>
 <script src="hero-char.js?v=14"></script>
 <script>
@@ -280,7 +281,7 @@
       +'<p class="tg-ex-last">آخر أداء: '+esc(prevTxt(x.id))+'</p>'
       +(note?'<p class="tg-ex-note">'+esc(note)+'</p>':"")
       +'</div>'
-      +'<img class="tg-muscle-ico" src="'+window.MUSCLE_ICON(x.name,x.section_label)+'" alt="العضلة المستهدفة" width="240" height="240" loading="lazy" decoding="async">'
+      +'<span class="tg-muscle-tag"><img class="tg-muscle-ico" src="'+window.MUSCLE_ICON(x.name,x.section_label)+'" alt="العضلة المستهدفة" width="240" height="240" loading="lazy" decoding="async"><b>'+esc(window.MUSCLE_NAME[window.MUSCLE_OF(x.name,x.section_label)]||"العضلة")+'</b></span>'
       +'<span class="tg-ex-count">'+dc+"/"+n+'</span></div>'
       +'<div class="tg-set-head"><span>المجموعة</span><span>آخر أداء</span><span>كجم</span><span>عدة</span><span></span></div>'
       +rows+'</article>';
@@ -332,6 +333,19 @@
       set("dyName","يوم "+dayNo+" — "+ex[0].section_label);
       set("dayMeta","يوم "+dayNo+" · "+ex[0].section_label);
     }else set("dyName","يوم "+dayNo);
+    /* hero anatomy matches today's muscles, each with its own shape */
+    var mus=window.MUSCLES_OF(ex[0]?ex[0].section_label:"",
+      ex.map(function(x){return x.name}));
+    if(mus.length){
+      var hi=$("dayHeroImg");
+      hi.src="assets/icons-muscle/"+mus[0]+".svg";
+      hi.alt="عضلات اليوم: "+mus.map(function(m){
+        return window.MUSCLE_NAME[m]||m}).join(" و");
+      $("dayMuscles").innerHTML=mus.map(function(m){
+        return '<span class="tg-muscle-chip"><img src="assets/icons-muscle/'+m
+          +'.svg" alt="" width="240" height="240" loading="lazy" decoding="async"><b>'
+          +esc(window.MUSCLE_NAME[m]||m)+"</b></span>"}).join("");
+    }
     $("dyList").innerHTML=ex.length?ex.map(exCard).join("")
       :'<section class="tg-card tg-empty"><img class="tg-empty-img" src="assets/day/empty-gym.svg" alt="" width="640" height="427" loading="lazy" decoding="async">'
        +'<p>لا توجد تمارين مسجلة في هذا اليوم بعد.</p>'
