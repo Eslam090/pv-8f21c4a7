@@ -1905,8 +1905,7 @@ body.tg-dark .tg-coach-btn{margin-top:5px;min-height:42px}
 /* ===== v26: no decorative images on trainee pages (owner 2026-12-13) =====
    Kept: logo/brand, meal photos, exercise/muscle anatomy, client progress photos. */
 body.tg-dark .tg-empty-img,body.tg-dark .tg-life-char,body.tg-dark .tg-menu-thumb,
-body.tg-dark .tg-coach-avatar,body.tg-dark .tg-char,body.tg-dark .tg-char-tap,
-body.tg-dark .tg-bubble,body.tg-dark img[src*="assets/icons-char/"],
+body.tg-dark .tg-coach-avatar,body.tg-dark img[src*="assets/icons-char/"],
 body.tg-dark img[src*="assets/char-scenes/"],body.tg-dark img[src*="empty-gym"],
 body.tg-dark img[src*="trophy-finish"]{display:none!important}
 body.tg-dark .tg-plan-hero,body.tg-dark .tg-scene-hero,body.tg-dark .tg-prog-hero,
@@ -1932,7 +1931,6 @@ body.tg-dark .tg-goal{padding:10px 8px}
 /* ===== v27: character figures fully removed from trainee pages (owner 2026-12-13)
    Kept only: brand logo face (header/nav), login character, muscle anatomy,
    meal photos, client progress photos. No reserved space for figures. */
-body.tg-dark .tg-char,body.tg-dark .tg-char-tap,body.tg-dark .tg-bubble,
 body.tg-dark .tg-coach-avatar,body.tg-dark .tg-life-char,body.tg-dark .tg-empty-img,
 body.tg-dark [data-char],body.tg-dark img[src*="assets/icons-char/"],
 body.tg-dark img[src*="assets/char-scenes/"],body.tg-dark img[src*="poses/"]{display:none!important}
