@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>تصميم 5 — الداكن الكامل — معاينة الرئيسية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF3FB;--card:#fff;--ink:#17233B;--muted:#7A8699;--orange:#FF7A00;--orange2:#FF9500;
+--teal:#2EC4C6;--green:#22B573;--blue:#2E9BE6;--purple:#8B5CF6;--radius:24px;
+--shadow:0 8px 28px rgba(23,35,59,.08);--gap:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:linear-gradient(180deg,#F4F8FE,#EAF1FB);color:var(--ink);
+font-family:"Cairo",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 104px}
+a{color:inherit}button{font-family:inherit}
+.card{position:relative;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+padding:16px;margin-top:var(--gap);overflow:visible}
+.card-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.card-head h2{margin:0;flex:1;font-size:16.5px;font-weight:800}
+.card-link{display:inline-flex;align-items:center;min-height:48px;padding:4px 12px;border-radius:999px;
+background:#EAF2FE;color:#2E6BE6;font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap}
+.char{position:absolute!important;pointer-events:none!important;overflow:visible;z-index:5}
+.char img{display:block;width:100%;height:auto;position:relative;z-index:1;
+filter:drop-shadow(0 10px 14px rgba(23,35,59,.25))}
+.char::after{content:"";position:absolute;z-index:0;left:10%;right:10%;bottom:-6px;height:16px;border-radius:50%;
+background:radial-gradient(ellipse at center,rgba(23,35,59,.32),rgba(23,35,59,.10) 55%,transparent 72%)}
+/* header */
+.hdr{display:flex;align-items:center;gap:8px}
+.name-pill{display:inline-flex;align-items:center;min-height:48px;padding:6px 16px;background:#fff;
+border-radius:999px;box-shadow:var(--shadow);font-size:14px;font-weight:800;white-space:nowrap}
+.icon-circle{flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:#fff;box-shadow:var(--shadow);
+display:grid;place-items:center;text-decoration:none;position:relative}
+.icon-circle svg{width:21px;height:21px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icon-circle .dot{position:absolute;top:9px;inset-inline-end:11px;width:9px;height:9px;border-radius:50%;
+background:var(--orange);border:2px solid #fff}
+.date-pill{margin-inline-start:auto;display:inline-flex;align-items:center;gap:7px;min-height:48px;
+padding:6px 14px;background:#fff;border-radius:999px;box-shadow:var(--shadow);
+font-size:12.5px;font-weight:800;white-space:nowrap}
+.date-pill svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round}
+.subline{margin:10px 4px 0;font-size:12.5px;font-weight:700;color:var(--muted)}
+.subline b{color:var(--orange)}
+/* hero */
+.hero{margin-top:14px;border-radius:28px;padding:20px 18px 18px;color:#fff;position:relative;overflow:visible;
+background:linear-gradient(120deg,#FF6A00 0%,var(--orange) 45%,var(--orange2) 100%);
+box-shadow:0 16px 36px rgba(255,122,0,.38)}
+.hero .wm{position:absolute;top:26px;left:44%;width:120px;opacity:.16;transform:rotate(-18deg);pointer-events:none}
+.hero .wm svg{width:100%;fill:#fff}
+.hero-row{display:flex;align-items:center;gap:10px;position:relative;z-index:2}
+.hero-text{flex:1;min-width:0}
+.hero-label{margin:0;font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px}
+.hero-label svg{width:18px;height:18px;fill:#FFD9A8}
+.hero-num{display:flex;align-items:flex-end;gap:7px;margin-top:2px}
+.hero-num b{font-size:62px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.hero-num span{font-size:17px;font-weight:800;padding-bottom:8px}
+.ring{position:relative;flex:0 0 auto;width:132px;height:132px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .track{fill:none;stroke:rgba(255,255,255,.35);stroke-width:13}
+.ring .arc{fill:none;stroke:url(#ringGrad);stroke-width:13;stroke-linecap:round}
+.ring-c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring-c b{font-size:34px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.ring-c span{font-size:11.5px;font-weight:700;opacity:.95}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative;z-index:2}
+.hpill{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:5px 14px;border-radius:999px;
+background:rgba(255,255,255,.20);border:1px solid rgba(255,255,255,.35);font-size:13px;font-weight:800}
+.hpill .ck{width:19px;height:19px;border-radius:50%;background:var(--green);display:grid;place-items:center;flex:0 0 auto}
+.hpill .ck svg{width:11px;height:11px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.hpill b{font-variant-numeric:tabular-nums}
+/* quick access */
+.quick{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.tile{min-height:86px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+gap:6px;text-decoration:none;padding:8px 2px;text-align:center}
+.tile svg{width:27px;height:27px}
+.tile span{font-size:10.5px;font-weight:800;line-height:1.35}
+.t-orange{background:#FFEAD9}.t-orange span{color:#9A4A00}.t-orange svg{fill:#FF7A00}
+.t-sky{background:#DDF2FD}.t-sky span{color:#0B5E8C}.t-sky svg{fill:#29B6E8}
+.t-lav{background:#EFE6FD}.t-lav span{color:#5B21B6}.t-lav svg{fill:#8B5CF6}
+.t-blue{background:#DCEBFD}.t-blue span{color:#1D4ED8}.t-blue svg{fill:#2E7DE6}
+.t-green{background:#DFF6E4}.t-green span{color:#14713C}.t-green svg{fill:#22B573}
+.t-purple{background:#E9E4FD}.t-purple span{color:#5B21B6}.t-purple svg{fill:#7C5CFC}
+/* workout */
+.wo-row{display:flex;align-items:center;gap:10px}
+.wo-text{flex:1;min-width:0}
+.wo-title{font-size:15.5px;font-weight:800}
+.wo-sub{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.pill{flex:0 0 auto;font-size:11.5px;font-weight:800;border-radius:999px;padding:6px 12px;
+background:#FFEAD9;color:#9A4A00;white-space:nowrap}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;width:100%;margin-top:12px;
+border:0;border-radius:18px;background:linear-gradient(120deg,#FF6A00,var(--orange2));color:#fff;
+font-size:16.5px;font-weight:800;text-decoration:none;box-shadow:0 10px 24px rgba(255,122,0,.35)}
+.btn:active{transform:scale(.985)}
+/* meals */
+.macros{display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:10px;margin-bottom:12px;
+border-bottom:1px solid #EDF1F8;text-align:center}
+.macro b{display:block;font-size:18px;font-weight:800;color:var(--orange);font-variant-numeric:tabular-nums}
+.macro span{font-size:11px;font-weight:700;color:var(--muted)}
+.meals{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.meal{border-radius:18px;padding:10px 8px 8px;text-decoration:none;min-height:132px;display:flex;flex-direction:column}
+.meal .m-name{font-size:13px;font-weight:800;display:flex;align-items:center;gap:4px}
+.meal .m-st{font-size:11px;font-weight:800;margin-top:1px}
+.meal .m-st.done{color:var(--green)}.meal .m-st.wait{color:var(--muted)}
+.meal img{width:100%;height:52px;object-fit:cover;border-radius:12px;margin-top:auto}
+.meal .m-time{font-size:11px;font-weight:700;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+.meal .ck{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto}
+.meal .ck svg{width:9px;height:9px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.ck-done{background:var(--green)}.ck-wait{background:#B9C4D6}
+.m-peach{background:#FFF1E4}.m-mint{background:#EAF8EE}.m-lilac{background:#F1EBFE}.m-sky{background:#E8F4FE}
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:var(--gap);position:relative}
+.split .card{margin-top:0;padding:15px 14px}
+.water-card{background:linear-gradient(160deg,#E3F4FE,#CDEBFD)}
+.water-card h3,.prog-card h3{margin:0;font-size:14.5px;font-weight:800;display:flex;align-items:center;gap:6px}
+.water-card h3 svg{width:18px;height:18px;fill:#29B6E8}
+.water-num{margin-top:8px;font-size:24px;white-space:nowrap;font-weight:800;font-variant-numeric:tabular-nums}
+.water-num small{font-size:13px;color:var(--muted);font-weight:700}
+.glass{position:absolute;inset-inline-end:10px;top:42px;width:38px;opacity:.95;pointer-events:none}
+.water-num{padding-inline-end:46px}
+.bar{height:9px;border-radius:99px;background:rgba(255,255,255,.75);overflow:hidden;margin:10px 0 12px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#29B6E8,#2E7DE6)}
+.wbtns{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.wbtns button{min-height:48px;border:0;border-radius:999px;background:#fff;color:var(--ink);
+font-size:12.5px;font-weight:800;box-shadow:0 3px 10px rgba(23,35,59,.08);cursor:pointer;font-variant-numeric:tabular-nums}
+.prog-card{background:linear-gradient(160deg,#F3EDFE,#E9E0FD)}
+.prog-card h3 svg{width:18px;height:18px;fill:var(--purple)}
+.prog-sub{margin:3px 0 0;font-size:11.5px;font-weight:700;color:var(--muted)}
+.chart{margin-top:10px;position:relative}
+.chart svg{width:100%;display:block}
+.badge{position:absolute;top:-4px;inset-inline-start:38%;background:var(--orange);color:#fff;
+font-size:11px;font-weight:800;border-radius:9px;padding:3px 8px;font-variant-numeric:tabular-nums}
+.prog-btn{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:10px;border-radius:999px;
+background:linear-gradient(120deg,#FF6A00,var(--orange2));color:#fff;font-size:13.5px;font-weight:800;text-decoration:none}
+/* coach */
+.note{margin:0;font-size:13.5px;line-height:1.8;color:var(--muted);
+display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* nav */
+.nav{position:fixed;left:10px;right:10px;bottom:10px;z-index:50;display:flex;background:#fff;
+border-radius:26px;box-shadow:0 12px 34px rgba(23,35,59,.16);padding:7px 6px}
+.nav a{flex:1 1 0;min-width:0;min-height:56px;text-decoration:none;color:var(--ink);border-radius:19px;
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:800}
+.nav a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav a span{white-space:nowrap}
+.nav a.on{background:#FFEAD9;color:var(--orange)}
+
+body:has(.d5){background:radial-gradient(120% 60% at 50% 0%,#23232B 0%,#101014 55%)}
+.d5{color:#F5EFE2;padding-top:64px}
+.d5 .name-pill,.d5 .icon-circle,.d5 .date-pill{background:#1D1D24;color:#F5EFE2;
+ box-shadow:0 8px 24px rgba(0,0,0,.45);border:1px solid rgba(224,180,74,.30)}
+.d5 .icon-circle svg,.d5 .date-pill svg{stroke:#F2C14E}
+.d5 .subline{color:#A79F92}.d5 .subline b{color:#F2C14E}
+.d5 .hero{background:linear-gradient(150deg,#26262E,#121218 60%,#0C0C10);
+ border:1px solid rgba(224,180,74,.5);box-shadow:0 20px 44px rgba(0,0,0,.55);overflow:visible}
+.d5 .hero .wm svg{fill:#e0b44a}.d5 .hero .wm{opacity:.10}
+.d5 .hero-label{color:#E9D9AE}.d5 .hero-num b{color:#F2C14E;font-size:44px}
+.d5 .hero-label{white-space:nowrap;font-size:13.5px}
+.d5 .ring .track{stroke:rgba(255,255,255,.14)}
+.d5 .hpill{background:rgba(255,255,255,.07);border-color:rgba(224,180,74,.4);color:#F5EFE2}
+.d5 .hero-text{margin-inline-start:104px}
+.d5 .hero-pills{display:grid;grid-template-columns:1fr 1fr;padding-inline-start:104px}
+.d5 .hpill{justify-content:center;font-size:11.5px;padding:6px 6px;border-radius:16px;white-space:nowrap;min-height:44px;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.d5 .floor{position:absolute;left:6%;right:6%;bottom:-24px;height:42px;border-radius:50%;
+ border:2px solid rgba(224,180,74,.55);box-shadow:0 0 24px rgba(224,180,74,.35);pointer-events:none}
+.d5 .card{background:#1B1B22;border:1px solid rgba(224,180,74,.22);box-shadow:0 12px 32px rgba(0,0,0,.45)}
+.d5 .card-head h2{color:#F2C14E}
+.d5 .card-link{background:rgba(224,180,74,.14);color:#F2C14E}
+.d5 .wo-sub,.d5 .note,.d5 .meal .m-time,.d5 .macro span,.d5 .prog-sub{color:#A79F92}
+.d5 .pill{background:rgba(224,180,74,.16);color:#F2C14E}
+.d5 .btn{background:linear-gradient(120deg,#E9B94E,#C9962E);color:#1a1408;box-shadow:0 12px 28px rgba(224,180,74,.35)}
+.d5 .tile{background:#23232C!important}
+.d5 .tile span{color:#E9D9AE!important}
+.d5 .macros{border-bottom-color:rgba(224,180,74,.18)}
+.d5 .macro b{color:#F2C14E}
+.d5 .meal{background:#23232C!important}
+.d5 .water-card{background:linear-gradient(160deg,#16283A,#101C2A)}
+.d5 .prog-card{background:linear-gradient(160deg,#241B38,#171126)}
+.d5 .wbtns button{background:#23232C;color:#F5EFE2;border:1px solid rgba(224,180,74,.3)}
+.d5 .bar{background:rgba(255,255,255,.14)}
+.d5 .prog-btn{background:linear-gradient(120deg,#E9B94E,#C9962E);color:#1a1408}
+.d5 .quick-wrap{margin-top:40px}
+body:has(.d5) .nav{background:#17171E;border:1px solid rgba(224,180,74,.30)}
+body:has(.d5) .nav a{color:#A79F92}
+body:has(.d5) .nav a.on{background:rgba(224,180,74,.18);color:#F2C14E}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="d5"><header class="hdr" style="position:relative">
+    <span class="name-pill">متدرب تجريبي</span>
+    <a class="icon-circle" href="notifications.html" aria-label="الإشعارات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="dot"></span></a>
+    <span class="date-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M8 3.5v4M16 3.5v4M4 10.5h16"/></svg>الأحد، 13 ديسمبر</span>
+  </header>
+  <p class="subline">مدة البرنامج: <b>3 شهور</b> · الهدف: خسارة الدهون وبناء العضلات</p><section class="hero" style="" aria-label="الوزن"><div class="wm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 5v14H4a1.5 1.5 0 0 1-1.5-1.5v-11A1.5 1.5 0 0 1 4 5h2.5zm11 0H20a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 20 19h-2.5V5zM9 8.5v7H7.6v-7H9zm7.4 0v7H15v-7h1.4zM9.8 10.8h4.4v2.4H9.8z"/></svg></div>
+    <div class="hero-row">
+      <div class="hero-text" style="">
+        <p class="hero-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c1 3.2-.6 4.9-2 6.4C8.7 10.3 8 11.6 8 13.4A4.6 4.6 0 0 0 12.6 18 4.8 4.8 0 0 0 17.4 13c0-1.5-.5-2.7-1.2-3.9-.4 1-1 1.7-1.9 2.2.3-2.9-.6-6-2.3-8.8z"/></svg>الوزن الحالي</p>
+        <div class="hero-num"><b>86.5</b><span>كجم</span></div>
+      </div>
+      <div class="ring" style="width:96px;height:96px">
+      <svg viewBox="0 0 132 132"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFB25E"/><stop offset=".55" stop-color="#FF7A00"/><stop offset="1" stop-color="#2EC4C6"/>
+      </linearGradient></defs>
+      <circle class="track" cx="66" cy="66" r="54"/>
+      <circle class="arc" cx="66" cy="66" r="54" stroke-dasharray="339" stroke-dashoffset="183"/></svg>
+      <div class="ring-c"><b>46%</b><span>من هدفك</span></div></div>
+    </div>
+    <div class="hero-pills">
+      <span class="hpill">الهدف: <b>80 كجم</b></span>
+      <span class="hpill"><span class="ck"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>على الطريق</span>
+      <span class="hpill">المتبقي: <b>6.5 كجم</b></span>
+      <span class="hpill">قياس: <b>13 ديسمبر</b></span>
+    </div><div class="floor" aria-hidden="true"></div><div class="char" style="inset-inline-start:0;bottom:-28px;width:104px" aria-hidden="true"><img src="char-yellow.svg" alt=""></div>
+  </section><div class="quick-wrap"><section class="card" aria-label="وصول سريع">
+    <div class="card-head"><h2>وصول سريع</h2></div>
+    <nav class="quick"><a class="tile t-orange" href="more.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>المزيد</span></a><a class="tile t-sky" href="#waterCard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8s6 6.6 6 11.2a6 6 0 0 1-12 0C6 9.4 12 2.8 12 2.8z"/></svg><span>شرب المياه</span></a><a class="tile t-lav" href="body.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.6" r="2.4"/><path d="M12 8.4c-2.6 0-4.4 1.5-4.4 3.6 0 1.5.8 2.5 2 3.1L8.4 21h2.5l1.1-4.6 1.1 4.6h2.5l-1.2-5.9c1.2-.6 2-1.6 2-3.1 0-2.1-1.8-3.6-4.4-3.6z"/></svg><span>قياسات الجسم</span></a><a class="tile t-blue" href="plan4.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5v14H4a1.5 1.5 0 0 1-1.5-1.5v-11A1.5 1.5 0 0 1 4 5h2.5zm11 0H20a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 20 19h-2.5V5zM9 8.5v7H7.6v-7H9zm7.4 0v7H15v-7h1.4zM9.8 10.8h4.4v2.4H9.8z"/></svg><span>التمارين والبرنامج</span></a><a class="tile t-green" href="diet.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.2c-.4-2 .6-3.8 2.4-4.7.5 2-.5 3.9-2.4 4.7zm.2 1.1c1.4-1 3.4-1.2 4.9-.2 1.8 1.2 2.4 3.3 1.8 5.6-.7 2.8-2.6 6.3-4.4 6.3-1 0-1.5-.5-2.5-.5s-1.5.5-2.5.5c-1.8 0-3.7-3.5-4.4-6.3-.6-2.3 0-4.4 1.8-5.6 1.5-1 3.5-.8 5.3.2z"/></svg><span>التغذية والوجبات</span></a><a class="tile t-purple" href="progress4.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v2h3.2c0 3.4-1.9 5.6-4.5 6.2A5.5 5.5 0 0 1 13 14.6V17h3.4v3H7.6v-3H11v-2.4a5.5 5.5 0 0 1-2.7-3.4C5.7 10.6 3.8 8.4 3.8 5H7V3zm-1.2 4c.2 1.7 1 2.9 2.2 3.6V7H5.8zm10.4 0v3.6c1.2-.7 2-1.9 2.2-3.6h-2.2z"/></svg><span>تقارير وتقدمي</span></a></nav></section></div><section class="card" aria-label="تمرين اليوم">
+    <div class="card-head"><h2>تمرين اليوم</h2><a class="card-link" href="plan4.html">عرض الخطة</a></div>
+    <div class="wo-row"><div class="wo-text"><div class="wo-title">ظهر وبايسبس</div>
+    <div class="wo-sub">3 تمارين · 9 مجموعة</div></div><span class="pill">لم يبدأ</span></div>
+    <a class="btn" href="day4.html">ابدأ التمرين</a>
+  </section><section class="card" style="" aria-label="وجبات اليوم">
+    <div class="card-head"><h2>وجبات اليوم</h2><a class="card-link" href="diet.html">عرض الخطة الكاملة ←</a></div>
+    <div class="macros">
+      <div class="macro"><b>2100</b><span>سعرة</span></div>
+      <div class="macro"><b>160</b><span>بروتين جم</span></div>
+      <div class="macro"><b>210</b><span>كارب جم</span></div>
+      <div class="macro"><b>65</b><span>دهون جم</span></div>
+    </div>
+    <div class="meals"><a class="meal m-peach" href="diet.html">
+      <span class="m-name">الفطار<span class="ck ck-done"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span></span>
+      <span class="m-st done">مكتملة</span>
+      <img data-food="breakfast-shakshuka" alt="">
+      <span class="m-time">8:00 ص</span></a><a class="meal m-mint" href="diet.html">
+      <span class="m-name">الغداء<span class="ck ck-wait"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span></span>
+      <span class="m-st wait">لم تسجل</span>
+      <img data-food="lunch-chicken-lentil" alt="">
+      <span class="m-time">2:00 م</span></a><a class="meal m-lilac" href="diet.html">
+      <span class="m-name">سناك<span class="ck ck-wait"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span></span>
+      <span class="m-st wait">لم تسجل</span>
+      <img data-food="pre-banana-yogurt" alt="">
+      <span class="m-time">5:00 م</span></a><a class="meal m-sky" href="diet.html">
+      <span class="m-name">العشاء<span class="ck ck-wait"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span></span>
+      <span class="m-st wait">قادم</span>
+      <img data-food="dinner-tuna" alt="">
+      <span class="m-time">9:00 م</span></a></div>
+  </section><div class="split">
+    <section class="card prog-card" aria-label="تقرير التقدم الأسبوعي">
+      <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10h3.4v10H5zm5.3 0V4h3.4v16h-3.4zm5.3 0v-7H19v7h-3.4z"/></svg>تقرير التقدم الأسبوعي</h3>
+      <p class="prog-sub">متابعة شاملة لأدائك</p><div class="chart"><span class="badge">46%</span>
+<svg viewBox="0 0 160 62" aria-hidden="true">
+<path d="M4 48 L34 40 L62 44 L92 28 L122 32 L154 16 L154 62 L4 62 Z" fill="rgba(255,122,0,.14)"/>
+<path d="M4 48 L34 40 L62 44 L92 28 L122 32 L154 16" fill="none" stroke="#FF7A00" stroke-width="2.6" stroke-linecap="round"/>
+<g fill="#FF7A00"><circle cx="4" cy="48" r="3.4"/><circle cx="34" cy="40" r="3.4"/><circle cx="62" cy="44" r="3.4"/>
+<circle cx="92" cy="28" r="3.4"/><circle cx="122" cy="32" r="3.4"/><circle cx="154" cy="16" r="3.4"/></g></svg></div>
+      <a class="prog-btn" href="progress4.html">عرض التقرير ←</a>
+    </section>
+    <section class="card water-card" id="waterCard" aria-label="شرب المياه">
+      <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8s6 6.6 6 11.2a6 6 0 0 1-12 0C6 9.4 12 2.8 12 2.8z"/></svg>شرب المياه</h3>
+      <div class="water-num">1.25 / 3 <small>لتر</small></div>
+      <div class="bar"><i style="width:42%"></i></div>
+      <div class="wbtns"><button type="button">+250 مل</button><button type="button">+500 مل</button>
+      <button type="button">+750 مل</button><button type="button">+1 لتر</button></div><svg class="glass" viewBox="0 0 48 64" aria-hidden="true">
+<path d="M8 6h32l-3.4 50a4 4 0 0 1-4 3.6H15.4a4 4 0 0 1-4-3.6L8 6z" fill="rgba(255,255,255,.55)" stroke="#7CC7EE" stroke-width="2"/>
+<path d="M10.5 24h27l-2.2 32a4 4 0 0 1-4 3.6H16.7a4 4 0 0 1-4-3.6L10.5 24z" fill="#38BDF8" opacity=".75"/>
+<path d="M10.5 24c4-3 8 2 13.5 0s9.5-3 13.5 0" fill="none" stroke="#E0F2FE" stroke-width="3"/></svg>
+    </section>
+  </div><section class="card" aria-label="ملاحظات المدرب">
+    <div class="card-head"><h2>ملاحظات المدرب</h2><a class="card-link" href="notifications.html">عرض الكل</a></div>
+    <p class="note">برافو عليك، استمر على نفس الالتزام هذا الأسبوع وركّز على النوم الكافي وشرب المياه قبل التمرين وبعده، ولو حسيت بأي ألم وقّف وكلّمني على طول.</p>
+  </section></div>
+</div>
+<nav class="nav" aria-label="التنقل الرئيسي"><a href="gold-home.html" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></a><a href="diet.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5h16a8 8 0 0 1-16 0z"/><path d="M9.5 9c0-1.8 1.3-2.2 1.3-3.8M14.2 9c0-1.8 1.3-2.2 1.3-3.8"/></svg><span>التغذية</span></a><a href="progress4.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11m5 9V6m5 14v-7m5 7V9"/></svg><span>التقدم</span></a><a href="checkin.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span>متابعة</span></a><a href="body.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.8" r="2.1"/><path d="M12 8.2v5.3M7.8 10.5h8.4M12 13.5l-2.7 6.3M12 13.5l2.7 6.3"/></svg><span>الجسم</span></a><a href="more.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>المزيد</span></a></nav>
+<script src="swimg1.js"></script>
+<script src="swimg3.js"></script>
+
+<script src="hero-char.js?v=14"></script>
+<script>
+document.querySelectorAll('img[data-food]').forEach(function(im){
+  var src=(window.SIMG||{})[im.getAttribute('data-food')];
+  if(src) im.src=src; else im.style.display='none';
+});
+</script>
+</body>
+</html>
