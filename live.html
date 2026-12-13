@@ -78,10 +78,14 @@ html:not(.locked) #lock{display:none}
 .okline{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--green);background:var(--greendim);border:1px solid rgba(46,204,113,.25);border-radius:11px;padding:11px 13px}
 .okline svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.4}
 
-/* columns */
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:stretch}
-.col{display:flex;flex-direction:column;gap:14px;min-width:0}
-.col > .card{flex:1}
+/* two equal halves */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.agcard{min-width:0}
+.agcard > .ag{flex:1;min-height:0}
+.grp.log{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:2px;padding-top:9px;border-top:1px solid #202027}
+.grp.log .lg{flex:1;min-height:0;max-height:min(38vh,360px)}
+.agfoot{font-size:11px;color:var(--mut);font-weight:700;margin-top:auto;padding-top:9px;border-top:1px dashed #202027}
+.agcard h2 .cnt{white-space:nowrap}
 
 /* current task */
 .curt{font-size:16.5px;font-weight:900;margin:0 0 7px;line-height:1.5}
@@ -162,14 +166,11 @@ html:not(.locked) #lock{display:none}
 .bnav{display:none}
 .empty{font-size:12.5px;color:var(--mut);background:var(--card2);border:1px dashed #2a2a32;border-radius:10px;padding:10px 12px;font-weight:600}
 
-@media(max-width:1400px){
- .cols{grid-template-columns:repeat(3,minmax(0,1fr))}
- .col:nth-child(4){grid-column:1/-1}
- .col:nth-child(4) .lg{max-height:280px}
+@media(max-width:900px){
+ .split{grid-template-columns:1fr}
+ .grp.log .lg{max-height:none}
 }
 @media(max-width:1080px){
- .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
- .col:nth-child(4){grid-column:auto}
  .hdr{padding:12px;gap:12px}
  .brand b{font-size:16px}
  .prog{order:3;flex-basis:100%;justify-content:flex-start}
@@ -182,12 +183,12 @@ html:not(.locked) #lock{display:none}
  .app{padding-bottom:92px}
 }
 @media(max-width:760px){
- .cols{grid-template-columns:1fr}
  .lg{max-height:none}
- .curt{font-size:14.5px}
+ .grp.log .lg{max-height:none}
  .needs h2{font-size:14.5px}
  .scr{height:clamp(340px,64vh,560px)}
- .tl{max-height:none}
+ .it{font-size:13.5px}
+ .agcard{padding:13px 13px}
 }
 </style>
 </head>
@@ -225,38 +226,16 @@ html:not(.locked) #lock{display:none}
       <div id="needsBox"></div>
     </section>
 
-    <div class="cols">
-      <div class="col">
-        <section class="card" id="cardCur">
-          <h2><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>الشغل الحالي</h2>
-          <div id="curBox"></div>
-        </section>
-        <section class="card" id="cardTasks">
-          <h2><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>كل البنود<span class="cnt" id="tcount">—</span><button class="allbtn" id="allbtn" type="button">المفتوح بس</button></h2>
-          <div class="tl" id="tlist"></div>
-        </section>
-      </div>
+    <div class="split">
+      <section class="card agcard" id="cardIns">
+        <h2><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>إنستنكت<span class="cnt" id="insCnt">—</span></h2>
+        <div class="ag" id="insBox"></div>
+      </section>
 
-      <div class="col">
-        <section class="card" id="cardIns">
-          <h2><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>إنستنكت</h2>
-          <div class="ag" id="insBox"></div>
-        </section>
-      </div>
-
-      <div class="col">
-        <section class="card" id="cardMuse">
-          <h2><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>ميوز</h2>
-          <div class="ag" id="museBox"></div>
-        </section>
-      </div>
-
-      <div class="col">
-        <section class="card" id="cardLog">
-          <h2><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2-6 4 12 2-6h6"/></svg>سجل مباشر<span class="cnt" id="lcount">—</span></h2>
-          <div class="lg" id="log"></div>
-        </section>
-      </div>
+      <section class="card agcard" id="cardMuse">
+        <h2><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>ميوز<span class="cnt" id="museCnt">—</span></h2>
+        <div class="ag" id="museBox"></div>
+      </section>
     </div>
 
     <section class="panel" id="cardPrev">
@@ -271,10 +250,9 @@ html:not(.locked) #lock{display:none}
 
   <nav class="bnav" id="bnav">
     <button data-go="cardNeeds" type="button"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0-3 11v3h6v-3a6 6 0 0 0-3-11Z"/><path d="M10 21h4"/></svg>المطلوب</button>
-    <button data-go="cardCur" type="button"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>الشغل</button>
     <button data-go="cardIns" type="button"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z"/></svg>إنستنكت</button>
     <button data-go="cardMuse" type="button"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>ميوز</button>
-    <button data-go="cardLog" type="button"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2-6 4 12 2-6h6"/></svg>السجل</button>
+    <button data-go="cardPrev" type="button"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg>المعاينة</button>
   </nav>
 
   <footer class="sys">
@@ -290,9 +268,11 @@ html:not(.locked) #lock{display:none}
 <script>
 (function(){
 "use strict";
-var S=null, openOnly=false;
+var S=null;
 function $(id){return document.getElementById(id);}
-function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]});}
+var AR="٠١٢٣٤٥٦٧٨٩";
+function lat(s){return String(s==null?"":s).replace(/[٠-٩]/g,function(d){return String(AR.indexOf(d));});}
+function esc(s){return lat(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]});}
 function per(h){h=((h%24)+24)%24;return h<5?"بعد منتصف الليل":h<12?"صباحًا":h===12?"ظهرًا":h<17?"عصرًا":"مساءً";}
 function hm(iso){
   var d=new Date(iso);if(isNaN(d))return null;
@@ -347,57 +327,68 @@ function renderNeeds(){
   }).join("")+'</div>';
 }
 
-function renderCur(){
-  var t=state().tasks.filter(function(x){return stKey(x.status)==="run";})[0];
-  if(!t){$("curBox").innerHTML='<div class="empty">مفيش بند جاري تنفيذه دلوقتي.</div>';return;}
-  $("curBox").innerHTML='<div class="curt">'+esc(t.title)+'</div>'+
-    (t.note?'<div class="curd">'+esc(t.note)+'</div>':'')+
-    '<div class="chip"><i></i>شغال عليها الآن</div>'+
-    '<div class="meta">'+own(t.owner)+'<span>آخر تحديث: '+t12(t.updated_at)+'</span><span>'+since(t.updated_at)+'</span></div>';
+function who(name){var n=String(name||"");return n.indexOf("ميوز")>-1?"muse":(n.indexOf("إسلام")>-1?"usr":"instinct");}
+function tasksOf(id){return state().tasks.filter(function(x){return who(x.owner)===id;});}
+function agentOf(id){return state().agents.filter(function(a){return a.id===id;})[0]||null;}
+var IC={
+ now:'<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ ok:'<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+ wait:'<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>'
+};
+
+function itemRow(x,ic,cls,withNote){
+  return '<div class="it"><span class="ic '+cls+'">'+ic+'</span><div class="tx">'+esc(x.title)+
+    (withNote&&x.note?'<span class="when">'+esc(x.note)+'</span>':'')+
+    '<span class="when">'+own(x.owner)+' · آخر تحديث: '+t12(x.updated_at)+' · '+since(x.updated_at)+'</span></div></div>';
 }
 
-function renderTasks(){
-  var all=state().tasks.slice();
-  var list=openOnly?all.filter(function(x){return stKey(x.status)!=="done";}):all;
-  var order={run:0,wait:1,done:2};
-  list.sort(function(a,b){var ka=stKey(a.status),kb=stKey(b.status);return order[ka]-order[kb];});
-  $("tcount").textContent=list.length;
-  $("allbtn").textContent=openOnly?("الكل ("+all.length+")"):"المفتوح بس";
-  $("allbtn").className="allbtn"+(openOnly?" on":"");
-  $("tlist").innerHTML=list.length?list.map(function(x){
-    var k=stKey(x.status);
-    var b=k==="done"?'<span class="bdg done">تم</span>':k==="run"?'<span class="bdg run">شغال</span>':'<span class="bdg wait">بانتظار</span>';
-    return '<div class="tr"><div class="n"><div class="h"><span class="t">'+esc(x.title)+'</span>'+b+'</div>'+
-      (x.note?'<small>'+esc(x.note)+'</small>':'')+
-      '<div class="rt">'+own(x.owner)+'<small>آخر تحديث: '+t12(x.updated_at)+'</small></div></div></div>';
-  }).join(""):'<div class="empty">مفيش بنود.</div>';
+function groupHtml(label,items,ic,cls,withNote,empty){
+  var h='<div class="grp"><div class="gl"><b>'+label+'</b><span>('+items.length+')</span></div>';
+  h+=items.length?items.map(function(x){return itemRow(x,ic,cls,withNote);}).join(""):'<div class="empty">'+empty+'</div>';
+  return h+'</div>';
 }
 
-function agentBlock(boxId,a){
-  if(!a){$(boxId).innerHTML='<div class="empty">مفيش بيانات.</div>';return;}
-  var cls=(a.id==="muse")?"agstate mus":"agstate";
-  var h='<div class="'+cls+'"><span class="dot"></span><span>'+esc(a.state||"غير متوفر")+'</span><small>'+esc(a.state_note||"")+'</small></div>';
-  function group(label,items,ic,icCls){
-    if(!items||!items.length)return "";
-    return '<div class="grp"><div class="gl"><b>'+label+'</b><span>('+items.length+')</span></div>'+items.map(function(x){
-      return '<div class="it"><span class="ic '+icCls+'">'+ic+'</span><div class="tx">'+esc(x.title)+
-        '<span class="when">'+own(x.owner)+' · آخر تحديث: '+t12(x.updated_at)+' · '+since(x.updated_at)+'</span></div></div>';
-    }).join("")+'</div>';
-  }
-  h+=group("شغال إيه دلوقتي",a.now,'<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',"now");
-  h+=group("خلّص إيه",a.done,'<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',"ok");
-  h+=group("مستني إيه",a.waiting,'<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>',"wait");
-  h+='<div class="it" style="border-top:1px dashed #202027;margin-top:auto"><span class="tx" style="font-size:11px;color:var(--mut);font-weight:700">آخر تحديث للقسم: '+t12(a.updated_at)+'</span></div>';
-  $(boxId).innerHTML=h;
+function logTxt(t){
+  var x=lat(t);
+  x=x.replace(/^\s*\d{1,2}:\d{2}\s*[\u0635\u0645]?\s*\u00b7\s*/,"");
+  x=x.replace(/^\s*(إنستنكت|ميوز|د\.\s*إسلام|د\.\s*اسلام)\s*:\s*/,"");
+  return x;
 }
 
-function renderLog(){
-  var l=state().log.slice().sort(function(a,b){return Date.parse(b.t)-Date.parse(a.t);});
-  $("lcount").textContent=l.length;
-  $("log").innerHTML=l.length?l.map(function(e){
-    var w=String(e.who||""),c=w.indexOf("ميوز")>-1?"mus":(w.indexOf("إسلام")>-1?"usr":"");
-    return '<div class="r '+c+'"><span class="t">'+t12(e.t)+'</span><span class="d"></span><span class="x">'+esc(e.txt)+' '+own(w)+'</span></div>';
+function logGroup(id,name){
+  var all=state().log.slice().filter(function(e){var w=who(e.who);return w===id||w==="usr";});
+  all.sort(function(a,b){return Date.parse(b.t)-Date.parse(a.t);});
+  var h='<div class="grp log"><div class="gl"><b>سجل '+name+'</b><span>('+all.length+')</span></div><div class="lg">';
+  h+=all.length?all.map(function(e){
+    var w=who(e.who),c=w==="muse"?"mus":(w==="usr"?"usr":"");
+    return '<div class="r '+c+'"><span class="t">'+t12(e.t)+'</span><span class="d"></span><span class="x">'+esc(logTxt(e.txt))+' '+own(e.who)+'</span></div>';
   }).join(""):'<div class="empty">مفيش سجل لسه.</div>';
+  return h+'</div></div>';
+}
+
+function agentColumn(boxId,cntId,id,name){
+  var a=agentOf(id)||{}, t=tasksOf(id);
+  var runT=t.filter(function(x){return stKey(x.status)==="run";});
+  var doneT=t.filter(function(x){return stKey(x.status)==="done";});
+  var waitT=t.filter(function(x){return stKey(x.status)==="wait";});
+  // بنود د. إسلام المستنية منه بتظهر في القسمين
+  var waitUser=state().tasks.filter(function(x){return who(x.owner)==="usr"&&stKey(x.status)==="wait";});
+  var now=runT.length?runT:(a.now||[]);
+  var done=doneT.length?doneT:(a.done||[]);
+  var wait=(a.waiting||[]).concat(waitT).concat(waitUser);
+  var cls=(id==="muse")?"agstate mus":"agstate";
+  var h='<div class="'+cls+'"><span class="dot"></span><span>'+esc(a.state||"غير متوفر")+'</span><small>'+esc(a.state_note||"")+'</small></div>';
+  h+=groupHtml("شغال إيه دلوقتي",now,IC.now,"now",true,"مفيش شغل جاري دلوقتي.");
+  h+=groupHtml("خلّص إيه ✓",done,IC.ok,"ok",false,"مفيش حاجة خلصت لسه.");
+  h+=groupHtml("مستني إيه",wait,IC.wait,"wait",false,"مفيش حاجة مستنية.");
+  h+=logGroup(id,name);
+  h+='<div class="agfoot">آخر تحديث للقسم: '+t12(a.updated_at)+' · '+since(a.updated_at)+'</div>';
+  $(boxId).innerHTML=h;
+  var parts=[];
+  if(now.length)parts.push("شغال "+now.length);
+  if(done.length)parts.push("خلص "+done.length);
+  if(wait.length)parts.push("مستني "+wait.length);
+  $(cntId).textContent=parts.join(" · ")||"—";
 }
 
 function renderPreview(){
@@ -410,11 +401,10 @@ function renderPreview(){
   }
 }
 
-function renderAll(){if(!S)return;renderHeader();renderNeeds();renderCur();renderTasks();
-  var ag=state().agents;
-  agentBlock("insBox",ag.filter(function(a){return a.id==="instinct";})[0]);
-  agentBlock("museBox",ag.filter(function(a){return a.id==="muse";})[0]);
-  renderLog();renderPreview();
+function renderAll(){if(!S)return;renderHeader();renderNeeds();
+  agentColumn("insBox","insCnt","instinct","إنستنكت");
+  agentColumn("museBox","museCnt","muse","ميوز");
+  renderPreview();
   $("sysVal").textContent="البيانات متزامنة";
   $("lv").className="lv";$("lvtxt").textContent="مباشر";
 }
@@ -422,7 +412,7 @@ function renderAll(){if(!S)return;renderHeader();renderNeeds();renderCur();rende
 function fail(){
   $("lv").className="lv off";$("lvtxt").textContent="البيانات واقفة";
   $("sysVal").textContent="مفيش بيانات";
-  ["needsBox","curBox","tlist","log","insBox","museBox"].forEach(function(id){
+  ["needsBox","insBox","museBox"].forEach(function(id){
     var e=$(id);if(e)e.innerHTML='<div class="empty">مقدرتش أقرا status.json — جرّب تحديث الصفحة.</div>';
   });
 }
@@ -440,7 +430,6 @@ document.querySelectorAll("#bnav button").forEach(function(b){
     var el=$(b.getAttribute("data-go"));if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
   });
 });
-$("allbtn").addEventListener("click",function(e){e.preventDefault();e.stopPropagation();openOnly=!openOnly;renderTasks();});
 
 load();setInterval(load,15000);
 })();
