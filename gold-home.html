@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#0B0B0F">
 <link rel="stylesheet" href="trainee-gold.css?v=55">
-  <link rel="stylesheet" href="home-wo-v56.css?v=3">
+  <link rel="stylesheet" href="home-wo-v56.css?v=4">
 <link rel="manifest" href="manifest-trainee.json"><link rel="icon" type="image/png" sizes="192x192" href="icon-trainee-192.svg?v=brand1"><link rel="apple-touch-icon" sizes="180x180" href="icon-trainee-180.svg?v=brand1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"><style>@media(max-width:900px){.tg-wrap,body.tg-dark .tg-wrap{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}</style></head>
 <body class="tg tg-dark">
 <div class="tg-wrap">
@@ -426,14 +426,15 @@
         .select("id,position,name,items").eq("plan_id",DP.id).order("position"));
       var ME=(mm&&mm.data)||[];
       if(ME.length){
+        var snackN=0;
         var mealImg=function(name,i){
           var n=String(name||"");
-          if(/فطار|إفطار|صباح/.test(n))return "assets/meals/meal-breakfast.svg";
-          if(/غداء|ظهر/.test(n))return "assets/meals/meal-lunch.svg";
-          if(/سناك|خفيفة|وجبة خفيفة/.test(n))return "assets/meals/meal-snack.svg";
-          if(/عشاء|مساء/.test(n))return "assets/meals/meal-dinner.svg";
-          return ["assets/meals/meal-breakfast.svg","assets/meals/meal-lunch.svg",
-                  "assets/meals/meal-snack.svg","assets/meals/meal-dinner.svg"][i%4];
+          if(/فطار|إفطار|صباح/.test(n))return "assets/meals/meal_breakfast.png";
+          if(/غداء|غدا|ظهر/.test(n))return "assets/meals/meal_lunch.png";
+          if(/سناك|خفيفة|وجبة خفيفة/.test(n)){snackN++;return snackN===1?"assets/meals/meal_snack1.png":"assets/meals/meal_snack2.png";}
+          if(/عشاء|عشا|مساء/.test(n))return "assets/meals/meal_dinner.png";
+          var fb=["meal_breakfast","meal_snack1","meal_lunch","meal_snack2","meal_dinner"];
+          return "assets/meals/"+fb[i%5]+".png";
         };
         var todayLogs={},weekChecked=0,weekTotal=0,consumed=0,anyKcal=false;
         DL.forEach(function(l){
