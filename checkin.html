@@ -281,7 +281,7 @@
     ]);
     var prof=(R[0]&&R[0].data)||{};
     var rows=(R[1]&&R[1].data)||[];
-    set("pname",prof.full_name?prof.full_name:"متابعة الأسبوع");
+    set("pname",prof.full_name?("إزيك يا "+String(prof.full_name).trim().split(/\s+/)[0]):"متابعة الأسبوع");
     $("appMain").hidden=false;
 
     EXISTING=rows.filter(function(r){
