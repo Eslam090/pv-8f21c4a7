@@ -1,0 +1,26 @@
+body.tg-dark #workoutCard .tg-wo-details{padding:0!important;padding-inline:0!important}
+body.tg-dark #workoutCard .tg-char-tap-wo{display:none!important}
+body.tg-dark #workoutCard .tg-char-wo{display:none!important}
+body.tg-dark .tg-wo-chips{width:100%!important;align-self:stretch!important}
+body.tg-dark .tg-wo-stats{width:100%!important;align-self:stretch!important}
+/* v56 — home workout card: uniform chips grid, colored, stats aligned, bottom safe */
+body.tg-dark{padding-bottom:84px!important}
+body.tg-dark .tg-wo-details{padding-inline-end:0!important;gap:8px!important;margin-top:10px!important;align-items:stretch!important}
+body.tg-dark .tg-wo-stats{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:6px!important;flex-wrap:nowrap!important;align-items:stretch!important}
+body.tg-dark .tg-wo-stats span{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  flex:none!important;min-height:54px;height:54px;padding:4px 3px!important;border-radius:12px!important;font-size:10px!important;line-height:1.2!important;
+  text-align:center;background:rgba(255,255,255,.045)!important;border:1px solid rgba(255,255,255,.09)!important;color:#C9D0DC!important;overflow:hidden}
+body.tg-dark .tg-wo-stats b{font-size:15px!important;line-height:1.1!important;color:#fff!important}
+body.tg-dark .tg-wo-chips{display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important;align-items:stretch!important;align-content:start!important;padding-bottom:2px}
+body.tg-dark .tg-wo-chip{display:flex!important;align-items:center;justify-content:center;
+  width:auto!important;min-width:0!important;height:48px!important;min-height:48px!important;max-height:48px!important;
+  padding:4px 6px!important;border-radius:13px!important;font-size:11px!important;font-weight:700!important;line-height:1.25!important;
+  text-align:center;white-space:normal!important;overflow:hidden!important;word-break:break-word;
+  border:1px solid rgba(255,255,255,.13)!important;background:rgba(255,255,255,.05)!important;color:#EAF0F8!important}
+body.tg-dark .tg-wo-chip:nth-child(6n+1){background:rgba(255,176,32,.15)!important;border-color:rgba(255,176,32,.45)!important;color:#FFD58A!important}
+body.tg-dark .tg-wo-chip:nth-child(6n+2){background:rgba(78,168,255,.15)!important;border-color:rgba(78,168,255,.45)!important;color:#A9D2FF!important}
+body.tg-dark .tg-wo-chip:nth-child(6n+3){background:rgba(62,213,152,.15)!important;border-color:rgba(62,213,152,.45)!important;color:#9DEDC8!important}
+body.tg-dark .tg-wo-chip:nth-child(6n+4){background:rgba(185,139,255,.16)!important;border-color:rgba(185,139,255,.45)!important;color:#D6BEFF!important}
+body.tg-dark .tg-wo-chip:nth-child(6n+5){background:rgba(255,123,169,.15)!important;border-color:rgba(255,123,169,.45)!important;color:#FFB9D1!important}
+body.tg-dark .tg-wo-chip:nth-child(6n){background:rgba(47,214,214,.14)!important;border-color:rgba(47,214,214,.45)!important;color:#A5F0F0!important}
+body.tg-dark .tg-wo-chip.is-more{background:rgba(255,201,60,.18)!important;border-color:rgba(255,201,60,.5)!important;color:#FFD96B!important}
