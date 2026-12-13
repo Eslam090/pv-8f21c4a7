@@ -13,7 +13,24 @@
     'hiit-cat-stretch':'ex14','hiit-bear-hold':'ex15','hiit-child-pose':'ex16',
     'hiit-mountain-climber':'ex17','hiit-hip-flexor-stretch':'ex18'
   };
+  /* gender from per-account cache (config.js writes drfit-gender) so the
+     female swap happens on first paint, not after the profile fetch */
+  try{
+    var _sess=null;
+    for(var _k=0;_k<localStorage.length;_k++){var _key=localStorage.key(_k);
+      if(_key&&/^sb-.*-auth-token$/.test(_key)){try{_sess=JSON.parse(localStorage.getItem(_key))}catch(e){}break}}
+    var _uid=(new URLSearchParams(location.search).get('client'))||(_sess&&_sess.user&&_sess.user.id);
+    var _c=JSON.parse(localStorage.getItem('drfit-gender')||'null');
+    if(_uid&&_c&&_c.id===_uid&&_c.g)window.TRAINEE_GENDER=_c.g;
+  }catch(e){}
   function female(){ return (window.TRAINEE_GENDER||'male')==='female'; }
+  var _hide=null;
+  if(female()){
+    /* never flash the male logo/avatar/anatomy before the swap below */
+    _hide=document.createElement('style');
+    _hide.textContent='img[src*="logo-face"],.tg-muscle-ico,.tg-nav-char{visibility:hidden!important}';
+    document.head.appendChild(_hide);
+  }
   function srcFor(n){
     if(n>=3&&n<=5) return F+'dance.png';
     return F+'day'+(n>6?6:n)+'.png';
@@ -52,7 +69,7 @@
       im.src=want;
       im.classList.add('is-female-pose');
     });
-    document.querySelectorAll('.tg-muscle-chip img').forEach(function(im){
+    document.querySelectorAll('.tg-muscle-chip img,.tg-muscle-tag img').forEach(function(im){
       var want=srcFor(dn);
       if(im.getAttribute('data-fem')===want) return;
       im.setAttribute('data-fem',want);
@@ -83,7 +100,9 @@
       fg.removeAttribute('data-ek');
       fg.setAttribute('aria-label','شخصية التمرين');
     });
+    unhide();
   }
+  function unhide(){ if(_hide){_hide.remove();_hide=null;} }
   document.addEventListener('click',function(e){
     var fg=e.target&&e.target.closest?e.target.closest('.tg-ex-fig'):null;
     if(!fg)return;
@@ -96,7 +115,7 @@
     if(b)b.textContent=next==='start'?'بداية':'نهاية';
   },true);
   var tries=0;
-  setInterval(function(){ apply(); if(++tries>80) return; },300);
+  var _iv=setInterval(function(){ apply(); if(++tries>40) clearInterval(_iv); },300);
   if(document.readyState!=='loading') apply(); else document.addEventListener('DOMContentLoaded',apply);
   window.FEMEX_SHEET_OPEN=function(head){
     if(!head)return;

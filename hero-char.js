@@ -17,6 +17,14 @@
     var v=window['POSE_'+k.toUpperCase()];
     if(v&&!P[k]){P[k]=v;WH[k]=window['POSE_'+k.toUpperCase()+'_WH']||'';}
   });
+  try{
+    var _s=null;
+    for(var _k=0;_k<localStorage.length;_k++){var _key=localStorage.key(_k);
+      if(_key&&/^sb-.*-auth-token$/.test(_key)){try{_s=JSON.parse(localStorage.getItem(_key))}catch(e){}break}}
+    var _uid=(new URLSearchParams(location.search).get('client'))||(_s&&_s.user&&_s.user.id);
+    var _c=JSON.parse(localStorage.getItem('drfit-gender')||'null');
+    if(_uid&&_c&&_c.id===_uid&&_c.g)window.TRAINEE_GENDER=_c.g;
+  }catch(e){}
   function female(){ return (window.TRAINEE_GENDER||'male')==='female'; }
   var loading={};
   function ensureFemale(name){
@@ -35,6 +43,8 @@
       var K='POSE_F_'+String(name).toUpperCase();
       if(window[K]) return {src:window[K],wh:window[K+'_WH']||''};
       ensureFemale(name);
+      /* girls never see the male pose, not even while hers loads */
+      return {src:null,wh:''};
     }
     return {src:P[name]||P.flex||P.cartoon||null,wh:WH[name]||WH.flex||''};
   }
