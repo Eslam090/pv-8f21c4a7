@@ -1962,3 +1962,12 @@ body.tg-dark a.tg-wo-chip:active{transform:scale(.98)}
 body.tg-dark .tg-ex{scroll-margin-top:84px}
 body.tg-dark .tg-ex.is-target{outline:2px solid #FFC93C;outline-offset:2px;
   box-shadow:0 0 0 4px rgba(255,201,60,.18),0 18px 40px rgba(0,0,0,.45)}
+
+
+/* v30: full anatomy character inside the box, head to feet, never cropped (owner 2026-12-13) */
+body.tg-dark .tg-muscle-ico{object-fit:contain;object-position:center;background:#07070d}
+body.tg-dark .tg-day .tg-muscle-ico{width:58px;height:87px;flex:0 0 58px;border-radius:15px}
+body.tg-dark .tg-day-top{align-items:flex-start}
+body.tg-dark .tg-ex-head .tg-muscle-ico{width:44px;height:66px;flex:0 0 44px}
+body.tg-dark .tg-muscle-chip img{object-fit:contain;object-position:center;background:#07070d}
+body.tg-dark .tg-day-hero-img{object-fit:contain;object-position:center;padding:6px;box-sizing:border-box}
