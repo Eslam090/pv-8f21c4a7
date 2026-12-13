@@ -1,7 +1,7 @@
 (function(){
   var F='assets/female/', EX=F+'ex/';
   var OFF={1:0,2:7};                 /* global exercise numbering offset per day */
-  var HAVE={};for(var i=1;i<=14;i++)HAVE[i]=1;
+  var HAVE={};for(var i=1;i<=18;i++)HAVE[i]=1;
   function female(){ return (window.TRAINEE_GENDER||'male')==='female'; }
   function srcFor(n){
     if(n>=3&&n<=5) return F+'dance.png';
@@ -50,11 +50,12 @@
     });
     document.querySelectorAll('.tg-ex').forEach(function(card,idx){
       var fg=card.querySelector('.tg-ex-fig');if(!fg)return;
-      var g=(off!=null)?off+idx+1:0;
-      if(off==null||!HAVE[g])return;
-      var key='ex'+g;
-      if(fg.getAttribute('data-femex')===key)return;
+      var key=fg.getAttribute('data-femex')||('ex'+((off!=null)?off+idx+1:0));
+      var num=parseInt(String(key).replace(/\D/g,''),10);
+      if(!num||!HAVE[num])return;
+      if(fg.getAttribute('data-femex')===key&&fg.getAttribute('data-ready')==='1')return;
       fg.setAttribute('data-femex',key);
+      fg.setAttribute('data-ready','1');
       fg.removeAttribute('data-ek');
       fg.setAttribute('data-v','start');
       fg.setAttribute('aria-label','تبديل صورة بداية ونهاية التمرين');

@@ -273,7 +273,7 @@
     }
     return '<article class="tg-card tg-acc '+ACC[i%ACC.length]+' tg-ex'+(ok?" is-done":"")+'" data-id="'+esc(x.id)+'">'
       +'<div class="tg-ex-head">'
-      +'<button type="button" class="tg-ex-fig" data-muscle="'+window.MUSCLE_ICON(x.name,x.section_label)+'" data-ek="'+esc(slugOf(x))+'" aria-label="تبديل صورة بداية ونهاية التمرين">'
+      +'<button type="button" class="tg-ex-fig" data-muscle="'+window.MUSCLE_ICON(x.name,x.section_label)+'" data-ek="'+esc(slugOf(x))+'" data-femex="'+(/^ex\d+$/.test(slugOf(x))?slugOf(x):'')+'" aria-label="تبديل صورة بداية ونهاية التمرين">'
       +'<span class="tg-ex-num">'+(i+1)+'</span><img alt="" width="200" height="200" loading="lazy" decoding="async"><b>بداية</b></button>'
       +'<div><h3 class="tg-ex-title">'+esc(window.EX_SIMPLE?EX_SIMPLE(x.name):(x.name||"تمرين"))+'</h3>'
       +'<p class="tg-ex-sub">'+n+' مجموعة'+(x.section_label?" · "+esc(x.section_label):"")+'</p>'
@@ -519,7 +519,7 @@
 
 <script src="poses/pose-explain.js?v=1"></script>
 <script src="hero-char.js?v=17"></script>
-<script src="female-ui.js?v=7"></script>
+<script src="female-ui.js?v=8"></script>
 <script src="ex-sheet.js?v=2"></script>
 </body>
 </html>
