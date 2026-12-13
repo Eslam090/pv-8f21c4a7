@@ -1,5 +1,7 @@
 (function(){
-  var F='assets/female/';
+  var F='assets/female/', EX=F+'ex/';
+  var OFF={1:0,2:7};                 /* global exercise numbering offset per day */
+  var HAVE={};for(var i=1;i<=14;i++)HAVE[i]=1;
   function female(){ return (window.TRAINEE_GENDER||'male')==='female'; }
   function srcFor(n){
     if(n>=3&&n<=5) return F+'dance.png';
@@ -13,6 +15,11 @@
     if(m) return Math.min(parseInt(m[1],10)||1,6);
     return 1;
   }
+  function setFig(fg,key){
+    var im=fg.querySelector('img'),b=fg.querySelector('b');
+    if(im){im.src=EX+key+'_start.png';im.classList.add('is-female-pose');im.classList.remove('tg-ex-photo');}
+    if(b)b.textContent='بداية';
+  }
   function apply(){
     if(!female()) return;
     document.querySelectorAll('img[src*="logo-face"],.tg-brand img,.tg-avatar img,.tg-side img').forEach(function(im){
@@ -21,7 +28,7 @@
       im.src=F+'avatar-female.png';
       im.classList.add('is-female-avatar');
     });
-    var dn=dayNo();
+    var dn=dayNo(),off=OFF[dn];
     document.querySelectorAll('.tg-day').forEach(function(tile){
       var numEl=tile.querySelector('.tg-day-num');
       var n=parseInt((numEl&&numEl.textContent)||'0',10);
@@ -41,11 +48,23 @@
       im.src=want;
       im.classList.add('is-female-pose');
     });
+    document.querySelectorAll('.tg-ex').forEach(function(card,idx){
+      var fg=card.querySelector('.tg-ex-fig');if(!fg)return;
+      var g=(off!=null)?off+idx+1:0;
+      if(off==null||!HAVE[g])return;
+      var key='ex'+g;
+      if(fg.getAttribute('data-femex')===key)return;
+      fg.setAttribute('data-femex',key);
+      fg.removeAttribute('data-ek');
+      fg.setAttribute('data-v','start');
+      fg.setAttribute('aria-label','تبديل صورة بداية ونهاية التمرين');
+      setFig(fg,key);
+    });
     document.querySelectorAll('.tg-ex-fig').forEach(function(fg){
-      var im=fg.querySelector('img');
-      if(!im) return;
+      if(fg.getAttribute('data-femex'))return;
+      var im=fg.querySelector('img');if(!im)return;
       var want=srcFor(dn);
-      if(im.getAttribute('data-fem')===want) return;
+      if(im.getAttribute('data-fem')===want)return;
       im.setAttribute('data-fem',want);
       im.src=want;
       im.classList.add('is-female-pose');
@@ -53,6 +72,17 @@
       fg.setAttribute('aria-label','شخصية التمرين');
     });
   }
+  document.addEventListener('click',function(e){
+    var fg=e.target&&e.target.closest?e.target.closest('.tg-ex-fig'):null;
+    if(!fg)return;
+    var key=fg.getAttribute('data-femex');if(!key)return;
+    e.preventDefault();e.stopPropagation();
+    var next=fg.getAttribute('data-v')==='start'?'end':'start';
+    fg.setAttribute('data-v',next);
+    var im=fg.querySelector('img'),b=fg.querySelector('b');
+    if(im)im.src=EX+key+'_'+next+'.png';
+    if(b)b.textContent=next==='start'?'بداية':'نهاية';
+  },true);
   var tries=0;
   setInterval(function(){ apply(); if(++tries>80) return; },300);
   if(document.readyState!=='loading') apply(); else document.addEventListener('DOMContentLoaded',apply);
