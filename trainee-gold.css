@@ -2074,3 +2074,19 @@ body.tg-dark .tg-ex-fig img.is-female-pose{object-fit:contain!important;object-p
 /* ===== v52: female poses fully inside their squares (contain, no crop) ===== */
 body.tg-dark .tg-ex-fig img.is-female-pose{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important;background:transparent!important}
 body.tg-dark .tg-day .tg-muscle-ico.is-female-pose{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important}
+
+
+/* ===== v53: full exercise sheet ===== */
+body.tg-dark .tg-sheet{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:center}
+body.tg-dark .tg-sheet[hidden]{display:none!important}
+body.tg-dark .tg-sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(2px)}
+body.tg-dark .tg-sheet-panel{position:relative;width:min(720px,100%);max-height:88vh;overflow:auto;background:#141419;border:1px solid rgba(255,255,255,.08);border-radius:22px 22px 0 0;padding:14px 14px 18px;box-shadow:0 -12px 40px rgba(0,0,0,.5)}
+body.tg-dark .tg-sheet-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+body.tg-dark .tg-sheet-timer{font:700 15px/1 ui-monospace,monospace;color:#f0c33c}
+body.tg-dark .tg-sheet-x{width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font-size:16px;cursor:pointer}
+body.tg-dark .tg-sheet-body .tg-ex-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start}
+body.tg-dark .tg-sheet-body .tg-ex-fig{width:132px;height:170px}
+body.tg-dark .tg-sheet-body .tg-ex-title{font-size:20px}
+body.tg-dark .tg-sheet-actions{display:flex;gap:10px;margin-top:12px}
+body.tg-dark .tg-sheet-actions .tg-btn{flex:1;min-height:48px;font-size:16px}
+body.tg-dark .tg-btn-done{background:#22c55e;color:#08130a;border:0;border-radius:14px;font-weight:800}
