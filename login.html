@@ -1,28 +1,45 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<title>تسجيل الدخول | د. إسلام راشد</title><meta name="robots" content="noindex">
+<title>تسجيل الدخول — Dr Fit</title><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://lgutkwkezliikzqmibih.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cairo-ar.woff2">
-<link rel="stylesheet" href="app.css?v=27"><link rel="stylesheet" href="dk.css?v=1"><script>try{localStorage.getItem('tvtheme')==='dark'&&document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script><style>
-body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:26px 16px}
-.card{width:100%;max-width:430px;background:var(--card);box-shadow:var(--sh);padding:26px 24px 24px;border-radius:20px}
-h1{font-size:30px;line-height:1.3;margin:0 0 4px}
-.sub{margin:0 0 18px;font-size:15px;color:var(--mut)}
-label{display:block;font-weight:800;font-size:15px;margin:14px 0 6px}
-input{width:100%;padding:12px 14px;font:inherit;font-weight:700;color:var(--ink);background:var(--fi);border:1px solid var(--line);border-radius:12px}
-input:focus{outline:2px solid var(--rd);outline-offset:1px}
-.pwr{position:relative}.pwr input{padding-left:46px}
-.eye{position:absolute;left:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;padding:0;line-height:0;display:grid;place-items:center}
-.eye svg{width:22px;height:22px;color:var(--mut)}
-.fr{margin-top:10px;text-align:start}.fr button{background:none;border:0;color:var(--rd);font-weight:800;font-size:13.5px;cursor:pointer;padding:4px 0}
-button.go{width:100%;margin-top:20px;padding:14px;font-weight:800;font-size:18px;color:#F2F5F8;background:var(--rd);border-radius:14px;cursor:pointer}
-button.go:disabled{opacity:.7}
-.msg{min-height:22px;margin-top:12px;font-weight:700;font-size:15px;color:#FF7A47}
-.back{display:inline-block;margin-bottom:14px;font-size:14px;font-weight:700;color:var(--mut)}
+<link rel="stylesheet" href="trainee-gold.css?v=18"><link rel="manifest" href="manifest-trainee.json"><link rel="icon" href="icon-trainee-192.svg"><style>
+*{box-sizing:border-box}html,body{overflow-x:clip}
+body{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:20px 14px;margin:0;
+background:radial-gradient(520px 340px at 85% -60px,rgba(255,159,67,.20),transparent 65%),radial-gradient(460px 320px at 8% 108%,rgba(69,196,255,.13),transparent 65%),#0A0A12;
+color:#F7F3E8;font-family:"Noto Sans Arabic",system-ui,sans-serif}
+.card{width:100%;max-width:400px;padding:22px 20px 20px;border-radius:20px;position:relative;overflow:hidden;
+background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.015) 45%,rgba(0,0,0,.16)),#14141F;
+border:1px solid rgba(255,201,60,.28);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 24px 50px -18px rgba(0,0,0,.75)}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.brand img.logo{width:58px;height:58px;border-radius:16px;object-fit:cover;object-position:top;border:2px solid rgba(255,201,60,.55);box-shadow:0 10px 22px -8px rgba(255,159,67,.55)}
+.brand .wm{font-family:"Noto Kufi Arabic","Noto Sans Arabic",sans-serif;font-size:30px;font-weight:800;line-height:1.15;color:#FFC93C;direction:ltr;text-align:right}
+.brand .tag{font-size:12.5px;font-weight:700;color:#B9B4A6;margin-top:2px}
+.hero{display:flex;align-items:flex-end;gap:10px;margin:2px 0 6px}
+.hero img.char{width:74px;height:auto;filter:drop-shadow(0 12px 14px rgba(0,0,0,.5))}
+h1{font-family:"Noto Kufi Arabic","Noto Sans Arabic",sans-serif;font-size:24px;line-height:1.4;margin:0 0 2px}
+.sub{margin:0;font-size:13.5px;color:#B9B4A6;font-weight:600;line-height:1.7}
+label{display:block;font-weight:800;font-size:13.5px;margin:14px 0 6px;color:#EDE8DA}
+input{width:100%;min-height:52px;padding:12px 14px;font:inherit;font-weight:700;color:#F7F3E8;
+background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12);border-radius:13px;outline:none;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+input:focus{border-color:#FFC93C;background:rgba(255,201,60,.07)}
+.pwr{position:relative}.pwr input{padding-left:52px}
+.eye{position:absolute;left:4px;top:50%;transform:translateY(-50%);width:48px;height:48px;padding:0;background:none;border:0;cursor:pointer;display:grid;place-items:center;color:#B9B4A6}
+.eye svg{width:22px;height:22px}
+.fr{margin-top:8px;text-align:start}.fr button{background:none;border:0;color:#FF9F43;font:inherit;font-weight:800;font-size:13px;cursor:pointer;padding:8px 0;min-height:40px}
+button.go{width:100%;margin-top:14px;min-height:56px;border:0;font-family:"Noto Kufi Arabic","Noto Sans Arabic",sans-serif;font-weight:800;font-size:17px;color:#241A04;
+background:linear-gradient(180deg,#FFD34D,#F5A623);border-radius:14px;cursor:pointer;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.18),0 12px 26px -10px rgba(245,166,35,.65)}
+button.go:disabled{opacity:.65}
+.msg{min-height:22px;margin-top:10px;font-weight:700;font-size:13.5px;line-height:1.7;color:#FF9B8A}
+.back{display:inline-block;margin-bottom:12px;font-size:13px;font-weight:700;color:#B9B4A6;text-decoration:none;padding:6px 0}
 </style></head><body>
 <form class="card" id="f" novalidate>
 <a class="back" href="index.html">← الموقع الرئيسي</a>
-<h1>أهلا بعودتك!</h1>
-<p class="sub">سجّل دخولك الإيميل وكلمة المرور.</p>
+<div class="brand"><img class="logo" src="icon-trainee-192.svg" alt="Dr Fit" width="58" height="58"><div><div class="wm">Dr Fit</div><div class="tag">تطبيق متدربي د. إسلام راشد</div></div></div>
+<div class="hero"><img class="char" src="char-yellow.svg" alt="" width="74" loading="lazy" decoding="async"><div><h1>أهلا بعودتك!</h1>
+<p class="sub">سجّل دخولك بالإيميل وكلمة المرور، وتفتح على الرئيسية على طول.</p></div></div>
 <label for="em">الإيميل</label>
 <input id="em" type="email" autocomplete="email" dir="ltr" required>
 <label for="pw">كلمة المرور</label>
@@ -37,7 +54,7 @@ button.go:disabled{opacity:.7}
 <script>
 const $=id=>document.getElementById(id);
 const sb=supabase.createClient(SB.url,SB.key);
-const msg=(t,ok)=>{$('am').textContent=t||'';$('am').style.color=ok?'#17803F':'#C4261D'};
+const msg=(t,ok)=>{$('am').textContent=t||'';$('am').style.color=ok?'#3DDC97':'#FF9B8A'};
 $('fg').onclick=async()=>{
   const em=$('em').value.trim();
   if(!em)return msg('اكتب إيميلك في خانة الإيميل الأول، وبعد كده اضغط نسيت كلمة المرور.');
