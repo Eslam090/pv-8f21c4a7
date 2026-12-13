@@ -338,9 +338,12 @@ html,body{background:#F5F6FA!important;color:#202846!important}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="ex900.js?v=2"></script><script src="eximg-loader.js?v=1"></script>
 <script src="config.js?v=1"></script>
 <script>/*client-nav*/(function(){var c=new URLSearchParams(location.search).get('client');if(!c)return;function add(a){try{var h=a.getAttribute('href');if(!h)return;if(/^(https?:|mailto:|tel:|#|javascript:)/i.test(h))return;if(!/\.html(\?|#|$)/i.test(h))return;if(/(^|[?&])client=/.test(h))return;if(/^(login|logout)\.html/i.test(h))return;a.setAttribute('href',h+(h.indexOf('?')>=0?'&':'?')+'client='+encodeURIComponent(c));}catch(e){}}function all(){var n=document.querySelectorAll('a[href]');for(var i=0;i<n.length;i++)add(n[i]);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(t)add(t);},true);})();</script><script src="dfood.js?v=4"></script><script>
-(function(){
+(async function(){
  const sb=window.__sb||supabase.createClient(SB.url,SB.key);
- const cid=new URLSearchParams(location.search).get('client');
+ var cid=new URLSearchParams(location.search).get('client');
+ var _s=null;try{_s=await sb.auth.getSession()}catch(e){}
+ if(!_s||!_s.data||!_s.data.session){location.replace('login.html');return}
+ if(!cid) cid=_s.data.session.user.id;
  const P=window.EXPHOTOS||{};
  const SEC='ABCDEFGH';
  const today=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
