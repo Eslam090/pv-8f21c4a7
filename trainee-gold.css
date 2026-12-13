@@ -1661,3 +1661,17 @@ body.tg-dark .tg-card-head{margin-bottom:8px;min-height:32px}
 body.tg-dark .tg-name{font-size:21px}
 @media(max-width:380px){body.tg-dark .tg-wrap{padding-inline:10px}body.tg-dark .tg-card{padding:11px}}
 @media(min-width:560px){body.tg-dark .tg-ref-workout{min-height:412px}body.tg-dark .tg-char-wo{width:96px}body.tg-dark .tg-char-tap-wo{width:96px;height:240px}}
+
+/* ===== dense coordinated layout: side-by-side, no empty voids (owner 2026-12-13) ===== */
+body.tg-dark #appMain{gap:10px}
+body.tg-dark .tg-pair,body.tg-dark .tg-week-grid,body.tg-dark .tg-meals,body.tg-dark .tg-plan-stats{gap:10px;align-items:stretch}
+body.tg-dark .tg-pair>*{height:100%;display:flex;flex-direction:column}
+body.tg-dark .tg-card{margin:0}
+body.tg-dark .tg-pair .tg-btn-row,body.tg-dark .tg-pair .tg-water-btns{margin-top:auto}
+body.tg-dark .tg-glass{width:52px;height:72px}
+body.tg-dark .tg-water-ref .tg-glass-btn{min-height:0}
+body.tg-dark .tg-shortcuts{gap:6px}
+body.tg-dark .tg-shortcut{min-height:68px}
+body.tg-dark .tg-plan-hero{min-height:0}
+body.tg-dark img{max-width:100%}
+@media(max-width:430px){body.tg-dark .tg-pair{gap:9px}body.tg-dark #appMain{gap:9px}}
