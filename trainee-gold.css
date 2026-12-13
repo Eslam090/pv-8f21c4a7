@@ -1995,3 +1995,15 @@ body.tg-dark .tg-char-tap-wo{inset-inline-end:0;bottom:34px;width:88px;height:15
 body.tg-dark #workoutCard .tg-wo-details,body.tg-dark #workoutCard .tg-wo-btns{padding-inline-end:92px!important}
 @media(min-width:561px){body.tg-dark #workoutCard .tg-wo-details,body.tg-dark #workoutCard .tg-wo-btns{padding-inline-end:112px!important}}
 body.tg-dark .tg-char-day,body.tg-dark .tg-char-plan,body.tg-dark .tg-char-prog,body.tg-dark .tg-char-check{width:78px}
+
+
+/* ===== v44: bigger female character (owner 2026-12-13) ===== */
+body.tg-dark .tg-char.is-female{width:114px}
+body.tg-dark .tg-char-wo.is-female{width:120px;bottom:24px}
+body.tg-dark #workoutCard .tg-wo-details,body.tg-dark #workoutCard .tg-wo-btns{padding-inline-end:126px!important}
+@media(min-width:561px){
+ body.tg-dark .tg-char.is-female{width:146px}
+ body.tg-dark .tg-char-wo.is-female{width:154px;bottom:18px}
+ body.tg-dark #workoutCard .tg-wo-details,body.tg-dark #workoutCard .tg-wo-btns{padding-inline-end:160px!important}
+}
+@media(max-width:380px){body.tg-dark .tg-char.is-female{width:104px}body.tg-dark .tg-char-wo.is-female{width:110px}}
