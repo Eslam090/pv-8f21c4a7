@@ -108,7 +108,7 @@ html,body{background:#F5F6FA!important;color:#202846!important}
  var CID=null;
  (async function(){
   var s=await sb.auth.getSession();
-  if(!s.data.session){$('.wrap').innerHTML='<div class="card" style="margin-top:40px;text-align:center"><h3 style="justify-content:center">سجّل الدخول أولًا</h3><p class="note">هذه الصفحة تقرأ بياناتك الحقيقية</p><a class="btn" href="login.html">تسجيل الدخول</a></div>';return}
+  if(!s.data.session){location.replace('login.html');return}
   var me=s.data.session.user.id;
   CID=new URLSearchParams(location.search).get('client')||me;
   var R=await Promise.all([
