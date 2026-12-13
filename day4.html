@@ -423,10 +423,10 @@ html,body{background:#F5F6FA!important;color:#202846!important}
     '<button class="d4-ck'+(d?' on':'')+(isCoach?' off':'')+'" data-ex="'+x.id+'" data-set="'+k+'" aria-label="تأكيد المجموعة"'+(isCoach?' disabled':'')+'><svg viewBox="0 0 24 24" width="16" height="16" style="width:16px;height:16px;min-width:16px;display:block" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button></div>');
   }
   return '<div class="d4-ex open'+(ok?' ok':'')+'" data-id="'+x.id+'">'+
-   '<div class="d4-hd"><div class="d4-im">'+exImg(x)+'</div>'+
-   '<div class="d4-tx"><b>'+esc(x.name)+'</b><span>'+AR(n)+' مجموعات · '+esc(x.section_label||'')+'</span><em>آخر أداء: '+prevTxt(x.id)+'</em>'+segHtml(x)+'</div>'+
+   '<div class="d4-hd">'+
+   '<div class="d4-tx"><b>'+esc(x.name)+'</b><span>'+AR(n)+' مجموعات · '+esc(x.section_label||'')+'</span><em>آخر أداء: '+prevTxt(x.id)+'</em></div>'+
    '<div class="d4-cnt"><b>'+AR(dc)+'/'+AR(n)+'</b></div></div>'+
-   '<div class="d4-wide">'+wideImg(x)+'</div>'+'<div class="d4-body"><div class="d4-hdr"><span>المجموعة</span><span>آخر أداء</span><span>كجم</span><span>عدة</span><span></span></div>'+rows.join('')+'</div></div>';
+   '<div class="d4-body"><div class="d4-hdr"><span>المجموعة</span><span>آخر أداء</span><span>كجم</span><span>عدة</span><span></span></div>'+rows.join('')+'</div></div>';
  }
  function progHtml(){
   const tot=ex.reduce((a,x)=>a+((x.sets||[]).length||0),0);
