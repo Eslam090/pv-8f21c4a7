@@ -2,6 +2,17 @@
   var F='assets/female/', EX=F+'ex/';
   var OFF={1:0,2:7};                 /* global exercise numbering offset per day */
   var HAVE={};for(var i=1;i<=18;i++)HAVE[i]=1;
+  /* plan slug -> female start/end pair (assets/female/ex/exN_start|end.png).
+     Same exercise only: a wrong-exercise image is worse than the generic
+     day pose, so unmapped slugs (jumping jacks, dance/carioca) stay generic. */
+  var SLUGMAP={
+    'hiit-side-step':'ex1','hiit-squat':'ex2','hiit-glute-bridge':'ex3',
+    'hiit-incline-pushup':'ex4','hiit-superman':'ex5','hiit-glute-kickback':'ex7',
+    'hiit-split-squat':'ex8','hiit-dead-bug':'ex9','warmup-high-knees':'ex10',
+    'hiit-knee-raise':'ex10','hiit-side-plank':'ex12','hiit-bird-dog':'ex13',
+    'hiit-cat-stretch':'ex14','hiit-bear-hold':'ex15','hiit-child-pose':'ex16',
+    'hiit-mountain-climber':'ex17','hiit-hip-flexor-stretch':'ex18'
+  };
   function female(){ return (window.TRAINEE_GENDER||'male')==='female'; }
   function srcFor(n){
     if(n>=3&&n<=5) return F+'dance.png';
@@ -50,7 +61,7 @@
     });
     document.querySelectorAll('.tg-ex').forEach(function(card,idx){
       var fg=card.querySelector('.tg-ex-fig');if(!fg)return;
-      var key=fg.getAttribute('data-femex')||('ex'+((off!=null)?off+idx+1:0));
+      var key=fg.getAttribute('data-femex')||SLUGMAP[fg.getAttribute('data-ek')]||'';
       var num=parseInt(String(key).replace(/\D/g,''),10);
       if(!num||!HAVE[num])return;
       if(fg.getAttribute('data-femex')===key&&fg.getAttribute('data-ready')==='1')return;
