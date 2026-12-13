@@ -1625,3 +1625,39 @@ body.tg-dark img,body.tg-dark svg{max-width:100%}
   body.tg-dark .tg-char-tap-wo{width:100px;height:250px;inset-inline-end:10px}
   body.tg-dark .tg-water-btns{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+/* premium compact pass: smaller coordinated boxes, refined cut, 3D depth */
+body.tg-dark{--tg-radius:18px;--tg-radius-sm:13px;--tg-pad:12px;--tg-gap:9px}
+body.tg-dark .tg-wrap{padding:12px 12px 122px}
+body.tg-dark .tg-card{padding:12px;border-radius:18px;
+  background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.015) 42%,rgba(0,0,0,.14)),var(--tg-card,#14141F);
+  border:1px solid rgba(255,255,255,.09);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.35),0 3px 8px rgba(0,0,0,.34),0 16px 32px -12px rgba(0,0,0,.55)}
+body.tg-dark .tg-half{padding:11px;border-radius:18px}
+body.tg-dark .tg-pair{gap:9px;margin-top:9px}
+body.tg-dark .tg-shortcut,body.tg-dark .tg-topstat,body.tg-dark .tg-tile,
+body.tg-dark .tg-macro-card,body.tg-dark .tg-meal-row2,body.tg-dark .tg-item-row,
+body.tg-dark .tg-plan-stat,body.tg-dark .tg-day-card,body.tg-dark .tg-fld,
+body.tg-dark .tg-menu-row,body.tg-dark .tg-badge,body.tg-dark .tg-week{
+  border-radius:13px;border:1px solid rgba(255,255,255,.08);
+  background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.012) 55%,rgba(0,0,0,.12));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 0 -1px 0 rgba(0,0,0,.30),0 6px 16px -6px rgba(0,0,0,.45)}
+body.tg-dark .tg-btn{border-radius:14px;min-height:52px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.18),0 10px 22px -8px rgba(242,194,48,.55)}
+body.tg-dark .tg-water-btns button,body.tg-dark .tg-tab,body.tg-dark .tg-energy label{border-radius:11px}
+body.tg-dark .tg-nav{border-radius:20px;border:1px solid rgba(255,255,255,.10);
+  background:linear-gradient(180deg,rgba(34,34,48,.92),rgba(16,16,24,.96));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 18px 38px -10px rgba(0,0,0,.70)}
+body.tg-dark .tg-head-ico,body.tg-dark .tg-sc-ico{border-radius:11px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 14px -6px rgba(0,0,0,.5)}
+body.tg-dark .tg-meal-plate,body.tg-dark .tg-meal-hero,body.tg-dark .tg-body-map,
+body.tg-dark .tg-photo-grid img,body.tg-dark .tg-muscle-ico{border-radius:13px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 10px 20px -8px rgba(0,0,0,.55)}
+body.tg-dark .tg-ref-workout{min-height:372px}
+body.tg-dark .tg-char-wo{width:80px;filter:drop-shadow(0 12px 14px rgba(0,0,0,.5))}
+body.tg-dark .tg-char-tap-wo{width:80px;height:200px}
+body.tg-dark .tg-glass{width:54px;height:76px}
+body.tg-dark .tg-card-head{margin-bottom:8px;min-height:32px}
+body.tg-dark .tg-name{font-size:21px}
+@media(max-width:380px){body.tg-dark .tg-wrap{padding-inline:10px}body.tg-dark .tg-card{padding:11px}}
+@media(min-width:560px){body.tg-dark .tg-ref-workout{min-height:412px}body.tg-dark .tg-char-wo{width:96px}body.tg-dark .tg-char-tap-wo{width:96px;height:240px}}
