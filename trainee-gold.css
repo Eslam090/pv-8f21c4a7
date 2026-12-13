@@ -1675,3 +1675,31 @@ body.tg-dark .tg-shortcut{min-height:68px}
 body.tg-dark .tg-plan-hero{min-height:0}
 body.tg-dark img{max-width:100%}
 @media(max-width:430px){body.tg-dark .tg-pair{gap:9px}body.tg-dark #appMain{gap:9px}}
+
+/* ===== home fixes: 2x2 stats mobile, filled workout, compact nutrition (owner) ===== */
+body.tg-dark .tg-topstats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body.tg-dark .tg-topstat{min-height:104px;padding:13px 10px 11px;justify-content:center}
+body.tg-dark .tg-topstat>b{font-size:24px}
+body.tg-dark .tg-ts-label{font-size:13px;font-weight:800}
+body.tg-dark .tg-ts-sub{font-size:11.5px}
+@media(min-width:700px){
+  body.tg-dark .tg-topstats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  body.tg-dark .tg-topstat{min-height:112px}
+}
+body.tg-dark .tg-ref-workout{min-height:0}
+body.tg-dark .tg-wo-details{margin-top:12px;padding-inline-end:88px;display:flex;flex-direction:column;gap:9px}
+body.tg-dark .tg-wo-stats{display:flex;gap:6px;flex-wrap:wrap}
+body.tg-dark .tg-wo-stats span{flex:1 1 30%;text-align:center;padding:8px 2px;border-radius:11px;
+  background:rgba(255,159,67,.10);border:1px solid rgba(255,159,67,.25);
+  font-size:11px;font-weight:700;color:var(--tg-muted)}
+body.tg-dark .tg-wo-stats b{display:block;font-family:"Noto Kufi Arabic",sans-serif;
+  font-size:17px;color:#FF9F43;line-height:1.3}
+body.tg-dark .tg-wo-chips{display:flex;flex-wrap:wrap;gap:6px}
+body.tg-dark .tg-wo-chip{padding:6px 10px;border-radius:999px;font-size:11.5px;font-weight:700;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);color:#EDE8DA}
+body.tg-dark .tg-wo-chip.is-more{color:#FFC93C;border-color:rgba(255,201,60,.4)}
+body.tg-dark .tg-ref-nutrition .tg-meal-list{display:flex;flex-direction:column;gap:7px}
+body.tg-dark .tg-ref-nutrition .tg-kcal-target{margin:9px 0 0}
+body.tg-dark .tg-ref-nutrition .tg-meal-list{flex:1}
+body.tg-dark .tg-ref-nutrition .tg-meal-row{flex:1;align-items:center;min-height:52px}
+@media(max-width:380px){body.tg-dark .tg-wo-details{padding-inline-end:80px}}
