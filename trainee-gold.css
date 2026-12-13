@@ -1757,3 +1757,51 @@ body.tg-dark input,body.tg-dark select,body.tg-dark textarea{min-height:46px}
   body.tg-dark .tg-topstat{min-height:94px}
   body.tg-dark .tg-card{padding:12px}
 }
+
+/* ===== integrated panels: boxes merged together v22 (owner 2026-12-13) ===== */
+/* pairs become one integrated panel with a soft divider, no separate floating boxes */
+body.tg-dark .tg-pair{background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.012) 45%,rgba(0,0,0,.14)),var(--tg-card,#14141F);
+  border:1px solid rgba(255,255,255,.09);border-radius:16px;overflow:hidden;gap:0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 14px 28px -12px rgba(0,0,0,.55)}
+body.tg-dark .tg-pair>.tg-half,body.tg-dark .tg-pair>.tg-card{background:transparent;border:0;box-shadow:none;border-radius:0}
+body.tg-dark .tg-pair>*+*{border-inline-start:1px solid rgba(255,255,255,.07)}
+body.tg-dark .tg-pair .tg-btn-row{margin-top:auto;padding-top:8px}
+/* top stats + shortcuts as one integrated strip */
+body.tg-dark .tg-topstats{background:linear-gradient(165deg,rgba(255,255,255,.045),rgba(0,0,0,.12)),var(--tg-card,#14141F);
+  border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden;gap:0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 12px 24px -12px rgba(0,0,0,.5)}
+body.tg-dark .tg-topstat{background:transparent;border:0;box-shadow:none;border-radius:0;min-height:80px}
+body.tg-dark .tg-topstat:nth-child(even){border-inline-start:1px solid rgba(255,255,255,.07)}
+body.tg-dark .tg-topstat:nth-child(n+3){border-top:1px solid rgba(255,255,255,.07)}
+@media(min-width:700px){
+  body.tg-dark .tg-topstat:nth-child(n+3){border-top:0}
+  body.tg-dark .tg-topstat+ .tg-topstat{border-inline-start:1px solid rgba(255,255,255,.07)}
+}
+body.tg-dark .tg-shortcuts{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+  border-radius:16px;padding:6px;gap:2px}
+body.tg-dark .tg-shortcut{background:transparent;border:0;box-shadow:none;min-height:56px;border-radius:11px}
+/* workout chips: small inline pills, never tall ovals */
+body.tg-dark .tg-wo-details{flex:0 1 auto}
+body.tg-dark .tg-wo-chips{display:flex;flex-wrap:wrap;gap:5px;align-items:flex-start;align-content:flex-start}
+body.tg-dark .tg-wo-chip{display:inline-flex;align-items:center;height:auto;min-height:0;max-height:30px;
+  padding:4px 9px;border-radius:999px;font-size:11px;line-height:1.5;white-space:nowrap}
+body.tg-dark .tg-wo-stats{align-items:stretch}
+body.tg-dark .tg-wo-stats span{display:flex;flex-direction:column;justify-content:center}
+/* meal rows compact, integrated list */
+body.tg-dark .tg-ref-nutrition .tg-meal-list{gap:0;background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.06);border-radius:12px;overflow:hidden}
+body.tg-dark .tg-ref-nutrition .tg-meal-row{flex:0 0 auto;min-height:44px;padding:5px 8px;border:0;border-radius:0;background:transparent;box-shadow:none}
+body.tg-dark .tg-ref-nutrition .tg-meal-row+.tg-meal-row{border-top:1px solid rgba(255,255,255,.06)}
+/* weekly + water integrated rows */
+body.tg-dark .tg-week-rows{gap:0}
+body.tg-dark .tg-week-rows>*{padding-block:5px}
+body.tg-dark .tg-week-rows>*+*{border-top:1px solid rgba(255,255,255,.06)}
+body.tg-dark .tg-water-btns{gap:5px}
+body.tg-dark .tg-water-btns button{min-height:44px}
+/* generic grids integrated */
+body.tg-dark .tg-week-grid,body.tg-dark .tg-plan-stats,body.tg-dark .tg-meals{gap:8px}
+body.tg-dark .tg-menu-row,body.tg-dark .tg-item-row{min-height:48px}
+@media(max-width:380px){
+  body.tg-dark .tg-wo-chip{font-size:10.5px;padding:3px 8px}
+  body.tg-dark .tg-topstat{min-height:74px}
+}
