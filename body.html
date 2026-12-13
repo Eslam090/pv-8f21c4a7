@@ -182,7 +182,7 @@
         .order("week_date",{ascending:false}).limit(60))
     ]);
     var prof=(R[0]&&R[0].data)||{}, CK=(R[1]&&R[1].data)||[];
-    set("pname",prof.full_name?prof.full_name:"الجسم");
+    set("pname",prof.full_name?("إزيك يا "+String(prof.full_name).trim().split(/\s+/)[0]):"الجسم");
     $("appMain").hidden=false;
 
     function lastOf(k){
