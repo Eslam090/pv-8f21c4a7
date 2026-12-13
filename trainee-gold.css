@@ -1553,3 +1553,13 @@ body.tg-dark .tg-map-toggle{min-height:48px;padding:8px 22px;border-radius:999px
 body.tg-dark .tg-map-toggle.on{background:linear-gradient(160deg,#FFC93C,#F5A623);color:#241A04;border-color:transparent}
 body.tg-dark .tg-map-toggle:disabled{opacity:.4;cursor:not-allowed}
 body.tg-dark .tg-map-note{text-align:center;margin-top:8px}
+
+/* bottom nav: refined professional icon set, gold active pill, no overlap */
+body.tg-dark .tg-nav{gap:2px;padding:7px 8px}
+body.tg-dark .tg-nav a{flex:1 1 0;min-width:0;min-height:56px;padding:6px 1px 5px;gap:3px;border-radius:16px}
+body.tg-dark .tg-nav a svg{width:22px;height:22px;stroke-width:1.7}
+body.tg-dark .tg-nav a span{font-size:10.5px;font-weight:800;line-height:1.25;white-space:nowrap}
+body.tg-dark .tg-nav a.on{background:linear-gradient(165deg,#FFD34D,#F5A623);color:#241A04;
+  box-shadow:0 8px 20px rgba(245,166,35,.35),inset 0 1px 0 rgba(255,255,255,.5)}
+body.tg-dark .tg-nav a.on svg{stroke:#241A04;stroke-width:2}
+body.tg-dark .tg-nav-char{width:24px;height:24px;border-radius:50%;object-fit:cover;object-position:top;display:block}
