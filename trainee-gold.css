@@ -2115,6 +2115,6 @@ body.tg-dark .tg-ex-fig .tg-pair{position:absolute;inset:0;display:grid;grid-tem
 body.tg-dark .tg-ex-fig .tg-pair-h{position:relative;display:block;min-width:0}
 body.tg-dark .tg-ex-fig .tg-pair-h+.tg-pair-h{border-right:1px solid var(--acc-line)}
 body.tg-dark .tg-ex-fig .tg-pair img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;padding:8px 4px 24px;box-sizing:border-box}
-body.tg-dark .tg-ex-fig .tg-pair i{position:absolute;bottom:0;left:0;right:0;font-style:normal;font-size:10.5px;font-weight:800;line-height:20px;color:#171205;background:var(--acc);text-align:center}
+body.tg-dark .tg-ex-fig .tg-pair i{position:absolute;bottom:0;left:0;right:0;display:block;height:22px;font-style:normal;font-size:11px;font-weight:800;line-height:22px;color:#171205;background:#f0c33c;text-align:center;z-index:3}
 body.tg-dark .tg-sheet-body .tg-ex-head.has-pair{display:block}
 body.tg-dark .tg-sheet-body .tg-ex-head.has-pair .tg-ex-fig{width:100%;height:240px;margin:0 0 10px}
