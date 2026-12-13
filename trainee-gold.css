@@ -1596,3 +1596,32 @@ body.tg-dark .tg-body-map{height:260px}
   body.tg-dark .tg-char-wo{width:110px}
   body.tg-dark .tg-char-tap-wo{width:110px;height:274px}
 }
+
+/* spacing fix: no horizontal overflow, character inside cards (owner) */
+html,body{overflow-x:clip;max-width:100%}
+body.tg-dark .tg-wrap{width:100%;box-sizing:border-box}
+body.tg-dark .tg-card,body.tg-dark .tg-half{min-width:0;max-width:100%;box-sizing:border-box}
+body.tg-dark .tg-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+body.tg-dark .tg-water-btns{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+body.tg-dark .tg-water-btns button{min-width:0;padding:4px 2px;font-size:12px}
+body.tg-dark .tg-ref-workout,body.tg-dark .tg-coach{overflow:hidden}
+body.tg-dark .tg-char-wo{width:84px;inset-inline-end:6px;bottom:62px}
+body.tg-dark .tg-char-tap-wo{width:84px;height:210px;inset-inline-end:6px;bottom:62px}
+body.tg-dark .tg-bubble-wo{inset-inline-end:94px;max-width:calc(100% - 106px)}
+body.tg-dark .tg-coach-avatar{height:78px;margin-bottom:0}
+body.tg-dark .tg-nav{left:10px;right:10px;width:auto;box-sizing:border-box}
+body.tg-dark .tg-nav a span{font-size:10px}
+body.tg-dark img,body.tg-dark svg{max-width:100%}
+@media(max-width:380px){
+  body.tg-dark .tg-wrap{padding-inline:12px}
+  body.tg-dark .tg-pair{gap:9px}
+  body.tg-dark .tg-half{padding:11px}
+  body.tg-dark .tg-nav a span{font-size:9.5px}
+  body.tg-dark .tg-char-wo{width:76px}
+  body.tg-dark .tg-char-tap-wo{width:76px;height:190px}
+}
+@media(min-width:560px){
+  body.tg-dark .tg-char-wo{width:100px;inset-inline-end:10px}
+  body.tg-dark .tg-char-tap-wo{width:100px;height:250px;inset-inline-end:10px}
+  body.tg-dark .tg-water-btns{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
