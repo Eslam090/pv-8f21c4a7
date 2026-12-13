@@ -26,3 +26,35 @@ window.SB={url:"https://lgutkwkezliikzqmibih.supabase.co",key:"sb_publishable_pU
     document.head.appendChild(st);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
 }catch(e){}})();
+
+/* PWA icon by profile gender: male character for men, female character for girls.
+   Swaps manifest + apple-touch-icon + favicon; cached per account id so a shared
+   device never shows the previous account's icon. */
+(function(){try{
+  function apply(g){
+    var fem=(g==='female');
+    var m=document.querySelector('link[rel="manifest"]');
+    if(m&&/manifest-trainee/.test(m.getAttribute('href')||''))
+      m.setAttribute('href',fem?'manifest-trainee-female.json':'manifest-trainee.json');
+    var a=document.querySelector('link[rel="apple-touch-icon"]');
+    if(a&&/icon-(trainee|female)-180/.test(a.getAttribute('href')||''))
+      a.setAttribute('href',fem?'icon-female-180.svg?v=fem1':'icon-trainee-180.svg?v=brand1');
+    var i=document.querySelector('link[rel="icon"][sizes="192x192"]');
+    if(i&&/icon-(trainee|female)-192/.test(i.getAttribute('href')||''))
+      i.setAttribute('href',fem?'icon-female-192.svg?v=fem1':'icon-trainee-192.svg?v=brand1');
+  }
+  var sess=null;
+  for(var k=0;k<localStorage.length;k++){var key=localStorage.key(k);
+    if(key&&/^sb-.*-auth-token$/.test(key)){try{sess=JSON.parse(localStorage.getItem(key))}catch(e){}break}}
+  var uid=(new URLSearchParams(location.search).get('client'))||(sess&&sess.user&&sess.user.id);
+  if(!uid||!sess||!sess.access_token)return;
+  try{var c=JSON.parse(localStorage.getItem('drfit-gender')||'null');
+    if(c&&c.id===uid&&c.g)apply(c.g);}catch(e){}
+  fetch(window.SB.url+'/rest/v1/profiles?select=gender&id=eq.'+encodeURIComponent(uid),
+    {headers:{'apikey':window.SB.key,'Authorization':'Bearer '+sess.access_token}})
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(j){var g=j&&j[0]&&j[0].gender;if(!g)return;
+      try{localStorage.setItem('drfit-gender',JSON.stringify({id:uid,g:g}))}catch(e){}
+      apply(g);})
+    .catch(function(){});
+}catch(e){}})();
