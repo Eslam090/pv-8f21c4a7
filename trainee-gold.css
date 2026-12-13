@@ -1944,3 +1944,11 @@ body.tg-dark .tg-ref-workout,body.tg-dark .tg-wo-details{padding-inline:0!import
   body.tg-dark .tg-coach{grid-template-columns:minmax(0,1fr)}
   body.tg-dark .tg-coach-btn{grid-column:1;grid-row:2;justify-self:start;margin-top:8px}
 }
+
+/* ===== v28: simple exercise names, coordinated uniform chips (owner 2026-12-13) ===== */
+body.tg-dark .tg-wo-chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:stretch}
+body.tg-dark .tg-wo-chip{display:flex;align-items:center;justify-content:center;text-align:center;
+  min-height:38px;height:100%;max-height:none;padding:7px 8px;font-size:12px;line-height:1.45;
+  white-space:normal;overflow:visible;text-overflow:clip;word-break:normal}
+body.tg-dark .tg-ex-title{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.5}
+@media(max-width:380px){body.tg-dark .tg-wo-chip{font-size:11.5px;min-height:36px}}

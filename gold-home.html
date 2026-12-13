@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#0B0B0F">
-<link rel="stylesheet" href="trainee-gold.css?v=27">
+<link rel="stylesheet" href="trainee-gold.css?v=28">
 <link rel="manifest" href="manifest-trainee.json"><link rel="icon" type="image/png" sizes="192x192" href="icon-trainee-192.svg?v=brand1"><link rel="apple-touch-icon" sizes="180x180" href="icon-trainee-180.svg?v=brand1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"><style>@media(max-width:900px){.tg-wrap,body.tg-dark .tg-wrap{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}</style></head>
 <body class="tg tg-dark">
 <div class="tg-wrap">
@@ -175,6 +175,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js?v=1"></script>
+<script src="ex-simple.js?v=1"></script>
 <script>
 (function(){
   "use strict";
@@ -389,7 +390,7 @@
       if(det){
         var names=g.ex.map(function(x){return String(x.name||"").trim()}).filter(Boolean);
         var chips=names.slice(0,5).map(function(n){
-          return '<span class="tg-wo-chip">'+esc(n)+"</span>"}).join("");
+          return '<span class="tg-wo-chip">'+esc(window.EX_SIMPLE?EX_SIMPLE(n):n)+"</span>"}).join("");
         if(names.length>5)chips+='<span class="tg-wo-chip is-more">+'+(names.length-5)+" تمارين</span>";
         det.innerHTML='<div class="tg-wo-stats"><span><b>'+g.ex.length+'</b> تمرين</span>'
           +'<span><b>'+sets+'</b> مجموعة</span>'
