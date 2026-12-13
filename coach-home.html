@@ -216,11 +216,11 @@ nav a{color:#f4f1ea}
  <button type="button" data-logout>خروج</button>
  <button type="button" class="bn-thm" data-thm aria-label="الوضع الفاتح" title="الوضع الفاتح"></button>
 </nav>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js?v=1"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js?v=2"></script>
 <script src="privacy.js?v=1"></script>
 <script>
 (function(){
-const $=id=>document.getElementById(id),sb=(window.__sb=window.__sb||supabase.createClient(SB.url,SB.key));
+const $=id=>document.getElementById(id),sb=(window.__sb=window.__sb||supabase.createClient(SB.url,SB.key,window.SB_OPTS));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ar=n=>String(n);
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
@@ -553,14 +553,14 @@ function bellSheet(){
  if(un){$('bdg').textContent=ar(un);$('bdg').style.display='grid'}
  renderMoney();renderChart();
  if(!P.length){$('players').innerHTML='<div class="u-empty">مفيش متدربين لسه. اضغط «إضافة متدرب».</div>';renderTracker();renderSide();return}
- await Promise.all(P.map(x=>loadTrainee(x.id)));
- renderPlayers();renderChart();
+ renderPlayers();
  const qc=new URLSearchParams(location.search).get('c');await select(qc&&P.some(x=>x.id===qc)?qc:P[0].id);
+ Promise.all(P.map(x=>loadTrainee(x.id))).then(()=>{renderPlayers();renderChart()}).catch(()=>{});
 })();
 })();
 </script>
 
-<script src="side-widgets.js?v=3"></script>
+<script src="side-widgets.js?v=4"></script>
 <script>try{SideWidgets(window.__sb||sb)}catch(e){}</script>
 <script src="cthm.js?v=1"></script>
 

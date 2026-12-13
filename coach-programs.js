@@ -1,5 +1,5 @@
 (function(){
-const $=id=>document.getElementById(id),sb=(window.__sb=window.__sb||supabase.createClient(SB.url,SB.key));
+const $=id=>document.getElementById(id),sb=(window.__sb=window.__sb||supabase.createClient(SB.url,SB.key,window.SB_OPTS));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let plan=null,cid=null,orig=[],LIB=[];
 const say=(t,ok)=>{$('msg').textContent=t;$('msg').className='m '+(ok?'ok':'er')};
@@ -65,10 +65,9 @@ $('save').onclick=async()=>{try{
  const me=(await sb.from('profiles').select('role').eq('id',data.session.user.id).single()).data;
  if(!me||me.role!=='coach'){$('need').classList.remove('hide');return}
  $('app').classList.remove('hide');document.documentElement.classList.remove('locked');
- const cl=(await sb.from('profiles').select('id,full_name').eq('role','trainee').order('full_name')).data||[];
+ const [clR,wpR,peR]=await Promise.all([sb.from('profiles').select('id,full_name').eq('role','trainee').order('full_name'),sb.from('workout_plans').select('id,client_id,title,created_at').order('created_at',{ascending:false}).limit(500),sb.from('plan_exercises').select('plan_id').limit(5000)]);
+ const cl=clR.data||[],wp=wpR.data||[],pe=peR.data||[];
  $('cl').innerHTML='<option value="">اختار المتدرب</option>'+cl.map(c=>`<option value="${esc(c.id)}">${esc(c.full_name||c.id)}</option>`).join('');
- const wp=(await sb.from('workout_plans').select('id,client_id,title,created_at').order('created_at',{ascending:false}).limit(500)).data||[];
- const pe=(await sb.from('plan_exercises').select('plan_id').limit(5000)).data||[];
  const cnt={};pe.forEach(x=>{cnt[x.plan_id]=(cnt[x.plan_id]||0)+1});
  $('ov').innerHTML=cl.length?cl.map(c=>{const p=wp.find(x=>x.client_id===c.id);
   return `<button type="button" data-ov="${esc(c.id)}"><b>${esc(c.full_name||'بدون اسم')}</b><span>${p?esc(p.title||'خطة التمرين')+' · '+(cnt[p.id]||0)+' تمرين':'مفيش خطة لسه — اضغط لإنشاء خطة'}</span></button>`}).join(''):'<div class="m">مفيش متدربين مسجلين لحد دلوقتي.</div>';

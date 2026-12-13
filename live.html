@@ -264,7 +264,7 @@ html:not(.locked) #lock{display:none}
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=1"></script>
+<script src="config.js?v=2"></script>
 <script>
 (function(){
 "use strict";
@@ -431,14 +431,14 @@ document.querySelectorAll("#bnav button").forEach(function(b){
   });
 });
 
-load();setInterval(load,15000);
+load();setInterval(function(){if(!document.hidden)load()},15000);
 })();
 </script>
 <script>
 (function(){
   try{
     if(!window.supabase||!window.SB)return;
-    var sb=supabase.createClient(SB.url,SB.key);
+    var sb=supabase.createClient(SB.url,SB.key,window.SB_OPTS);
     (async function(){
       try{
         var s=(await sb.auth.getSession()).data.session;if(!s)return;

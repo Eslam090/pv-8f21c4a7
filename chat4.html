@@ -5,11 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>محادثة الكوتش — Dr Fit</title>
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#0A0A12">
-<link rel="stylesheet" href="trainee-gold.css?v=56">
+<link rel="preconnect" href="https://lgutkwkezliikzqmibih.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="fonts.css?v=1"><link rel="stylesheet" href="trainee-gold.css?v=57">
 <link rel="manifest" href="manifest-trainee.json"><link rel="icon" type="image/png" sizes="192x192" href="icon-trainee-192.svg?v=brand1"><link rel="apple-touch-icon" sizes="180x180" href="icon-trainee-180.svg?v=brand1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"></head>
 <body class="tg tg-dark">
 <div class="tg-wrap">
@@ -68,7 +65,7 @@
   <a href="more.html" class="on"><img class="tg-nav-char" src="logo-face.svg?v=brand1" alt="" width="240" height="240" loading="lazy" decoding="async"><span>المزيد</span></a>
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=1"></script>
+<script src="config.js?v=2"></script>
 <script>
 (function(){
   "use strict";
@@ -133,7 +130,7 @@
   }
   (async function init(){
     if(!window.supabase||!window.SB){showEmpty("تعذر تحميل المحادثة، حدّث الصفحة.");return}
-    db=supabase.createClient(SB.url,SB.key);
+    db=supabase.createClient(SB.url,SB.key,window.SB_OPTS);
     var s=await q(db.auth.getSession());
     var sess=s&&s.data&&s.data.session;
     if(!sess){location.replace('login.html');return}
@@ -147,7 +144,7 @@
     $("appMain").hidden=false;
     set("heroPill",coach.full_name||"مدربك");
     set("coachName",coach.full_name||"مدربك");
-    await load();await markRead();
+    await Promise.all([load(),markRead()]);
     $("sendBtn").addEventListener("click",send);
     $("chatInput").addEventListener("keydown",function(e){
       if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});

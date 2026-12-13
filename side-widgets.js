@@ -2,7 +2,7 @@
 (function(){
 function pulse(){
  var p=document.getElementById('pulse'),tx=document.getElementById('instTxt');if(!p)return;
- var sb=window.__sb||((window.supabase&&window.SB)?supabase.createClient(SB.url,SB.key):null);
+ var sb=window.__sb||((window.supabase&&window.SB)?supabase.createClient(SB.url,SB.key,window.SB_OPTS):null);
  if(!sb){p.className='cch-pulse warn';tx.textContent='حالة انستنكت محتاجة تسجيل دخول';return}
  sb.auth.getSession().then(function(ss){var ses=ss&&ss.data&&ss.data.session;if(!ses)throw 0;return window.DBGET('status')}).then(function(j){
   var up=new Date(j.updated_at||j.generated_at||0),mins=Math.round((Date.now()-up.getTime())/60000);
