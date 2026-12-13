@@ -39,6 +39,7 @@
       [].slice.call(body.children).forEach(function(n){curHome.appendChild(n);});
     }
     body.innerHTML='';
+    if(window.FEMEX_SHEET_CLOSE)try{window.FEMEX_SHEET_CLOSE()}catch(e){}
     sheet.hidden=true;
     var st=sheet.querySelector('#exStartBtn'),dn=sheet.querySelector('#exDoneBtn'),tm=sheet.querySelector('#exTimer');
     if(st)st.hidden=false; if(dn)dn.hidden=true; if(tm)tm.textContent='00:00';
@@ -54,6 +55,7 @@
     var body=sheet.querySelector('.tg-sheet-body');
     body.appendChild(head);
     rows.forEach(function(r){body.appendChild(r);});
+    if(window.FEMEX_SHEET_OPEN)try{window.FEMEX_SHEET_OPEN(head)}catch(e){}
     sheet.hidden=false;
     sheet.querySelector('.tg-sheet-panel').scrollTop=0;
   }

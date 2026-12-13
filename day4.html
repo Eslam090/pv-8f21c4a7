@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#0B0B0F">
-<link rel="stylesheet" href="trainee-gold.css?v=56">
+<link rel="stylesheet" href="trainee-gold.css?v=57">
   <link rel="stylesheet" href="day-hero-v1.css?v=1">
 <link rel="manifest" href="manifest-trainee.json"><link rel="icon" type="image/png" sizes="192x192" href="icon-trainee-192.svg?v=brand1"><link rel="apple-touch-icon" sizes="180x180" href="icon-trainee-180.svg?v=brand1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"><style>@media(max-width:900px){.tg-wrap,body.tg-dark .tg-wrap{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}</style></head>
 <body class="tg tg-dark">
@@ -240,6 +240,7 @@
     var a=p.sets[0],dt="";
     if(p.date){var t=p.date.split("-");
       if(t.length===3)dt=" — "+(+t[2])+" "+MON[+t[1]-1]}
+    if(window.NO_WEIGHT)return (a.reps!=null?fmt(a.reps)+" عدة":"—")+dt;
     return (a.weight!=null?fmt(a.weight)+" كجم":"—")+" × "+
            (a.reps!=null?fmt(a.reps)+" عدة":"—")+dt;
   }
@@ -258,14 +259,14 @@
       for(j=0;j<logs.length;j++)if(logs[j].exercise_id===x.id&&logs[j].set_no===k)lg=logs[j];
       if(pr)for(j=0;j<pr.sets.length;j++)if(pr.sets[j].set_no===k)ps=pr.sets[j];
       var planned=sets[k-1]||{};
-      var prevCell=ps?((ps.weight!=null?fmt(ps.weight)+" كجم":"—")+" × "+
+      var prevCell=ps?((window.NO_WEIGHT?"":((ps.weight!=null?fmt(ps.weight)+" كجم":"—")+" × "))+
                        (ps.reps!=null?fmt(ps.reps)+" عدة":"—"))
                     :(planned.reps?("المستهدف "+esc(planned.reps)+" عدة"):"أول مرة");
       var done=doneSet.has(x.id+"|"+k);
       rows+='<div class="tg-set-row'+(done?" is-done":"")+'" data-ex="'+esc(x.id)+'" data-set="'+k+'">'
         +'<span class="tg-set-no">'+k+'</span>'
         +'<span class="tg-set-prev">'+prevCell+'</span>'
-        +'<label class="tg-set-in"><input type="number" inputmode="decimal" step="0.5" min="0" placeholder="كجم" aria-label="الوزن بالكيلوجرام" value="'+(lg&&lg.weight!=null?esc(lg.weight):"")+'"></label>'
+        +(window.NO_WEIGHT?"":'<label class="tg-set-in"><input type="number" inputmode="decimal" step="0.5" min="0" placeholder="كجم" aria-label="الوزن بالكيلوجرام" value="'+(lg&&lg.weight!=null?esc(lg.weight):"")+'"></label>')
         +'<label class="tg-set-in"><input type="number" inputmode="numeric" step="1" min="0" placeholder="عدة" aria-label="عدد العدات" value="'+(lg&&lg.reps!=null?esc(lg.reps):"")+'"></label>'
         +'<button type="button" class="tg-set-check'+(done?" on":"")+'" data-ex="'+esc(x.id)+'" data-set="'+k+'" aria-label="تأكيد المجموعة"'+(isCoach?" disabled":"")+'>'
         +'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></div>';
@@ -281,7 +282,7 @@
       +'</div>'
       +'<span class="tg-muscle-tag"><img class="tg-muscle-ico" src="'+window.MUSCLE_ICON(x.name,x.section_label)+'" alt="العضلة المستهدفة" width="520" height="780" loading="lazy" decoding="async"><b>'+esc(window.MUSCLE_NAME[window.MUSCLE_OF(x.name,x.section_label)]||"العضلة")+'</b></span>'
       +'<span class="tg-ex-count">'+dc+"/"+n+'</span></div>'
-      +'<div class="tg-set-head"><span>المجموعة</span><span>آخر أداء</span><span>كجم</span><span>عدة</span><span></span></div>'
+      +'<div class="tg-set-head"><span>المجموعة</span><span>آخر أداء</span>'+(window.NO_WEIGHT?"":'<span>كجم</span>')+'<span>عدة</span><span></span></div>'
       +rows+'</article>';
   }
 
@@ -378,8 +379,9 @@
     var row=document.querySelector('.tg-set-row[data-ex="'+id+'"][data-set="'+setNo+'"]');
     if(!row||!db||!CID)return;
     var ins=row.querySelectorAll("input");
-    var wv=ins[0].value===""?null:Number(ins[0].value);
-    var rv=ins[1].value===""?null:Number(ins[1].value);
+    var wv,rv;
+    if(window.NO_WEIGHT){wv=null;rv=ins[0].value===""?null:Number(ins[0].value);}
+    else{wv=ins[0].value===""?null:Number(ins[0].value);rv=ins[1].value===""?null:Number(ins[1].value);}
     busy=true;
     var rec={client_id:CID,exercise_id:id,log_date:TODAY,set_no:setNo,
              weight:wv,reps:rv,done:true};
@@ -493,6 +495,8 @@
     ]);
     var data=function(i){return (R[i]&&R[i].data)||null};
     var P=data(0)||{},all=data(1)||[];
+    window.NO_WEIGHT=!!(P&&P.no_weight);
+    if(window.NO_WEIGHT)document.body.classList.add("nw");
     logs=data(2)||[];hist=data(3)||[];
     var name=String(P.full_name||P.name||P.display_name||"").trim();
     if(name){var _fn=String(name).trim().split(/\s+/)[0];window.TRAINEE_GENDER=(window.TRAINEE_GENDER||(function(){try{if(typeof prof!=="undefined"&&prof&&prof.gender)return prof.gender;if(typeof P!=="undefined"&&P&&P.gender)return P.gender}catch(e){}return "male"})());set("pname","إزيك يا "+_fn);}
@@ -515,7 +519,7 @@
 
 <script src="poses/pose-explain.js?v=1"></script>
 <script src="hero-char.js?v=17"></script>
-<script src="female-ui.js?v=6"></script>
-<script src="ex-sheet.js?v=1"></script>
+<script src="female-ui.js?v=7"></script>
+<script src="ex-sheet.js?v=2"></script>
 </body>
 </html>

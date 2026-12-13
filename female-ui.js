@@ -86,5 +86,29 @@
   var tries=0;
   setInterval(function(){ apply(); if(++tries>80) return; },300);
   if(document.readyState!=='loading') apply(); else document.addEventListener('DOMContentLoaded',apply);
+  window.FEMEX_SHEET_OPEN=function(head){
+    if(!head)return;
+    var fg=head.querySelector('.tg-ex-fig');if(!fg)return;
+    var key=fg.getAttribute('data-femex');if(!key)return;
+    if(fg.querySelector('.tg-pair'))return;
+    var im=fg.querySelector('img'),b=fg.querySelector('b');
+    var wrap=document.createElement('span');wrap.className='tg-pair';
+    wrap.innerHTML='<span class="tg-pair-h"><img alt="" src="'+EX+key+'_start.png"><i>بداية</i></span>'
+                  +'<span class="tg-pair-h"><img alt="" src="'+EX+key+'_end.png"><i>نهاية</i></span>';
+    if(im)im.style.display='none';
+    if(b)b.style.display='none';
+    fg.appendChild(wrap);
+    fg.classList.add('is-pair');
+    head.classList.add('has-pair');
+  };
+  window.FEMEX_SHEET_CLOSE=function(){
+    document.querySelectorAll('.tg-ex-fig.is-pair').forEach(function(fg){
+      var w=fg.querySelector('.tg-pair');if(w)w.remove();
+      var im=fg.querySelector('img');if(im)im.style.display='';
+      var b=fg.querySelector('b');if(b)b.style.display='';
+      fg.classList.remove('is-pair');
+      var h=fg.closest?fg.closest('.tg-ex-head'):null;if(h)h.classList.remove('has-pair');
+    });
+  };
   window.FEMALE_UI={apply:apply,srcFor:srcFor};
 })();

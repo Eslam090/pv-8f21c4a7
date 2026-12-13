@@ -2105,3 +2105,16 @@ body.tg-dark .tg-muscle-chip img{width:28px!important;height:28px!important}
 body.tg-dark .tg-day-stats,body.tg-dark .tg-day-hero .tg-btn-row{margin-inline-start:0!important}
 body.tg-dark .tg-day-hero .tg-btn-row{margin-top:8px}
 body.tg-dark .tg-day-hero .tg-day-foot{margin-top:6px}
+
+/* ---- nw: trainee with no weight column (per-client flag) ---- */
+body.tg-dark.nw .tg-set-head,body.tg-dark.nw .tg-set-row{grid-template-columns:34px minmax(0,1fr) 56px 48px}
+@media(min-width:420px){body.tg-dark.nw .tg-set-head,body.tg-dark.nw .tg-set-row{grid-template-columns:44px minmax(0,1fr) 84px 52px}}
+/* ---- exercise sheet: start + end shown together inside one frame ---- */
+body.tg-dark .tg-ex-fig.is-pair{width:100%;height:240px;cursor:default}
+body.tg-dark .tg-ex-fig .tg-pair{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr}
+body.tg-dark .tg-ex-fig .tg-pair-h{position:relative;display:block;min-width:0}
+body.tg-dark .tg-ex-fig .tg-pair-h+.tg-pair-h{border-right:1px solid var(--acc-line)}
+body.tg-dark .tg-ex-fig .tg-pair img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;padding:8px 4px 24px;box-sizing:border-box}
+body.tg-dark .tg-ex-fig .tg-pair i{position:absolute;bottom:0;left:0;right:0;font-style:normal;font-size:10.5px;font-weight:800;line-height:20px;color:#171205;background:var(--acc);text-align:center}
+body.tg-dark .tg-sheet-body .tg-ex-head.has-pair{display:block}
+body.tg-dark .tg-sheet-body .tg-ex-head.has-pair .tg-ex-fig{width:100%;height:240px;margin:0 0 10px}
