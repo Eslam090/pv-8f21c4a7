@@ -138,10 +138,10 @@ function render(){
  const act=P.filter(p=>PAY.some(r=>r.cid===p.id&&addMonths(r.date,r.months||0)>=iso(now)));
  const overdue=P.filter(p=>{const mine=PAY.filter(r=>r.cid===p.id);if(!mine.length)return true;const last=mine.sort((a,b)=>a.date<b.date?1:-1)[0];return addMonths(last.date,last.months||0)<iso(now)});
  const noExp=PAY.some(r=>true);
+  var allRev=PAY.reduce(function(a,b){return a+b.amt},0);
  $('kpi').innerHTML=
-  kpi('إجمالي الإيرادات (الشهر الحالي)',rev?`<bdi dir="ltr">${money(rev)}</bdi> <u>ج</u>`:'—',thisM.length?`من ${ar(thisM.length)} عملية مسجلة`:'لسه مفيش مدفوعات الشهر ده',
-      grow==null?'':(grow>=0?'▲ +':'▼ ')+ar(Math.abs(grow))+'% مقارنة بالشهر اللي فات',grow==null?'nu':'')
- +kpi('صافي الأرباح','—','محتاج مصاريف تشغيل أو عمولات مسجلة الأول','مفيش مصاريف مسجلة','rd')
+  kpi('إجمالي الإيرادات',allRev?('<bdi dir="ltr">'+money(allRev)+'</bdi> <u>ج</u>'):'—',PAY.length?('من '+ar(PAY.length)+' دفعة مسجلة'):'لسه مفيش مدفوعات')
+ +kpi('إيراد الشهر الحالي',rev?('<bdi dir="ltr">'+money(rev)+'</bdi> <u>ج</u>'):'—',thisM.length?('من '+ar(thisM.length)+' عملية مسجلة'):'لسه مفيش مدفوعات الشهر ده',grow==null?'':(grow>=0?'▲ +':'▼ ')+ar(Math.abs(grow))+'% مقارنة بالشهر اللي فات',grow==null?'nu':'')
  +kpi('الاشتراكات النشطة',`<bdi dir="ltr">${ar(act.length)}</bdi> <u>متدرب</u>`,P.length?`من أصل ${ar(P.length)} متدرب على المنصة`:'لسه مفيش متدربين',act.length?'ساري دلوقتي':'')
  +kpi('المبالغ المعلقة / المتأخرة',overdue.length?`<bdi dir="ltr">${ar(overdue.length)}</bdi> <u>متدرب</u>`:'٠',overdue.length?'اشتراكهم خلص أو لسه ما دفعوش':'كله متجدد',overdue.length?'محتاج متابعة':'','rd');
  // flow chart: cumulative by day
@@ -184,11 +184,43 @@ function render(){
  const me=data.session.user.id,pr=(await sb.from('profiles').select('role').eq('id',me).maybeSingle()).data;
  if(!pr||pr.role!=='coach'){location.replace('account.html');return}
  $('app').style.display='';document.documentElement.classList.remove('locked');
- const [p,n]=await Promise.all([
+ const [p,n,pay]=await Promise.all([
   sb.from('profiles').select('id,full_name,role').eq('role','trainee'),
-  sb.from('coach_notes').select('client_id,note').like('note','PAY|%').limit(2000)]);
+  sb.from('coach_notes').select('client_id,note').like('note','PAY|%').limit(2000),
+  sb.from('payments').select('id,client_id,client_name,amount,package_label,months,paid_on').order('paid_on',{ascending:false}).limit(2000)]);
  P=p.data||[];
  PAY=(n.data||[]).map(r=>{const m=/^PAY\|([0-9.]+)\|(\d{4}-\d{2}-\d{2})\|(\d+)\|?(.*)$/.exec(String(r.note||''));return m?{amt:+m[1],date:m[2],months:+m[3],name:m[4]||'',cid:r.client_id}:null}).filter(Boolean);
+ const real=((pay&&pay.data)||[]).map(function(r){return {amt:+r.amount,date:String(r.paid_on||'').slice(0,10),months:+r.months||0,name:r.client_name||'',cid:r.client_id,pkg:r.package_label||'',id:r.id}});
+ PAY=real.concat(PAY);
+ function paySheet(){
+  var opts=P.map(function(pp){return '<option value="'+pp.id+'">'+esc(nm(pp))+'</option>'}).join('');
+  var sh=document.createElement('div');sh.className='u-sheet';
+  sh.innerHTML='<div><h3 style="margin:0 0 10px">تسجيل دفعة</h3>'
+   +'<label class="u-sub">المتدرب</label><select id="pcl" class="u-btn" style="width:100%;min-height:48px">'+opts+'</select>'
+   +'<label class="u-sub">المبلغ (ج)</label><input id="pamt" type="number" min="1" step="1" class="u-btn" style="width:100%;min-height:48px">'
+   +'<label class="u-sub">الباقة</label><select id="ppkg" class="u-btn" style="width:100%;min-height:48px"><option value="شهر|1">شهر</option><option value="باقة ٣ شهور|3" selected>باقة ٣ شهور</option><option value="باقة ٦ شهور|6">باقة ٦ شهور</option><option value="باقة سنة|12">باقة سنة</option></select>'
+   +'<label class="u-sub">التاريخ</label><input id="pdt" type="date" class="u-btn" style="width:100%;min-height:48px" value="'+iso(new Date())+'">'
+   +'<div style="display:flex;gap:8px;margin-top:14px"><button class="u-btn pri" id="psv" type="button" style="flex:1;min-height:48px">حفظ</button><button class="u-btn" data-x type="button">إغلاق</button></div>'
+   +'<div class="u-sub" id="pmsg" style="margin-top:8px"></div></div>';
+  sh.addEventListener('click',function(e){if(e.target===sh||e.target.dataset.x!==undefined)sh.remove()});
+  document.body.appendChild(sh);
+  sh.querySelector('#psv').onclick=async function(){
+   var cid=sh.querySelector('#pcl').value,amt=+sh.querySelector('#pamt').value,pk=sh.querySelector('#ppkg').value.split('|'),dt=sh.querySelector('#pdt').value,msg=sh.querySelector('#pmsg');
+   if(!amt||amt<=0){msg.textContent='اكتب مبلغ صحيح';return}
+   var pp=P.find(function(x){return x.id===cid})||{};
+   this.disabled=true;
+   var r=await sb.from('payments').insert({client_id:cid,client_name:nm(pp),amount:amt,package_label:pk[0],months:+pk[1],paid_on:dt});
+   this.disabled=false;
+   if(r.error){msg.textContent='مش قادر أحفظ: '+r.error.message;return}
+   location.reload();
+  };
+ }
+ var txx=$('tx');
+ if(txx&&!$('addPayBtn')){
+  var bb=document.createElement('button');bb.id='addPayBtn';bb.type='button';bb.className='u-btn pri';
+  bb.textContent='+ سجّل دفعة';bb.style.cssText='width:100%;min-height:48px;font-weight:800;margin:0 0 10px';
+  txx.parentNode.insertBefore(bb,txx);bb.onclick=paySheet;
+ }
  render();
 })();
 })();
