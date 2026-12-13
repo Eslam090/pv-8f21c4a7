@@ -184,7 +184,7 @@ html,body{overflow-x:hidden}
 <script src="poses/pose-flex.js"></script>
 <script src="hero-char.js?v=14"></script>
 <script>
-(function(){
+(async function(){
   var CID=new URLSearchParams(location.search).get('client')||null;
   var today=new Date().toISOString().slice(0,10);
   try{var d=new Date();document.getElementById('todayTxt').textContent=
@@ -193,18 +193,21 @@ html,body{overflow-x:hidden}
   function num(v,d){return (v===null||v===undefined||v==='')?'—':(d===undefined?String(v):Number(v).toFixed(d));}
   if(!window.supabase||!window.SB) return;
   var db=supabase.createClient(window.SB.url,window.SB.key);
+  var _s=null;try{_s=await db.auth.getSession()}catch(e){}
+  if(!_s||!_s.data||!_s.data.session){location.replace('login.html');return}
+  if(!CID) CID=_s.data.session.user.id;
   function q(table,build){try{return build(db.from(table)).then(function(r){return r.data||[]}).catch(function(){return []})}catch(e){return Promise.resolve([])}}
-  var withCid=function(b){return CID?b.eq('client_id',CID):b};
+  var withCid=function(b){return b.eq('client_id',CID)};
   Promise.all([
-    q('profiles',function(b){return CID?b.select('*').eq('id',CID).limit(1):b.select('*').limit(1)}),
-    q('weight_logs',function(b){return CID?b.select('log_date,weight').eq('user_id',CID).order('log_date',{ascending:true}).limit(400):b.select('log_date,weight').limit(400)}),
+    q('profiles',function(b){return b.select('*').eq('id',CID).limit(1)}),
+    q('weight_logs',function(b){return b.select('log_date,weight').eq('user_id',CID).order('log_date',{ascending:true}).limit(400)}),
     q('coach_targets',function(b){return withCid(b.select('target')).eq('metric','weight').limit(1)}),
     q('diet_plans',function(b){return withCid(b.select('id,kcal,water_l,protein_g,carbs_g,fat_g,title')).order('id',{ascending:false}).limit(1)}),
     q('diet_water',function(b){return withCid(b.select('ml')).eq('log_date',today).limit(1)}),
     q('diet_meals',function(b){return withCid(b.select('id,position,name,items')).limit(200)}),
     q('plan_exercises',function(b){return withCid(b.select('section,section_label,sets')).eq('section','A').limit(1)}),
     q('coach_notes',function(b){return withCid(b.select('*')).order('created_at',{ascending:false}).limit(1)}),
-    q('checkins',function(b){return CID?b.select('week_date,weight').eq('user_id',CID).order('week_date',{ascending:true}).limit(200):b.select('week_date,weight').limit(200)})
+    q('checkins',function(b){return b.select('week_date,weight').eq('user_id',CID).order('week_date',{ascending:true}).limit(200)})
   ]).then(function(r){
     var P=r[0][0]||{},W=r[1]||[],T=r[2][0]||{},DP=r[3][0]||{},WA=r[4][0]||{},ME=r[5]||[],EX=r[6][0]||{},CN=r[7][0]||{};
     var nm=P.full_name||P.name||P.display_name;if(nm) set('pname',nm);
