@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#0A0A12">
 <link rel="stylesheet" href="trainee-gold.css?v=25">
-<link rel="manifest" href="manifest-trainee.json"><link rel="icon" type="image/png" sizes="192x192" href="icon-trainee-192.svg?v=brand1"><link rel="apple-touch-icon" sizes="180x180" href="icon-trainee-180.svg?v=brand1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"></head>
+<link rel="manifest" href="manifest-trainee.json"><link rel="icon" type="image/png" sizes="192x192" href="icon-trainee-192.svg?v=brand1"><link rel="apple-touch-icon" sizes="180x180" href="icon-trainee-180.svg?v=brand1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"><style>@media(max-width:900px){.tg-wrap,body.tg-dark .tg-wrap{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}</style></head>
 <body class="tg tg-dark">
 <div class="tg-wrap">
 
@@ -430,7 +430,7 @@
       var mm=await q(db.from("diet_meals").select("*").eq("plan_id",PLAN.id).order("position"));
       MEALS=(mm&&mm.data)||[];
     }
-    set("pname",(prof&&prof.full_name)?prof.full_name:"التغذية");
+    set("pname",(prof&&prof.full_name)?("إزيك يا "+String(prof.full_name).trim().split(/\s+/)[0]):"التغذية");
     set("planMeta",PLAN&&PLAN.diet_type?("خطة التغذية · "+PLAN.diet_type):"خطة التغذية");
     set("planNotes",PLAN&&PLAN.notes?PLAN.notes:"لا توجد ملاحظات مسجلة على الخطة.");
     $("appMain").hidden=false;

@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#0B0B0F">
 <link rel="stylesheet" href="trainee-gold.css?v=25">
-<link rel="manifest" href="manifest-trainee.json"><link rel="icon" type="image/png" sizes="192x192" href="icon-trainee-192.svg?v=brand1"><link rel="apple-touch-icon" sizes="180x180" href="icon-trainee-180.svg?v=brand1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"></head>
+<link rel="manifest" href="manifest-trainee.json"><link rel="icon" type="image/png" sizes="192x192" href="icon-trainee-192.svg?v=brand1"><link rel="apple-touch-icon" sizes="180x180" href="icon-trainee-180.svg?v=brand1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"><style>@media(max-width:900px){.tg-wrap,body.tg-dark .tg-wrap{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}</style></head>
 <body class="tg tg-dark">
 <div class="tg-wrap">
 
@@ -17,7 +17,7 @@
   <header class="tg-header">
     <div class="tg-header-text">
       <p class="tg-date" id="todayTxt">—</p>
-      <h1 class="tg-name" id="pname">أهلًا بك</h1>
+      <h1 class="tg-name" id="pname">إزيك</h1>
       <div class="tg-meta"><span class="tg-chip" id="pkgTxt">البرنامج: غير مسجل</span><span class="tg-sep" aria-hidden="true">·</span><span class="tg-chip" id="goalTxt">الهدف: غير مسجل</span></div>
     </div>
     <a class="tg-bell" id="bellBtn" href="notifications.html" aria-label="الإشعارات">
@@ -282,7 +282,7 @@
 
     /* header */
     var name=String(P.full_name||P.name||P.display_name||"").trim();
-    if(name)set("pname","أهلًا، "+name);
+    if(name){var _fn=String(name).trim().split(/\s+/)[0];set("pname","إزيك يا "+_fn);}
     var pkg=String(P.package_label||P.package||P.plan_name||(WP&&WP.title)||(DP&&DP.title)||"").trim();
     if(pkg)set("pkgTxt","البرنامج: "+pkg);
     var goal=String(P.goal||P.target_goal||"").trim();
