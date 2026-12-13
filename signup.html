@@ -68,7 +68,7 @@ h1{font-size:clamp(21px,2.6vw,27px);line-height:1.35;margin:0}
 .plan .ds{font-size:12.5px;font-weight:600;color:var(--dk-mut);margin-top:4px;line-height:1.6}
 .plan .pr{margin-inline-start:auto;text-align:left;flex:0 0 auto}
 .plan .pr b{font-size:18px;letter-spacing:-.2px}
-.plan .pr s{display:block;font-size:12px;color:#7D8794;font-weight:700}
+.plan .pr s,.plan .pr small{display:block;font-size:12px;color:#7D8794;font-weight:700;text-decoration:none}
 .tag{background:#FF5A1F;color:#fff;font-size:10.5px;font-weight:900;padding:2px 7px;border-radius:999px;line-height:1.5}
 .tag.alt{background:rgba(61,214,140,.18);color:#3DD68C}
 .pay{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -286,7 +286,6 @@ h1{font-size:clamp(21px,2.6vw,27px);line-height:1.35;margin:0}
     <aside class="card sum">
       <h4>ملخص طلبك</h4>
       <div class="r"><span>الباقة</span><b id="s-plan">—</b></div>
-      <div class="r" id="s-offrow" style="display:none"><span>خصم العرض</span><b class="save" id="s-off">—</b></div>
       <div class="r"><span>المدة</span><b>3 شهور</b></div>
       <div class="r tot"><span>الإجمالي</span><b id="s-total">—</b></div>
       <ul class="trust">
@@ -316,15 +315,13 @@ h1{font-size:clamp(21px,2.6vw,27px);line-height:1.35;margin:0}
   /* ===== إعدادات الدفع: تتفعّل أول ما إسلام يبعت الرقمين ===== */
   var PAY={confirmed:true,instapay:"01094042817",vodafone:"01013146020",name:"إسلام راشد"};
 
-  /* ===== الباقات والعرض ===== */
-  var OFFER_END=Date.parse("2026-12-13T23:59:59+02:00");
-  var offerLive=Date.now()<OFFER_END;
+  /* ===== الباقات ===== */
   var PLANS=[
-    {id:"ready",name:"الجداول الجاهزة",ds:"خطة تمرين وتغذية ٣ شهور، تطبقها لوحدك من غير متابعة",full:1000,sale:1000},
-    {id:"weekly",name:"المتابعة الأسبوعية",ds:"خطة بتتعدل كل أسبوع + متابعة على واتساب",full:4500,sale:3600,off:20,pop:true},
-    {id:"vip",name:"المتابعة اليومية VIP",ds:"متابعة يومية + مكالمة عند كل تعديل في الدايت",full:9000,sale:6750,off:25}
+    {id:"ready",name:"الجداول الجاهزة",ds:"خطة تمرين وتغذية ٣ شهور، تطبقها لوحدك من غير متابعة",price:1000},
+    {id:"weekly",name:"المتابعة الأسبوعية",ds:"خطة بتتعدل كل أسبوع + متابعة على واتساب",price:4500,pop:true},
+    {id:"vip",name:"المتابعة اليومية VIP",ds:"متابعة يومية + مكالمة عند كل تعديل في الدايت",price:9000}
   ];
-  function priceOf(p){return offerLive?p.sale:p.full}
+  function priceOf(p){return p.price}
   var qp=new URLSearchParams(location.search),qplan=qp.get("plan");
   var state={plan:(qplan&&["ready","weekly","vip"].indexOf(qplan)>-1?qplan:"weekly"),pay:"انستا باي",rid:""};
 
@@ -347,11 +344,10 @@ h1{font-size:clamp(21px,2.6vw,27px);line-height:1.35;margin:0}
         '<input type="radio" name="plan" value="'+p.id+'"'+(p.id===state.plan?" checked":"")+'>'+
         '<span style="flex:1;min-width:0"><span class="nm">'+p.name+
           (p.pop?' <span class="tag">الأكثر طلبًا</span>':'')+
-          (offerLive&&p.off?' <span class="tag alt">خصم '+p.off+'%</span>':'')+
         '</span><span class="ds">'+p.ds+'</span></span>'+
-        '<span class="pr"><b>'+fmt(price)+'</b><s>'+(offerLive&&p.off?fmt(p.full)+" جنيه":"جنيه")+'</s></span></label>';
+        '<span class="pr"><b>'+fmt(price)+'</b><small>جنيه</small></span></label>';
     });
-    $("#plans").innerHTML='<h3>الباقة <em>'+(offerLive?"عرض الجمعة البيضاء لحد 13 ديسمبر":"٣ شهور")+'</em></h3>'+h;
+    $("#plans").innerHTML='<h3>الباقة <em>٣ شهور</em></h3>'+h;
     document.querySelectorAll(".plan input").forEach(function(inp){
       inp.addEventListener("change",function(){
         state.plan=inp.value;
@@ -364,8 +360,6 @@ h1{font-size:clamp(21px,2.6vw,27px);line-height:1.35;margin:0}
   function sync(){
     var p=plan(),price=priceOf(p);
     $("#s-plan").textContent=p.name;
-    $("#s-offrow").style.display=(offerLive&&p.off)?"flex":"none";
-    $("#s-off").textContent="−"+fmt(p.full-price)+" جنيه";
     $("#s-total").textContent=fmt(price)+" جنيه";
     $("#m-total").textContent=fmt(price)+" جنيه";
     var note=$("#paynote");
