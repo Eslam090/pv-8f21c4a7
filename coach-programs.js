@@ -29,7 +29,10 @@ document.addEventListener('click',e=>{const t=e.target,a=t.dataset&&t.dataset.a;
  else if(a==='addc'){$('cardio').insertAdjacentHTML('beforeend',cardioHtml({}))}
  else if(a==='rmc'){t.closest('[data-cd]').remove()}});
 function lastSec(){const all=[...document.querySelectorAll('[data-ex] [data-k="section"]')];return all.length?all[all.length-1].value||'A':'A'}
-$('addx').onclick=()=>{};
+$('addx').onclick=()=>{$('exs').insertAdjacentHTML('beforeend',exHtml({section:lastSec()}))};
+$('addc').onclick=()=>{$('cardio').insertAdjacentHTML('beforeend',cardioHtml({}))};
+const doOut=async()=>{try{await sb.auth.signOut()}catch(e){};location.replace('login.html')};
+document.querySelectorAll('[data-logout]').forEach(b=>b.onclick=doOut);const bo=$('bOut');if(bo)bo.onclick=doOut;
 async function loadClient(id){cid=id;$('ed').classList.add('hide');if(!id)return;
  const p=(await sb.from('workout_plans').select('*').eq('client_id',id).order('created_at',{ascending:false}).limit(1)).data||[];plan=p[0]||null;
  const ex=plan?((await sb.from('plan_exercises').select('*').eq('plan_id',plan.id).order('position')).data||[]):[];
@@ -64,5 +67,13 @@ $('save').onclick=async()=>{try{
  $('app').classList.remove('hide');document.documentElement.classList.remove('locked');
  const cl=(await sb.from('profiles').select('id,full_name').eq('role','trainee').order('full_name')).data||[];
  $('cl').innerHTML='<option value="">اختار المتدرب</option>'+cl.map(c=>`<option value="${esc(c.id)}">${esc(c.full_name||c.id)}</option>`).join('');
- const q=new URLSearchParams(location.search).get('client');if(q){$('cl').value=q;loadClient(q)}})();
+ const wp=(await sb.from('workout_plans').select('id,client_id,title,created_at').order('created_at',{ascending:false}).limit(500)).data||[];
+ const pe=(await sb.from('plan_exercises').select('plan_id').limit(5000)).data||[];
+ const cnt={};pe.forEach(x=>{cnt[x.plan_id]=(cnt[x.plan_id]||0)+1});
+ $('ov').innerHTML=cl.length?cl.map(c=>{const p=wp.find(x=>x.client_id===c.id);
+  return `<button type="button" data-ov="${esc(c.id)}"><b>${esc(c.full_name||'بدون اسم')}</b><span>${p?esc(p.title||'خطة التمرين')+' · '+(cnt[p.id]||0)+' تمرين':'مفيش خطة لسه — اضغط لإنشاء خطة'}</span></button>`}).join(''):'<div class="m">مفيش متدربين مسجلين لحد دلوقتي.</div>';
+ $('ov').addEventListener('click',e=>{const b=e.target.closest('[data-ov]');if(!b)return;$('cl').value=b.dataset.ov;loadClient(b.dataset.ov);
+  document.querySelectorAll('[data-ov]').forEach(x=>x.classList.toggle('on',x===b))});
+ const q=new URLSearchParams(location.search).get('client');if(q){$('cl').value=q;loadClient(q);
+  document.querySelectorAll('[data-ov]').forEach(x=>x.classList.toggle('on',x.dataset.ov===q))}})();
 })();
