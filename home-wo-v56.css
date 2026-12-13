@@ -1,3 +1,9 @@
+/* v57 — workout card CTA no longer crushed into the char gutter; buttons stay inside their card */
+body.tg-dark #workoutCard .tg-wo-btns{padding:12px 8px 0!important;padding-inline:8px!important;width:100%!important;align-self:stretch!important}
+body.tg-dark #workoutCard .tg-wo-btns .tg-btn{width:100%!important;min-width:0!important;display:flex!important;align-items:center;justify-content:center!important;text-align:center}
+body.tg-dark .tg-pair .tg-btn-row{padding-inline:0!important;margin-top:auto}
+body.tg-dark .tg-pair .tg-btn-row .tg-btn{width:100%!important;min-width:0!important}
+body.tg-dark .tg-pair .tg-btn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px!important;padding-inline:6px!important}
 body.tg-dark #workoutCard .tg-wo-details{padding:0!important;padding-inline:0!important}
 body.tg-dark #workoutCard .tg-char-tap-wo{display:none!important}
 body.tg-dark #workoutCard .tg-char-wo{display:none!important}
