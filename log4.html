@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#0A0A12">
-<link rel="stylesheet" href="trainee-gold.css?v=27">
+<link rel="stylesheet" href="trainee-gold.css?v=29">
 <link rel="manifest" href="manifest-trainee.json"><link rel="icon" type="image/png" sizes="192x192" href="icon-trainee-192.svg?v=brand1"><link rel="apple-touch-icon" sizes="180x180" href="icon-trainee-180.svg?v=brand1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"></head>
 <body class="tg tg-dark">
 <div class="tg-wrap">
@@ -63,6 +63,7 @@
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js?v=1"></script>
+<script src="ex-simple.js?v=2"></script>
 <script src="muscle-map.js?v=2"></script>
 <script>
 (function(){
@@ -117,7 +118,7 @@
         +" · "+s.exCount+" تمارين · "+s.sets+" مجموعات"+(s.dur?" · "+s.dur+" دقيقة":"")+'</span></span>'
         +'<span class="vol"><b>'+Math.round(s.vol).toLocaleString("en-US")+'</b><span>كجم حجم</span></span></button>'
         +'<div class="tg-log-ex">'+s.exs.map(function(e){
-          return '<div><span>'+esc(e.name)+'</span><em>'+e.sets+" مجموعات"
+          return '<div><span>'+esc(window.EX_SIMPLE?EX_SIMPLE(e.name):e.name)+'</span><em>'+e.sets+" مجموعات"
             +(e.best?" · أفضل "+esc(e.best):"")+'</em></div>'}).join("")+'</div></div>';
     }).join(""));
     document.querySelectorAll(".tg-log").forEach(function(b){

@@ -1,0 +1,57 @@
+/* ex-simple.js — easy standard English display names for exercises (display only, DB unchanged) */
+window.EX_SIMPLE=function(name){
+  var n=String(name||"").trim(); if(!n) return "Exercise";
+  var k=n.toLowerCase().replace(/[\-_]+/g," ").replace(/\s+/g," ");
+  var M=[
+    [/leg press|ليج بريس|لج بريس/,"Leg Press"],
+    [/hip thrust|هيب ثراست|هب ثراست/,"Hip Thrust"],
+    [/hip abduction|ابداكشن|أبداكشن/,"Hip Abduction"],
+    [/hip adduction|اداكشن|أداكشن/,"Hip Adduction"],
+    [/leg extension|اكستنشن|إكستنشن|اماميات/,"Leg Extension"],
+    [/leg curl|هامسترنج|خلفيات/,"Leg Curl"],
+    [/calf|سمانة|سمانه/,"Calf Raise"],
+    [/hack squat|هاك سكوات/,"Hack Squat"],
+    [/bulgarian|بلغاري|بلغار/,"Bulgarian Split Squat"],
+    [/squat|سكوات|قرفصاء/,"Squat"],
+    [/romanian|روماني/,"Romanian Deadlift"],
+    [/deadlift|ديدليفت|رفعة/,"Deadlift"],
+    [/lunge|لانجز|طعن|خطوات/,"Lunges"],
+    [/incline|صدر علوي|علوي.*(دمبل|بار|دفع)/,"Incline Chest Press"],
+    [/decline|صدر سفلي/,"Decline Chest Press"],
+    [/bench press|بنش|دفع صدر/,"Bench Press"],
+    [/pec deck|بيك ديك|تفتيح.*جهاز/,"Pec Deck Fly"],
+    [/cable crossover|كروس/,"Cable Crossover"],
+    [/chest fly|فلاي|تفتيح/,"Chest Fly"],
+    [/push.?up|ضغط ارضي|ضغط أرضي|تمرين ضغط/,"Push-Up"],
+    [/dips|متوازي/,"Dips"],
+    [/lat pulldown|سحب علوي|لات بول|سحب امامي|سحب أمامي|سحب ظهر علوي/,"Lat Pulldown"],
+    [/pull.?up|عقلة|عقله/,"Pull-Up"],
+    [/seated row|سحب ارضي|سحب أرضي|سحب ظهر أرضي|تي بار|t.?bar/,"Seated Row"],
+    [/barbell row|رو بار|سحب ظهر بالبار/,"Barbell Row"],
+    [/dumbbell row|رو دمبل|منشار|سحب ظهر بالدمبل/,"Dumbbell Row"],
+    [/face pull|فيس بول|سحب للوجه/,"Face Pull"],
+    [/shoulder press|ضغط كتف|شولدر|دفع أكتاف|دفع اكتاف/,"Shoulder Press"],
+    [/lateral raise|رفرفة جانبي|رفرفه جانبي|جانبي دمبل|رفرفة أكتاف جانبية/,"Lateral Raise"],
+    [/front raise|رفرفة امامي|رفرفة أمامي|رفرفة أكتاف أمامية/,"Front Raise"],
+    [/rear delt|خلفي كتف|رفرفة خلفي|رفرفة أكتاف خلفية/,"Rear Delt Fly"],
+    [/shrug|شرجز|ترابيس/,"Shrugs"],
+    [/hammer|هامر/,"Hammer Curl"],
+    [/biceps|بايسبس|باي دمبل|باي بار|تبادل دمبل|ثني ذراع/,"Biceps Curl"],
+    [/skull crusher|فرنسي|مد ذراع خلفي نايم/,"Skull Crusher"],
+    [/triceps|ترايسبس|تراي|مد ذراع خلفي/,"Triceps Pushdown"],
+    [/crunch|كرنش|بطن علوي/,"Crunches"],
+    [/leg raise|رفع رجل|بطن سفلي/,"Leg Raises"],
+    [/plank|بلانك/,"Plank"],
+    [/russian twist|روسي|لف بطن/,"Russian Twist"],
+    [/glute bridge|جسر|رفع الحوض/,"Glute Bridge"],
+    [/kickback|كيك باك|رفس/,"Glute Kickback"],
+    [/smith|سميث/,"Smith Machine"],
+    [/صدر/,"Chest Exercise"],
+    [/ظهر/,"Back Exercise"],
+    [/أرجل|ارجل|رجلين/,"Leg Exercise"],
+    [/أكتاف|اكتاف|كتف/,"Shoulder Exercise"],
+    [/بطن/,"Abs Exercise"]
+  ];
+  for(var i=0;i<M.length;i++){ if(M[i][0].test(k)||M[i][0].test(n)) return M[i][1]; }
+  return n;
+};

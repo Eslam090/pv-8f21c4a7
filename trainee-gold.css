@@ -1944,3 +1944,21 @@ body.tg-dark .tg-ref-workout,body.tg-dark .tg-wo-details{padding-inline:0!import
   body.tg-dark .tg-coach{grid-template-columns:minmax(0,1fr)}
   body.tg-dark .tg-coach-btn{grid-column:1;grid-row:2;justify-self:start;margin-top:8px}
 }
+
+/* ===== v28: simple exercise names, coordinated uniform chips (owner 2026-12-13) ===== */
+body.tg-dark .tg-wo-chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:stretch}
+body.tg-dark .tg-wo-chip{display:flex;align-items:center;justify-content:center;text-align:center;
+  min-height:38px;height:100%;max-height:none;padding:7px 8px;font-size:12px;line-height:1.45;
+  white-space:normal;overflow:visible;text-overflow:clip;word-break:normal}
+body.tg-dark .tg-ex-title{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.5}
+@media(max-width:380px){body.tg-dark .tg-wo-chip{font-size:11.5px;min-height:36px}}
+
+/* v29: exercise names in English, coordinated chips */
+body.tg-dark .tg-wo-chip,body.tg-dark .tg-ex-title{direction:ltr;unicode-bidi:isolate}
+
+/* v29b: exercise chips are buttons opening the exercise */
+body.tg-dark a.tg-wo-chip{text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+body.tg-dark a.tg-wo-chip:active{transform:scale(.98)}
+body.tg-dark .tg-ex{scroll-margin-top:84px}
+body.tg-dark .tg-ex.is-target{outline:2px solid #FFC93C;outline-offset:2px;
+  box-shadow:0 0 0 4px rgba(255,201,60,.18),0 18px 40px rgba(0,0,0,.45)}
