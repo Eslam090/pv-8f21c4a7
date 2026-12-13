@@ -1474,3 +1474,125 @@ body.tg .tg-day .tg-muscle-ico{width:52px;height:52px;border-radius:15px}
 body.tg .tg-log .tg-muscle-ico{width:52px;height:52px;border-radius:15px;flex:0 0 auto}
 
 body.tg .tg-statgrid .tg-tile b{font-size:16px;white-space:normal;line-height:1.45;overflow-wrap:anywhere}
+
+/* home fix: compact workout card (owner: shrink the workout box a bit) */
+body.tg-dark .tg-pair:has(.tg-ref-workout){align-items:start}
+body.tg-dark .tg-ref-workout{height:auto;min-height:432px}
+body.tg-dark .tg-char-wo{width:98px;inset-inline-end:-10px;bottom:60px}
+body.tg-dark .tg-char-tap-wo{width:98px;height:244px;inset-inline-end:-10px;bottom:60px}
+body.tg-dark .tg-ref-nutrition .tg-meal-hero{height:96px}
+@media(min-width:560px){
+  body.tg-dark .tg-ref-workout{min-height:468px}
+  body.tg-dark .tg-char-wo{width:116px;bottom:62px}
+  body.tg-dark .tg-char-tap-wo{width:116px;height:288px;bottom:62px}
+  body.tg-dark .tg-ref-nutrition .tg-meal-hero{height:112px}
+}
+
+/* day page: each muscle with its own shape (hero anatomy + chips + tags) */
+body.tg-dark .tg-day-hero-img{object-fit:contain;object-position:center bottom;opacity:.55;width:44%;padding:10px 4px 0;box-sizing:border-box}
+body.tg-dark .tg-day-muscles{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;position:relative;z-index:2}
+body.tg-dark .tg-muscle-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 5px;border-radius:999px;
+  background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.45);color:#FFD9D9}
+body.tg-dark .tg-muscle-chip img{width:30px;height:30px;border-radius:50%;object-fit:cover;display:block}
+body.tg-dark .tg-muscle-chip b{font-size:12px;font-weight:800;line-height:1}
+body.tg-dark .tg-muscle-tag{display:grid;justify-items:center;gap:3px}
+body.tg-dark .tg-muscle-tag b{font-size:10px;font-weight:800;color:#FF9B8A;line-height:1.2;text-align:center}
+body.tg-dark .tg-ex-head .tg-muscle-ico{width:52px;height:52px;border-radius:15px}
+
+/* diet fix: all text inside the boxes, coordinated at 390px */
+body.tg-dark .tg-diet-grid{grid-template-columns:minmax(0,1fr) 112px;gap:10px;align-items:center}
+body.tg-dark .tg-kcal-ring{width:112px;height:112px;justify-self:center}
+body.tg-dark .tg-kcal-ring i{width:90px;height:90px;padding:5px}
+body.tg-dark .tg-kcal-ring b{font-size:21px}
+body.tg-dark .tg-kcal-ring span{font-size:9.5px;line-height:1.35}
+body.tg-dark .tg-kcal-ring em{bottom:3px;padding:2px 9px;font-size:11px}
+body.tg-dark .tg-macro-card{grid-template-columns:38px minmax(0,1fr);gap:8px;padding:7px 8px;overflow:hidden}
+body.tg-dark .tg-macro-card img{width:38px;height:38px}
+body.tg-dark .tg-macro-card>div{min-width:0}
+body.tg-dark .tg-macro-top{flex-wrap:wrap;gap:2px 6px}
+body.tg-dark .tg-macro-top b{font-size:15px}
+body.tg-dark .tg-macro-top span{font-size:11.5px}
+body.tg-dark .tg-macro-top em{margin-inline-start:auto;padding:1px 7px;border-radius:999px;
+  background:var(--acc-soft);border:1px solid var(--acc-line);color:var(--acc)}
+body.tg-dark .tg-macro-sub{white-space:normal;line-height:1.5;overflow-wrap:anywhere}
+body.tg-dark .tg-diet-chips{margin-top:14px}
+@media(min-width:560px){
+  body.tg-dark .tg-diet-grid{grid-template-columns:minmax(0,1fr) 148px}
+  body.tg-dark .tg-kcal-ring{width:148px;height:148px}
+  body.tg-dark .tg-kcal-ring i{width:120px;height:120px}
+  body.tg-dark .tg-macro-card{grid-template-columns:46px minmax(0,1fr)}
+  body.tg-dark .tg-macro-card img{width:46px;height:46px}
+}
+
+/* checkin polish: coordinated boxed fields, balanced life cards, save above nav */
+body.tg-dark .tg-wrap{padding-bottom:136px}
+body.tg-dark .tg-form-grid{gap:12px}
+body.tg-dark .tg-fld{background:linear-gradient(155deg,var(--acc-soft,rgba(255,255,255,.03)),transparent 65%),rgba(255,255,255,.025);
+  border:1px solid var(--acc-line,var(--tg-line));border-radius:16px;padding:10px}
+body.tg-dark .tg-fld label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.tg-dark .tg-fld label svg{width:17px;height:17px;flex:0 0 auto}
+body.tg-dark .tg-fld input[type=number]{height:52px;text-align:center}
+body.tg-dark .tg-fld .prev{min-height:15px;line-height:1.45}
+body.tg-dark .tg-life-card{position:relative;padding:12px}
+body.tg-dark .tg-life-card>img{height:74px}
+body.tg-dark .tg-life-char{position:absolute;top:8px;inset-inline-start:8px;width:42px;height:42px;border-radius:50%;
+  object-fit:cover;object-position:top;border:2px solid var(--tg-gold-border);background:#14141F;z-index:2}
+body.tg-dark .tg-life-card .tg-fld{margin-top:10px}
+body.tg-dark .tg-side-flex>img{flex-basis:84px;width:84px;height:84px}
+body.tg-dark .tg-energy label{min-height:52px}
+body.tg-dark .tg-save{position:sticky;bottom:94px;z-index:6;margin-top:14px;
+  box-shadow:0 14px 34px rgba(0,0,0,.55),0 10px 24px rgba(255,201,60,.22)}
+
+/* body map: client's own front/back photos with working toggle */
+body.tg-dark .tg-body-map{width:100%;height:300px;object-fit:contain;border-radius:18px;display:block}
+body.tg-dark .tg-body-map.is-client{object-fit:cover;object-position:center top;border:1px solid var(--acc-line)}
+body.tg-dark .tg-body-map-tags{display:flex;gap:8px;justify-content:center;margin-top:10px}
+body.tg-dark .tg-map-toggle{min-height:48px;padding:8px 22px;border-radius:999px;cursor:pointer;
+  font:inherit;font-size:13.5px;font-weight:800;color:var(--tg-muted);
+  background:rgba(255,255,255,.04);border:1px solid var(--tg-line)}
+body.tg-dark .tg-map-toggle.on{background:linear-gradient(160deg,#FFC93C,#F5A623);color:#241A04;border-color:transparent}
+body.tg-dark .tg-map-toggle:disabled{opacity:.4;cursor:not-allowed}
+body.tg-dark .tg-map-note{text-align:center;margin-top:8px}
+
+/* bottom nav: refined professional icon set, gold active pill, no overlap */
+body.tg-dark .tg-nav{gap:2px;padding:7px 8px}
+body.tg-dark .tg-nav a{flex:1 1 0;min-width:0;min-height:56px;padding:6px 1px 5px;gap:3px;border-radius:16px}
+body.tg-dark .tg-nav a svg{width:22px;height:22px;stroke-width:1.7}
+body.tg-dark .tg-nav a span{font-size:10.5px;font-weight:800;line-height:1.25;white-space:nowrap}
+body.tg-dark .tg-nav a.on{background:linear-gradient(165deg,#FFD34D,#F5A623);color:#241A04;
+  box-shadow:0 8px 20px rgba(245,166,35,.35),inset 0 1px 0 rgba(255,255,255,.5)}
+body.tg-dark .tg-nav a.on svg{stroke:#241A04;stroke-width:2}
+body.tg-dark .tg-nav-char{width:24px;height:24px;border-radius:50%;object-fit:cover;object-position:top;display:block}
+
+/* no cover banners: tighten spacing, character chips stay */
+body.tg-dark .tg-life-char{position:static;margin-bottom:2px}
+body.tg-dark .tg-life-card .tg-fld{margin-top:8px}
+body.tg-dark .tg-check-hero .tg-form-grid{margin-top:4px!important}
+body.tg-dark .tg-side-flex{gap:0}
+
+/* global compact pass: smaller coordinated boxes, nothing big and empty */
+body.tg-dark .tg-wrap{padding:14px 14px 128px}
+body.tg-dark .tg-card{padding:13px}
+body.tg-dark .tg-half{padding:12px}
+body.tg-dark .tg-pair{gap:10px;margin-top:10px;align-items:start}
+body.tg-dark .tg-half{height:auto}
+body.tg-dark .tg-card-head{margin-bottom:9px}
+body.tg-dark .tg-glass{width:60px;height:84px}
+body.tg-dark .tg-glass-btn{gap:0;padding:2px}
+body.tg-dark .tg-water-big{font-size:19px;margin:4px 0 2px}
+body.tg-dark .tg-water-btns{grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+body.tg-dark .tg-water-btns button{min-height:48px;padding:4px 1px;font-size:11.5px;white-space:nowrap;border-radius:12px}
+body.tg-dark .tg-week-rows{gap:5px}
+body.tg-dark .tg-coach{padding:11px 13px}
+body.tg-dark .tg-coach-avatar{height:84px;margin-bottom:-10px}
+body.tg-dark .tg-ref-workout{min-height:396px}
+body.tg-dark .tg-char-wo{width:92px;bottom:56px}
+body.tg-dark .tg-char-tap-wo{width:92px;height:230px;bottom:56px}
+body.tg-dark .tg-day-hero{min-height:0}
+body.tg-dark .tg-body-map{height:260px}
+@media(min-width:560px){
+  body.tg-dark .tg-half{padding:14px}
+  body.tg-dark .tg-ref-workout{min-height:436px}
+  body.tg-dark .tg-char-wo{width:110px}
+  body.tg-dark .tg-char-tap-wo{width:110px;height:274px}
+}
