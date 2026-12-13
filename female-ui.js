@@ -2,7 +2,7 @@
   var F='assets/female/';
   function female(){ return (window.TRAINEE_GENDER||'male')==='female'; }
   function srcFor(n){
-    if(n>=3&&n<=5) return F+'dance'+n+'.png';
+    if(n>=3&&n<=5) return F+'dance.png';
     return F+'day'+(n>6?6:n)+'.png';
   }
   function dayNo(){
