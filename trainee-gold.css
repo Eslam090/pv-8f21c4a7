@@ -2034,3 +2034,10 @@ body.tg-dark .tg-header-text{position:relative;z-index:6}
  body.tg-dark .tg-char.in-header{width:200px;left:16px;bottom:-10px}
 }
 @media(max-width:380px){body.tg-dark .tg-char.in-header{width:132px}body.tg-dark .tg-header.has-hero-char{padding-bottom:86px}}
+
+
+/* ===== v47: keep the header character fully visible (no top crop) ===== */
+body.tg-dark .tg-char.in-header{width:150px;bottom:-58px}
+body.tg-dark .tg-header.has-hero-char{padding-bottom:74px}
+@media(min-width:561px){body.tg-dark .tg-char.in-header{width:196px;bottom:-96px}body.tg-dark .tg-header.has-hero-char{padding-bottom:104px}}
+@media(max-width:380px){body.tg-dark .tg-char.in-header{width:130px;bottom:-48px}body.tg-dark .tg-header.has-hero-char{padding-bottom:66px}}
