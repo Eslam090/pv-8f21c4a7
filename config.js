@@ -1,3 +1,4 @@
+window.SB_OPTS={global:{fetch:function(u,o){o=o||{};if(window.AbortController&&!o.signal){var c=new AbortController();o.signal=c.signal;setTimeout(function(){try{c.abort()}catch(e){}},15000)}return fetch(u,o)}}};
 window.SB={url:"https://lgutkwkezliikzqmibih.supabase.co",key:"sb_publishable_pU-sCjWPajc9SvobgXzoQg_hRx1SIHO"};
 /* keep ?client= on internal page links so nav never falls back to the signed-in user */
 (function(){

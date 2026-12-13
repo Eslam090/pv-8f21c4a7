@@ -1,5 +1,5 @@
 (function(){
-const $=id=>document.getElementById(id),sb=(window.__sb=window.__sb||supabase.createClient(SB.url,SB.key));
+const $=id=>document.getElementById(id),sb=(window.__sb=window.__sb||supabase.createClient(SB.url,SB.key,window.SB_OPTS));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let plan=null,cid=null,orig=[];
 const say=(t,ok)=>{$('msg').textContent=t;$('msg').className='m '+(ok?'ok':'er')};
@@ -23,8 +23,7 @@ $('addm').onclick=()=>$('meals').insertAdjacentHTML('beforeend',mealHtml({items:
 const doOut=async()=>{try{await sb.auth.signOut()}catch(e){};location.replace('login.html')};
 document.querySelectorAll('[data-logout]').forEach(b=>b.onclick=doOut);const bo=$('bOut');if(bo)bo.onclick=doOut;
 let trainees=[];
-async function loadOverview(){const dp=await sb.from('diet_plans').select('id,client_id,title,kcal,protein_g,created_at').order('created_at',{ascending:false}).limit(500);
- const dm=await sb.from('diet_meals').select('plan_id').limit(5000);
+async function loadOverview(){const [dp,dm]=await Promise.all([sb.from('diet_plans').select('id,client_id,title,kcal,protein_g,created_at').order('created_at',{ascending:false}).limit(500),sb.from('diet_meals').select('plan_id').limit(5000)]);
  if(dp.error||dm.error){$('ov').innerHTML='<div class="m er">حصل خطأ في تحميل خطط التغذية. حدّث الصفحة وحاول تاني.</div>';return}
  const cnt={};(dm.data||[]).forEach(x=>{cnt[x.plan_id]=(cnt[x.plan_id]||0)+1});
  $('ov').innerHTML=trainees.length?trainees.map(c=>{const p=(dp.data||[]).find(x=>x.client_id===c.id);
