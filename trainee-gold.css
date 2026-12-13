@@ -1969,3 +1969,16 @@ body.tg-dark .tg-day-top{align-items:flex-start}
 body.tg-dark .tg-ex-head .tg-muscle-ico{width:44px;height:66px;flex:0 0 44px}
 body.tg-dark .tg-muscle-chip img{object-fit:contain;object-position:center;background:#07070d}
 body.tg-dark .tg-day-hero-img{object-fit:contain;object-position:center;padding:6px;box-sizing:border-box}
+
+
+/* ===== v42: gender-aware character sizing + no overlap (owner 2026-12-13) ===== */
+body.tg-dark .tg-char{display:block!important}
+body.tg-dark .tg-char-tap{display:block!important}
+body.tg-dark .tg-bubble{display:block!important}
+body.tg-dark .tg-char img{display:block;width:100%;height:auto}
+body.tg-dark .tg-char-wo{inset-inline-end:-4px;bottom:34px;width:84px}
+body.tg-dark .tg-char-tap-wo{inset-inline-end:0;bottom:34px;width:88px;height:150px}
+@media(min-width:561px){body.tg-dark .tg-char-wo{width:108px;bottom:30px}body.tg-dark .tg-char-tap-wo{width:112px;height:190px}}
+body.tg-dark #workoutCard .tg-wo-details,body.tg-dark #workoutCard .tg-wo-btns{padding-inline-end:92px}
+@media(min-width:561px){body.tg-dark #workoutCard .tg-wo-details,body.tg-dark #workoutCard .tg-wo-btns{padding-inline-end:112px}}
+body.tg-dark .tg-char-day,body.tg-dark .tg-char-plan,body.tg-dark .tg-char-prog,body.tg-dark .tg-char-check{width:78px}
