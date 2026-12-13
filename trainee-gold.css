@@ -1523,3 +1523,33 @@ body.tg-dark .tg-diet-chips{margin-top:14px}
   body.tg-dark .tg-macro-card{grid-template-columns:46px minmax(0,1fr)}
   body.tg-dark .tg-macro-card img{width:46px;height:46px}
 }
+
+/* checkin polish: coordinated boxed fields, balanced life cards, save above nav */
+body.tg-dark .tg-wrap{padding-bottom:136px}
+body.tg-dark .tg-form-grid{gap:12px}
+body.tg-dark .tg-fld{background:linear-gradient(155deg,var(--acc-soft,rgba(255,255,255,.03)),transparent 65%),rgba(255,255,255,.025);
+  border:1px solid var(--acc-line,var(--tg-line));border-radius:16px;padding:10px}
+body.tg-dark .tg-fld label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.tg-dark .tg-fld label svg{width:17px;height:17px;flex:0 0 auto}
+body.tg-dark .tg-fld input[type=number]{height:52px;text-align:center}
+body.tg-dark .tg-fld .prev{min-height:15px;line-height:1.45}
+body.tg-dark .tg-life-card{position:relative;padding:12px}
+body.tg-dark .tg-life-card>img{height:74px}
+body.tg-dark .tg-life-char{position:absolute;top:8px;inset-inline-start:8px;width:42px;height:42px;border-radius:50%;
+  object-fit:cover;object-position:top;border:2px solid var(--tg-gold-border);background:#14141F;z-index:2}
+body.tg-dark .tg-life-card .tg-fld{margin-top:10px}
+body.tg-dark .tg-side-flex>img{flex-basis:84px;width:84px;height:84px}
+body.tg-dark .tg-energy label{min-height:52px}
+body.tg-dark .tg-save{position:sticky;bottom:94px;z-index:6;margin-top:14px;
+  box-shadow:0 14px 34px rgba(0,0,0,.55),0 10px 24px rgba(255,201,60,.22)}
+
+/* body map: client's own front/back photos with working toggle */
+body.tg-dark .tg-body-map{width:100%;height:300px;object-fit:contain;border-radius:18px;display:block}
+body.tg-dark .tg-body-map.is-client{object-fit:cover;object-position:center top;border:1px solid var(--acc-line)}
+body.tg-dark .tg-body-map-tags{display:flex;gap:8px;justify-content:center;margin-top:10px}
+body.tg-dark .tg-map-toggle{min-height:48px;padding:8px 22px;border-radius:999px;cursor:pointer;
+  font:inherit;font-size:13.5px;font-weight:800;color:var(--tg-muted);
+  background:rgba(255,255,255,.04);border:1px solid var(--tg-line)}
+body.tg-dark .tg-map-toggle.on{background:linear-gradient(160deg,#FFC93C,#F5A623);color:#241A04;border-color:transparent}
+body.tg-dark .tg-map-toggle:disabled{opacity:.4;cursor:not-allowed}
+body.tg-dark .tg-map-note{text-align:center;margin-top:8px}

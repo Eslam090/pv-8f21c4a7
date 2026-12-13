@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#0A0A12">
-<link rel="stylesheet" href="trainee-gold.css?v=15">
+<link rel="stylesheet" href="trainee-gold.css?v=16">
 <link rel="manifest" href="manifest-trainee.json"><link rel="icon" type="image/png" sizes="192x192" href="icon-trainee-192.svg"><link rel="apple-touch-icon" sizes="180x180" href="icon-trainee-180.svg"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"></head>
 <body class="tg tg-dark">
 <div class="tg-wrap">
@@ -40,11 +40,12 @@
         <h2>خريطة جسمك</h2>
         <span class="tg-pill" id="mDate" style="margin-inline-start:auto">—</span>
       </div>
-      <img class="tg-body-map" src="assets/body/body-map.svg" alt="عضلات الجسم من الأمام والخلف" width="640" height="640" loading="lazy" decoding="async">
-      <div class="tg-body-map-tags">
-        <span class="tg-pill">من الأمام</span>
-        <span class="tg-pill">من الخلف</span>
+      <img class="tg-body-map" id="bodyMapImg" src="assets/body/body-map.svg" alt="عضلات الجسم من الأمام والخلف" width="640" height="640" loading="lazy" decoding="async">
+      <div class="tg-body-map-tags" role="group" aria-label="اتجاه صورة الجسم">
+        <button type="button" class="tg-map-toggle on" id="mapFront">من الأمام</button>
+        <button type="button" class="tg-map-toggle" id="mapBack">من الخلف</button>
       </div>
+      <p class="tg-note tg-map-note" id="mapNote">صور جسمك ستظهر هنا بعد رفعها من متابعة الأسبوع.</p>
       <div class="tg-char tg-char-body" id="heroChar" data-char="measure" aria-hidden="true"></div>
       <button type="button" class="tg-char-tap tg-char-tap-body" id="charTap" aria-label="رسالة تحفيزية من الشخصية"></button>
       <div class="tg-bubble" id="charBubble" aria-live="polite"></div>
@@ -288,6 +289,25 @@
         .filter(function(x){return x.u&&x.l}).slice(0,3);
       set("phDate","قياس "+dfw(lastPhoto.week_date));
       if(keep.length){
+        /* client's own photos in the body-map area, front/back toggle */
+        var front=keep.filter(function(x){return x.l==="أمامي"})[0],
+            back=keep.filter(function(x){return x.l==="خلفي"})[0],
+            mapImg=$("bodyMapImg");
+        function showMap(x,btn){
+          if(!x)return;
+          mapImg.src=x.u;mapImg.alt="صورة جسمك "+x.l;
+          mapImg.classList.add("is-client");
+          $("mapFront").classList.toggle("on",btn==="front");
+          $("mapBack").classList.toggle("on",btn==="back");
+        }
+        if(front||back){
+          showMap(front||back,front?"front":"back");
+          set("mapNote","صور جسمك من قياس "+dfw(lastPhoto.week_date)+".");
+          $("mapFront").disabled=!front;
+          $("mapBack").disabled=!back;
+          $("mapFront").addEventListener("click",function(){showMap(front,"front")});
+          $("mapBack").addEventListener("click",function(){showMap(back,"back")});
+        }
         html("photos",keep.map(function(x){
           return '<button type="button" class="tg-photo-btn" data-src="'
             +esc(x.u)+'"><img src="'+esc(x.u)+'" alt="صورة تقدم '+esc(x.l)
