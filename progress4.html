@@ -294,7 +294,7 @@
     var TG=(R[3]&&R[3].data)||[], DL=(R[4]&&R[4].data)||[],
         DW=(R[5]&&R[5].data)||[], SL=(R[6]&&R[6].data)||[];
 
-    set("pname",prof.full_name?prof.full_name:"التقدم");
+    set("pname",prof.full_name?("إزيك يا "+String(prof.full_name).trim().split(/\s+/)[0]):"التقدم");
     set("metaTxt","تقدمك بالأرقام الحقيقية");
     $("appMain").hidden=false;
 
