@@ -2090,3 +2090,10 @@ body.tg-dark .tg-sheet-body .tg-ex-title{font-size:20px}
 body.tg-dark .tg-sheet-actions{display:flex;gap:10px;margin-top:12px}
 body.tg-dark .tg-sheet-actions .tg-btn{flex:1;min-height:48px;font-size:16px}
 body.tg-dark .tg-btn-done{background:#22c55e;color:#08130a;border:0;border-radius:14px;font-weight:800}
+
+
+/* ===== v54: exercise sheet polish ===== */
+body.tg-dark .tg-sheet-body .tg-muscle-tag{display:none!important}
+body.tg-dark .tg-sheet-body .tg-ex-fig{width:140px;height:196px;overflow:hidden;border-radius:16px}
+body.tg-dark .tg-sheet-body .tg-ex-fig img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important}
+body.tg-dark .tg-sheet-body .tg-ex-count{margin-top:6px}
