@@ -69,6 +69,7 @@ transition:opacity .25s,transform .25s;box-shadow:0 12px 24px -8px rgba(0,0,0,.6
 const $=id=>document.getElementById(id);
 const sb=supabase.createClient(SB.url,SB.key);
 const msg=(t,ok)=>{$('am').textContent=t||'';$('am').style.color=ok?'#3DDC97':'#FF9B8A'};
+const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
 $('fg').onclick=async()=>{
   const em=$('em').value.trim();
   if(!em)return msg('اكتب إيميلك في خانة الإيميل الأول، وبعد كده اضغط نسيت كلمة المرور.');
@@ -84,45 +85,24 @@ c.onclick=()=>{c.classList.remove('is-flex');void c.offsetWidth;c.classList.add(
 b.textContent=lines[i++%lines.length];b.classList.add('show');
 clearTimeout(t);t=setTimeout(()=>b.classList.remove('show'),3200)}})();
 $('eye').onclick=()=>{const p=$('pw');p.type=p.type==='password'?'text':'password'};
-const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
 async function land(session){
   if(!session)return false;
   let role='';
-  try{const r=await withTimeout(sb.from('profiles').select('role').eq('id',session.user.id).maybeSingle(),4000);role=(r.data&&r.data.role)||''}catch(e){}
+  try{const r=await sb.from('profiles').select('role').eq('id',session.user.id).maybeSingle();role=(r.data&&r.data.role)||''}catch(e){}
   if(role==='coach'){location.replace('coach-home.html');return true}
   location.replace('gold-home.html');return true;
 }
-(async()=>{try{const {data}=await withTimeout(sb.auth.getSession(),4000);if(data&&data.session){await land(data.session)}}catch(e){}})();
-async function directLogin(em,pw){
-  const r=await fetch(SB.url+'/auth/v1/token?grant_type=password',{method:'POST',
-    headers:{'apikey':SB.key,'Content-Type':'application/json'},
-    body:JSON.stringify({email:em,password:pw})});
-  const d=await r.json().catch(()=>({}));
-  if(!r.ok||!d.access_token)throw new Error(d.error_description||d.msg||'بيانات الدخول غلط');
-  const ref=new URL(SB.url).hostname.split('.')[0];
-  try{localStorage.setItem('sb-'+ref+'-auth-token',JSON.stringify(d))}catch(e){}
-  return d;
-}
+(async()=>{try{const {data}=await withTimeout(sb.auth.getSession(),6000);if(data&&data.session){await land(data.session)}}catch(e){}})();
 $('f').addEventListener('submit',async e=>{
   e.preventDefault();msg('');
   const em=$('em').value.trim(),pw=$('pw').value;
   if(!em||!pw)return msg('اكتب الإيميل وكلمة المرور');
   $('go').disabled=true;$('go').textContent='بيدخل...';
-  try{
-    let session=null;
-    try{
-      const {data,error}=await withTimeout(sb.auth.signInWithPassword({email:em,password:pw}),8000);
-      if(error)throw error;
-      session=data.session;
-    }catch(err){
-      if(err&&/invalid|credentials|password/i.test(err.message||''))throw err;
-      session=await directLogin(em,pw);
-    }
-    await land(session);
-  }catch(err){
-    msg('بيانات الدخول غلط، اتأكد من الإيميل وكلمة المرور وحاول تاني');
-  }finally{
-    $('go').disabled=false;$('go').textContent='دخول';
-  }
+  let data=null,error=null;
+  try{({data,error}=await withTimeout(sb.auth.signInWithPassword({email:em,password:pw}),10000))}
+  catch(e){$('go').disabled=false;$('go').textContent='دخول';return msg('الموقع مش قادر يوصل للسيرفر — اقفل تابات الموقع التانية وحدّث الصفحة وجرّب تاني')}
+  $('go').disabled=false;$('go').textContent='دخول';
+  if(error)return msg('بيانات الدخول غلط');
+  await land(data.session);
 });
 </script></body></html>
