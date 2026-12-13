@@ -22,11 +22,11 @@ body.tg-dark .tg-wo-chip{display:flex!important;align-items:center;justify-conte
   width:auto!important;min-width:0!important;height:48px!important;min-height:48px!important;max-height:48px!important;
   padding:4px 6px!important;border-radius:13px!important;font-size:11px!important;font-weight:700!important;line-height:1.25!important;
   text-align:center;white-space:normal!important;overflow:hidden!important;word-break:break-word;
-  border:1px solid rgba(255,255,255,.13)!important;background:rgba(255,255,255,.05)!important;color:#EAF0F8!important}
-body.tg-dark .tg-wo-chip:nth-child(6n+1){background:rgba(255,176,32,.15)!important;border-color:rgba(255,176,32,.45)!important;color:#FFD58A!important}
-body.tg-dark .tg-wo-chip:nth-child(6n+2){background:rgba(78,168,255,.15)!important;border-color:rgba(78,168,255,.45)!important;color:#A9D2FF!important}
-body.tg-dark .tg-wo-chip:nth-child(6n+3){background:rgba(62,213,152,.15)!important;border-color:rgba(62,213,152,.45)!important;color:#9DEDC8!important}
-body.tg-dark .tg-wo-chip:nth-child(6n+4){background:rgba(185,139,255,.16)!important;border-color:rgba(185,139,255,.45)!important;color:#D6BEFF!important}
-body.tg-dark .tg-wo-chip:nth-child(6n+5){background:rgba(255,123,169,.15)!important;border-color:rgba(255,123,169,.45)!important;color:#FFB9D1!important}
-body.tg-dark .tg-wo-chip:nth-child(6n){background:rgba(47,214,214,.14)!important;border-color:rgba(47,214,214,.45)!important;color:#A5F0F0!important}
-body.tg-dark .tg-wo-chip.is-more{background:rgba(255,201,60,.18)!important;border-color:rgba(255,201,60,.5)!important;color:#FFD96B!important}
+  border:1px solid rgba(255,255,255,.18)!important;background:#2B3040!important;color:#EAF0F8!important;box-shadow:0 2px 6px rgba(0,0,0,.28)!important}
+body.tg-dark .tg-wo-chip:nth-child(6n+1){background:#FFB020!important;border-color:#FFC85C!important;color:#2A1A00!important}
+body.tg-dark .tg-wo-chip:nth-child(6n+2){background:#4EA8FF!important;border-color:#7CC0FF!important;color:#04203F!important}
+body.tg-dark .tg-wo-chip:nth-child(6n+3){background:#3ED598!important;border-color:#6FE4B4!important;color:#03301F!important}
+body.tg-dark .tg-wo-chip:nth-child(6n+4){background:#B98BFF!important;border-color:#CFAEFF!important;color:#22103F!important}
+body.tg-dark .tg-wo-chip:nth-child(6n+5){background:#FF7BA9!important;border-color:#FFA3C2!important;color:#3A0A1C!important}
+body.tg-dark .tg-wo-chip:nth-child(6n){background:#2FD6D6!important;border-color:#6FE6E6!important;color:#022B2B!important}
+body.tg-dark .tg-wo-chip.is-more{background:#FFC93C!important;border-color:#FFDA77!important;color:#2A1A00!important}
