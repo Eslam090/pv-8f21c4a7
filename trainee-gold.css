@@ -2200,3 +2200,27 @@ body.tg .tg-sheet-bg{backdrop-filter:none!important;-webkit-backdrop-filter:none
 .tg-ex-head.has-photo{display:block!important}
 .tg-ex-head.has-photo .tg-ex-fig{width:100%!important;height:190px!important;margin:0 0 10px!important;grid-column:1/-1!important}
 .tg-ex-head.has-photo .tg-ex-fig img.tg-ex-photo{object-fit:contain!important;object-position:center center!important;background:#fff!important;padding:4px!important}
+
+/* ── transparent PNG exercise set (start/end) ─────────────────────────────
+   One fixed box for every exercise image, whatever the source dimensions:
+   the PNG sits on the page background, contained, never cropped, never
+   changing the card height. Start/end toggle keeps the small label chip. */
+body.tg-dark .tg-ex-head.has-png{display:block!important}
+body.tg-dark .tg-ex-head.has-png .tg-ex-fig{
+  width:100%!important;height:212px!important;margin:0 0 10px!important;
+  grid-column:1/-1!important;background:transparent!important;border:0!important;
+  border-radius:0!important;box-shadow:none!important;overflow:visible!important;
+  padding:0!important;display:block!important}
+body.tg-dark .tg-ex-head.has-png .tg-ex-fig img.tg-ex-png{
+  width:100%!important;height:100%!important;object-fit:contain!important;
+  object-position:center center!important;background:transparent!important;
+  border:0!important;border-radius:0!important;padding:0 0 20px!important;
+  box-sizing:border-box!important;filter:none!important;display:block!important}
+body.tg-dark .tg-ex-head.has-png .tg-ex-fig b{
+  left:50%!important;right:auto!important;bottom:0!important;transform:translateX(-50%)!important;
+  min-width:80px!important;padding:0 12px!important;border-radius:9px!important;
+  font-size:11px!important;line-height:19px!important;z-index:4!important;
+  background:var(--acc,#f0c33c)!important;color:#171205!important}
+@media(min-width:760px){
+  body.tg-dark .tg-ex-head.has-png .tg-ex-fig{height:268px!important}
+}

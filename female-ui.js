@@ -21,6 +21,42 @@
   var PHOTOS={
     'hiit-mountain-climber':{s:'assets/female/photo/mc_start.png?v=mc2',e:'assets/female/photo/mc_end.png?v=mc2'}
   };
+  /* transparent PNG set: assets/exercises/<slug>-start|end.png — exactly the
+     paths plan_exercises.image_start / image_end carry. Probed at runtime, so a
+     missing file keeps the old character pair instead of showing a broken img. */
+  var PNGDIR='assets/exercises/', PNGVER='?v=png1', PNG_CACHE={};
+  function probePng(url){
+    return new Promise(function(res){
+      if(PNG_CACHE[url]!==undefined)return res(PNG_CACHE[url]);
+      var i=new Image();
+      i.onload=function(){PNG_CACHE[url]=true;res(true)};
+      i.onerror=function(){PNG_CACHE[url]=false;res(false)};
+      i.src=url;
+    });
+  }
+  function setPng(fg,slug,v,hasEnd){
+    var im=fg.querySelector('img'),b=fg.querySelector('b');
+    if(im){im.classList.remove('is-female-pose');im.classList.remove('tg-ex-photo');
+      im.classList.add('tg-ex-png');im.src=PNGDIR+slug+'-'+v+'.png'+PNGVER;}
+    if(b){b.textContent=(v==='end'?'نهاية':'بداية');b.style.display=hasEnd?'':'none';}
+    fg.setAttribute('data-png','1');fg.setAttribute('data-slug',slug);
+    fg.setAttribute('data-v',v);
+    fg.setAttribute('aria-label',hasEnd?'تبديل صورة بداية ونهاية التمرين':'صورة التمرين');
+  }
+  function tryPng(fg,slug){
+    if(!slug||fg.getAttribute('data-pngchk'))return;
+    fg.setAttribute('data-pngchk','1');
+    var s=PNGDIR+slug+'-start.png'+PNGVER, e=PNGDIR+slug+'-end.png'+PNGVER;
+    probePng(s).then(function(ok){
+      if(!ok)return;
+      return probePng(e).then(function(hasEnd){
+        var hd=fg.closest?fg.closest('.tg-ex-head'):null;
+        if(hd){hd.classList.add('has-png');hd.classList.remove('has-photo');}
+        fg.removeAttribute('data-photo');
+        setPng(fg,slug,'start',hasEnd);
+      });
+    });
+  }
   /* gender from per-account cache (config.js writes drfit-gender) so the
      female swap happens on first paint, not after the profile fetch */
   try{
@@ -127,6 +163,8 @@
         }
         return;
       }
+      tryPng(fg,fg.getAttribute('data-ek')||'');
+      if(fg.getAttribute('data-png')==='1')return;
       var key=fg.getAttribute('data-femex')||SLUGMAP[fg.getAttribute('data-ek')]||'';
       var num=parseInt(String(key).replace(/\D/g,''),10);
       if(!num||!HAVE[num])return;
@@ -141,6 +179,7 @@
     document.querySelectorAll('.tg-ex-fig').forEach(function(fg){
       if(fg.getAttribute('data-femex'))return;
       if(fg.getAttribute('data-photo')==='1')return;
+      if(fg.getAttribute('data-png')==='1')return;
       var im=fg.querySelector('img');if(!im)return;
       var want=srcFor(dn);
       if(im.getAttribute('data-fem')===want)return;
@@ -156,6 +195,14 @@
   document.addEventListener('click',function(e){
     var fg=e.target&&e.target.closest?e.target.closest('.tg-ex-fig'):null;
     if(!fg)return;
+    if(fg.getAttribute('data-png')==='1'){
+      var pslug=fg.getAttribute('data-slug');if(!pslug)return;
+      var pb=fg.querySelector('b');
+      if(pb&&pb.style.display==='none')return;
+      e.preventDefault();e.stopPropagation();
+      var pv=fg.getAttribute('data-v')==='start'?'end':'start';
+      setPng(fg,pslug,pv,true);return;
+    }
     if(fg.getAttribute('data-photo')==='1'){
       var ph=PHOTOS[fg.getAttribute('data-slug')];if(!ph)return;
       e.preventDefault();e.stopPropagation();
