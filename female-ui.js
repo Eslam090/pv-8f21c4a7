@@ -26,7 +26,7 @@
     var _c=JSON.parse(localStorage.getItem('drfit-gender')||'null');
     if(_uid&&_c&&_c.id===_uid&&_c.g)window.TRAINEE_GENDER=_c.g;
   }catch(e){}
-  function female(){ return (window.TRAINEE_GENDER||'male')==='female'; }
+  function female(){ return window.TRAINEE_GENDER==='female'; }
   var _hide=null;
   if(female()){
     /* never flash the male logo/avatar/anatomy before the swap below */
@@ -53,6 +53,10 @@
     if(b)b.textContent='بداية';
   }
   function apply(){
+    if(window.TRAINEE_GENDER){document.documentElement.classList.remove('gender-pending');
+      document.documentElement.classList.add('gender-'+window.TRAINEE_GENDER);}
+    if(female()){var lc=document.querySelector('.charwrap img');
+      if(lc&&lc.getAttribute('data-fem')!=='1'){lc.setAttribute('data-fem','1');lc.src=F+'avatar-female.png?v=fem2';}}
     /* pc-art (goldui male poses): hide until gender known, swap for female */
     document.querySelectorAll('.pc-art').forEach(function(art){
       var im=art.querySelector('img');if(!im)return;
@@ -74,7 +78,7 @@
     document.querySelectorAll('img[src*="logo-face"],img[src*="icon-face-male"],.tg-brand img,.tg-avatar img,.tg-side img').forEach(function(im){
       if(im.getAttribute('data-fem')==='1') return;
       im.setAttribute('data-fem','1');
-      im.src=F+'avatar-female.png';
+      im.src=F+'avatar-female.png?v=fem2';
       im.classList.add('is-female-avatar');
     });
     var dn=dayNo();
@@ -136,7 +140,7 @@
     if(b)b.textContent=next==='start'?'بداية':'نهاية';
   },true);
   var tries=0;
-  var _iv=setInterval(function(){ apply(); if(++tries>40) clearInterval(_iv); },300);
+  var _iv=setInterval(function(){ apply(); if((window.TRAINEE_GENDER&&++tries>8)||tries>100) clearInterval(_iv); },300);
   if(!window.TRAINEE_GENDER&&window.SB){
     try{
       var _s=null;

@@ -204,7 +204,7 @@ async function boot(){
  var n=Object.keys(act).length,pct=Math.round(n/ids.length*100);
  var ad=(res[2].data||[]).map(function(r){return r.adherence}).filter(function(v){return v!=null&&isFinite(v)});
  var adTxt=ad.length?'<p class="u-sub" style="text-align:center;margin:2px 0 0">متوسط الالتزام من تسجيلات الحضور: '+Math.round(ad.reduce(function(a,b){return a+b},0)/ad.length)+'%</p>':'';
- $('ring').innerHTML=ring(pct)+'<p class="u-sub" style="text-align:center;margin:2px 0 0">'+n0(n)+' من '+n0(ids.length)+' متدرب سجّلوا نشاط خلال آخر 7 أيام</p>'+adTxt;
+ $('ring').innerHTML=ring(pct)+'<p class="u-sub" style="text-align:center;margin:2px 0 0">'+(n===1?'متدرب واحد':n===2?'متدربين':n0(n)+' '+(n>=3&&n<=10?'متدربين':'متدرب'))+' من '+(ids.length===1?'متدرب واحد':ids.length===2?'متدربين':n0(ids.length)+' '+(ids.length>=3&&ids.length<=10?'متدربين':'متدرب'))+' سجّلوا نشاط خلال آخر 7 أيام</p>'+adTxt;
 }
 document.querySelectorAll('#bOut,[data-logout]').forEach(function(b){b.onclick=async function(){try{await sb.auth.signOut()}catch(e){}location.replace('login.html')}});
 boot().catch(function(e){if(!document.documentElement.classList.contains('locked')){empty('chart','مش قادر أقرأ التحليلات دلوقتي. حدّث الصفحة وحاول تاني.');empty('slots','');empty('ring','')}});

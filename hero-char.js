@@ -25,7 +25,7 @@
     var _c=JSON.parse(localStorage.getItem('drfit-gender')||'null');
     if(_uid&&_c&&_c.id===_uid&&_c.g)window.TRAINEE_GENDER=_c.g;
   }catch(e){}
-  function female(){ return (window.TRAINEE_GENDER||'male')==='female'; }
+  function female(){ return window.TRAINEE_GENDER==='female'; }
   var loading={};
   function ensureFemale(name){
     if(!female()) return;
@@ -46,6 +46,7 @@
       /* girls never see the male pose, not even while hers loads */
       return {src:null,wh:''};
     }
+    if(window.TRAINEE_GENDER!=='male') return {src:null,wh:''};
     return {src:P[name]||P.flex||P.cartoon||null,wh:WH[name]||WH.flex||''};
   }
   function refresh(){
@@ -109,8 +110,9 @@
   }
   window.HERO_CHAR={poses:P,wh:WH,mount:mount,refresh:refresh,count:mount()};
   /* pages set window.TRAINEE_GENDER after fetching the profile — pick it up and swap */
-  var tries=0,t=setInterval(function(){
-    if(window.TRAINEE_GENDER){ clearInterval(t); refresh(); }
-    else if(++tries>30){ clearInterval(t); }
+  var tries=0,_lastG=window.TRAINEE_GENDER||'',t=setInterval(function(){
+    var g=window.TRAINEE_GENDER||'';
+    if(g&&g!==_lastG){_lastG=g;refresh();}
+    if(++tries>150){ clearInterval(t); }
   },200);
 })();

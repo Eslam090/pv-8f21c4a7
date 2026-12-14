@@ -25,7 +25,11 @@
         var el=sheet.querySelector('#exTimer'); if(el) el.textContent=m;
       },1000);
     });
-    sheet.querySelector('#exDoneBtn').addEventListener('click',close);
+    sheet.querySelector('#exDoneBtn').addEventListener('click',function(){
+      var next=sheet.querySelector('.tg-set-check:not(.on):not([disabled])');
+      if(next){next.click();this.textContent='خلّصت مجموعة — اللي بعدها';}
+      else close();
+    });
     sheet.addEventListener('click',function(e){
       if(e.target.closest && e.target.closest('.tg-set-check')){ setTimeout(close,700); }
     });
@@ -71,7 +75,7 @@
     if(t.closest('.tg-set-check')) return;
     var card=t.closest('.tg-ex');
     if(!card) return;
-    if(t.closest('.tg-ex-fig')) return;
+    var _fg=t.closest('.tg-ex-fig'); if(_fg&&_fg.getAttribute('data-v')) return; /* pair toggle handles it; otherwise fig opens sheet */
     open(card);
   });
 })();

@@ -7,7 +7,15 @@
 <meta name="theme-color" content="#0B0B0F">
 <title>التمارين — Dr Fit</title>
 <link rel="preconnect" href="https://lgutkwkezliikzqmibih.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"><link rel="stylesheet" href="fonts.css?v=1"><link rel="stylesheet" href="trainee-gold.css?v=62">
-<link rel="manifest" href="manifest-trainee.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"><style>@media(max-width:900px){.tg-wrap,body.tg-dark .tg-wrap{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}</style><link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="التمارين — Dr Fit"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="التمارين — Dr Fit"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><link rel="stylesheet" href="trainee-fix.css?v=1"></head>
+<link rel="manifest" href="manifest-trainee.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"><style>@media(max-width:900px){.tg-wrap,body.tg-dark .tg-wrap{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}</style><link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="التمارين — Dr Fit"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="التمارين — Dr Fit"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><link rel="stylesheet" href="trainee-fix.css?v=2"><script>/* pre-paint gender gate: cached gender only, never male default */
+(function(){try{var s=null;for(var k=0;k<localStorage.length;k++){var key=localStorage.key(k);if(key&&/^sb-.*-auth-token$/.test(key)){s=JSON.parse(localStorage.getItem(key));break}}
+var uid=new URLSearchParams(location.search).get('client')||(s&&s.user&&s.user.id);
+var c=JSON.parse(localStorage.getItem('drfit-gender')||'null');
+var g=(uid&&c&&c.id===uid&&c.g)?c.g:((!uid&&c&&c.g)?c.g:'');
+if(g){window.TRAINEE_GENDER=g;document.documentElement.classList.add('gender-'+g)}
+else document.documentElement.classList.add('gender-pending');
+}catch(e){document.documentElement.classList.add('gender-pending')}})();
+</script></head>
 <body class="tg tg-dark">
 <div class="tg-wrap">
 
@@ -84,7 +92,7 @@
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
-<script src="config.js?v=5"></script><script src="trainee-guard.js?v=1"></script>
+<script src="config.js?v=5"></script><script src="trainee-guard.js?v=2"></script>
 <script src="ex-simple.js?v=3"></script>
 <script src="muscle-map.js?v=3"></script>
 <script>
@@ -139,7 +147,7 @@
     var SL=(R[2]&&R[2].data)||[];
 
     var name=String(P.full_name||P.name||P.display_name||"").trim();
-    if(name){var _fn=String(name).trim().split(/\s+/)[0];window.TRAINEE_GENDER=(window.TRAINEE_GENDER||(function(){try{if(typeof prof!=="undefined"&&prof&&prof.gender)return prof.gender;if(typeof P!=="undefined"&&P&&P.gender)return P.gender}catch(e){}return "male"})());set("pname","إزيك يا "+_fn);}
+    if(name){var _fn=String(name).trim().split(/\s+/)[0];window.TRAINEE_GENDER=window.TRAINEE_GENDER||(function(){try{if(typeof prof!=="undefined"&&prof&&prof.gender)return prof.gender;if(typeof P!=="undefined"&&P&&P.gender)return P.gender}catch(e){}return ""})();set("pname","إزيك يا "+_fn);}
 
     /* Exercises of the latest plan only, scoped to this trainee.
        (day4.html reads the same plan_id; older plans never mix in.) */
@@ -243,15 +251,15 @@
        rest days are not tappable */
     if(groups.length){
       var dc=$("daysCount");
-      if(dc){dc.hidden=false;dc.textContent=groups.length+(groups.length===2?" يومان":" أيام");}
+      if(dc){dc.hidden=false;dc.textContent=groups.length===1?"يوم واحد":groups.length===2?"يومان":groups.length+(groups.length<=10?" أيام":" يوم");}
       var dayNo=0;
       $("days").innerHTML=groups.map(function(g){
         dayNo++;
         var title=g.rest?"يوم راحة":(g.label||("يوم "+dayNo));
-        var exWord=g.ex.length===1?"تمرين واحد":(g.ex.length===2?"تمرينان":g.ex.length+" تمارين");
+        var exWord=g.ex.length===1?"تمرين واحد":(g.ex.length===2?"تمرينان":g.ex.length+(g.ex.length<=10?" تمارين":" تمرين"));
         var sub=g.rest
           ?"استشفاء: راحة ونوم كافٍ، لا توجد تمارين في هذا اليوم."
-          :exWord+" · "+g.totalSets+" مجموعة"
+          :exWord+" · "+(g.totalSets===1?"مجموعة واحدة":g.totalSets===2?"مجموعتين":g.totalSets+(g.totalSets<=10?" مجموعات":" مجموعة"))
             +(g.lastDate?" · آخر مرة: "+fmtDate(g.lastDate):" · لم يُسجَّل بعد");
         var tag="";
         if(g===current&&!g.rest){
@@ -374,8 +382,8 @@
 </script>
 
 <script defer src="poses/pose-explain.js?v=1"></script>
-<script defer src="hero-char.js?v=19"></script>
-<script src="female-ui.js?v=14"></script>
-<script defer src="ex-sheet.js?v=3"></script>
+<script defer src="hero-char.js?v=20"></script>
+<script src="female-ui.js?v=15"></script>
+<script defer src="ex-sheet.js?v=4"></script>
 </body>
 </html>

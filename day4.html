@@ -9,7 +9,15 @@
 <meta name="theme-color" content="#0B0B0F">
 <link rel="stylesheet" href="trainee-gold.css?v=62">
   <link rel="stylesheet" href="day-hero-v1.css?v=1">
-<link rel="manifest" href="manifest-trainee.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"><style>@media(max-width:900px){.tg-wrap,body.tg-dark .tg-wrap{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}</style><link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="يوم التمرين — Dr Fit"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="يوم التمرين — Dr Fit"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><link rel="stylesheet" href="trainee-fix.css?v=1"></head>
+<link rel="manifest" href="manifest-trainee.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"><style>@media(max-width:900px){.tg-wrap,body.tg-dark .tg-wrap{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}</style><link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="يوم التمرين — Dr Fit"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="يوم التمرين — Dr Fit"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><link rel="stylesheet" href="trainee-fix.css?v=2"><script>/* pre-paint gender gate: cached gender only, never male default */
+(function(){try{var s=null;for(var k=0;k<localStorage.length;k++){var key=localStorage.key(k);if(key&&/^sb-.*-auth-token$/.test(key)){s=JSON.parse(localStorage.getItem(key));break}}
+var uid=new URLSearchParams(location.search).get('client')||(s&&s.user&&s.user.id);
+var c=JSON.parse(localStorage.getItem('drfit-gender')||'null');
+var g=(uid&&c&&c.id===uid&&c.g)?c.g:((!uid&&c&&c.g)?c.g:'');
+if(g){window.TRAINEE_GENDER=g;document.documentElement.classList.add('gender-'+g)}
+else document.documentElement.classList.add('gender-pending');
+}catch(e){document.documentElement.classList.add('gender-pending')}})();
+</script></head>
 <body class="tg tg-dark">
 <div class="tg-wrap">
 
@@ -129,7 +137,7 @@
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
-<script src="config.js?v=5"></script><script src="trainee-guard.js?v=1"></script>
+<script src="config.js?v=5"></script><script src="trainee-guard.js?v=2"></script>
 <script src="ex-simple.js?v=3"></script>
 <script src="muscle-map.js?v=3"></script>
 <script>
@@ -348,7 +356,7 @@
   function paint(){
     var t=totals(),pct=t.tot?Math.round(t.done/t.tot*100):0;
     set("stEx",ex.length);set("stSets",t.tot);set("stDone",t.done);
-    set("doneTxt",t.done+" من "+t.tot+" مجموعة");
+    set("doneTxt",t.done+" من "+(t.tot===1?"مجموعة واحدة":t.tot===2?"مجموعتين":t.tot+(t.tot<=10?" مجموعات":" مجموعة")));
     set("volTxt","حجم الجلسة: "+(t.vol?fmt(t.vol)+" كجم":"غير مسجل"));
     $("dayRing").style.setProperty("--p",pct+"%");
     $("dayRingTxt").innerHTML=pct+"%<span>من اليوم</span>";
@@ -356,7 +364,7 @@
     set("sumSets",t.tot?t.done+" من "+t.tot:"غير مسجل");
     set("sumVol",t.vol?fmt(t.vol)+" كجم":"غير مسجل");
     set("sumLast",lastSess?fmtDur(lastSess.ms):"غير مسجل");
-    var arDay=String(dayNo).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]});
+    var arDay=String(dayNo); /* Latin digits */
     if(ex[0]&&ex[0].section_label){
       var lab=String(ex[0].section_label).replace(/^\s*يوم\s*[٠-٩0-9]+\s*[—\-–·:\s]*/,"").trim();
       set("dyName",lab?("يوم "+arDay+" — "+lab):("يوم "+arDay));
@@ -465,8 +473,8 @@
         var row=document.querySelector('.tg-set-row[data-ex="'+x.id+'"][data-set="'+i+'"]');
         var ins=row?row.querySelectorAll("input"):[];
         all.push({client_id:CID,exercise_id:x.id,log_date:TODAY,set_no:i,
-          weight:ins[0]&&ins[0].value!==""?Number(ins[0].value):(lg?lg.weight:null),
-          reps:ins[1]&&ins[1].value!==""?Number(ins[1].value):(lg?lg.reps:null),
+          weight:window.NO_WEIGHT?(lg?lg.weight:null):(ins[0]&&ins[0].value!==""?Number(ins[0].value):(lg?lg.weight:null)),
+          reps:(window.NO_WEIGHT?ins[0]:ins[1])&&(window.NO_WEIGHT?ins[0]:ins[1]).value!==""?Number((window.NO_WEIGHT?ins[0]:ins[1]).value):(lg?lg.reps:null),
           done:true});
       }
     });
@@ -529,9 +537,9 @@
     window.NO_WEIGHT=!!(P&&P.no_weight);
     if(window.NO_WEIGHT)document.body.classList.add("nw");
     logs=data(2)||[];hist=data(3)||[];
-    window.TRAINEE_GENDER=P.gender||window.TRAINEE_GENDER||"male";
+    if(P.gender)window.TRAINEE_GENDER=P.gender;
     var name=String(P.full_name||P.name||P.display_name||"").trim();
-    if(name){var _fn=String(name).trim().split(/\s+/)[0];window.TRAINEE_GENDER=P.gender||window.TRAINEE_GENDER||"male";set("pname","إزيك يا "+_fn);}
+    if(name){var _fn=String(name).trim().split(/\s+/)[0];if(P.gender)window.TRAINEE_GENDER=P.gender;set("pname","إزيك يا "+_fn);}
     if((data(5)||[]).length)$("bellBtn").classList.add("has-note");
     var w=(data(4)||[])[0];
     if(w){
@@ -550,8 +558,8 @@
 </script>
 
 <script defer src="poses/pose-explain.js?v=1"></script>
-<script defer src="hero-char.js?v=19"></script>
-<script src="female-ui.js?v=14"></script>
-<script defer src="ex-sheet.js?v=3"></script>
+<script defer src="hero-char.js?v=20"></script>
+<script src="female-ui.js?v=15"></script>
+<script defer src="ex-sheet.js?v=4"></script>
 </body>
 </html>
