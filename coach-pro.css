@@ -116,3 +116,17 @@ button,a[class*="btn"],.coach-track a,.cch-bn a,.cch-bn button{min-height:48px!i
 .u-card *{min-width:0;overflow-wrap:anywhere}
 .u-scroll{overflow-y:auto;overflow-x:hidden;padding-bottom:4px}
 @media(max-width:640px){.coach-track{grid-template-columns:repeat(2,minmax(0,1fr))}.coach-track a:last-child{grid-column:1/-1}.wk-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.wk-name{grid-column:1/-1}.wk-status{grid-column:1/-1;width:100%}.plr{grid-template-columns:48px minmax(0,1fr) 104px}.pl-status{width:104px}}
+
+/* v9 original 3-column cleaner: list | selected details | analytics */
+.sel-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.sel-actions a{min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.ba-box{background:#f4f8fb;border:1px solid #d9e6ee;border-radius:14px;padding:14px;line-height:1.8;color:#33546e}
+.cch-rep{min-width:0}.cch-rep>summary{list-style:none;cursor:pointer;min-height:48px}
+.cch-rep-body{margin-top:12px!important}
+@media(min-width:1100px){
+ .cch-grid{display:grid!important;grid-template-columns:minmax(260px,.85fr) minmax(340px,1.25fr) minmax(280px,.95fr)!important;gap:14px!important;align-items:start!important}
+ .cch-side{display:grid!important;grid-template-columns:1fr!important;gap:14px!important}
+ #players{max-height:min(62vh,560px)!important}
+}
+@media(max-width:1099px){.cch-grid{display:grid!important;grid-template-columns:1fr!important;gap:14px!important}.cch-side{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}}
+@media(max-width:640px){.cch-side{grid-template-columns:1fr!important}.sel-actions{grid-template-columns:1fr 1fr}.coach-track{grid-template-columns:repeat(2,minmax(0,1fr))!important}.coach-track a:last-child{grid-column:1/-1}}

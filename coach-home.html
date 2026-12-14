@@ -130,7 +130,7 @@ nav a.on{background:#0e7c86!important;color:#141418!important;border-color:#0e7c
 nav a{color:#f4f1ea}
 .u-h2,h1,h2,h3{color:#0e7c86}
 </style>
-<link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="لوحة الكوتش | د. إسلام راشد"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="لوحة الكوتش | د. إسلام راشد"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><link rel="stylesheet" href="coach-pro.css?v=8"></head><body><div id="lgate"><div><h1>الصفحة دي للكوتش بس</h1><p>سجّل دخولك بحساب الكوتش عشان تفتح الصفحة.</p><a href="login.html">تسجيل الدخول</a></div></div>
+<link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="لوحة الكوتش | د. إسلام راشد"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="لوحة الكوتش | د. إسلام راشد"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><link rel="stylesheet" href="coach-pro.css?v=9"></head><body><div id="lgate"><div><h1>الصفحة دي للكوتش بس</h1><p>سجّل دخولك بحساب الكوتش عشان تفتح الصفحة.</p><a href="login.html">تسجيل الدخول</a></div></div>
 
 <div class="cch">
 <aside class="cch-nav">
@@ -168,6 +168,21 @@ nav a{color:#f4f1ea}
     <div id="players" class="u-scroll" style="max-height:min(52vh,430px)"></div>
     <a class="u-btn" href="#players-card" style="width:100%;margin-top:12px">شوف كل المتدربين</a>
    </section>
+
+  <details class="cch-rep" id="rep" open>
+   <summary class="u-card"><span class="cch-rep-t"><b>تفاصيل المتدرب: <bdi id="selName0">—</bdi></b><small id="repSum">اختار متدرب من القائمة</small></span><span class="cch-rep-x">افتح</span></summary>
+   <section class="u-card cch-rep-body" id="tracker">
+    <div class="u-between" style="margin-bottom:4px"><h2 class="u-h">تقرير النهاردة: <bdi id="selName">—</bdi></h2><span class="u-badge nu" id="selDate">—</span></div>
+    <p class="u-sub" style="margin-bottom:14px">دي أرقام النهاردة بس، وآخر أسبوع هتلاقيه فوق.</p>
+    <div class="sel-actions"><a class="u-btn pri" id="selPlan" href="coach-programs.html">خطة التمرين</a><a class="u-btn" id="selDiet" href="coach-diet.html">خطة التغذية</a></div>
+    <div class="u-h2" style="margin:0 0 2px">أكل النهاردة</div>
+    <p class="u-sub" id="dietSub" style="margin-bottom:6px">—</p>
+    <div id="meals"></div>
+    <div class="u-h2" style="margin:18px 0 2px">تمرين النهاردة</div>
+    <p class="u-sub" id="workSub" style="margin-bottom:6px">—</p>
+    <div id="work"></div>
+   </section>
+  </details>
    <div class="cch-side">
     <section class="u-card cch-water">
      <h2 class="u-h" style="font-size:15px">المية بتاعة النهاردة</h2>
@@ -190,6 +205,7 @@ nav a{color:#f4f1ea}
      <h2 class="u-h" style="font-size:15px">التزامهم آخر 8 أسابيع</h2>
      <div id="chart"></div>
     </section>
+    <section class="u-card"><h2 class="u-h" style="font-size:15px">قبل وبعد الوزن</h2><div id="ba" class="ba-box">اختار متدرب من القائمة.</div></section>
    </div>
   </div>
   <section class="u-card king-dev" id="kingDev">
@@ -197,19 +213,6 @@ nav a{color:#f4f1ea}
    <div class="king-kpis"><div class="king-kpi"><b id="kdActive">—</b><span>سجّل آخر أسبوع</span></div><div class="king-kpi"><b id="kdLate">—</b><span>محتاج متابعة</span></div><div class="king-kpi"><b id="kdAvg">—</b><span>متوسط التزام الأسبوع</span></div><div class="king-kpi"><b id="kdRev">—</b><span>إيراد الشهر</span></div></div>
    <div id="kdList"><div class="u-empty">بنجيب آخر أسبوع…</div></div>
   </section>
-  <details class="cch-rep" id="rep">
-   <summary class="u-card"><span class="cch-rep-t"><b>تقرير النهاردة: <bdi id="selName0">—</bdi></b><small id="repSum">اختار متدرب من القائمة</small></span><span class="cch-rep-x">افتح</span></summary>
-   <section class="u-card cch-rep-body" id="tracker">
-    <div class="u-between" style="margin-bottom:4px"><h2 class="u-h">تقرير النهاردة: <bdi id="selName">—</bdi></h2><span class="u-badge nu" id="selDate">—</span></div>
-    <p class="u-sub" style="margin-bottom:14px">دي أرقام النهاردة بس، وآخر أسبوع هتلاقيه فوق.</p>
-    <div class="u-h2" style="margin:0 0 2px">أكل النهاردة</div>
-    <p class="u-sub" id="dietSub" style="margin-bottom:6px">—</p>
-    <div id="meals"></div>
-    <div class="u-h2" style="margin:18px 0 2px">تمرين النهاردة</div>
-    <p class="u-sub" id="workSub" style="margin-bottom:6px">—</p>
-    <div id="work"></div>
-   </section>
-  </details>
  </div>
 </main>
 </div>
@@ -309,6 +312,10 @@ function renderTracker(){
  $('selName').textContent=p?nm(p):'—';
  if($('selName0'))$('selName0').textContent=p?nm(p):'—';
  if($('repSum'))$('repSum').textContent=!p?'اختار متدرب من القائمة':!D?'بيحمّل…':(()=>{const md=D.meals?D.meals.filter(m=>m.st==='done').length:0,sk=D.meals?D.meals.filter(m=>m.st==='skip').length:0,mt=D.meals?D.meals.length:0,wt=D.water?Math.round(D.water/100)/10:0;const bits=[md?ar(md)+' من '+ar(mt)+' وجبات':'مفيش وجبات مسجلة',D.doneSets!=null?ar(D.doneSets)+' من '+ar(D.planSets)+' مجموعة':'مفيش تمرين',wt?ar(wt)+' لتر مية':'مفيش مية'];return bits.join(' · ')+(sk?' · '+ar(sk)+' وجبة اتفوّتت':'')})();
+ if($('selPlan'))$('selPlan').href='coach-programs.html'+(p?'?client='+encodeURIComponent(p.id):'');
+ if($('selDiet'))$('selDiet').href='coach-diet.html'+(p?'?client='+encodeURIComponent(p.id):'');
+ const bw=p?C.filter(r=>r.user_id===p.id&&r.weight!=null).sort((a,b)=>a.week_date<b.week_date?-1:1):[];
+ if($('ba'))$('ba').innerHTML=!p?'اختار متدرب من القائمة.':bw.length<2?'لسه مسجلش وزن كفاية عشان نقارن قبل وبعد.':('قبل: <b>'+ar(bw[0].weight)+' كجم</b> · بعد: <b>'+ar(bw[bw.length-1].weight)+' كجم</b><br><small>'+(bw[bw.length-1].weight<bw[0].weight?'نزل '+ar(Math.round((bw[0].weight-bw[bw.length-1].weight)*10)/10)+' كجم':bw[bw.length-1].weight>bw[0].weight?'زاد '+ar(Math.round((bw[bw.length-1].weight-bw[0].weight)*10)/10)+' كجم':'الوزن ثابت')+'</small>');
  $('selDate').textContent=new Date().toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long'});
  if(!p||!D){$('meals').innerHTML='<div class="u-empty">اختار متدرب من القائمة.</div>';$('work').innerHTML='';return}
  if(!D.plan){$('dietSub').textContent='مفيش خطة تغذية مسجلة';$('meals').innerHTML='<div class="u-empty">المتدرب ده لسه مفيش له خطة تغذية على الموقع.</div>'}
