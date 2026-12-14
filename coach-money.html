@@ -3,7 +3,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cairo-ar.woff2">
 <script>document.documentElement.setAttribute("data-theme","light")</script>
 <meta name="theme-color" content="#eaf1f4">
-<link rel="stylesheet" href="ui2.css?v=16">
+<link rel="stylesheet" href="ui2.css?v=17">
 <style>
 .fin{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
 [data-theme="dark"] .fin-main{padding:18px 22px 44px;min-width:0}
@@ -37,7 +37,7 @@ html.locked #lgate{display:grid}
 #lgate h1{margin:0 0 8px;font-size:21px;font-weight:900}
 #lgate p{margin:0 0 16px;font-weight:700;line-height:1.8;color:#9AA5B1;font-size:14px}
 #lgate a{display:inline-block;background:#0F1317;color:#F2F5F8;font-weight:800;padding:12px 24px;border-radius:10px;text-decoration:none}
-</style><link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="صفحتي المالية | د. إسلام راشد"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="صفحتي المالية | د. إسلام راشد"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><link rel="stylesheet" href="coach-pro.css?v=16"></head><body><div id="lgate"><div><h1>الصفحة دي للكوتش بس</h1><p>سجّل دخولك بحساب الكوتش عشان تفتح الصفحة.</p><a href="login.html">تسجيل الدخول</a></div></div>
+</style><link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="صفحتي المالية | د. إسلام راشد"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="صفحتي المالية | د. إسلام راشد"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><link rel="stylesheet" href="coach-pro.css?v=16"></head><body class="pv-show"><div id="lgate"><div><h1>الصفحة دي للكوتش بس</h1><p>سجّل دخولك بحساب الكوتش عشان تفتح الصفحة.</p><a href="login.html">تسجيل الدخول</a></div></div>
 <div class="fin">
 <aside class="cch-nav">
  <a class="cch-me" href="coach-home.html" style="text-decoration:none;color:inherit" title="الرئيسية"><div class="u-av lg"><img src="icon-face-male-192.png?v=face4" alt="د. إسلام راشد" width="46" height="46" decoding="async"></div><div><b>د. إسلام راشد</b><small>لوحة الكوتش</small></div></a>
@@ -49,6 +49,7 @@ html.locked #lgate{display:grid}
   <a href="coach-live.html">المتابعة الحية</a>
   <a href="coach-analytics.html">التحليلات</a>
   <a class="on" href="coach-money.html" aria-current="page">المبيعات والمالية</a>
+  <a href="coach-team.html">الفريق</a>
   <a href="coach-settings.html">الإعدادات</a>
  </nav>
  
@@ -63,7 +64,7 @@ html.locked #lgate{display:grid}
    <h1 class="u-h" style="font-size:21px">المالية — د. إسلام راشد</h1>
    <span class="u-badge nu" id="monthTag">—</span>
    <div class="u-sp"></div>
-   <button class="pv-eye" type="button" data-pv-eye aria-label="إظهار المبالغ" title="إظهار المبالغ"><span>المبالغ</span></button>
+   <button class="pv-eye" type="button" data-pv-eye aria-label="إخفاء المبالغ" title="إخفاء المبالغ" aria-pressed="true"><span>المبالغ</span></button>
    <button class="u-btn" data-logout type="button">تسجيل خروج</button>
   </div>
   <div class="fin-kpi" id="kpi" data-pv-scan></div>
@@ -96,7 +97,7 @@ html.locked #lgate{display:grid}
  
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js?v=3"></script>
-<script src="privacy.js?v=2" defer></script>
+<script src="privacy.js?v=3" defer></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id),sb=(window.__sb=window.__sb||supabase.createClient(SB.url,SB.key,window.SB_OPTS));
@@ -107,6 +108,12 @@ const TG=10000;
 let P=[],PAY=[];
 const nm=p=>({'Esraa Mohamed Ahmed El Naggar':'إسراء النجار','Esraa El Naggar':'إسراء النجار','Esraa Mohamed':'إسراء النجار','Esraa':'إسراء النجار','Ahmed Magdy':'أحمد مجدي','Basem Saeed':'باسم سعيد','Mohamed Abu Halawa':'محمد أبو حلاوة','Dalash':'دلاش','Nancy':'نانسي'}[((p&&p.full_name)||'').trim()]||((p&&p.full_name)||'').trim()||'بدون اسم');
 const money=n=>ar(Math.round(n).toLocaleString('en'));
+const cnt=(n,one,two,few,many)=>n===1?one:n===2?two:ar(n)+' '+(n>=3&&n<=10?few:many);
+const payCnt=n=>cnt(n,'دفعة واحدة','دفعتين','دفعات','دفعة');
+const trCnt=n=>cnt(n,'متدرب واحد','متدربين','متدربين','متدرب');
+const subCnt=n=>cnt(n,'اشتراك واحد','اشتراكين','اشتراكات','اشتراك');
+const opCnt=n=>cnt(n,'عملية واحدة','عمليتين','عمليات','عملية');
+const monthCnt=n=>cnt(n,'شهر واحد','شهرين','شهور','شهر');
 const addMonths=(d,m)=>{const x=new Date(String(d).slice(0,10)+'T12:00:00'),day=x.getDate();x.setDate(1);x.setMonth(x.getMonth()+(+m||0));const last=new Date(x.getFullYear(),x.getMonth()+1,0).getDate();x.setDate(Math.min(day,last));return iso(x)};
 function kpi(label,val,sub,tag,tagCls){
  return `<div class="kpi"><small>${label}</small><b>${val}</b>${sub?`<span class="u-sub">${sub}</span>`:''}${tag?`<span class="tag ${tagCls||''}">${tag}</span>`:''}</div>`}
@@ -118,7 +125,7 @@ function receipt(r){
  <div class="u-li" style="cursor:default"><b>المتدرب</b><span>${esc(p?nm(p):r.name||'—')}</span></div>
  <div class="u-li" style="cursor:default"><b>المبلغ</b><span><bdi dir="ltr">${money(r.amt)}</bdi> ج</span></div>
  <div class="u-li" style="cursor:default"><b>تاريخ الدفع</b><span><bdi dir="ltr">${ar(r.date)}</bdi></span></div>
- <div class="u-li" style="cursor:default"><b>المدة</b><span>${r.months?(r.months===1?'شهر':ar(r.months)+' شهور'):'—'}</span></div>
+ <div class="u-li" style="cursor:default"><b>المدة</b><span>${r.months?monthCnt(r.months):'—'}</span></div>
  ${r.pkg?`<div class="u-li" style="cursor:default"><b>الباقة</b><span>${esc(r.pkg)}</span></div>`:''}
  ${r.months?`<div class="u-li" style="cursor:default"><b>نهاية الاشتراك</b><span><bdi dir="ltr">${ar(addMonths(r.date,r.months))}</bdi></span></div>`:''}
  <p class="u-sub" style="margin-top:12px">إيصال من سجل مدفوعات لوحة الكوتش.</p>
@@ -143,17 +150,17 @@ function render(){
  const weekStart=iso(new Date(now.getFullYear(),now.getMonth(),now.getDate()-6));
  const last7=PAY.filter(x=>x.date>=weekStart&&x.date<=iso(now)),last7Rev=last7.reduce((a,b)=>a+b.amt,0);
  const neverPaid=P.filter(p=>!PAY.some(r=>r.cid===p.id)).length,expired=Math.max(0,overdue.length-neverPaid);
- const arSub=$('allRevSub');if(arSub)arSub.textContent=PAY.length?('إجمالي الإيرادات المسجلة '+money(allRev)+' ج من '+ar(PAY.length)+' دفعة، من غير تكرار.'):'لسه مفيش مدفوعات مسجلة.';
+ const arSub=$('allRevSub');if(arSub)arSub.textContent=PAY.length?('إجمالي الإيرادات المسجلة '+money(allRev)+' ج من '+payCnt(PAY.length)+'، من غير تكرار.'):'لسه مفيش مدفوعات مسجلة.';
  $('kpi').innerHTML=
-  kpi('إيراد الشهر',rev?('<bdi dir="ltr">'+money(rev)+'</bdi> <u>ج</u>'):'لسه مسجلش',thisM.length?('من '+ar(thisM.length)+' دفعة الشهر ده'):'لسه مفيش مدفوعات الشهر ده',grow==null?'':(grow>=0?'▲ +':'▼ ')+ar(Math.abs(grow))+'% عن الشهر اللي فات',grow==null?'nu':'')
- +kpi('آخر 7 أيام',last7Rev?('<bdi dir="ltr">'+money(last7Rev)+'</bdi> <u>ج</u>'):'لسه مسجلش',last7.length?('من '+ar(last7.length)+' دفعة'):'مفيش دفعات آخر 7 أيام')
- +kpi('اشتراكات شغالة',act.length?`<bdi dir="ltr">${ar(act.length)}</bdi> <u>متدرب</u>`:'لسه مسجلش',P.length?`من أصل ${ar(P.length)} متدرب`:'لسه مفيش متدربين',act.length?'سارية دلوقتي':'')
- +kpi('محتاجين متابعة',overdue.length?`<bdi dir="ltr">${ar(overdue.length)}</bdi> <u>متدرب</u>`:'كله متجدد',overdue.length?((expired?ar(expired)+' اشتراك خلص':'')+(expired&&neverPaid?' · ':'')+(neverPaid?ar(neverPaid)+' لسه ما دفعش':'')):'كل الاشتراكات سارية',overdue.length?'راجع التجديد':'','rd');
+  kpi('إيراد الشهر',rev?('<bdi dir="ltr">'+money(rev)+'</bdi> <u>ج</u>'):'لسه مسجلش',thisM.length?('من '+payCnt(thisM.length)+' الشهر ده'):'لسه مفيش مدفوعات الشهر ده',grow==null?'':(grow>=0?'▲ +':'▼ ')+ar(Math.abs(grow))+'% عن الشهر اللي فات',grow==null?'nu':'')
+ +kpi('آخر 7 أيام',last7Rev?('<bdi dir="ltr">'+money(last7Rev)+'</bdi> <u>ج</u>'):'لسه مسجلش',last7.length?('من '+payCnt(last7.length)+' آخر 7 أيام'):'مفيش دفعات آخر 7 أيام')
+ +kpi('اشتراكات شغالة',act.length?trCnt(act.length):'لسه مسجلش',P.length?`من أصل ${trCnt(P.length)}`:'لسه مفيش متدربين',act.length?'سارية دلوقتي':'')
+ +kpi('محتاجين متابعة',overdue.length?trCnt(overdue.length):'كله متجدد',overdue.length?((expired?subCnt(expired)+(expired===1?' خلص':expired===2?' خلصوا':' خلصت'):'')+(expired&&neverPaid?' · ':'')+(neverPaid?trCnt(neverPaid)+(neverPaid===1?' لسه ما دفعش':' لسه ما دفعوش'):'')):'كل الاشتراكات سارية',overdue.length?'راجع التجديد':'','rd');
  // flow chart: cumulative by day
  const days=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
  const byDay={};thisM.forEach(r=>{const d=+r.date.slice(8,10);byDay[d]=(byDay[d]||0)+r.amt});
  let cum=0;const pts=[];for(let d=1;d<=days;d++){cum+=byDay[d]||0;if(d<=now.getDate())pts.push({d,v:cum})}
- $('flowTag').textContent=thisM.length?ar(thisM.length)+' عملية':'مفيش بيانات';
+ $('flowTag').textContent=thisM.length?opCnt(thisM.length):'مفيش بيانات';
  if(!thisM.length){$('flow').innerHTML='<div class="u-empty">لسه مسجلش مدفوعات الشهر ده، فمفيش منحنى يترسم.</div>'}
  else{
   const W=520,H=190,L=44,R=10,T=12,B=26,mx=Math.max(cum*1.2,TG*0.4),X=i=>L+(W-L-R)*(pts.length>1?i/(pts.length-1):.5),Y=v=>T+(H-T-B)*(1-v/mx);
@@ -173,7 +180,7 @@ function render(){
  else if(!due.length){$('fore').innerHTML='<div class="u-empty">مفيش اشتراكات مستحقة التجديد الشهر الجاي حسب المدفوعات المسجلة.</div>'}
  else{
   const pc=Math.min(100,Math.round(dueSum/TG*100));
-  $('fore').innerHTML=`<div class="cch-wt" style="display:flex;align-items:flex-end;justify-content:space-between;gap:8px;flex-wrap:wrap"><div style="font-size:24px;font-weight:900">${money(dueSum)} <small style="font-size:13px;color:var(--mut)">ج</small></div><span class="u-badge nu">${ar(due.length)} اشتراك بيتجدد</span></div>
+  $('fore').innerHTML=`<div class="cch-wt" style="display:flex;align-items:flex-end;justify-content:space-between;gap:8px;flex-wrap:wrap"><div style="font-size:24px;font-weight:900">${money(dueSum)} <small style="font-size:13px;color:var(--mut)">ج</small></div><span class="u-badge nu">${subCnt(due.length)}${due.length===1?' بيتجدد':due.length===2?' بيتجددوا':' بتتجدد'}</span></div>
    <div style="height:10px;border-radius:6px;background:rgba(14,124,134,.14);overflow:hidden;margin-top:10px"><b style="display:block;height:100%;width:${Math.max(2,pc)}%;background:linear-gradient(90deg,#19a7b5,#0e7c86)"></b></div>
    <p class="u-sub" style="margin-top:8px">تجديدات ${new Date(now.getFullYear(),now.getMonth()+1,1).toLocaleDateString('ar-EG-u-nu-latn',{month:'long'})} حسب تاريخ نهاية كل اشتراك · ${ar(pc)}% من هدفك الشهري.</p>`;
  }
@@ -183,7 +190,7 @@ function render(){
  const rows=PAY.slice().sort((a,b)=>a.date<b.date?1:-1).slice(0,12);
  $('tx').innerHTML=rows.length?rows.map((r,i)=>{const p=P.find(x=>x.id===r.cid);
   return `<div class="tx"><span class="u-av">${esc((p?nm(p):r.name||'؟')[0]||'؟')}</span>
-   <div class="tn"><b><bdi>${esc(p?nm(p):r.name||'—')}</bdi></b><small>${r.months?(r.months===1?'اشتراك شهر':(r.months===3?'اشتراك 3 شهور':'اشتراك '+ar(r.months)+' شهور')):'دفعة'} · <bdi dir="ltr">${ar(r.date)}</bdi></small></div>
+   <div class="tn"><b><bdi>${esc(p?nm(p):r.name||'—')}</bdi></b><small>${r.months?'اشتراك '+monthCnt(r.months):'دفعة'} · <bdi dir="ltr">${ar(r.date)}</bdi></small></div>
    <div class="tv"><bdi dir="ltr">${money(r.amt)}</bdi> ج<small><button class="u-btn" data-rcp="${i}" type="button" style="padding:12px 14px;font-size:12.5px;min-height:48px;min-width:64px;margin-top:4px">إيصال</button></small></div></div>`}).join(''):'<div class="u-empty">لسه مفيش عمليات مسجلة. أول دفعة تسجلها هتظهر هنا.</div>';
  $('tx').onclick=e=>{const b=e.target.closest('[data-rcp]');if(b)receipt(rows[+b.dataset.rcp])};
  if(window.PV)PV();
