@@ -119,6 +119,31 @@ img{max-width:100%;height:auto}
 .u-card{overflow-wrap:break-word}
 @media(max-width:430px){.cch-main{padding-inline:10px}.cch-top{flex-wrap:wrap}.cch-search{flex:1 1 100%;order:-1}.cch-bn a,.cch-bn button{min-height:48px;min-width:0;overflow-wrap:anywhere}.coach-track{overflow-x:auto;max-width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style><style id="coach-short">
+.cch-top{margin-bottom:10px}.cch-ib{width:48px;height:48px;flex:0 0 48px}
+.sec-btns{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 10px}
+.sec-btn{grid-column:span 2;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 4px;background:#fff;border:1.5px solid #d9e6ee;border-radius:16px;color:#17324a;font-family:inherit;cursor:pointer;text-align:center}
+.sec-btn:nth-child(4),.sec-btn:nth-child(5){grid-column:span 3}
+.sec-btn .cch-ic{margin:0;width:28px;height:28px;flex-basis:28px}
+.sec-btn b{font-size:13.5px;font-weight:900;line-height:1.5;white-space:nowrap}
+.sec-btn small{font-size:11px;font-weight:700;color:#5f7488;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sec-btn.on{background:#0e7c86;border-color:#0e7c86;color:#fff;box-shadow:0 10px 20px -12px rgba(14,124,134,.8)}
+.sec-btn.on small{color:#d7f0f2}
+.sec-panel{display:none}.sec-panel.on{display:block}
+.sec-grid{display:grid;gap:10px}
+.sec-panel .u-card{padding:14px!important}
+.king-kpis{gap:8px!important;margin:10px 0!important}
+.king-kpi{padding:9px 6px!important}.king-kpi b{font-size:21px!important}
+.cch-ring,.cch-ring svg{width:96px!important;height:96px!important}
+.cch-rep{margin-top:0!important}.cch-rep-body{margin-top:10px!important}
+@media(min-width:1100px){
+ .sec-btns{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .sec-btn,.sec-btn:nth-child(4),.sec-btn:nth-child(5){grid-column:auto;min-height:60px;flex-direction:row;gap:8px;padding:8px 10px}
+ .sec-btn small{display:none}
+ .sec-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+ .sec-grid.money{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){.sec-grid{grid-template-columns:1fr}.sec-panel .u-card{padding:12px!important}}
 </style></head><body class="coach-v18"><div id="lgate"><div><h1>الصفحة دي للكوتش بس</h1><p>الصفحة مقفولة لحد ما يتأكد إن الحساب حساب الكوتش.</p></div></div>
 
 <div class="cch">
@@ -147,19 +172,29 @@ img{max-width:100%;height:auto}
    <button class="cch-ib" data-logout type="button" aria-label="تسجيل خروج" title="تسجيل خروج"><svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h9"/></svg></button>
   </header>
 
-  <nav class="coach-track" aria-label="متابعة سريعة"><a href="coach-clients.html">المتدربين</a><a href="coach-programs.html">البرامج</a><a href="coach-diet.html">التغذية</a><a href="coach-live.html">المتابعة الحية</a><a href="coach-money.html">المالية</a></nav><div class="cch-grid">
-   <section class="u-card" id="players-card">
+<nav class="sec-btns" aria-label="أقسام لوحة الكوتش">
+   <button class="sec-btn on" type="button" data-sec="week" aria-pressed="true"><span class="cch-ic" data-ic="live" aria-hidden="true"></span><b>آخر أسبوع</b><small id="hintWeek">متابعة 7 أيام</small></button>
+   <button class="sec-btn" type="button" data-sec="players" aria-pressed="false"><span class="cch-ic" data-ic="clients" aria-hidden="true"></span><b>المتدربين</b><small id="hintPlayers">القائمة كلها</small></button>
+   <button class="sec-btn" type="button" data-sec="sel" aria-pressed="false"><span class="cch-ic" data-ic="home" aria-hidden="true"></span><b>التفاصيل</b><small id="hintSel">تقرير النهاردة</small></button>
+   <button class="sec-btn" type="button" data-sec="money" aria-pressed="false"><span class="cch-ic" data-ic="money" aria-hidden="true"></span><b>الإيرادات والأهداف</b><small>الشهر والسنة و2027</small></button>
+   <button class="sec-btn" type="button" data-sec="chart" aria-pressed="false"><span class="cch-ic" data-ic="analytics" aria-hidden="true"></span><b>التحليلات</b><small>آخر 8 أسابيع</small></button>
+  </nav>
+  <div class="sec-panel on" data-panel="week"><section class="u-card king-dev" id="kingDev">
+   <div class="u-between"><h2 class="u-h"><span class="cch-ic" data-ic="clients" aria-hidden="true"></span>آخر أسبوع لكل لاعب</h2><a class="u-btn pri" href="coach-live.html">المتابعة</a></div>
+   <div class="king-kpis"><div class="king-kpi"><span class="cch-ic" data-ic="live" aria-hidden="true"></span><b id="kdActive">—</b><span>سجّل آخر أسبوع</span></div><div class="king-kpi"><span class="cch-ic" data-ic="clients" aria-hidden="true"></span><b id="kdLate">—</b><span>محتاج متابعة</span></div><div class="king-kpi"><span class="cch-ic" data-ic="analytics" aria-hidden="true"></span><b id="kdAvg">—</b><span>متوسط التزام الأسبوع</span></div><div class="king-kpi"><span class="cch-ic" data-ic="money" aria-hidden="true"></span><b id="kdRev">—</b><span>إيراد الشهر</span></div></div>
+   <div id="kdList"><div class="u-empty">بنجيب آخر أسبوع…</div></div>
+  </section></div>
+  <div class="sec-panel" data-panel="players"><section class="u-card" id="players-card">
     <div class="u-between" style="margin-bottom:8px"><h2 class="u-h"><span class="cch-ic" data-ic="clients" aria-hidden="true"></span>المتدربين</h2><span class="u-badge nu" id="cn">—</span></div>
     
-    <div id="players" class="u-scroll" style="max-height:min(52vh,430px)"></div>
-    <a class="u-btn" href="coach-clients.html" style="width:100%;margin-top:12px">شوف كل المتدربين</a>
-   </section>
-
-  <details class="cch-rep" id="rep" open>
+    <div id="players" class="u-scroll" style="max-height:min(44vh,360px)"></div>
+    <a class="u-btn" href="coach-clients.html" style="width:100%;margin-top:8px">شوف كل المتدربين</a>
+   </section></div>
+  <div class="sec-panel" data-panel="sel"><details class="cch-rep" id="rep" open>
    <summary class="u-card"><span class="cch-rep-t"><b>تفاصيل المتدرب: <bdi id="selName0">—</bdi></b><small id="repSum">اختار متدرب من القائمة</small></span><span class="cch-rep-x">افتح</span></summary>
    <section class="u-card cch-rep-body" id="tracker">
     <div class="u-between" style="margin-bottom:4px"><h2 class="u-h"><span class="cch-ic" data-ic="home" aria-hidden="true"></span>تقرير النهاردة: <bdi id="selName">—</bdi></h2><span class="u-badge nu" id="selDate">—</span></div>
-    <p class="u-sub" style="margin-bottom:14px">دي أرقام النهاردة بس، وآخر أسبوع هتلاقيه فوق.</p>
+    
     <div class="sel-actions"><a class="u-btn pri" id="selPlan" href="coach-programs.html">خطة التمرين</a><a class="u-btn" id="selDiet" href="coach-diet.html">خطة التغذية</a><button class="u-btn" id="selPhase" type="button">مرحلة OPT</button></div>
     <div class="u-h2" style="margin:0 0 2px">أكل النهاردة</div>
     <p class="u-sub" id="dietSub" style="margin-bottom:6px">—</p>
@@ -169,37 +204,29 @@ img{max-width:100%;height:auto}
     <div id="work"></div>
    </section>
   </details>
-   <div class="cch-side">
-    <section class="u-card cch-water">
+   <div class="sec-grid" style="margin-top:10px"><section class="u-card cch-water">
      <h2 class="u-h" style="font-size:15px"><span class="cch-ic" data-ic="diet" aria-hidden="true"></span>المية اليوم</h2>
      <div class="cch-wt"><div class="cch-wn" id="wnum">—</div><div class="u-badge bl" id="wpct">—</div></div>
      <div class="cch-wbar"><b id="wfill" style="width:0%"></b></div>
      <p class="u-sub" id="wsub" style="margin-top:9px">—</p>
-    </section>
-    <section class="u-card">
+    </section><section class="u-card">
      <h2 class="u-h" style="font-size:15px"><span class="cch-ic" data-ic="analytics" aria-hidden="true"></span>التزام النهاردة</h2>
      <div class="cch-ring"><svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="rgba(100,116,139,.18)" stroke-width="12"/><circle id="ring" cx="66" cy="66" r="56" fill="none" stroke="#12805c" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 352"/></svg><span id="score">—</span></div>
      <p class="u-sub" id="scoreSub" style="text-align:center;margin-top:6px">—</p>
-    </section>
-    <section class="u-card">
-     <div class="u-between"><h2 class="u-h" style="font-size:15px"><span class="cch-ic" data-ic="money" aria-hidden="true"></span>إيراد الشهر</h2><span style="display:flex;align-items:center;gap:8px"><button class="pv-eye" type="button" data-pv-eye aria-label="إخفاء المبالغ" title="إخفاء المبالغ" aria-pressed="true"><span>المبالغ</span></button><button class="u-btn" type="button" id="bPay" style="padding:6px 11px;font-size:12.5px">المدفوعات</button></span></div>
+    </section><section class="u-card"><h2 class="u-h" style="font-size:15px"><span class="cch-ic" data-ic="analytics" aria-hidden="true"></span>قبل وبعد الوزن</h2><div id="ba" class="ba-box">اختار متدرب من القائمة.</div></section></div>
+  </div>
+  <div class="sec-panel" data-panel="money"><div class="sec-grid money"><section class="u-card">
+     <div class="u-between"><h2 class="u-h" style="font-size:15px"><span class="cch-ic" data-ic="money" aria-hidden="true"></span>إيراد الشهر</h2><span style="display:flex;align-items:center;gap:8px"><button class="pv-eye" type="button" data-pv-eye aria-label="إخفاء المبالغ" title="إخفاء المبالغ" aria-pressed="true"><span>المبالغ</span></button><button class="u-btn" type="button" id="bPay">المدفوعات</button></span></div>
      <div class="cch-wt"><div class="cch-wn" id="rev" data-pv>—</div><span class="u-badge nu" id="revLeft">—</span></div>
      <div class="cch-wbar" style="background:rgba(14,124,134,.14)"><b id="revFill" style="width:0%;background:linear-gradient(90deg,#19a7b5,#0e7c86)"></b></div>
      <p class="u-sub" id="revSub" data-pv-scan style="margin-top:9px">—</p><div id="revTrend" data-pv-scan></div>
-    </section>
-    <section class="u-card"><h2 class="u-h" style="font-size:15px"><span class="cch-ic" data-ic="money" aria-hidden="true"></span>هدفك ماشي إزاي؟</h2><p class="u-sub">خطة تنفيذ بسيطة: شهر بشهر، وسنة بسنة، من فلوس مسجلة فعلًا.</p><div class="tgt-grid" data-pv-scan><div class="tgt"><span>هدف الشهر</span><b id="tgtMo">—</b><small id="tgtMoSub">لسه مسجلش</small></div><div class="tgt"><span>هدف السنة</span><b id="tgtYr">—</b><small id="tgtYrSub">لسه مسجلش</small></div><div class="tgt"><span>هدف 2027</span><b id="tgt27">—</b><small id="tgt27Sub">لسه مسجلش</small></div></div></section>
-    <section class="u-card">
+    </section><section class="u-card"><h2 class="u-h" style="font-size:15px"><span class="cch-ic" data-ic="money" aria-hidden="true"></span>هدفك ماشي إزاي؟</h2><div class="tgt-grid" data-pv-scan><div class="tgt"><span>هدف الشهر</span><b id="tgtMo">—</b><small id="tgtMoSub">لسه مسجلش</small></div><div class="tgt"><span>هدف السنة</span><b id="tgtYr">—</b><small id="tgtYrSub">لسه مسجلش</small></div><div class="tgt"><span>هدف 2027</span><b id="tgt27">—</b><small id="tgt27Sub">لسه مسجلش</small></div></div></section></div></div>
+  <div class="sec-panel" data-panel="chart"><section class="u-card">
      <h2 class="u-h" style="font-size:15px"><span class="cch-ic" data-ic="analytics" aria-hidden="true"></span>التزامهم آخر 8 أسابيع</h2>
      <div id="chart"></div>
     </section>
-    <section class="u-card"><h2 class="u-h" style="font-size:15px"><span class="cch-ic" data-ic="analytics" aria-hidden="true"></span>قبل وبعد الوزن</h2><div id="ba" class="ba-box">اختار متدرب من القائمة.</div></section>
-   </div>
+   <a class="u-btn" href="coach-analytics.html" style="width:100%;margin-top:10px">التحليلات الكاملة</a>
   </div>
-  <section class="u-card king-dev" id="kingDev">
-   <div class="u-between"><h2 class="u-h"><span class="cch-ic" data-ic="clients" aria-hidden="true"></span>آخر أسبوع لكل لاعب</h2><a class="u-btn pri" href="coach-live.html" style="display:inline-flex;align-items:center;padding:8px 14px">المتابعة</a></div>
-   <div class="king-kpis"><div class="king-kpi"><span class="cch-ic" data-ic="live" aria-hidden="true"></span><b id="kdActive">—</b><span>سجّل آخر أسبوع</span></div><div class="king-kpi"><span class="cch-ic" data-ic="clients" aria-hidden="true"></span><b id="kdLate">—</b><span>محتاج متابعة</span></div><div class="king-kpi"><span class="cch-ic" data-ic="analytics" aria-hidden="true"></span><b id="kdAvg">—</b><span>متوسط التزام الأسبوع</span></div><div class="king-kpi"><span class="cch-ic" data-ic="money" aria-hidden="true"></span><b id="kdRev">—</b><span>إيراد الشهر</span></div></div>
-   <div id="kdList"><div class="u-empty">بنجيب آخر أسبوع…</div></div>
-  </section>
  </div>
 </main>
 </div>
@@ -583,6 +610,23 @@ function bellSheet(){
 })();
 </script>
 
+<script>
+(function(){
+ var btns=[].slice.call(document.querySelectorAll('.sec-btn')),panels=[].slice.call(document.querySelectorAll('.sec-panel'));
+ function show(k){btns.forEach(function(b){var on=b.dataset.sec===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});panels.forEach(function(p){p.classList.toggle('on',p.dataset.panel===k)})}
+ btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.sec)})});
+ document.addEventListener('click',function(e){
+   if(e.target.closest('[data-p],[data-kd]')){show('sel');var r=document.getElementById('rep');if(r)r.open=true;return}
+   var a=e.target.closest('a[href="#players-card"],a[href="#tracker"]');
+   if(a)show(a.getAttribute('href')==='#tracker'?'sel':'players');
+ },true);
+ function mirror(src,dst,fmt){var a=document.getElementById(src),b=document.getElementById(dst);if(!a||!b)return;function up(){var t=(a.textContent||'').trim();if(t&&t!=='—')b.textContent=fmt?fmt(t):t}up();new MutationObserver(up).observe(a,{childList:true,characterData:true,subtree:true})}
+ mirror('cn','hintPlayers',function(t){return t+' في القائمة'});
+ mirror('kdLate','hintWeek',function(t){return t==='0'?'كله ماشي كويس':t+' محتاج متابعة'});
+ mirror('selName0','hintSel');
+ var h=location.hash;if(h==='#players-card')show('players');else if(h==='#tracker'||h==='#rep')show('sel');
+})();
+</script>
 <script src="side-widgets.js?v=6" defer></script>
 <script>document.addEventListener("DOMContentLoaded",function(){try{SideWidgets(window.__sb)}catch(e){}})</script>
 
