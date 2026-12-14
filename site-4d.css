@@ -353,3 +353,6 @@ h1,h2,h3{line-height:1.48;padding-bottom:.1em}
 .plan.featured ul{color:#12263f}
 .plan.featured .price,.plan.featured .price span,.plan.featured h3{color:#12263f}
 .btn-gold{color:#12263f}
+
+/* v132 eyebrow contrast: darker gold >=4.5 on cream */
+.eyebrow{color:#8a6414}
