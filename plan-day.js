@@ -112,7 +112,7 @@ function refresh(){
 /* ---------- writes ---------- */
 function msg(t,ok){var m=$('msg');if(m){m.textContent=t;m.className='m '+(ok?'ok':'er')}}
 function upsert(exId,n,field,value){
- var c=sb();if(!c||!me)return Promise.resolve(null);
+ var c=sb();if(!c||!me||cid!==me){msg('عرض المدرّب — قراءة فقط',0);return Promise.resolve(null)}
  var d=today(),cur=null,lg=logsOf(exId,d),i;
  for(i=0;i<lg.length;i++)if(+lg[i].set_no===n)cur=lg[i];
  var row={client_id:me,exercise_id:exId,log_date:d,set_no:n,
@@ -177,7 +177,7 @@ function historyCard(sec){
 /* ---------- add / remove sets ---------- */
 function maxSetNo(exId){var lg=logsOf(exId,today()),m=0,i;for(i=0;i<lg.length;i++)if(+lg[i].set_no>m)m=+lg[i].set_no;return m}
 function addSet(exId,card){
- var c=sb();if(!c||!me)return;
+ var c=sb();if(!c||!me||cid!==me){msg('عرض المدرّب — قراءة فقط',0);return}
  var n=maxSetNo(exId)+1;
  c.from('set_logs').upsert({client_id:me,exercise_id:exId,log_date:today(),set_no:n,weight:null,reps:null,done:false},
   {onConflict:'client_id,exercise_id,log_date,set_no'}).select().single().then(function(r){
@@ -186,7 +186,7 @@ function addSet(exId,card){
  });
 }
 function delSet(exId,card){
- var c=sb();if(!c||!me)return;
+ var c=sb();if(!c||!me||cid!==me){msg('عرض المدرّب — قراءة فقط',0);return}
  var lg=logsOf(exId,today());if(!lg.length){msg('لا توجد مجموعات لحذفها.',0);return}
  var last=null,i;for(i=0;i<lg.length;i++)if(!last||+lg[i].set_no>+last.set_no)last=lg[i];
  if(!window.confirm('حذف المجموعة رقم '+A(last.set_no)+'؟'))return;
@@ -285,8 +285,18 @@ function slugOf(ex){
  for(var i=0;i<SLUGS.length;i++){var ks=SLUGS[i][0];for(var j=0;j<ks.length;j++){if(hay.indexOf(String(ks[j]).toLowerCase())>=0)return SLUGS[i][1]}}
  return '';
 }
-function exImg2(ex){
- var sl=slugOf(ex);if(sl&&window.EXPHOTOS&&window.EXPHOTOS[sl])return window.EXPHOTOS[sl];try{var p=ex&&ex.image_start;if(!p)return '';var v=(window.EXIMG&&window.EXIMG[p])||(window.EXPRI&&window.EXPRI[p]);if(!v)return '';return Array.isArray(v)?v.join(''):v}catch(e){return ''}}
+function exExact(ex,field){
+ try{var p=ex&&ex[field];if(!p)return '';var v=(window.EXIMG&&window.EXIMG[p])||(window.EXPRI&&window.EXPRI[p]);
+ if(!v)return '';return Array.isArray(v)?v.join(''):v}catch(e){return ''}}
+function exImgPair(ex){
+ /* exact start/end first; generic keyword photo only when no exact image.
+    Single-image exercises (e.g. treadmill) get e='' -> no fake end toggle. */
+ var s=exExact(ex,'image_start'),e=exExact(ex,'image_end');
+ if(s)return {s:s,e:(e&&e!==s)?e:'',exact:1};
+ var sl=slugOf(ex);
+ if(sl&&window.EXPHOTOS&&window.EXPHOTOS[sl])return {s:window.EXPHOTOS[sl],e:'',exact:0};
+ return {s:'',e:'',exact:0}}
+function exImg2(ex){return exImgPair(ex).s}
 function facingOf(mus){
  var m=String(mus||'');
  if(/ظهر|back|لاتس|lat |lat$|تراي|tricep|خلفي|rear|هامسترينج|hamstring|جلوت|glute|سماق|calf|ديدليفت|deadlift|تجديف|row|سحب|pull/i.test(m))return 'b';
@@ -302,7 +312,7 @@ function mbPair(sm,mus){
  return '<span class="mb'+(sm==='h'?' mbx':(sm?' mbs':''))+'">'+(l?'<img class="mbl" src="'+l+'" alt="" loading="lazy" decoding="async">':'')+(d?'<img class="mbd" src="'+d+'" alt="" loading="lazy" decoding="async">':'')+'</span>';
 }
 exCard=function(ex,i,n,d){
- var c=catOf(ex),sc=setCount(ex),lg=logsOf(ex.id,d),pv=prevOf(ex.id),k,s,img=exImg2(ex);
+ var c=catOf(ex),sc=setCount(ex),lg=logsOf(ex.id,d),pv=prevOf(ex.id),k,s,pair=exImgPair(ex),img=pair.s;
  var cur=1;for(k=0;k<lg.length;k++){if(lg[k].done){cur=Math.min(sc,+lg[k].set_no+1)}}
  var done=0;for(k=0;k<lg.length;k++)if(lg[k].done)done++;
  var tot=Math.max(sc,1),allDone=(done>=tot);
@@ -316,7 +326,11 @@ exCard=function(ex,i,n,d){
  return '<article class="exc" data-ex="'+E(ex.id)+'" data-cur="'+cur+'">'
   +'<div class="ecsets"><span class="ecsl">المجموعة</span>'+chips+'</div>'
   +'<div class="ec3">'
-   +'<div class="ecimg">'+(img?'<img src="'+E(img)+'" alt="'+E(ex.name||'')+'" loading="lazy" decoding="async">':'<span class="ecdiag">'+(mbPair(true,ex.primary_muscle||c.k)||muscleSVG(ex.primary_muscle||c.k))+'</span>')+'<i class="ecno">'+A(i+1)+' من '+A(n)+'</i></div>'
+   +'<div class="ecimg">'+(img?'<img src="'+E(img)+'" alt="'+E(ex.name||'')+'" loading="lazy" decoding="async">'
+     +(pair.e?'<button type="button" class="ecimg-tgl" data-imgtoggle="1" data-start="'+E(pair.s)+'" data-end="'+E(pair.e)+'" data-v="start" aria-label="تبديل صورة بداية ونهاية التمرين">بداية</button>'
+             :(pair.exact?'<span class="ecimg-one">صورة واحدة</span>':'<span class="ecimg-one">صورة عامة</span>'))
+     :'<span class="ecdiag">'+(mbPair(true,ex.primary_muscle||c.k)||muscleSVG(ex.primary_muscle||c.k))+'</span><span class="ecimg-one">لا توجد صورة للتمرين بعد</span>')
+     +'<i class="ecno">'+A(i+1)+' من '+A(n)+'</i></div>'
    +'<div class="ecmid"><b>'+E(ex.name||'تمرين')+'</b><span class="ecmus">'+E(ex.primary_muscle||ex.section_label||c.k)+'</span>'
     +'<div class="ecf"><div class="f"><em class="fl">'+ICO.dumbbell+'الوزن (كجم)</em><input type="number" inputmode="decimal" step="0.5" data-q="weight" value="'+(L&&L.weight!=null?L.weight:'')+'" placeholder="—"></div>'
      +'<div class="f"><em class="fl">'+ICO.rep+'التكرارات</em><input type="number" inputmode="numeric" data-q="reps" value="'+(L&&L.reps!=null?L.reps:'')+'" placeholder="—"></div>'
@@ -358,7 +372,7 @@ openDay=function(sec){
 /* ---------- writes ---------- */
 function msg(t,ok){var m=$('msg');if(m){m.textContent=t;m.className='m '+(ok?'ok':'er')}}
 function upsert(exId,n,field,value){
- var c=sb();if(!c||!me)return Promise.resolve(null);
+ var c=sb();if(!c||!me||cid!==me){msg('عرض المدرّب — قراءة فقط',0);return Promise.resolve(null)}
  var d=today(),cur=null,lg=logsOf(exId,d),i;
  for(i=0;i<lg.length;i++)if(+lg[i].set_no===n)cur=lg[i];
  var row={client_id:me,exercise_id:exId,log_date:d,set_no:n,
@@ -423,7 +437,7 @@ function historyCard(sec){
 /* ---------- add / remove sets ---------- */
 function maxSetNo(exId){var lg=logsOf(exId,today()),m=0,i;for(i=0;i<lg.length;i++)if(+lg[i].set_no>m)m=+lg[i].set_no;return m}
 function addSet(exId,card){
- var c=sb();if(!c||!me)return;
+ var c=sb();if(!c||!me||cid!==me){msg('عرض المدرّب — قراءة فقط',0);return}
  var n=maxSetNo(exId)+1;
  c.from('set_logs').upsert({client_id:me,exercise_id:exId,log_date:today(),set_no:n,weight:null,reps:null,done:false},
   {onConflict:'client_id,exercise_id,log_date,set_no'}).select().single().then(function(r){
@@ -432,7 +446,7 @@ function addSet(exId,card){
  });
 }
 function delSet(exId,card){
- var c=sb();if(!c||!me)return;
+ var c=sb();if(!c||!me||cid!==me){msg('عرض المدرّب — قراءة فقط',0);return}
  var lg=logsOf(exId,today());if(!lg.length){msg('لا توجد مجموعات لحذفها.',0);return}
  var last=null,i;for(i=0;i<lg.length;i++)if(!last||+lg[i].set_no>+last.set_no)last=lg[i];
  if(!window.confirm('حذف المجموعة رقم '+A(last.set_no)+'؟'))return;
@@ -531,8 +545,28 @@ function slugOf(ex){
  for(var i=0;i<SLUGS.length;i++){var ks=SLUGS[i][0];for(var j=0;j<ks.length;j++){if(hay.indexOf(String(ks[j]).toLowerCase())>=0)return SLUGS[i][1]}}
  return '';
 }
-function exImg2(ex){
- var sl=slugOf(ex);if(sl&&window.EXPHOTOS&&window.EXPHOTOS[sl])return window.EXPHOTOS[sl];try{var p=ex&&ex.image_start;if(!p)return '';var v=(window.EXIMG&&window.EXIMG[p])||(window.EXPRI&&window.EXPRI[p]);if(!v)return '';return Array.isArray(v)?v.join(''):v}catch(e){return ''}}
+function exExact(ex,field){
+ try{var p=ex&&ex[field];if(!p)return '';var v=(window.EXIMG&&window.EXIMG[p])||(window.EXPRI&&window.EXPRI[p]);
+ if(!v)return '';return Array.isArray(v)?v.join(''):v}catch(e){return ''}}
+function exImgPair(ex){
+ /* exact start/end first; generic keyword photo only when no exact image.
+    Single-image exercises (e.g. treadmill) get e='' -> no fake end toggle. */
+ var s=exExact(ex,'image_start'),e=exExact(ex,'image_end');
+ if(s)return {s:s,e:(e&&e!==s)?e:'',exact:1};
+ var sl=slugOf(ex);
+ if(sl&&window.EXPHOTOS&&window.EXPHOTOS[sl])return {s:window.EXPHOTOS[sl],e:'',exact:0};
+ return {s:'',e:'',exact:0}}
+function exImg2(ex){return exImgPair(ex).s}
+
+ /* start/end image toggle (exact pairs only) */
+ D.addEventListener('click',function(e){
+  var b=e.target&&e.target.closest?e.target.closest('[data-imgtoggle]'):null;if(!b)return;
+  var box=b.closest('.ecimg'),im=box&&box.querySelector('img');if(!im)return;
+  var next=b.getAttribute('data-v')==='start'?'end':'start';
+  b.setAttribute('data-v',next);
+  im.src=b.getAttribute(next==='start'?'data-start':'data-end');
+  b.textContent=next==='start'?'بداية':'نهاية';
+ });
 /* ---------- boot ---------- */
 function load(){
  var c=sb();if(!c)return Promise.resolve();

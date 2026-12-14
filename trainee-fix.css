@@ -1,0 +1,90 @@
+/* trainee-fix.css v1 — final overrides, loaded LAST on trainee pages.
+   Collapses ds4(light)/goldui(black-gold)/dk/thm-lt(light toggle)/
+   mobile-pass(dark+button width:100%) conflicts into the approved
+   dark colourful trainee theme. Fonts: existing self-hosted
+   Noto Kufi Arabic (display) + Noto Sans Arabic (UI) from fonts.css. */
+:root{
+  --tg-bg:#0A0A12;--tg-card:#14141F;--tg-card-2:#1D1D2B;
+  --tg-gold:#FFC93C;--tg-ink:#FAF7EF;--tg-muted:#B5AEA0;
+  --tg-line:rgba(255,255,255,.08);
+  --g-bg:#0A0A12;--g-surface:#14141F;--g-surface-2:#1D1D2B;--g-surface-3:#26262E;
+  --g-gold:#FFC93C;--g-gold-bright:#FFD76A;--g-gold-pale:#FFE9A8;
+  --g-text:#FAF7EF;--g-text-2:#E8E2D4;--g-muted:#B5AEA0;--g-ink:#FAF7EF;
+  --g-line:rgba(255,201,60,.22);--g-line-soft:rgba(255,255,255,.08);
+  --dk-bg:#0A0A12;--dk-card:#14141F;--dk-card2:#1D1D2B;--dk-line:rgba(255,255,255,.08);
+  --dk-ink:#FAF7EF;--dk-mut:#B5AEA0;
+}
+html,html[data-theme="light"],html body{
+  background:#0A0A12!important;color:#FAF7EF!important;
+  font-family:"Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif!important;
+}
+html body h1,html body h2,html body h3,html body .tg-name{
+  font-family:"Noto Kufi Arabic","Noto Sans Arabic",system-ui,sans-serif!important;
+  color:#FAF7EF!important;
+}
+/* ds4 light surfaces -> dark colourful */
+html body .ds4-card,html body .ds4-hero,html body .ds4-tile,html body .ds4-row,
+html body .ds4-m,html body .card,html body .box,html body .plan,html body .qa,
+html body .panel,html body .kpi>div,html body main,html body section,
+html body .wrap,html body .container,html body .page,html body header,html body footer{
+  background-color:#14141F!important;background-image:none!important;
+  color:#FAF7EF!important;border-color:rgba(255,255,255,.08)!important;
+}
+html body .ds4-hd b,html body .ds4-l1,html body .ds4-bw,html body .ds4-row .d4n,
+html body .ds4-row .d4d,html body .ds4-meal .dm-tx b{color:#FAF7EF!important}
+html body .ds4-tile .d4l,html body .ds4-tile .d4s,html body .ds4-row .d4t,
+html body .ds4-m span,html body .ds4-note,html body .ds4-empty{color:#B5AEA0!important}
+/* mobile-pass button width:100% + stacked grids neutralised */
+@media (max-width:768px){
+  html body main button:not(.cch-ib):not(.ib),html body main .btn,html body form button{
+    width:auto!important;
+  }
+  html body main [style*="grid-template-columns"],html body .wrap [style*="grid-template-columns"]{
+    display:grid!important;flex-direction:initial!important;
+  }
+  html body table{display:table!important}
+}
+/* touch targets >=48px everywhere (ds4/prog/goldui/mobile) */
+html body button,html body .btn,html body a.tg-btn,html body input:not([type=checkbox]):not([type=radio]),
+html body select,html body textarea,html body .ds4-mini,html body .ds4-row,
+html body .g-nav a,html body nav a,html body .sc,html body [role=button]{
+  min-height:48px!important;
+}
+html body button,html body .ds4-mini,html body .sc{min-width:48px!important}
+html body input[type=checkbox],html body input[type=radio]{
+  width:24px!important;height:24px!important;min-width:24px!important;min-height:24px!important;
+}
+html body label:has(>input[type=checkbox]),html body label:has(>input[type=radio]){
+  min-height:48px!important;display:inline-flex!important;align-items:center!important;gap:8px;
+}
+/* labels >=11px, wrap instead of clip (tiny/clipped meal text) */
+html body .ds4-chip,html body .ds4-cw,html body .ds4-tag,html body .ds4-st,
+html body .ds4-pill,html body .ds4-tile .d4l,html body .ds4-tile .d4s,
+html body .ds4-m span,html body .ds4-row .d4t,html body .ds4-note,
+html body .g-nav a,html body .tg-meal-row2 small,html body .dxmn small,
+html body .tg-time-chip,html body .dxmtime{
+  font-size:11px!important;line-height:1.6!important;
+  white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+  overflow-wrap:anywhere!important;height:auto!important;
+}
+html body .ds4-meal .dm-tx b,html body .tg-meal-row2 b,html body .dxmn b{
+  white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+  overflow-wrap:anywhere!important;line-height:1.6!important;
+}
+/* character art: contain, never overflow/cover-crop the head */
+html body .pc-art{overflow:hidden!important;max-width:100%!important}
+html body .pc-art img,html body .tg-ex-fig img{
+  object-fit:contain!important;object-position:center bottom!important;
+  max-width:100%!important;max-height:100%!important;
+}
+html body .pc-art[data-gender-pending="1"] img{visibility:hidden!important}
+/* light toggle locked off */
+html body #bSet,html body .thm,html body [data-theme-toggle]{display:none!important}
+/* coach read-only bar */
+.tg-readonly-bar{
+  position:fixed;inset-inline:0;bottom:0;z-index:9999;text-align:center;
+  background:#FFC93C;color:#17120D;font-weight:800;font-size:13px;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));
+  font-family:"Noto Sans Arabic",system-ui,sans-serif;
+}
+html.tg-readonly body{padding-bottom:56px!important}

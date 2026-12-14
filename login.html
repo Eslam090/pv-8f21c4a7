@@ -46,7 +46,7 @@ transition:opacity .25s,transform .25s;box-shadow:0 12px 24px -8px rgba(0,0,0,.6
 @media(max-width:430px){.card{padding-left:90px}.charwrap{width:98px;left:-10px}.bubble{bottom:calc(52px + 224px)}}
 @media(prefers-reduced-motion:reduce){.charwrap img{animation:none}}
 .back{display:inline-block;margin-bottom:10px;font-size:14px;font-weight:700;color:#B9B4A6;text-decoration:none;padding:6px 0}
-</style><link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="Dr Fit — تسجيل الدخول"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Dr Fit — تسجيل الدخول"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"></head><body>
+</style><link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="Dr Fit — تسجيل الدخول"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Dr Fit — تسجيل الدخول"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><link rel="stylesheet" href="trainee-fix.css?v=1"></head><body>
 <form class="card" id="f" novalidate>
 <a class="back" href="index.html">← الموقع الرئيسي</a>
 <div class="brand"><div><div class="wm">Dr Fit</div><div class="tag">تطبيق متدربي د. إسلام راشد</div></div></div>
@@ -64,7 +64,7 @@ transition:opacity .25s,transform .25s;box-shadow:0 12px 24px -8px rgba(0,0,0,.6
 <div class="bubble" id="charBubble" aria-live="polite"></div>
 </form>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
-<script src="config.js?v=4"></script>
+<script src="config.js?v=5"></script><script src="trainee-guard.js?v=1"></script>
 <script>
 const $=id=>document.getElementById(id);
 const sb=supabase.createClient(SB.url,SB.key,window.SB_OPTS);
@@ -138,5 +138,5 @@ $('f').addEventListener('submit',async e=>{
     $('go').disabled=false;$('go').textContent='دخول';
   }
 });
-</script><script src="female-ui.js?v=13"></script>
+</script><script src="female-ui.js?v=14"></script>
 </body></html>
