@@ -67,3 +67,20 @@ footer nav{display:flex;gap:14px;flex-wrap:wrap}footer a{text-decoration:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .brand img.logo-head{object-fit:contain}
+
+/* box audit v110: everything in its correct box */
+html,body{overflow-x:hidden}img,svg{max-width:100%}main,.section,.hero,.icon-panel,.services,.cards,.plans,.goal-grid,.calc-out,#calcForm{min-width:0}
+.hero>*,.icon-panel>*,.services>*,.cards>*,.plans>*,.goal-grid>*,.calc-out>*,#calcForm>*{min-width:0}
+h1,h2,h3,p,li,strong,span,a,button,label,summary{overflow-wrap:break-word}
+.btn,.goal,.trainee,.top nav a{line-height:1.25;text-align:center;white-space:normal}
+.top{gap:10px}.brand{min-width:0}.brand img{flex:0 0 44px;object-fit:contain}.brand span{min-width:0}.trainee{flex:0 0 auto}
+.icon-tile,.service,.card,.out-tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;height:100%}
+.icon-tile strong,.icon-tile span,.service h3,.service p,.card h3,.card p{margin:0;text-align:center}
+.ic.big,.sicon,.card-ic,.banner-ic{flex:0 0 auto}.ic svg,.sicon svg,.card-ic svg,.banner-ic svg{display:block}
+.icon-banner{min-width:0}.section-char-copy{min-width:0;flex:1}
+.plan{gap:6px}.plan h3,.plan .price,.plan ul{margin:0}.plan .btn{margin-top:auto}.badge{line-height:1.2;max-width:calc(100% - 28px);text-align:center}
+.field{min-width:0}.field input,.field select{box-sizing:border-box;text-overflow:ellipsis}
+details{overflow:hidden}summary{min-height:48px}summary .ic{flex:0 0 auto}
+footer{align-items:center}footer nav{align-items:center}
+.sticky-cta{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+@media(max-width:760px){.brand img{flex-basis:40px}.hero-actions .btn{padding-inline:10px}.icon-tile strong{font-size:16px}.icon-tile span{font-size:13px;line-height:1.3}.service h3{font-size:16px}.plan{padding:16px}.badge{position:static;align-self:flex-start}.field label{font-size:15px}}
