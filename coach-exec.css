@@ -492,3 +492,19 @@ html body.coach-v18 .pl-name{color:#0b2440!important;-webkit-text-fill-color:#0b
  html body.coach-v18 button.wk-row{padding:10px!important;gap:8px!important}
  html body.coach-v18 .wk-row>*:nth-child(2),html body.coach-v18 .wk-row>*:nth-child(3),html body.coach-v18 .wk-row>*:nth-child(4),html body.coach-v18 .wk-row>*:nth-child(5){min-height:48px!important;padding:7px 9px!important}
 }
+
+/* ===== v37 perf + readable header (owner lag report) ===== */
+html body.coach-v18 *,html body.coach-v18 *::before,html body.coach-v18 *::after{
+ animation-duration:.01ms!important;animation-iteration-count:1!important;will-change:auto!important}
+html body.coach-v18 .cch-nav,html body.coach-v18 .cch-top,html body.coach-v18 .cch-bn,
+html body.coach-v18 .u-sheet,html body.coach-v18 .modal{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body.coach-v18 .sec-panel:not(.on){display:none!important}
+html body.coach-v18 .u-card,html body.coach-v18 section{content-visibility:auto;contain-intrinsic-size:auto 220px}
+html body.coach-v18 .cch-me b,html body.coach-v18 aside .cch-me b,html body.coach-v18 header b{
+ color:#0b2440!important;-webkit-text-fill-color:#0b2440!important;font-weight:900!important;opacity:1!important}
+html body.coach-v18 .cch-me small{color:#33506f!important;-webkit-text-fill-color:#33506f!important;font-weight:800!important;opacity:1!important}
+@media(min-width:901px){
+ html body.coach-v18 .cch{max-width:1440px!important;margin-inline:auto!important}
+ html body.coach-v18 .cch-main{max-width:none!important;min-width:0!important;padding:14px 18px 26px!important}
+ html body.coach-v18 .cch-nav nav a{white-space:nowrap!important;font-size:14px!important;line-height:1.4!important}
+}
