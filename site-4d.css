@@ -317,3 +317,17 @@ h1,h2,h3{line-height:1.48;padding-bottom:.1em}
  .card-ic{width:48px;height:48px;flex-basis:48px}.card-ic svg{width:26px;height:26px}
  .banner-ic{width:54px;height:54px;flex-basis:54px}.banner-ic svg{width:29px;height:29px}
 }
+
+/* v123 icon contrast root fix: never dark-on-dark, every icon high contrast */
+.ic.big,.sicon,.card-ic,.banner-ic,.field-ic,.out-ic,.sum-ic{opacity:1!important;visibility:visible!important}
+.ic.big svg,.sicon svg,.card-ic svg,.banner-ic svg,.field-ic svg,.out-ic svg,.sum-ic svg,.goal .btn-ic svg,.btn .btn-ic svg{opacity:1!important;visibility:visible!important;fill:none!important;stroke:currentColor!important;stroke-width:2.6!important;position:relative;z-index:2}
+.ic.big::after,.sicon::after{z-index:1}
+.icon-panel>*:nth-child(3n+1) .ic.big,.services>*:nth-child(3n+1) .sicon{background:#10243e!important;color:#ffe08a!important}
+.icon-panel>*:nth-child(3n+2) .ic.big,.services>*:nth-child(3n+2) .sicon{background:#e9bc55!important;color:#10243e!important}
+.icon-panel>*:nth-child(3n) .ic.big,.services>*:nth-child(3n) .sicon{background:#ffffff!important;color:#7a4d00!important}
+.card-ic,.banner-ic,.field-ic,.out-ic,.sum-ic{background:#10243e!important;color:#ffe08a!important}
+.plan.featured .card-ic{background:#ffffff!important;color:#7a4d00!important}
+.goal .btn-ic{background:#fff3d6!important;color:#7a4d00!important}
+.goal[aria-pressed="true"] .btn-ic{background:#10243e!important;color:#ffe08a!important}
+.btn .btn-ic{background:#fff8e6!important;color:#7a4d00!important}
+.btn-gold .btn-ic{background:#10243e!important;color:#ffe08a!important}
