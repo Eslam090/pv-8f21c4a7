@@ -37,7 +37,7 @@ html.locked #lgate{display:grid}
 #lgate h1{margin:0 0 8px;font-size:21px;font-weight:900}
 #lgate p{margin:0 0 16px;font-weight:700;line-height:1.8;color:#9AA5B1;font-size:14px}
 #lgate a{display:inline-block;background:#0F1317;color:#F2F5F8;font-weight:800;padding:12px 24px;border-radius:10px;text-decoration:none}
-</style><link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="صفحتي المالية | د. إسلام راشد"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="صفحتي المالية | د. إسلام راشد"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><link rel="stylesheet" href="coach-pro.css?v=16"></head><body class="pv-show"><div id="lgate"><div><h1>الصفحة دي للكوتش بس</h1><p>سجّل دخولك بحساب الكوتش عشان تفتح الصفحة.</p><a href="login.html">تسجيل الدخول</a></div></div>
+</style><link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="صفحتي المالية | د. إسلام راشد"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="صفحتي المالية | د. إسلام راشد"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><link rel="stylesheet" href="coach-pro.css?v=17"></head><body class="pv-show"><div id="lgate"><div><h1>الصفحة دي للكوتش بس</h1><p>سجّل دخولك بحساب الكوتش عشان تفتح الصفحة.</p><a href="login.html">تسجيل الدخول</a></div></div>
 <div class="fin">
 <aside class="cch-nav">
  <a class="cch-me" href="coach-home.html" style="text-decoration:none;color:inherit" title="الرئيسية"><div class="u-av lg"><img src="icon-face-male-192.png?v=face4" alt="د. إسلام راشد" width="46" height="46" decoding="async"></div><div><b>د. إسلام راشد</b><small>لوحة الكوتش</small></div></a>
@@ -108,7 +108,7 @@ const TG=10000;
 let P=[],PAY=[];
 const nm=p=>({'Esraa Mohamed Ahmed El Naggar':'إسراء النجار','Esraa El Naggar':'إسراء النجار','Esraa Mohamed':'إسراء النجار','Esraa':'إسراء النجار','Ahmed Magdy':'أحمد مجدي','Basem Saeed':'باسم سعيد','Mohamed Abu Halawa':'محمد أبو حلاوة','Dalash':'دلاش','Nancy':'نانسي'}[((p&&p.full_name)||'').trim()]||((p&&p.full_name)||'').trim()||'بدون اسم');
 const money=n=>ar(Math.round(n).toLocaleString('en'));
-const cnt=(n,one,two,few,many)=>n===1?one:n===2?two:ar(n)+' '+(n>=3&&n<=10?few:many);
+const cnt=(n,one,two,few,many)=>ar(n)+' '+(n===1?one:n===2?two:(n>=3&&n<=10?few:many));
 const payCnt=n=>cnt(n,'دفعة واحدة','دفعتين','دفعات','دفعة');
 const trCnt=n=>cnt(n,'متدرب واحد','متدربين','متدربين','متدرب');
 const subCnt=n=>cnt(n,'اشتراك واحد','اشتراكين','اشتراكات','اشتراك');
@@ -143,18 +143,20 @@ function render(){
  const grow=prev>0?Math.round((rev-prev)/prev*100):null;
  $('monthTag').textContent=now.toLocaleDateString('ar-EG-u-nu-latn',{month:'long',year:'numeric'});
  // active subscriptions: payment covering today
- const act=P.filter(p=>PAY.some(r=>r.cid===p.id&&addMonths(r.date,r.months||0)>=iso(now)));
- const overdue=P.filter(p=>{const mine=PAY.filter(r=>r.cid===p.id);if(!mine.length)return true;const last=mine.sort((a,b)=>a.date<b.date?1:-1)[0];return addMonths(last.date,last.months||0)<iso(now)});
+ const today=iso(now);
+ const expiryOf=p=>PAY.filter(r=>r.cid===p.id&&r.months>0&&r.date<=today).map(r=>addMonths(r.date,r.months)).sort().pop()||'';
+ const act=P.filter(p=>expiryOf(p)>=today);
+ const overdue=P.filter(p=>!act.includes(p));
  const noExp=PAY.some(r=>true);
   var allRev=PAY.reduce(function(a,b){return a+b.amt},0);
  const weekStart=iso(new Date(now.getFullYear(),now.getMonth(),now.getDate()-6));
  const last7=PAY.filter(x=>x.date>=weekStart&&x.date<=iso(now)),last7Rev=last7.reduce((a,b)=>a+b.amt,0);
- const neverPaid=P.filter(p=>!PAY.some(r=>r.cid===p.id)).length,expired=Math.max(0,overdue.length-neverPaid);
+ const neverPaid=overdue.filter(p=>!PAY.some(r=>r.cid===p.id)).length,expired=overdue.filter(p=>{const e=expiryOf(p);return e&&e<today}).length;
  const arSub=$('allRevSub');if(arSub)arSub.textContent=PAY.length?('إجمالي الإيرادات المسجلة '+money(allRev)+' ج من '+payCnt(PAY.length)+'، من غير تكرار.'):'لسه مفيش مدفوعات مسجلة.';
  $('kpi').innerHTML=
   kpi('إيراد الشهر',rev?('<bdi dir="ltr">'+money(rev)+'</bdi> <u>ج</u>'):'لسه مسجلش',thisM.length?('من '+payCnt(thisM.length)+' الشهر ده'):'لسه مفيش مدفوعات الشهر ده',grow==null?'':(grow>=0?'▲ +':'▼ ')+ar(Math.abs(grow))+'% عن الشهر اللي فات',grow==null?'nu':'')
  +kpi('آخر 7 أيام',last7Rev?('<bdi dir="ltr">'+money(last7Rev)+'</bdi> <u>ج</u>'):'لسه مسجلش',last7.length?('من '+payCnt(last7.length)+' آخر 7 أيام'):'مفيش دفعات آخر 7 أيام')
- +kpi('اشتراكات شغالة',act.length?trCnt(act.length):'لسه مسجلش',P.length?`من أصل ${trCnt(P.length)}`:'لسه مفيش متدربين',act.length?'سارية دلوقتي':'')
+ +kpi('اشتراكات شغالة',trCnt(act.length),P.length?`من أصل ${trCnt(P.length)}`:'لسه مفيش متدربين',act.length?'سارية دلوقتي':'')
  +kpi('محتاجين متابعة',overdue.length?trCnt(overdue.length):'كله متجدد',overdue.length?((expired?subCnt(expired)+(expired===1?' خلص':expired===2?' خلصوا':' خلصت'):'')+(expired&&neverPaid?' · ':'')+(neverPaid?trCnt(neverPaid)+(neverPaid===1?' لسه ما دفعش':' لسه ما دفعوش'):'')):'كل الاشتراكات سارية',overdue.length?'راجع التجديد':'','rd');
  // flow chart: cumulative by day
  const days=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
