@@ -1,4 +1,4 @@
-/* v128 internal pages shape-only: same light cream/navy/gold + Readex Pro as public pages.
+/* v129 internal pages shape-only: same light cream/navy/gold + Readex Pro as public pages.
    No layout/logic/data changes: colors, font, cards, buttons, icons only. */
 @import url('https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap');
 :root{
@@ -113,3 +113,7 @@ body.tg-dark .tg-sheet-panel{background:#fffdf8!important;color:#14263f!importan
 body.tg-dark .tg-sheet-panel *{color:#14263f!important}
 body.tg-dark .tg-sheet-panel .tg-btn-primary,body.tg-dark .tg-sheet-panel .tg-btn{color:#14263f!important}
 /* publish retrigger: deploy v128 contrast fixes (comment only) */
+
+/* v129 visible contrast only: start/end label + drawings credit */
+body.tg-dark .tg-ex-fig b,body.tg-dark .tg-ex-head.has-png .tg-ex-fig b{background:#ffe08a!important;color:#14263f!important}
+body.tg-dark .tg-credit{color:#42536a!important;opacity:1!important}
