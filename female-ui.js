@@ -249,7 +249,13 @@
     if(b)b.textContent=next==='start'?'بداية':'نهاية';
   },true);
   var tries=0;
-  var _iv=setInterval(function(){ apply(); if((window.TRAINEE_GENDER&&++tries>8)||tries>100) clearInterval(_iv); },300);
+  var _iv=setInterval(function(){ apply(); if((window.TRAINEE_GENDER&&++tries>6)||tries>50) clearInterval(_iv); },600);
+  /* PWA name/icon per gender: girls get the female Dr Fit manifest, never the male one */
+  function swapManifest(){try{var l=document.querySelector('link[rel="manifest"]');if(!l)return;
+    var want=window.TRAINEE_GENDER==='female'?'manifest-trainee-female.json?v=drfit3':'manifest-trainee.json?v=drfit3';
+    if(l.getAttribute('href')!==want)l.setAttribute('href',want);}catch(e){}}
+  swapManifest();var _mv=setInterval(function(){swapManifest();if(window.TRAINEE_GENDER)clearInterval(_mv);},600);
+  setTimeout(function(){clearInterval(_mv)},30000);
   if(!window.TRAINEE_GENDER&&window.SB){
     try{
       var _s=null;

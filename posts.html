@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl" data-title-ar="بوستات الشهر | د. إسلام راشد" data-title-en="Monthly posts | Dr. Eslam Rashed"><head>
 <meta charset="utf-8"><script>try{var l=localStorage.getItem("lang");if(l){document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr"}}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>بوستات الشهر | د. إسلام راشد</title>
+<title>بوستات الشهر — Dr Fit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..1000&family=Rubik:wght@400..900&display=swap"><link rel="stylesheet" href="home-font.css?v=1"><link rel="stylesheet" href="dk.css?v=2"><link rel="stylesheet" href="vnav.css?v=1"><meta name="theme-color" content="#1A1C1E">
 <style>
@@ -80,7 +80,7 @@ footer.ft{margin-top:36px;border-top:4px solid #2E363F;padding-top:14px;font-siz
 <link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="بوستات الشهر | د. إسلام راشد"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="بوستات الشهر | د. إسلام راشد"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"></head>
 <body>
 <header class="vnav"><div class="vnav-in">
-<a class="vlogo" href="index.html" aria-label="د. إسلام راشد"><img src="logo.svg?v=1" width="200" height="52" alt="د. إسلام راشد"></a>
+<a class="vlogo" href="index.html" aria-label="د. إسلام راشد"><img loading="lazy" decoding="async" src="logo.svg?v=1" width="200" height="52" alt="د. إسلام راشد"></a>
 <nav class="vmenu" aria-label="القائمة">
 <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
 <a href="index.html#calc" data-ar="حاسبة السعرات" data-en="Calorie calculator">حاسبة السعرات</a>
@@ -142,7 +142,7 @@ function esc(s){return String(s||'').replace(/[&<>]/g,function(c){return {'&':'&
 var IM={};
 function imgs(p,uid){var a=p.images||[];if(!a.length)return '<div class="imn">'+L('لسه مفيش تصميم','No design yet')+'</div>';IM[uid]=a;
  return '<div class="imn">'+N(a.length)+L(a.length>1?' صور · اضغط للتكبير':' صورة · اضغط للتكبير',a.length>1?' images · tap to zoom':' image · tap to zoom')+'</div><div class="im">'+a.map(function(s,i){return '<button data-im="'+esc(uid)+'" data-i="'+i+'"><img loading="lazy" decoding="async" width="240" height="300" src="'+esc(s.replace(/^img\/posts\//,'img/posts/t-'))+'" alt=""></button>'}).join('')+'</div>'}
-var lb=document.createElement('div');lb.className='lb';lb.innerHTML='<img id="lbi" alt=""><div class="row"><button id="lbp">'+L('السابق','Previous')+'</button><span id="lbc"></span><button id="lbn">'+L('التالي','Next')+'</button><a id="lbd" download>'+L('تحميل','Download')+'</a><button id="lbx">'+L('إغلاق','Close')+'</button></div>';document.body.appendChild(lb);
+var lb=document.createElement('div');lb.className='lb';lb.innerHTML='<img loading="lazy" decoding="async" id="lbi" alt=""><div class="row"><button id="lbp">'+L('السابق','Previous')+'</button><span id="lbc"></span><button id="lbn">'+L('التالي','Next')+'</button><a id="lbd" download>'+L('تحميل','Download')+'</a><button id="lbx">'+L('إغلاق','Close')+'</button></div>';document.body.appendChild(lb);
 var cu=null,ci=0;function show(){var a=IM[cu];document.getElementById('lbi').src=a[ci];document.getElementById('lbc').textContent=N(ci+1)+' / '+N(a.length);document.getElementById('lbd').href=a[ci];lb.classList.add('on')}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-im]');if(b){cu=b.dataset.im;ci=+b.dataset.i;show();return}
  if(e.target.id==='lbx'||e.target===lb)lb.classList.remove('on');if(e.target.id==='lbn'){ci=(ci+1)%IM[cu].length;show()}if(e.target.id==='lbp'){ci=(ci-1+IM[cu].length)%IM[cu].length;show()}});

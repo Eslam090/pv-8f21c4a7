@@ -1,5 +1,5 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>طلبات التسجيل | د. إسلام راشد</title><meta name="robots" content="noindex">
+<title>طلبات التسجيل — Dr Fit</title><link rel="manifest" href="manifest.json?v=drfit3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"><meta name="application-name" content="Dr Fit"><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://lgutkwkezliikzqmibih.supabase.co" crossorigin>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cairo-ar.woff2">
 <link rel="stylesheet" href="app.css?v=27"><link rel="stylesheet" href="dk.css?v=1">
@@ -115,7 +115,7 @@ body{background:var(--dk-bg);min-height:100vh}
           '<div><span>طريقة الدفع</span><b>'+esc(o.pay)+'</b></div>'+
           '<div class="wide"><span>إصابات / أمراض</span><b style="font-weight:700">'+esc(o.injuries)+'</b></div>'+
         '</div>'+
-        (p?'<div class="proof"><p>إثبات التحويل</p><img src="'+p+'" alt="إثبات التحويل"></div>':'<div class="proof"><p style="color:#FF9B9B">لسه مفيش صورة إثبات تحويل</p></div>')+
+        (p?'<div class="proof"><p>إثبات التحويل</p><img loading="lazy" decoding="async" src="'+p+'" alt="إثبات التحويل"></div>':'<div class="proof"><p style="color:#FF9B9B">لسه مفيش صورة إثبات تحويل</p></div>')+
         '<div class="acts">'+
           '<a class="primary" href="'+wa(o.phone,txt)+'" target="_blank" rel="noopener">واتساب</a>'+
           '<button class="primary" data-ok="'+esc(o.id)+'" data-uid="'+esc(o._msg)+'" data-email="'+esc(o.email)+'">تأكيد الدفع</button>'+

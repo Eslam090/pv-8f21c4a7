@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>معاينة أفكار — برنامج التمرين</title>
+<title>معاينة أفكار — برنامج التمرين — Dr Fit</title>
 <link rel="stylesheet" href="ds4.css?v=5">
 <style>
 *{box-sizing:border-box}
@@ -102,28 +102,28 @@ body{margin:0;background:#F5F6FA;font-family:Alexandria,system-ui,sans-serif;col
   var h='';
   // V1
   h+='<div class="sec"><div class="hd"><b>١ · شريط أسبوع أفقي</b><span>الأسبوع كله في صف واحد</span></div><div class="wrap"><div class="v1">'
-   +days.map(function(d){return '<a class="d '+(d.state==='ok'?'ok':'')+'" href="#"><span class="n">يوم '+num(d.i+1)+'</span><span class="ring" style="--p:'+d.pct+'%"><i>'+num(d.i+1)+'</i></span><img class="im" src="'+d.img+'" alt=""><span class="lb">'+esc(d.label.replace(/^[A-Z]:\s*/,''))+'</span><span class="c">'+num(d.n)+' من '+num(d.tot)+'</span></a>'}).join('')
+   +days.map(function(d){return '<a class="d '+(d.state==='ok'?'ok':'')+'" href="#"><span class="n">يوم '+num(d.i+1)+'</span><span class="ring" style="--p:'+d.pct+'%"><i>'+num(d.i+1)+'</i></span><img loading="lazy" decoding="async" class="im" src="'+d.img+'" alt=""><span class="lb">'+esc(d.label.replace(/^[A-Z]:\s*/,''))+'</span><span class="c">'+num(d.n)+' من '+num(d.tot)+'</span></a>'}).join('')
    +'</div></div></div>';
   // V2
   var cur=days.find(function(d){return d.state!=='ok'})||days[0];
   h+='<div class="sec"><div class="hd"><b>٢ · خط زمني</b><span>مسار الأسبوع كخط واحد</span></div><div class="wrap"><div class="v2">'
-   +days.map(function(d){return '<a class="r '+(d.state==='ok'?'ok':'')+(cur&&d.sec===cur.sec?' cur':'')+'" href="#"><span class="dot"></span><span class="dnum">'+num(d.i+1)+'</span><span class="tx"><b>'+esc(d.label)+'</b><i>'+num(d.n)+' من '+num(d.tot)+' تمرين</i></span><img class="th" src="'+d.img+'" alt=""></a>'}).join('')
+   +days.map(function(d){return '<a class="r '+(d.state==='ok'?'ok':'')+(cur&&d.sec===cur.sec?' cur':'')+'" href="#"><span class="dot"></span><span class="dnum">'+num(d.i+1)+'</span><span class="tx"><b>'+esc(d.label)+'</b><i>'+num(d.n)+' من '+num(d.tot)+' تمرين</i></span><img loading="lazy" decoding="async" class="th" src="'+d.img+'" alt=""></a>'}).join('')
    +'</div></div></div>';
   // V3
   var hero=cur||days[0];
   h+='<div class="sec"><div class="hd"><b>٣ · يوم البطل</b><span>يومك الحالي كبير والباقي مختصر</span></div><div class="wrap"><div class="v3">'
    +'<div class="hero"><div><span class="k">'+(hero.state==='ok'?'مكتمل':'دورك النهاردة')+'</span><b>يوم '+num(hero.i+1)+' — '+esc(hero.label.replace(/^[A-Z]:\s*/,''))+'</b><span>'+num(hero.n)+' من '+num(hero.tot)+' تمرين · '+(TAG[hero.i]||'')+'</span></div>'
-   +(window.HERO_CHAR?'<img src="'+window.HERO_CHAR+'" alt="">':'')+'</div>'
-   +'<div class="mini">'+days.filter(function(d){return d!==hero}).map(function(d){return '<a class="m" href="#"><img src="'+d.img+'" alt=""><span><b>يوم '+num(d.i+1)+'</b><i>'+(d.state==='ok'?'مكتمل':num(d.n)+' من '+num(d.tot))+'</i></span></a>'}).join('')+'</div>'
+   +(window.HERO_CHAR?'<img loading="lazy" decoding="async" src="'+window.HERO_CHAR+'" alt="">':'')+'</div>'
+   +'<div class="mini">'+days.filter(function(d){return d!==hero}).map(function(d){return '<a class="m" href="#"><img loading="lazy" decoding="async" src="'+d.img+'" alt=""><span><b>يوم '+num(d.i+1)+'</b><i>'+(d.state==='ok'?'مكتمل':num(d.n)+' من '+num(d.tot))+'</i></span></a>'}).join('')+'</div>'
    +'</div></div></div>';
   // V4
   h+='<div class="sec"><div class="hd"><b>٤ · شبكة تقويم</b><span>الثمانية أيام في شبكة</span></div><div class="wrap"><div class="v4">'
-   +days.map(function(d){return '<a class="t '+(d.state==='ok'?'ok':'')+'" href="#"><img src="'+d.img+'" alt=""><span class="sh"></span><span class="ct"><span class="n">'+num(d.i+1)+'</span><span class="lb">'+esc(d.label.replace(/^[A-Z]:\s*/,''))+'<br>'+num(d.n)+' من '+num(d.tot)+'</span><span class="bar"><i style="width:'+d.pct+'%"></i></span></span><span class="bg">'+CHK+'</span></a>'}).join('')
+   +days.map(function(d){return '<a class="t '+(d.state==='ok'?'ok':'')+'" href="#"><img loading="lazy" decoding="async" src="'+d.img+'" alt=""><span class="sh"></span><span class="ct"><span class="n">'+num(d.i+1)+'</span><span class="lb">'+esc(d.label.replace(/^[A-Z]:\s*/,''))+'<br>'+num(d.n)+' من '+num(d.tot)+'</span><span class="bar"><i style="width:'+d.pct+'%"></i></span></span><span class="bg">'+CHK+'</span></a>'}).join('')
    +'</div></div></div>';
   // V5
   h+='<div class="sec"><div class="hd"><b>٥ · حلقة تقدم لكل يوم</b><span>الإنجاز هو العنصر الأساسي</span></div><div class="wrap"><div class="v5">'
    +days.map(function(d){var c=d.state==='ok'?'#16A779':(d.state==='prog'?'#FF6B35':'#C9D0DA');
-    return '<a class="r" href="#"><span class="rr" style="--p:'+d.pct+'%;--c:'+c+'"><i>'+num(d.i+1)+'</i></span><span class="tx"><b>'+esc(d.label)+'</b><i>'+(TAG[d.i]||'')+'</i><u>'+num(d.n)+' من '+num(d.tot)+' تمرين · '+d.pct+'%</u></span><img class="th" src="'+d.img+'" alt=""></a>'}).join('')
+    return '<a class="r" href="#"><span class="rr" style="--p:'+d.pct+'%;--c:'+c+'"><i>'+num(d.i+1)+'</i></span><span class="tx"><b>'+esc(d.label)+'</b><i>'+(TAG[d.i]||'')+'</i><u>'+num(d.n)+' من '+num(d.tot)+' تمرين · '+d.pct+'%</u></span><img loading="lazy" decoding="async" class="th" src="'+d.img+'" alt=""></a>'}).join('')
    +'</div></div></div>';
   document.getElementById('out').innerHTML=h;
   window.__ready=1;
