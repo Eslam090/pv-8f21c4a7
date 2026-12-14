@@ -347,3 +347,9 @@ h1,h2,h3{line-height:1.48;padding-bottom:.1em}
 #calcForm #calcErr:empty{display:none}
 #calcForm .btn[type="submit"]{margin-top:4px}
 @media(max-width:760px){#calcForm{row-gap:16px;column-gap:8px}}
+
+/* v131 featured gold card + gold buttons contrast: navy text on gold brand gradient (>=4.5) */
+.plan.featured{color:#12263f}
+.plan.featured ul{color:#12263f}
+.plan.featured .price,.plan.featured .price span,.plan.featured h3{color:#12263f}
+.btn-gold{color:#12263f}
