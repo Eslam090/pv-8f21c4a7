@@ -129,3 +129,38 @@ h3{line-height:1.48;padding-bottom:.12em;font-weight:700}
 .btn,.goal,.trainee,.top nav a{line-height:1.45;padding-bottom:12px}
 .eyebrow,.lead,.sub,.icon-tile strong,.service h3{line-height:1.55;padding-bottom:.08em}
 @media(max-width:760px){h1{line-height:1.4}h2{line-height:1.45}}
+
+/* v114 root overflow fix: no text outside page/boxes, descenders preserved */
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%;overflow-x:clip}
+body{position:relative;overflow-wrap:break-word}
+main,header,footer,section,article,div,form,details,nav,ul,li,p,h1,h2,h3,a,button,label,summary,span,strong{max-width:100%}
+main,footer{width:100%}
+.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+.services,.icon-panel,.plans{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.cards-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.goal-grid,.calc-out{grid-template-columns:repeat(4,minmax(0,1fr))}
+#calcForm{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero>*,.services>*,.icon-panel>*,.plans>*,.cards>*,.goal-grid>*,.calc-out>*,#calcForm>*,.top>*,footer>*,.icon-banner>*,.hero-actions>*{min-width:0}
+h1,h2,h3,p,li,a,button,label,summary,span,strong,.lead,.sub,.eyebrow,.price,.badge,.goal,.btn,.trainee{overflow-wrap:anywhere;word-break:normal;white-space:normal}
+h1{line-height:1.42;padding-bottom:.16em}h2{line-height:1.46;padding-bottom:.16em}h3{line-height:1.52;padding-bottom:.14em}
+.top{flex-wrap:wrap}.top nav{flex-wrap:wrap;justify-content:center}.brand{flex:1 1 auto}.brand>span{min-width:0}.trainee{flex:0 1 auto}
+.btn,.goal{max-width:100%;height:auto}.hero-actions{max-width:100%}.hero-actions .btn{flex:1 1 0;min-width:0}
+.field input,.field select{width:100%;min-width:0;max-width:100%}
+img,svg,video,iframe{max-width:100%;height:auto}.ic svg,.sicon svg,.card-ic svg,.banner-ic svg,.goal .btn-ic svg{height:auto}
+.sticky-cta{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}.sticky-cta .btn{min-width:0}
+.skip{inset-inline-start:-9999px;right:auto}.skip:focus{inset-inline-start:12px;right:auto}
+footer nav{max-width:100%}details,summary{overflow-wrap:anywhere}
+@media(max-width:760px){
+ .top{gap:8px}.brand{font-size:16px}.trainee{font-size:13px;padding-inline:10px}
+ .hero{grid-template-columns:minmax(0,1fr)}
+ .services,.icon-panel{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .cards,.plans,.cards-2{grid-template-columns:minmax(0,1fr)}
+ .goal-grid,.calc-out,#calcForm{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .icon-tile,.service{padding-inline:5px}.service p,.icon-tile span{font-size:12.5px}
+ .field label{gap:5px}.field input,.field select{padding-inline:8px}
+ .icon-banner{gap:10px;padding-inline:12px}.banner-ic{flex-basis:46px;width:46px;height:46px}
+ footer{justify-content:center;text-align:center}footer nav{justify-content:center}
+}
+@media(max-width:380px){.services,.icon-panel{gap:6px}.service h3,.icon-tile strong{font-size:14px}.hero-actions .btn{font-size:14px;padding-inline:6px}}
