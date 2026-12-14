@@ -160,3 +160,16 @@ footer nav a{padding:10px 12px;border:1px solid #453610;border-radius:999px;font
  .page-hero .char-boy,.page-hero .char-girl{height:auto;bottom:auto;transform:none}
  .chip-a{top:2px;inset-inline-start:2px}
 }
+
+/* in-section characters: partial body leaning on card edge, head full, never over text/buttons */
+.section-char{display:flex;align-items:flex-end;gap:18px;margin-top:16px;background:linear-gradient(150deg,#211a0c,#14100a);border:1.5px solid #6b5518;border-radius:20px;padding:16px 20px 0;overflow:hidden;box-shadow:0 16px 36px rgba(0,0,0,.4)}
+.section-char-copy{flex:1;min-width:0;padding-bottom:16px}
+.section-char-copy strong{display:block;color:#ffd34d;font-size:1.15rem;line-height:1.4}
+.section-char-copy span{display:block;color:#e8dcc0;margin-top:4px}
+.section-char-img{flex:0 0 auto;width:170px;max-width:170px;height:190px;object-fit:contain;object-position:top center;pointer-events:none;filter:drop-shadow(0 14px 18px rgba(0,0,0,.5))}
+.section-char.lean-end{flex-direction:row-reverse}
+@media(max-width:820px){
+ .section-char,.section-char.lean-end{flex-direction:column;align-items:center;text-align:center;gap:6px;padding:16px 16px 0}
+ .section-char-copy{padding-bottom:0}
+ .section-char-img{position:static;display:block;width:auto;max-width:170px;height:190px;margin:0 auto}
+}
