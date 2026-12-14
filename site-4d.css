@@ -1,8 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800;900&display=swap');
-/* Alexandria font: https://github.com/Gue3bara/Alexandria — SIL OFL 1.1 */
+@import url('https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap');
+/* Readex Pro font via google/fonts GitHub — SIL OFL 1.1; chosen for Arabic descender clearance */
 :root{--bg:#f7f1e5;--card:#fffdf8;--ink:#14263f;--muted:#5b6b7f;--gold:#c9972f;--gold2:#e3b34d;--green:#078a4b;--line:#e7dcc4;--navy:#14263f}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Alexandria,system-ui,sans-serif;line-height:1.55;padding-bottom:76px}
-h1,h2,h3,.btn,.price,.brand{font-family:Alexandria,system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Readex Pro",system-ui,sans-serif;line-height:1.55;padding-bottom:76px}
+h1,h2,h3,.btn,.price,.brand{font-family:"Readex Pro",system-ui,sans-serif}
 a{color:inherit}.skip{position:absolute;right:-999px}.skip:focus{right:12px;top:12px;background:#fff;padding:10px;z-index:9}
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;justify-content:space-between;padding:10px 18px;background:rgba(247,241,229,.96);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:20px}.brand img{width:44px;height:44px;border-radius:50%;background:var(--gold);padding:3px}.brand small{display:block;font-size:11px;color:var(--muted);letter-spacing:.4px}
@@ -119,3 +119,13 @@ details p{margin:8px 0 2px;line-height:1.75}
  .plan,.card,.service,.calc-card{border-radius:18px}
  footer{gap:4px 14px;padding:12px 14px}
 }
+
+/* v113: Readex Pro + descender-safe headings (no tail clipping) */
+body{font-family:"Readex Pro",system-ui,sans-serif;line-height:1.7}
+h1,h2,h3,.btn,.price,.brand,summary,label{font-family:"Readex Pro",system-ui,sans-serif;overflow:visible}
+h1{line-height:1.38;padding-bottom:.14em;margin-bottom:6px;font-weight:700}
+h2{line-height:1.42;padding-bottom:.14em;font-weight:700}
+h3{line-height:1.48;padding-bottom:.12em;font-weight:700}
+.btn,.goal,.trainee,.top nav a{line-height:1.45;padding-bottom:12px}
+.eyebrow,.lead,.sub,.icon-tile strong,.service h3{line-height:1.55;padding-bottom:.08em}
+@media(max-width:760px){h1{line-height:1.4}h2{line-height:1.45}}
