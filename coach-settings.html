@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl" class="locked"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>الإعدادات | د. إسلام راشد</title><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cairo-ar.woff2">
-<script>document.documentElement.setAttribute("data-theme","light")</script>
+
 <meta name="theme-color" content="#eaf1f4">
 <link rel="stylesheet" href="ui2.css?v=17">
 <style>
@@ -16,14 +16,14 @@
 .c>h2{margin:0 0 4px;font-size:16px;font-weight:900;color:var(--ink);font-family:KufiX,Cairo,sans-serif}
 label{display:block;font-size:12px;font-weight:800;color:var(--mut);margin:12px 0 4px}
 input,textarea{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-family:inherit;font-size:14px;font-weight:700;background:var(--card);color:var(--ink)}
-input:focus,textarea:focus{outline:none;border-color:var(--rd);box-shadow:0 0 0 3px rgba(255,90,31,.15)}
+input:focus,textarea:focus{outline:none;border-color:#0e7c86;box-shadow:0 0 0 3px rgba(14,124,134,.15)}
 textarea{min-height:88px;resize:vertical;line-height:1.8}
 button{font-family:inherit;font-size:13.5px;font-weight:800;border-radius:10px;padding:9px 14px;min-height:42px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-button:hover{border-color:#2E363F}
+button:hover{border-color:#0e7c86}
 #sv1,#sv3{background:var(--ink);border-color:var(--ink);color:#F2F5F8;min-width:180px}
-[data-theme="dark"] #sv1,[data-theme="dark"] #sv3{background:#262C33;border-color:#2E363F;color:#E9EDF1}
+
 .m{font-weight:800;font-size:13px;min-height:20px;margin-top:10px;color:var(--mut)}
-.m.er{color:#FF7A47}.m.ok{color:#FF7A47}
+.m.er{color:#c0392b}.m.ok{color:#0b6e6e}
 .pk{background:rgba(100,116,139,.04);border:1px dashed var(--line);box-shadow:none;border-radius:12px;padding:13px;margin:12px 0}
 .pk .row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,.7fr) minmax(0,.8fr);gap:10px;align-items:end}
 .pk .fin{font-size:15px;font-weight:800;min-height:42px;display:flex;align-items:center;font-family:KufiX,Cairo,sans-serif}
@@ -31,15 +31,15 @@ button:hover{border-color:#2E363F}
 .sw{position:relative;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:12.5px;font-weight:800;color:var(--ink)}
 .sw input{position:absolute;opacity:0;width:0;height:0}
 .sw i{width:44px;height:24px;border-radius:999px;background:var(--line);position:relative;transition:.15s;flex:0 0 auto}
-.sw i::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#212426;transition:.15s}
-.sw input:checked+i{background:var(--rd)}
+.sw i::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.15s}
+.sw input:checked+i{background:#0e7c86}
 .sw input:checked+i::after{inset-inline-start:23px}
 .up{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
 .fi{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 .fbtn{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:10px;font-weight:800;font-size:13.5px;cursor:pointer;background:var(--card);color:var(--ink)}
-.fbtn:hover{border-color:var(--rd);color:var(--rd)}
+.fbtn:hover{border-color:#0e7c86;color:#0b6e6e}
 .prev{margin-top:8px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mut);font-weight:700}
-.prev img,.prev svg{max-height:64px;max-width:180px;border:1px solid var(--line);border-radius:8px;padding:4px;background:#212426}
+.prev img,.prev svg{max-height:64px;max-width:180px;border:1px solid var(--line);border-radius:8px;padding:4px;background:#f4f8fb}
 .hide{display:none}
 .cch-bn{display:none}
 @media(max-width:900px){
@@ -53,54 +53,56 @@ button:hover{border-color:#2E363F}
 @media(max-width:640px){.pk .row{grid-template-columns:1fr 1fr}.pk .row>div:first-child{grid-column:1/-1}#sv1,#sv3{width:100%}}
 </style><style>html.locked body>*:not(#lgate){display:none!important}
 html.locked #lgate{display:grid}
-#lgate{display:none;min-height:100vh;place-items:center;padding:24px;background:#1C2229;color:#E9EDF1;font-family:Cairo,system-ui,Tahoma,sans-serif}
-#lgate>div{background:#212426;border:1px solid #2E363F;border-radius:16px;box-shadow:0 18px 40px -24px rgba(15,23,42,.45);padding:26px;max-width:400px;text-align:center}
+#lgate{display:none;min-height:100vh;place-items:center;padding:24px;background:#eaf1f4;color:#17324a;font-family:Cairo,system-ui,Tahoma,sans-serif}
+#lgate>div{background:#fff;border:1px solid #d7e3e8;border-radius:16px;box-shadow:0 18px 40px -24px rgba(15,23,42,.45);padding:26px;max-width:400px;text-align:center}
 #lgate h1{margin:0 0 8px;font-size:21px;font-weight:900}
-#lgate p{margin:0 0 16px;font-weight:700;line-height:1.8;color:#9AA5B1;font-size:14px}
-#lgate a{display:inline-block;background:#0F1317;color:#F2F5F8;font-weight:800;padding:12px 24px;border-radius:10px;text-decoration:none}
-</style><link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="الإعدادات | د. إسلام راشد"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="الإعدادات | د. إسلام راشد"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><link rel="stylesheet" href="coach-pro.css?v=18"></head><body class="coach-v18"><div id="lgate"><div><h1>الصفحة دي للكوتش بس</h1><p>سجّل دخولك بحساب الكوتش عشان تفتح الصفحة.</p><a href="login.html">تسجيل الدخول</a></div></div>
+#lgate p{margin:0 0 16px;font-weight:700;line-height:1.8;color:#5b7183;font-size:14px}
+#lgate a{display:inline-flex;align-items:center;min-height:48px;background:#0e7c86;color:#fff;font-weight:800;padding:12px 24px;border-radius:10px;text-decoration:none}
+</style><link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="الإعدادات | د. إسلام راشد"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="الإعدادات | د. إسلام راشد"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><link rel="stylesheet" href="coach-pro.css?v=19"></head><body class="coach-v18"><div id="lgate"><div><h1>الصفحة دي للكوتش بس</h1><p>سجّل دخولك بحساب الكوتش عشان تفتح الصفحة.</p><a href="login.html">تسجيل الدخول</a></div></div>
 
 <div class="cch">
 <aside class="cch-nav">
- <a class="cch-me" href="coach-home.html" style="text-decoration:none;color:inherit" title="لوحة الكوتش"><div class="u-av lg"><img src="icon-face-male-192.png?v=face4" alt="د. إسلام راشد" width="46" height="46" decoding="async"></div><div><b>د. إسلام راشد</b><small>لوحة الكوتش</small></div></a>
- <nav>
+ <a class="cch-me" href="coach-home.html" style="text-decoration:none;color:inherit" title="الرئيسية"><div class="u-av lg"><img src="icon-face-male-192.png?v=face4" alt="د. إسلام راشد" width="46" height="46" decoding="async"></div><div><b>د. إسلام راشد</b><small>لوحة الكوتش</small></div></a>
+ <nav aria-label="صفحات الكوتش">
   <a href="coach-home.html">الرئيسية</a>
-  <a href="coach-clients.html">المشتركين والعملاء</a>
-  <a href="coach-programs.html">البرامج والتمارين</a>
-  <a href="coach-diet.html">التغذية والماكروز</a>
+  <a href="coach-clients.html">المتدربين</a>
+  <a href="coach-programs.html">البرامج</a>
+  <a href="coach-diet.html">التغذية</a>
   <a href="coach-live.html">المتابعة الحية</a>
- <a href="coach-analytics.html">التحليلات</a>
-  <a href="coach-money.html">المبيعات والمالية</a>
+  <a href="coach-analytics.html">التحليلات</a>
+  <a href="coach-money.html">المالية</a>
   <a href="coach-team.html">الفريق</a>
-  <a class="on" href="coach-settings.html" aria-current="page">الإعدادات</a>
+  <a class="on" aria-current="page" href="coach-settings.html">الإعدادات</a>
  </nav>
- 
- <button class="cch-out" id="bOut" type="button">تسجيل خروج</button>
+ <a class="cch-inst" href="instinct.html" title="لوحة تحكم الأتمتة"><span class="cch-pulse" id="pulse"></span><div><b>إنستنكت</b><small id="instTxt">بيقرأ حالة إنستنكت…</small></div></a>
+ <a class="cch-wa" href="https://wa.me/16508702892" target="_blank" rel="noopener" aria-label="إنستنكت على واتساب" title="إنستنكت على واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg><span>إنستنكت</span></a>
+ <div class="cch-perf"><h3><span class="cch-ic" data-ic="live" aria-hidden="true"></span>نشاط آخر 7 أيام</h3><div class="cch-big"><b id="pfPct">—</b><span id="pfLbl">سجّلوا آخر 7 أيام</span></div><p id="pfSub">بيحسب من تسجيلات المتدربين…</p></div>
+ <button class="cch-add" type="button" id="bAdd">+ إضافة متدرب</button>
 </aside>
 <main class="cch-main">
  <div id="need" class="u-card hide" style="margin-bottom:14px">لازم تسجّل دخول الكوتش الأول. <a href="login.html"><b>دخول</b></a></div>
  <div id="app" class="dt hide">
   <div class="dt-head">
-   <h1 class="u-h">الإعدادات</h1>
+   <h1 class="u-h"><span class="cch-ic" data-ic="settings" aria-hidden="true"></span>الإعدادات</h1>
    <div class="u-sp"></div>
    <button class="u-btn" data-logout type="button">تسجيل خروج</button>
   </div>
 
   <section class="c">
-   <h2>بياناتك في الموقع</h2>
+   <h2><span class="cch-ic" data-ic="settings" aria-hidden="true"></span>بياناتك في الموقع</h2>
    <p class="u-sub">الاسم واللقب العلمي والسطر التعريفي اللي بيظهروا في أول الصفحة.</p>
 <div class="z1">
    <div>
-      <label for="nm">الاسم</label><input id="nm">
-   <label for="ti">اللقب العلمي</label><input id="ti">
-   <label for="bio">السطر التعريفي</label><textarea id="bio"></textarea>
+      <label for="nm">الاسم</label><input id="nm" placeholder="مثال: د. إسلام راشد" autocomplete="name">
+   <label for="ti">اللقب العلمي</label><input id="ti" placeholder="مثال: معيد بكلية علوم الرياضة جامعة الأزهر · محاضر">
+   <label for="bio">السطر التعريفي</label><textarea id="bio" placeholder="مثال: تمرين بخطة = نتيجة بدليل."></textarea>
    </div>
    <div>
-   <label>التوقيع (SVG)</label>
-   <div class="up"><input type="file" id="fsig" class="fi" accept=".svg,image/svg+xml"><label class="fbtn" for="fsig">اختار ملف التوقيع</label><span class="u-sub" id="sigN">مفيش ملف</span></div>
+   <label for="fsig">التوقيع (SVG)</label>
+   <div class="up"><input type="file" id="fsig" class="fi" accept=".svg,image/svg+xml" aria-label="اختار ملف التوقيع"><label class="fbtn" for="fsig">اختار ملف التوقيع</label><span class="u-sub" id="sigN">مفيش ملف</span></div>
    <div class="prev" id="sigP"></div>
-   <label>صورتك المفرّغة (PNG بخلفية شفافة)</label>
-   <div class="up"><input type="file" id="fpor" class="fi" accept="image/png,image/webp,image/*"><label class="fbtn" for="fpor">اختار الصورة</label><span class="u-sub" id="porN">مفيش ملف</span></div>
+   <label for="fpor">صورتك المفرّغة (PNG بخلفية شفافة)</label>
+   <div class="up"><input type="file" id="fpor" class="fi" accept="image/png,image/webp,image/*" aria-label="اختار الصورة"><label class="fbtn" for="fpor">اختار الصورة</label><span class="u-sub" id="porN">مفيش ملف</span></div>
    <div class="prev" id="porP"></div>
    </div>
   </div>
@@ -109,7 +111,7 @@ html.locked #lgate{display:grid}
   </section>
 
   <section class="c">
-   <h2>الباقات والأسعار</h2>
+   <h2><span class="cch-ic" data-ic="money" aria-hidden="true"></span>الباقات والأسعار</h2>
    <p class="u-sub">شغّل أو وقّف أي باقة، وعدّل السعر ونسبة الخصم. السعر النهائي بيتحسب لوحده.</p>
    <div id="pks"></div>
    <button id="sv3" type="button">حفظ الباقات</button>
@@ -118,24 +120,13 @@ html.locked #lgate{display:grid}
  </div>
 </main>
 </div>
-<nav class="cch-bn">
- <a href="coach-home.html">الرئيسية</a>
- <a href="coach-clients.html">المتدربين</a>
- <a href="coach-live.html">المتابعة</a>
- <a href="coach-analytics.html">التحليلات</a>
- <a href="coach-programs.html">البرامج</a>
- <a href="coach-diet.html">التغذية</a>
- <a href="coach-money.html">المالية</a>
- <a href="coach-team.html">الفريق</a>
- <a class="on" href="coach-settings.html" aria-current="page">الإعدادات</a>
- 
-</nav>
+<nav class="cch-bn" aria-label="صفحات الكوتش"><a href="coach-home.html">الرئيسية</a><a href="coach-clients.html">المتدربين</a><a href="coach-programs.html">البرامج</a><a href="coach-diet.html">التغذية</a><a href="coach-live.html">المتابعة الحية</a><a href="coach-analytics.html">التحليلات</a><a href="coach-money.html">المالية</a><a href="coach-team.html">الفريق</a><a class="on" aria-current="page" href="coach-settings.html">الإعدادات</a></nav>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script defer src="config.js?v=3"></script>
-<script defer src="coach-settings.js?v=4"></script>
+<script defer src="coach-settings.js?v=5"></script>
 <script src="side-widgets.js?v=5" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded",function(){
- try{SideWidgets(window.__sb)}catch(e){}
+ try{SideWidgets(window.__sb)}catch(e){};var ba=document.getElementById('bAdd');if(ba)ba.onclick=function(){location.href='coach-home.html#add'}
 });
 </script>
 

@@ -1,9 +1,9 @@
 <!doctype html><html lang="ar" dir="rtl" class="locked"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>تعديل خطة التغذية | د. إسلام راشد</title><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cairo-ar.woff2">
-<script>document.documentElement.setAttribute("data-theme","light")</script>
+
 <meta name="theme-color" content="#eaf1f4">
-<link rel="stylesheet" href="ui2.css?v=16">
+<link rel="stylesheet" href="ui2.css?v=17">
 <style>
 .cch{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
 .cch-main{padding:18px 22px 44px;min-width:0}
@@ -14,29 +14,29 @@
 .c>h2{margin:0 0 10px;font-size:16px;font-weight:900;color:var(--ink)}
 label{display:block;font-size:12px;font-weight:800;color:var(--mut);margin:10px 0 4px}
 input,select,textarea{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-family:inherit;font-size:14px;font-weight:700;background:var(--card);color:var(--ink)}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--rd);box-shadow:0 0 0 3px rgba(255,90,31,.15)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#0e7c86;box-shadow:0 0 0 3px rgba(14,124,134,.15)}
 textarea{min-height:78px;resize:vertical;line-height:1.7}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:10px}
 .g2{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
 .g>div,.g2>div{min-width:0}
 .it{border:1px dashed var(--line);background:rgba(100,116,139,.045);border-radius:10px;padding:12px;margin:12px 0}
 .it:first-child{margin-top:4px}
-.sw{margin-top:10px;padding:11px;border:1px dashed var(--line);border-radius:10px;background:rgba(255,90,31,.05)}
+.sw{margin-top:10px;padding:11px;border:1px dashed var(--line);border-radius:10px;background:rgba(14,124,134,.05)}
 .sw>b{display:block;font-size:12.5px;font-weight:900;color:var(--ink2);margin-bottom:2px}
 button{font-family:inherit;font-size:13.5px;font-weight:800;border-radius:10px;padding:9px 14px;min-height:42px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:.15s}
-button:hover{border-color:#2E363F}
-button.d{color:var(--rd);border-color:rgba(255,90,31,.35);background:rgba(255,90,31,.07)}
-button.d:hover{border-color:rgba(255,90,31,.6)}
+button:hover{border-color:#0e7c86}
+button.d{color:#c0392b;border-color:rgba(192,57,43,.35);background:rgba(192,57,43,.07)}
+button.d:hover{border-color:rgba(192,57,43,.6)}
 button.s{background:var(--card)}
 .it button,.c>button{margin:10px 6px 0 0}
 #addm{width:100%;border-style:dashed;margin:0 0 14px;color:var(--ink2)}
-#addm:hover{border-color:var(--rd);color:var(--rd)}
+#addm:hover{border-color:#0e7c86;color:#0b6e6e}
 #save{background:var(--ink);border-color:var(--ink);color:#F2F5F8;min-width:190px}
-[data-theme="dark"] #save{background:#262C33;border-color:#2E363F;color:#E9EDF1}
+
 .m{font-weight:800;font-size:13px;min-height:20px;margin-top:10px;color:var(--mut)}
-.m.er{color:#FF7A47}
+.m.er{color:#c0392b}
 .m.ok{color:var(--ink)}
-[data-theme="dark"] .m.ok{color:#e2e8f0}
+
 .hide{display:none}
 .ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .ov button{text-align:right;padding:13px;min-height:76px}
@@ -45,7 +45,7 @@ button.s{background:var(--card)}
 .ov .on{border-color:#0e7c86;box-shadow:0 6px 16px rgba(14,124,134,.18)}
 #app:has(#ed:not(.hide)) #none{display:none}
 .it>label{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:12.5px;font-weight:800;color:var(--ink2);cursor:pointer}
-.it>label input{width:auto;min-height:0;accent-color:var(--rd)}
+.it>label input{width:auto;min-height:0;accent-color:#0e7c86}
 .cch-bn{display:none}
 @media(max-width:900px){
  .cch{grid-template-columns:1fr}.cch-nav{display:none}
@@ -58,67 +58,66 @@ button.s{background:var(--card)}
 @media(max-width:430px){.g2{grid-template-columns:1fr 1fr}.g2>div:first-child{grid-column:1/-1}.c{padding:13px}#save{width:100%;min-width:0}}
 </style><style>html.locked body>*:not(#lgate){display:none!important}
 html.locked #lgate{display:grid}
-#lgate{display:none;min-height:100vh;place-items:center;padding:24px;background:#1C2229;color:#E9EDF1;font-family:Cairo,system-ui,Tahoma,sans-serif}
-#lgate>div{background:#212426;border:1px solid #2E363F;border-radius:16px;box-shadow:0 18px 40px -24px rgba(15,23,42,.45);padding:26px;max-width:400px;text-align:center}
+#lgate{display:none;min-height:100vh;place-items:center;padding:24px;background:#eaf1f4;color:#17324a;font-family:Cairo,system-ui,Tahoma,sans-serif}
+#lgate>div{background:#fff;border:1px solid #d7e3e8;border-radius:16px;box-shadow:0 18px 40px -24px rgba(15,23,42,.45);padding:26px;max-width:400px;text-align:center}
 #lgate h1{margin:0 0 8px;font-size:21px;font-weight:900}
-#lgate p{margin:0 0 16px;font-weight:700;line-height:1.8;color:#9AA5B1;font-size:14px}
-#lgate a{display:inline-block;background:#0F1317;color:#F2F5F8;font-weight:800;padding:12px 24px;border-radius:10px;text-decoration:none}
-</style><link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="تعديل خطة التغذية | د. إسلام راشد"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="تعديل خطة التغذية | د. إسلام راشد"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><link rel="stylesheet" href="coach-pro.css?v=17"></head><body><div id="lgate"><div><h1>الصفحة دي للكوتش بس</h1><p>سجّل دخولك بحساب الكوتش عشان تفتح الصفحة.</p><a href="login.html">تسجيل الدخول</a></div></div>
+#lgate p{margin:0 0 16px;font-weight:700;line-height:1.8;color:#5b7183;font-size:14px}
+#lgate a{display:inline-flex;align-items:center;min-height:48px;background:#0e7c86;color:#fff;font-weight:800;padding:12px 24px;border-radius:10px;text-decoration:none}
+</style><link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="تعديل خطة التغذية | د. إسلام راشد"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="تعديل خطة التغذية | د. إسلام راشد"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><link rel="stylesheet" href="coach-pro.css?v=19"></head><body class="coach-v18"><div id="lgate"><div><h1>الصفحة دي للكوتش بس</h1><p>سجّل دخولك بحساب الكوتش عشان تفتح الصفحة.</p><a href="login.html">تسجيل الدخول</a></div></div>
 <div class="cch">
 <aside class="cch-nav">
- <a class="cch-me" href="instinct.html" style="text-decoration:none;color:inherit" title="لوحة تحكم الأتمتة"><div class="u-av lg"><img src="icon-face-male-192.png?v=face4" alt="د. إسلام راشد" width="46" height="46" decoding="async"></div><div><b>د. إسلام راشد</b><small>لوحة الكوتش</small></div></a>
- <nav>
+ <a class="cch-me" href="coach-home.html" style="text-decoration:none;color:inherit" title="الرئيسية"><div class="u-av lg"><img src="icon-face-male-192.png?v=face4" alt="د. إسلام راشد" width="46" height="46" decoding="async"></div><div><b>د. إسلام راشد</b><small>لوحة الكوتش</small></div></a>
+ <nav aria-label="صفحات الكوتش">
   <a href="coach-home.html">الرئيسية</a>
-  <a href="coach-clients.html">المشتركين والعملاء</a>
-  <a href="coach-programs.html">البرامج والتمارين</a>
-  <a class="on" href="coach-diet.html" aria-current="page">التغذية والماكروز</a>
+  <a href="coach-clients.html">المتدربين</a>
+  <a href="coach-programs.html">البرامج</a>
+  <a class="on" aria-current="page" href="coach-diet.html">التغذية</a>
   <a href="coach-live.html">المتابعة الحية</a>
   <a href="coach-analytics.html">التحليلات</a>
-  <a href="coach-money.html">المبيعات والمالية</a>
+  <a href="coach-money.html">المالية</a>
+  <a href="coach-team.html">الفريق</a>
   <a href="coach-settings.html">الإعدادات</a>
  </nav>
- <a class="cch-inst" href="instinct.html" style="text-decoration:none;color:inherit" title="لوحة تحكم الأتمتة"><span class="cch-pulse" id="pulse"></span><div><b>انستنكت</b><small id="instTxt">متصل وبيحدث لحظياً</small></div></a>
+ <a class="cch-inst" href="instinct.html" title="لوحة تحكم الأتمتة"><span class="cch-pulse" id="pulse"></span><div><b>إنستنكت</b><small id="instTxt">بيقرأ حالة إنستنكت…</small></div></a>
  <a class="cch-wa" href="https://wa.me/16508702892" target="_blank" rel="noopener" aria-label="إنستنكت على واتساب" title="إنستنكت على واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg><span>إنستنكت</span></a>
- 
- <div class="cch-perf"><h3>نشاط آخر 7 أيام</h3><div class="cch-big"><b id="pfPct">—</b><span id="pfLbl">سجّلوا آخر 7 أيام</span></div><p id="pfSub">بيحسب من تسجيلات المتدربين…</p></div>
- <button class="cch-out" id="bOut" type="button">تسجيل خروج</button>
+ <div class="cch-perf"><h3><span class="cch-ic" data-ic="live" aria-hidden="true"></span>نشاط آخر 7 أيام</h3><div class="cch-big"><b id="pfPct">—</b><span id="pfLbl">سجّلوا آخر 7 أيام</span></div><p id="pfSub">بيحسب من تسجيلات المتدربين…</p></div>
  <button class="cch-add" type="button" id="bAdd">+ إضافة متدرب</button>
 </aside>
 <main class="cch-main">
  <div id="need" class="u-card hide" style="margin-bottom:14px">لازم تسجّل دخول الكوتش الأول. <a href="login.html"><b>دخول</b></a></div>
  <div id="app" class="dt hide">
   <div class="dt-head">
-   <h1 class="u-h">تعديل خطة التغذية</h1>
+   <h1 class="u-h"><span class="cch-ic" data-ic="diet" aria-hidden="true"></span>تعديل خطة التغذية</h1>
    <div class="u-sp"></div>
    <button class="u-btn" data-logout type="button">تسجيل خروج</button>
   </div>
   <div class="c">
-   <h2>تغذية المتدربين</h2>
+   <h2><span class="cch-ic" data-ic="diet" aria-hidden="true"></span>تغذية المتدربين</h2>
    <div id="ov" class="ov"><div class="m">بيحمّل خطط التغذية…</div></div>
   </div>
   <div class="c">
-   <h2>المتدرب</h2>
+   <h2><span class="cch-ic" data-ic="clients" aria-hidden="true"></span>المتدرب</h2>
    <select id="cl"></select>
    <div id="none" class="m">اختار متدرب من القائمة عشان تفتح خطته وتعدّل وجباته.</div>
   </div>
   <div id="ed" class="hide">
    <div class="c">
-    <h2>الخطة</h2>
-    <div class="g2" style="grid-template-columns:1fr 1fr"><div><label>العنوان</label><input id="ti"></div><div><label>نوع الدايت</label><input id="dtp"></div></div>
+    <h2><span class="cch-ic" data-ic="diet" aria-hidden="true"></span>الخطة</h2>
+    <div class="g2" style="grid-template-columns:1fr 1fr"><div><label for="ti">العنوان</label><input id="ti" placeholder="مثال: خطة عجز سعرات"></div><div><label for="dtp">نوع الدايت</label><input id="dtp" placeholder="مثال: عجز سعرات"></div></div>
     <div class="g">
-     <div><label>سعرات الهدف</label><input id="k" type="number" step="1" min="500" max="10000"></div>
-     <div><label>بروتين g</label><input id="p" type="number" step="0.1" min="0"></div>
-     <div><label>كارب g</label><input id="c" type="number" step="0.1" min="0"></div>
-     <div><label>دهون g</label><input id="f" type="number" step="0.1" min="0"></div>
-     <div><label>ألياف g</label><input id="fb" type="number" step="0.1" min="0"></div>
-     <div><label>دهون صحية g</label><input id="hf" type="number" step="0.1" min="0"></div>
+     <div><label for="k">سعرات الهدف</label><input id="k" placeholder="مثال: 1800" type="number" step="1" min="500" max="10000"></div>
+     <div><label for="p">بروتين g</label><input id="p" placeholder="مثال: 150" type="number" step="0.1" min="0"></div>
+     <div><label for="c">كارب g</label><input id="c" placeholder="مثال: 180" type="number" step="0.1" min="0"></div>
+     <div><label for="f">دهون g</label><input id="f" placeholder="مثال: 60" type="number" step="0.1" min="0"></div>
+     <div><label for="fb">ألياف g</label><input id="fb" placeholder="مثال: 30" type="number" step="0.1" min="0"></div>
+     <div><label for="hf">دهون صحية g</label><input id="hf" placeholder="مثال: 20" type="number" step="0.1" min="0"></div>
     </div>
     <div class="g">
-     <div><label>ميّه لتر/يوم</label><input id="wl" type="number" step="0.1" min="0.5" max="10" value="4"></div>
-     <div><label>ملح جم/يوم (حد أقصى)</label><input id="sg" type="number" step="0.5" min="0" max="30" value="5"></div>
+     <div><label for="wl">ميّه لتر/يوم</label><input id="wl" placeholder="مثال: 3" type="number" step="0.1" min="0.5" max="10" value="4"></div>
+     <div><label for="sg">ملح جم/يوم (حد أقصى)</label><input id="sg" placeholder="مثال: 5" type="number" step="0.5" min="0" max="30" value="5"></div>
     </div>
     <div class="u-note" style="margin-top:14px">سيب الأهداف فاضية عشان المتدرب يشوف مجموع الخطة كهدف.</div>
-    <label for="nt">ملاحظات</label><textarea id="nt"></textarea>
+    <label for="nt">ملاحظات</label><textarea id="nt" placeholder="ملاحظات للمتدرب أو لنفسك عن الخطة"></textarea>
    </div>
    <div id="meals"></div>
    <button class="s" id="addm" type="button">+ وجبة</button>
@@ -130,19 +129,9 @@ html.locked #lgate{display:grid}
  </div>
 </main>
 </div>
-<nav class="cch-bn">
- <a href="coach-home.html">الرئيسية</a>
- <a href="coach-clients.html">المتدربين</a>
- <a href="coach-live.html">الحية</a>
- <a href="coach-analytics.html">التحليلات</a>
- <a href="coach-programs.html">البرامج</a>
- <a class="on" href="coach-diet.html" aria-current="page">التغذية</a>
- <a href="coach-money.html">المالية</a>
- <a href="coach-settings.html">الإعدادات</a>
- 
-</nav>
+<nav class="cch-bn" aria-label="صفحات الكوتش"><a href="coach-home.html">الرئيسية</a><a href="coach-clients.html">المتدربين</a><a href="coach-programs.html">البرامج</a><a class="on" aria-current="page" href="coach-diet.html">التغذية</a><a href="coach-live.html">المتابعة الحية</a><a href="coach-analytics.html">التحليلات</a><a href="coach-money.html">المالية</a><a href="coach-team.html">الفريق</a><a href="coach-settings.html">الإعدادات</a></nav>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script defer src="config.js?v=3"></script>
-<script defer src="coach-diet.js?v=10"></script>
+<script defer src="coach-diet.js?v=11"></script>
 <script src="side-widgets.js?v=5" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded",function(){
