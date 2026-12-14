@@ -214,3 +214,25 @@ input,select,textarea,button{font-family:inherit;font-size:1rem}
  .section-char-copy{padding-bottom:0}
  .section-char-img{width:auto;max-width:170px;height:230px;margin:0 auto -92px}
 }
+
+
+/* v104 coordinated distinctive buttons: aligned, equal height, clear color roles */
+.btn{min-height:54px;padding:12px 20px;border-radius:15px;line-height:1.35;white-space:normal;box-shadow:0 12px 26px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.22)}
+.btn-gold{background:linear-gradient(180deg,#ffe083,#f5b921 55%,#dd9505);color:#241a00;border-color:#ffe083}
+.btn-wa{background:linear-gradient(180deg,#17452a,#0f3520);color:#8df0ae;border-color:#2f9e5f}
+.btn-ghost,.btn-outline{background:linear-gradient(180deg,#1d1608,#120e05);color:#ffd34d;border-color:#a67c1c}
+.hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch;max-width:520px}
+.hero-actions .btn{width:100%;height:100%}
+.goal{min-height:54px;display:flex;align-items:center;justify-content:center}
+.plan .btn,.calc-card .btn,.card-action .btn{width:100%;min-height:54px}
+.sticky-cta{grid-template-columns:1fr 1fr;gap:10px}
+.sticky-cta .btn{width:100%;min-height:52px;padding:10px 12px}
+.trainee{display:inline-flex;align-items:center;justify-content:center;min-height:48px}
+@media(max-width:820px){
+ .hero-actions{grid-template-columns:1fr;gap:9px;max-width:none}
+ .hero-actions .btn{min-height:54px;font-size:1.02rem}
+ .sticky-cta .btn{min-height:52px;font-size:.98rem}
+ .plan .btn{min-height:52px}
+ .goal{min-height:54px}
+}
+.hero-actions .btn-ghost{background:linear-gradient(180deg,#17452a,#0f3520);color:#8df0ae;border-color:#2f9e5f}
