@@ -164,3 +164,34 @@ footer nav{max-width:100%}details,summary{overflow-wrap:anywhere}
  footer{justify-content:center;text-align:center}footer nav{justify-content:center}
 }
 @media(max-width:380px){.services,.icon-panel{gap:6px}.service h3,.icon-tile strong{font-size:14px}.hero-actions .btn{font-size:14px;padding-inline:6px}}
+
+/* v115 overall polish + overlap root fix: flow layout, no floating badges/icons */
+:root{--bg:#f8f2e7;--card:#fffefa;--ink:#12263f;--muted:#52657c;--gold:#b9821e;--gold2:#dfae45;--line:#e5d7ba;--shadow:0 8px 24px rgba(122,90,16,.10)}
+html{scroll-padding-top:84px}body{padding-bottom:calc(92px + env(safe-area-inset-bottom));line-height:1.65}
+.top{z-index:30;box-shadow:0 4px 18px rgba(18,38,63,.06)}
+main{padding:18px 16px 8px}.section{padding:20px 0}.section+.section{border-top:1px solid #eadfc8}
+h1{font-size:clamp(36px,6vw,56px);line-height:1.42;padding-bottom:.18em;margin:0 0 8px}
+h2{line-height:1.46;padding-bottom:.16em;margin:0 0 10px}h3{line-height:1.5;padding-bottom:.12em}
+.lead,.sub{max-width:62ch}.hero{gap:20px;padding:16px 0 10px;align-items:start}
+.icon-panel{gap:12px}.icon-tile,.service,.card,.plan,.calc-card,.out-tile{box-shadow:var(--shadow);border-color:var(--line)}
+.icon-tile{padding:16px 8px;gap:6px}.service,.card{padding:18px 14px;gap:7px}
+.ic.big,.sicon,.card-ic,.banner-ic{margin:0 auto;position:static;transform:none}
+.plan{position:relative;gap:8px;padding:20px;overflow:visible}
+.plan .badge{position:static;order:0;align-self:flex-start;margin:0 0 2px;padding:5px 12px;line-height:1.45;z-index:auto}
+.plan .card-ic{order:0;margin:0}.plan h3,.plan .price{margin:0}.plan ul{margin:2px 0 8px;line-height:1.75}
+.plan .btn{margin-top:auto;width:100%}
+.btn{gap:8px;padding:12px 18px;line-height:1.45}.btn svg,.btn .ic{flex:0 0 auto;position:static}
+.goal{gap:8px;padding:11px 12px}.goal svg{flex:0 0 auto}
+.icon-banner{align-items:center}.banner-ic{display:inline-flex;align-items:center;justify-content:center}
+summary{line-height:1.55;padding-bottom:.1em}summary .ic{position:static}
+.field label{align-items:center}.field-ic{line-height:0}
+.sticky-cta{z-index:40;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(18,38,63,.10)}
+.sticky-cta .btn{height:54px;min-height:54px}
+footer{padding-bottom:18px}
+@media(max-width:760px){
+ main{padding:12px 12px 4px}.hero{gap:14px;padding-top:8px}.section{padding:16px 0}
+ h1{font-size:35px}.lead,.sub{font-size:16px}
+ .icon-panel,.services{gap:8px}.icon-tile{padding:13px 4px}.service{padding:14px 6px}
+ .plan{padding:18px}.calc-card{padding:16px}
+ .sticky-cta{padding-inline:12px}
+}
