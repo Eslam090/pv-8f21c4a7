@@ -41,8 +41,8 @@ sb.auth.getSession().then(async r=>{
  const phase=phaseRaw?String(phaseRaw).replace(/^phase\s*(\d+)$/i,(m,n)=>'المرحلة '+ar(+n)):null;
  const name=plan.title||plan.name||'برنامج التمرين';
  const stats=[
-  ['حصص مخططة',days?ar(days)+' أيام':'غير مسجل'],
-  ['حصص مكتملة',sessionsDone?ar(sessionsDone):'لسه مفيش'],
+  ['حصص مخططة',days?String(days)+' أيام':'غير مسجل'],
+  ['حصص مكتملة',sessionsDone?String(sessionsDone):'لسه مفيش'],
   ['المتبقي الأسبوع ده',days?(Math.max(0,days-weekDone)||'خلصت الأسبوع'):'—'],
   ['إنجاز الأسبوع',days?Math.round(Math.min(1,weekDone/Math.max(1,days))*100)+'%':'—'],
   ['إجمالي التمارين',String(totalEx)],
