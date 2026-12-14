@@ -520,3 +520,6 @@ p{margin-top:0!important;margin-bottom:7px!important}
  .card,.panel,.box,.stat,.tile,.kpi,.section-card{padding:10px!important;margin-bottom:8px!important;border-radius:15px!important}
  .grid,.cards,.stats,.kpis{gap:7px!important}
 }
+
+/* remove cover/hero containers whole coach site */
+.hero,.cover,.page-hero,.header-card,.cover-card{background:none!important;border:0!important;box-shadow:none!important;min-height:0!important;padding:4px 2px!important;margin-bottom:8px!important}

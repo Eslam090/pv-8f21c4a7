@@ -267,3 +267,9 @@ footer{margin-top:14px;padding:13px clamp(12px,2.5vw,20px);gap:8px}
  .section-char-img{height:198px;max-width:170px;margin:0 auto -78px}
  #calcForm{gap:8px}footer{margin-top:10px;padding:11px 10px}
 }
+
+/* v106 remove cover/hero container: content starts directly, no unused cover space */
+.hero,.page-hero{background:none!important;border:0!important;box-shadow:none!important;padding:2px 2px 0!important;border-radius:0!important;min-height:0!important}
+.stage{min-height:0!important}
+.section-char{background:none!important;border:0!important;box-shadow:none!important;padding:6px 2px 0!important}
+@media(max-width:820px){.hero,.page-hero{padding:2px 2px 0!important}.stage{padding-top:18px!important}.section-char{padding:6px 2px 0!important}}
