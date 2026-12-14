@@ -79,7 +79,7 @@ function ring(pct){
 
 function empty(id,t){$(id).innerHTML='<p class="u-sub" style="margin:6px 0 0">'+esc(t)+'</p>'}
 
-/* ===== انستجرام: تفاعل البوستات وأفضل وقت نشر (بيانات حقيقية من ig-posts.json) ===== */
+/* ===== إنستجرام: تفاعل البوستات وأفضل وقت نشر (بيانات حقيقية من ig-posts.json) ===== */
 async function loadIG(){
  try{
   var ctl=('AbortController' in window)?new AbortController():null,tmr=ctl?setTimeout(function(){ctl.abort()},8000):null;
@@ -93,7 +93,7 @@ async function loadIG(){
    o.avg=o.n?o.sum/o.n:0;
    full.push(o);sumAll+=o.sum;nAll+=o.n;
   }
-  if(!nAll){$('ig-slots').innerHTML='<p class="u-sub" style="margin:6px 0 0">ملف أرقام انستجرام فاضي.</p>';return}
+  if(!nAll){$('ig-slots').innerHTML='<p class="u-sub" style="margin:6px 0 0">ملف أرقام إنستجرام فاضي.</p>';return}
 
   /* أفضل المواعيد: متوسط تفاعل لكل بوست، بس للساعات اللي فيها 5 بوستات أو أكتر */
   var cand=full.filter(function(x){return x.n>=5}).sort(function(a,b){return b.avg-a.avg});
@@ -134,7 +134,7 @@ async function loadIG(){
 
   /* اللي ناقص */
   var notes=[
-   'مفيش تفاعل لكل بوست لوحده (لايكات، كومنتات، سيفز، شير، ريتش). اللي على الصفحة تجميع بالساعة من ملف Insights قديم، مش قراءة لايف من انستجرام.',
+   'مفيش تفاعل لكل بوست لوحده (لايكات، كومنتات، سيفز، شير، ريتش). اللي على الصفحة تجميع بالساعة من ملف Insights قديم، مش قراءة لايف من إنستجرام.',
    'نتيجة أسبوع التجربة (3–9 ديسمبر) مش مسجلة، فمقدرش أقول أي موعد جاب نتيجة أكتر في الأسبوع ده.',
    'مفيش ربط بـ Instagram أو Meta API، فالأرقام مش بتتحدث لوحدها.',
    'الحل: تصدير CSV من Meta Business Suite ← Insights ← Export، وبعدها كل بوست يتحسب لوحده والمواعيد تتظبط من أرقام أدق.'
@@ -142,7 +142,7 @@ async function loadIG(){
   $('ig-note').innerHTML=notes.map(function(t){return '<div class="ignote"><i></i><span>'+esc(t)+'</span></div>'}).join('')+
    '<p class="u-sub" style="margin:10px 0 0">مصدر الأرقام: '+esc(m.src||'Instagram insights')+' — التوقيت: القاهرة.</p>';
  }catch(e){
-  $('ig-slots').innerHTML='<p class="u-sub" style="margin:6px 0 0">مش لاقي ملف أرقام انستجرام (ig-posts.json).</p>';
+  $('ig-slots').innerHTML='<p class="u-sub" style="margin:6px 0 0">مش لاقي ملف أرقام إنستجرام (ig-posts.json).</p>';
   $('ig-bars').innerHTML='';$('ig-note').innerHTML='';
  }
 }

@@ -6,17 +6,17 @@ const say=(t,ok)=>{$('msg').textContent=t;$('msg').className='m '+(ok?'ok':'er')
 (function(){const seen={};Object.keys(window.EXIDX||{}).forEach(k=>{if(/-start\.png$/.test(k))seen[k.replace(/-start\.png$/,'')]=1});LIB=Object.keys(seen).sort()})();
 const lbl=b=>String(b).split('/').pop().replace(/-/g,' ');
 let _imgCache=null;const imgOpts=cur=>{if(!_imgCache)_imgCache='<option value="">بدون صورة</option>'+LIB.map(b=>`<option value="${esc(b)}">${esc(lbl(b))}</option>`).join('');return cur?_imgCache.replace('value="'+esc(cur)+'"','value="'+esc(cur)+'" selected'):_imgCache};
-const setRow=s=>`<div class="sr2"><input data-k="reps" value="${esc(s&&s.reps!=null?s.reps:'')}" placeholder="8-10"><input data-k="weight" type="number" step="0.5" min="0" value="${s&&s.weight!=null?esc(s.weight):''}" placeholder="كجم"><button class="d" data-a="rms" type="button" title="حذف المجموعة">×</button></div>`;
+const setRow=s=>`<div class="sr2"><input aria-label="العدّات" data-k="reps" value="${esc(s&&s.reps!=null?s.reps:'')}" placeholder="8-10"><input aria-label="الوزن بالكيلو" data-k="weight" type="number" step="0.5" min="0" value="${s&&s.weight!=null?esc(s.weight):''}" placeholder="كجم"><button class="d" data-a="rms" type="button" title="حذف المجموعة" aria-label="حذف المجموعة">×</button></div>`;
 function exHtml(e){e=e||{};const sets=Array.isArray(e.sets)&&e.sets.length?e.sets:[{reps:'',weight:null}];
  const base=e.image_start?String(e.image_start).replace(/-start\.png$/,''):'';
  return `<div class="c ex" data-ex data-id="${esc(e.id||'')}">
- <div class="g3"><div><label>القسم</label><input data-k="section" value="${esc(e.section||'A')}" maxlength="3"></div><div><label>اسم القسم</label><input data-k="section_label" value="${esc(e.section_label||'')}"></div><div><label>التمرين</label><input data-k="name" value="${esc(e.name||'')}"></div></div>
- <div class="g2b"><div><label>راحة</label><input data-k="rest_text" value="${esc(e.rest_text||'')}"></div><div><label>الصورة</label><select data-k="img">${imgOpts(base)}</select></div></div>
+ <div class="g3"><div><label>القسم</label><input aria-label="القسم" placeholder="مثال: A" data-k="section" value="${esc(e.section||'A')}" maxlength="3"></div><div><label>اسم القسم</label><input aria-label="اسم القسم" placeholder="مثال: صدر" data-k="section_label" value="${esc(e.section_label||'')}"></div><div><label>التمرين</label><input aria-label="التمرين" placeholder="مثال: Bench Press" data-k="name" value="${esc(e.name||'')}"></div></div>
+ <div class="g2b"><div><label>راحة</label><input aria-label="راحة" placeholder="مثال: 60 ثانية" data-k="rest_text" value="${esc(e.rest_text||'')}"></div><div><label>الصورة</label><select aria-label="صورة التمرين" data-k="img">${imgOpts(base)}</select></div></div>
  <label>المجموعات (عدّات + وزن)</label><div data-sets>${sets.map(setRow).join('')}</div>
  <button class="s" data-a="adds" type="button">+ مجموعة</button>
- <label>ملاحظة</label><input data-k="note" value="${esc(e.note||'')}">
+ <label>ملاحظة</label><input aria-label="ملاحظة" placeholder="ملاحظة للمتدرب" data-k="note" value="${esc(e.note||'')}">
  <div class="exb"><button class="s" data-a="up" type="button">↑ فوق</button><button class="s" data-a="dn" type="button">↓ تحت</button><button class="d" data-a="rmx" type="button">حذف التمرين</button></div></div>`}
-function cardioHtml(c){c=c||{};return `<div class="c cd2" data-cd><div class="g2b"><div><label>عنوان البلوك</label><input data-k="ctitle" value="${esc(c.title||'')}"></div></div><label>الخطوات (سطر لكل خطوة)</label><textarea data-k="csteps">${esc((c.steps||[]).join('\n'))}</textarea><button class="d" data-a="rmc" type="button">حذف البلوك</button></div>`}
+function cardioHtml(c){c=c||{};return `<div class="c cd2" data-cd><div class="g2b"><div><label>عنوان البلوك</label><input aria-label="عنوان البلوك" placeholder="مثال: إحماء" data-k="ctitle" value="${esc(c.title||'')}"></div></div><label>الخطوات (سطر لكل خطوة)</label><textarea aria-label="خطوات الإحماء" placeholder="كل خطوة في سطر" data-k="csteps">${esc((c.steps||[]).join('\n'))}</textarea><button class="d" data-a="rmc" type="button">حذف البلوك</button></div>`}
 const val=(r,k)=>r.querySelector(`[data-k="${k}"]`);
 document.addEventListener('click',e=>{const t=e.target,a=t.dataset&&t.dataset.a;if(!a)return;
  const ex=t.closest('[data-ex]');

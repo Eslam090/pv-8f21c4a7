@@ -19,9 +19,9 @@ const fin=p=>Math.round(Number(p.price||0)*(1-Number(p.discount_pct||0)/100));
 function rowHtml(p,i){
  return '<div class="pk" data-i="'+i+'">'+
  '<div class="row">'+
-  '<div><label>الباقة</label><input data-k="name" value="'+esc(p.name)+'"></div>'+
-  '<div><label>السعر قبل الخصم</label><input data-k="price" type="number" min="0" step="50" value="'+esc(p.price)+'"></div>'+
-  '<div><label>الخصم %</label><input data-k="discount_pct" type="number" min="0" max="90" step="1" value="'+esc(p.discount_pct)+'"></div>'+
+  '<div><label>الباقة</label><input aria-label="الباقة" placeholder="اسم الباقة" data-k="name" value="'+esc(p.name)+'"></div>'+
+  '<div><label>السعر قبل الخصم</label><input aria-label="السعر قبل الخصم" placeholder="مثال: 4500" data-k="price" type="number" min="0" step="50" value="'+esc(p.price)+'"></div>'+
+  '<div><label>الخصم %</label><input aria-label="الخصم %" placeholder="مثال: 20" data-k="discount_pct" type="number" min="0" max="90" step="1" value="'+esc(p.discount_pct)+'"></div>'+
   '<div><label>السعر النهائي</label><div class="fin" data-fin>'+money(fin(p))+'</div></div>'+
  '</div>'+
  '<div class="off"><label class="sw"><input type="checkbox" data-k="enabled"'+(p.enabled?' checked':'')+'><i></i><span data-onlbl>'+(p.enabled?'ظاهرة في الموقع':'موقوفة')+'</span></label></div>'+
