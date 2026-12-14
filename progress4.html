@@ -6,7 +6,7 @@
 <title>التقدم — Dr Fit</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0A0A12">
-<link rel="preconnect" href="https://lgutkwkezliikzqmibih.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="fonts.css?v=1"><link rel="stylesheet" href="trainee-gold.css?v=62">
+<link rel="preconnect" href="https://lgutkwkezliikzqmibih.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"><link rel="stylesheet" href="fonts.css?v=1"><link rel="stylesheet" href="trainee-gold.css?v=62">
 <link rel="manifest" href="manifest-trainee.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"><style>@media(max-width:900px){.tg-wrap,body.tg-dark .tg-wrap{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}</style><link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="التقدم — Dr Fit"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="التقدم — Dr Fit"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"></head>
 <body class="tg tg-dark">
 <div class="tg-wrap">
@@ -181,8 +181,8 @@
   <a href="more.html"><img class="tg-nav-char" src="logo-face.svg?v=brand1" alt="" width="240" height="240" loading="lazy" decoding="async"><span>المزيد</span></a>
 </nav>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=3"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+<script src="config.js?v=4"></script>
 <script>
 (function(){
   "use strict";
@@ -276,7 +276,7 @@
     if(!CID)CID=sess.user.id;
     var R=await Promise.all([
       q(db.from("profiles").select("*").eq("id",CID).maybeSingle()),
-      q(db.from("weight_logs").select("log_date,weight").eq("user_id",CID).order("log_date").limit(365)),
+      q(db.from("weight_logs").select("log_date,weight").eq("user_id",CID).order("log_date",{ascending:false}).limit(365)),
       q(db.from("checkins").select("*").eq("user_id",CID).order("week_date",{ascending:false}).limit(60)),
       q(db.from("coach_targets").select("target").eq("client_id",CID).eq("metric","weight").limit(1)),
       q(db.from("diet_logs").select("log_date").eq("client_id",CID).gte("log_date",FROM14).limit(500)),
@@ -447,14 +447,15 @@
         +'<div class="grow"><p class="tg-note">لا توجد صور تقدم مسجلة بعد. '
         +'صورك تظهر هنا بعد ما تترفع في متابعتك.</p></div></div>');
     }else{
-      var latest=withP[0],keys=latest.photos.slice(0,6),shown=[];
-      for(var i=0;i<keys.length;i++){
-        try{
-          var signed=await db.storage.from("checkin-photos").createSignedUrl(keys[i],600);
-          if(signed&&signed.data&&signed.data.signedUrl)
-            shown.push({u:signed.data.signedUrl,d:latest.week_date});
-        }catch(e){}
-      }
+      var latest=withP[0],keys=latest.photos.slice(0,6);
+      var signedAll=await Promise.all(keys.map(function(k){
+        return q(db.storage.from("checkin-photos").createSignedUrl(k,600));
+      }));
+      var shown=[];
+      signedAll.forEach(function(signed){
+        if(signed&&signed.data&&signed.data.signedUrl)
+          shown.push({u:signed.data.signedUrl,d:latest.week_date});
+      });
       set("phPill",shown.length?shown.length+" صورة":"لا صور بعد");
       html("photos",shown.length
         ?'<div class="tg-photo-grid">'+shown.map(function(p){
@@ -466,8 +467,8 @@
 })();
 </script>
 
-<script src="poses/pose-explain.js?v=1"></script>
-<script src="hero-char.js?v=18"></script>
-<script src="female-ui.js?v=10"></script>
+<script defer src="poses/pose-explain.js?v=1"></script>
+<script defer src="hero-char.js?v=19"></script>
+<script src="female-ui.js?v=11"></script>
 </body>
 </html>
