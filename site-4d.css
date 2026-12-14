@@ -149,3 +149,14 @@ footer nav a{padding:10px 12px;border:1px solid #453610;border-radius:999px;font
 .page-hero .char-boy{height:340px;bottom:-46px;transform:rotate(-2deg)}
 .page-hero .char-girl{height:292px;bottom:-38px;transform:rotate(2deg)}
 @media(max-width:820px){.page-hero .stage{min-height:228px}.page-hero .char-boy{height:228px;bottom:-30px}.page-hero .char-girl{height:198px;bottom:-24px}}
+
+/* root mobile fix: characters in own flow block under text, never absolute over it */
+@media(max-width:820px){
+ .hero{grid-template-columns:1fr;grid-template-areas:"eyebrow" "title" "lead" "actions" "cred" "stage"}
+ .stage{position:relative;min-height:0;margin-top:6px;display:flex;align-items:flex-end;justify-content:center;gap:6px;overflow:hidden}
+ .char{position:static;max-width:170px;width:auto;height:auto;max-height:230px;transform:none}
+ .char-boy,.char-girl{height:auto;bottom:auto}
+ .page-hero .stage{min-height:0}
+ .page-hero .char-boy,.page-hero .char-girl{height:auto;bottom:auto;transform:none}
+ .chip-a{top:2px;inset-inline-start:2px}
+}
