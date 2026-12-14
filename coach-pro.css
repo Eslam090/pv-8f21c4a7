@@ -10,7 +10,7 @@ body{background:#f4f8fb!important;color:#17324a!important;font-family:"Noto Sans
 button,.u-btn,a[class*="btn"],input[type=button],input[type=submit]{min-height:48px!important;border-radius:12px!important;font-weight:800!important;border:1px solid #c8dbe6!important;background:#fff!important;color:#17324a!important;transition:transform .15s ease,filter .15s ease}
 button:hover,.u-btn:hover{filter:brightness(.98);border-color:#0e7c86!important}
 button:active,.u-btn:active{transform:scale(.98)}
-.u-btn.pri,button.pri,.primary,.on{background:#0e7c86!important;color:#ffffff!important;border-color:#19a7b5!important;box-shadow:0 10px 24px -14px rgba(201,151,0,.8)!important}
+.u-btn.pri,button.pri,.primary,.on{background:#0e7c86!important;color:#ffffff!important;border-color:#19a7b5!important;box-shadow:0 10px 24px -14px rgba(14,124,134,.35)!important}
 button.danger,.u-btn.danger{border-color:rgba(192,57,43,.5)!important;color:#c0392b!important;background:#fdf1ef!important}
 .u-badge{background:#e6f4f6!important;color:#0b6470!important;border:1px solid #b7dde2!important}
 .u-badge.gn{background:#e6f4ee!important;color:#12805c!important;border-color:#bfe3d2!important}
