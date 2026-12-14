@@ -24,7 +24,11 @@
   /* transparent PNG set: assets/exercises/<slug>-start|end.png — exactly the
      paths plan_exercises.image_start / image_end carry. Probed at runtime, so a
      missing file keeps the old character pair instead of showing a broken img. */
-  var PNGDIR='assets/exercises/', PNGVER='?v=png1', PNG_CACHE={};
+  var PNGVER='?v=png1', PNG_CACHE={};
+  /* female trainees get the female shoot from assets/exercises/female/,
+     everyone else the gold set in assets/exercises/ */
+  function pngDir(){ return female() ? 'assets/exercises/female/' : 'assets/exercises/'; }
+  function pngUrl(slug,v,ext){ return pngDir()+slug+'-'+v+'.'+ext+PNGVER; }
   function probePng(url){
     return new Promise(function(res){
       if(PNG_CACHE[url]!==undefined)return res(PNG_CACHE[url]);
@@ -34,7 +38,6 @@
       i.src=url;
     });
   }
-  function pngUrl(slug,v,ext){return PNGDIR+slug+'-'+v+'.'+ext+PNGVER;}
   function setPng(fg,slug,v,hasEnd,kind){
     var b=fg.querySelector('b'),im=fg.querySelector('img'),pic=fg.querySelector('picture');
     var webp=pngUrl(slug,v,'webp'),png=pngUrl(slug,v,'png');
@@ -50,10 +53,10 @@
       }else{
         var s0=pic.querySelector('source');if(s0)s0.setAttribute('srcset',webp);
       }
-      if(im){im.src=png;}
+      if(im)im.src=png;
     }else{
       if(pic){var s1=pic.querySelector('source');if(s1)s1.remove();}
-      if(im){im.src=png;}
+      if(im)im.src=png;
     }
     if(im){im.classList.remove('is-female-pose');im.classList.remove('tg-ex-photo');im.classList.add('tg-ex-png');}
     if(b){b.textContent=(v==='end'?'نهاية':'بداية');b.style.display=hasEnd?'':'none';}
