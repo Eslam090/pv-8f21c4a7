@@ -50,11 +50,11 @@ sb.auth.getSession().then(async r=>{
  if(nutDays>=5)ach.push('أسبوع التزام');
  box.innerHTML=[
   card('grn','apple','التغذية',nutDays?Math.round(nutDays/7*100)+'%':'لسه مفيش بيانات',nutDays?nutDays+' من ٧ أيام فيها تسجيل':'مفيش تسجيل أكل في آخر ٧ أيام','diet.html',!nutDays),
-  card('org','dumb','التمارين',ses.size?(planned&&ses.size<=planned?ses.size+' / '+planned:(ses.size===1?'حصة واحدة':ses.size+' حصص')):'لسه مفيش بيانات',ses.size?(planned?'من '+planned+' أيام مخططة في آخر ٧ أيام':'حصص متسجلة في آخر ٧ أيام'):'مفيش حصص متسجلة','plan.html',!ses.size),
-  card('blu','chart','التقدم',chg!=null?(chg>0?'+':'')+num(chg)+'%':'لسه مفيش بيانات',chg!=null?'تغير الوزن في ٣٠ يوم':'محتاج قياسين على الأقل','progress.html',chg==null),
+  card('org','dumb','التمارين',ses.size?(planned&&ses.size<=planned?ses.size+' / '+planned:(ses.size===1?'حصة واحدة':ses.size+' حصص')):'لسه مفيش بيانات',ses.size?(planned?'من '+planned+' أيام مخططة في آخر ٧ أيام':'حصص متسجلة في آخر ٧ أيام'):'مفيش حصص متسجلة','plan4.html',!ses.size),
+  card('blu','chart','التقدم',chg!=null?(chg>0?'+':'')+num(chg)+'%':'لسه مفيش بيانات',chg!=null?'تغير الوزن في ٣٠ يوم':'محتاج قياسين على الأقل','progress4.html',chg==null),
   card('pur','ruler','قياسات الجسم',C.length?String(C.length):'لسه مفيش بيانات',C.length?'قياس مسجل':'مفيش قياسات مسجلة','body.html',!C.length),
-  card('tur','heart','التعافي',avg!=null?(avg>=7?'جيد':avg>=6?'متوسط':'قليل'):'لسه مفيش بيانات',avg!=null?('نوم '+num(avg)+' ساعة'+(rest>0?' · '+rest+' يوم راحة':'')):'محتاج متابعة نوم أو راحة','track.html',avg==null),
-  card('gld','tro','الإنجازات',ach.length?String(ach.length):'لسه مفيش بيانات',ach.length?ach.slice(-2).join(' · '):'مفيش محطات محققة','progress.html',!ach.length)
+  card('tur','heart','التعافي',avg!=null?(avg>=7?'جيد':avg>=6?'متوسط':'قليل'):'لسه مفيش بيانات',avg!=null?('نوم '+num(avg)+' ساعة'+(rest>0?' · '+rest+' يوم راحة':'')):'محتاج متابعة نوم أو راحة','week4.html',avg==null),
+  card('gld','tro','الإنجازات',ach.length?String(ach.length):'لسه مفيش بيانات',ach.length?ach.slice(-2).join(' · '):'مفيش محطات محققة','progress4.html',!ach.length)
  ].join('');
 
  /* fallback: لو كارت الوزن الأصلي فضل فاضي، املأه من نفس البيانات الحقيقية */

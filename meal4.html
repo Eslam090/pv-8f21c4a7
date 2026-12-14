@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0A0A12">
 <link rel="preconnect" href="https://lgutkwkezliikzqmibih.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"><link rel="stylesheet" href="fonts.css?v=1"><link rel="stylesheet" href="trainee-gold.css?v=62">
-<link rel="manifest" href="manifest-trainee.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"><link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="تفاصيل الوجبة — Dr Fit"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="تفاصيل الوجبة — Dr Fit"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"></head>
+<link rel="manifest" href="manifest-trainee.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"><link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="تفاصيل الوجبة — Dr Fit"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="تفاصيل الوجبة — Dr Fit"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><link rel="stylesheet" href="trainee-fix.css?v=1"></head>
 <body class="tg tg-dark">
 <div class="tg-wrap">
 
@@ -98,7 +98,7 @@
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
-<script src="config.js?v=4"></script>
+<script src="config.js?v=5"></script><script src="trainee-guard.js?v=1"></script>
 <script>
 (function(){
   "use strict";
@@ -194,6 +194,7 @@
     $("allBtn").disabled=!items.length;
   }
   async function save(next){
+    if(window.TG_OWN===false)throw new Error("read-only");
     var items=itemsOf();
     var row={client_id:CID,meal_id:MEAL.id,log_date:TODAY,
              done:items.length>0&&next.length>=items.length,items_done:next};
@@ -204,7 +205,7 @@
     return row.done;
   }
   async function toggle(i){
-    if(busy)return;
+    if(busy||window.TG_OWN===false)return;
     var next=IDX.slice(),at=next.indexOf(i);
     if(at>-1)next.splice(at,1);else next.push(i);
     busy=true;
@@ -280,6 +281,6 @@
   })();
 })();
 </script>
-<script src="female-ui.js?v=13"></script>
+<script src="female-ui.js?v=14"></script>
 </body>
 </html>

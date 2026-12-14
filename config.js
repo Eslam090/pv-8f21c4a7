@@ -3,7 +3,7 @@ window.SB={url:"https://lgutkwkezliikzqmibih.supabase.co",key:"sb_publishable_pU
 /* keep ?client= on internal page links so nav never falls back to the signed-in user */
 (function(){
   function add(a){try{
-    var c=new URLSearchParams(location.search).get('client'); if(!c)return;
+    var c=new URLSearchParams(location.search).get('client'); if(!c||window.TG_CLIENT_OK===false)return;
     var h=a.getAttribute('href'); if(!h)return;
     if(/^(https?:|mailto:|tel:|#|javascript:)/i.test(h))return;
     if(!/\.html(\?|#|$)/i.test(h))return;
@@ -51,7 +51,7 @@ window.SB={url:"https://lgutkwkezliikzqmibih.supabase.co",key:"sb_publishable_pU
   var sess=null;
   for(var k=0;k<localStorage.length;k++){var key=localStorage.key(k);
     if(key&&/^sb-.*-auth-token$/.test(key)){try{sess=JSON.parse(localStorage.getItem(key))}catch(e){}break}}
-  var uid=(new URLSearchParams(location.search).get('client'))||(sess&&sess.user&&sess.user.id);
+  var uid=((window.TG_CLIENT_OK===false?null:new URLSearchParams(location.search).get('client')))||(sess&&sess.user&&sess.user.id);
   if(!uid||!sess||!sess.access_token)return;
   var cached=null;
   try{cached=JSON.parse(localStorage.getItem('drfit-gender')||'null');

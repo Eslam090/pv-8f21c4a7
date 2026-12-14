@@ -42,12 +42,15 @@
   }
 
   var RULES = [
-    [/سعرات|سعرة|ملخص/, 'flame'], [/وجب|أكل|اكل|طعام/, 'bowl'], [/مياه|ماء|سائل/, 'drop'],
+    [/ملخص الأسبوع|تقرير|إحصا|شارت|رسم/, 'chart'],
+    [/سعرات|سعرة|حرق/, 'flame'], [/مياه|ماء|سائل/, 'drop'],
+    [/وجب|أكل|اكل|طعام|تغذية/, 'bowl'],
+    [/متابعة الأسبوع|تقويم|جدول/, 'cal'],
     [/تمرين|تمارين|مجموع/, 'dumbbell'], [/وزن/, 'scale'], [/قياس/, 'ruler'], [/صور/, 'camera'],
-    [/أيام|يوم/, 'cal'], [/تقدم|أسبوعي|تحسن|شارت|رسم/, 'trend'], [/برنامج|خطة/, 'clip'], [/ملاحظ|رسال|مدرب/, 'note'],
-    [/هدف|أهداف/, 'target'], [/شار|إنجاز|انجاز/, 'medal'], [/متابع|سجل|تاريخ/, 'list'],
-    [/حساب|بيانات/, 'user'], [/روابط|رابط/, 'link'], [/تقرير|إحصا/, 'chart'], [/نبض|قلب|صحة/, 'heart'],
-    [/وقت|مدة|مؤقت/, 'clock'], [/مهم|مهام/, 'check']
+    [/تقدم|تحسن/, 'trend'], [/برنامج|خطة/, 'clip'], [/ملاحظ|رسال|مدرب/, 'note'],
+    [/هدف|أهداف/, 'target'], [/إنجاز|انجاز|ميدالية/, 'medal'], [/متابع|سجل|تاريخ/, 'list'],
+    [/حساب|بيانات/, 'user'], [/روابط|رابط/, 'link'], [/نبض|قلب|صحة/, 'heart'],
+    [/وقت|مدة|مؤقت/, 'clock'], [/أيام|يوم/, 'cal'], [/مهم|مهام|تم/, 'check']
   ];
   function pick(title, fallback) {
     for (var i = 0; i < RULES.length; i++) if (RULES[i][0].test(title)) return RULES[i][1];
@@ -82,6 +85,7 @@
       art.setAttribute('tabindex', '0');
       art.setAttribute('role', 'img');
       art.setAttribute('aria-label', 'شخصية المدرب');
+      art.setAttribute('data-gender-pending','1');
       art.innerHTML = '<span class="pc-glow" aria-hidden="true"></span><img alt="" src="' +
         ((window.POSES && window.POSES[cfg.k]) || S) + '">';
       row.appendChild(body);
@@ -95,7 +99,7 @@
         sc.src = 'pose-' + cfg.k + '.js?v=1';
         sc.onload = function () {
           var v = window.POSES && window.POSES[cfg.k];
-          if (v && el) el.src = v;
+          if (v && el) el.src = v; if(window.FEMALE_UI)window.FEMALE_UI.apply();
         };
         document.head.appendChild(sc);
       }
@@ -118,7 +122,7 @@
       var hd = card.querySelector('.h3, .g-card__hd');
       if (!hd) continue;
       var t = (hd.textContent || '').trim();
-      var name = pick(t, i === 0 ? 'chart' : 'check');
+      var name = pick(t, 'list');
       var box = document.createElement('i');
       box.className = 'g-ic';
       box.innerHTML = svg(name, 16);

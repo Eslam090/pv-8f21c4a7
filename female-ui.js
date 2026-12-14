@@ -1,6 +1,9 @@
 (function(){
   var F='assets/female/', EX=F+'ex/', IMGVER='?v=esraa2'; /* cache-bust: real Esraa start images */
-  var OFF={1:0,2:7};                 /* global exercise numbering offset per day */
+  /* no day-offset guessing: slug map is the only authority (days >2 included) */
+  var GENERIC={'hiit-pushup-side-plank':1,'hiit-plank':1,'plank':1,'hiit-hip-hinge':1,'hip-hinge':1,'hiit-burpee-stepback':1,'burpee-stepback':1,'hiit-carioca':1,'carioca':1};
+  /* ex6/ex11 exist on disk but their exercise is unconfirmed: never map a
+     slug to them by position; unmapped slugs stay honest-generic below. */
   var HAVE={};for(var i=1;i<=18;i++)HAVE[i]=1;
   /* plan slug -> female start/end pair (assets/female/ex/exN_start|end.png).
      Same exercise only: a wrong-exercise image is worse than the generic
@@ -34,8 +37,7 @@
   function srcFor(n){
     /* sports poses only, same female character: rotate the existing
        day poses for every day card */
-    var pose={1:'day1',2:'day2',3:'day1',4:'day2',5:'day6',6:'day6'};
-    return F+(pose[n]||'day6')+'.png';
+    return F+'day'+(n>=1&&n<=6?n:6)+'.png';
   }
   function dayNo(){
     var q=new URLSearchParams(location.search).get('day');
@@ -51,14 +53,31 @@
     if(b)b.textContent='بداية';
   }
   function apply(){
+    /* pc-art (goldui male poses): hide until gender known, swap for female */
+    document.querySelectorAll('.pc-art').forEach(function(art){
+      var im=art.querySelector('img');if(!im)return;
+      if(!window.TRAINEE_GENDER){art.setAttribute('data-gender-pending','1');return;}
+      art.removeAttribute('data-gender-pending');
+      if(female()&&im.getAttribute('data-fem')!=='pc'){
+        im.setAttribute('data-fem','pc');im.src=srcFor(dayNo());
+        im.classList.add('is-female-pose');
+      }
+    });
+    if(window.TRAINEE_GENDER==='male'){
+      document.querySelectorAll('img[src*="logo-face"]').forEach(function(im){
+        if(im.getAttribute('data-male')==='1')return;
+        im.setAttribute('data-male','1');im.src='icon-face-male-512.png?v=face4';
+      });
+      unhide();return;
+    }
     if(!female()) return;
-    document.querySelectorAll('img[src*="logo-face"],.tg-brand img,.tg-avatar img,.tg-side img').forEach(function(im){
+    document.querySelectorAll('img[src*="logo-face"],img[src*="icon-face-male"],.tg-brand img,.tg-avatar img,.tg-side img').forEach(function(im){
       if(im.getAttribute('data-fem')==='1') return;
       im.setAttribute('data-fem','1');
       im.src=F+'avatar-female.png';
       im.classList.add('is-female-avatar');
     });
-    var dn=dayNo(),off=OFF[dn];
+    var dn=dayNo();
     document.querySelectorAll('.tg-day').forEach(function(tile){
       var numEl=tile.querySelector('.tg-day-num');
       var n=parseInt((numEl&&numEl.textContent)||'0',10);
@@ -100,7 +119,7 @@
       im.src=want;
       im.classList.add('is-female-pose');
       fg.removeAttribute('data-ek');
-      fg.setAttribute('aria-label','شخصية التمرين');
+      fg.setAttribute('aria-label',GENERIC[fg.getAttribute('data-ek')]?'شخصية عامة — صورة هذا التمرين غير متوفرة بعد':'شخصية التمرين');
     });
     unhide();
   }
@@ -117,7 +136,25 @@
     if(b)b.textContent=next==='start'?'بداية':'نهاية';
   },true);
   var tries=0;
-  var _iv=female()?setInterval(function(){ apply(); if(++tries>40) clearInterval(_iv); },300):null;
+  var _iv=setInterval(function(){ apply(); if(++tries>40) clearInterval(_iv); },300);
+  if(!window.TRAINEE_GENDER&&window.SB){
+    try{
+      var _s=null;
+      for(var _k2=0;_k2<localStorage.length;_k2++){var _key2=localStorage.key(_k2);
+        if(_key2&&/^sb-.*-auth-token$/.test(_key2)){try{_s=JSON.parse(localStorage.getItem(_key2))}catch(e){}break}}
+      var _uid2=(window.TG_CLIENT_OK===false?null:new URLSearchParams(location.search).get('client'))||(_s&&_s.user&&_s.user.id);
+      if(_uid2&&_s&&_s.access_token){
+        fetch(window.SB.url+'/rest/v1/profiles?select=gender&id=eq.'+encodeURIComponent(_uid2),
+          {headers:{'apikey':window.SB.key,'Authorization':'Bearer '+_s.access_token}})
+          .then(function(r){return r.ok?r.json():null})
+          .then(function(j){var g=j&&j[0]&&j[0].gender;if(!g)return;
+            window.TRAINEE_GENDER=g;
+            try{localStorage.setItem('drfit-gender',JSON.stringify({id:_uid2,g:g,ts:Date.now()}))}catch(e){}
+            apply();})
+          .catch(function(){});
+      }
+    }catch(e){}
+  }
   if(document.readyState!=='loading') apply(); else document.addEventListener('DOMContentLoaded',apply);
   window.FEMEX_SHEET_OPEN=function(head){
     if(!head)return;

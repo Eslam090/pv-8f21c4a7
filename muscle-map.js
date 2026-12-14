@@ -1,6 +1,6 @@
 /* muscle-map.js — exercise/day label -> character icon with the target
    muscle marked red (assets/icons-muscle/). Keyword mapping on the
-   exercise name + section label; honest fallback = chest/full figure. */
+   exercise name + section label; honest fallback = generic full figure (muscle-hero), never a wrong muscle. */
 (function(){
   var RULES=[
     ["cardio",/كارديو|جري|مشي|دراجة|عجلة|cardio|run|treadmill|bike|إحماء|احماء|warm/i],
@@ -33,7 +33,7 @@
     if(/ظهر|back/i.test(t))return "assets/anat/back-biceps.svg";
     if(/أكتاف|اكتاف|كتف|shoulder|بطن|abs/i.test(t))return "assets/anat/shoulders-abs.svg";
     var m=window.MUSCLE_OF(name,label);
-    return "assets/icons-muscle/"+(m||"chest")+".svg";
+    return m?"assets/icons-muscle/"+m+".svg":"assets/day/muscle-hero.svg";
   };
   window.MUSCLE_NAME={chest:"الصدر",back:"الظهر",shoulders:"الأكتاف",
     biceps:"البايسبس",triceps:"الترايسبس",abs:"البطن",legs:"الأرجل",
