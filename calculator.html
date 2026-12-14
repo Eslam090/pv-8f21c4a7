@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة السعرات — د. إسلام راشد | Dr Fit</title><meta name="description" content="احسب سعراتك والماكروز وابعت النتيجة لدكتور إسلام على الواتساب.">
+<link rel="manifest" href="manifest-main.json?v=drfit3"><link rel="icon" href="drfit-icon-32.png?v=drfit3"><link rel="apple-touch-icon" href="drfit-icon-180.png?v=drfit3">
+<link rel="stylesheet" href="site-4d.css?v=94"></head><body>
+<a class="skip" href="#main">تخطي للمحتوى</a>
+<header class="top"><a class="brand" href="index.html" aria-label="دكتور إسلام راشد"><img src="logo.svg?v=1" alt="" width="46" height="46"><span>د. إسلام راشد<small>Dr Eslam Rashed</small></span></a>
+<nav aria-label="أقسام الموقع"><a href="index.html#services">خدماتنا</a><a href="plans.html">الباقات</a><a href="calculator.html">حاسبة السعرات</a><a href="faq.html">الأسئلة</a></nav>
+<a class="trainee" href="trainee.html">منطقة المتدربين</a></header>
+<main id="main"><section class="hero page-hero"><div class="hero-copy"><p class="eyebrow">سعراتك على قد هدفك</p><h1>احسب سعراتك الآن</h1><p class="lead">املأ بياناتك، احسب سعراتك والماكروز، وابعت النتيجة لدكتور إسلام على الواتساب.</p>
+<div class="hero-actions"><a class="btn btn-gold" href="#calc">ابدأ الحساب</a><a class="btn btn-ghost" href="https://wa.me/201094042817" target="_blank" rel="noopener">تواصل عبر الواتساب</a></div></div>
+<div class="stage" aria-label="شخصيتا Dr Fit الولد والبنت"><span class="chip chip-a">احسب وابعت</span>
+<img id="charBoy" data-pose="POSE_MEASURE" class="char char-boy" alt="شخصية Dr Fit الولد" width="512" height="768" decoding="async">
+<img id="charGirl" data-pose="POSE_F_MEASURE" class="char char-girl" alt="شخصية Dr Fit البنت" width="512" height="768" decoding="async"></div></section><section class="section calc-wrap" id="calc" aria-labelledby="calc-h">
+  <div class="calc-card">
+    <h2 id="calc-h">احسب سعراتك الآن</h2>
+    <p class="sub">املأ بياناتك، احسب سعراتك والماكروز، وابعت النتيجة لدكتور إسلام على الواتساب.</p>
+    <form id="calcForm" novalidate>
+      <div class="field"><label for="sex">النوع</label>
+        <select id="sex" required><option value="male">ذكر</option><option value="female">أنثى</option></select></div>
+      <div class="field"><label for="age">العمر بالسنين</label>
+        <input id="age" type="number" inputmode="numeric" min="10" max="100" required placeholder="مثال: 30"></div>
+      <div class="field"><label for="weight">الوزن كجم</label>
+        <input id="weight" type="number" inputmode="decimal" min="30" max="300" step="0.1" required placeholder="مثال: 80"></div>
+      <div class="field"><label for="height">الطول سم</label>
+        <input id="height" type="number" inputmode="numeric" min="120" max="230" required placeholder="مثال: 175"></div>
+      <div class="field"><label for="activity">النشاط اليومي</label>
+        <select id="activity" required>
+          <option value="1.2">قليل الحركة</option>
+          <option value="1.375">نشاط خفيف</option>
+          <option value="1.55" selected>نشاط متوسط</option>
+          <option value="1.725">نشاط عالي</option>
+          <option value="1.9">نشاط عالي جدًا</option>
+        </select></div>
+      <div class="field"><label for="goal">هدفك</label>
+        <select id="goal" required>
+          <option value="-500">خسارة دهون</option>
+          <option value="0">ثبات الوزن</option>
+          <option value="300">بناء عضلات</option>
+        </select></div>
+      <p id="calcErr" class="err" role="alert"></p>
+      <button class="btn btn-gold wide" type="submit">احسب وارسل النتيجة للدكتور</button>
+    </form>
+    <div id="calcOut" class="calc-out" aria-live="polite" hidden>
+      <div><strong id="outCal">0</strong><span>سعرة / يوم</span></div>
+      <div><strong id="outPro">0</strong><span>بروتين جم</span></div>
+      <div><strong id="outCarb">0</strong><span>كارب جم</span></div>
+      <div><strong id="outFat">0</strong><span>دهون جم</span></div>
+    </div>
+    <a id="waSend" class="btn btn-wa wide" href="https://wa.me/201094042817" target="_blank" rel="noopener" aria-disabled="true">ابعت النتيجة واتساب</a>
+    <p class="note">الحساب بمعادلة Mifflin-St Jeor وبروتين 1.8 جم/كجم ودهون 25%. دي تقديرات عامة مش تشخيص طبي.</p>
+  </div>
+</section><section class="section"><h2>بعد الحساب</h2><div class="cards">
+<article class="card"><span class="num">1</span><h3>احسب</h3><p>النوع والعمر والوزن والطول والنشاط والهدف.</p></article>
+<article class="card"><span class="num">2</span><h3>ابعت واتساب</h3><p>النتيجة بتتبعت لدكتور إسلام زي ما هي.</p></article>
+<article class="card"><span class="num">3</span><h3>اختار باقتك</h3><p>الجداول الجاهزة أو المتابعة الأسبوعية أو اليومية VIP.</p></article>
+<article class="card"><span class="num">4</span><h3>ابدأ خطتك</h3><p>تمرين وتغذية ومتابعة على قد هدفك.</p></article></div></section></main>
+<footer><p>د. إسلام راشد — Dr Fit</p><nav aria-label="روابط إضافية"><a href="trainee.html">منطقة المتدربين</a><a href="terms.html">الشروط والاسترجاع</a><a href="terms.html#privacy">الخصوصية</a><a href="https://www.instagram.com/dr.eslam.rashed/" target="_blank" rel="noopener">إنستجرام</a><a href="https://www.tiktok.com/@dr_eslam_rashed" target="_blank" rel="noopener">تيك توك</a></nav></footer>
+<div class="sticky-cta" aria-label="إجراءات سريعة"><a class="btn btn-wa" href="https://wa.me/201094042817" target="_blank" rel="noopener">واتساب</a><a class="btn btn-gold" href="plans.html">ابدأ الآن</a></div>
+<script src="poses/pose-measure.js?v=1" defer></script><script src="poses/pose-f-measure.js?v=1" defer></script><script src="site-4d.js?v=94" defer></script></body></html>
