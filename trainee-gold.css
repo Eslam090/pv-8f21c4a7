@@ -2197,6 +2197,6 @@ body.tg .tg-sheet-bg{backdrop-filter:none!important;-webkit-backdrop-filter:none
 .tg-ex-fig img.tg-ex-photo{object-fit:contain!important;object-position:center center!important;background:#fff!important;padding:2px!important;width:100%!important;height:100%!important}
 
 /* landscape frame for a real photograph: same pattern as the pair view */
-.tg-ex-head.has-photo{display:block}
-.tg-ex-head.has-photo .tg-ex-fig{width:100%!important;height:190px!important;margin:0 0 10px!important}
+.tg-ex-head.has-photo{display:block!important}
+.tg-ex-head.has-photo .tg-ex-fig{width:100%!important;height:190px!important;margin:0 0 10px!important;grid-column:1/-1!important}
 .tg-ex-head.has-photo .tg-ex-fig img.tg-ex-photo{object-fit:contain!important;object-position:center center!important;background:#fff!important;padding:4px!important}
