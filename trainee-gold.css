@@ -2164,3 +2164,31 @@ body.tg .tg-chip,body.tg .tg-pill,body.tg .tg-badge{white-space:normal;text-alig
  body.tg .tg-btn-row{flex-wrap:wrap}
  body.tg .tg-btn-row .tg-btn{flex:1 1 130px}
 }
+
+/* ===== v62: complete words in boxes, coordinated buttons, less lag ===== */
+html{scroll-behavior:auto!important}
+html,body{max-width:100%;overflow-x:clip!important}
+body.tg *,body.tg *::before,body.tg *::after{box-sizing:border-box}
+body.tg :where(h1,h2,h3,h4,h5,h6,p,span,small,b,strong,label,li,td,th,a,button){min-width:0;max-width:100%;overflow-wrap:break-word;word-break:normal}
+body.tg :where(.tg-card,.tg-half,.tg-tile,.tg-topstat,.tg-macro-card,.tg-plan-stat,.tg-hero-stat,section,article){min-width:0;max-width:100%;content-visibility:auto;contain-intrinsic-size:auto 170px}
+body.tg :where(.tg-card,section,article)>*{min-width:0;max-width:100%}
+body.tg img,body.tg svg,body.tg video,body.tg canvas{max-width:100%}
+body.tg table{width:100%;table-layout:fixed;border-collapse:collapse}
+body.tg th,body.tg td{overflow-wrap:break-word;vertical-align:top}
+body.tg button,body.tg a.tg-btn,body.tg input,body.tg select,body.tg textarea{min-height:48px!important;line-height:1.35;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;transition:transform .12s ease,opacity .12s ease!important;will-change:auto!important}
+body.tg input,body.tg select,body.tg textarea{font-size:16px!important}
+body.tg .tg-meal-name,body.tg .tg-meal-title b,body.tg .tg-fld label,body.tg .tg-shortcut span,body.tg .tg-coach-text h2,body.tg .tg-macros-3 .tg-macro span,body.tg .tg-plan-stat span,body.tg .tg-macro-top span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.35!important}
+body.tg .tg-nav{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px!important;overflow:visible!important}
+body.tg .tg-nav a{min-width:0!important;min-height:56px!important;padding:5px 2px!important;display:flex!important;flex-direction:column!important;align-items:center;justify-content:center;gap:3px;text-align:center;overflow:visible!important}
+body.tg .tg-nav a span{display:block;max-width:100%;font-size:11px!important;line-height:1.25!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+body.tg .tg-shortcuts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+body.tg .tg-shortcut{min-height:64px!important;padding:9px 5px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;overflow:visible!important}
+body.tg .tg-btn-row{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(132px,1fr))!important;gap:8px!important}
+body.tg .tg-btn-row .tg-btn{width:100%;justify-content:center;text-align:center}
+body.tg .tg-sheet-bg{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+@media(max-width:700px){
+ body.tg .tg-char img,body.tg .tg-char::after,body.tg .tg-glass-wave,body.tg .tg-bubble-dot{animation:none!important;will-change:auto!important}
+ body.tg .tg-char img,body.tg .tg-coach-avatar,body.tg .tg-day-hero .tg-char img{filter:none!important}
+ body.tg .tg-nav a span{font-size:10.5px!important}
+}
+@media(prefers-reduced-motion:reduce){body.tg *,body.tg *::before,body.tg *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
