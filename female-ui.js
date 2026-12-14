@@ -16,6 +16,11 @@
     'hiit-cat-stretch':'ex14','hiit-bear-hold':'ex15','hiit-child-pose':'ex16',
     'hiit-mountain-climber':'ex17','hiit-hip-flexor-stretch':'ex18'
   };
+  /* real photographs (preview): one slug at a time, everything else keeps the
+     character pair. Same start/end contract as the exN pairs. */
+  var PHOTOS={
+    'hiit-mountain-climber':{s:'assets/female/photo/mc_start.png?v=mc1',e:'assets/female/photo/mc_end.png?v=mc1'}
+  };
   /* gender from per-account cache (config.js writes drfit-gender) so the
      female swap happens on first paint, not after the profile fetch */
   try{
@@ -51,6 +56,11 @@
     var im=fg.querySelector('img'),b=fg.querySelector('b');
     if(im){im.src=EX+key+'_start.png'+IMGVER;im.classList.add('is-female-pose');im.classList.remove('tg-ex-photo');}
     if(b)b.textContent='بداية';
+  }
+  function setPhoto(fg,ph,v){
+    var im=fg.querySelector('img'),b=fg.querySelector('b');
+    if(im){im.src=(v==='end'?ph.e:ph.s);im.classList.add('tg-ex-photo');im.classList.remove('is-female-pose');}
+    if(b)b.textContent=(v==='end'?'نهاية':'بداية');
   }
   function apply(){
     if(window.TRAINEE_GENDER){document.documentElement.classList.remove('gender-pending');
@@ -103,6 +113,18 @@
     });
     document.querySelectorAll('.tg-ex').forEach(function(card,idx){
       var fg=card.querySelector('.tg-ex-fig');if(!fg)return;
+      var phSlug=fg.getAttribute('data-ek')||'';
+      if(PHOTOS[phSlug]){
+        fg.setAttribute('data-slug',phSlug);
+        fg.setAttribute('data-photo','1');
+        if(fg.getAttribute('data-ready')!=='p'){
+          fg.setAttribute('data-ready','p');
+          fg.setAttribute('data-v','start');
+          fg.setAttribute('aria-label','تبديل صورة بداية ونهاية التمرين');
+          setPhoto(fg,PHOTOS[phSlug],'start');
+        }
+        return;
+      }
       var key=fg.getAttribute('data-femex')||SLUGMAP[fg.getAttribute('data-ek')]||'';
       var num=parseInt(String(key).replace(/\D/g,''),10);
       if(!num||!HAVE[num])return;
@@ -116,6 +138,7 @@
     });
     document.querySelectorAll('.tg-ex-fig').forEach(function(fg){
       if(fg.getAttribute('data-femex'))return;
+      if(fg.getAttribute('data-photo')==='1')return;
       var im=fg.querySelector('img');if(!im)return;
       var want=srcFor(dn);
       if(im.getAttribute('data-fem')===want)return;
@@ -131,6 +154,12 @@
   document.addEventListener('click',function(e){
     var fg=e.target&&e.target.closest?e.target.closest('.tg-ex-fig'):null;
     if(!fg)return;
+    if(fg.getAttribute('data-photo')==='1'){
+      var ph=PHOTOS[fg.getAttribute('data-slug')];if(!ph)return;
+      e.preventDefault();e.stopPropagation();
+      var nv=fg.getAttribute('data-v')==='start'?'end':'start';
+      fg.setAttribute('data-v',nv);setPhoto(fg,ph,nv);return;
+    }
     var key=fg.getAttribute('data-femex');if(!key)return;
     e.preventDefault();e.stopPropagation();
     var next=fg.getAttribute('data-v')==='start'?'end':'start';
