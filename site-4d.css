@@ -331,3 +331,12 @@ h1,h2,h3{line-height:1.48;padding-bottom:.1em}
 .goal[aria-pressed="true"] .btn-ic{background:#10243e!important;color:#ffe08a!important}
 .btn .btn-ic{background:#fff8e6!important;color:#7a4d00!important}
 .btn-gold .btn-ic{background:#10243e!important;color:#ffe08a!important}
+
+/* v124 calculator form root fix: each field own box, icon+label one row above full-width input, no overlap */
+#calcForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;align-items:start}
+#calcForm .field{display:flex;flex-direction:column;min-width:0;max-width:100%}
+#calcForm .field label{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:8px;min-width:0;max-width:100%;margin:0 0 5px;line-height:1.5;padding-bottom:.08em;white-space:nowrap;overflow:visible}
+#calcForm .field label .field-ic{flex:0 0 34px;width:34px;height:34px;position:static;float:none;transform:none;margin:0}
+#calcForm .field input,#calcForm .field select{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;position:static;float:none;margin:0}
+#calcForm .btn,#calcForm #calcErr{grid-column:1/-1;min-width:0}
+@media(max-width:760px){#calcForm{gap:9px 8px}#calcForm .field label{gap:6px;font-size:14.5px}#calcForm .field label .field-ic{flex-basis:32px;width:32px;height:32px}}
