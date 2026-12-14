@@ -286,33 +286,63 @@
       +rows+'</article>';
   }
 
-  /* Everkinetic drawings (CC BY-SA 3.0): start/end toggle per exercise */
+  /* Exercise start/end images: EX900 male-character sheet per slug
+     (ex/<slug>.js, start left / end right), Everkinetic drawing fallback.
+     Female trainees keep female-ui pairs; never paint male images for them. */
   window.EK_POSE=window.EK_POSE||{};
+  var _ex900Loading={};
+  function isFemale(){return window.TRAINEE_GENDER==="female"}
   function ekFill(){
+    if(isFemale()){if(window.FEMALE_UI)try{window.FEMALE_UI.apply()}catch(e){}return}
     document.querySelectorAll(".tg-ex-fig").forEach(function(fg){
-      var sl=fg.getAttribute("data-ek"),v=window.EXK&&window.EXK[sl],im=fg.querySelector("img");
-      if(!v){ /* no drawing for this exercise: muscle hero image instead */
-        if(im&&!im.getAttribute("src")){im.src=fg.getAttribute("data-muscle")||"assets/icons-muscle/chest.svg";
+      var sl=fg.getAttribute("data-ek"),im=fg.querySelector("img");
+      if(!sl||!im)return;
+      var sheet=window.EX900&&window.EX900[sl];
+      if(sheet){
+        var pose=window.EK_POSE[sl]||"start";
+        if(im.getAttribute("src")!==sheet)im.src=sheet;
+        im.classList.remove("tg-ex-photo");
+        fg.style.direction="ltr";
+        im.style.cssText="width:200%!important;max-width:none!important;height:100%!important;object-fit:contain!important;object-position:center center!important;padding:4px 0 22px!important;box-sizing:border-box!important;transform:translateX("+(pose==="end"?"-50%":"0")+")";
+        fg.setAttribute("data-v",pose);
+        var lb=fg.querySelector("b");if(lb)lb.textContent=pose==="start"?"بداية":"نهاية";
+        return;
+      }
+      if(!_ex900Loading[sl]){
+        _ex900Loading[sl]=1;
+        var sc=document.createElement("script");
+        sc.src="ex/"+encodeURIComponent(sl)+".js?v=1";
+        sc.onload=ekFill;
+        sc.onerror=function(){loadEkFallback()};
+        document.head.appendChild(sc);
+      }
+      var v=window.EXK&&window.EXK[sl];
+      if(!v){
+        if(!im.getAttribute("src")){im.src=fg.getAttribute("data-muscle")||"assets/icons-muscle/chest.svg";
           im.classList.add("tg-ex-photo")}
         var lb0=fg.querySelector("b");if(lb0)lb0.textContent="العضلة";
         return;
       }
-      var pose=window.EK_POSE[sl]||"start",u=pose==="start"?v.s:v.e;
-      if(im&&im.getAttribute("src")!==u)im.src=u;
-      fg.setAttribute("data-v",pose);
-      var lb=fg.querySelector("b");if(lb)lb.textContent=pose==="start"?"بداية":"نهاية";
+      var pose2=window.EK_POSE[sl]||"start",u=pose2==="start"?v.s:v.e;
+      im.style.cssText="";
+      if(im.getAttribute("src")!==u)im.src=u;
+      fg.setAttribute("data-v",pose2);
+      var lb2=fg.querySelector("b");if(lb2)lb2.textContent=pose2==="start"?"بداية":"نهاية";
     });
   }
-  function loadEk(){
+  var _ekFallback=false;
+  function loadEkFallback(){
+    if(_ekFallback)return;_ekFallback=true;
     var sc=document.createElement("script");
     sc.src="exk/"+sec+".js?v=1";sc.onload=ekFill;sc.onerror=ekFill;
     document.head.appendChild(sc);
   }
+  function loadEk(){ekFill()}
   document.addEventListener("click",function(e){
     var fg=e.target&&e.target.closest?e.target.closest(".tg-ex-fig"):null;
-    if(!fg)return;
-    var sl=fg.getAttribute("data-ek"),v=window.EXK&&window.EXK[sl];
-    if(!v)return;
+    if(!fg||isFemale())return;
+    var sl=fg.getAttribute("data-ek");
+    if(!sl||!((window.EX900&&window.EX900[sl])||(window.EXK&&window.EXK[sl])))return;
     window.EK_POSE[sl]=(fg.getAttribute("data-v")==="start")?"end":"start";
     ekFill();
   });
@@ -498,8 +528,9 @@
     window.NO_WEIGHT=!!(P&&P.no_weight);
     if(window.NO_WEIGHT)document.body.classList.add("nw");
     logs=data(2)||[];hist=data(3)||[];
+    window.TRAINEE_GENDER=P.gender||window.TRAINEE_GENDER||"male";
     var name=String(P.full_name||P.name||P.display_name||"").trim();
-    if(name){var _fn=String(name).trim().split(/\s+/)[0];window.TRAINEE_GENDER=(window.TRAINEE_GENDER||(function(){try{if(typeof prof!=="undefined"&&prof&&prof.gender)return prof.gender;if(typeof P!=="undefined"&&P&&P.gender)return P.gender}catch(e){}return "male"})());set("pname","إزيك يا "+_fn);}
+    if(name){var _fn=String(name).trim().split(/\s+/)[0];window.TRAINEE_GENDER=P.gender||window.TRAINEE_GENDER||"male";set("pname","إزيك يا "+_fn);}
     if((data(5)||[]).length)$("bellBtn").classList.add("has-note");
     var w=(data(4)||[])[0];
     if(w){
