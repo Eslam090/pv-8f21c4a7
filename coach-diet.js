@@ -28,7 +28,7 @@ async function loadOverview(){const [dp,dm]=await Promise.all([sb.from('diet_pla
  const cnt={};(dm.data||[]).forEach(x=>{cnt[x.plan_id]=(cnt[x.plan_id]||0)+1});
  $('ov').innerHTML=trainees.length?trainees.map(c=>{const p=(dp.data||[]).find(x=>x.client_id===c.id);
   const meta=p?[p.kcal!=null?p.kcal+' سعرة':null,p.protein_g!=null?'بروتين '+p.protein_g+' جم':null,(cnt[p.id]||0)+' وجبة'].filter(Boolean).join(' · '):'';
-  return `<button type="button" data-ov="${esc(c.id)}" class="${c.id===cid?'on':''}"><b>${esc(c.full_name||'بدون اسم')}</b><span>${p?esc(p.title||'خطة التغذية')+(meta?' · '+esc(meta):''):'مفيش خطة تغذية لسه — اضغط لإنشاء خطة'}</span></button>`}).join(''):'<div class="m">مفيش متدربين مسجلين لحد دلوقتي.</div>'}
+  return `<button type="button" data-ov="${esc(c.id)}" class="${c.id===cid?'on':''}"><b>${esc({'Ahmed Magdy':'أحمد مجدي'}[(c.full_name||'').trim()]||c.full_name||'بدون اسم')}</b><span>${p?esc(p.title||'خطة التغذية')+(meta?' · '+esc(meta):''):'مفيش خطة تغذية لسه — اضغط لإنشاء خطة'}</span></button>`}).join(''):'<div class="m">مفيش متدربين مسجلين لحد دلوقتي.</div>'}
 async function loadClient(id){cid=id;document.querySelectorAll('[data-ov]').forEach(x=>x.classList.toggle('on',x.dataset.ov===id));$('ed').classList.add('hide');if(!id)return;
  const p=(await sb.from('diet_plans').select('*').eq('client_id',id).order('created_at',{ascending:false}).limit(1)).data||[];plan=p[0]||null;
  const ms=plan?((await sb.from('diet_meals').select('*').eq('plan_id',plan.id).order('position')).data||[]):[];orig=ms.map(m=>m.id);
@@ -54,7 +54,7 @@ $('save').onclick=async()=>{try{
  if(!me||me.role!=='coach'){$('need').classList.remove('hide');return}
  $('app').classList.remove('hide');document.documentElement.classList.remove('locked');
  const cl=(await sb.from('profiles').select('id,full_name,role').eq('role','trainee').order('full_name')).data||[];trainees=cl;
- $('cl').innerHTML='<option value="">اختار المتدرب</option>'+cl.map(c=>`<option value="${esc(c.id)}">${esc(c.full_name||c.id)}</option>`).join('');
+ $('cl').innerHTML='<option value="">اختار المتدرب</option>'+cl.map(c=>`<option value="${esc(c.id)}">${esc({'Ahmed Magdy':'أحمد مجدي'}[(c.full_name||'').trim()]||c.full_name||c.id)}</option>`).join('');
  await loadOverview();
  $('ov').addEventListener('click',e=>{const b=e.target.closest('[data-ov]');if(!b)return;$('cl').value=b.dataset.ov;loadClient(b.dataset.ov)});
  const q=new URLSearchParams(location.search).get('client');if(q){$('cl').value=q;loadClient(q)}})();
