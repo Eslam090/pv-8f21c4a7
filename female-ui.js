@@ -19,7 +19,7 @@
   /* real photographs (preview): one slug at a time, everything else keeps the
      character pair. Same start/end contract as the exN pairs. */
   var PHOTOS={
-    'hiit-mountain-climber':{s:'assets/female/photo/mc_start.png?v=mc1',e:'assets/female/photo/mc_end.png?v=mc1'}
+    'hiit-mountain-climber':{s:'assets/female/photo/mc_start.png?v=mc2',e:'assets/female/photo/mc_end.png?v=mc2'}
   };
   /* gender from per-account cache (config.js writes drfit-gender) so the
      female swap happens on first paint, not after the profile fetch */
