@@ -1,0 +1,49 @@
+/* v126 internal pages shape-only: same light cream/navy/gold + Readex Pro as public pages.
+   No layout/logic/data changes: colors, font, cards, buttons, icons only. */
+@import url('https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap');
+:root{
+ --tg-bg:#f8f2e7!important;--tg-card:#fffdf8!important;--tg-card-2:#fbf7ec!important;
+ --tg-gold:#c9972f!important;--tg-ink:#14263f!important;--tg-muted:#5b6b7f!important;
+ --tg-line:#e7dcc4!important;--tg-gold-soft:#fff3d6!important;--tg-cream:#fffdf8!important;--tg-track:#f0e7cf!important;
+ --g-bg:#f8f2e7!important;--g-surface:#fffdf8!important;--g-surface-2:#fbf7ec!important;--g-surface-3:#f4e7c9!important;
+ --g-gold:#c9972f!important;--g-gold-bright:#e3b34d!important;--g-gold-pale:#ffe08a!important;
+ --g-text:#14263f!important;--g-text-2:#2c4258!important;--g-muted:#5b6b7f!important;--g-ink:#14263f!important;
+ --g-line:rgba(201,151,47,.45)!important;--g-line-soft:#e7dcc4!important;
+ --dk-bg:#f8f2e7!important;--dk-card:#fffdf8!important;--dk-card2:#fbf7ec!important;--dk-line:#e7dcc4!important;--dk-ink:#14263f!important;--dk-mut:#5b6b7f!important;
+ --bg:#f8f2e7!important;--card:#fffdf8!important;--card2:#fbf7ec!important;--ink:#14263f!important;--ink2:#2c4258!important;
+ --mut:#5b6b7f!important;--line:#e7dcc4!important;--accent:#c9972f!important;--accent2:#e3b34d!important;
+ --accentline:rgba(201,151,47,.45)!important;--green:#12805c!important;--red:#c0392b!important;
+}
+html,html[data-theme="light"],html body,body.tg,body.tg-dark,body.coach-v18{
+ background:#f8f2e7!important;color:#14263f!important;
+ font-family:"Readex Pro",system-ui,sans-serif!important;
+}
+body h1,body h2,body h3,body .tg-name,body .u-h,body .u-h2{
+ font-family:"Readex Pro",system-ui,sans-serif!important;color:#14263f!important;
+ line-height:1.48!important;padding-bottom:.1em;
+}
+body button,body input,body select,body textarea{font-family:"Readex Pro",system-ui,sans-serif!important}
+.tg-card,.u-card,.card,.panel,.box,section.card,.king-kpi,.sec-panel,.cch-sres{
+ background:#fffdf8!important;border:1px solid #e7dcc4!important;border-radius:18px!important;
+ box-shadow:0 6px 18px rgba(122,90,16,.10)!important;color:#14263f!important;
+}
+[class*="-sub"],.u-sub,.u-note,.hint,.tg-note,.def-note{color:#5b6b7f!important}
+.tg-btn-primary,.u-btn.pri,.sec-btn.on{
+ background:linear-gradient(180deg,#e3b34d,#c9972f)!important;color:#fff!important;border-color:#c9972f!important;
+}
+.tg-btn-secondary,.u-btn,.sec-btn{
+ background:#fff!important;color:#7a4d00!important;border:2px solid #c9972f!important;
+}
+.tg-btn,.u-btn,.sec-btn{min-height:48px}
+body input,body select,body textarea{
+ background:#fbf7ec!important;color:#14263f!important;border:1.5px solid #e7dcc4!important;
+}
+.tg-head-ico,.tg-sc-ico,.tg-ts-ico,.cch-ic,.cch-ib{
+ background:#10243e!important;color:#ffe08a!important;border:1.5px solid #d9b45c!important;border-radius:12px!important;
+}
+.tg-head-ico svg,.tg-sc-ico svg,.tg-ts-ico svg,.cch-ic svg,.cch-ib svg{
+ fill:none!important;stroke:currentColor!important;stroke-width:2.4!important;opacity:1!important;visibility:visible!important;
+}
+.tg-nav,.cch-nav{background:#f8f2e7!important;border-color:#e7dcc4!important;color:#14263f!important}
+.tg-chip,.tg-wo-chip,.u-badge{background:#fff3d6!important;color:#7a4d00!important;border:1px solid #e3c47c!important}
+html,body{overflow-x:clip}
