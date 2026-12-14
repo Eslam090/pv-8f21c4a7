@@ -74,10 +74,10 @@ $('save').onclick=async()=>{if(saving||!cid)return;saving=true;$('save').disable
  const latestIds=cl.map(c=>{const p=wp.find(x=>x.client_id===c.id);return p?p.id:null}).filter(Boolean);
  const peR=latestIds.length?await sb.from('plan_exercises').select('plan_id').in('plan_id',latestIds).limit(5000):{data:[]};
  const pe=peR.data||[];
- $('cl').innerHTML='<option value="">اختار المتدرب</option>'+cl.map(c=>`<option value="${esc(c.id)}">${esc({'Ahmed Magdy':'أحمد مجدي','Basem Saeed':'باسم سعيد','Mohamed Abu Halawa':'محمد أبو حلاوة','Dalash':'دلاش','Nancy':'نانسي'}[(c.full_name||'').trim()]||c.full_name||c.id)}</option>`).join('');
+ $('cl').innerHTML='<option value="">اختار المتدرب</option>'+cl.map(c=>`<option value="${esc(c.id)}">${esc({'Esraa Mohamed Ahmed El Naggar':'إسراء النجار','Esraa El Naggar':'إسراء النجار','Esraa Mohamed':'إسراء النجار','Esraa':'إسراء النجار','Ahmed Magdy':'أحمد مجدي','Basem Saeed':'باسم سعيد','Mohamed Abu Halawa':'محمد أبو حلاوة','Dalash':'دلاش','Nancy':'نانسي'}[(c.full_name||'').trim()]||c.full_name||c.id)}</option>`).join('');
  const cnt={};pe.forEach(x=>{cnt[x.plan_id]=(cnt[x.plan_id]||0)+1});
  $('ov').innerHTML=cl.length?cl.map(c=>{const p=wp.find(x=>x.client_id===c.id);
-  return `<button type="button" data-ov="${esc(c.id)}"><b>${esc({'Ahmed Magdy':'أحمد مجدي','Basem Saeed':'باسم سعيد','Mohamed Abu Halawa':'محمد أبو حلاوة','Dalash':'دلاش','Nancy':'نانسي'}[(c.full_name||'').trim()]||c.full_name||'بدون اسم')}</b><span>${p?esc(p.title||'خطة التمرين')+' · '+(cnt[p.id]||0)+' تمرين':'مفيش خطة لسه — اضغط لإنشاء خطة'}</span></button>`}).join(''):'<div class="m">مفيش متدربين مسجلين لحد دلوقتي.</div>';
+  return `<button type="button" data-ov="${esc(c.id)}"><b>${esc({'Esraa Mohamed Ahmed El Naggar':'إسراء النجار','Esraa El Naggar':'إسراء النجار','Esraa Mohamed':'إسراء النجار','Esraa':'إسراء النجار','Ahmed Magdy':'أحمد مجدي','Basem Saeed':'باسم سعيد','Mohamed Abu Halawa':'محمد أبو حلاوة','Dalash':'دلاش','Nancy':'نانسي'}[(c.full_name||'').trim()]||c.full_name||'بدون اسم')}</b><span>${p?esc(p.title||'خطة التمرين')+' · '+(cnt[p.id]||0)+' تمرين':'مفيش خطة لسه — اضغط لإنشاء خطة'}</span></button>`}).join(''):'<div class="m">مفيش متدربين مسجلين لحد دلوقتي.</div>';
  $('ov').addEventListener('click',e=>{const b=e.target.closest('[data-ov]');if(!b)return;$('cl').value=b.dataset.ov;loadClient(b.dataset.ov);
   document.querySelectorAll('[data-ov]').forEach(x=>x.classList.toggle('on',x===b))});
  const q=new URLSearchParams(location.search).get('client');if(q){$('cl').value=q;loadClient(q);
