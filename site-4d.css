@@ -237,3 +237,11 @@ summary{display:flex;align-items:center;gap:10px}summary .sum-ic{order:0}
 .goal .btn-ic,.btn .btn-ic{display:inline-flex;align-items:center;justify-content:center;border-radius:9px;background:#fff3d6;color:#8a5d0d;border:1px solid #ecd39a}
 .btn-wa .btn-ic{background:#fff8e6}
 @media(max-width:760px){.ic.big,.sicon{width:50px;height:50px;border-radius:17px}.ic.big svg,.sicon svg{width:25px;height:25px}.ic.big::after,.sicon::after{inset:4px;border-radius:13px}}
+
+/* v119 hero/sticky paired buttons: one line, icon inline, equal height */
+.hero-actions,.sticky-cta{align-items:stretch}
+.hero-actions .btn,.sticky-cta .btn{display:inline-flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:center;gap:8px;height:54px;min-height:54px;padding:10px 14px;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:1.35}
+.hero-actions .btn>span,.sticky-cta .btn>span{white-space:nowrap;overflow-wrap:normal;word-break:normal;flex:0 1 auto;min-width:0}
+.hero-actions .btn .btn-ic,.sticky-cta .btn .btn-ic,.hero-actions .btn svg,.sticky-cta .btn svg{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;position:static;margin:0}
+@media(max-width:760px){.hero-actions,.sticky-cta{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hero-actions .btn,.sticky-cta .btn{width:100%;height:54px;min-height:54px;padding:10px 8px;font-size:15px;gap:6px}}
+@media(max-width:380px){.hero-actions .btn,.sticky-cta .btn{font-size:14px;padding-inline:6px;gap:5px}.hero-actions .btn .btn-ic,.sticky-cta .btn .btn-ic{width:20px;height:20px}}
