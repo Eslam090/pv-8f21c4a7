@@ -1,21 +1,7 @@
-/* shared coach sidebar widgets: Instinct live pulse + weekly platform activity (real data) */
+/* shared coach sidebar widgets: weekly platform activity (real data) + logout */
 (function(){
 var SB=null;
 function withTimeout(p,ms){return Promise.race([p,new Promise(function(_,rj){setTimeout(function(){rj(new Error('timeout'))},ms||8000)})])}
-function pulse(){
- var p=document.getElementById('pulse'),tx=document.getElementById('instTxt');if(!p||!tx)return;
- var sb=SB||window.__sb;
- if(!sb||!window.DBGET){p.className='cch-pulse warn';tx.textContent='حالة انستنكت محتاجة تسجيل دخول';return}
- withTimeout(sb.auth.getSession()).then(function(ss){
-  var ses=ss&&ss.data&&ss.data.session;if(!ses)throw 0;
-  return withTimeout(window.DBGET('status'));
- }).then(function(j){
-  var up=new Date((j&&(j.updated_at||j.generated_at))||0),mins=Math.round((Date.now()-up.getTime())/60000);
-  if(!isFinite(mins)||mins<0||mins>1440){p.className='cch-pulse warn';tx.textContent='الحالة مش مقروءة · مفيش وقت تحديث'}
-  else if(mins<=15){p.className='cch-pulse on';tx.textContent='متصل وبيحدث لحظياً · قبل '+mins+' دقيقة'}
-  else{p.className='cch-pulse warn';tx.textContent='البيانات قديمة · آخر تحديث قبل '+mins+' دقيقة'}
- }).catch(function(){p.className='cch-pulse warn';tx.textContent='حالة انستنكت محتاجة تسجيل دخول'});
-}
 function setPerf(pct,sub){var a=document.getElementById('pfPct'),b=document.getElementById('pfSub');if(!a)return;a.textContent=pct;if(b)b.textContent=sub}
 async function perf(sb){
  if(!document.getElementById('pfPct'))return;
@@ -52,7 +38,6 @@ window.SideLogout=function(sb){
 };
 window.SideWidgets=function(sb){
  if(!sb)return;SB=sb;
- pulse();
  perf(sb).catch(function(){setPerf('—','مش قادر أحسب النشاط دلوقتي')});
  window.SideLogout(sb);
 };
