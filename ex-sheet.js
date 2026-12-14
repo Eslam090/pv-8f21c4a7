@@ -23,7 +23,7 @@
         var s=Math.floor((Date.now()-t0)/1000);
         var m=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
         var el=sheet.querySelector('#exTimer'); if(el) el.textContent=m;
-      },500);
+      },1000);
     });
     sheet.querySelector('#exDoneBtn').addEventListener('click',close);
     sheet.addEventListener('click',function(e){
@@ -59,6 +59,9 @@
     sheet.hidden=false;
     sheet.querySelector('.tg-sheet-panel').scrollTop=0;
   }
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&sheet&&!sheet.hidden)close();
+  });
   document.addEventListener('click',function(e){
     var t=e.target;
     if(!t||!t.closest) return;
