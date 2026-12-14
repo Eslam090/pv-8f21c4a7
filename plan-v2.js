@@ -5,7 +5,7 @@ const sb=supabase.createClient(SB.url,SB.key);
 const DAY=864e5, T=new Date(), iso=d=>new Date(d).toISOString().slice(0,10);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-const fmtDate=d=>{if(!d)return null;const s=String(d);const dt=/^\d{4}-\d{2}-\d{2}$/.test(s)?new Date(s+'T12:00:00'):new Date(s);return isNaN(dt.getTime())?null:dt.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});};
+const fmtDate=d=>{if(!d)return null;const s=String(d);const dt=/^\d{4}-\d{2}-\d{2}$/.test(s)?new Date(s+'T12:00:00'):new Date(s);return isNaN(dt.getTime())?null:dt.toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'});};
 
 function mount(){ if(document.getElementById('pov'))return document.getElementById('pov');
  const s=document.createElement('section'); s.id='pov'; s.className='pov';
@@ -38,7 +38,7 @@ sb.auth.getSession().then(async r=>{
  const consistency=(startedDays&&days)?Math.min(100,Math.round(sessionsDone/Math.max(1,startedDays/days)*100)):null;
  const totalEx=PE.length, doneEx=new Set(SL.filter(x=>x.done!==false).map(x=>x.exercise_id)).size;
  const phaseRaw=(ph&&ph.data&&(ph.data.phase||ph.data.phase_key))||null;
- const phase=phaseRaw?String(phaseRaw).replace(/^phase\s*(\d+)$/i,(m,n)=>'المرحلة '+ar(+n)):null;
+ const phase=phaseRaw?String(phaseRaw).replace(/^phase\s*(\d+)$/i,(m,n)=>'المرحلة '+(+n)):null;
  const name=plan.title||plan.name||'برنامج التمرين';
  const stats=[
   ['حصص مخططة',days?String(days)+' أيام':'غير مسجل'],
@@ -51,7 +51,7 @@ sb.auth.getSession().then(async r=>{
  const s=mount();const ptl=document.querySelector('#app .ptl');if(ptl)ptl.style.display='none';
  s.innerHTML='<div class="povh"><div><b>'+esc(name)+'</b>'
   +'<span>'+(phase?'المرحلة: '+esc(phase)+' · ':'')+(startDate?'بدأ '+startDate:'تاريخ البداية مش مسجل')+'</span></div>'
-  +'<span class="povd">'+(weekNo?'أسبوع '+ar(weekNo):'—')+'</span></div>'
+  +'<span class="povd">'+(weekNo?'أسبوع '+weekNo:'—')+'</span></div>'
   +'<div class="povg">'+stats.map(([k,v])=>'<div class="povs"><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div>').join('')+'</div>';
 }).catch(()=>{});
 })();
