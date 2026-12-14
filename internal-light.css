@@ -1,4 +1,4 @@
-/* v126 internal pages shape-only: same light cream/navy/gold + Readex Pro as public pages.
+/* v127 internal pages shape-only: same light cream/navy/gold + Readex Pro as public pages.
    No layout/logic/data changes: colors, font, cards, buttons, icons only. */
 @import url('https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap');
 :root{
@@ -47,3 +47,56 @@ body input,body select,body textarea{
 .tg-nav,.cch-nav{background:#f8f2e7!important;border-color:#e7dcc4!important;color:#14263f!important}
 .tg-chip,.tg-wo-chip,.u-badge{background:#fff3d6!important;color:#7a4d00!important;border:1px solid #e3c47c!important}
 html,body{overflow-x:clip}
+
+/* v127 contrast fix: every text >=4.5:1 on cream/card. Shape only. */
+:root,body.tg,body.tg-dark,body.coach-v18{
+--tg-muted:#42536a!important;--g-muted:#42536a!important;--dk-mut:#42536a!important;--mut:#42536a!important;
+--tg-gold:#7a4d00!important;--g-gold:#7a4d00!important;--accent:#7a4d00!important;
+--tg-green:#065f46!important;--green:#065f46!important;--red:#991b1b!important;
+--acc-blue:#075985!important;--acc-green:#065f46!important;--acc-orange:#9a3412!important;
+--acc-purple:#5b21b6!important;--acc-rose:#9d174d!important;--acc-teal:#115e59!important;
+--acc-blue-line:#075985!important;--acc-green-line:#065f46!important;--acc-orange-line:#9a3412!important;
+--acc-purple-line:#5b21b6!important;--acc-rose-line:#9d174d!important;--acc-teal-line:#115e59!important;
+--tg-gold-border:#7a4d00!important;--tg-line:#d8c9a3!important;--g-line:#d8c9a3!important;--dk-line:#d8c9a3!important;--line:#d8c9a3!important;
+}
+body.tg-dark .sc-water{--acc:#075985!important}body.tg-dark .sc-check{--acc:#115e59!important}
+body.tg-dark .sc-prog{--acc:#5b21b6!important}body.tg-dark .sc-body{--acc:#9d174d!important}
+body.tg-dark .sc-train{--acc:#9a3412!important}body.tg-dark .sc-diet{--acc:#065f46!important}
+/* light text that sat on cream -> dark navy */
+body.tg-dark .tg-water-big{color:#075985!important}
+body.tg-dark .tg-glass-pct,body.tg .tg-bell,body.tg-dark .tg-sheet-x{color:#14263f!important}
+body.tg-dark .tg-form-msg.err,body.tg-dark .tg-menu-row.is-danger b,body.tg .tg-msg.bad,
+body.tg .is-danger,body.tg .tg-btn.is-danger{color:#991b1b!important}
+body.tg .tg-msg.ok{color:#065f46!important}
+body.tg-dark .tg-muscle-chip,body.tg-dark #heroCard .tg-muscle-chip{color:#14263f!important;background:#fffdf8!important;border-color:#d8c9a3!important}
+body.tg-dark .tg-muscle-tag b{color:#991b1b!important}
+body.tg-dark .tg-wo-stats b{color:#14263f!important}
+body.tg-dark .tg-wo-stats span{color:#42536a!important;background:#fffdf8!important;border-color:#e7dcc4!important}
+body.tg-dark .tg-wo-chip{color:#14263f!important}
+body.tg-dark .tg-wo-chip.is-more{color:#2a1a00!important}
+body.tg-dark .tg-sheet-timer{color:#7a4d00!important}
+body.tg .tg-btn-secondary{color:#7a4d00!important}
+body.tg-dark #heroCard .tg-plan-kicker{color:#9a3412!important;background:#fff3d6!important;border-color:#e3c47c!important}
+html body .ds4-card,html body .ds4-hero,html body .ds4-tile,html body .ds4-row,html body .ds4-m,html body .ds4-meal{color:#14263f!important}
+html body .ds4-hd b,html body .ds4-l1,html body .ds4-bw,html body .ds4-row .d4n,html body .ds4-row .d4d,html body .ds4-meal .dm-tx b{color:#14263f!important}
+html body .ds4-tile .d4l,html body .ds4-tile .d4s,html body .ds4-row .d4t,html body .ds4-m span,html body .ds4-note,html body .ds4-empty{color:#42536a!important}
+/* nav + muted labels */
+.tg-nav a,.tg-nav span,.cch-nav a,.cch-nav span{color:#42536a!important}
+.tg-nav a.on,.tg-nav .on span,.cch-nav a.on,.cch-nav .on span{color:#7a4d00!important}
+/* gold buttons: navy text (white on gold was <2.7) */
+.tg-btn-primary,.u-btn.pri,.sec-btn.on,body.tg .tg-btn-primary{color:#14263f!important}
+/* faded sub-text: full opacity so blended contrast stays >=4.5 */
+body.tg-dark #heroCard .tg-plan-sub,body.tg-dark #heroCard .tg-day-ringrow .tg-row-sub{opacity:1!important;color:#42536a!important}
+[class*="-sub"],.u-sub,.u-note,.hint,.tg-note,.def-note{opacity:1!important}
+body.tg-dark .tg-wrap,body.tg-dark .tg-header,body.tg-dark .tg-brand{background:#f8f2e7!important}
+body.tg-dark .tg-bell{background:#fffdf8!important;border-color:#e7dcc4!important;color:#14263f!important}
+.tg-date,.tg-sep{color:#7a4d00!important}
+body.tg-dark .tg-nav a.on,body.tg-dark .tg-nav a.on span{color:#14263f!important}
+html body .ds4-card,html body .ds4-hero,html body .ds4-tile,html body .ds4-row,html body .ds4-m,html body .ds4-meal{background:#fffdf8!important}
+html body h1,html body h2,html body h3,html body .tg-name,html body .u-h,html body .u-h2{color:#14263f!important}
+body.tg-dark .tg-glass-btn,body.tg-dark .tg-meal-name,body.tg-dark .tg-ts-label,body.tg-dark .tg-plan-title{color:#14263f!important}
+body.tg .tg-btn,body.tg-dark .tg-btn{background:linear-gradient(180deg,#e3b34d,#c9972f)!important;color:#14263f!important}
+body.tg-dark .tg-acc,body.tg-dark .tg-pair,body.tg-dark .tg-topstats,body.tg-dark .tg-day-hero,body.tg-dark .tg-plan-stat,
+body.tg-dark .ts-kcal,body.tg-dark .ts-goal,body.tg-dark .ts-weight,body.tg-dark .ts-ring{background:#fffdf8!important;color:#14263f!important}
+body.tg-dark .tg-ring,body.tg-dark .tg-ring-sm,body.tg-dark .tg-day-ring,body.tg-dark .tg-water-bar{background:#f0e7cf!important;color:#14263f!important}
+body.tg .tg-btn.is-danger,body.tg-dark .tg-btn.is-danger{background:#fff!important;color:#991b1b!important;border:2px solid #991b1b!important}
