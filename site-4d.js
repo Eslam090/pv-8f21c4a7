@@ -1,7 +1,7 @@
 (function(){
   var boy=document.getElementById('charBoy'),girl=document.getElementById('charGirl');
-  if(boy&&window.POSE_COACH)boy.src=window.POSE_COACH;
-  if(girl&&window.POSE_F_COACH)girl.src=window.POSE_F_COACH;
+  if(boy){var bv=boy.dataset.pose||'POSE_COACH';if(window[bv])boy.src=window[bv];}
+  if(girl){var gv=girl.dataset.pose||'POSE_F_COACH';if(window[gv])girl.src=window[gv];}
   var goalOut=document.getElementById('goalOut'),chosenGoal='';
   document.querySelectorAll('.goal').forEach(function(b){
     b.addEventListener('click',function(){
@@ -13,7 +13,7 @@
     });
   });
   var form=document.getElementById('calcForm');
-  form.addEventListener('submit',function(e){
+  if(form)form.addEventListener('submit',function(e){
     e.preventDefault();
     var sex=document.getElementById('sex').value,
         age=+document.getElementById('age').value,
