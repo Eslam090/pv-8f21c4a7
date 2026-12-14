@@ -293,3 +293,19 @@ footer{margin-top:14px;padding:13px clamp(12px,2.5vw,20px);gap:8px}
  .section-char,.section-char.lean-end{flex-direction:column!important;align-items:center!important;text-align:center!important;gap:4px!important;padding:10px 12px!important}
  .section-char-img{position:static!important;display:block!important;width:auto!important;max-width:170px!important;height:auto!important;max-height:210px!important;margin:0 auto!important;object-fit:contain!important;object-position:center bottom!important;transform:none!important}
 }
+
+/* v108 stage auto: no fixed-height black gap, characters 12-20px under text, full body */
+.stage{height:auto!important;min-height:0!important;margin-top:16px!important;padding:0!important;display:flex!important;align-items:flex-end!important;justify-content:center!important;gap:10px!important;overflow:visible!important}
+.stage::before,.stage::after{display:none!important}
+.char{position:static!important;width:auto!important;max-width:230px!important;height:auto!important;max-height:340px!important;margin:0!important;object-fit:contain!important;object-position:center bottom!important;transform:none!important}
+.page-hero .stage{height:auto!important;min-height:0!important;margin-top:14px!important}
+.page-hero .char{max-width:205px!important;max-height:308px!important}
+.section-char{height:auto!important;min-height:0!important;margin-top:14px!important;padding:14px 16px!important;gap:16px!important;align-items:center!important}
+.section-char-img{width:auto!important;max-width:170px!important;height:auto!important;max-height:255px!important;margin:0!important;object-fit:contain!important;object-position:center bottom!important;transform:none!important}
+@media(max-width:820px){
+ .stage,.page-hero .stage{height:auto!important;min-height:0!important;margin-top:14px!important;padding:0!important;gap:8px!important}
+ .char,.page-hero .char{position:static!important;flex:0 1 170px!important;width:auto!important;max-width:170px!important;height:auto!important;max-height:255px!important;margin:0!important}
+ .section-char,.section-char.lean-end{height:auto!important;min-height:0!important;margin-top:14px!important;padding:12px!important;gap:12px!important}
+ .section-char-copy{padding-bottom:0!important}
+ .section-char-img{width:auto!important;max-width:170px!important;height:auto!important;max-height:255px!important;margin:0 auto!important}
+}
