@@ -283,3 +283,22 @@ button:active,.u-btn:active{transform:scale(.985)}
 .pl-pkg{display:block;font-size:11.5px;font-weight:700;color:#5b6b7d;line-height:1.4}
 .pl-status{width:104px}
 @media(max-width:640px){.plr{grid-template-columns:40px minmax(0,1fr) 88px!important}.pl-status{width:88px;font-size:12px}.pl-name{font-size:14.5px}}
+
+/* v15 lag/error pass: light only, full text, 48px touch, no render jumps */
+:root{--rd:#e0491a!important;--gn:#12805c!important;--gnink:#ffffff!important;--lim:#12805c!important;--cy:#19a7b5!important;--bl:#2563eb!important;--soft:#eef6f8!important}
+html[data-theme="light"]{color-scheme:light}
+[data-thm],.cch-thm,.bn-thm,.cch-prev,.cch-why{display:none!important}
+body :where(.u-card,.card,.panel,.box,section,article,.king-kpi,.tgt,.wk-row,.plr,.u-li,.cl,.kpi){content-visibility:visible!important;contain:none!important}
+.plr,.cl-h b,.cl-h small,.cl-g b,.mtl .mi span,.cch-rep-t b,.cch-rep-t small,.plr b,.wkx .wv{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+button.plr{width:100%;text-align:right;background:#fff!important;cursor:pointer;font:inherit}
+.cch-ib,.acs-x,.acs-eye,.sr2 button,.chips button,.cl-a a,.fbtn,.cch-bn a,.cch-bn button,.u-li,summary,.sw{min-height:48px!important}
+.sr2{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 48px!important}
+.cch-me .u-av.lg img{width:46px;height:46px}
+.cch-nav nav a:nth-child(8)::before{content:"⚙";background:linear-gradient(135deg,#64748b,#334155)}
+.sel-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.u-sheet>div{max-height:88dvh;overflow:auto}
+input,select,textarea{font-size:16px!important}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #19a7b5!important;outline-offset:2px}
+@media(max-width:900px){.cch-main,.fin-main,main{padding-bottom:104px!important}}
+@media(max-width:640px){.sel-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important}.sel-actions a,.sel-actions button{font-size:12.5px!important;padding:8px 5px!important}.tabs{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media print{body{background:#fff!important}.cch-nav,.cch-bn,.no-print{display:none!important}}

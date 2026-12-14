@@ -1,10 +1,11 @@
 (function(){
-const $=id=>document.getElementById(id),sb=(window.__sb=window.__sb||supabase.createClient(SB.url,SB.key));
+const $=id=>document.getElementById(id),sb=(window.__sb=window.__sb||supabase.createClient(SB.url,SB.key,window.SB_OPTS));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const n0=n=>Number(n||0).toLocaleString('en');
-const OFF=3;
-const hourOf=iso=>(new Date(iso).getUTCHours()+OFF)%24;
-const dayOf=iso=>new Date(new Date(iso).getTime()+OFF*36e5).toISOString().slice(0,10);
+const _hf=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',hourCycle:'h23'});
+const _df=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'});
+const hourOf=iso=>Number(_hf.format(new Date(iso)))%24;
+const dayOf=iso=>_df.format(new Date(iso));
 const MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const dLabel=k=>{const p=k.split('-');return Number(p[2])+' '+MON[Number(p[1])-1]};
 const hrLbl=h=>{const ap=h<12?'ص':'م';let hh=h%12;if(hh===0)hh=12;return hh+':00 '+ap};
@@ -32,14 +33,16 @@ function pick(hours,n,gap){
  return out;
 }
 async function fetchAll(cols,fromIso){
- var out=[],page=0,size=1000;
- while(page<20){
-  var r=await sb.from('page_views').select(cols).gte('created_at',fromIso).order('created_at',{ascending:false}).range(page*size,page*size+size-1);
-  if(r.error)break;
-  var d=r.data||[];out=out.concat(d);
-  if(d.length<size)break;
-  page++;
- }
+ var size=1000;
+ var first=await sb.from('page_views').select(cols,{count:'exact'}).gte('created_at',fromIso).order('created_at',{ascending:false}).range(0,size-1);
+ if(first.error)throw first.error;
+ var out=first.data||[],total=Math.min(first.count||out.length,20000);
+ if(total<=out.length)return out;
+ var pages=[];for(var p=1;p*size<total;p++)pages.push(p);
+ var rest=await Promise.all(pages.map(function(p){
+  return sb.from('page_views').select(cols).gte('created_at',fromIso).order('created_at',{ascending:false}).range(p*size,p*size+size-1);
+ }));
+ rest.forEach(function(r){if(r.error)throw r.error;out=out.concat(r.data||[])});
  return out;
 }
 function drawChart(hours){
@@ -68,10 +71,10 @@ function drawChart(hours){
 
 function ring(pct){
  var R=52,C=2*Math.PI*R,off=C*(1-pct/100);
- return '<div class="ring"><svg viewBox="0 0 130 130" width="134" height="134">'+
+ return '<div class="ring"><svg viewBox="0 0 130 130" width="134" height="134" role="img" aria-label="نسبة الالتزام">'+
   '<circle cx="65" cy="65" r="'+R+'" fill="none" stroke="var(--line)" stroke-width="12"/>'+
   '<circle cx="65" cy="65" r="'+R+'" fill="none" stroke="var(--rd)" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 65 65)"/>'+
-  '</svg><b>'+pct+'%</b></div>';
+  '</svg><b>'+(pct?pct+'%':'لسه مسجلش')+'</b></div>';
 }
 
 function empty(id,t){$(id).innerHTML='<p class="u-sub" style="margin:6px 0 0">'+esc(t)+'</p>'}
@@ -79,7 +82,8 @@ function empty(id,t){$(id).innerHTML='<p class="u-sub" style="margin:6px 0 0">'+
 /* ===== انستجرام: تفاعل البوستات وأفضل وقت نشر (بيانات حقيقية من ig-posts.json) ===== */
 async function loadIG(){
  try{
-  var r=await fetch('ig-posts.json',{cache:'no-store'}); if(!r.ok) throw new Error('no data');
+  var ctl=('AbortController' in window)?new AbortController():null,tmr=ctl?setTimeout(function(){ctl.abort()},8000):null;
+  var r=await fetch('ig-posts.json',ctl?{signal:ctl.signal}:undefined); if(tmr)clearTimeout(tmr); if(!r.ok) throw new Error('no data');
   var d=await r.json(), m=d.meta||{}, hrs=d.hours||[];
   var full=[],sumAll=0,nAll=0;
   for(var h=0;h<24;h++){
@@ -91,7 +95,7 @@ async function loadIG(){
   }
   if(!nAll){$('ig-slots').innerHTML='<p class="u-sub" style="margin:6px 0 0">ملف أرقام انستجرام فاضي.</p>';return}
 
-  /* أفضل المواعيد: متوسط تفاعل لكل بوست، بس للساعات اللي فيها ٥ بوستات أو أكتر */
+  /* أفضل المواعيد: متوسط تفاعل لكل بوست، بس للساعات اللي فيها 5 بوستات أو أكتر */
   var cand=full.filter(function(x){return x.n>=5}).sort(function(a,b){return b.avg-a.avg});
   var top=[];
   for(var j=0;j<cand.length&&top.length<3;j++){
@@ -131,7 +135,7 @@ async function loadIG(){
   /* اللي ناقص */
   var notes=[
    'مفيش تفاعل لكل بوست لوحده (لايكات، كومنتات، سيفز، شير، ريتش). اللي على الصفحة تجميع بالساعة من ملف Insights قديم، مش قراءة لايف من انستجرام.',
-   'نتيجة أسبوع التجربة (٣–٩ ديسمبر) مش مسجلة، فمقدرش أقول أي موعد جاب نتيجة أكتر في الأسبوع ده.',
+   'نتيجة أسبوع التجربة (3–9 ديسمبر) مش مسجلة، فمقدرش أقول أي موعد جاب نتيجة أكتر في الأسبوع ده.',
    'مفيش ربط بـ Instagram أو Meta API، فالأرقام مش بتتحدث لوحدها.',
    'الحل: تصدير CSV من Meta Business Suite ← Insights ← Export، وبعدها كل بوست يتحسب لوحده والمواعيد تتظبط من أرقام أدق.'
   ];
@@ -146,13 +150,16 @@ async function loadIG(){
 async function boot(){
  var ss=await sb.auth.getSession();
  if(!ss.data.session){$('need').classList.remove('hide');return}
- var me=(await sb.from('profiles').select('role').eq('id',ss.data.session.user.id).single()).data;
+ var me=(await sb.from('profiles').select('role').eq('id',ss.data.session.user.id).maybeSingle()).data;
  if(!me||me.role!=='coach'){$('need').classList.remove('hide');return}
  $('app').classList.remove('hide');document.documentElement.classList.remove('locked');
  loadIG();
 
  var now=Date.now(),d7=new Date(now-7*864e5).toISOString(),d14=new Date(now-14*864e5).toISOString();
- var pv=await fetchAll('created_at,vid,path',d14);
+ var wk7=new Date(now-6*864e5).toISOString().slice(0,10);
+ var pvP=fetchAll('created_at,vid,path',d14);
+ var trP=sb.from('profiles').select('id').eq('role','trainee');
+ var pv=await pvP;
  var last=pv.filter(function(r){return r.created_at>=d7}),prev=pv.filter(function(r){return r.created_at<d7});
 
  var hours=new Array(24).fill(0);
@@ -186,18 +193,19 @@ async function boot(){
  rows.push('<div class="rw"><small>أعلى صفحة</small><b>'+(top?esc(topName)+' · '+n0(paths[top]):'—')+'</b></div>');
  $('wk').innerHTML=rows.join('');
 
- var tr=((await sb.from('profiles').select('id').eq('role','trainee')).data)||[];
+ var tr=((await trP).data)||[];
  var ids=tr.map(function(x){return x.id});
  if(!ids.length){empty('ring','مفيش متدربين مسجلين على المنصة.');return}
  var res=await Promise.all([
-  sb.from('set_logs').select('client_id').in('client_id',ids).gte('created_at',d7).limit(5000),
-  sb.from('diet_logs').select('client_id').in('client_id',ids).gte('created_at',d7).limit(5000),
-  sb.from('checkins').select('user_id,adherence').in('user_id',ids).gte('created_at',d7).limit(5000)]);
+  sb.from('set_logs').select('client_id').in('client_id',ids).gte('log_date',wk7).eq('done',true).order('log_date',{ascending:false}).limit(5000),
+  sb.from('diet_logs').select('client_id').in('client_id',ids).gte('log_date',wk7).eq('done',true).order('log_date',{ascending:false}).limit(5000),
+  sb.from('checkins').select('user_id,adherence').in('user_id',ids).gte('week_date',wk7).order('week_date',{ascending:false}).limit(5000)]);
  var act={};(res[0].data||[]).forEach(function(r){act[r.client_id]=1});(res[1].data||[]).forEach(function(r){act[r.client_id]=1});(res[2].data||[]).forEach(function(r){act[r.user_id]=1});
  var n=Object.keys(act).length,pct=Math.round(n/ids.length*100);
  var ad=(res[2].data||[]).map(function(r){return r.adherence}).filter(function(v){return v!=null&&isFinite(v)});
  var adTxt=ad.length?'<p class="u-sub" style="text-align:center;margin:2px 0 0">متوسط الالتزام من تسجيلات الحضور: '+Math.round(ad.reduce(function(a,b){return a+b},0)/ad.length)+'%</p>':'';
  $('ring').innerHTML=ring(pct)+'<p class="u-sub" style="text-align:center;margin:2px 0 0">'+n0(n)+' من '+n0(ids.length)+' متدرب سجّلوا نشاط خلال آخر 7 أيام</p>'+adTxt;
 }
-boot().catch(function(e){$('app').classList.remove('hide');if(!$('app').classList.contains('hide'))document.documentElement.classList.remove('locked');empty('chart','مش قادر أقرأ التحليلات دلوقتي.');});
+document.querySelectorAll('#bOut,[data-logout]').forEach(function(b){b.onclick=async function(){try{await sb.auth.signOut()}catch(e){}location.replace('login.html')}});
+boot().catch(function(e){if(!document.documentElement.classList.contains('locked')){empty('chart','مش قادر أقرأ التحليلات دلوقتي. حدّث الصفحة وحاول تاني.');empty('slots','');empty('ring','')}});
 })();
