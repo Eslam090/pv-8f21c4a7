@@ -223,3 +223,17 @@ summary{display:flex;align-items:center;gap:10px}summary .sum-ic{order:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn .btn-ic{width:22px;height:22px}.btn .btn-ic svg{width:20px;height:20px}
 .icon-banner{display:flex;align-items:center;gap:14px}.icon-banner .banner-ic{margin:0}
 @media(max-width:760px){.ic.big,.sicon{width:50px;height:50px}.ic.big svg,.sicon svg{width:25px;height:25px}.banner-ic{width:48px;height:48px;flex-basis:48px}.banner-ic svg{width:24px;height:24px}.icon-tile,.service{gap:6px}}
+/* v118 premium icon shapes: consistent squircle containers, navy/gold harmony, clear small size */
+.ic.big,.sicon{width:56px;height:56px;border-radius:19px;color:#fff;background:linear-gradient(145deg,#1d3a5f 0%,#14263f 58%,#0f1d31 100%);border:1px solid #d9b45c88;box-shadow:inset 0 1px 0 #ffffff38,inset 0 -8px 16px #00000024,0 10px 22px #14263f2b;position:relative}
+.ic.big::after,.sicon::after{content:"";position:absolute;inset:5px;border:1px solid #ffffff1f;border-radius:15px;pointer-events:none}
+.icon-panel>*:nth-child(3n+2) .ic.big,.services>*:nth-child(3n+2) .sicon{background:linear-gradient(145deg,#f0c766,#c9972f 62%,#a9781d);color:#14263f;border-color:#fff3c9;box-shadow:inset 0 1px 0 #ffffff90,inset 0 -8px 16px #7a520d26,0 10px 22px #c9972f33}
+.icon-panel>*:nth-child(3n) .ic.big,.services>*:nth-child(3n) .sicon{background:linear-gradient(145deg,#fffdf8,#f4e7c9);color:#9a6b12;border-color:#e3c47c;box-shadow:inset 0 1px 0 #fff,inset 0 -8px 16px #c9972f1c,0 10px 22px #7a5a101f}
+.ic.big svg,.sicon svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.05;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 0 #00000018)}
+.card-ic,.banner-ic{border-radius:17px;background:linear-gradient(145deg,#1d3a5f,#14263f);color:#f0c766;border:1px solid #d9b45c77;box-shadow:inset 0 1px 0 #ffffff30,0 8px 18px #14263f24}
+.card-ic svg,.banner-ic svg{fill:none;stroke:currentColor;stroke-width:2.05;stroke-linecap:round;stroke-linejoin:round}
+.field-ic,.out-ic,.sum-ic{border-radius:12px;background:linear-gradient(145deg,#fff8e6,#f7e8c3);color:#8a5d0d;border:1px solid #e6ca83;box-shadow:inset 0 1px 0 #fff,0 4px 10px #7a5a1014}
+.out-ic,.sum-ic{border-radius:15px}
+.field-ic svg,.out-ic svg,.sum-ic svg,.goal .btn-ic svg,.btn .btn-ic svg{fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.goal .btn-ic,.btn .btn-ic{display:inline-flex;align-items:center;justify-content:center;border-radius:9px;background:#fff3d6;color:#8a5d0d;border:1px solid #ecd39a}
+.btn-wa .btn-ic{background:#fff8e6}
+@media(max-width:760px){.ic.big,.sicon{width:50px;height:50px;border-radius:17px}.ic.big svg,.sicon svg{width:25px;height:25px}.ic.big::after,.sicon::after{inset:4px;border-radius:13px}}
