@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
 <meta name="robots" content="noindex,nofollow">
-<title>لوحة المتابعة</title>
+<title>المتابعة الحية | د. إسلام راشد</title>
 
 <style>
 @font-face{font-family:'Cairo';src:url('fonts/cairo-ar.woff2') format('woff2');font-weight:400 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+0020-007E}
@@ -191,7 +191,7 @@ html:not(.locked) #lock{display:none}
  .agcard{padding:13px 13px}
 }
 </style>
-<link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="لوحة المتابعة"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="لوحة المتابعة"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><style>/*buttons-live-v1*/button,a{min-height:48px}button{font-weight:900}button:focus-visible,a:focus-visible{outline:3px solid #45C4FF;outline-offset:2px}button:disabled{opacity:.45}</style><link rel="stylesheet" href="coach-pro.css?v=1"></head>
+<link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="لوحة المتابعة"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="لوحة المتابعة"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><style>/*buttons-live-v1*/button,a{min-height:48px}button{font-weight:900}button:focus-visible,a:focus-visible{outline:3px solid #45C4FF;outline-offset:2px}button:disabled{opacity:.45}</style><link rel="stylesheet" href="coach-pro.css?v=2"></head>
 <body>
 
 <div id="lock">
@@ -221,6 +221,14 @@ html:not(.locked) #lock{display:none}
   </header>
 
   <div class="wrap">
+    <section class="king-hero"><img src="icon-face-male-192.png?v=face4" alt="د. إسلام راشد"><svg class="king-crown" viewBox="0 0 32 24" aria-hidden="true"><path d="M3 20h26l-2.5-13L19 13l-3-8-3 8-7.5-6z" fill="#ffc93c" stroke="#ffe29a" stroke-width="1.4"/></svg><div><h1>المتابعة الحية — لعيبة الملك</h1><p>مين نشط النهاردة ومين متأخر، من تسجيلاتهم الحقيقية بس.</p></div></section>
+    <section class="card" id="kingLive" style="margin-bottom:12px">
+      <h2>نشاط المتدربين النهاردة <span class="cnt" id="klCnt">—</span></h2>
+      <div class="king-kpis"><div class="king-kpi"><b id="klActive">—</b><span>نشط النهاردة</span></div><div class="king-kpi"><b id="klLate">—</b><span>متأخر</span></div><div class="king-kpi"><b id="klSets">—</b><span>مجموعات مسجلة</span></div><div class="king-kpi"><b id="klMeals">—</b><span>وجبات مسجلة</span></div></div>
+      <div class="king-filters" role="group" aria-label="تصفية المتدربين"><button type="button" data-klf="all" class="on">الكل</button><button type="button" data-klf="active">نشط النهاردة</button><button type="button" data-klf="late">متأخر</button><button type="button" id="klRefresh" class="pri">تحديث الآن</button><a class="u-btn" href="coach-home.html" style="display:inline-flex;align-items:center;padding:8px 16px">داشبورد الملك</a></div>
+      <div id="klList"><div class="empty">بيحمّل نشاط المتدربين…</div></div>
+      <p class="hint" id="klUpd" style="margin:10px 0 0"></p>
+    </section>
     <section class="card needs" id="cardNeeds">
       <h2><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0-3 11v3h6v-3a6 6 0 0 0-3-11Z"/><path d="M10 21h4"/></svg>الحاجات اللي محتاجة مني<span class="cnt" id="ncount">—</span></h2>
       <div id="needsBox"></div>
@@ -449,6 +457,27 @@ load();setInterval(function(){if(!document.hidden)load()},15000);
     })();
   }catch(e){}
 })();
+</script>
+<script>
+(function(){var rows=[],filter='all';
+function $(i){return document.getElementById(i)}function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function today(){var d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+async function load(){if(!window.supabase||!window.SB)return;var sb=window.__klsb||(window.__klsb=supabase.createClient(SB.url,SB.key,window.SB_OPTS));
+ var ses=(await sb.auth.getSession()).data.session;if(!ses){$('klList').innerHTML='<div class="empty">سجّل دخول الكوتش عشان تشوف نشاط المتدربين.</div>';return}
+ var me=await sb.from('profiles').select('role').eq('id',ses.user.id).maybeSingle();if(!me.data||me.data.role!=='coach'){$('klList').innerHTML='<div class="empty">الصفحة دي للكوتش بس.</div>';return}
+ var t=today(),wk=new Date(Date.now()-7*864e5).toISOString().slice(0,10);
+ var r=await Promise.all([sb.from('profiles').select('id,full_name,gender').eq('role','trainee'),sb.from('set_logs').select('client_id,done').eq('log_date',t).limit(2000),sb.from('diet_logs').select('client_id,done').eq('log_date',t).limit(2000),sb.from('diet_water').select('client_id,ml').eq('log_date',t).limit(200),sb.from('checkins').select('user_id,week_date,weight,adherence').gte('week_date',wk).limit(2000)]);
+ var P=r[0].data||[],sets=r[1].data||[],meals=r[2].data||[],water=r[3].data||[],chk=r[4].data||[];
+ rows=P.map(function(p){var ms=sets.filter(function(x){return x.client_id===p.id&&x.done}).length,mm=meals.filter(function(x){return x.client_id===p.id&&x.done}).length,w=water.find(function(x){return x.client_id===p.id}),c=chk.filter(function(x){return x.user_id===p.id}).sort(function(a,b){return a.week_date<b.week_date?1:-1})[0];
+  return{id:p.id,name:(p.full_name||'بدون اسم').trim(),sets:ms,meals:mm,water:w?+w.ml:0,last:c?c.week_date:null,weight:c&&c.weight!=null?+c.weight:null,adh:c&&c.adherence!=null?+c.adherence:null,active:ms>0||mm>0||(w&&+w.ml>0)}}).sort(function(a,b){return (b.active-a.active)||a.name.localeCompare(b.name,'ar')});
+ $('klActive').textContent=rows.filter(function(x){return x.active}).length;$('klLate').textContent=rows.filter(function(x){return !x.active}).length;
+ $('klSets').textContent=rows.reduce(function(a,x){return a+x.sets},0);$('klMeals').textContent=rows.reduce(function(a,x){return a+x.meals},0);
+ $('klCnt').textContent=rows.length+' متدرب';$('klUpd').textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit'});
+ render();}
+function render(){var list=rows.filter(function(x){return filter==='all'||(filter==='active'?x.active:!x.active)});
+ $('klList').innerHTML=list.length?list.map(function(x){return '<div class="king-row" role="group" aria-label="'+esc(x.name)+'"><div><span class="'+(x.active?'king-live-dot':'king-late-dot')+'"></span> <b><bdi>'+esc(x.name)+'</bdi></b><small>'+(x.active?'نشط النهاردة':'لسه مسجلش حاجة النهاردة')+(x.last?' · آخر متابعة '+esc(x.last):' · مفيش متابعة أسبوعية')+'</small></div><div><b>'+x.sets+'</b><small>مجموعة تمرين</small></div><div><b>'+x.meals+'</b><small>وجبة</small></div><div class="king-hide"><b>'+(x.water?Math.round(x.water/100)/10+' لتر':'—')+'</b><small>مياه'+(x.weight?' · '+x.weight+' كجم':'')+(x.adh!=null?' · التزام '+x.adh+'%':'')+'</small></div><a class="u-btn pri" href="coach-home.html?c='+encodeURIComponent(x.id)+'" style="display:inline-flex;align-items:center;padding:8px 14px">التقرير</a></div>'}).join(''):'<div class="empty">مفيش متدربين في التصنيف ده.</div>';}
+document.querySelectorAll('[data-klf]').forEach(function(b){b.onclick=function(){filter=b.dataset.klf;document.querySelectorAll('[data-klf]').forEach(function(x){x.classList.toggle('on',x===b)});render()}});
+$('klRefresh').onclick=load;load();setInterval(function(){if(!document.hidden)load()},60000);})();
 </script>
 </body>
 </html>
