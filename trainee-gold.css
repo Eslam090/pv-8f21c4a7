@@ -2121,3 +2121,23 @@ body.tg-dark .tg-sheet-body .tg-ex-head.has-pair .tg-ex-fig{width:100%;height:24
 
 /* nav safe gap */
 @media(max-width:900px){body.tg-dark .tg-wrap{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}}
+
+/* ===== buttons v60: distinctive, no mystery, client never lost ===== */
+body.tg button,body.tg a.tg-btn,body.tg .tg-chip,body.tg .tg-tab,body.tg .tg-fchip,body.tg .tg-diet-chip,body.tg .tg-wo-chip,body.tg .tg-menu-row,body.tg .tg-item-row{min-height:48px}
+body.tg .tg-btn,body.tg button.tg-btn{font-weight:900;font-size:15px;border-radius:14px;padding:10px 18px;gap:8px;letter-spacing:0}
+body.tg .tg-btn-primary,body.tg .tg-btn.tg-btn-primary{background:linear-gradient(165deg,#FFD34D,#F5A623);color:#241A04;border:2px solid #FFD34D;box-shadow:0 8px 22px -8px rgba(245,166,35,.75)}
+body.tg .tg-btn-secondary{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.45);box-shadow:none}
+body.tg .tg-btn-green{background:linear-gradient(165deg,#3DDC97,#1FA36B);color:#06281A;border:2px solid #3DDC97}
+body.tg .is-danger,body.tg .tg-btn.is-danger{background:rgba(255,90,90,.14);color:#FF9A9A;border:2px solid rgba(255,90,90,.65)}
+body.tg button:disabled,body.tg .tg-btn:disabled{opacity:.45;filter:grayscale(.4);cursor:not-allowed}
+body.tg button:focus-visible,body.tg a:focus-visible{outline:3px solid #45C4FF;outline-offset:2px}
+body.tg .tg-chip,body.tg .tg-fchip,body.tg .tg-diet-chip{font-weight:800;font-size:13.5px;padding:8px 16px;border:1.5px solid rgba(255,255,255,.35)}
+body.tg .tg-chip.on,body.tg .tg-fchip.on,body.tg .tg-tab.on{background:linear-gradient(165deg,#FFD34D,#F5A623);color:#241A04;border-color:#FFD34D;font-weight:900}
+body.tg .tg-wo-chip{min-height:48px;max-height:none;font-weight:800}
+body.tg .tg-water-btns button{min-height:48px;font-weight:900;font-size:13px}
+body.tg .tg-bell{min-width:48px;min-height:48px;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1.5px solid rgba(255,255,255,.35);border-radius:14px;font-weight:900;font-size:12.5px;color:#fff}
+body.tg .tg-send{min-width:96px;min-height:48px;font-weight:900}
+body.tg .tg-sheet-x{min-width:48px;min-height:48px}
+body.tg .tg-nav a.on{box-shadow:0 6px 18px -6px rgba(245,166,35,.8),inset 0 0 0 2px rgba(36,26,4,.35)}
+body.tg .tg-nav a{font-weight:800}
+body.tg .eye{min-width:76px;min-height:48px;font-weight:900}

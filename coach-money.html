@@ -3,7 +3,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cairo-ar.woff2">
 <script>try{if(localStorage.getItem("cchTheme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <meta name="theme-color" content="#1C2229">
-<link rel="stylesheet" href="ui2.css?v=13"><link rel="stylesheet" href="dk.css?v=1"><link rel="stylesheet" href="clt.css?v=2">
+<link rel="stylesheet" href="ui2.css?v=14"><link rel="stylesheet" href="dk.css?v=1"><link rel="stylesheet" href="clt.css?v=2">
 <style>
 .fin{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
 [data-theme="dark"] .fin-main{padding:18px 22px 44px;min-width:0}
@@ -46,12 +46,12 @@ html.locked #lgate{display:grid}
   <a href="coach-programs.html">البرامج والتمارين</a>
   <a href="coach-diet.html">التغذية والماكروز</a>
   <a href="coach-analytics.html">التحليلات</a>
-  <a class="on" href="coach-money.html">المبيعات والمالية</a>
+  <a class="on" href="coach-money.html" aria-current="page">المبيعات والمالية</a>
   <a href="coach-settings.html">الإعدادات</a>
  </nav>
  <a class="cch-inst" href="instinct.html" style="text-decoration:none;color:inherit" title="لوحة تحكم الأتمتة"><span class="cch-pulse" id="pulse"></span><div><b>انستنكت</b><small id="instTxt">متصل وبيحدث لحظياً</small></div></a>
  <a class="cch-wa" href="https://wa.me/16508702892" target="_blank" rel="noopener" aria-label="إنستنكت على واتساب" title="إنستنكت على واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg><span>إنستنكت</span></a>
- <button class="cch-thm" type="button" data-thm data-thm-text="1" aria-label="الوضع الفاتح" title="الوضع الفاتح"></button>
+ <button class="cch-thm" type="button" data-thm data-thm-text="1" aria-label="الوضع الفاتح" title="الوضع الفاتح"><span>المظهر</span></button>
  <div class="cch-perf"><h3>أداء المنصة اليوم</h3><div class="cch-big"><b id="pfPct">—</b><span id="pfLbl">التزام المتدربين النهاردة</span></div><p id="pfSub">بيحسب من تسجيلات المتدربين…</p></div>
  <button class="cch-prev" id="bPrev" type="button" disabled title="بيفتح صفحة المتدرب بحسابه">معاينة حساب المتدرب</button>
  <div class="cch-why">معاينة حساب المتدرب مقفولة دلوقتي: بتحتاج الدخول بحساب المتدرب نفسه.</div>
@@ -65,7 +65,7 @@ html.locked #lgate{display:grid}
    <h1 class="u-h" style="font-size:21px">لوحة التحكم المالية: د. إسلام راشد</h1>
    <span class="u-badge nu" id="monthTag">—</span>
    <div class="u-sp"></div>
-   <button class="pv-eye" type="button" data-pv-eye aria-label="إظهار المبالغ" title="إظهار المبالغ"></button>
+   <button class="pv-eye" type="button" data-pv-eye aria-label="إظهار المبالغ" title="إظهار المبالغ"><span>المبالغ</span></button>
    <button class="u-btn" data-logout type="button">تسجيل خروج</button>
   </div>
   <div class="fin-kpi" id="kpi" data-pv-scan></div>
@@ -91,9 +91,9 @@ html.locked #lgate{display:grid}
  <a href="coach-analytics.html">التحليلات</a>
  <a href="coach-programs.html">البرامج</a>
  <a href="coach-diet.html">التغذية</a>
- <a class="on" href="coach-money.html">المالية</a>
+ <a class="on" href="coach-money.html" aria-current="page">المالية</a>
  <a href="coach-settings.html">الإعدادات</a>
- <button type="button" class="bn-thm" data-thm aria-label="الوضع الفاتح" title="الوضع الفاتح"></button>
+ <button type="button" class="bn-thm" data-thm aria-label="الوضع الفاتح" title="الوضع الفاتح"><span>المظهر</span></button>
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js?v=3"></script>
 <script src="privacy.js?v=1"></script>

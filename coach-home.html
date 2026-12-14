@@ -3,7 +3,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cairo-ar.woff2">
 <script>try{if(localStorage.getItem("cchTheme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <meta name="theme-color" content="#1C2229">
-<link rel="stylesheet" href="ui2.css?v=13"><link rel="stylesheet" href="dk.css?v=1"><link rel="stylesheet" href="clt.css?v=2">
+<link rel="stylesheet" href="ui2.css?v=14"><link rel="stylesheet" href="dk.css?v=1"><link rel="stylesheet" href="clt.css?v=2">
 <style>
 .cch{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
 [data-theme="dark"] .cch-add{background:#262C33;color:#E9EDF1}
@@ -136,7 +136,7 @@ nav a{color:#f4f1ea}
 <aside class="cch-nav">
  <a class="cch-me" href="instinct.html" title="لوحة تحكم الأتمتة"><div class="u-av lg">د</div><div><b>د. إسلام راشد</b><small>لوحة الكوتش · لوحة الأتمتة</small></div></a>
  <nav>
-  <a class="on" href="coach-home.html">الرئيسية</a>
+  <a class="on" href="coach-home.html" aria-current="page">الرئيسية</a>
   <a href="coach-clients.html">المشتركين والعملاء</a>
   <a href="coach-programs.html">البرامج والتمارين</a>
   <a href="coach-diet.html">التغذية والماكروز</a>
@@ -146,7 +146,7 @@ nav a{color:#f4f1ea}
  </nav>
  <a class="cch-inst" href="instinct.html" title="لوحة تحكم الأتمتة"><span class="cch-pulse" id="pulse"></span><div><b>انستنكت</b><small id="instTxt">متصل وبيحدث لحظياً</small></div></a>
  <a class="cch-wa" href="https://wa.me/16508702892" target="_blank" rel="noopener" aria-label="إنستنكت على واتساب" title="إنستنكت على واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg><span>إنستنكت</span></a>
- <button class="cch-thm" type="button" data-thm data-thm-text="1" aria-label="الوضع الفاتح" title="الوضع الفاتح"></button>
+ <button class="cch-thm" type="button" data-thm data-thm-text="1" aria-label="الوضع الفاتح" title="الوضع الفاتح"><span>المظهر</span></button>
  <div class="cch-perf"><h3>أداء المنصة اليوم</h3><div class="cch-big"><b id="pfPct">—</b><span id="pfLbl">التزام المتدربين النهاردة</span></div><p id="pfSub">بيحسب من تسجيلات المتدربين…</p></div>
  <div class="cch-why">معاينة حساب المتدرب مقفولة دلوقتي: بتحتاج الدخول بحساب المتدرب نفسه.</div>
  <button class="cch-out" id="bOut" type="button">تسجيل خروج</button>
@@ -180,7 +180,7 @@ nav a{color:#f4f1ea}
      <p class="u-sub" id="scoreSub" style="text-align:center;margin-top:6px">—</p>
     </section>
     <section class="u-card">
-     <div class="u-between"><h2 class="u-h" style="font-size:15px">إيراد الشهر</h2><span style="display:flex;align-items:center;gap:8px"><button class="pv-eye" type="button" data-pv-eye aria-label="إظهار المبالغ" title="إظهار المبالغ"></button><button class="u-btn" type="button" id="bPay" style="padding:6px 11px;font-size:12.5px">المدفوعات</button></span></div>
+     <div class="u-between"><h2 class="u-h" style="font-size:15px">إيراد الشهر</h2><span style="display:flex;align-items:center;gap:8px"><button class="pv-eye" type="button" data-pv-eye aria-label="إظهار المبالغ" title="إظهار المبالغ"><span>المبالغ</span></button><button class="u-btn" type="button" id="bPay" style="padding:6px 11px;font-size:12.5px">المدفوعات</button></span></div>
      <div class="cch-wt"><div class="cch-wn" id="rev" data-pv>—</div><span class="u-badge nu" id="revLeft">—</span></div>
      <div class="cch-wbar" style="background:rgba(224,180,74,.14)"><b id="revFill" style="width:0%;background:linear-gradient(90deg,#f0cc6a,#e0b44a)"></b></div>
      <p class="u-sub" id="revSub" data-pv-scan style="margin-top:9px">—</p>
@@ -208,13 +208,13 @@ nav a{color:#f4f1ea}
 </main>
 </div>
 <nav class="cch-bn">
- <a class="on" href="coach-home.html">الرئيسية</a>
+ <a class="on" href="coach-home.html" aria-current="page">الرئيسية</a>
  <a href="coach-clients.html">المتدربين</a>
  <a href="live.html">المتابعة</a>
  <button type="button" id="bMore">المزيد</button>
  <a href="coach-settings.html">الإعدادات</a>
  <button type="button" data-logout>خروج</button>
- <button type="button" class="bn-thm" data-thm aria-label="الوضع الفاتح" title="الوضع الفاتح"></button>
+ <button type="button" class="bn-thm" data-thm aria-label="الوضع الفاتح" title="الوضع الفاتح"><span>المظهر</span></button>
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js?v=3"></script>
 <script src="privacy.js?v=1"></script>
@@ -404,7 +404,7 @@ function addInviteSheet(){
 function addTraineeChat(){
  if(document.querySelector('.acsh'))return;
  const ov=document.createElement('div');ov.className='acsh';
- ov.innerHTML='<div class="acs" role="dialog" aria-modal="true" aria-label="إضافة متدرب"><div class="acs-h"><span class="acs-av">د</span><div class="acs-tt"><b>إضافة متدرب</b><small>اكتب بياناته وأنا أعمله حساب جاهز</small></div><button class="acs-x" type="button" aria-label="إغلاق">✕</button></div><div class="acs-b"></div><div class="acs-f"></div></div>';
+ ov.innerHTML='<div class="acs" role="dialog" aria-modal="true" aria-label="إضافة متدرب"><div class="acs-h"><span class="acs-av">د</span><div class="acs-tt"><b>إضافة متدرب</b><small>اكتب بياناته وأنا أعمله حساب جاهز</small></div><button class="acs-x" type="button" aria-label="إغلاق">✕ إغلاق</button></div><div class="acs-b"></div><div class="acs-f"></div></div>';
  document.body.appendChild(ov);
  const body=ov.querySelector('.acs-b'),foot=ov.querySelector('.acs-f');
  ov.querySelector('.acs-x').onclick=()=>ov.remove();
