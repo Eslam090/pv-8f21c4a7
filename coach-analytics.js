@@ -61,7 +61,7 @@ function drawChart(hours){
  }).join('');
  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="توزيع الزيارات على ساعات اليوم">'+
   '<defs><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1">'+
-  '<stop offset="0%" stop-color="#ff5a1f" stop-opacity=".28"/><stop offset="100%" stop-color="#ff5a1f" stop-opacity="0"/>'+
+  '<stop offset="0%" stop-color="#0e7c86" stop-opacity=".28"/><stop offset="100%" stop-color="#0e7c86" stop-opacity="0"/>'+
   '</linearGradient></defs>'+
   '<path d="'+area+'" fill="url(#gA)"/>'+
   '<path d="'+line+'" fill="none" stroke="var(--rd)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'+
