@@ -3,7 +3,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cairo-ar.woff2">
 
 <meta name="theme-color" content="#eaf1f4">
-<link rel="stylesheet" href="ui2.css?v=17">
+<link rel="stylesheet" href="ui2.css?v=18">
 <style>
 .cch{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
 
@@ -65,10 +65,6 @@
 .wkx .wv{font-size:12.5px;font-weight:900;color:var(--ink2);white-space:nowrap}
 .cch-bn{display:none}
 @media(max-width:1240px){.cch-grid{grid-template-columns:minmax(0,1fr)}.cch-side{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-/* ===== زرار إنستنكت على واتساب ===== */
-.cch-nav .cch-wa{min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;border:1px solid rgba(14,124,134,.45);background:rgba(14,124,134,.10);color:#19a7b5;font-weight:900;font-size:13.5px;padding:9px 12px;margin-top:10px;transition:.15s}
-.cch-nav .cch-wa:hover{background:rgba(14,124,134,.18);border-color:rgba(14,124,134,.7);color:#19a7b5}
-.cch-nav .cch-wa svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
 
 /* ===== إضافة متدرب: شات ===== */
 .acsh{position:fixed;inset:0;background:rgba(8,12,16,.62);display:grid;place-items:center;padding:14px;z-index:70}
@@ -116,7 +112,7 @@ html.locked #lgate{display:grid}
 #lgate a{display:inline-flex;align-items:center;min-height:48px;background:#0e7c86;color:#fff;font-weight:800;padding:12px 24px;border-radius:10px;text-decoration:none}
 </style>
 
-<link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="لوحة الكوتش | د. إسلام راشد"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="لوحة الكوتش | د. إسلام راشد"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><link rel="stylesheet" href="coach-pro.css?v=21"><style id="coach-a11y">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="لوحة الكوتش | د. إسلام راشد"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="لوحة الكوتش | د. إسلام راشد"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><link rel="stylesheet" href="coach-pro.css?v=22"><style id="coach-a11y">
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #19a7b5;outline-offset:2px}
 img{max-width:100%;height:auto}
 .cch-main,.cch-grid>*,.cch-side>*,.u-card{min-width:0}
@@ -139,8 +135,6 @@ img{max-width:100%;height:auto}
   <a href="coach-team.html">الفريق</a>
   <a href="coach-settings.html">الإعدادات</a>
  </nav>
- <a class="cch-inst" href="instinct.html" title="لوحة تحكم الأتمتة"><span class="cch-pulse" id="pulse"></span><div><b>إنستنكت</b><small id="instTxt">بيقرأ حالة إنستنكت…</small></div></a>
- <a class="cch-wa" href="https://wa.me/16508702892" target="_blank" rel="noopener" aria-label="إنستنكت على واتساب" title="إنستنكت على واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg><span>إنستنكت</span></a>
  <div class="cch-perf"><h3><span class="cch-ic" data-ic="live" aria-hidden="true"></span>نشاط آخر 7 أيام</h3><div class="cch-big"><b id="pfPct">—</b><span id="pfLbl">سجّلوا آخر 7 أيام</span></div><p id="pfSub">بيحسب من تسجيلات المتدربين…</p></div>
  <button class="cch-add" type="button" id="bAdd">+ إضافة متدرب</button>
 </aside>
@@ -188,7 +182,7 @@ img{max-width:100%;height:auto}
      <p class="u-sub" id="scoreSub" style="text-align:center;margin-top:6px">—</p>
     </section>
     <section class="u-card">
-     <div class="u-between"><h2 class="u-h" style="font-size:15px"><span class="cch-ic" data-ic="money" aria-hidden="true"></span>إيراد الشهر</h2><span style="display:flex;align-items:center;gap:8px"><button class="pv-eye" type="button" data-pv-eye aria-label="إظهار المبالغ" title="إظهار المبالغ"><span>المبالغ</span></button><button class="u-btn" type="button" id="bPay" style="padding:6px 11px;font-size:12.5px">المدفوعات</button></span></div>
+     <div class="u-between"><h2 class="u-h" style="font-size:15px"><span class="cch-ic" data-ic="money" aria-hidden="true"></span>إيراد الشهر</h2><span style="display:flex;align-items:center;gap:8px"><button class="pv-eye" type="button" data-pv-eye aria-label="إخفاء المبالغ" title="إخفاء المبالغ" aria-pressed="true"><span>المبالغ</span></button><button class="u-btn" type="button" id="bPay" style="padding:6px 11px;font-size:12.5px">المدفوعات</button></span></div>
      <div class="cch-wt"><div class="cch-wn" id="rev" data-pv>—</div><span class="u-badge nu" id="revLeft">—</span></div>
      <div class="cch-wbar" style="background:rgba(14,124,134,.14)"><b id="revFill" style="width:0%;background:linear-gradient(90deg,#19a7b5,#0e7c86)"></b></div>
      <p class="u-sub" id="revSub" data-pv-scan style="margin-top:9px">—</p><div id="revTrend" data-pv-scan></div>
@@ -588,7 +582,7 @@ function bellSheet(){
 })();
 </script>
 
-<script src="side-widgets.js?v=5" defer></script>
+<script src="side-widgets.js?v=6" defer></script>
 <script>document.addEventListener("DOMContentLoaded",function(){try{SideWidgets(window.__sb)}catch(e){}})</script>
 
 

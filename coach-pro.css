@@ -339,7 +339,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(11,110,110,.45)!i
 .cch-nav nav a{display:flex!important;align-items:center;gap:11px;min-height:50px!important;padding:7px 10px!important;border-radius:12px!important;color:#2c4a66!important;font-weight:700!important;font-size:14.5px;background:transparent!important;border:0!important}
 .cch-nav nav a:hover{background:#f0f5f8!important}
 .cch-nav nav a.on{background:linear-gradient(135deg,#14365e,#0b6e6e)!important;color:#ffffff!important;font-weight:800!important;box-shadow:0 12px 24px -16px rgba(20,54,94,.7)}
-.cch-nav .cch-wa{margin-top:12px!important;border:1px solid #bfe0dc!important;background:#eaf5f3!important;color:#0b5f5f!important;border-radius:12px!important}
 .cch-perf{background:#f4f8fa!important;border:1px solid #e2ebf1!important;border-radius:14px!important;padding:13px!important;margin-top:12px}
 .cch-add{background:linear-gradient(135deg,#14365e,#0b6e6e)!important;color:#fff!important;border:0!important;width:100%;margin-top:10px}
 .cch-out{width:100%;margin-top:10px}
@@ -620,3 +619,12 @@ h1,h2,.u-h,.u-h2{height:auto!important;max-height:none!important;line-height:1.7
  .wk-status,.status{grid-column:1/-1!important;width:100%!important;max-width:none!important;min-height:52px!important}
  .pl-name{font-size:14px!important}
 }
+
+/* v22: sidebar without the removed status/contact cards (nav flows straight
+   into the weekly-activity card, no empty box) + amounts eye button final
+   Arabic-safe sizing on coach-home (revenue) and coach-money. */
+.cch-nav .cch-perf{margin-top:12px!important}
+.pv-eye{height:auto!important;min-height:52px!important;min-width:112px!important;max-width:100%!important;padding:7px 14px!important;line-height:1.9!important;overflow:visible!important;white-space:nowrap!important}
+.pv-eye span{display:inline-block!important;height:auto!important;max-height:none!important;line-height:1.9!important;padding-block:2px!important;overflow:visible!important;white-space:nowrap!important;text-overflow:clip!important}
+.pv-eye svg{width:22px!important;height:22px!important;flex:0 0 22px!important}
+@media(max-width:640px){.pv-eye{min-width:108px!important;min-height:52px!important}}
