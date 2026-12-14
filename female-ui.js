@@ -1,5 +1,5 @@
 (function(){
-  var F='assets/female/', EX=F+'ex/', IMGVER='?v=esraa1'; /* cache-bust: real Esraa start images */
+  var F='assets/female/', EX=F+'ex/', IMGVER='?v=esraa2'; /* cache-bust: real Esraa start images */
   var OFF={1:0,2:7};                 /* global exercise numbering offset per day */
   var HAVE={};for(var i=1;i<=18;i++)HAVE[i]=1;
   /* plan slug -> female start/end pair (assets/female/ex/exN_start|end.png).
