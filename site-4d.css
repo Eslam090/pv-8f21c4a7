@@ -340,3 +340,10 @@ h1,h2,h3{line-height:1.48;padding-bottom:.1em}
 #calcForm .field input,#calcForm .field select{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;position:static;float:none;margin:0}
 #calcForm .btn,#calcForm #calcErr{grid-column:1/-1;min-width:0}
 @media(max-width:760px){#calcForm{gap:9px 8px}#calcForm .field label{gap:6px;font-size:14.5px}#calcForm .field label .field-ic{flex-basis:32px;width:32px;height:32px}}
+
+/* v125 calculator spacing: label-input 8px, rows 16px, calculate button 20px below last field */
+#calcForm{row-gap:16px;column-gap:12px}
+#calcForm .field label{margin-bottom:8px}
+#calcForm #calcErr:empty{display:none}
+#calcForm .btn[type="submit"]{margin-top:4px}
+@media(max-width:760px){#calcForm{row-gap:16px;column-gap:8px}}
