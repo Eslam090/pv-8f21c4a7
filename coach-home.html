@@ -2,7 +2,7 @@
 <title>لوحة الكوتش | د. إسلام راشد</title><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cairo-ar.woff2">
 
-<meta name="theme-color" content="#dff2f1">
+<meta name="theme-color" content="#0b1220">
 <link rel="stylesheet" href="ui2.css?v=20">
 <style>
 .cch{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
@@ -112,7 +112,7 @@ html.locked #lgate{display:grid}
 #lgate a{display:inline-flex;align-items:center;min-height:48px;background:#0e7c86;color:#fff;font-weight:800;padding:12px 24px;border-radius:10px;text-decoration:none}
 </style>
 
-<link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="لوحة الكوتش | د. إسلام راشد"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="لوحة الكوتش | د. إسلام راشد"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><link rel="stylesheet" href="coach-pro.css?v=26"><style id="coach-a11y">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="لوحة الكوتش | د. إسلام راشد"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="لوحة الكوتش | د. إسلام راشد"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><link rel="stylesheet" href="coach-pro.css?v=26"><link rel="stylesheet" href="coach-exec.css?v=28"><style id="coach-a11y">
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #19a7b5;outline-offset:2px}
 img{max-width:100%;height:auto}
 .cch-main,.cch-grid>*,.cch-side>*,.u-card{min-width:0}
@@ -180,9 +180,16 @@ img{max-width:100%;height:auto}
    <button class="sec-btn" type="button" data-sec="chart" aria-pressed="false"><span class="cch-ic" data-ic="analytics" aria-hidden="true"></span><b>التحليلات</b><small>آخر 8 أسابيع</small></button>
   </nav>
   <div class="sec-panel on" data-panel="week"><section class="u-card king-dev" id="kingDev">
-   <div class="u-between"><h2 class="u-h"><span class="cch-ic" data-ic="clients" aria-hidden="true"></span>آخر أسبوع لكل لاعب</h2><a class="u-btn pri" href="coach-live.html">المتابعة</a></div>
-   <div class="king-kpis"><div class="king-kpi"><span class="cch-ic" data-ic="live" aria-hidden="true"></span><b id="kdActive">—</b><span>سجّل آخر أسبوع</span></div><div class="king-kpi"><span class="cch-ic" data-ic="clients" aria-hidden="true"></span><b id="kdLate">—</b><span>محتاج متابعة</span></div><div class="king-kpi"><span class="cch-ic" data-ic="analytics" aria-hidden="true"></span><b id="kdAvg">—</b><span>متوسط التزام الأسبوع</span></div><div class="king-kpi"><span class="cch-ic" data-ic="money" aria-hidden="true"></span><b id="kdRev">—</b><span>إيراد الشهر</span></div></div>
-   <div id="kdList"><div class="u-empty">بنجيب آخر أسبوع…</div></div>
+   <div class="u-between" style="flex-wrap:wrap;gap:8px"><h2 class="u-h"><span class="cch-ic" data-ic="clients" aria-hidden="true"></span>لوحة قيادة المدرب — آخر 7 أيام</h2><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="pv-eye" type="button" data-pv-eye aria-label="إظهار المبالغ" title="إظهار المبالغ" aria-pressed="false"><span>المبالغ</span></button><a class="u-btn pri" href="coach-live.html">المتابعة الحية</a></span></div>
+   <div class="king-kpis"><div class="king-kpi"><span class="cch-ic" data-ic="analytics" aria-hidden="true"></span><b id="kdAvg">—</b><span>متوسط الالتزام بالتسجيل</span><small>أيام فيها تسجيل من 7، لكل المتدربين</small></div><div class="king-kpi"><span class="cch-ic" data-ic="money" aria-hidden="true"></span><b id="kdRev" data-pv>—</b><span>إيراد الشهر</span><small>من مدفوعات مسجلة فعليًا</small></div><div class="king-kpi"><span class="cch-ic" data-ic="live" aria-hidden="true"></span><b id="kdActive">—</b><span>نشطين آخر 7 أيام</span><small id="kdLateSub">سجّلوا تمرين فعليًا</small></div><div class="king-kpi"><span class="cch-ic" data-ic="clients" aria-hidden="true"></span><b class="gold" id="kdBest">—</b><span>الأفضل الأسبوع ده</span><small id="kdBestSub">أكتر مجموعات مكتملة آخر 7 أيام</small></div></div>
+   <span id="kdLate" hidden>—</span>
+   <div class="exec-grid"><div>
+    <div class="exec-head" aria-hidden="true"><span>العميل والحالة</span><span>التمرين</span><span>الأكل</span><span>المية</span><span>الالتزام</span><span>الاتجاه</span></div>
+    <div id="kdList"><div class="u-empty">بنجيب سجل آخر 7 أيام…</div></div>
+    <p class="def-note">الالتزام = أيام فيها أي تسجيل (تمرين أو وجبة أو مية) من 7 أيام. الحالة «ماشي كويس» بس لو فيه مجموعات مكتملة آخر 7 أيام، وغير كده «محتاج متابعة». السهم بيظهر بس لو الأسبوع اللي قبله فيه تسجيل فعلي للمقارنة، وغير كده مكتوب «مفيش مقارنة».</p>
+   </div>
+   <div class="exec-chart"><h3>تطور التقدم — آخر 4 أسابيع</h3><p class="u-sub" style="margin:0 0 8px">مجموعات مكتملة ووجبات مسجلة كل أسبوع</p><div id="execChart"><div class="u-empty">بنجيب بيانات آخر 4 أسابيع…</div></div><p class="def-note">المصدر: مجموعات مكتملة من set_logs ووجبات من diet_logs المسجلة فعليًا، في فترات 7 أيام. الصفر يعني مفيش تسجيل في الأسبوع ده، مش رقم تقديري.</p></div>
+   </div>
   </section></div>
   <div class="sec-panel" data-panel="players"><section class="u-card" id="players-card">
     <div class="u-between" style="margin-bottom:8px"><h2 class="u-h"><span class="cch-ic" data-ic="clients" aria-hidden="true"></span>المتدربين</h2><span class="u-badge nu" id="cn">—</span></div>
@@ -211,14 +218,14 @@ img{max-width:100%;height:auto}
      <p class="u-sub" id="wsub" style="margin-top:9px">—</p>
     </section><section class="u-card">
      <h2 class="u-h" style="font-size:15px"><span class="cch-ic" data-ic="analytics" aria-hidden="true"></span>التزام النهاردة</h2>
-     <div class="cch-ring"><svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="rgba(100,116,139,.18)" stroke-width="12"/><circle id="ring" cx="66" cy="66" r="56" fill="none" stroke="#12805c" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 352"/></svg><span id="score">—</span></div>
+     <div class="cch-ring"><svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="rgba(100,116,139,.18)" stroke-width="12"/><circle id="ring" cx="66" cy="66" r="56" fill="none" stroke="#d4af37" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 352"/></svg><span id="score">—</span></div>
      <p class="u-sub" id="scoreSub" style="text-align:center;margin-top:6px">—</p>
     </section><section class="u-card"><h2 class="u-h" style="font-size:15px"><span class="cch-ic" data-ic="analytics" aria-hidden="true"></span>قبل وبعد الوزن</h2><div id="ba" class="ba-box">اختار متدرب من القائمة.</div></section></div>
   </div>
   <div class="sec-panel" data-panel="money"><div class="sec-grid money"><section class="u-card">
-     <div class="u-between"><h2 class="u-h" style="font-size:15px"><span class="cch-ic" data-ic="money" aria-hidden="true"></span>إيراد الشهر</h2><span style="display:flex;align-items:center;gap:8px"><button class="pv-eye" type="button" data-pv-eye aria-label="إخفاء المبالغ" title="إخفاء المبالغ" aria-pressed="true"><span>المبالغ</span></button><button class="u-btn" type="button" id="bPay">المدفوعات</button></span></div>
+     <div class="u-between"><h2 class="u-h" style="font-size:15px"><span class="cch-ic" data-ic="money" aria-hidden="true"></span>إيراد الشهر</h2><span style="display:flex;align-items:center;gap:8px"><button class="pv-eye" type="button" data-pv-eye aria-label="إظهار المبالغ" title="إظهار المبالغ" aria-pressed="false"><span>المبالغ</span></button><button class="u-btn" type="button" id="bPay">المدفوعات</button></span></div>
      <div class="cch-wt"><div class="cch-wn" id="rev" data-pv>—</div><span class="u-badge nu" id="revLeft">—</span></div>
-     <div class="cch-wbar" style="background:rgba(14,124,134,.14)"><b id="revFill" style="width:0%;background:linear-gradient(90deg,#19a7b5,#0e7c86)"></b></div>
+     <div class="cch-wbar" style="background:rgba(14,124,134,.14)"><b id="revFill" style="width:0%"></b></div>
      <p class="u-sub" id="revSub" data-pv-scan style="margin-top:9px">—</p><div id="revTrend" data-pv-scan></div>
     </section><section class="u-card"><h2 class="u-h" style="font-size:15px"><span class="cch-ic" data-ic="money" aria-hidden="true"></span>هدفك ماشي إزاي؟</h2><div class="tgt-grid" data-pv-scan><div class="tgt"><span>هدف الشهر</span><b id="tgtMo">—</b><small id="tgtMoSub">لسه مسجلش</small></div><div class="tgt"><span>هدف السنة</span><b id="tgtYr">—</b><small id="tgtYrSub">لسه مسجلش</small></div><div class="tgt"><span>هدف 2027</span><b id="tgt27">—</b><small id="tgt27Sub">لسه مسجلش</small></div></div></section></div></div>
   <div class="sec-panel" data-panel="chart"><section class="u-card">
@@ -232,7 +239,7 @@ img{max-width:100%;height:auto}
 </div>
 <nav class="cch-bn" aria-label="صفحات الكوتش"><a class="on" aria-current="page" href="coach-home.html">الرئيسية</a><a href="coach-clients.html">المتدربين</a><a href="coach-programs.html">البرامج</a><a href="coach-diet.html">التغذية</a><a href="coach-live.html">المتابعة الحية</a><a href="coach-analytics.html">التحليلات</a><a href="coach-money.html">المالية</a><a href="coach-team.html">الفريق</a><a href="coach-settings.html">الإعدادات</a></nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script><script src="config.js?v=5"></script>
-<script src="privacy.js?v=4" defer></script>
+<script src="privacy.js?v=5" defer></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id),sb=(window.__sb=window.__sb||supabase.createClient(SB.url,SB.key,window.SB_OPTS));
@@ -246,7 +253,7 @@ let toastT,P=[],C=[],PAY=[],PH={},late=[],bk=0,SEL=null,TD={},TDp={},selSeq=0;
 const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,rj)=>setTimeout(()=>rj(new Error('الاتصال أخد وقت طويل، حدّث الصفحة')),ms||12000))]);
 function toast(t){let e=document.querySelector('.u-toast');if(e)e.remove();e=document.createElement('div');e.className='u-toast';e.textContent=t;document.body.appendChild(e);clearTimeout(toastT);toastT=setTimeout(()=>e.remove(),2600)}
 function sheet(title,html){const s=document.createElement('div');s.className='u-sheet';s.innerHTML='<div><h3>'+title+'</h3>'+html+'<button class="u-li" data-x type="button" style="justify-content:center;margin-top:12px">إغلاق</button></div>';s.addEventListener('click',e=>{if(e.target===s||e.target.dataset.x!==undefined)s.remove()});document.body.appendChild(s);return s}
-const nm=p=>({'Esraa Mohamed Ahmed El Naggar':'إسراء النجار','Esraa El Naggar':'إسراء النجار','Esraa Mohamed':'إسراء النجار','Esraa':'إسراء النجار','Ahmed Magdy':'أحمد مجدي','Basem Saeed':'باسم سعيد','Mohamed Abu Halawa':'محمد أبو حلاوة','Dalash':'دلاش','Nancy':'نانسي'}[(p.full_name||'').trim()]||(p.full_name||'').trim()||'بدون اسم'),ini=p=>nm(p)[0];
+const nm=p=>({'Esraa Mohamed Ahmed El Naggar':'إسراء النجار','Esraa El Naggar':'إسراء النجار','Esraa Mohamed':'إسراء النجار','Esraa':'إسراء النجار','Ahmed Magdy':'أحمد مجدي','Basem Saeed':'باسم سعيد','Mohamed Abu Halawa':'محمد أبو حلاوة','Dalash':'دلاش','Nancy':'نانسي','إسراء محمد':'إسراء النجار','إسراء محمد أحمد النجار':'إسراء النجار','نانسي علام':'نانسي علام'}[(p.full_name||'').trim()]||(p.full_name||'').trim()||'بدون اسم'),ini=p=>nm(p)[0];
 const dd=s=>new Date(String(s).slice(0,10)+'T12:00:00');
 const wkOf=ph=>ph&&ph.phase_started?Math.floor(Math.max(0,(dd(iso(new Date()))-dd(ph.phase_started))/DAY)/7)+1:null;
 const pkgOf=id=>{const r=PAY.filter(x=>x.cid===id).sort((a,b)=>a.date<b.date?1:-1)[0];return r&&r.months?(r.months===1?'شهر':ar(r.months)+' شهور'):''};
@@ -366,28 +373,55 @@ function renderSide(){
  $('score').textContent=sc!=null&&sc>0?ar(sc)+'%':'لسه مسجلش';
  const C2=2*Math.PI*56,off=C2*(1-(sc||0)/100);
  $('ring').setAttribute('stroke-dasharray',(sc!=null?C2-off:0)+' 352');
- $('ring').setAttribute('stroke',sc==null?'#94a3b8':sc>=80?'#12805c':sc>=50?'#0e7c86':'#0e7c86');
+ $('ring').setAttribute('stroke',sc==null?'#94a3b8':sc>=80?'#3ecf8e':sc>=50?'#e3c565':'#f0716a');
  $('scoreSub').textContent=sc!=null?'محسوب من الوجبات والتمرين والمياه المسجلة النهاردة':'مفيش بيانات كفاية النهاردة';
 }
 function renderDev(){
- const wk=iso(new Date(Date.now()-6*DAY)),WK=window.__WK||{sets:[],meals:[],water:[]};
- const rows=P.map(p=>{const mine=C.filter(r=>r.user_id===p.id).sort((a,b)=>a.week_date<b.week_date?-1:1);
-  const wts=mine.filter(r=>r.weight!=null),last=wts[wts.length-1],first=wts[0];
-  const adh=mine.filter(r=>r.week_date>=wk&&r.adherence!=null),avg=adh.length?Math.round(adh.reduce((a,r)=>a+ +r.adherence,0)/adh.length):null;
-  const st=WK.sets.filter(r=>r.client_id===p.id&&r.done),days=new Set(st.map(r=>r.log_date)).size;
-  const meals=WK.meals.filter(r=>r.client_id===p.id&&r.done).length;
-  const water=WK.water.filter(r=>r.client_id===p.id).reduce((a,r)=>a+(+r.ml||0),0);
-  const chk=mine.some(r=>r.week_date>=wk),active=st.length>0;
-  return{p,lastW:last?+last.weight:null,delta:last&&first&&last!==first?Math.round((+last.weight-+first.weight)*10)/10:null,avg,days,sets:st.length,meals,water,chk,active}});
- const act=rows.filter(r=>r.active).length,avgs=rows.filter(r=>r.avg!=null);
- $('kdActive').textContent=act?ar(act):'لسه مسجلش';$('kdLate').textContent=rows.length-act?ar(rows.length-act):'0';
- $('kdAvg').textContent=avgs.length&&Math.round(avgs.reduce((a,r)=>a+r.avg,0)/avgs.length)>0?ar(Math.round(avgs.reduce((a,r)=>a+r.avg,0)/avgs.length))+'%':'لسه مسجلش';
+ const WK=window.__WK||{sets:[],meals:[],water:[]};
+ const dayMs=864e5,today0=dd(iso(new Date()));
+ const age=r=>Math.floor((today0-dd(r.log_date))/dayMs);
+ const inW=(r,w)=>{const a=age(r);return a>=w*7&&a<w*7+7};
+ const rows=P.map(p=>{
+  const st=WK.sets.filter(r=>r.client_id===p.id&&r.done&&inW(r,0));
+  const days=new Set(st.map(r=>r.log_date)).size;
+  const meals=WK.meals.filter(r=>r.client_id===p.id&&r.done&&inW(r,0)).length;
+  const water=WK.water.filter(r=>r.client_id===p.id&&inW(r,0)).reduce((a,r)=>a+(+r.ml||0),0);
+  const logDays=new Set([].concat(st.map(r=>r.log_date),WK.meals.filter(r=>r.client_id===p.id&&r.done&&inW(r,0)).map(r=>r.log_date),WK.water.filter(r=>r.client_id===p.id&&(+r.ml||0)>0&&inW(r,0)).map(r=>r.log_date))).size;
+  const prevSets=WK.sets.filter(r=>r.client_id===p.id&&r.done&&inW(r,1)).length;
+  const prevAny=prevSets+WK.meals.filter(r=>r.client_id===p.id&&r.done&&inW(r,1)).length+WK.water.filter(r=>r.client_id===p.id&&(+r.ml||0)>0&&inW(r,1)).length;
+  return{p,days,sets:st.length,meals,water,logDays,adh:Math.round(logDays/7*100),prevSets,prevAny,active:st.length>0}});
+ const act=rows.filter(r=>r.active).length;
+ const avg=rows.length?Math.round(rows.reduce((a,r)=>a+r.logDays,0)/(rows.length*7)*100):0;
+ const best=rows.slice().sort((a,b)=>(b.sets-a.sets)||(b.meals-a.meals)||(b.water-a.water)||nm(a.p).localeCompare(nm(b.p),'ar'))[0];
+ $('kdAvg').textContent=rows.length?ar(avg)+'%':'—';
  const mo=iso(new Date()).slice(0,7),rv=PAY.filter(x=>x.date.slice(0,7)===mo).reduce((a,b)=>a+b.amt,0);
- $('kdRev').textContent=rv?ar(Math.round(rv).toLocaleString('en'))+' ج':'لسه مسجلش';
- $('kdList').innerHTML=rows.length?rows.sort((a,b)=>(b.active-a.active)||((b.avg||0)-(a.avg||0))).map(r=>{
-  const d=r.delta==null?'وزن واحد بس':r.delta<0?'نزل '+ar(Math.abs(r.delta))+' كجم':r.delta>0?'زاد '+ar(r.delta)+' كجم':'ثابت';
-  return `<button type="button" class="king-row wk-row" data-kd="${r.p.id}"><span class="wk-name"><span class="${r.active?'king-live-dot':'king-late-dot'}"></span> <b><bdi>${esc(nm(r.p))}</bdi></b><small>${r.active?'سجّل تمرين آخر أسبوع':'مفيش تمرين مسجّل آخر أسبوع'}</small></span><span><b>${r.days?cntD(r.days):'لسه مسجلش'}</b><small>${r.sets?cntS(r.sets)+' خلّصها':'مفيش مجموعات'}</small></span><span><b>${r.meals?cntM(r.meals):'لسه مسجلش'}</b><small>مية ${r.water?ar(Math.round(r.water/100)/10)+' لتر':'لسه مسجلش'}</small></span><span><b>${r.lastW!=null?ar(r.lastW)+' كجم':'لسه مسجلش'}</b><small>${d} · متابعة ${r.chk?'اتعملت':'لسه'}</small></span><span class="u-badge wk-status ${r.active?'gn':'rd'}">${r.active?'ماشي كويس':'محتاج متابعة'}</span></button>`}).join(''):'<div class="u-empty">لسه مفيش متدربين.</div>';
+ $('kdRev').textContent=ar(Math.round(rv).toLocaleString('en'))+' ج';
+ $('kdActive').textContent=ar(act)+' من '+ar(rows.length);
+ $('kdLate').textContent=ar(rows.length-act);
+ if($('kdLateSub'))$('kdLateSub').textContent=(rows.length-act)?ar(rows.length-act)+' محتاج متابعة':'كله سجّل تمرين';
+ if(best&&best.sets>0){$('kdBest').textContent=nm(best.p);$('kdBestSub').textContent=ar(best.sets)+' مجموعة · '+ar(best.days)+' يوم تمرين · التزام '+ar(best.adh)+'%'}
+ else{$('kdBest').textContent='لسه مفيش';$('kdBestSub').textContent='مفيش مجموعات مكتملة آخر 7 أيام'}
+ if($('pfPct')){$('pfPct').textContent=rows.length?ar(Math.round(act/rows.length*100))+'%':'—';$('pfSub').textContent=ar(act)+' من '+ar(rows.length)+' سجّلوا تمرين آخر 7 أيام'}
+ $('kdList').innerHTML=rows.length?rows.slice().sort((a,b)=>(b.sets-a.sets)||(b.meals-a.meals)||nm(a.p).localeCompare(nm(b.p),'ar')).map(r=>{
+  const isBest=best&&best.sets>0&&r.p.id===best.p.id;
+  const trend=!r.prevAny?'<span class="trend-none">مفيش مقارنة</span><small>الأسبوع اللي قبله فاضي</small>'
+   :r.sets>r.prevSets?'<span class="trend-up">↑ +'+ar(r.sets-r.prevSets)+' مجموعة</span><small>عن الأسبوع اللي قبله ('+ar(r.prevSets)+')</small>'
+   :r.sets<r.prevSets?'<span class="trend-down">↓ '+ar(r.sets-r.prevSets)+' مجموعة</span><small>عن الأسبوع اللي قبله ('+ar(r.prevSets)+')</small>'
+   :'<span class="trend-flat">→ ثابت</span><small>زي الأسبوع اللي قبله ('+ar(r.prevSets)+')</small>';
+  return `<button type="button" class="wk-row${isBest?' best':''}" data-kd="${r.p.id}"><span class="wk-name"><span class="nm-line"><span class="${r.active?'king-live-dot':'king-late-dot'}"></span><b><bdi>${esc(nm(r.p))}</bdi></b>${isBest?'<span class="best-tag">★ الأفضل</span>':''}</span><small>${r.active?'سجّل تمرين آخر 7 أيام':'مفيش تمرين مسجّل آخر 7 أيام'}</small></span><span><b>${ar(r.days)} يوم · ${ar(r.sets)} مجموعة</b><small>أيام ومجموعات مكتملة</small></span><span><b>${ar(r.meals)} وجبة</b><small>وجبات مسجلة</small></span><span><b>${ar(Math.round(r.water/100)/10)} لتر</b><small>مية مسجلة</small></span><span><b>${ar(r.adh)}%</b><small>${ar(r.logDays)} من 7 أيام تسجيل</small></span><span>${trend}<span class="u-badge wk-status ${r.active?'gn':'rd'}" style="margin-top:6px">${r.active?'ماشي كويس':'محتاج متابعة'}</span></span></button>`}).join(''):'<div class="u-empty">لسه مفيش متدربين.</div>';
  $('kdList').querySelectorAll('[data-kd]').forEach(b=>b.onclick=()=>{select(b.dataset.kd);document.getElementById('rep').open=true;document.getElementById('tracker').scrollIntoView({behavior:'smooth'})});
+ /* development chart: real completed sets + meals per rolling week, last 4 */
+ const wkSets=[3,2,1,0].map(w=>WK.sets.filter(r=>r.done&&inW(r,w)).length);
+ const wkMeals=[3,2,1,0].map(w=>WK.meals.filter(r=>r.done&&inW(r,w)).length);
+ const labels=['قبل 3 أسابيع','قبل أسبوعين','الأسبوع اللي فات','آخر 7 أيام'];
+ const mx=Math.max(...wkSets,...wkMeals,1),W=340,H=190,L=34,R=14,T=22,B=30;
+ const X=i=>L+(W-L-R)*i/3,Y=v=>T+(H-T-B)*(1-v/mx);
+ const line=a=>a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
+ const grid=[0,.5,1].map(f=>{const v=Math.round(mx*f);return `<path d="M${L} ${Y(v)}H${W-R}" stroke="#2b3c5e" stroke-width="1"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="10" font-weight="800" fill="#a7b4c8">${ar(v)}</text>`}).join('');
+ const pts=(a,c)=>a.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="4" fill="${c}"/><text x="${X(i)}" y="${Y(v)-9}" text-anchor="middle" font-size="11" font-weight="900" fill="${c}">${ar(v)}</text>`).join('');
+ const xl=labels.map((s,i)=>`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#a7b4c8">${s}</text>`).join('');
+ $('execChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="direction:ltr" role="img" aria-label="رسم تطور المجموعات والوجبات آخر 4 أسابيع">${grid}<path d="${line(wkMeals)}" fill="none" stroke="#9db4d8" stroke-width="2.4" stroke-linecap="round"/>${pts(wkMeals,'#9db4d8')}<path d="${line(wkSets)}" fill="none" stroke="#e3c565" stroke-width="3" stroke-linecap="round"/>${pts(wkSets,'#e3c565')}${xl}</svg><div class="exec-legend"><span><i style="background:#e3c565"></i>مجموعات مكتملة</span><span><i style="background:#9db4d8"></i>وجبات مسجلة</span></div>`;
+ if(window.PV)PV();
 }
 function renderMoney(){
  const mo=iso(new Date()).slice(0,7),rev=PAY.filter(x=>x.date.slice(0,7)===mo),rv=rev.reduce((a,b)=>a+b.amt,0);
@@ -411,9 +445,9 @@ function renderChart(){
  const W=240,H=110,L=26,R=6,T=8,B=18,X=i=>L+(W-L-R)*(keys.length>1?i/(keys.length-1):.5),Y=v=>T+(H-T-B)*(1-Math.max(0,Math.min(100,v))/100);
  const d=pts.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
  const g=[0,50,100].map(v=>`<path d="M${L} ${Y(v)}H${W-R}" stroke="rgba(100,116,139,.25)" stroke-width="1"/><text x="${L-5}" y="${Y(v)+3.5}" text-anchor="end" font-size="9" font-weight="800" fill="#94a3b8">${ar(v)}</text>`).join('');
- const dots=pts.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="3.2" fill="#3b82f6"/>`).join('');
+ const dots=pts.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="3.2" fill="#e3c565"/>`).join('');
  const av=Math.round(pts.reduce((a,b)=>a+b,0)/pts.length);
- $('chart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;direction:ltr">${g}<path d="${d}" fill="none" stroke="#3b82f6" stroke-width="2.6" stroke-linecap="round"/>${dots}</svg><p class="u-sub" style="margin-top:6px">${av?('متوسط آخر '+ar(keys.length)+' أسبوع: <bdi dir="ltr">'+ar(av)+'%</bdi>'):'لسه مسجلش التزام'}</p>`;
+ $('chart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;direction:ltr">${g}<path d="${d}" fill="none" stroke="#e3c565" stroke-width="2.6" stroke-linecap="round"/>${dots}</svg><p class="u-sub" style="margin-top:6px">${av?('متوسط آخر '+ar(keys.length)+' أسبوع: <bdi dir="ltr">'+ar(av)+'%</bdi>'):'لسه مسجلش التزام'}</p>`;
 }
 async function select(id){
  const my=++selSeq;SEL=id;renderPlayers();renderTracker();renderSide();
@@ -584,19 +618,19 @@ function bellSheet(){
   box.innerHTML=h||'<div style="padding:10px 13px;font-weight:800;font-size:13px;color:var(--mut)">مفيش نتيجة</div>';box.style.display=''} ,120)});
  box.addEventListener('click',e=>{const a=e.target.closest('[data-p]');if(a){e.preventDefault();select(a.dataset.p);box.style.display='none';q.value=''}});
  document.addEventListener('click',ev=>{if(!ev.target.closest('.cch-search'))box.style.display='none'});
- const f8=iso(new Date(Date.now()-56*DAY)),wk7=iso(new Date(Date.now()-6*DAY));window.__WK={sets:[],meals:[],water:[]};
+ const f8=iso(new Date(Date.now()-56*DAY)),wk7=iso(new Date(Date.now()-6*DAY)),wk28=iso(new Date(Date.now()-27*DAY));window.__WK={sets:[],meals:[],water:[]};
  const [p,c,n,ph,b,ws,wm,ww,payT]=await withTimeout(Promise.all([
   sb.from('profiles').select('id,full_name,role').eq('role','trainee'),
   sb.from('checkins').select('user_id,week_date,adherence,weight').gte('week_date',f8).order('week_date',{ascending:false}).limit(2000),
   sb.from('coach_notes').select('client_id,note').like('note','PAY|%').order('id',{ascending:false}).limit(5000),
   sb.from('client_phases').select('*'),
-  sb.from('booking_requests').select('id').eq('status','pending'),sb.from('set_logs').select('client_id,log_date,done').gte('log_date',wk7).order('log_date',{ascending:false}).limit(3000),sb.from('diet_logs').select('client_id,log_date,done').gte('log_date',wk7).order('log_date',{ascending:false}).limit(3000),sb.from('diet_water').select('client_id,log_date,ml').gte('log_date',wk7).order('log_date',{ascending:false}).limit(3000),sb.from('payments').select('client_id,client_name,amount,months,paid_on').order('paid_on',{ascending:false}).limit(5000)]),15000);
+  sb.from('booking_requests').select('id').eq('status','pending'),sb.from('set_logs').select('client_id,log_date,done').gte('log_date',wk28).order('log_date',{ascending:false}).limit(3000),sb.from('diet_logs').select('client_id,log_date,done').gte('log_date',wk28).order('log_date',{ascending:false}).limit(3000),sb.from('diet_water').select('client_id,log_date,ml').gte('log_date',wk28).order('log_date',{ascending:false}).limit(3000),sb.from('payments').select('client_id,client_name,amount,months,paid_on').order('paid_on',{ascending:false}).limit(5000)]),15000);
  P=(p.data||[]);C=c.data||[];window.__WK={sets:ws.data||[],meals:wm.data||[],water:ww.data||[]};
  PAY=(n.data||[]).map(r=>{const m=/^PAY\|([0-9.]+)\|(\d{4}-\d{2}-\d{2})\|(\d+)\|?(.*)$/.exec(String(r.note||''));return m?{amt:+m[1],date:m[2],months:+m[3],name:m[4]||'',cid:r.client_id}:null}).filter(Boolean);
  const seenPay=new Set(PAY.map(x=>[x.cid,x.amt,x.date,x.months].join('|')));
  ((payT&&payT.data)||[]).forEach(r=>{const x={amt:+r.amount,date:String(r.paid_on||'').slice(0,10),months:+r.months||0,name:r.client_name||'',cid:r.client_id};const k=[x.cid,x.amt,x.date,x.months].join('|');if(x.date&&!seenPay.has(k)){seenPay.add(k);PAY.push(x)}});
  (ph.data||[]).forEach(r=>PH[r.client_id]=r);bk=(b.data||[]).length;
- const seen=new Set(window.__WK.sets.filter(r=>r.done).map(r=>r.client_id));
+ const seen=new Set(window.__WK.sets.filter(r=>r.done&&r.log_date>=wk7).map(r=>r.client_id));
  late=P.filter(x=>!seen.has(x.id));
  const bkeys=late.map(x=>'l'+x.id).concat(bk?['b'+bk]:[]);let sn=[];try{sn=JSON.parse(localStorage.getItem('cchBellSeen')||'[]')}catch(e){}
  const un=bkeys.filter(k=>!sn.includes(k)).length;
