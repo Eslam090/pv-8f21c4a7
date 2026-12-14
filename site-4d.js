@@ -1,8 +1,4 @@
 (function(){
-  var boy=document.getElementById('charBoy'),girl=document.getElementById('charGirl');
-  if(boy){var bv=boy.dataset.pose||'POSE_COACH';if(window[bv])boy.src=window[bv];}
-  if(girl){var gv=girl.dataset.pose||'POSE_F_COACH';if(window[gv])girl.src=window[gv];}
-  document.querySelectorAll('img[data-pose]').forEach(function(img){var v=img.dataset.pose;if(window[v])img.src=window[v];});
   var goalOut=document.getElementById('goalOut'),chosenGoal='';
   document.querySelectorAll('.goal').forEach(function(b){
     b.addEventListener('click',function(){
