@@ -545,3 +545,25 @@ h1 .cch-ic,h2 .cch-ic{margin-inline-end:8px}
 body.coach-v18 .cch-bn{grid-template-columns:repeat(9,minmax(0,1fr))!important}
 @media(max-width:900px){aside.cch-nav{display:contents!important}aside.cch-nav>*:not(.cch-add){display:none!important}aside.cch-nav .cch-add{position:fixed;inset-inline-end:12px;bottom:96px;z-index:41;width:auto!important;min-height:48px!important;padding:12px 18px!important;border-radius:999px!important;box-shadow:0 14px 30px -12px rgba(16,42,67,.5)!important}.cch-main,.fin-main,.team-main,.live-main{padding-bottom:176px!important}}
 @media(max-width:560px){body.coach-v18 .cch-bn a{font-size:10px!important;padding:4px 1px!important}}
+
+/* v20 Arabic clipping fix: amounts/eye buttons + trainee names/cards (all coach pages).
+   Root cause: fixed 48px height + line-height 1.2/1.4 cropped Arabic ascenders/descenders. */
+.pv-eye{height:auto!important;min-height:52px!important;min-width:112px!important;max-width:100%!important;padding:7px 14px!important;line-height:1.9!important;overflow:visible!important;white-space:nowrap!important;flex:0 1 auto!important}
+.pv-eye span{display:inline-block!important;height:auto!important;max-height:none!important;line-height:1.9!important;padding-block:2px!important;overflow:visible!important;white-space:nowrap!important;text-overflow:clip!important}
+.pv-eye svg{flex:0 0 22px!important}
+.fin-head,.u-between{flex-wrap:wrap!important;row-gap:8px}
+.fin-head .u-btn,#bPay{height:auto!important;min-height:52px!important;line-height:1.9!important;padding-block:7px!important;overflow:visible!important;white-space:nowrap!important}
+.acs-eye{width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;overflow:visible!important}
+h1,h2,.u-h,.u-h2{height:auto!important;max-height:none!important;line-height:1.7!important;padding-block:2px!important;overflow:visible!important;white-space:normal!important;text-overflow:clip!important}
+.plr{height:auto!important;min-height:66px!important;max-height:none!important;overflow:visible!important;align-items:center!important;padding-block:10px!important;line-height:1.7!important}
+.pl-main{min-width:0!important;height:auto!important;max-height:none!important;overflow:visible!important}
+.pl-name,.plr b{display:block;height:auto!important;max-height:none!important;line-height:1.9!important;padding-block:2px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:break-word!important}
+.pl-pkg,.plr small{display:block;height:auto!important;max-height:none!important;line-height:1.8!important;padding-block:1px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:break-word!important}
+.pl-status,.wk-status,.status{height:auto!important;min-height:52px!important;max-height:none!important;line-height:1.75!important;padding-block:7px!important;overflow:visible!important;white-space:normal!important;text-overflow:clip!important}
+#players{padding-top:6px!important;padding-bottom:6px!important;scroll-padding-block:6px}
+.wk-name,.row .name,.cl-h>div{min-width:0!important;height:auto!important;max-height:none!important;overflow:visible!important}
+.wk-name b,.row .name b,.cl-h b,.cch-rep-t b,.u-li b{height:auto!important;max-height:none!important;line-height:1.85!important;padding-block:2px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:break-word!important}
+.cl-h b a{display:inline-block;line-height:1.85!important;padding-block:2px!important;overflow:visible!important}
+.wk-name small,.row small,.cl-h small,.cl-g b,.cch-rep-t small,.u-li small,.king-row small{height:auto!important;max-height:none!important;line-height:1.8!important;padding-block:1px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:break-word!important}
+.cl,.king-row,.wk-row,.row,.u-li{height:auto!important;max-height:none!important;overflow:visible!important}
+@media(max-width:640px){.pv-eye{min-width:108px!important}.plr{min-height:64px!important}}
