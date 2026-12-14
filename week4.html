@@ -7,7 +7,15 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0A0A12">
 <link rel="preconnect" href="https://lgutkwkezliikzqmibih.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"><link rel="stylesheet" href="fonts.css?v=1"><link rel="stylesheet" href="trainee-gold.css?v=62">
-<link rel="manifest" href="manifest-trainee.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"><link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="اختيار الأسبوع — Dr Fit"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="اختيار الأسبوع — Dr Fit"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><link rel="stylesheet" href="trainee-fix.css?v=1"></head>
+<link rel="manifest" href="manifest-trainee.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"><link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="اختيار الأسبوع — Dr Fit"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="اختيار الأسبوع — Dr Fit"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><link rel="stylesheet" href="trainee-fix.css?v=2"><script>/* pre-paint gender gate: cached gender only, never male default */
+(function(){try{var s=null;for(var k=0;k<localStorage.length;k++){var key=localStorage.key(k);if(key&&/^sb-.*-auth-token$/.test(key)){s=JSON.parse(localStorage.getItem(key));break}}
+var uid=new URLSearchParams(location.search).get('client')||(s&&s.user&&s.user.id);
+var c=JSON.parse(localStorage.getItem('drfit-gender')||'null');
+var g=(uid&&c&&c.id===uid&&c.g)?c.g:((!uid&&c&&c.g)?c.g:'');
+if(g){window.TRAINEE_GENDER=g;document.documentElement.classList.add('gender-'+g)}
+else document.documentElement.classList.add('gender-pending');
+}catch(e){document.documentElement.classList.add('gender-pending')}})();
+</script></head>
 <body class="tg tg-dark">
 <div class="tg-wrap">
   <header class="tg-header">
@@ -54,7 +62,7 @@
   <a href="more.html" class="on" aria-current="page"><img class="tg-nav-char" src="logo-face.svg?v=brand1" alt="" width="240" height="240" loading="lazy" decoding="async"><span>المزيد</span></a>
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
-<script src="config.js?v=5"></script><script src="trainee-guard.js?v=1"></script>
+<script src="config.js?v=5"></script><script src="trainee-guard.js?v=2"></script>
 <script>
 (function(){
   "use strict";
@@ -107,7 +115,7 @@
       var lbl=String(x.section_label||"").trim();
       if(x.section==="REST"||lbl==="يوم راحة")return;
       sections[x.section||lbl]=1});
-    var targetDays=Math.max(1,Object.keys(sections).length||3);
+    var targetDays=Object.keys(sections).length||null; /* no invented target */
     var curMon=monday(new Date());
     var earliest=curMon;
     sets.concat(diet).forEach(function(x){if(!x.log_date)return;
@@ -123,7 +131,7 @@
       diet.forEach(function(x){if(x.log_date>=sIso&&x.log_date<eIso&&x.items_done&&x.items_done.length)dDays[x.log_date]=1});
       checks.forEach(function(x){if(x.week_date>=sIso&&x.week_date<eIso){hasCheck=true;if(x.weight)weight=x.weight}});
       var nw=Object.keys(wDays).length,nd=Object.keys(dDays).length;
-      var pct=Math.round(100*(Math.min(1,nw/targetDays)+Math.min(1,nd/7)+(hasCheck?1:0))/3);
+      var pct=targetDays?Math.round(100*(Math.min(1,nw/targetDays)+Math.min(1,nd/7)+(hasCheck?1:0))/3):Math.round(100*(Math.min(1,nd/7)+(hasCheck?1:0))/2);
       weeks.push({start:start,sIso:sIso,nw:nw,nd:nd,check:hasCheck,weight:weight,pct:pct,cur:sIso===iso(curMon)});
     }
     set("heroPill","أسابيع مسجلة: "+weeks.length);
@@ -137,7 +145,7 @@
         +'<span class="tg-ring" style="--p:'+w.pct+'%"><i>'+w.pct+'%</i></span>'
         +'<b>'+(w.cur?"الأسبوع الحالي":"أسبوع "+fmtDate(w.start))+'</b>'
         +'<span>'+fmtDate(w.start)+" – "+fmtDate(end)+'</span>'
-        +'<span>تمرين '+w.nw+" من "+targetDays+" · تغذية "+w.nd+" من 7"+'</span></button>';
+        +'<span>تمرين '+w.nw+(targetDays?" من "+targetDays:"")+" · تغذية "+w.nd+" من 7"+'</span></button>';
     }).join(""));
     document.querySelectorAll(".tg-week").forEach(function(b){
       b.addEventListener("click",function(){
@@ -150,7 +158,7 @@
         var end=new Date(w.start);end.setDate(end.getDate()+6);
         var det=document.createElement("div");det.className="tg-week-detail";
         det.innerHTML='<p class="tg-note" style="margin:0 0 10px">'
-          +"تمرين: "+w.nw+" من "+targetDays+" أيام · تغذية: "+w.nd+" من 7 أيام · متابعة أسبوعية: "+(w.check?"مسجلة":"غير مسجلة")
+          +"تمرين: "+w.nw+(targetDays?" من "+targetDays+" أيام":"")+" · تغذية: "+w.nd+" من 7 أيام · متابعة أسبوعية: "+(w.check?"مسجلة":"غير مسجلة")
           +(w.weight?" · وزن المتابعة: "+esc(w.weight)+" كجم":"")+'</p>'
           +'<div class="tg-btn-row"><a class="tg-btn tg-btn-secondary" href="log4.html?week='+w.sIso+'">سجل تمارين الأسبوع</a>'
           +'<a class="tg-btn tg-btn-primary" href="progress4.html">تقرير التقدم</a></div>';
@@ -161,7 +169,7 @@
   })().catch(function(){showEmpty("تعذر تحميل أسابيعك، حدّث الصفحة.")});
 })();
 </script>
-<script src="female-ui.js?v=14"></script>
-<script defer src="ex-sheet.js?v=3"></script>
+<script src="female-ui.js?v=15"></script>
+<script defer src="ex-sheet.js?v=4"></script>
 </body>
 </html>

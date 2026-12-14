@@ -14,7 +14,7 @@
 (function(){
   'use strict';
   var page=(location.pathname.split('/').pop()||'').toLowerCase();
-  var EXEMPT={'login.html':1,'welcome4.html':1,'signup.html':1};
+  var EXEMPT={'login.html':1,'signup.html':1};
   /* theme lock: approved dark colourful everywhere, no light toggle */
   try{localStorage.setItem('tvtheme','dark')}catch(e){}
   document.documentElement.removeAttribute('data-theme');
@@ -92,7 +92,11 @@
     });
     /* bell -> notifications, share stays share */
     document.querySelectorAll('#bBell,.tg-bell,[data-bell]').forEach(function(b){
-      if(b.tagName==='A'){b.setAttribute('href','notifications.html');return;}
+      var lbl=(b.getAttribute('aria-label')||'')+' '+(b.textContent||'');
+      var href=b.getAttribute('href')||'';
+      var isBell=/إشعار|notifications/.test(lbl)||/notifications\.html/.test(href);
+      if(!isBell)return; /* back/home links keep their own destination */
+      if(b.tagName==='A'){b.setAttribute('href','notifications.html'+(window.TG_COACH&&cid?'?client='+encodeURIComponent(cid):''));return;}
       b.addEventListener('click',function(e){
         e.preventDefault();e.stopPropagation();
         location.href='notifications.html'+(window.TG_COACH&&cid?'?client='+encodeURIComponent(cid):'');
@@ -105,6 +109,22 @@
       a.classList.toggle('on',on);
       if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
     });
+    /* coach preview: keep ?client= on internal trainee links */
+    if(window.TG_COACH&&cid){
+      document.querySelectorAll('a[href]').forEach(function(a){
+        var h=a.getAttribute('href')||'';
+        if(!/^[a-z0-9-]+\.html(\?[^#]*)?(#.*)?$/i.test(h))return;
+        if(/^(login|signup|index|coach-)/i.test(h))return;
+        try{var u=new URL(h,location.href);if(!u.searchParams.get('client'))u.searchParams.set('client',cid);
+        a.setAttribute('href',u.pathname.split('/').pop()+u.search+u.hash);}catch(e){}
+      });
+      /* account settings are the trainee's own: hide in preview */
+      document.querySelectorAll('a[href^="account.html"],#rPw,#pwGo,.tg-acc-settings').forEach(function(el){
+        var row=el.closest('.tg-menu-row,section,li')||el;
+        if(el.id==='rPw'||el.id==='pwGo')row=el;
+        row.style.display='none';row.setAttribute('aria-hidden','true');
+      });
+    }
     /* coach preview = read-only */
     if(window.TG_COACH&&!window.TG_OWN){
       document.documentElement.classList.add('tg-readonly');

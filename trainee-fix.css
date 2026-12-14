@@ -88,3 +88,38 @@ html body #bSet,html body .thm,html body [data-theme-toggle]{display:none!import
   font-family:"Noto Sans Arabic",system-ui,sans-serif;
 }
 html.tg-readonly body{padding-bottom:56px!important}
+
+/* ===== v2 full review ===== */
+/* restore colourful accent gradients (v1 flattened cards) */
+html body .tg-acc-green{background-image:linear-gradient(150deg,rgba(61,220,151,.16),rgba(20,20,31,0) 55%)!important}
+html body .tg-acc-orange{background-image:linear-gradient(150deg,rgba(255,159,67,.17),rgba(20,20,31,0) 55%)!important}
+html body .tg-acc-blue{background-image:linear-gradient(150deg,rgba(69,196,255,.16),rgba(20,20,31,0) 55%)!important}
+html body .tg-acc-purple{background-image:linear-gradient(150deg,rgba(167,139,250,.17),rgba(20,20,31,0) 55%)!important}
+html body .tg-acc-rose{background-image:linear-gradient(150deg,rgba(251,113,133,.16),rgba(20,20,31,0) 55%)!important}
+html body .tg-acc-teal{background-image:linear-gradient(150deg,rgba(45,212,191,.16),rgba(20,20,31,0) 55%)!important}
+html body .tg-acc-gold{background-image:linear-gradient(150deg,rgba(255,201,60,.18),rgba(20,20,31,0) 55%)!important}
+/* gender gate: no character/avatar/muscle flash until gender is known */
+html.gender-pending [data-char],html.gender-pending .tg-brand img,html.gender-pending .tg-avatar img,
+html.gender-pending .tg-nav-char,html.gender-pending .charwrap,html.gender-pending .pc-art img{visibility:hidden!important}
+html.gender-female img[src*="icon-face-male"]:not(.is-female-avatar){visibility:hidden!important}
+/* male muscle icons consistently visible */
+html body .tg-muscle-ico{visibility:visible!important;opacity:1!important}
+html.gender-pending .tg-muscle-ico{visibility:hidden!important}
+/* coach read-only bar sits ABOVE the bottom nav, never covering it */
+.tg-readonly-bar{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;border-radius:12px;margin-inline:10px}
+html.tg-readonly body{padding-bottom:150px!important}
+@media(min-width:901px){.tg-readonly-bar{bottom:14px!important}}
+/* header squeeze + workout chips at 390px */
+@media(max-width:430px){
+ html body .tg-header{gap:8px!important}
+ html body .tg-header-text{min-width:0!important;flex:1 1 auto!important}
+ html body .tg-name{font-size:21px!important;line-height:1.35!important;overflow-wrap:break-word!important}
+ html body .tg-bell{min-width:48px!important;min-height:48px!important;flex:0 0 auto!important}
+ html body .tg-wo-chips{display:flex!important;flex-wrap:wrap!important;gap:6px!important;overflow:visible!important}
+ html body .tg-wo-chips>*{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:100%!important}
+ html body .tg-chip{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;height:auto!important;line-height:1.5!important}
+}
+/* login eye/back touch targets */
+html body .eye{min-width:48px!important;min-height:48px!important;width:48px!important;height:48px!important}
+html body .back{display:inline-flex!important;align-items:center!important;min-height:48px!important;padding:10px 4px!important}
+html body .fr button{min-height:48px!important}

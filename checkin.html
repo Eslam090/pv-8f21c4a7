@@ -7,7 +7,15 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0A0A12">
 <link rel="preconnect" href="https://lgutkwkezliikzqmibih.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"><link rel="stylesheet" href="fonts.css?v=1"><link rel="stylesheet" href="trainee-gold.css?v=62">
-<link rel="manifest" href="manifest-trainee.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"><style>@media(max-width:900px){.tg-wrap,body.tg-dark .tg-wrap{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}</style><link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="متابعة الأسبوع — Dr Fit"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="متابعة الأسبوع — Dr Fit"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><link rel="stylesheet" href="trainee-fix.css?v=1"></head>
+<link rel="manifest" href="manifest-trainee.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"><style>@media(max-width:900px){.tg-wrap,body.tg-dark .tg-wrap{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}</style><link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="متابعة الأسبوع — Dr Fit"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="متابعة الأسبوع — Dr Fit"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><link rel="stylesheet" href="trainee-fix.css?v=2"><script>/* pre-paint gender gate: cached gender only, never male default */
+(function(){try{var s=null;for(var k=0;k<localStorage.length;k++){var key=localStorage.key(k);if(key&&/^sb-.*-auth-token$/.test(key)){s=JSON.parse(localStorage.getItem(key));break}}
+var uid=new URLSearchParams(location.search).get('client')||(s&&s.user&&s.user.id);
+var c=JSON.parse(localStorage.getItem('drfit-gender')||'null');
+var g=(uid&&c&&c.id===uid&&c.g)?c.g:((!uid&&c&&c.g)?c.g:'');
+if(g){window.TRAINEE_GENDER=g;document.documentElement.classList.add('gender-'+g)}
+else document.documentElement.classList.add('gender-pending');
+}catch(e){document.documentElement.classList.add('gender-pending')}})();
+</script></head>
 <body class="tg tg-dark">
 <div class="tg-wrap">
 
@@ -191,7 +199,7 @@
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
-<script src="config.js?v=5"></script><script src="trainee-guard.js?v=1"></script>
+<script src="config.js?v=5"></script><script src="trainee-guard.js?v=2"></script>
 <script>
 (function(){
   "use strict";
@@ -240,7 +248,7 @@
       clearTimeout(bubbleT);bubbleT=setTimeout(function(){bubble.classList.remove("show")},3600)}
   }
   var _ct2=$("charTap");if(_ct2)_ct2.addEventListener("click",function(){charReact(LINES[lineIdx++%LINES.length])});
-  $("adh").addEventListener("input",function(){set("adhv",this.value+"%")});
+  $("adh").addEventListener("input",function(){window.__adhTouched=true;set("adhv",this.value+"%")});
 
   function paintHist(rows){
     html("hist",rows.length?rows.slice(0,5).map(function(r){
@@ -276,7 +284,7 @@
     ]);
     var prof=(R[0]&&R[0].data)||{};
     var rows=(R[1]&&R[1].data)||[];
-    window.TRAINEE_GENDER=(window.TRAINEE_GENDER||(function(){try{if(typeof prof!=="undefined"&&prof&&prof.gender)return prof.gender;if(typeof P!=="undefined"&&P&&P.gender)return P.gender}catch(e){}return "male"})());set("pname",prof.full_name?("إزيك يا "+String(prof.full_name).trim().split(/\s+/)[0]):"متابعة الأسبوع");
+    window.TRAINEE_GENDER=window.TRAINEE_GENDER||(function(){try{if(typeof prof!=="undefined"&&prof&&prof.gender)return prof.gender;if(typeof P!=="undefined"&&P&&P.gender)return P.gender}catch(e){}return ""})();set("pname",prof.full_name?("إزيك يا "+String(prof.full_name).trim().split(/\s+/)[0]):"متابعة الأسبوع");
     $("appMain").hidden=false;
 
     EXISTING=rows.filter(function(r){
@@ -330,7 +338,7 @@
         chest:num("chest"),shoulder_cm:num("shoulder"),arm:num("arm"),
         forearm_cm:num("forearm"),thigh:num("thigh"),calf_cm:num("calf"),
         hips:num("hips"),sleep_hours:num("sleep"),steps:num("steps"),
-        adherence:+$("adh").value,energy:en?+en.value:null,
+        adherence:window.__adhTouched?+$("adh").value:(EXISTING&&EXISTING.adherence!=null?+EXISTING.adherence:null),energy:en?+en.value:null,
         notes:$("notes").value.trim()||null};
       var b=$("go");b.disabled=true;b.textContent="جارٍ الحفظ…";
       var r;
@@ -359,7 +367,7 @@
 </script>
 
 <script defer src="poses/pose-measure.js?v=1"></script>
-<script defer src="hero-char.js?v=19"></script>
-<script src="female-ui.js?v=14"></script>
+<script defer src="hero-char.js?v=20"></script>
+<script src="female-ui.js?v=15"></script>
 </body>
 </html>
