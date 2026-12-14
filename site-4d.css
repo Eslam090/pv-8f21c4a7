@@ -287,3 +287,33 @@ footer{padding:11px 16px 12px;gap:4px 14px}
  details{padding:8px 12px;margin:5px 0}
  footer{padding:10px 12px}
 }
+
+/* v121 prominent icons: bigger, high contrast, fixed boxes, text positions unchanged */
+.ic.big,.sicon{width:64px;height:64px;border-radius:20px;flex:0 0 64px}
+.ic.big svg,.sicon svg{width:34px;height:34px;stroke-width:2.45}
+.icon-panel>*:nth-child(3n+1) .ic.big,.services>*:nth-child(3n+1) .sicon{background:linear-gradient(145deg,#24466e,#10243e);color:#ffd66e;border:2px solid #d9b45c}
+.icon-panel>*:nth-child(3n+2) .ic.big,.services>*:nth-child(3n+2) .sicon{background:linear-gradient(145deg,#f4cf72,#c9972f);color:#10243e;border:2px solid #fff0bd}
+.icon-panel>*:nth-child(3n) .ic.big,.services>*:nth-child(3n) .sicon{background:#fff;color:#8a5d08;border:2px solid #d9b45c}
+.card-ic{width:52px;height:52px;flex:0 0 52px;border-radius:16px;background:#10243e;color:#ffd66e;border:2px solid #d9b45c}
+.card-ic svg{width:28px;height:28px;stroke-width:2.45}
+.plan.featured .card-ic{background:#fff;color:#8a5d08}
+.banner-ic{width:60px;height:60px;flex-basis:60px;border-radius:18px;background:#10243e;color:#ffd66e;border:2px solid #d9b45c}
+.banner-ic svg{width:32px;height:32px;stroke-width:2.45}
+.field-ic{width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:#10243e;color:#ffd66e;border:1.5px solid #d9b45c}
+.field-ic svg{width:20px;height:20px;stroke-width:2.5}
+.out-ic{width:48px;height:48px;flex:0 0 48px;background:#10243e;color:#ffd66e;border:2px solid #d9b45c}
+.out-ic svg{width:26px;height:26px;stroke-width:2.5}
+.sum-ic{width:44px;height:44px;flex:0 0 44px;background:#10243e;color:#ffd66e;border:2px solid #d9b45c}
+.sum-ic svg{width:24px;height:24px;stroke-width:2.5}
+.goal .btn-ic{width:28px;height:28px;flex:0 0 28px;color:#8a5d08}
+.goal .btn-ic svg{width:26px;height:26px;stroke-width:2.5}
+.goal[aria-pressed="true"] .btn-ic{color:#ffd66e}
+.btn .btn-ic{width:24px;height:24px;flex:0 0 24px}
+.btn .btn-ic svg{width:22px;height:22px;stroke-width:2.5}
+h1,h2,h3{line-height:1.48;padding-bottom:.1em}
+@media(max-width:760px){
+ .ic.big,.sicon{width:56px;height:56px;flex-basis:56px;border-radius:18px}
+ .ic.big svg,.sicon svg{width:30px;height:30px}
+ .card-ic{width:48px;height:48px;flex-basis:48px}.card-ic svg{width:26px;height:26px}
+ .banner-ic{width:54px;height:54px;flex-basis:54px}.banner-ic svg{width:29px;height:29px}
+}
