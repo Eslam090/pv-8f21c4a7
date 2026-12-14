@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>معاينة الجولة التانية — برنامج التمرين</title>
+<title>معاينة الجولة التانية — برنامج التمرين — Dr Fit</title>
 <link rel="stylesheet" href="ds4.css?v=5">
 <style>
 :root{--sw:#ECE7D5;--ws:#837D75;--dc:#806055;--cr:#A33633;--ov:#30292A;--crL:#C05B52;--card:#F6F2E7;--paper:#FBF8F0}
@@ -121,7 +121,7 @@ body{margin:0;background:var(--sw);font-family:Alexandria,system-ui,sans-serif;c
   var done=days.filter(function(d){return d.state==='ok'}).length;
   var h='';
   h+='<div class="sec"><div class="hd"><b>١ · كروت صور كاملة العرض</b><span>الصورة تملأ الكارت</span></div><div class="p6v1">'
-   +days.map(function(d){return '<a href="#"><img src="'+d.big+'" alt=""><span class="sc"></span>'
+   +days.map(function(d){return '<a href="#"><img loading="lazy" decoding="async" src="'+d.big+'" alt=""><span class="sc"></span>'
     +'<span class="pill '+(d.state==='ok'?'ok':'')+'">'+(d.state==='ok'?CHK+' مكتمل':num(d.n)+' / '+num(d.tot))+'</span>'
     +'<span class="pb"><i style="width:'+d.pct+'%"></i></span>'
     +'<span class="ct"><span class="num">يوم '+num(d.i+1)+'</span><span class="nm">'+esc(d.label)+'</span>'
@@ -131,10 +131,10 @@ body{margin:0;background:var(--sw);font-family:Alexandria,system-ui,sans-serif;c
    +'<div class="ttl"><b>برنامجك</b><span>'+num(done)+' / '+num(days.length)+' مكتمل</span></div>'
    +days.map(function(d){return '<a class="r '+d.state+(d.sec===cur.sec?' cur':'')+'" href="#"><span class="n">'+num(d.i+1)+'</span>'
     +'<span class="tx"><b>'+esc(d.label)+'</b><i>'+esc(TAG[d.i]||'')+'</i><span class="bar"><i style="width:'+d.pct+'%"></i></span></span>'
-    +'<img class="th" src="'+d.img+'" alt=""></a>'}).join('')
+    +'<img loading="lazy" decoding="async" class="th" src="'+d.img+'" alt=""></a>'}).join('')
    +'</div></div>';
   h+='<div class="sec"><div class="hd"><b>٣ · ديك شرائح يتسحب</b><span>يوم واحد في الشاشة</span></div><div class="p6v3"><div class="deck">'
-   +days.map(function(d){return '<a class="sl" href="#"><img src="'+d.big+'" alt=""><span class="sc"></span><span class="ct">'
+   +days.map(function(d){return '<a class="sl" href="#"><img loading="lazy" decoding="async" src="'+d.big+'" alt=""><span class="sc"></span><span class="ct">'
     +'<span class="big">'+num(d.i+1)+'</span><span class="nm">'+esc(d.label)+'</span>'
     +'<span class="mt"><span class="chip">'+esc(TAG[d.i]||'')+'</span><span class="chip">'+num(d.n)+' / '+num(d.tot)+'</span></span></span></a>'}).join('')
    +'</div><div class="dots">'+days.map(function(d){return '<i class="'+(d.sec===cur.sec?'on':'')+'"></i>'}).join('')+'</div></div></div>';
@@ -143,7 +143,7 @@ body{margin:0;background:var(--sw);font-family:Alexandria,system-ui,sans-serif;c
    +days.map(function(d){return '<a class="r '+d.state+(d.sec===cur.sec?' cur':'')+'" href="#">'
     +'<span><span class="idx">'+String(d.i+1).padStart(2,'0')+'</span><span class="nm">'+esc(d.label)+'</span>'
     +'<span class="sub">'+esc(TAG[d.i]||'')+' · '+num(d.n)+' / '+num(d.tot)+'</span></span>'
-    +'<img class="im" src="'+d.big+'" alt=""></a>'}).join('')
+    +'<img loading="lazy" decoding="async" class="im" src="'+d.big+'" alt=""></a>'}).join('')
    +'<div class="ft"><span>تابع — اليوم '+num(cur.i+1)+'</span><em>'+num(done)+' / '+num(days.length)+'</em></div>'
    +'</div></div>';
   var W=346,H=440;
@@ -158,7 +158,7 @@ body{margin:0;background:var(--sw);font-family:Alexandria,system-ui,sans-serif;c
    v5+='<span class="lb '+(p.x>W/2?'r':'')+'" style="top:'+top+';left:'+lbLeft+';right:'+lbRight+'">'+esc(d.label)+'<i>'+num(d.n)+' / '+num(d.tot)+' تمرين</i></span>';
   });
   var cp=pts[cur.i];
-  if(window.HERO_CHAR){v5+='<img class="ch" src="'+window.HERO_CHAR+'" alt="" style="left:'+(cp.x/W*100).toFixed(2)+'%;top:'+((cp.y-24)/H*100).toFixed(2)+'%">';}
+  if(window.HERO_CHAR){v5+='<img loading="lazy" decoding="async" class="ch" src="'+window.HERO_CHAR+'" alt="" style="left:'+(cp.x/W*100).toFixed(2)+'%;top:'+((cp.y-24)/H*100).toFixed(2)+'%">';}
   v5+='<span class="you" style="left:'+(cp.x/W*100).toFixed(2)+'%;top:'+((cp.y+30)/H*100).toFixed(2)+'%">إنت هنا</span>';
   v5+='</div></div>';
   h+='<div class="sec"><div class="hd"><b>٥ · مسار / خريطة</b><span>الأسبوع طريق والشخصية على نود النهاردة</span></div>'+v5+'</div>';
