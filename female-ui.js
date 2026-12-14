@@ -24,7 +24,12 @@
   /* transparent PNG set: assets/exercises/<slug>-start|end.png — exactly the
      paths plan_exercises.image_start / image_end carry. Probed at runtime, so a
      missing file keeps the old character pair instead of showing a broken img. */
-  var PNGDIR='assets/exercises/', PNGVER='?v=png1', PNG_CACHE={};
+  var PNGVER='?v=png1', PNG_CACHE={};
+  /* female trainees use the female shoot in assets/exercises/female/, everyone
+     else the gold set in assets/exercises/; the second dir is the fallback so a
+     partially uploaded set never leaves a card blank */
+  function pngDirs(){ return female() ? ['assets/exercises/female/','assets/exercises/'] : ['assets/exercises/']; }
+  function pngUrl(dir,slug,v,ext){ return dir+slug+'-'+v+'.'+ext+PNGVER; }
   function probePng(url){
     return new Promise(function(res){
       if(PNG_CACHE[url]!==undefined)return res(PNG_CACHE[url]);
@@ -34,28 +39,54 @@
       i.src=url;
     });
   }
-  function setPng(fg,slug,v,hasEnd){
-    var im=fg.querySelector('img'),b=fg.querySelector('b');
-    if(im){im.classList.remove('is-female-pose');im.classList.remove('tg-ex-photo');
-      im.classList.add('tg-ex-png');im.src=PNGDIR+slug+'-'+v+'.png'+PNGVER;}
+  function setPng(fg,slug,v,hasEnd,kind,dir){
+    var b=fg.querySelector('b'),im=fg.querySelector('img'),pic=fg.querySelector('picture');
+    var webp=pngUrl(dir,slug,v,'webp'),png=pngUrl(dir,slug,v,'png');
+    if(kind==='webp'){
+      if(!pic){
+        pic=document.createElement('picture');
+        var so=document.createElement('source');
+        so.type='image/webp';so.setAttribute('srcset',webp);
+        pic.appendChild(so);
+        if(im&&im.parentNode===fg)fg.replaceChild(pic,im);else fg.insertBefore(pic,b||null);
+        if(im)pic.appendChild(im);
+        im=pic.querySelector('img');
+      }else{
+        var s0=pic.querySelector('source');if(s0)s0.setAttribute('srcset',webp);
+      }
+      if(im)im.src=png;
+    }else{
+      if(pic){var s1=pic.querySelector('source');if(s1)s1.remove();}
+      if(im)im.src=png;
+    }
+    if(im){im.classList.remove('is-female-pose');im.classList.remove('tg-ex-photo');im.classList.add('tg-ex-png');}
     if(b){b.textContent=(v==='end'?'نهاية':'بداية');b.style.display=hasEnd?'':'none';}
     fg.setAttribute('data-png','1');fg.setAttribute('data-slug',slug);
-    fg.setAttribute('data-v',v);
+    fg.setAttribute('data-kind',kind);fg.setAttribute('data-dir',dir);fg.setAttribute('data-v',v);
     fg.setAttribute('aria-label',hasEnd?'تبديل صورة بداية ونهاية التمرين':'صورة التمرين');
   }
   function tryPng(fg,slug){
     if(!slug||fg.getAttribute('data-pngchk'))return;
     fg.setAttribute('data-pngchk','1');
-    var s=PNGDIR+slug+'-start.png'+PNGVER, e=PNGDIR+slug+'-end.png'+PNGVER;
-    probePng(s).then(function(ok){
-      if(!ok)return;
-      return probePng(e).then(function(hasEnd){
-        var hd=fg.closest?fg.closest('.tg-ex-head'):null;
-        if(hd){hd.classList.add('has-png');hd.classList.remove('has-photo');}
-        fg.removeAttribute('data-photo');
-        setPng(fg,slug,'start',hasEnd);
+    function done(kind,hasEnd,dir){
+      var hd=fg.closest?fg.closest('.tg-ex-head'):null;
+      if(hd){hd.classList.add('has-png');hd.classList.remove('has-photo');}
+      fg.removeAttribute('data-photo');
+      setPng(fg,slug,'start',hasEnd,kind,dir);
+    }
+    var dirs=pngDirs();
+    function step(i){
+      if(i>=dirs.length)return;
+      var d=dirs[i];
+      return probePng(pngUrl(d,slug,'start','webp')).then(function(hasWebp){
+        if(hasWebp)return probePng(pngUrl(d,slug,'end','webp')).then(function(e){done('webp',e,d)});
+        return probePng(pngUrl(d,slug,'start','png')).then(function(ok){
+          if(!ok)return step(i+1);
+          return probePng(pngUrl(d,slug,'end','png')).then(function(e){done('png',e,d)});
+        });
       });
-    });
+    }
+    step(0);
   }
   /* gender from per-account cache (config.js writes drfit-gender) so the
      female swap happens on first paint, not after the profile fetch */
@@ -201,7 +232,7 @@
       if(pb&&pb.style.display==='none')return;
       e.preventDefault();e.stopPropagation();
       var pv=fg.getAttribute('data-v')==='start'?'end':'start';
-      setPng(fg,pslug,pv,true);return;
+      setPng(fg,pslug,pv,true,fg.getAttribute('data-kind')||'png',fg.getAttribute('data-dir')||'assets/exercises/');return;
     }
     if(fg.getAttribute('data-photo')==='1'){
       var ph=PHOTOS[fg.getAttribute('data-slug')];if(!ph)return;
