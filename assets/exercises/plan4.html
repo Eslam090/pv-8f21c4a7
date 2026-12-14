@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0B0F">
+<title>التمارين — Dr Fit</title>
+<link rel="preconnect" href="https://lgutkwkezliikzqmibih.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"><link rel="stylesheet" href="fonts.css?v=1"><link rel="stylesheet" href="trainee-gold.css?v=68">
+<link rel="manifest" href="manifest-trainee.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"><style>@media(max-width:900px){.tg-wrap,body.tg-dark .tg-wrap{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}</style><link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="التمارين — Dr Fit"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="التمارين — Dr Fit"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><link rel="stylesheet" href="trainee-fix.css?v=2"><script>/* pre-paint gender gate: cached gender only, never male default */
+(function(){try{var s=null;for(var k=0;k<localStorage.length;k++){var key=localStorage.key(k);if(key&&/^sb-.*-auth-token$/.test(key)){s=JSON.parse(localStorage.getItem(key));break}}
+var uid=new URLSearchParams(location.search).get('client')||(s&&s.user&&s.user.id);
+var c=JSON.parse(localStorage.getItem('drfit-gender')||'null');
+var g=(uid&&c&&c.id===uid&&c.g)?c.g:((!uid&&c&&c.g)?c.g:'');
+if(g){window.TRAINEE_GENDER=g;document.documentElement.classList.add('gender-'+g)}
+else document.documentElement.classList.add('gender-pending');
+}catch(e){document.documentElement.classList.add('gender-pending')}})();
+</script></head>
+<body class="tg tg-dark">
+<div class="tg-wrap">
+
+  <header class="tg-header">
+    <div class="tg-header-text">
+      <p class="tg-date" id="todayTxt">—</p>
+      <h1 class="tg-name" id="pname">إزيك</h1>
+      <div class="tg-meta">
+        <span class="tg-chip" id="planChip">البرنامج: غير مسجل</span>
+      </div>
+    </div>
+    <a class="tg-bell" id="bellBtn" href="notifications.html" aria-label="الإشعارات">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+      <span class="tg-dot" aria-hidden="true"></span>
+    <span class="tg-bell-label">الإشعارات</span></a>
+  </header>
+
+  <section class="tg-card tg-empty" id="emptyState" hidden>
+    <p id="emptyTxt">سجّل الدخول أولًا لعرض بياناتك.</p>
+    <a class="tg-btn" href="login.html">تسجيل الدخول</a>
+  </section>
+
+  <main id="appMain" hidden>
+
+    <section class="tg-card tg-acc tg-acc-orange tg-plan-hero" id="planHero" aria-label="برنامج التمارين">
+      <div class="tg-plan-body">
+        <p class="tg-plan-kicker">برنامج التمارين</p>
+        <h2 class="tg-plan-title" id="planTitle">غير مسجل</h2>
+        <p class="tg-plan-sub" id="planSub">لا يوجد برنامج مسجل بعد.</p>
+        <div class="tg-plan-stats">
+          <div class="tg-plan-stat st-days"><b id="statDays">0</b><span>أيام تدريب</span></div>
+          <div class="tg-plan-stat st-ex"><b id="statEx">0</b><span>إجمالي التمارين</span></div>
+          <div class="tg-plan-stat st-done"><b id="statDone">0</b><span>تمارين مكتملة</span></div>
+        </div>
+        <div class="tg-plan-bar" aria-hidden="true"><i id="doneBar"></i></div>
+      </div>
+    
+      <div class="tg-char tg-char-plan" id="planChar" data-char="explain" aria-hidden="true"></div>
+      <button type="button" class="tg-char-tap tg-char-tap-plan" id="charTap" aria-label="رسالة تحفيزية من الشخصية"></button>
+      <div class="tg-bubble" id="charBubble" aria-live="polite"></div></section>
+
+    <section class="tg-card tg-acc tg-acc-orange tg-days-card" aria-label="أيام البرنامج">
+      <div class="tg-card-head">
+        <span class="tg-head-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M8 3.5v4M16 3.5v4M4 10.5h16"/></svg></span>
+        <h2>أيام البرنامج</h2>
+        <span class="tg-days-head-count" id="daysCount" hidden></span>
+      </div>
+      <div class="tg-days" id="days">
+        <p class="tg-note tg-days-empty">لا توجد أيام مسجلة في البرنامج بعد.</p>
+      </div>
+    </section>
+
+    <div id="cardioWrap">
+      <section class="tg-card tg-acc tg-acc-teal tg-cardio-card" aria-label="الكارديو والإحماء">
+        <div class="tg-card-head">
+          <span class="tg-head-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.6 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/><path d="M4.5 12h4l1.6-3 2.4 5 1.7-2h5.3"/></svg></span>
+          <h2>الكارديو والإحماء</h2>
+        </div>
+        <p class="tg-note">لا توجد تعليمات مسجلة بعد.</p>
+      </section>
+    </div>
+
+  </main>
+</div>
+
+<nav class="tg-nav" aria-label="التنقل الرئيسي">
+  <a href="gold-home.html" aria-label="الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 10.8 12 4l7.5 6.8V19a1.6 1.6 0 0 1-1.6 1.6h-3.4v-5.4h-5v5.4H6.1A1.6 1.6 0 0 1 4.5 19z"/></svg><span>الرئيسية</span></a>
+  <a href="plan4.html" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 6.8v10.4M17.2 6.8v10.4M3.9 9.4v5.2M20.1 9.4v5.2M6.8 12h10.4"/></svg><span>التمارين</span></a>
+  <a href="diet.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5h16"/><path d="M5.5 16.5a6.5 6.5 0 0 1 13 0"/><path d="M12 10V8.2"/><circle cx="12" cy="6.8" r="1.1"/><path d="M3.5 19.5h17"/></svg><span>التغذية</span></a>
+  <a href="progress4.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5v14a1.5 1.5 0 0 0 1.5 1.5h13.5"/><path d="M8 16.5v-4M12 16.5V9M16 16.5v-6.5"/></svg><span>التقدم</span></a>
+  <a href="checkin.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="m9.3 15.6 2 2 3.6-3.8"/></svg><span>متابعة</span></a>
+  <a href="body.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.4"/><path d="M12 8.6v5M7.6 10.8h8.8M12 13.6l-2.8 6.4M12 13.6l2.8 6.4"/></svg><span>الجسم</span></a>
+  <a href="more.html"><img class="tg-nav-char" src="logo-face.svg?v=brand1" alt="" width="520" height="780" loading="lazy" decoding="async"><span>المزيد</span></a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+<script src="config.js?v=5"></script><script src="trainee-guard.js?v=2"></script>
+<script src="ex-simple.js?v=3"></script>
+<script src="muscle-map.js?v=3"></script>
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+  function set(id,v){var e=$(id);if(e)e.textContent=v}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  var d=new Date(),p2=function(n){return String(n).padStart(2,"0")};
+  var TODAY=d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
+  try{set("todayTxt",new Intl.DateTimeFormat("ar-EG-u-nu-latn",
+    {weekday:"long",day:"numeric",month:"long"}).format(d))}catch(e){}
+  function fmtDate(s){
+    try{return new Intl.DateTimeFormat("ar-EG-u-nu-latn",
+      {day:"numeric",month:"long"}).format(new Date(String(s).slice(0,10)+"T00:00:00"))}
+    catch(e){return String(s).slice(0,10)}
+  }
+
+  var CID=new URLSearchParams(location.search).get("client")||null;
+
+  function showEmpty(msg){
+    if(msg)set("emptyTxt",msg);
+    $("emptyState").hidden=false;
+    $("appMain").hidden=true;
+  }
+
+  if(!window.supabase||!window.SB){showEmpty("تعذر تحميل البيانات، حدّث الصفحة.");return}
+  var db=supabase.createClient(window.SB.url,window.SB.key,window.SB_OPTS);
+  var q=function(p){return Promise.resolve(p).catch(function(e){return{data:null,error:e}})};
+
+  (async function(){
+    /* Resolve the trainee: explicit ?client= (coach preview) or own session.
+       Neither -> empty state, and no personal data is fetched at all. */
+    /* security gate (main): session required even with ?client=; no unfiltered fallback */
+    var s=await q(db.auth.getSession());
+    var session=s&&s.data&&s.data.session;
+    if(!session||!session.user){location.replace('login.html');return}
+    if(!CID)CID=session.user.id;
+    $("appMain").hidden=false;
+
+    var R=await Promise.all([
+      q(db.from("profiles").select("*").eq("id",CID).maybeSingle()),
+      q(db.from("workout_plans").select("*").eq("client_id",CID)
+        .order("created_at",{ascending:false}).limit(1)),
+      q(db.from("set_logs").select("exercise_id,log_date,set_no,done")
+        .eq("client_id",CID).eq("done",true)
+        .order("log_date",{ascending:false}).limit(2000))
+    ]);
+    var P=(R[0]&&R[0].data)||{};
+    var plan=((R[1]&&R[1].data)||[])[0]||null;
+    var SL=(R[2]&&R[2].data)||[];
+
+    var name=String(P.full_name||P.name||P.display_name||"").trim();
+    if(name){var _fn=String(name).trim().split(/\s+/)[0];window.TRAINEE_GENDER=window.TRAINEE_GENDER||(function(){try{if(typeof prof!=="undefined"&&prof&&prof.gender)return prof.gender;if(typeof P!=="undefined"&&P&&P.gender)return P.gender}catch(e){}return ""})();set("pname","إزيك يا "+_fn);}
+
+    /* Exercises of the latest plan only, scoped to this trainee.
+       (day4.html reads the same plan_id; older plans never mix in.) */
+    var EX=[];
+    if(plan){
+      var er=await q(db.from("plan_exercises")
+        .select("id,section,section_label,sets,name,position")
+        .eq("plan_id",plan.id).eq("client_id",CID).order("position"));
+      EX=(er&&er.data)||[];
+    }
+
+    /* group exercises into program days, in plan order */
+    var groups=[],byKey={};
+    EX.forEach(function(x){
+      var k=String(x.section||"").trim();if(!k)return;
+      if(!byKey[k]){
+        byKey[k]={key:k,label:String(x.section_label||"").trim(),ex:[]};
+        groups.push(byKey[k]);
+      }
+      if(!byKey[k].label&&x.section_label)
+        byKey[k].label=String(x.section_label).trim();
+      byKey[k].ex.push(x);
+    });
+    groups.forEach(function(g){
+      g.rest=/^rest/i.test(g.key)||g.label==="راحة"||g.label==="يوم راحة";
+      g.totalSets=g.ex.reduce(function(a,x){
+        return a+(Array.isArray(x.sets)?x.sets.length:0)},0);
+    });
+    var train=groups.filter(function(g){return !g.rest});
+
+    /* status from the latest logged session of each day:
+       all planned sets done -> مكتمل, some done -> جاري, none -> لم يبدأ */
+    var exGroup={};
+    groups.forEach(function(g){g.ex.forEach(function(x){exGroup[x.id]=g})});
+    groups.forEach(function(g){
+      g.lastDate=null;g.doneSets=0;g.doneEx=0;g.status="لم يبدأ";g.statusCls="";
+    });
+    SL.forEach(function(r){
+      var g=exGroup[r.exercise_id];if(!g||g.rest)return;
+      var dt=String(r.log_date||"").slice(0,10);if(!dt)return;
+      if(!g.lastDate||dt>g.lastDate)g.lastDate=dt;
+    });
+    groups.forEach(function(g){
+      if(g.rest){g.status="راحة";return}
+      if(!g.lastDate)return;
+      var doneByEx={};
+      SL.forEach(function(r){
+        if(String(r.log_date||"").slice(0,10)!==g.lastDate)return;
+        if(!g.ex.some(function(x){return x.id===r.exercise_id}))return;
+        var setKey=r.exercise_id+"|"+(r.set_no==null?"":r.set_no);
+        if(doneByEx[setKey])return;
+        doneByEx[setKey]=true;
+        g.doneSets++;
+        doneByEx[r.exercise_id]=(doneByEx[r.exercise_id]||0)+1;
+      });
+      g.doneEx=g.ex.filter(function(x){
+        var planned=Array.isArray(x.sets)?x.sets.length:0;
+        var done=doneByEx[x.id]||0;
+        return planned>0?done>=planned:done>0;
+      }).length;
+      if(g.totalSets>0&&g.doneSets>=g.totalSets){g.status="مكتمل";g.statusCls="done"}
+      else if(g.doneSets>0){g.status="جاري";g.statusCls="doing"}
+    });
+
+    /* current day, same rotation as the home page: the section logged
+       today, else the next one after the last logged, else the first */
+    var current=null;
+    if(train.length){
+      var todayGroup=null,lastGroup=null;
+      SL.forEach(function(r){
+        var g=exGroup[r.exercise_id];if(!g||g.rest)return;
+        var dt=String(r.log_date||"").slice(0,10);
+        if(dt===TODAY&&!todayGroup)todayGroup=g;
+        if(dt<TODAY&&!lastGroup)lastGroup=g;
+      });
+      if(todayGroup)current=todayGroup;
+      else if(lastGroup)
+        current=train[(train.indexOf(lastGroup)+1)%train.length];
+      else current=train[0];
+    }
+
+    /* header + summary counters (real data only) */
+    var totalEx=train.reduce(function(a,g){return a+g.ex.length},0);
+    var doneEx=train.reduce(function(a,g){return a+g.doneEx},0);
+    if(plan&&plan.title){
+      set("planTitle",String(plan.title).trim());
+      set("planChip","البرنامج: "+String(plan.title).trim());
+    }
+    set("statDays",String(train.length));
+    set("statEx",String(totalEx));
+    set("statDone",String(doneEx));
+    $("doneBar").style.width=totalEx?Math.min(100,doneEx/totalEx*100)+"%":"0%";
+    if(train.length){
+      set("planSub",doneEx>0
+        ?"أنجزت "+doneEx+" من "+totalEx+" تمرين في آخر جلسة لكل يوم."
+        :"لم تسجّل أي تمرين بعد. ابدأ من أول يوم.");
+    }
+
+    /* day list: two-column colorful cards; training days open
+       day4.html?day=N (N from the section letter A-H that day4 expects),
+       rest days are not tappable */
+    if(groups.length){
+      var dc=$("daysCount");
+      if(dc){dc.hidden=false;dc.textContent=groups.length===1?"يوم واحد":groups.length===2?"يومان":groups.length+(groups.length<=10?" أيام":" يوم");}
+      var dayNo=0;
+      $("days").innerHTML=groups.map(function(g){
+        dayNo++;
+        var title=g.rest?"يوم راحة":(g.label||("يوم "+dayNo));
+        var exWord=g.ex.length===1?"تمرين واحد":(g.ex.length===2?"تمرينان":g.ex.length+(g.ex.length<=10?" تمارين":" تمرين"));
+        var sub=g.rest
+          ?"استشفاء: راحة ونوم كافٍ، لا توجد تمارين في هذا اليوم."
+          :exWord+" · "+(g.totalSets===1?"مجموعة واحدة":g.totalSets===2?"مجموعتين":g.totalSets+(g.totalSets<=10?" مجموعات":" مجموعة"))
+            +(g.lastDate?" · آخر مرة: "+fmtDate(g.lastDate):" · لم يُسجَّل بعد");
+        var tag="";
+        if(g===current&&!g.rest){
+          tag='<span class="tg-day-tag">'
+            +(g.lastDate===TODAY?(g.status==="مكتمل"?"أنجزته اليوم":"تمرين اليوم"):"التمرين التالي")
+            +'</span>';
+        }
+        var pct=g.totalSets>0?Math.min(100,Math.round(g.doneSets/g.totalSets*100)):0;
+        var statusCls=g.rest?"rest":g.statusCls;
+        var inner='<span class="tg-day-top"><img class="tg-muscle-ico" src="'+window.MUSCLE_ICON(g.label,g.ex.map(function(x){return x.name}).join(" "))+'" alt="عضلة اليوم" width="520" height="780" loading="lazy" decoding="async"><span class="tg-day-num">'+dayNo+'</span>'
+          +(g.rest?"":'<span class="tg-day-go"><svg viewBox="0 0 24 24" aria-hidden="true">'
+            +'<path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span>')
+          +'</span>'
+          +'<span class="tg-day-title">'+esc(title)+'</span>'
+          +'<span class="tg-day-sub">'+esc(sub)+'</span>'
+          +'<span class="tg-day-foot">'
+          +(g.rest?"":'<span class="tg-day-prog" aria-hidden="true"><i style="width:'+pct+'%"></i></span>')
+          +'<span class="tg-day-chips"><span class="tg-status '+statusCls+'">'+g.status+'</span>'+tag+'</span></span>';
+        var cls="tg-day day-c"+((dayNo-1)%6)+(g.rest?" is-rest":"")+(g===current?" is-current":"");
+        if(g.rest){
+          var restInner='<span class="tg-rest-ico"><svg viewBox="0 0 24 24" aria-hidden="true">'
+            +'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>'
+            +'<path d="M17.5 4.5l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z"/></svg></span>'
+            +'<span class="tg-rest-text"><span class="tg-day-title">'+esc(title)+'</span>'
+            +'<span class="tg-day-sub">'+esc(sub)+'</span></span>'
+            +'<span class="tg-rest-side"><span class="tg-day-num">'+dayNo+'</span>'
+            +'<span class="tg-status rest">استشفاء</span></span>';
+          return '<div class="'+cls+' tg-rest-banner" aria-label="'+esc(title)+' — استشفاء">'+restInner+'</div>';
+        }
+        var n=/^[A-Ha-h]$/.test(g.key)
+          ?g.key.toUpperCase().charCodeAt(0)-64:dayNo;
+        return '<a class="'+cls+'" href="day4.html?day='
+          +n+'&client='+encodeURIComponent(CID)+'">'+inner+'</a>';
+      }).join("");
+    }
+
+    /* cardio / warm-up instructions from the plan, if recorded:
+       each block becomes an accent half-card, side by side when paired */
+    var cardio=(plan&&Array.isArray(plan.cardio))?plan.cardio:[];
+    var blocks=cardio.filter(function(c){
+      return c&&(c.title||(Array.isArray(c.steps)&&c.steps.length))});
+    if(blocks.length){
+      var accs=["tg-acc-teal","tg-acc-blue","tg-acc-purple","tg-acc-rose"];
+      var icons=[
+        '<path d="M12 3c1 3.2-2.2 4.6-2.2 7a2.2 2.2 0 0 0 4.4 0c0-.8-.3-1.5-.8-2.2 2 1.2 3.4 3.4 3.4 5.7a4.9 4.9 0 0 1-9.8 0C7 9.6 10.8 7 12 3z"/>',
+        '<path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.6 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/><path d="M4.5 12h4l1.6-3 2.4 5 1.7-2h5.3"/>'
+      ];
+      var cards=blocks.map(function(c,i){
+        var steps=Array.isArray(c.steps)?c.steps:[];
+        return '<section class="tg-card tg-acc '+accs[i%accs.length]+' tg-cardio-card tg-half" aria-label="'+esc(c.title||"تعليمات")+'">'
+          +'<div class="tg-card-head"><span class="tg-head-ico"><svg viewBox="0 0 24 24" aria-hidden="true">'
+          +icons[i%icons.length]+'</svg></span>'
+          +'<h2>'+esc(c.title||"تعليمات")+'</h2></div>'
+          +(steps.length?'<ul class="tg-steps">'+steps.map(function(t){
+              return "<li>"+esc(t)+"</li>"}).join("")+"</ul>"
+            :'<p class="tg-note">لا توجد خطوات مسجلة.</p>')
+          +'</section>';
+      }).join("");
+      $("cardioWrap").innerHTML=blocks.length>1
+        ?'<div class="tg-pair">'+cards+'</div>':cards;
+    }
+  })().catch(function(){
+    showEmpty("تعذر تحميل البيانات، حدّث الصفحة.");
+  });
+})();
+</script>
+
+<script>
+/* Character interactivity (same pattern as home): idle breathing comes
+   from CSS, tap gives a flex + speech bubble. Image character, so life
+   is transform/shadow/glow/bubble only. */
+(function(){
+  "use strict";
+  var card=document.getElementById("planHero"),
+      char=document.getElementById("planChar"),
+      tap=document.getElementById("charTap"),
+      bubble=document.getElementById("charBubble");
+  if(!card||!char||!tap||!bubble)return;
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var lines=[
+    "يلا بينا، تمرين النهارده مستنيك.",
+    "ركّز على الأداء الصح قبل الوزن.",
+    "خطوة صغيرة كل يوم توصّلك لهدفك.",
+    "خلّص مجموعاتك واشرب مياه، أنا معاك."
+  ];
+  var idx=0,hideT=null,flexT=null;
+  function flex(){
+    if(reduce)return;
+    char.classList.remove("is-flex");
+    void char.offsetWidth;
+    char.classList.add("is-flex");
+    clearTimeout(flexT);
+    flexT=setTimeout(function(){char.classList.remove("is-flex")},760);
+  }
+  function say(text){
+    bubble.textContent=text;
+    bubble.classList.add("show");
+    clearTimeout(hideT);
+    hideT=setTimeout(function(){bubble.classList.remove("show")},3400);
+  }
+  tap.addEventListener("click",function(){
+    flex();
+    say(lines[idx%lines.length]);
+    idx++;
+  });
+  var days=document.getElementById("days");
+  if(days){
+    var glow=function(){card.classList.add("char-glow")};
+    var unglow=function(){card.classList.remove("char-glow")};
+    days.addEventListener("pointerover",function(e){
+      if(e.target.closest&&e.target.closest("a.tg-day"))glow();
+    },{passive:true});
+    days.addEventListener("pointerout",function(e){
+      if(e.target.closest&&e.target.closest("a.tg-day"))unglow();
+    },{passive:true});
+    days.addEventListener("focusin",glow);
+    days.addEventListener("focusout",unglow);
+  }
+})();
+</script>
+
+<script defer src="poses/pose-explain.js?v=1"></script>
+<script defer src="hero-char.js?v=20"></script>
+<script src="female-ui.js?v=20"></script>
+<script defer src="ex-sheet.js?v=4"></script>
+</body>
+</html>

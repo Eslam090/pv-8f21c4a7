@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>المزيد — Dr Fit</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A0A12">
+<link rel="preconnect" href="https://lgutkwkezliikzqmibih.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"><link rel="stylesheet" href="fonts.css?v=1"><link rel="stylesheet" href="trainee-gold.css?v=68">
+<link rel="manifest" href="manifest-trainee.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"><style>@media(max-width:900px){.tg-wrap,body.tg-dark .tg-wrap{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}</style><link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="المزيد — Dr Fit"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="المزيد — Dr Fit"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><link rel="stylesheet" href="trainee-fix.css?v=2"><script>/* pre-paint gender gate: cached gender only, never male default */
+(function(){try{var s=null;for(var k=0;k<localStorage.length;k++){var key=localStorage.key(k);if(key&&/^sb-.*-auth-token$/.test(key)){s=JSON.parse(localStorage.getItem(key));break}}
+var uid=new URLSearchParams(location.search).get('client')||(s&&s.user&&s.user.id);
+var c=JSON.parse(localStorage.getItem('drfit-gender')||'null');
+var g=(uid&&c&&c.id===uid&&c.g)?c.g:((!uid&&c&&c.g)?c.g:'');
+if(g){window.TRAINEE_GENDER=g;document.documentElement.classList.add('gender-'+g)}
+else document.documentElement.classList.add('gender-pending');
+}catch(e){document.documentElement.classList.add('gender-pending')}})();
+</script></head>
+<body class="tg tg-dark">
+<div class="tg-wrap">
+
+  <header class="tg-header">
+    <div class="tg-header-text">
+      <p class="tg-date" id="todayTxt">—</p>
+      <h1 class="tg-name">المزيد</h1>
+      <div class="tg-meta"><span class="tg-chip">إعداداتك وروابطك ومساعدة الكوتش</span></div>
+    </div>
+    <a class="tg-bell" href="notifications.html" aria-label="الإشعارات">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+      <span class="tg-dot" aria-hidden="true"></span>
+    <span class="tg-bell-label">الإشعارات</span></a>
+  </header>
+
+  <section class="tg-card tg-empty" id="emptyState" hidden>
+    
+    <p id="emptyTxt">سجّل الدخول أولًا لعرض حسابك وإعداداتك.</p>
+    <a class="tg-btn" href="login.html">تسجيل الدخول</a>
+  </section>
+
+  <main id="appMain" hidden>
+
+    <section class="tg-card tg-acc tg-acc-purple tg-more-hero" id="heroCard" aria-label="حسابك">
+      <div class="tg-more-hero-grid">
+        <div>
+          <p class="tg-more-name" id="pname">—</p>
+          <p class="tg-more-sub" id="goalTxt">الهدف: غير مسجل</p>
+          <div class="tg-more-chips">
+            <span class="tg-pill" id="pkgTxt">البرنامج: غير مسجل</span>
+            <span class="tg-pill" id="statePill">حسابك</span>
+          </div>
+        </div>
+      </div>
+    
+      <div class="tg-char tg-char-more" id="heroChar" data-char="tablet" aria-hidden="true"></div>
+      <button type="button" class="tg-char-tap tg-char-tap-more" id="charTap" aria-label="رسالة تحفيزية من الشخصية"></button>
+      <div class="tg-bubble" id="charBubble" aria-live="polite"></div></section>
+
+    <section class="tg-card tg-acc tg-acc-orange" aria-label="إعدادات التطبيق" style="margin-top:26px">
+      <div class="tg-card-head">
+        <span class="tg-head-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9.2 11.2 12 14l2.8-2.8"/></svg></span>
+        <h2>إعدادات التطبيق</h2>
+        <span class="tg-pill" style="margin-inline-start:auto">على جهازك</span>
+      </div>
+      <div class="tg-menu">
+        <button class="tg-menu-row tg-acc-orange" id="rInstall" type="button">
+          
+          <span class="tg-menu-text"><b>ثبّت التطبيق على موبايلك</b><span>للوصول السريع من الشاشة الرئيسية</span></span>
+          <span class="tg-menu-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span>
+        </button>
+        <button class="tg-menu-row tg-acc-green" id="rPw" type="button" aria-expanded="false">
+          <span class="tg-menu-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10" width="15" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/><circle cx="12" cy="15" r="1.6"/></svg></span>
+          <span class="tg-menu-text"><b>تغيير كلمة المرور</b><span>احمِ حسابك بكلمة مرور جديدة</span></span>
+          <span class="tg-menu-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span>
+        </button>
+      </div>
+      <div class="tg-pwbox" id="pwbox" hidden>
+        <div class="tg-form-grid">
+          <div class="tg-fld tg-acc-green">
+            <label for="pw1">كلمة المرور الجديدة</label>
+            <input id="pw1" type="password" autocomplete="new-password" placeholder="6 حروف على الأقل">
+          </div>
+          <div class="tg-fld tg-acc-teal">
+            <label for="pw2">تأكيد كلمة المرور</label>
+            <input id="pw2" type="password" autocomplete="new-password" placeholder="اكتبها تاني">
+          </div>
+        </div>
+        <button class="tg-btn" id="pwGo" type="button">حفظ كلمة المرور</button>
+        <p class="tg-form-msg" id="pwmsg" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="tg-card tg-acc tg-acc-blue" aria-label="متابعة حسابك">
+      <div class="tg-card-head">
+        <span class="tg-head-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3.6 3 6 5.4 6 9a6 6 0 0 1-12 0c0-3.6 2.4-6 6-9z"/></svg></span>
+        <h2>متابعة حسابك</h2>
+      </div>
+      <div class="tg-menu">
+        <a class="tg-menu-row tg-acc-gold" href="account.html?view=1">
+          
+          <span class="tg-menu-text"><b>حسابي</b><span>بياناتك وباقتك وهدفك</span></span>
+          <span class="tg-menu-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span>
+        </a>
+        <a class="tg-menu-row tg-acc-teal" href="notifications.html">
+          
+          <span class="tg-menu-text"><b>الإشعارات</b><span>رسائل وتنبيهات الكوتش</span></span>
+          <span class="tg-menu-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span>
+        </a>
+        <a class="tg-menu-row tg-acc-blue" href="chat4.html">
+          
+          <span class="tg-menu-text"><b>محادثة الكوتش</b><span>كلّم د. إسلام من التطبيق</span></span>
+          <span class="tg-menu-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span>
+        </a>
+        <a class="tg-menu-row tg-acc-purple" href="photos4.html">
+          
+          <span class="tg-menu-text"><b>صور التقدم</b><span>قبل وبعد بصورك</span></span>
+          <span class="tg-menu-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span>
+        </a>
+        <a class="tg-menu-row tg-acc-rose" href="achievements.html">
+          
+          <span class="tg-menu-text"><b>الإنجازات</b><span>شاراتك وتقدمك</span></span>
+          <span class="tg-menu-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span>
+        </a><a class="tg-menu-row tg-acc-orange" href="log4.html"><span class="tg-menu-text"><b>سجل التمارين</b><span>جلساتك اللي خلصتها</span></span><span class="tg-menu-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a><a class="tg-menu-row tg-acc-teal" href="week4.html"><span class="tg-menu-text"><b>اختيار الأسبوع</b><span>أسبوعك الحالي في البرنامج</span></span><span class="tg-menu-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>
+      </div>
+    </section>
+
+    <section class="tg-card tg-acc tg-acc-green" aria-label="المساعدة والدعم">
+      <div class="tg-card-head">
+        <span class="tg-head-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.7 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg></span>
+        <h2>المساعدة والدعم</h2>
+      </div>
+      <div class="tg-menu">
+        <a class="tg-menu-row tg-acc-green" href="https://wa.me/201094042817" target="_blank" rel="noopener">
+          
+          <span class="tg-menu-text"><b>تواصل مع الكوتش</b><span>أرسل رسالة أو استفسار لمدربك</span></span>
+          <span class="tg-menu-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span>
+        </a>
+        <a class="tg-menu-row tg-acc-purple" href="terms.html">
+          <span class="tg-menu-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h6M10 16h6"/></svg></span>
+          <span class="tg-menu-text"><b>الشروط والسياسات</b><span>تعرف على شروط الاستخدام</span></span>
+          <span class="tg-menu-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span>
+        </a>
+        <a class="tg-menu-row tg-acc-orange" href="index.html">
+          <span class="tg-menu-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9z"/></svg></span>
+          <span class="tg-menu-text"><b>الموقع الرسمي</b><span>عد إلى الموقع الرئيسي</span></span>
+          <span class="tg-menu-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="tg-card tg-acc tg-acc-rose" aria-label="الجلسة">
+      <div class="tg-card-head">
+        <span class="tg-head-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h9"/></svg></span>
+        <h2>الجلسة</h2>
+      </div>
+      <div class="tg-menu">
+        <button class="tg-menu-row tg-acc-rose is-danger" id="rOut" type="button">
+          <span class="tg-menu-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h9"/></svg></span>
+          <span class="tg-menu-text"><b>تسجيل خروج</b><span>الخروج من حسابك بأمان</span></span>
+          <span class="tg-menu-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span>
+        </button>
+        <button class="tg-menu-row tg-acc-blue" id="rClose" type="button">
+          <span class="tg-menu-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+          <span class="tg-menu-text"><b>رجوع</b><span>ارجع للصفحة اللي كنت فيها</span></span>
+          <span class="tg-menu-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<nav class="tg-nav" aria-label="التنقل الرئيسي">
+  <a href="gold-home.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 10.8 12 4l7.5 6.8V19a1.6 1.6 0 0 1-1.6 1.6h-3.4v-5.4h-5v5.4H6.1A1.6 1.6 0 0 1 4.5 19z"/></svg><span>الرئيسية</span></a>
+  <a href="plan4.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 6.8v10.4M17.2 6.8v10.4M3.9 9.4v5.2M20.1 9.4v5.2M6.8 12h10.4"/></svg><span>التمارين</span></a>
+  <a href="diet.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5h16"/><path d="M5.5 16.5a6.5 6.5 0 0 1 13 0"/><path d="M12 10V8.2"/><circle cx="12" cy="6.8" r="1.1"/><path d="M3.5 19.5h17"/></svg><span>التغذية</span></a>
+  <a href="progress4.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5v14a1.5 1.5 0 0 0 1.5 1.5h13.5"/><path d="M8 16.5v-4M12 16.5V9M16 16.5v-6.5"/></svg><span>التقدم</span></a>
+  <a href="checkin.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="m9.3 15.6 2 2 3.6-3.8"/></svg><span>متابعة</span></a>
+  <a href="body.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.4"/><path d="M12 8.6v5M7.6 10.8h8.8M12 13.6l-2.8 6.4M12 13.6l2.8 6.4"/></svg><span>الجسم</span></a>
+  <a href="more.html" class="on" aria-current="page"><img class="tg-nav-char" src="logo-face.svg?v=brand1" alt="" width="240" height="240" loading="lazy" decoding="async"><span>المزيد</span></a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+<script src="config.js?v=5"></script><script src="trainee-guard.js?v=2"></script>
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+  function set(id,v){var e=$(id);if(e)e.textContent=v}
+  var d=new Date();
+  try{set("todayTxt",new Intl.DateTimeFormat("ar-EG-u-nu-latn",
+    {weekday:"long",day:"numeric",month:"long"}).format(d))}catch(e){}
+
+  var CID=new URLSearchParams(location.search).get("client")||null;
+  var db=null,dp=null;
+
+  var LINES=["كل حاجة تخص حسابك هنا، في مكان واحد.",
+    "ثبّت التطبيق على موبايلك عشان توصله بسرعة.",
+    "أي استفسار؟ الكوتش على بعد رسالة واحدة.",
+    "حافظ على كلمة مرورك وما تشاركهاش مع حد."];
+  var lineIdx=0,bubbleT=null,flexT=null;
+  function charReact(text){
+    var char=$("heroChar"),bubble=$("charBubble");
+    if(char){char.classList.remove("is-flex");void char.offsetWidth;
+      char.classList.add("is-flex");
+      clearTimeout(flexT);flexT=setTimeout(function(){char.classList.remove("is-flex")},760)}
+    if(bubble&&text){bubble.textContent=text;bubble.classList.add("show");
+      clearTimeout(bubbleT);bubbleT=setTimeout(function(){bubble.classList.remove("show")},3400)}
+  }
+  var _ct2=$("charTap");if(_ct2)_ct2.addEventListener("click",function(){charReact(LINES[lineIdx++%LINES.length])});
+
+  /* install: real PWA prompt when the browser offers it, honest fallback otherwise */
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e});
+  $("rInstall").addEventListener("click",function(){
+    if(dp){dp.prompt();dp=null;return}
+    alert("من متصفح الموبايل: زرار المشاركة ← «إضافة إلى الشاشة الرئيسية»");
+  });
+
+  function pwMsg(t,ok){var m=$("pwmsg");m.className="tg-form-msg"+(ok?"":" err");m.textContent=t}
+  $("rPw").addEventListener("click",function(){
+    var b=$("pwbox"),on=b.hidden;
+    b.hidden=!on;$("rPw").setAttribute("aria-expanded",on?"true":"false");
+    if(on)$("pw1").focus();
+  });
+  $("pwGo").addEventListener("click",function(){
+    var a=$("pw1").value,b=$("pw2").value;
+    if(a.length<6){pwMsg("كلمة المرور لازم 6 حروف على الأقل",0);return}
+    if(a!==b){pwMsg("كلمتين المرور مش متطابقتين",0);return}
+    if(!db){pwMsg("تعذر الاتصال، حدّث الصفحة وحاول تاني",0);return}
+    pwMsg("جاري الحفظ…",1);
+    db.auth.updateUser({password:a}).then(function(r){
+      if(r.error){pwMsg("ماحصلش الحفظ: "+r.error.message,0);return}
+      pwMsg("تم تغيير كلمة المرور",1);$("pw1").value="";$("pw2").value="";
+      charReact("برافو، حسابك بقى في أمان.");
+    }).catch(function(e){pwMsg("ماحصلش الحفظ: "+((e&&e.message)||"حاول تاني"),0)});
+  });
+
+  $("rOut").addEventListener("click",function(){
+    var go=function(){location.href="login.html"};
+    if(!db){go();return}
+    db.auth.signOut().then(go).catch(go);
+  });
+  $("rClose").addEventListener("click",function(){
+    if(history.length>1)history.back();else location.href="gold-home.html";
+  });
+
+  function showEmpty(txt){
+    $("emptyState").hidden=false;$("appMain").hidden=true;
+    if(txt)set("emptyTxt",txt);
+  }
+  function q(p){return Promise.resolve(p).catch(function(e){return {data:null,error:e}})}
+
+  (async function init(){
+    if(!window.supabase||!window.SB){showEmpty("تعذر تحميل بياناتك، حدّث الصفحة.");return}
+    db=supabase.createClient(SB.url,SB.key,window.SB_OPTS);
+    var s=await q(db.auth.getSession());
+    var sess=s&&s.data&&s.data.session;
+    if(!sess){location.replace('login.html');return}
+    if(!CID)CID=sess.user.id;
+
+    var R=await q(db.from("profiles").select("*").eq("id",CID).maybeSingle());
+    var P=(R&&R.data)||{};
+    var name=String(P.full_name||P.name||P.display_name||"").trim();
+    var pkg=String(P.package_label||P.package||P.plan_name||"").trim();
+    var goal=String(P.goal||P.target_goal||"").trim();
+    window.TRAINEE_GENDER=window.TRAINEE_GENDER||(function(){try{if(typeof prof!=="undefined"&&prof&&prof.gender)return prof.gender;if(typeof P!=="undefined"&&P&&P.gender)return P.gender}catch(e){}return ""})();set("pname",name?("إزيك يا "+String(name).trim().split(/\s+/)[0]):"حسابك");
+    if(goal)set("goalTxt","الهدف: "+goal);
+    if(pkg)set("pkgTxt","البرنامج: "+pkg);
+    $("appMain").hidden=false;
+  })();
+})();
+</script>
+
+<script defer src="poses/pose-tablet.js?v=1"></script>
+<script defer src="hero-char.js?v=20"></script>
+<script src="female-ui.js?v=20"></script>
+</body>
+</html>

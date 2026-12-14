@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تفاصيل الوجبة — Dr Fit</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A0A12">
+<link rel="preconnect" href="https://lgutkwkezliikzqmibih.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"><link rel="stylesheet" href="fonts.css?v=1"><link rel="stylesheet" href="trainee-gold.css?v=68">
+<link rel="manifest" href="manifest-trainee.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"><link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="تفاصيل الوجبة — Dr Fit"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="تفاصيل الوجبة — Dr Fit"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><link rel="stylesheet" href="trainee-fix.css?v=2"><script>/* pre-paint gender gate: cached gender only, never male default */
+(function(){try{var s=null;for(var k=0;k<localStorage.length;k++){var key=localStorage.key(k);if(key&&/^sb-.*-auth-token$/.test(key)){s=JSON.parse(localStorage.getItem(key));break}}
+var uid=new URLSearchParams(location.search).get('client')||(s&&s.user&&s.user.id);
+var c=JSON.parse(localStorage.getItem('drfit-gender')||'null');
+var g=(uid&&c&&c.id===uid&&c.g)?c.g:((!uid&&c&&c.g)?c.g:'');
+if(g){window.TRAINEE_GENDER=g;document.documentElement.classList.add('gender-'+g)}
+else document.documentElement.classList.add('gender-pending');
+}catch(e){document.documentElement.classList.add('gender-pending')}})();
+</script></head>
+<body class="tg tg-dark">
+<div class="tg-wrap">
+
+  <header class="tg-header">
+    <div class="tg-header-text">
+      <p class="tg-date" id="todayTxt">—</p>
+      <h1 class="tg-name" id="mealName">تفاصيل الوجبة</h1>
+      <div class="tg-meta"><span class="tg-chip" id="mealMeta">علّم على كل صنف تاكله</span></div>
+    </div>
+    <a class="tg-bell" href="diet.html" aria-label="رجوع إلى التغذية">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    <span class="tg-bell-label">رجوع: التغذية</span></a>
+  </header>
+
+  <section class="tg-card tg-empty" id="emptyState" hidden>
+    
+    <p id="emptyTxt">سجّل الدخول أولًا لعرض وجبتك.</p>
+    <a class="tg-btn" id="emptyBtn" href="login.html">تسجيل الدخول</a>
+  </section>
+
+  <main id="appMain" hidden>
+
+    <section class="tg-card tg-acc tg-acc-orange tg-meal-hero2" id="heroCard" aria-label="ملخص الوجبة">
+      <div class="tg-meal-hero-grid">
+        <img class="tg-meal-hero-img" id="heroImg" src="assets/meals/meal-lunch.svg" alt="" width="480" height="480" loading="lazy" decoding="async">
+        <div class="tg-meal-hero-stats">
+          <div class="tg-hero-stat"><b id="stKcal">—</b><span>سعرة الوجبة</span></div>
+          <div class="tg-hero-stat"><b id="stDone">—</b><span>أصناف مكتملة</span></div>
+          <div class="tg-hero-stat"><b id="stPct">—</b><span>من الوجبة</span></div>
+        </div>
+      </div>
+      <div class="tg-meal-macros">
+        <div class="tg-macro-card tg-acc tg-acc-purple">
+          <img src="assets/diet/macro-protein.svg" alt="" width="480" height="480" loading="lazy" decoding="async">
+          <div>
+            <div class="tg-macro-top"><b id="mP">—</b><span>بروتين</span><em id="pP">—</em></div>
+            <div class="tg-macro-sub" id="sP">غير مسجل</div>
+            <div class="tg-mbar"><i id="bP"></i></div>
+          </div>
+        </div>
+        <div class="tg-macro-card tg-acc tg-acc-blue">
+          <img src="assets/diet/macro-carbs.svg" alt="" width="480" height="480" loading="lazy" decoding="async">
+          <div>
+            <div class="tg-macro-top"><b id="mC">—</b><span>كارب</span><em id="pC">—</em></div>
+            <div class="tg-macro-sub" id="sC">غير مسجل</div>
+            <div class="tg-mbar"><i id="bC"></i></div>
+          </div>
+        </div>
+        <div class="tg-macro-card tg-acc tg-acc-green">
+          <img src="assets/diet/macro-fat.svg" alt="" width="480" height="480" loading="lazy" decoding="async">
+          <div>
+            <div class="tg-macro-top"><b id="mF">—</b><span>دهون</span><em id="pF">—</em></div>
+            <div class="tg-macro-sub" id="sF">غير مسجل</div>
+            <div class="tg-mbar"><i id="bF"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tg-card tg-acc tg-acc-green" aria-label="مكونات الوجبة">
+      <div class="tg-card-head">
+        <span class="tg-head-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span>
+        <h2>مكونات الوجبة</h2>
+        <span class="tg-pill" id="itemCount" style="margin-inline-start:auto">—</span>
+      </div>
+      <div class="tg-item-rows" id="items"><p class="tg-note">جاري تحميل المكونات…</p></div>
+      <p class="tg-note tg-note-gap" id="mealNotes" hidden></p>
+    </section>
+
+    <div class="tg-btn-row" style="margin-top:0;padding-top:0">
+      <button type="button" class="tg-btn tg-btn-primary" id="allBtn">تعليم كل الأصناف</button>
+      <a class="tg-btn tg-btn-secondary" href="diet.html">رجوع للتغذية</a>
+    </div>
+
+  </main>
+</div>
+
+<div class="tg-toast" id="toast" role="status" aria-live="polite"></div>
+
+<nav class="tg-nav" aria-label="التنقل الرئيسي">
+  <a href="gold-home.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 10.8 12 4l7.5 6.8V19a1.6 1.6 0 0 1-1.6 1.6h-3.4v-5.4h-5v5.4H6.1A1.6 1.6 0 0 1 4.5 19z"/></svg><span>الرئيسية</span></a>
+  <a href="plan4.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 6.8v10.4M17.2 6.8v10.4M3.9 9.4v5.2M20.1 9.4v5.2M6.8 12h10.4"/></svg><span>التمارين</span></a>
+  <a href="diet.html" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5h16"/><path d="M5.5 16.5a6.5 6.5 0 0 1 13 0"/><path d="M12 10V8.2"/><circle cx="12" cy="6.8" r="1.1"/><path d="M3.5 19.5h17"/></svg><span>التغذية</span></a>
+  <a href="progress4.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5v14a1.5 1.5 0 0 0 1.5 1.5h13.5"/><path d="M8 16.5v-4M12 16.5V9M16 16.5v-6.5"/></svg><span>التقدم</span></a>
+  <a href="checkin.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="m9.3 15.6 2 2 3.6-3.8"/></svg><span>متابعة</span></a>
+  <a href="body.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.4"/><path d="M12 8.6v5M7.6 10.8h8.8M12 13.6l-2.8 6.4M12 13.6l2.8 6.4"/></svg><span>الجسم</span></a>
+  <a href="more.html"><img class="tg-nav-char" src="logo-face.svg?v=brand1" alt="" width="240" height="240" loading="lazy" decoding="async"><span>المزيد</span></a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+<script src="config.js?v=5"></script><script src="trainee-guard.js?v=2"></script>
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+  function set(id,v){var e=$(id);if(e)e.textContent=v}
+  function esc(s){return String(s==null?"":s).replace(/[&<>\"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function num(v){return (v==null||v===""||isNaN(+v))?null:+v}
+  function fmt(v){var n=num(v);return n==null?null:String(Math.round(n*10)/10)}
+  var d=new Date(),p2=function(n){return String(n).padStart(2,"0")};
+  var TODAY=d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
+  try{set("todayTxt",new Intl.DateTimeFormat("ar-EG-u-nu-latn",
+    {weekday:"long",day:"numeric",month:"long"}).format(d))}catch(e){}
+
+  var params=new URLSearchParams(location.search);
+  var CID=params.get("client")||null, MEAL_ID=params.get("meal")||null;
+  var db=null,MEAL=null,IDX=[],busy=false;
+
+  var toastT=null;
+  function toast(t){var m=$("toast");m.textContent=t;m.classList.add("show");
+    clearTimeout(toastT);toastT=setTimeout(function(){m.classList.remove("show")},2800)}
+
+  var LINES=["كل صنف تعلّم عليه بيقربك من هدفك.","ركّز على البروتين في الوجبة دي.","كل على مهلك واشرب مياه.","برافو، كمّل باقي الأصناف."];
+  var lineIdx=0,bubbleT=null,flexT=null;
+  function charReact(text){
+    var char=$("heroChar"),bubble=$("charBubble"),card=$("heroCard");
+    if(char){char.classList.remove("is-flex");void char.offsetWidth;
+      char.classList.add("is-flex");
+      clearTimeout(flexT);flexT=setTimeout(function(){char.classList.remove("is-flex")},760)}
+    if(card){card.classList.add("char-glow");
+      setTimeout(function(){card.classList.remove("char-glow")},1400)}
+    if(bubble&&text){bubble.textContent=text;bubble.classList.add("show");
+      clearTimeout(bubbleT);bubbleT=setTimeout(function(){bubble.classList.remove("show")},3400)}
+  }
+  var _ct2=$("charTap");if(_ct2)_ct2.addEventListener("click",function(){charReact(LINES[lineIdx++%LINES.length])});
+
+  function mealImg(name){
+    var n=String(name||"");
+    if(/فطار|إفطار|صباح/.test(n))return "assets/meals/meal-breakfast.svg";
+    if(/سناك|خفيفة/.test(n))return "assets/meals/meal-snack.svg";
+    if(/عشاء|مساء/.test(n))return "assets/meals/meal-dinner.svg";
+    return "assets/meals/meal-lunch.svg";
+  }
+  function itemsOf(){return MEAL&&Array.isArray(MEAL.items)?MEAL.items:[]}
+  function sums(onlyChecked){
+    var o={kcal:0,p:0,c:0,f:0};
+    itemsOf().forEach(function(it,i){
+      if(onlyChecked&&IDX.indexOf(i)<0)return;
+      o.kcal+=num(it.kcal)||0;o.p+=num(it.p)||0;o.c+=num(it.c)||0;o.f+=num(it.f)||0;
+    });
+    return o;
+  }
+  function paint(){
+    var items=itemsOf(),tot=sums(false),got=sums(true);
+    set("stKcal",String(Math.round(tot.kcal)));
+    set("stDone",IDX.length+" من "+items.length);
+    set("stPct",(items.length?Math.round(IDX.length/items.length*100):0)+"%");
+    set("itemCount",IDX.length+"/"+items.length);
+    [["p","mP","sP","bP","pP"],["c","mC","sC","bC","pC"],["f","mF","sF","bF","pF"]]
+    .forEach(function(m){
+      var g=Math.round(got[m[0]]),t=Math.round(tot[m[0]]);
+      set(m[1],g+" جم");
+      set(m[2],"من "+t+" جم في الوجبة");
+      var pc=t?Math.round(g/t*100):0;
+      set(m[4],pc+"%");
+      $(m[3]).style.width=Math.min(100,pc)+"%";
+    });
+    var box=$("items");
+    if(!items.length){
+      box.innerHTML='<p class="tg-note">لا توجد أصناف مسجلة في هذه الوجبة.</p>';
+    }else{
+      box.innerHTML=items.map(function(it,i){
+        var ok=IDX.indexOf(i)>-1;
+        var sub=[];
+        if(it.qty)sub.push(it.qty);
+        if(num(it.p)!=null)sub.push("بروتين "+fmt(it.p)+" جم");
+        if(num(it.c)!=null)sub.push("كارب "+fmt(it.c)+" جم");
+        if(num(it.f)!=null)sub.push("دهون "+fmt(it.f)+" جم");
+        return '<button type="button" class="tg-item-row'+(ok?" is-ok":"")+'" data-i="'+i+'" '
+          +'aria-pressed="'+(ok?"true":"false")+'" aria-label="'+(ok?"إلغاء تعليم ":"تعليم ")+esc(it.name||"الصنف")+'">'
+          +'<span class="tg-item-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg></span>'
+          +'<span><span class="tg-item-name">'+esc(it.name||"صنف")+'</span>'
+          +'<span class="tg-item-sub" style="display:block">'+esc(sub.join(" · ")||"غير مسجل")+'</span></span>'
+          +'<span class="tg-item-kcal">'+(num(it.kcal)!=null?Math.round(+it.kcal):"—")+'<span>سعرة</span></span>'
+          +'</button>';
+      }).join("");
+      box.querySelectorAll("[data-i]").forEach(function(b){
+        b.addEventListener("click",function(){toggle(+b.getAttribute("data-i"))});
+      });
+    }
+    var allDone=items.length>0&&IDX.length>=items.length;
+    set("allBtn",allDone?"إلغاء تعليم الكل":"تعليم كل الأصناف");
+    $("allBtn").disabled=!items.length;
+  }
+  async function save(next){
+    if(window.TG_OWN===false)throw new Error("read-only");
+    var items=itemsOf();
+    var row={client_id:CID,meal_id:MEAL.id,log_date:TODAY,
+             done:items.length>0&&next.length>=items.length,items_done:next};
+    var r=await db.from("diet_logs")
+      .upsert(row,{onConflict:"client_id,meal_id,log_date"}).select().single();
+    if(r.error)throw r.error;
+    IDX=next;
+    return row.done;
+  }
+  async function toggle(i){
+    if(busy||window.TG_OWN===false)return;
+    var next=IDX.slice(),at=next.indexOf(i);
+    if(at>-1)next.splice(at,1);else next.push(i);
+    busy=true;
+    try{
+      var done=await save(next);
+      paint();
+      if(done){toast("برافو، كمّلت الوجبة كلها");charReact("وجبة كاملة، عاش يا بطل!")}
+      else if(at<0)charReact("برافو، كمّل");
+    }catch(e){toast("الحفظ ما تمش، حاول تاني")}
+    busy=false;
+  }
+  $("allBtn").addEventListener("click",async function(){
+    if(busy)return;
+    var items=itemsOf();
+    var next=IDX.length>=items.length?[]:items.map(function(_,i){return i});
+    busy=true;$("allBtn").disabled=true;
+    try{
+      var done=await save(next);
+      paint();
+      if(done){toast("برافو، كمّلت الوجبة كلها");charReact("وجبة كاملة، عاش يا بطل!")}
+      else toast("اتلغى تعليم كل الأصناف");
+    }catch(e){toast("الحفظ ما تمش، حاول تاني");paint()}
+    busy=false;
+  });
+  function showEmpty(txt,btnTxt,href){
+    $("emptyState").hidden=false;$("appMain").hidden=true;
+    if(txt)set("emptyTxt",txt);
+    if(btnTxt){var b=$("emptyBtn");b.textContent=btnTxt;b.setAttribute("href",href)}
+  }
+  function q(p){return Promise.resolve(p).catch(function(e){return {data:null,error:e}})}
+
+  (async function init(){
+    if(!window.supabase||!window.SB){showEmpty("تعذر تحميل بياناتك، حدّث الصفحة.");return}
+    db=supabase.createClient(SB.url,SB.key,window.SB_OPTS);
+    /* security gate (main): session required even with ?client=; no unfiltered fallback */
+    var s=await q(db.auth.getSession());
+    var sess=s&&s.data&&s.data.session;
+    if(!sess){location.replace('login.html');return}
+    if(!CID)CID=sess.user.id;
+    if(!MEAL_ID){
+      showEmpty("اختر وجبة من صفحة التغذية لعرض تفاصيلها.","عرض وجبات اليوم","diet.html");
+      return;
+    }
+    var R=await Promise.all([
+      q(db.from("diet_plans").select("id").eq("client_id",CID)
+        .order("created_at",{ascending:false}).limit(1)),
+      q(db.from("diet_logs").select("meal_id,done,items_done")
+        .eq("client_id",CID).eq("log_date",TODAY).eq("meal_id",MEAL_ID).limit(1))
+    ]);
+    var plan=((R[0]&&R[0].data)||[])[0]||null;
+    if(!plan){
+      showEmpty("لا توجد خطة تغذية مسجلة بعد.","رجوع للتغذية","diet.html");
+      return;
+    }
+    var mm=await q(db.from("diet_meals").select("*").eq("plan_id",plan.id)
+      .eq("id",MEAL_ID).limit(1));
+    MEAL=((mm&&mm.data)||[])[0]||null;
+    if(!MEAL){
+      showEmpty("الوجبة دي مش موجودة في خطتك الحالية.","عرض وجبات اليوم","diet.html");
+      return;
+    }
+    var log=((R[1]&&R[1].data)||[])[0]||null;
+    IDX=log&&Array.isArray(log.items_done)?log.items_done.map(Number)
+        :(log&&log.done?itemsOf().map(function(_,i){return i}):[]);
+    set("mealName",MEAL.name||"تفاصيل الوجبة");
+    document.title=(MEAL.name||"تفاصيل الوجبة")+" — Dr Fit";
+    set("mealMeta",MEAL.time_label?("الوقت المسجل: "+MEAL.time_label)
+                                  :"علّم على كل صنف تاكله");
+    $("heroImg").src=mealImg(MEAL.name);
+    if(MEAL.notes){var n=$("mealNotes");n.hidden=false;n.textContent=MEAL.notes}
+    $("appMain").hidden=false;
+    paint();
+  })();
+})();
+</script>
+<script src="female-ui.js?v=20"></script>
+</body>
+</html>
