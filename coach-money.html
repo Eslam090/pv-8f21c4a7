@@ -13,9 +13,9 @@
 .kpi small{color:var(--mut);font-size:12.5px;font-weight:800}
 .kpi b{font-size:25px;font-weight:900;letter-spacing:-.6px;line-height:1.15}
 .kpi b u{text-decoration:none;font-size:13px;font-weight:800;color:var(--mut)}
-.kpi .tag{align-self:flex-start;font-size:11.5px;font-weight:900;padding:3px 9px;border-radius:20px;background:#FF5A1F;color:#F2F5F8}
-[data-theme="dark"] .kpi .tag{background:rgba(255,90,31,.22);color:#ff9a6b}
-.kpi .tag.rd{background:rgba(255,90,31,.12);color:#FF7A47}
+.kpi .tag{align-self:flex-start;font-size:11.5px;font-weight:900;padding:3px 9px;border-radius:20px;background:#0e7c86;color:#F2F5F8}
+[data-theme="dark"] .kpi .tag{background:rgba(14,124,134,.22);color:#fda29b}
+.kpi .tag.rd{background:rgba(14,124,134,.12);color:#b42318}
 .kpi .tag.nu{background:rgba(100,116,139,.12);color:var(--mut)}
 .fin-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:start}
 .tx{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
@@ -29,6 +29,7 @@
 @media(max-width:1100px){.fin-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.fin-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.fin{grid-template-columns:minmax(0,1fr)}.cch-nav{display:none}.fin-main{padding:14px 13px 92px}.cch-bn{display:grid;grid-template-columns:repeat(7,1fr);position:fixed;inset-inline:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 4px 10px;z-index:40}.cch-bn a,.cch-bn button{display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:800;color:var(--mut);background:none;border:0;padding:4px}.cch-bn .on{color:var(--ink)}}
 @media print{.cch-nav,.cch-bn,.no-print{display:none!important}body{background:#212426}}
+@media(max-width:640px){.fin-main{padding:12px 10px 104px}.fin-head{gap:8px}.fin-head h1{flex:1 1 100%}.fin-kpi{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi{padding:12px}.kpi b{font-size:21px;overflow-wrap:anywhere}.tx{align-items:flex-start;flex-wrap:wrap}.tx .tn{flex:1 1 150px}.tx .tv{margin-inline-start:auto}.u-card{padding:14px}}
 </style><style>html.locked body>*:not(#lgate){display:none!important}
 html.locked #lgate{display:grid}
 #lgate{display:none;min-height:100vh;place-items:center;padding:24px;background:#1C2229;color:#E9EDF1;font-family:Cairo,system-ui,Tahoma,sans-serif}
@@ -39,7 +40,7 @@ html.locked #lgate{display:grid}
 </style><link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="صفحتي المالية | د. إسلام راشد"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="صفحتي المالية | د. إسلام راشد"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><link rel="stylesheet" href="coach-pro.css?v=16"></head><body><div id="lgate"><div><h1>الصفحة دي للكوتش بس</h1><p>سجّل دخولك بحساب الكوتش عشان تفتح الصفحة.</p><a href="login.html">تسجيل الدخول</a></div></div>
 <div class="fin">
 <aside class="cch-nav">
- <a class="cch-me" href="instinct.html" style="text-decoration:none;color:inherit" title="لوحة تحكم الأتمتة"><div class="u-av lg"><img src="icon-face-male-192.png?v=face4" alt="د. إسلام راشد" width="46" height="46" decoding="async"></div><div><b>د. إسلام راشد</b><small>لوحة الكوتش</small></div></a>
+ <a class="cch-me" href="coach-home.html" style="text-decoration:none;color:inherit" title="الرئيسية"><div class="u-av lg"><img src="icon-face-male-192.png?v=face4" alt="د. إسلام راشد" width="46" height="46" decoding="async"></div><div><b>د. إسلام راشد</b><small>لوحة الكوتش</small></div></a>
  <nav>
   <a href="coach-home.html">الرئيسية</a>
   <a href="coach-clients.html">المشتركين والعملاء</a>
@@ -50,8 +51,6 @@ html.locked #lgate{display:grid}
   <a class="on" href="coach-money.html" aria-current="page">المبيعات والمالية</a>
   <a href="coach-settings.html">الإعدادات</a>
  </nav>
- <a class="cch-inst" href="instinct.html" style="text-decoration:none;color:inherit" title="لوحة تحكم الأتمتة"><span class="cch-pulse" id="pulse"></span><div><b>انستنكت</b><small id="instTxt">متصل وبيحدث لحظياً</small></div></a>
- <a class="cch-wa" href="https://wa.me/16508702892" target="_blank" rel="noopener" aria-label="إنستنكت على واتساب" title="إنستنكت على واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg><span>إنستنكت</span></a>
  
  <div class="cch-perf"><h3>نشاط آخر 7 أيام</h3><div class="cch-big"><b id="pfPct">—</b><span id="pfLbl">سجّلوا آخر 7 أيام</span></div><p id="pfSub">بيحسب من تسجيلات المتدربين…</p></div>
  <button class="cch-out" id="bOut" type="button">تسجيل خروج</button>
@@ -61,25 +60,25 @@ html.locked #lgate{display:grid}
  <div id="need" class="u-card" style="display:none">لازم تسجّل دخول الكوتش الأول. <a href="login.html"><b>دخول</b></a></div>
  <div id="app" style="display:none">
   <div class="fin-head">
-   <h1 class="u-h" style="font-size:21px">لوحة التحكم المالية: د. إسلام راشد</h1>
+   <h1 class="u-h" style="font-size:21px">المالية — د. إسلام راشد</h1>
    <span class="u-badge nu" id="monthTag">—</span>
    <div class="u-sp"></div>
    <button class="pv-eye" type="button" data-pv-eye aria-label="إظهار المبالغ" title="إظهار المبالغ"><span>المبالغ</span></button>
    <button class="u-btn" data-logout type="button">تسجيل خروج</button>
   </div>
   <div class="fin-kpi" id="kpi" data-pv-scan></div>
-  <section class="u-card" style="margin-bottom:16px"><h2 class="u-h" style="font-size:16px">هدفك ماشي إزاي؟</h2><p class="u-sub">من مدفوعات مسجلة فعلًا بس، من غير تكرار.</p><div class="tgt-grid" data-pv-scan><div class="tgt"><span>هدف الشهر</span><b id="tgtMo">—</b><small id="tgtMoSub">لسه مسجلش</small></div><div class="tgt"><span>هدف السنة</span><b id="tgtYr">—</b><small id="tgtYrSub">لسه مسجلش</small></div><div class="tgt"><span>هدف 2027</span><b id="tgt27">—</b><small id="tgt27Sub">لسه ما بدأتش</small></div></div></section>
+  <section class="u-card" style="margin-bottom:16px"><h2 class="u-h" style="font-size:16px">هدفك ماشي إزاي؟</h2><p class="u-sub" id="allRevSub">من مدفوعات مسجلة فعلًا بس، من غير تكرار.</p><div class="tgt-grid" data-pv-scan><div class="tgt"><span>هدف الشهر</span><b id="tgtMo">—</b><small id="tgtMoSub">لسه مسجلش</small></div><div class="tgt"><span>هدف السنة</span><b id="tgtYr">—</b><small id="tgtYrSub">لسه مسجلش</small></div><div class="tgt"><span>هدف 2027</span><b id="tgt27">—</b><small id="tgt27Sub">لسه ما بدأتش</small></div></div></section>
   <div class="fin-grid">
    <section class="u-card">
-    <div class="u-between" style="margin-bottom:4px"><h2 class="u-h" style="font-size:16px">تحليل التدفق المالي اللحظي</h2><span class="u-badge nu" id="flowTag">—</span></div>
+    <div class="u-between" style="margin-bottom:4px"><h2 class="u-h" style="font-size:16px">إيراد الشهر يوم بيوم</h2><span class="u-badge nu" id="flowTag">—</span></div>
     <p class="u-sub" style="margin-bottom:10px">الدخل المتراكم يوم بيوم خلال الشهر، مقارنة بهدفك الشهري.</p>
     <div id="flow" data-pv-scan></div>
-    <div class="u-h2" style="margin:18px 0 4px">التوقع المالي والنمو</div>
+    <div class="u-h2" style="margin:18px 0 4px">تجديدات الشهر الجاي</div>
     <div id="fore" data-pv-scan></div>
    </section>
    <section class="u-card">
-    <h2 class="u-h" style="font-size:16px;margin-bottom:4px">آخر العمليات المالية</h2>
-    <p class="u-sub" style="margin-bottom:10px">كل عملية من سجل المدفوعات اللي أنت مسجله.</p>
+    <h2 class="u-h" style="font-size:16px;margin-bottom:4px">آخر المدفوعات</h2>
+    <p class="u-sub" style="margin-bottom:10px">من سجل المدفوعات المسجل فعلًا، من غير تكرار.</p>
     <div id="tx" data-pv-scan></div>
    </section>
   </div>
@@ -120,6 +119,7 @@ function receipt(r){
  <div class="u-li" style="cursor:default"><b>المبلغ</b><span><bdi dir="ltr">${money(r.amt)}</bdi> ج</span></div>
  <div class="u-li" style="cursor:default"><b>تاريخ الدفع</b><span><bdi dir="ltr">${ar(r.date)}</bdi></span></div>
  <div class="u-li" style="cursor:default"><b>المدة</b><span>${r.months?(r.months===1?'شهر':ar(r.months)+' شهور'):'—'}</span></div>
+ ${r.pkg?`<div class="u-li" style="cursor:default"><b>الباقة</b><span>${esc(r.pkg)}</span></div>`:''}
  ${r.months?`<div class="u-li" style="cursor:default"><b>نهاية الاشتراك</b><span><bdi dir="ltr">${ar(addMonths(r.date,r.months))}</bdi></span></div>`:''}
  <p class="u-sub" style="margin-top:12px">إيصال من سجل مدفوعات لوحة الكوتش.</p>
  <div class="no-print" style="display:flex;gap:8px;margin-top:14px"><button class="u-btn pri" id="prt" type="button" style="flex:1">طباعة / حفظ PDF</button><button class="u-btn" data-x type="button">إغلاق</button></div></div>`;
@@ -140,11 +140,15 @@ function render(){
  const overdue=P.filter(p=>{const mine=PAY.filter(r=>r.cid===p.id);if(!mine.length)return true;const last=mine.sort((a,b)=>a.date<b.date?1:-1)[0];return addMonths(last.date,last.months||0)<iso(now)});
  const noExp=PAY.some(r=>true);
   var allRev=PAY.reduce(function(a,b){return a+b.amt},0);
+ const weekStart=iso(new Date(now.getFullYear(),now.getMonth(),now.getDate()-6));
+ const last7=PAY.filter(x=>x.date>=weekStart&&x.date<=iso(now)),last7Rev=last7.reduce((a,b)=>a+b.amt,0);
+ const neverPaid=P.filter(p=>!PAY.some(r=>r.cid===p.id)).length,expired=Math.max(0,overdue.length-neverPaid);
+ const arSub=$('allRevSub');if(arSub)arSub.textContent=PAY.length?('إجمالي الإيرادات المسجلة '+money(allRev)+' ج من '+ar(PAY.length)+' دفعة، من غير تكرار.'):'لسه مفيش مدفوعات مسجلة.';
  $('kpi').innerHTML=
-  kpi('إجمالي الإيرادات',allRev?('<bdi dir="ltr">'+money(allRev)+'</bdi> <u>ج</u>'):'—',PAY.length?('من '+ar(PAY.length)+' دفعة مسجلة'):'لسه مفيش مدفوعات')
- +kpi('إيراد الشهر الحالي',rev?('<bdi dir="ltr">'+money(rev)+'</bdi> <u>ج</u>'):'—',thisM.length?('من '+ar(thisM.length)+' عملية مسجلة'):'لسه مفيش مدفوعات الشهر ده',grow==null?'':(grow>=0?'▲ +':'▼ ')+ar(Math.abs(grow))+'% مقارنة بالشهر اللي فات',grow==null?'nu':'')
- +kpi('الاشتراكات النشطة',act.length?`<bdi dir="ltr">${ar(act.length)}</bdi> <u>متدرب</u>`:'لسه مسجلش',P.length?`من أصل ${ar(P.length)} متدرب على المنصة`:'لسه مفيش متدربين',act.length?'ساري دلوقتي':'')
- +kpi('المبالغ المعلقة / المتأخرة',overdue.length?`<bdi dir="ltr">${ar(overdue.length)}</bdi> <u>متدرب</u>`:'كله متجدد',overdue.length?'اشتراكهم خلص أو لسه ما دفعوش':'كله متجدد',overdue.length?'محتاج متابعة':'','rd');
+  kpi('إيراد الشهر',rev?('<bdi dir="ltr">'+money(rev)+'</bdi> <u>ج</u>'):'لسه مسجلش',thisM.length?('من '+ar(thisM.length)+' دفعة الشهر ده'):'لسه مفيش مدفوعات الشهر ده',grow==null?'':(grow>=0?'▲ +':'▼ ')+ar(Math.abs(grow))+'% عن الشهر اللي فات',grow==null?'nu':'')
+ +kpi('آخر 7 أيام',last7Rev?('<bdi dir="ltr">'+money(last7Rev)+'</bdi> <u>ج</u>'):'لسه مسجلش',last7.length?('من '+ar(last7.length)+' دفعة'):'مفيش دفعات آخر 7 أيام')
+ +kpi('اشتراكات شغالة',act.length?`<bdi dir="ltr">${ar(act.length)}</bdi> <u>متدرب</u>`:'لسه مسجلش',P.length?`من أصل ${ar(P.length)} متدرب`:'لسه مفيش متدربين',act.length?'سارية دلوقتي':'')
+ +kpi('محتاجين متابعة',overdue.length?`<bdi dir="ltr">${ar(overdue.length)}</bdi> <u>متدرب</u>`:'كله متجدد',overdue.length?((expired?ar(expired)+' اشتراك خلص':'')+(expired&&neverPaid?' · ':'')+(neverPaid?ar(neverPaid)+' لسه ما دفعش':'')):'كل الاشتراكات سارية',overdue.length?'راجع التجديد':'','rd');
  // flow chart: cumulative by day
  const days=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
  const byDay={};thisM.forEach(r=>{const d=+r.date.slice(8,10);byDay[d]=(byDay[d]||0)+r.amt});
@@ -156,8 +160,8 @@ function render(){
   const line=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.v).toFixed(1)).join(' ');
   const area=line+` L${X(pts.length-1).toFixed(1)} ${Y(0)} L${X(0).toFixed(1)} ${Y(0)} Z`;
   const grid=[0,.5,1].map(f=>`<path d="M${L} ${Y(mx*f)}H${W-R}" stroke="rgba(100,116,139,.22)" stroke-width="1"/><text x="${L-6}" y="${Y(mx*f)+3.5}" text-anchor="end" font-size="9" font-weight="800" fill="#94a3b8">${ar(Math.round(mx*f/1000))}k</text>`).join('');
-  const tgt=TG<=mx?`<path d="M${L} ${Y(TG)}H${W-R}" stroke="#ff5a1f" stroke-width="1.6" stroke-dasharray="6 5"/><text x="${W-R}" y="${Y(TG)-5}" text-anchor="end" font-size="9.5" font-weight="900" fill="#e0491a">الهدف ${ar(Math.round(TG/1000))}k</text>`:'';
-  $('flow').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;direction:ltr">${grid}${tgt}<path d="${area}" fill="rgba(255,90,31,.13)"/><path d="${line}" fill="none" stroke="#ff5a1f" stroke-width="2.8" stroke-linecap="round"/>${pts.map((p,i)=>i===pts.length-1?`<circle cx="${X(i)}" cy="${Y(p.v)}" r="4" fill="#ff5a1f"/>`:'').join('')}</svg>
+  const tgt=TG<=mx?`<path d="M${L} ${Y(TG)}H${W-R}" stroke="#0e7c86" stroke-width="1.6" stroke-dasharray="6 5"/><text x="${W-R}" y="${Y(TG)-5}" text-anchor="end" font-size="9.5" font-weight="900" fill="#17324a">الهدف ${ar(Math.round(TG/1000))}k</text>`:'';
+  $('flow').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;direction:ltr">${grid}${tgt}<path d="${area}" fill="rgba(14,124,134,.13)"/><path d="${line}" fill="none" stroke="#0e7c86" stroke-width="2.8" stroke-linecap="round"/>${pts.map((p,i)=>i===pts.length-1?`<circle cx="${X(i)}" cy="${Y(p.v)}" r="4" fill="#0e7c86"/>`:'').join('')}</svg>
    <p class="u-sub" style="margin-top:6px">آخر نقطة: <bdi dir="ltr">${money(cum)}</bdi> ج في يوم <bdi dir="ltr">${ar(pts.length)}</bdi> من الشهر.</p>`;
  }
  // forecast: renewals due next month from real records
@@ -170,7 +174,7 @@ function render(){
  else{
   const pc=Math.min(100,Math.round(dueSum/TG*100));
   $('fore').innerHTML=`<div class="cch-wt" style="display:flex;align-items:flex-end;justify-content:space-between;gap:8px;flex-wrap:wrap"><div style="font-size:24px;font-weight:900">${money(dueSum)} <small style="font-size:13px;color:var(--mut)">ج</small></div><span class="u-badge nu">${ar(due.length)} اشتراك بيتجدد</span></div>
-   <div style="height:10px;border-radius:6px;background:rgba(255,90,31,.14);overflow:hidden;margin-top:10px"><b style="display:block;height:100%;width:${Math.max(2,pc)}%;background:linear-gradient(90deg,#ffb08a,#ff5a1f)"></b></div>
+   <div style="height:10px;border-radius:6px;background:rgba(14,124,134,.14);overflow:hidden;margin-top:10px"><b style="display:block;height:100%;width:${Math.max(2,pc)}%;background:linear-gradient(90deg,#19a7b5,#0e7c86)"></b></div>
    <p class="u-sub" style="margin-top:8px">تجديدات ${new Date(now.getFullYear(),now.getMonth()+1,1).toLocaleDateString('ar-EG-u-nu-latn',{month:'long'})} حسب تاريخ نهاية كل اشتراك · ${ar(pc)}% من هدفك الشهري.</p>`;
  }
  const yr=mo.slice(0,4),yv=PAY.filter(x=>x.date.slice(0,4)===yr).reduce((a,b)=>a+b.amt,0),v27=PAY.filter(x=>x.date.slice(0,4)==='2027').reduce((a,b)=>a+b.amt,0);
@@ -185,27 +189,30 @@ function render(){
  if(window.PV)PV();
 }
 (async()=>{try{
- const {data}=await sb.auth.getSession();if(!data.session){$('need').style.display='';return}
- const me=data.session.user.id,pr=(await sb.from('profiles').select('role').eq('id',me).maybeSingle()).data;
+ const withTimeout=(q,ms=15000)=>Promise.race([q,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
+ const {data,error:sesErr}=await withTimeout(sb.auth.getSession());if(sesErr)throw sesErr;if(!data.session){$('need').style.display='';return}
+ const me=data.session.user.id,prRes=await withTimeout(sb.from('profiles').select('role').eq('id',me).maybeSingle());if(prRes.error)throw prRes.error;const pr=prRes.data;
  if(!pr||pr.role!=='coach'){location.replace('account.html');return}
  $('app').style.display='';document.documentElement.classList.remove('locked');
- const [p,n,pay]=await Promise.all([
+ const [p,n,pay]=await withTimeout(Promise.all([
   sb.from('profiles').select('id,full_name,role').eq('role','trainee'),
   sb.from('coach_notes').select('client_id,note').like('note','PAY|%').order('id',{ascending:false}).limit(5000),
-  sb.from('payments').select('id,client_id,client_name,amount,package_label,months,paid_on').order('paid_on',{ascending:false}).limit(5000)]);
+  sb.from('payments').select('id,client_id,client_name,amount,package_label,months,paid_on').order('paid_on',{ascending:false}).limit(5000)]));
+ if(p.error||n.error||pay.error)throw (p.error||n.error||pay.error);
  P=p.data||[];
  PAY=(n.data||[]).map(r=>{const m=/^PAY\|([0-9.]+)\|(\d{4}-\d{2}-\d{2})\|(\d+)\|?(.*)$/.exec(String(r.note||''));return m?{amt:+m[1],date:m[2],months:+m[3],name:m[4]||'',cid:r.client_id}:null}).filter(Boolean);
  const real=((pay&&pay.data)||[]).map(function(r){return {amt:+r.amount,date:String(r.paid_on||'').slice(0,10),months:+r.months||0,name:r.client_name||'',cid:r.client_id,pkg:r.package_label||'',id:r.id}});
  const seenPay=new Set(PAY.map(x=>[x.cid,x.amt,x.date,x.months].join('|')));
  PAY=PAY.concat(real.filter(x=>{const k=[x.cid,x.amt,x.date,x.months].join('|');if(!x.date||seenPay.has(k))return false;seenPay.add(k);return true}));
+ PAY=PAY.filter(x=>x.amt>0&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)).sort((a,b)=>a.date<b.date?1:-1);
  function paySheet(){
   var opts=P.map(function(pp){return '<option value="'+pp.id+'">'+esc(nm(pp))+'</option>'}).join('');
   var sh=document.createElement('div');sh.className='u-sheet';
   sh.innerHTML='<div><h3 style="margin:0 0 10px">تسجيل دفعة</h3>'
-   +'<label class="u-sub">المتدرب</label><select id="pcl" class="u-btn" style="width:100%;min-height:48px">'+opts+'</select>'
-   +'<label class="u-sub">المبلغ (ج)</label><input id="pamt" type="number" min="1" step="1" class="u-btn" style="width:100%;min-height:48px">'
-   +'<label class="u-sub">الباقة</label><select id="ppkg" class="u-btn" style="width:100%;min-height:48px"><option value="شهر|1">شهر</option><option value="باقة 3 شهور|3" selected>باقة 3 شهور</option><option value="باقة 6 شهور|6">باقة 6 شهور</option><option value="باقة سنة|12">باقة سنة</option></select>'
-   +'<label class="u-sub">التاريخ</label><input id="pdt" type="date" class="u-btn" style="width:100%;min-height:48px" value="'+iso(new Date())+'">'
+   +'<label class="u-sub">المتدرب</label><select id="pcl" class="u-btn" style="width:100%;min-height:48px;box-sizing:border-box">'+opts+'</select>'
+   +'<label class="u-sub">المبلغ (ج)</label><input id="pamt" type="number" min="1" step="1" class="u-btn" style="width:100%;min-height:48px;box-sizing:border-box">'
+   +'<label class="u-sub">الباقة</label><select id="ppkg" class="u-btn" style="width:100%;min-height:48px;box-sizing:border-box"><option value="شهر|1">شهر</option><option value="باقة 3 شهور|3" selected>باقة 3 شهور</option><option value="باقة 6 شهور|6">باقة 6 شهور</option><option value="باقة سنة|12">باقة سنة</option></select>'
+   +'<label class="u-sub">التاريخ</label><input id="pdt" type="date" class="u-btn" style="width:100%;min-height:48px;box-sizing:border-box" value="'+iso(new Date())+'">'
    +'<div style="display:flex;gap:8px;margin-top:14px"><button class="u-btn pri" id="psv" type="button" style="flex:1;min-height:48px">حفظ</button><button class="u-btn" data-x type="button">إغلاق</button></div>'
    +'<div class="u-sub" id="pmsg" style="margin-top:8px"></div></div>';
   sh.addEventListener('click',function(e){if(e.target===sh||e.target.dataset.x!==undefined)sh.remove()});
@@ -228,11 +235,11 @@ function render(){
  var txx=$('tx');
  if(txx&&!$('addPayBtn')){
   var bb=document.createElement('button');bb.id='addPayBtn';bb.type='button';bb.className='u-btn pri';
-  bb.textContent='+ سجّل دفعة';bb.style.cssText='width:100%;min-height:48px;font-weight:800;margin:0 0 10px;background:#ff5a1f;color:#fff;border:0;border-radius:14px;font-size:15px';
+  bb.textContent='+ سجّل دفعة';bb.style.cssText='width:100%;min-height:48px;font-weight:800;margin:0 0 10px;background:linear-gradient(135deg,#0e7c86,#17324a);color:#fff;border:0;border-radius:14px;font-size:15px';
   txx.parentNode.insertBefore(bb,txx);bb.onclick=paySheet;
  }
  render();
-}catch(e){const k=$('kpi');if(k&&!document.documentElement.classList.contains('locked'))k.innerHTML='<div class="u-empty">مش قادر أجيب البيانات المالية دلوقتي. حدّث الصفحة وحاول تاني.</div>'}})();
+}catch(e){const k=$('kpi');if(k&&!document.documentElement.classList.contains('locked'))k.innerHTML='<div class="u-empty">مش قادر أجيب البيانات المالية دلوقتي، فمش هعرض أرقام غلط.<br><button class="u-btn pri" type="button" onclick="location.reload()" style="margin-top:10px;min-height:48px">حاول تاني</button></div>'}})();
 })();
 </script><script src="side-widgets.js?v=5" defer></script>
 <script>document.addEventListener("DOMContentLoaded",function(){try{SideWidgets(window.__sb)}catch(e){};var ba=document.getElementById("bAdd");if(ba)ba.onclick=function(){location.href="coach-home.html#add"}})</script>
