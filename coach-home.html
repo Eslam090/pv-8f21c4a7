@@ -130,7 +130,7 @@ nav a.on{background:#0e7c86!important;color:#141418!important;border-color:#0e7c
 nav a{color:#f4f1ea}
 .u-h2,h1,h2,h3{color:#0e7c86}
 </style>
-<link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="لوحة الكوتش | د. إسلام راشد"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="لوحة الكوتش | د. إسلام راشد"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><link rel="stylesheet" href="coach-pro.css?v=11"></head><body><div id="lgate"><div><h1>الصفحة دي للكوتش بس</h1><p>سجّل دخولك بحساب الكوتش عشان تفتح الصفحة.</p><a href="login.html">تسجيل الدخول</a></div></div>
+<link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="لوحة الكوتش | د. إسلام راشد"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="لوحة الكوتش | د. إسلام راشد"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><link rel="stylesheet" href="coach-pro.css?v=12"></head><body><div id="lgate"><div><h1>الصفحة دي للكوتش بس</h1><p>سجّل دخولك بحساب الكوتش عشان تفتح الصفحة.</p><a href="login.html">تسجيل الدخول</a></div></div>
 
 <div class="cch">
 <aside class="cch-nav">
@@ -201,6 +201,7 @@ nav a{color:#f4f1ea}
      <div class="cch-wbar" style="background:rgba(14,124,134,.14)"><b id="revFill" style="width:0%;background:linear-gradient(90deg,#19a7b5,#0e7c86)"></b></div>
      <p class="u-sub" id="revSub" data-pv-scan style="margin-top:9px">—</p><div id="revTrend" data-pv-scan></div>
     </section>
+    <section class="u-card"><h2 class="u-h" style="font-size:15px">هدفك ماشي إزاي؟</h2><p class="u-sub">خطة تنفيذ بسيطة: شهر بشهر، وسنة بسنة، من فلوس مسجلة فعلًا.</p><div class="tgt-grid"><div class="tgt"><span>هدف الشهر</span><b id="tgtMo">—</b><small id="tgtMoSub">لسه مسجلش</small></div><div class="tgt"><span>هدف السنة</span><b id="tgtYr">—</b><small id="tgtYrSub">لسه مسجلش</small></div><div class="tgt"><span>هدف 2027</span><b id="tgt27">—</b><small id="tgt27Sub">لسه ما بدأتش</small></div></div></section>
     <section class="u-card">
      <h2 class="u-h" style="font-size:15px">التزامهم آخر 8 أسابيع</h2>
      <div id="chart"></div>
@@ -216,14 +217,14 @@ nav a{color:#f4f1ea}
  </div>
 </main>
 </div>
-<nav class="cch-bn">
+<nav class="cch-bn" aria-label="الصفحات المهمة">
  <a class="on" href="coach-home.html" aria-current="page">الرئيسية</a>
  <a href="coach-clients.html">المتدربين</a>
+ <a href="coach-programs.html">البرامج</a>
+ <a href="coach-diet.html">التغذية</a>
  <a href="coach-live.html">المتابعة</a>
+ <a href="coach-money.html">المالية</a>
  <button type="button" id="bMore">المزيد</button>
- <a href="coach-settings.html">الإعدادات</a>
- <button type="button" data-logout>خروج</button>
- <button type="button" class="bn-thm" data-thm aria-label="الوضع الفاتح" title="الوضع الفاتح"><span>المظهر</span></button>
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js?v=3"></script>
 <script src="privacy.js?v=1"></script>
@@ -390,6 +391,9 @@ function renderMoney(){
  const months=[...Array(6)].map((_,i)=>{const d=new Date();d.setMonth(d.getMonth()-(5-i));return d.toISOString().slice(0,7)});
  const vals=months.map(m=>PAY.filter(x=>x.date.slice(0,7)===m).reduce((a,b)=>a+b.amt,0)),mx=Math.max(...vals,1);
  $('revTrend').innerHTML='<div class="king-bars">'+vals.map(v=>'<i style="height:'+Math.max(6,Math.round(v/mx*100))+'%" title="'+ar(Math.round(v))+' ج"></i>').join('')+'</div><div class="king-bars-l">'+months.map(m=>'<span>'+ar(m.slice(5))+'</span>').join('')+'</div><p class="u-sub" style="margin-top:6px">إيرادات آخر ٦ شهور · الإجمالي <bdi dir="ltr">'+ar(Math.round(vals.reduce((a,b)=>a+b,0)).toLocaleString('en'))+'</bdi> ج</p>';
+ const yr=mo.slice(0,4),yv=PAY.filter(x=>x.date.slice(0,4)===yr).reduce((a,b)=>a+b.amt,0),v27=PAY.filter(x=>x.date.slice(0,4)==='2027').reduce((a,b)=>a+b.amt,0);
+ const setT=(id,sub,val,target,empty)=>{$(id).parentElement.style.setProperty('--p',Math.min(100,Math.round(val/target*100)));$(id).textContent=ar(Math.round(val).toLocaleString('en'))+' / '+ar(target.toLocaleString('en'))+' ج';$(sub).textContent=val?ar(Math.min(100,Math.round(val/target*100)))+'% · فاضل '+ar(Math.max(0,Math.round(target-val)).toLocaleString('en'))+' ج':empty};
+ setT('tgtMo','tgtMoSub',rv,TG,'لسه مسجلش الشهر ده');setT('tgtYr','tgtYrSub',yv,TG*12,'لسه مسجلش السنة دي');setT('tgt27','tgt27Sub',v27,TG*12,'لسه ما بدأتش');
  if(window.PV)PV();
 }
 function renderChart(){
