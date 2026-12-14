@@ -42,11 +42,7 @@ window.SB={url:"https://lgutkwkezliikzqmibih.supabase.co",key:"sb_publishable_pU
       if(/icon-(face|trainee|female)/.test(el.getAttribute('href')||''))
         el.setAttribute('href',fem?femHref:maleHref);
     }
-    swap('link[rel="apple-touch-icon"]','icon-face-180.png?v=face3','icon-face-male-180.png?v=face4');
-    swap('link[rel="icon"][sizes="192x192"]','icon-face-192.png?v=face3','icon-face-male-192.png?v=face4');
-    swap('link[rel="icon"][sizes="32x32"]','icon-face-32.png?v=face3','icon-face-male-32.png?v=face4');
-    var sc=document.querySelector('link[rel="shortcut icon"]');
-    if(sc)sc.setAttribute('href',fem?'icon-face-32.png?v=face3':'icon-face-male-32.png?v=face4');
+    /* أيقونة الموقع بقت شعار Dr Fit الذهبي لكل الصفحات — مفيش تبديل حسب النوع */
   }
   var sess=null;
   for(var k=0;k<localStorage.length;k++){var key=localStorage.key(k);
