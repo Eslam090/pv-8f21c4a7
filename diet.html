@@ -172,6 +172,7 @@
   var $=function(id){return document.getElementById(id)};
   function set(id,v){var e=$(id);if(e)e.textContent=v}
   function esc(s){return String(s==null?"":s).replace(/[&<>\"']/g,function(c){
+  function splitMealName(n){var s=String(n==null?"":n).trim();if(!s)return ["وجبة",""];var p=s.split(/\s+[—–]\s+|\s+-\s+/);var a=(p[0]||"").trim()||s;var b=p.length>1?p.slice(1).join(" — ").trim():"";return [a,b]}
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function num(v){return (v==null||v===""||isNaN(+v))?null:+v}
   function fmt(v){var n=num(v);return n==null?null:String(Math.round(n*10)/10)}
@@ -284,12 +285,13 @@
       var doing=!done&&idx.length>0;
       if(done)doneMeals++;
       var names=items.map(function(it){return it.name||""}).filter(Boolean).join(" · ");
+      var mn=splitMealName(m.name);
       var time=m.time_label?'<span class="tg-time-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>'+esc(m.time_label)+'</span>':"";
       return '<div class="tg-meal-wrap">'
         +'<a class="tg-meal-row2 '+ACC[i%ACC.length]+'" href="meal4.html?meal='+encodeURIComponent(m.id)+'" aria-label="تفاصيل '+esc(m.name||"الوجبة")+'">'
         +'<img class="tg-meal-plate" src="'+mealImg(m.name,i,m)+'" alt="" width="480" height="480" loading="lazy" decoding="async">'
-        +'<span class="tg-meal-main"><span class="tg-meal-title"><b>'+esc(m.name||"وجبة")+'</b>'+time+'</span>'
-        +'<span class="tg-meal-items2">'+esc(names||"لا توجد أصناف مسجلة")+'</span></span>'
+        +'<span class="tg-meal-main"><span class="tg-meal-title"><b>'+esc(mn[0])+'</b>'+time+'</span>'
+        +'<span class="tg-meal-items2">'+(mn[1]?esc(mn[1])+"<br>":"")+esc(names||"لا توجد أصناف مسجلة")+'</span></span>'
         +'<span class="tg-meal-side"><span class="tg-meal-kcal">'+Math.round(kcal)+'<span>سعرة</span></span>'
         +'<span class="tg-meal-status'+(done?" is-done":(doing?" is-doing":""))+'">'
         +(done?"مكتملة":(doing?"جارية "+idx.length+"/"+items.length:"لم تسجل"))+'</span></span></a>'

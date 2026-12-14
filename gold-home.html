@@ -183,6 +183,7 @@
   var $=function(id){return document.getElementById(id)};
   function set(id,v){var e=$(id);if(e)e.textContent=v}
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  function splitMealName(n){var s=String(n==null?"":n).trim();if(!s)return ["وجبة",""];var p=s.split(/\s+[—–]\s+|\s+-\s+/);var a=(p[0]||"").trim()||s;var b=p.length>1?p.slice(1).join(" — ").trim():"";return [a,b]}
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function fmt(v){if(v==null||v===""||isNaN(+v))return null;
     var n=+v;return String(Math.round(n*10)/10)}
@@ -455,11 +456,12 @@
         }
         if(weekTotal)set("weekDiet",Math.round(weekChecked/weekTotal*100)+"%");
         $("meals").innerHTML=ME.map(function(m,i){
+          var mn=splitMealName(m.name);
           var log=todayLogs[m.id];
           var done=!!(log&&(log.done||(Array.isArray(m.items)&&m.items.length&&log.idx.length>=m.items.length)));
           return '<div class="tg-meal-row'+(done?" is-done":"")+'">'
             +'<img class="tg-meal-thumb" src="'+mealImg(m.name,i)+'" alt="" width="96" height="96" loading="lazy" decoding="async">'
-            +'<span class="tg-meal-name">'+esc(m.name||"وجبة")+"</span>"
+            +'<span class="tg-meal-name">'+esc(mn[0])+(mn[1]?'<i style="font-style:normal;display:block;font-size:11px;line-height:1.35;opacity:.62;margin-top:2px">'+esc(mn[1])+"</i>":"")+"</span>"
             +'<span class="tg-meal-check" aria-label="'+(done?"مكتملة":"لم تتم")+'">'
             +(done?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':"")
             +"</span></div>";
