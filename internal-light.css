@@ -1,4 +1,4 @@
-/* v127 internal pages shape-only: same light cream/navy/gold + Readex Pro as public pages.
+/* v128 internal pages shape-only: same light cream/navy/gold + Readex Pro as public pages.
    No layout/logic/data changes: colors, font, cards, buttons, icons only. */
 @import url('https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap');
 :root{
@@ -100,3 +100,15 @@ body.tg-dark .tg-acc,body.tg-dark .tg-pair,body.tg-dark .tg-topstats,body.tg-dar
 body.tg-dark .ts-kcal,body.tg-dark .ts-goal,body.tg-dark .ts-weight,body.tg-dark .ts-ring{background:#fffdf8!important;color:#14263f!important}
 body.tg-dark .tg-ring,body.tg-dark .tg-ring-sm,body.tg-dark .tg-day-ring,body.tg-dark .tg-water-bar{background:#f0e7cf!important;color:#14263f!important}
 body.tg .tg-btn.is-danger,body.tg-dark .tg-btn.is-danger{background:#fff!important;color:#991b1b!important;border:2px solid #991b1b!important}
+
+/* v128 remaining contrast: plain buttons, chips, ring center, sheet */
+html body button,body.tg button,body.tg-dark .tg-water-btns button,body.tg-dark .tg-rest-btns button{color:#14263f!important}
+body.tg-dark .tg-water-btns button,body.tg-dark .tg-rest-btns button{background:#e0f2fe!important;border:1.5px solid #075985!important}
+html body .tg-chip,html body .tg-fchip,html body .tg-diet-chip{background:#fff3d6!important;color:#7a4d00!important;border-color:#e3c47c!important}
+html body .tg-ts-sub,html body .tg-note,html body .tg-water-big{color:#42536a!important}
+html body .tg-water-big{color:#075985!important}
+body.tg-dark .tg-ring i,body.tg-dark .tg-ring-sm i,body.tg-dark .tg-water-ring i,body.tg-dark .tg-week .tg-ring i{background:#fffdf8!important;color:#14263f!important}
+body.tg-dark .tg-ring i span,body.tg-dark .tg-ring-sm i span,body.tg-dark .tg-water-ring i span{color:#42536a!important}
+body.tg-dark .tg-sheet-panel{background:#fffdf8!important;color:#14263f!important;border-color:#e7dcc4!important}
+body.tg-dark .tg-sheet-panel *{color:#14263f!important}
+body.tg-dark .tg-sheet-panel .tg-btn-primary,body.tg-dark .tg-sheet-panel .tg-btn{color:#14263f!important}
