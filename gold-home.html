@@ -182,8 +182,8 @@
   "use strict";
   var $=function(id){return document.getElementById(id)};
   function set(id,v){var e=$(id);if(e)e.textContent=v}
-  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
   function splitMealName(n){var s=String(n==null?"":n).trim();if(!s)return ["وجبة",""];var p=s.split(/\s+[—–]\s+|\s+-\s+/);var a=(p[0]||"").trim()||s;var b=p.length>1?p.slice(1).join(" — ").trim():"";return [a,b]}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function fmt(v){if(v==null||v===""||isNaN(+v))return null;
     var n=+v;return String(Math.round(n*10)/10)}
