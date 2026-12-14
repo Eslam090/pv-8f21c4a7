@@ -457,3 +457,38 @@ html body.coach-v18 .exec-chart{position:relative!important;clear:both!important
  html body.coach-v18 .wk-row small{display:block!important;font-size:11px!important;line-height:1.35!important}
  html body.coach-v18 .wk-row b{white-space:normal!important}
 }
+
+
+/* v36 header contrast + trainee card-buttons (light theme) */
+html body.coach-v18 aside,html body.coach-v18 .sidebar,html body.coach-v18 .cch-nav,html body.coach-v18 header,html body.coach-v18 .cch-top{color:#10233b!important}
+html body.coach-v18 .cch-me{display:flex!important;align-items:center!important;gap:10px!important;color:#10233b!important}
+html body.coach-v18 .cch-me b{display:block!important;color:#0b2440!important;-webkit-text-fill-color:#0b2440!important;font-weight:900!important;font-size:17px!important;line-height:1.35!important;white-space:nowrap!important}
+html body.coach-v18 .cch-me small{display:block!important;color:#33506f!important;-webkit-text-fill-color:#33506f!important;font-weight:800!important;font-size:12.5px!important;line-height:1.4!important}
+html body.coach-v18 .cch-me .u-av{flex:0 0 auto!important}
+html body.coach-v18 .cch-me .u-av img{display:block!important;border-radius:12px!important}
+html body.coach-v18 h1,html body.coach-v18 h2,html body.coach-v18 h3,html body.coach-v18 .u-h,html body.coach-v18 .u-h2{color:#0b2440!important;-webkit-text-fill-color:#0b2440!important}
+html body.coach-v18 .u-sub,html body.coach-v18 .hint,html body.coach-v18 small{color:#3d5474!important}
+html body.coach-v18 .sec-btn small,html body.coach-v18 .coach-tab small{color:#3d5474!important}
+html body.coach-v18 .sec-btn.on small,html body.coach-v18 .coach-tab.on small{color:#e6f4f4!important}
+html body.coach-v18 th{color:#243d5c!important}
+html body.coach-v18 .exec-head{color:#243d5c!important;font-weight:900!important}
+/* each trainee is a clear card-button opening details; metrics are compact chips */
+html body.coach-v18 button.wk-row{cursor:pointer!important;background:#ffffff!important;border:1.5px solid #a9c6d8!important;border-inline-start:5px solid #0a6b74!important;border-radius:16px!important;box-shadow:0 8px 20px -14px rgba(16,35,59,.45)!important;padding:12px!important;text-align:right!important;transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease!important}
+html body.coach-v18 button.wk-row:hover{border-color:#0a6b74!important;box-shadow:0 12px 24px -14px rgba(10,107,116,.55)!important}
+html body.coach-v18 button.wk-row:active{transform:scale(.995)!important}
+html body.coach-v18 button.wk-row:focus-visible{outline:3px solid #0a6b74!important;outline-offset:2px!important}
+html body.coach-v18 button.wk-row.best{border-color:#c99a2e!important;border-inline-start-color:#c99a2e!important;background:#fffdf3!important}
+html body.coach-v18 .wk-row>*:nth-child(2),html body.coach-v18 .wk-row>*:nth-child(3),html body.coach-v18 .wk-row>*:nth-child(4),html body.coach-v18 .wk-row>*:nth-child(5){border-radius:12px!important;padding:8px 10px!important;min-height:52px!important}
+html body.coach-v18 .wk-row>*:nth-child(2){background:#e6f4f4!important}
+html body.coach-v18 .wk-row>*:nth-child(3){background:#eaf6ee!important}
+html body.coach-v18 .wk-row>*:nth-child(4){background:#e8f1fc!important}
+html body.coach-v18 .wk-row>*:nth-child(5){background:#f0ebfb!important}
+html body.coach-v18 .wk-row b{color:#0b2440!important;-webkit-text-fill-color:#0b2440!important}
+html body.coach-v18 .wk-row small{color:#3d5474!important}
+html body.coach-v18 .wk-name b{font-size:15.5px!important}
+html body.coach-v18 button.plr,html body.coach-v18 .king-row{cursor:pointer!important;border:1.5px solid #a9c6d8!important;border-inline-start:5px solid #0a6b74!important;box-shadow:0 8px 20px -14px rgba(16,35,59,.4)!important}
+html body.coach-v18 .pl-name{color:#0b2440!important;-webkit-text-fill-color:#0b2440!important}
+@media(max-width:760px){
+ html body.coach-v18 button.wk-row{padding:10px!important;gap:8px!important}
+ html body.coach-v18 .wk-row>*:nth-child(2),html body.coach-v18 .wk-row>*:nth-child(3),html body.coach-v18 .wk-row>*:nth-child(4),html body.coach-v18 .wk-row>*:nth-child(5){min-height:48px!important;padding:7px 9px!important}
+}
