@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>يوم التمرين — Dr Fit</title>
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://lgutkwkezliikzqmibih.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"><link rel="stylesheet" href="fonts.css?v=1">
 <meta name="theme-color" content="#0B0B0F">
 <link rel="stylesheet" href="trainee-gold.css?v=62">
   <link rel="stylesheet" href="day-hero-v1.css?v=1">
@@ -130,8 +128,8 @@
   <a href="more.html"><img class="tg-nav-char" src="logo-face.svg?v=brand1" alt="" width="520" height="780" loading="lazy" decoding="async"><span>المزيد</span></a>
 </nav>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=3"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+<script src="config.js?v=4"></script>
 <script src="ex-simple.js?v=3"></script>
 <script src="muscle-map.js?v=2"></script>
 <script>
@@ -487,7 +485,7 @@
   });
 
   if(!window.supabase||!window.SB){showEmpty("تعذر تحميل البيانات، حدّث الصفحة.");return}
-  db=supabase.createClient(window.SB.url,window.SB.key);
+  db=supabase.createClient(window.SB.url,window.SB.key,window.SB_OPTS);
   var q=function(p){return Promise.resolve(p).catch(function(e){return{data:null,error:e}})};
 
   (async function(){
@@ -502,13 +500,16 @@
     loadSess();loadEk();
     $("appMain").hidden=false;
 
-    if(sessionUser&&sessionUser!==CID){
-      var pr=await q(db.from("profiles").select("role").eq("id",sessionUser).limit(1));
-      var rows=(pr&&pr.data)||[];
-      isCoach=!!(rows[0]&&rows[0].role==="coach");
-    }
-    var pl=await q(db.from("workout_plans").select("*")
-      .eq("client_id",CID).order("created_at",{ascending:false}).limit(1));
+    var both=await Promise.all([
+      (sessionUser&&sessionUser!==CID)
+        ?q(db.from("profiles").select("role").eq("id",sessionUser).limit(1))
+        :Promise.resolve({data:[]}),
+      q(db.from("workout_plans").select("*")
+        .eq("client_id",CID).order("created_at",{ascending:false}).limit(1))
+    ]);
+    var rows=(both[0]&&both[0].data)||[];
+    isCoach=!!(rows[0]&&rows[0].role==="coach");
+    var pl=both[1];
     plan=((pl&&pl.data)||[])[0]||null;
     var R=await Promise.all([
       q(db.from("profiles").select("*").eq("id",CID).maybeSingle()),
@@ -548,9 +549,9 @@
 })();
 </script>
 
-<script src="poses/pose-explain.js?v=1"></script>
-<script src="hero-char.js?v=18"></script>
-<script src="female-ui.js?v=10"></script>
-<script src="ex-sheet.js?v=2"></script>
+<script defer src="poses/pose-explain.js?v=1"></script>
+<script defer src="hero-char.js?v=19"></script>
+<script src="female-ui.js?v=11"></script>
+<script defer src="ex-sheet.js?v=3"></script>
 </body>
 </html>

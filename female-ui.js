@@ -117,7 +117,7 @@
     if(b)b.textContent=next==='start'?'بداية':'نهاية';
   },true);
   var tries=0;
-  var _iv=setInterval(function(){ apply(); if(++tries>40) clearInterval(_iv); },300);
+  var _iv=female()?setInterval(function(){ apply(); if(++tries>40) clearInterval(_iv); },300):null;
   if(document.readyState!=='loading') apply(); else document.addEventListener('DOMContentLoaded',apply);
   window.FEMEX_SHEET_OPEN=function(head){
     if(!head)return;

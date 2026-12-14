@@ -6,7 +6,7 @@
 <title>محادثة الكوتش — Dr Fit</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0A0A12">
-<link rel="preconnect" href="https://lgutkwkezliikzqmibih.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="fonts.css?v=1"><link rel="stylesheet" href="trainee-gold.css?v=62">
+<link rel="preconnect" href="https://lgutkwkezliikzqmibih.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"><link rel="stylesheet" href="fonts.css?v=1"><link rel="stylesheet" href="trainee-gold.css?v=62">
 <link rel="manifest" href="manifest-trainee.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"><link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="محادثة الكوتش — Dr Fit"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="محادثة الكوتش — Dr Fit"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"></head>
 <body class="tg tg-dark">
 <div class="tg-wrap">
@@ -64,8 +64,8 @@
   <a href="body.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.4"/><path d="M12 8.6v5M7.6 10.8h8.8M12 13.6l-2.8 6.4M12 13.6l2.8 6.4"/></svg><span>الجسم</span></a>
   <a href="more.html" class="on" aria-current="page"><img class="tg-nav-char" src="logo-face.svg?v=brand1" alt="" width="240" height="240" loading="lazy" decoding="async"><span>المزيد</span></a>
 </nav>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=3"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+<script src="config.js?v=4"></script>
 <script>
 (function(){
   "use strict";
@@ -107,13 +107,24 @@
         +(mine?"":'')
         +'<div class="bub">'+esc(m.body)+'<time>'+fmtTime(m.created_at)+'</time></div></div>';
     }).join(""));
-    var list=$("chatList");list.scrollTop=list.scrollHeight;
+    var list=$("chatList");
+    var nearBottom=list.scrollHeight-list.scrollTop-list.clientHeight<160;
+    if(nearBottom||list.dataset.painted!=="1")list.scrollTop=list.scrollHeight;
+    list.dataset.painted="1";
   }
+  var loading=false;
   function load(){
+    if(loading)return Promise.resolve();
+    loading=true;
     return q(db.from("messages").select("id,sender_id,recipient_id,body,created_at,read_at")
       .or("and(sender_id.eq."+me+",recipient_id.eq."+coach.id+"),and(sender_id.eq."+coach.id+",recipient_id.eq."+me+")")
-      .order("created_at",{ascending:true}).limit(300))
-      .then(function(r){paint((r&&r.data)||[])});
+      .order("created_at",{ascending:false}).limit(300))
+      .then(function(r){
+        loading=false;
+        var rows=((r&&r.data)||[]).slice().reverse();
+        paint(rows);
+        if(rows.some(function(m){return m.recipient_id===me&&!m.read_at}))markRead();
+      },function(){loading=false});
   }
   function markRead(){
     return q(db.from("messages").update({read_at:new Date().toISOString()})
@@ -148,10 +159,10 @@
     $("sendBtn").addEventListener("click",send);
     $("chatInput").addEventListener("keydown",function(e){
       if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
-    pollT=setInterval(function(){if(document.hidden)return;load();markRead()},15000);
+    pollT=setInterval(function(){if(document.hidden)return;load()},15000);
   })().catch(function(){showEmpty("تعذر تحميل المحادثة، حدّث الصفحة.")});
 })();
 </script>
-<script src="female-ui.js?v=10"></script>
+<script src="female-ui.js?v=11"></script>
 </body>
 </html>

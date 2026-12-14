@@ -1,4 +1,4 @@
-window.SB_OPTS={global:{fetch:function(u,o){o=o||{};if(window.AbortController&&!o.signal){var c=new AbortController();o.signal=c.signal;setTimeout(function(){try{c.abort()}catch(e){}},15000)}return fetch(u,o)}}};
+window.SB_OPTS={global:{fetch:function(u,o){o=o||{};if(window.AbortController&&!o.signal){var c=new AbortController();o.signal=c.signal;var t=setTimeout(function(){try{c.abort()}catch(e){}},15000);return fetch(u,o).then(function(r){clearTimeout(t);return r},function(e){clearTimeout(t);throw e})}return fetch(u,o)}}};
 window.SB={url:"https://lgutkwkezliikzqmibih.supabase.co",key:"sb_publishable_pU-sCjWPajc9SvobgXzoQg_hRx1SIHO"};
 /* keep ?client= on internal page links so nav never falls back to the signed-in user */
 (function(){
@@ -53,13 +53,19 @@ window.SB={url:"https://lgutkwkezliikzqmibih.supabase.co",key:"sb_publishable_pU
     if(key&&/^sb-.*-auth-token$/.test(key)){try{sess=JSON.parse(localStorage.getItem(key))}catch(e){}break}}
   var uid=(new URLSearchParams(location.search).get('client'))||(sess&&sess.user&&sess.user.id);
   if(!uid||!sess||!sess.access_token)return;
-  try{var c=JSON.parse(localStorage.getItem('drfit-gender')||'null');
-    if(c&&c.id===uid&&c.g)apply(c.g);}catch(e){}
+  var cached=null;
+  try{cached=JSON.parse(localStorage.getItem('drfit-gender')||'null');
+    if(cached&&cached.id===uid&&cached.g)apply(cached.g);}catch(e){}
+  if(cached&&cached.id===uid&&cached.g&&cached.ts&&Date.now()-cached.ts<86400000)return;
+  var ctl=window.AbortController?new AbortController():null;
+  var tim=ctl?setTimeout(function(){try{ctl.abort()}catch(e){}},8000):null;
   fetch(window.SB.url+'/rest/v1/profiles?select=gender&id=eq.'+encodeURIComponent(uid),
-    {headers:{'apikey':window.SB.key,'Authorization':'Bearer '+sess.access_token}})
+    {headers:{'apikey':window.SB.key,'Authorization':'Bearer '+sess.access_token},
+     signal:ctl?ctl.signal:undefined})
     .then(function(r){return r.ok?r.json():null})
     .then(function(j){var g=j&&j[0]&&j[0].gender;if(!g)return;
-      try{localStorage.setItem('drfit-gender',JSON.stringify({id:uid,g:g}))}catch(e){}
+      try{localStorage.setItem('drfit-gender',JSON.stringify({id:uid,g:g,ts:Date.now()}))}catch(e){}
       apply(g);})
-    .catch(function(){});
+    .catch(function(){})
+    .then(function(){if(tim)clearTimeout(tim)});
 }catch(e){}})();

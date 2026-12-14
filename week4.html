@@ -6,7 +6,7 @@
 <title>اختيار الأسبوع — Dr Fit</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0A0A12">
-<link rel="preconnect" href="https://lgutkwkezliikzqmibih.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="fonts.css?v=1"><link rel="stylesheet" href="trainee-gold.css?v=62">
+<link rel="preconnect" href="https://lgutkwkezliikzqmibih.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"><link rel="stylesheet" href="fonts.css?v=1"><link rel="stylesheet" href="trainee-gold.css?v=62">
 <link rel="manifest" href="manifest-trainee.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"><link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="اختيار الأسبوع — Dr Fit"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="اختيار الأسبوع — Dr Fit"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"></head>
 <body class="tg tg-dark">
 <div class="tg-wrap">
@@ -53,8 +53,8 @@
   <a href="body.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.4"/><path d="M12 8.6v5M7.6 10.8h8.8M12 13.6l-2.8 6.4M12 13.6l2.8 6.4"/></svg><span>الجسم</span></a>
   <a href="more.html" class="on" aria-current="page"><img class="tg-nav-char" src="logo-face.svg?v=brand1" alt="" width="240" height="240" loading="lazy" decoding="async"><span>المزيد</span></a>
 </nav>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=3"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+<script src="config.js?v=4"></script>
 <script>
 (function(){
   "use strict";
@@ -95,9 +95,9 @@
     if(!CID)CID=sess.user.id;
     $("appMain").hidden=false;
     var R=await Promise.all([
-      q(db.from("set_logs").select("log_date,done").eq("client_id",CID).eq("done",true).order("log_date").limit(2000)),
-      q(db.from("diet_logs").select("log_date,items_done").eq("client_id",CID).order("log_date").limit(2000)),
-      q(db.from("checkins").select("week_date,weight").eq("user_id",CID).order("week_date").limit(200)),
+      q(db.from("set_logs").select("log_date,done").eq("client_id",CID).eq("done",true).order("log_date",{ascending:false}).limit(2000)),
+      q(db.from("diet_logs").select("log_date,items_done").eq("client_id",CID).order("log_date",{ascending:false}).limit(2000)),
+      q(db.from("checkins").select("week_date,weight").eq("user_id",CID).order("week_date",{ascending:false}).limit(200)),
       q(db.from("plan_exercises").select("section,section_label,plan_id,created_at").eq("client_id",CID).order("created_at",{ascending:false}).limit(500))
     ]);
     var sets=(R[0].data)||[],diet=(R[1].data)||[],checks=(R[2].data)||[],plan=(R[3].data)||[];
@@ -161,7 +161,7 @@
   })().catch(function(){showEmpty("تعذر تحميل أسابيعك، حدّث الصفحة.")});
 })();
 </script>
-<script src="female-ui.js?v=10"></script>
-<script src="ex-sheet.js?v=1"></script>
+<script src="female-ui.js?v=11"></script>
+<script defer src="ex-sheet.js?v=3"></script>
 </body>
 </html>
