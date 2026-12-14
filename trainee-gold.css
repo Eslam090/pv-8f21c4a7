@@ -2141,3 +2141,26 @@ body.tg .tg-sheet-x{min-width:48px;min-height:48px}
 body.tg .tg-nav a.on{box-shadow:0 6px 18px -6px rgba(245,166,35,.8),inset 0 0 0 2px rgba(36,26,4,.35)}
 body.tg .tg-nav a{font-weight:800}
 body.tg .eye{min-width:76px;min-height:48px;font-weight:900}
+
+/* ===== v61: every label fits inside its own box ===== */
+html,body{max-width:100%;overflow-x:hidden}
+body.tg *,body.tg *::before,body.tg *::after{box-sizing:border-box}
+body.tg img,body.tg svg{max-width:100%}
+body.tg .tg-bell{width:auto!important;height:auto!important;min-width:48px;min-height:48px;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;padding:8px 12px;white-space:nowrap;flex:0 0 auto}
+body.tg .tg-bell-label{display:inline-block;line-height:1.2;white-space:nowrap}
+body.tg button,body.tg a.tg-btn,body.tg .tg-chip,body.tg .tg-tab,body.tg .tg-fchip,body.tg .tg-diet-chip,body.tg .tg-wo-chip,body.tg .tg-menu-row,body.tg .tg-item-row,body.tg .tg-shortcut,body.tg .tg-nav a{max-width:100%;min-width:0;overflow-wrap:anywhere;text-align:center}
+body.tg .tg-btn,body.tg button{white-space:normal;line-height:1.35}
+body.tg .tg-card,body.tg .tg-half,body.tg .tg-tile,body.tg .tg-topstat,body.tg .tg-macro-card,body.tg .tg-plan-stat,body.tg .tg-hero-stat{min-width:0;overflow-wrap:anywhere}
+body.tg .tg-card-head,body.tg .tg-menu-text,body.tg .tg-row-title,body.tg .tg-meal-name,body.tg .tg-item-name{min-width:0;overflow-wrap:anywhere}
+body.tg .tg-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.tg .tg-shortcut span,body.tg .tg-nav a span{white-space:normal!important;overflow-wrap:anywhere;line-height:1.25}
+body.tg .tg-nav a{min-width:0;padding-inline:4px}
+body.tg .tg-chip,body.tg .tg-pill,body.tg .tg-badge{white-space:normal;text-align:center}
+@media(max-width:430px){
+ body.tg .tg-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ body.tg .tg-shortcut{padding:10px 4px}
+ body.tg .tg-shortcut span{font-size:11.5px}
+ body.tg .tg-nav a span{font-size:10.5px}
+ body.tg .tg-btn-row{flex-wrap:wrap}
+ body.tg .tg-btn-row .tg-btn{flex:1 1 130px}
+}

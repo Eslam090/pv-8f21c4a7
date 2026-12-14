@@ -67,3 +67,13 @@ nav a.on,.cch-bn .on,.bnav button.on{background:#0e7c86!important;color:#ffffff!
 .brand .mk{background:#e6f4f6!important;border-color:#b7dde2!important}.brand .mk svg{fill:#0e7c86!important;stroke:#0e7c86!important}
 #lock .logo,#lock a.btn{background:#0e7c86!important;color:#ffffff!important}
 @media(max-width:700px){body{overflow-x:hidden}.king-row{grid-template-columns:1.2fr .8fr auto}}
+/* ===== text fit: labels stay inside boxes, no overflow ===== */
+html,body{max-width:100%;overflow-x:hidden}
+*,*::before,*::after{box-sizing:border-box}
+img,svg{max-width:100%}
+button,.u-btn,a[class*="btn"],.king-filters button,.king-filters a,.coach-track a,aside a,nav a,.side a,.u-badge,.u-li{max-width:100%;min-width:0;overflow-wrap:anywhere;white-space:normal;line-height:1.35;text-align:center}
+.u-card,.card,.panel,.box,section.card,.king-kpi,.king-row,.king-hero{min-width:0;overflow-wrap:anywhere}
+.king-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.king-row>*{min-width:0;overflow-wrap:anywhere}
+.cch-nav nav a,.cch-nav nav button,.cch-bn a,.cch-bn button{min-width:0;overflow-wrap:anywhere;text-align:center}
+@media(max-width:700px){.king-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.king-row{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto}}
