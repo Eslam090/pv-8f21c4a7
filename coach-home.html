@@ -2,7 +2,7 @@
 <title>لوحة الكوتش | د. إسلام راشد</title><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cairo-ar.woff2">
 
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#f4f7fb">
 <link rel="stylesheet" href="ui2.css?v=20">
 <style>
 .cch{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
@@ -112,7 +112,7 @@ html.locked #lgate{display:grid}
 #lgate a{display:inline-flex;align-items:center;min-height:48px;background:#0e7c86;color:#fff;font-weight:800;padding:12px 24px;border-radius:10px;text-decoration:none}
 </style>
 
-<link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="لوحة الكوتش | د. إسلام راشد"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="لوحة الكوتش | د. إسلام راشد"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><link rel="stylesheet" href="coach-pro.css?v=26"><link rel="stylesheet" href="coach-exec.css?v=29"><style id="coach-a11y">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="لوحة الكوتش | د. إسلام راشد"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="لوحة الكوتش | د. إسلام راشد"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><link rel="stylesheet" href="coach-pro.css?v=26"><link rel="stylesheet" href="coach-exec.css?v=30"><style id="coach-a11y">
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #19a7b5;outline-offset:2px}
 img{max-width:100%;height:auto}
 .cch-main,.cch-grid>*,.cch-side>*,.u-card{min-width:0}
@@ -420,7 +420,7 @@ function renderDev(){
  const grid=[0,.5,1].map(f=>{const v=Math.round(mx*f);return `<path d="M${L} ${Y(v)}H${W-R}" stroke="#2b3c5e" stroke-width="1"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="10" font-weight="800" fill="#a7b4c8">${ar(v)}</text>`}).join('');
  const pts=(a,c)=>a.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="4" fill="${c}"/><text x="${X(i)}" y="${Y(v)-9}" text-anchor="middle" font-size="11" font-weight="900" fill="${c}">${ar(v)}</text>`).join('');
  const xl=labels.map((s,i)=>`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#a7b4c8">${s}</text>`).join('');
- $('execChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="direction:ltr" role="img" aria-label="رسم تطور المجموعات والوجبات آخر 4 أسابيع">${grid}<path d="${line(wkMeals)}" fill="none" stroke="#9db4d8" stroke-width="2.4" stroke-linecap="round"/>${pts(wkMeals,'#9db4d8')}<path d="${line(wkSets)}" fill="none" stroke="#e3c565" stroke-width="3" stroke-linecap="round"/>${pts(wkSets,'#e3c565')}${xl}</svg><div class="exec-legend"><span><i style="background:#e3c565"></i>مجموعات مكتملة</span><span><i style="background:#9db4d8"></i>وجبات مسجلة</span></div>`;
+ $('execChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="direction:ltr" role="img" aria-label="رسم تطور المجموعات والوجبات آخر 4 أسابيع">${grid}<path d="${line(wkMeals)}" fill="none" stroke="#4a5fa5" stroke-width="2.4" stroke-linecap="round"/>${pts(wkMeals,'#4a5fa5')}<path d="${line(wkSets)}" fill="none" stroke="#0e7c86" stroke-width="3" stroke-linecap="round"/>${pts(wkSets,'#0e7c86')}${xl}</svg><div class="exec-legend"><span><i style="background:#0e7c86"></i>مجموعات مكتملة</span><span><i style="background:#4a5fa5"></i>وجبات مسجلة</span></div>`;
  if(window.PV)PV();
 }
 function renderMoney(){
@@ -447,7 +447,7 @@ function renderChart(){
  const g=[0,50,100].map(v=>`<path d="M${L} ${Y(v)}H${W-R}" stroke="rgba(100,116,139,.25)" stroke-width="1"/><text x="${L-5}" y="${Y(v)+3.5}" text-anchor="end" font-size="9" font-weight="800" fill="#94a3b8">${ar(v)}</text>`).join('');
  const dots=pts.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="3.2" fill="#e3c565"/>`).join('');
  const av=Math.round(pts.reduce((a,b)=>a+b,0)/pts.length);
- $('chart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;direction:ltr">${g}<path d="${d}" fill="none" stroke="#e3c565" stroke-width="2.6" stroke-linecap="round"/>${dots}</svg><p class="u-sub" style="margin-top:6px">${av?('متوسط آخر '+ar(keys.length)+' أسبوع: <bdi dir="ltr">'+ar(av)+'%</bdi>'):'لسه مسجلش التزام'}</p>`;
+ $('chart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;direction:ltr">${g}<path d="${d}" fill="none" stroke="#0e7c86" stroke-width="2.6" stroke-linecap="round"/>${dots}</svg><p class="u-sub" style="margin-top:6px">${av?('متوسط آخر '+ar(keys.length)+' أسبوع: <bdi dir="ltr">'+ar(av)+'%</bdi>'):'لسه مسجلش التزام'}</p>`;
 }
 async function select(id){
  const my=++selSeq;SEL=id;renderPlayers();renderTracker();renderSide();
@@ -665,4 +665,4 @@ function bellSheet(){
 <script>document.addEventListener("DOMContentLoaded",function(){try{SideWidgets(window.__sb)}catch(e){}})</script>
 
 
-</body></html>
+<script src="coach-sections.js?v=1" defer></script></body></html>
