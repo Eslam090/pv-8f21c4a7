@@ -117,6 +117,8 @@
       if(PHOTOS[phSlug]){
         fg.setAttribute('data-slug',phSlug);
         fg.setAttribute('data-photo','1');
+        var _hd=fg.closest?fg.closest('.tg-ex-head'):null;
+        if(_hd)_hd.classList.add('has-photo');
         if(fg.getAttribute('data-ready')!=='p'){
           fg.setAttribute('data-ready','p');
           fg.setAttribute('data-v','start');
