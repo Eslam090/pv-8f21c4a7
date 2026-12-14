@@ -50,3 +50,21 @@ table{border-collapse:separate;border-spacing:0}th{color:var(--gold);background:
 .king-late-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(255,90,90,.16)}
 @media(max-width:760px){body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}.u-card{padding:12px!important}.coach-track{grid-template-columns:repeat(2,1fr)}.king-hero img{width:52px;height:52px}.king-row{grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,.8fr))}.king-hide{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* KING v3 — visibly royal, overrides old inline dark theme + cache bust */
+html body{background:radial-gradient(1000px 560px at 88% -12%,rgba(255,201,60,.34),transparent 60%),radial-gradient(900px 600px at -10% 0,rgba(139,92,246,.48),transparent 62%),radial-gradient(760px 520px at 50% 115%,rgba(232,121,249,.24),transparent 60%),linear-gradient(180deg,#1b0f3d,#0a0618 55%,#070510)!important;background-attachment:fixed!important}
+html body .cch{background:transparent!important}
+html body .cch-nav,html body aside.cch-nav,html body .sidebar{background:linear-gradient(180deg,#2e1065,#150a33 60%,#0d0620)!important;border-inline-end:2px solid rgba(255,201,60,.55)!important;box-shadow:-18px 0 44px -24px rgba(139,92,246,.8)}
+html body .cch-nav a{color:#efe7ff!important}
+html body .cch-nav a.on{background:linear-gradient(120deg,#ffe29a,#ffc93c 50%,#ff9f43)!important;color:#241000!important}
+html body .u-card,html body .card,html body .panel{background:linear-gradient(155deg,rgba(255,201,60,.13),rgba(139,92,246,.16) 48%,rgba(19,15,36,.96))!important;background-color:#1a1233!important;border:1px solid rgba(255,201,60,.5)!important;box-shadow:0 20px 46px -22px rgba(0,0,0,.95),0 12px 36px -18px rgba(139,92,246,.75)!important}
+html body .u-card *{background-image:revert}
+html body header.cch-top,html body .cch-top{background:linear-gradient(120deg,rgba(88,28,135,.75),rgba(19,15,36,.92))!important;background-image:linear-gradient(120deg,rgba(88,28,135,.75),rgba(19,15,36,.92))!important;border:1px solid rgba(255,201,60,.5)!important}
+html body .king-hero.king-top{display:flex!important;align-items:center;gap:16px;padding:20px 22px;margin:0 0 14px;border-radius:26px;border:2px solid #ffc93c;background:radial-gradient(520px 220px at 92% 0,rgba(255,201,60,.55),transparent 65%),linear-gradient(120deg,#581c87,#2e1065 55%,#150a33)!important;box-shadow:0 24px 54px -20px rgba(139,92,246,.95),0 0 0 4px rgba(255,201,60,.14)}
+html body .king-hero.king-top img{width:84px;height:84px;border-radius:22px;box-shadow:0 0 0 3px #ffc93c,0 14px 30px -12px rgba(255,180,0,.9)}
+html body .king-hero.king-top h1{font-size:clamp(24px,4vw,36px);color:#fff8e7;-webkit-text-fill-color:#fff8e7}
+html body .king-hero.king-top p{color:#ffe29a;font-size:15px}
+html body .king-hero .king-crown{width:52px;height:38px}
+html body .coach-track a{border:1px solid rgba(255,201,60,.55)!important;box-shadow:0 14px 30px -18px rgba(139,92,246,.9)}
+html body .u-li{background:rgba(139,92,246,.10)!important;border-color:rgba(255,201,60,.28)!important}
+@media(max-width:760px){html body .king-hero.king-top{padding:16px}html body .king-hero.king-top img{width:64px;height:64px}}
