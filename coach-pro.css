@@ -130,3 +130,15 @@ button,a[class*="btn"],.coach-track a,.cch-bn a,.cch-bn button{min-height:48px!i
 }
 @media(max-width:1099px){.cch-grid{display:grid!important;grid-template-columns:1fr!important;gap:14px!important}.cch-side{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}}
 @media(max-width:640px){.cch-side{grid-template-columns:1fr!important}.sel-actions{grid-template-columns:1fr 1fr}.coach-track{grid-template-columns:repeat(2,minmax(0,1fr))!important}.coach-track a:last-child{grid-column:1/-1}}
+
+/* v9 lively colored icons, light elegant */
+.coach-track a::before{content:"";width:14px;height:14px;border-radius:50%;margin-inline-end:8px;flex:0 0 auto}
+.coach-track a:nth-child(1)::before{background:#0e7c86}.coach-track a:nth-child(2)::before{background:#2563eb}.coach-track a:nth-child(3)::before{background:#12805c}.coach-track a:nth-child(4)::before{background:#7c3aed}.coach-track a:nth-child(5)::before{background:#db2777}
+.cch-nav nav a::before{content:"";width:12px;height:12px;border-radius:4px;margin-inline-end:9px;flex:0 0 auto}
+.cch-nav nav a:nth-child(1)::before{background:#0e7c86}.cch-nav nav a:nth-child(2)::before{background:#2563eb}.cch-nav nav a:nth-child(3)::before{background:#f97316}.cch-nav nav a:nth-child(4)::before{background:#12805c}.cch-nav nav a:nth-child(5)::before{background:#7c3aed}.cch-nav nav a:nth-child(6)::before{background:#db2777}.cch-nav nav a:nth-child(7)::before{background:#64748b}
+.cch-ib svg{stroke:#0e7c86}.cch-bn a:nth-child(1){color:#0e7c86}.cch-bn a:nth-child(2){color:#2563eb}.cch-bn a:nth-child(3){color:#7c3aed}.cch-bn a:nth-child(5){color:#64748b}
+.u-av{background:linear-gradient(135deg,#bfe9ee,#dbeafe)!important;color:#0b6470!important;border:2px solid #fff;box-shadow:0 6px 16px -8px rgba(14,124,134,.45)}
+.plr:nth-child(3n+1) .u-av{background:linear-gradient(135deg,#ccfbf1,#dbeafe)!important}.plr:nth-child(3n+2) .u-av{background:linear-gradient(135deg,#ffe4e6,#fef3c7)!important;color:#9f1239!important}.plr:nth-child(3n) .u-av{background:linear-gradient(135deg,#ede9fe,#dbeafe)!important;color:#5b21b6!important}
+.king-kpi:nth-child(1){background:#e6f4f6}.king-kpi:nth-child(2){background:#fdf1ef}.king-kpi:nth-child(3){background:#e6f4ee}.king-kpi:nth-child(4){background:#eef0ff}
+.cch-side .u-card:nth-child(1){border-top:5px solid #19a7b5!important}.cch-side .u-card:nth-child(2){border-top:5px solid #12805c!important}.cch-side .u-card:nth-child(3){border-top:5px solid #db2777!important}.cch-side .u-card:nth-child(4){border-top:5px solid #2563eb!important}.cch-side .u-card:nth-child(5){border-top:5px solid #7c3aed!important}
+#players-card{border-top:5px solid #2563eb!important}.cch-rep>summary{border-top:5px solid #f97316!important}.king-dev{border-top:5px solid #12805c!important}
