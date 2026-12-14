@@ -63,7 +63,7 @@
     });
   }
   var st=document.createElement('style');
-  st.textContent='[data-char]{position:absolute;pointer-events:none;z-index:3;will-change:transform}'
+  st.textContent='[data-char]{position:absolute;pointer-events:none;z-index:3}'
    +'[data-char] img{display:block;width:100%;height:auto;filter:drop-shadow(0 12px 18px rgba(32,40,70,.18));transition:transform .38s cubic-bezier(.22,1,.36,1);transform-origin:50% 92%}'
    +'[data-char].bump img{transform:scale(1.035) rotate(-1.2deg)}'
    +'[data-char].ok img{filter:drop-shadow(0 0 14px rgba(201,162,39,.5)) drop-shadow(0 12px 18px rgba(32,40,70,.18))}';
