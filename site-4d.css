@@ -201,3 +201,25 @@ footer{padding-bottom:18px}
 .top,.sticky-cta{background:#f8f2e7;background-color:#f8f2e7;opacity:1;backdrop-filter:none;-webkit-backdrop-filter:none}
 .top .trainee{background:#ffffff;background-color:#ffffff;opacity:1}
 body{padding-bottom:calc(var(--sticky-cta-height) + 16px + env(safe-area-inset-bottom))}
+
+/* v117 icons in correct place: one size/alignment system, no stacked/missing/overlap */
+.ic,.sicon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;line-height:0;position:static;transform:none}
+.ic svg,.sicon svg{display:block;flex:0 0 auto}
+.ic.big{width:56px;height:56px;margin:0 auto}.ic.big svg{width:28px;height:28px}
+.sicon{width:56px;height:56px;margin:0 auto}.sicon svg{width:28px;height:28px}
+.card-ic{width:48px;height:48px;margin:0}.card-ic svg{width:24px;height:24px}
+.banner-ic{width:54px;height:54px;flex-basis:54px;margin:0}.banner-ic svg{width:27px;height:27px}
+.icon-tile,.service{align-items:center;text-align:center;gap:7px}
+.icon-tile strong,.icon-tile span,.service h3,.service p{width:100%}
+.card{align-items:flex-start}.card .card-ic{align-self:flex-start}
+.plan .card-ic{margin:0 0 2px}
+.field label{display:flex;align-items:center;gap:8px}
+.field-ic{width:30px;height:30px;border-radius:9px;background:#fff3d6;color:#9a6b12}.field-ic svg{width:18px;height:18px}
+.out-ic{width:42px;height:42px;border-radius:50%;background:#fff3d6;color:#9a6b12;margin:0 auto}.out-ic svg{width:22px;height:22px}
+.out-tile{align-items:center;text-align:center;gap:5px}
+.sum-ic{width:38px;height:38px;border-radius:50%;background:#fff3d6;color:#9a6b12}.sum-ic svg{width:20px;height:20px}
+summary{display:flex;align-items:center;gap:10px}summary .sum-ic{order:0}
+.goal{display:flex;align-items:center;justify-content:center;gap:8px}.goal .btn-ic{width:24px;height:24px;color:var(--gold)}.goal .btn-ic svg{width:22px;height:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn .btn-ic{width:22px;height:22px}.btn .btn-ic svg{width:20px;height:20px}
+.icon-banner{display:flex;align-items:center;gap:14px}.icon-banner .banner-ic{margin:0}
+@media(max-width:760px){.ic.big,.sicon{width:50px;height:50px}.ic.big svg,.sicon svg{width:25px;height:25px}.banner-ic{width:48px;height:48px;flex-basis:48px}.banner-ic svg{width:24px;height:24px}.icon-tile,.service{gap:6px}}
