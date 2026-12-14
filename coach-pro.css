@@ -1,0 +1,26 @@
+/* Dr Fit coach pro — cohesive dark/gold tracking system */
+:root{--bg:#0a0a12;--card:#14141f;--ink:#f7f3e8;--ink2:#f7f3e8;--mut:#a8a29a;--line:rgba(255,201,60,.22);--gold:#ffc93c;--orange:#ff9f43;--green:#3ddc97;--blue:#45c4ff;--pink:#ff7a9c;--red:#ff5a5a;--rad:18px;--rad2:22px;--sh:0 18px 42px -24px rgba(0,0,0,.9);--sh2:0 24px 54px -28px rgba(0,0,0,.95)}
+html{scroll-behavior:smooth}body{background:radial-gradient(900px 480px at 85% -10%,rgba(255,201,60,.13),transparent 60%),radial-gradient(700px 420px at 0 110%,rgba(69,196,255,.08),transparent 60%),#0a0a12!important;color:var(--ink)}
+::selection{background:var(--gold);color:#171106}
+.u-card,[class*="card"],.panel,.box{background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.012)),#14141f!important;border:1px solid var(--line)!important;border-radius:20px!important;box-shadow:var(--sh)!important}
+.u-h,.u-h2,h1,h2{color:#fff}.u-h2,h2{position:relative}.u-sub,.hint,small{color:var(--mut)!important}
+button,.u-btn,a[class*="btn"],input[type=button],input[type=submit]{min-height:48px!important;border-radius:14px!important;font-weight:900!important;letter-spacing:.1px;transition:transform .15s ease,filter .15s ease,border-color .15s ease}
+button:hover,.u-btn:hover{filter:brightness(1.08)}button:active,.u-btn:active{transform:scale(.98)}
+.u-btn.pri,button.pri,.primary{background:linear-gradient(135deg,var(--gold),var(--orange))!important;color:#1a1200!important;border-color:transparent!important;box-shadow:0 12px 26px -14px rgba(255,170,0,.8)}
+.u-btn:not(.pri),button:not(.pri){border-color:rgba(255,201,60,.35)}
+:focus-visible{outline:3px solid var(--blue)!important;outline-offset:2px}
+input,select,textarea{min-height:48px;border-radius:14px!important;background:#0f0f18!important;color:var(--ink)!important;border:1px solid rgba(255,255,255,.16)!important;padding:10px 14px}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(255,201,60,.18)}
+.cch-side,.sidebar,aside{background:linear-gradient(180deg,#151522,#0d0d16)!important;border-inline-end:1px solid var(--line)!important}
+.cch-nav a,.sidebar a,aside a,.bnav a{min-height:48px;display:flex;align-items:center;border-radius:14px;font-weight:800}
+.cch-nav a.on,.cch-nav a.active,.sidebar a.on,.sidebar a.active,aside a.on,.bnav a.on{background:linear-gradient(135deg,var(--gold),var(--orange))!important;color:#1a1200!important;box-shadow:0 12px 26px -16px rgba(255,170,0,.9)}
+.u-badge{border:1px solid currentColor}.u-badge.gn{color:var(--green)!important;background:rgba(61,220,151,.12)!important}.u-badge.rd{color:var(--red)!important;background:rgba(255,90,90,.12)!important}.u-badge.bl{color:var(--blue)!important;background:rgba(69,196,255,.12)!important}.u-badge.nu{color:var(--gold)!important;background:rgba(255,201,60,.1)!important}
+.u-li,.plr{border-radius:16px!important;border:1px solid rgba(255,255,255,.07);transition:border-color .15s,background .15s}.u-li:hover,.plr:hover{border-color:rgba(255,201,60,.45);background:rgba(255,201,60,.05)}
+.plr.sel{border-color:var(--gold)!important;background:rgba(255,201,60,.1)!important}
+table{border-collapse:separate;border-spacing:0}th{color:var(--gold);background:rgba(255,201,60,.07)}td,th{padding:12px;border-bottom:1px solid rgba(255,255,255,.08)}
+progress,[class*="bar"]{accent-color:var(--gold)}
+.coach-track{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin:0 0 16px}
+.coach-track a{min-height:56px;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;border-radius:16px;font-weight:900;text-align:center;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,201,60,.14),rgba(255,255,255,.02))}
+.coach-track a:nth-child(2){border-color:rgba(255,159,67,.5)}.coach-track a:nth-child(3){border-color:rgba(61,220,151,.5)}.coach-track a:nth-child(4){border-color:rgba(69,196,255,.5)}.coach-track a:nth-child(5){border-color:rgba(255,122,156,.5)}
+@media(max-width:760px){body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}.u-card{padding:14px!important;border-radius:18px!important}.coach-track{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
