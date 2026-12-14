@@ -98,3 +98,21 @@ button,a[class*="btn"],.coach-track a,.cch-bn a,.cch-bn button{min-height:48px!i
 .wk-row{width:100%;display:grid!important;grid-template-columns:1.4fr 1fr 1fr 1.2fr auto;gap:10px;align-items:center;text-align:right;background:#fff!important;border:1px solid #d9e6ee!important;border-radius:16px!important;padding:14px!important;margin-top:10px}
 .wk-row b{display:block;color:#17324a}.wk-row small{display:block;color:#5f7488;margin-top:3px}
 @media(max-width:640px){.wk-row{grid-template-columns:1fr 1fr}.wk-name{grid-column:1/-1}body{overflow-x:hidden}}
+
+/* v8 alignment fixes: tabs=cards width, white water, equal spacing, status column, no clipping */
+.cch-main>*{width:100%;max-width:100%}
+.coach-track{width:100%;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 14px;padding:0}
+.coach-track a{width:100%;min-height:48px}
+.cch-top{width:100%;margin:0 0 12px}
+.cch-grid{gap:14px!important;align-items:stretch}
+.cch-side{display:grid;gap:14px!important}
+.u-card{padding:18px!important;margin:0!important;overflow:visible!important}
+.cch-water,.cch-water.u-card{background:#ffffff!important;background-image:none!important;border:1px solid #d9e6ee!important;border-top:5px solid #19a7b5!important;color:#17324a!important}
+.king-dev{margin-top:14px!important}
+.wk-row{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr) 132px!important;gap:12px!important;padding:14px!important;margin-top:10px!important;align-items:center}
+.wk-status{width:132px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center;justify-self:stretch}
+.plr{display:grid!important;grid-template-columns:48px minmax(0,1fr) 128px;gap:12px;align-items:center;padding:12px!important}
+.pl-status{width:128px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center;background:#eef6f8;border:1px solid #d9e6ee;border-radius:12px;font-weight:800;color:#33546e;padding:6px}
+.u-card *{min-width:0;overflow-wrap:anywhere}
+.u-scroll{overflow-y:auto;overflow-x:hidden;padding-bottom:4px}
+@media(max-width:640px){.coach-track{grid-template-columns:repeat(2,minmax(0,1fr))}.coach-track a:last-child{grid-column:1/-1}.wk-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.wk-name{grid-column:1/-1}.wk-status{grid-column:1/-1;width:100%}.plr{grid-template-columns:48px minmax(0,1fr) 104px}.pl-status{width:104px}}
