@@ -425,7 +425,15 @@ body.coach-v18 .wk-row .nm-line{flex-wrap:wrap!important;gap:4px!important;align
 body.coach-v18 .wk-status{white-space:normal!important;font-size:11px!important;min-height:0!important;padding:4px 8px!important;line-height:1.3!important}
 body.coach-v18 .exec-head{padding:6px 12px!important;font-size:11px!important}
 
-/* v33 trainee table: 5 header columns = 5 row cells, status under name, trend under adherence, nothing outside card */
+/* v33: the active section button still used a background shorthand that wiped its icon */
+html body.coach-v18 .sec-btn.on .cch-ic[data-ic="live"]{background-color:#eadffb!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b369e' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h4l2.4-6.2 4.2 12.4L16 12h5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:center!important;background-size:23px 23px!important;border-color:#b9cbdd!important}
+/* v33: keep the best trainee row readable on the light card */
+html body.coach-v18 .wk-row.best{background:#fffdf3!important;background-image:none!important;border-color:#d4af37!important}
+
+/* v34: keep the trend label inside its cell instead of poking past the row edge */
+html body.coach-v18 .wk-row .trend-up,html body.coach-v18 .wk-row .trend-down,html body.coach-v18 .wk-row .trend-flat,html body.coach-v18 .wk-row .trend-none{white-space:normal!important;font-size:11.5px!important;line-height:1.35!important;overflow-wrap:anywhere!important}
+
+/* v35 trainee table: 5 header columns = 5 row cells, status under name, trend under adherence, nothing outside card */
 html body.coach-v18 .exec-grid{min-width:0!important}
 html body.coach-v18 .exec-grid>div{min-width:0!important;overflow:hidden!important}
 html body.coach-v18 #kdList{display:block!important;overflow:hidden!important;max-width:100%!important}
