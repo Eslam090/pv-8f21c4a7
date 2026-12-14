@@ -4,7 +4,7 @@
   var HAVE={};for(var i=1;i<=18;i++)HAVE[i]=1;
   /* plan slug -> female start/end pair (assets/female/ex/exN_start|end.png).
      Same exercise only: a wrong-exercise image is worse than the generic
-     day pose, so unmapped slugs (jumping jacks, dance/carioca) stay generic. */
+     day pose, so unmapped slugs stay on a generic sports pose. */
   var SLUGMAP={
     'hiit-side-step':'ex1','hiit-squat':'ex2','hiit-glute-bridge':'ex3',
     'hiit-incline-pushup':'ex4','hiit-superman':'ex5','hiit-glute-kickback':'ex7',
@@ -32,8 +32,10 @@
     document.head.appendChild(_hide);
   }
   function srcFor(n){
-    if(n>=3&&n<=5) return F+'dance.png';
-    return F+'day'+(n>6?6:n)+'.png';
+    /* sports poses only, same female character: rotate the existing
+       day poses for every day card */
+    var pose={1:'day1',2:'day2',3:'day1',4:'day2',5:'day6',6:'day6'};
+    return F+(pose[n]||'day6')+'.png';
   }
   function dayNo(){
     var q=new URLSearchParams(location.search).get('day');
