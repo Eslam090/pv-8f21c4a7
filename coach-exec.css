@@ -192,3 +192,64 @@ body:not(.pv-show) input.pv-input{filter:blur(5px)!important}
 .u-lbl{color:#a7b4c8!important;font-weight:800!important}
 :focus-visible{outline:3px solid #d4af37!important;outline-offset:2px!important}
 @media(max-width:430px){.cch-main,.fin-main,.live-main,.team-main{padding-inline:10px!important}.sec-btn b{font-size:12.5px!important}.wk-row b{font-size:13.5px!important}}
+
+/* ===== v29 coordination fix: beat coach-pro v26 body.coach-v18 specificity =====
+   Root cause: coach-pro.css v26 uses body.coach-v18 selectors (higher specificity)
+   incl. button{border-radius:999px} + mint/white cards, while v28 used plain
+   classes, so rows became huge ovals with white text on white. Every rule below
+   is body.coach-v18-prefixed and loaded after coach-pro.css. */
+html{background:#0b1220!important}
+body.coach-v18{background:linear-gradient(180deg,#0d1526,#0b1220 320px)!important;background-image:none!important;color:#f2f5f9!important}
+body.coach-v18 h1,body.coach-v18 h2,body.coach-v18 h3,body.coach-v18 .u-h,body.coach-v18 .u-h2{color:#f2f5f9!important;-webkit-text-fill-color:#f2f5f9!important}
+body.coach-v18 .u-sub,body.coach-v18 small,body.coach-v18 .hint{color:#b8c6da!important}
+body.coach-v18 main,body.coach-v18 .cch-main,body.coach-v18 .team-main,body.coach-v18 .live-main,body.coach-v18 .fin-main{padding:12px 12px 24px!important}
+body.coach-v18 .u-card,body.coach-v18 .card,body.coach-v18 .panel,body.coach-v18 .box,body.coach-v18 .c,body.coach-v18 .cl,body.coach-v18 .kpi,body.coach-v18 .row,body.coach-v18 .member,body.coach-v18 .pk,body.coach-v18 .tgt,body.coach-v18 .exec-chart,body.coach-v18 .cch-perf,body.coach-v18 .king-hero{background:#16213a!important;border:1px solid #2b3c5e!important;border-radius:16px!important;box-shadow:0 10px 26px -18px rgba(0,0,0,.7)!important;color:#f2f5f9!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;overflow:visible!important;padding:12px!important;margin-bottom:10px!important}
+body.coach-v18 .king-kpi,body.coach-v18 .cl-g div,body.coach-v18 .kpi .k,body.coach-v18 .slot,body.coach-v18 .rw,body.coach-v18 .igrow,body.coach-v18 .ex,body.coach-v18 .cd2,body.coach-v18 .it,body.coach-v18 .sw{background:#1c2a47!important;border:1px solid #2b3c5e!important;border-top:3px solid #d4af37!important;border-radius:14px!important;box-shadow:none!important;color:#f2f5f9!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important}
+body.coach-v18 .king-kpi b,body.coach-v18 .kpi b{color:#f2f5f9!important;white-space:nowrap!important;overflow:visible!important}
+body.coach-v18 .king-kpi>span,body.coach-v18 .king-kpi small,body.coach-v18 .kpi small{color:#b8c6da!important}
+body.coach-v18 button,body.coach-v18 .u-btn,body.coach-v18 a.u-btn,body.coach-v18 .fbtn,body.coach-v18 .team-actions a,body.coach-v18 .cl-a a{min-height:48px!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;border:1px solid #35496e!important;border-radius:14px!important;background:#1c2a47!important;color:#f2f5f9!important;box-shadow:none!important;padding:8px 14px!important;overflow:visible!important}
+body.coach-v18 button.pri,body.coach-v18 .u-btn.pri,body.coach-v18 #save,body.coach-v18 #sv1,body.coach-v18 #sv3,body.coach-v18 #addx,body.coach-v18 #addc,body.coach-v18 #addm,body.coach-v18 #addPayBtn{background:linear-gradient(180deg,#e3c565,#d4af37)!important;border-color:#e3c565!important;color:#1a1405!important}
+body.coach-v18 button.d,body.coach-v18 .u-btn.d{background:rgba(240,113,106,.12)!important;border-color:rgba(240,113,106,.55)!important;color:#f0716a!important}
+body.coach-v18 .chips button,body.coach-v18 .filters button,body.coach-v18 .igb,body.coach-v18 .king-filters button,body.coach-v18 .king-filters a{border-radius:999px!important;white-space:nowrap!important}
+body.coach-v18 .chips button.on,body.coach-v18 .filters button.on,body.coach-v18 .igb.on{background:linear-gradient(180deg,#e3c565,#d4af37)!important;color:#1a1405!important;border-color:#e3c565!important}
+body.coach-v18 .sec-btn{background:#16213a!important;border:1.5px solid #2b3c5e!important;border-radius:16px!important;color:#f2f5f9!important;box-shadow:none!important;min-height:60px!important;padding:8px 6px!important}
+body.coach-v18 .sec-btn small{color:#b8c6da!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+body.coach-v18 .sec-btn.on{background:linear-gradient(180deg,#e3c565,#d4af37)!important;border-color:#e3c565!important;color:#1a1405!important}
+body.coach-v18 .sec-btn.on small{color:#4a3d10!important}
+body.coach-v18 .ov button{background:#1c2a47!important;border:1px solid #2b3c5e!important;border-radius:16px!important;color:#f2f5f9!important;text-align:right!important;height:auto!important}
+body.coach-v18 .ov button.on{background:linear-gradient(180deg,#e3c565,#d4af37)!important;color:#1a1405!important;border-color:#e3c565!important}
+body.coach-v18 .ov button.on b,body.coach-v18 .ov button.on span{color:#1a1405!important}
+body.coach-v18 .ov b,body.coach-v18 .ov span{color:#f2f5f9!important}
+body.coach-v18 .ov small{color:#b8c6da!important}
+body.coach-v18 button.wk-row,body.coach-v18 .wk-row,body.coach-v18 .king-row,body.coach-v18 button.plr,body.coach-v18 .plr{display:grid!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;background:#1c2a47!important;border:1px solid #2b3c5e!important;border-radius:16px!important;box-shadow:none!important;color:#f2f5f9!important;padding:11px 12px!important;margin:0 0 8px!important;overflow:visible!important;text-align:right!important}
+body.coach-v18 button.wk-row.best,body.coach-v18 .wk-row.best{background:linear-gradient(180deg,rgba(212,175,55,.16),#1c2a47)!important;border-color:#d4af37!important}
+body.coach-v18 .wk-row>span,body.coach-v18 .king-row>span,body.coach-v18 .plr>span{min-width:0!important;height:auto!important;max-height:none!important;overflow:visible!important}
+body.coach-v18 .wk-row b,body.coach-v18 .king-row b,body.coach-v18 .row b,body.coach-v18 .pl-name{display:block!important;color:#f2f5f9!important;font-size:14px!important;line-height:1.55!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;word-break:normal!important;overflow-wrap:normal!important}
+body.coach-v18 .wk-name .nm-line b{white-space:nowrap!important}
+body.coach-v18 .wk-row small,body.coach-v18 .king-row small,body.coach-v18 .row small,body.coach-v18 .pl-pkg,body.coach-v18 .pl-status{display:block!important;color:#b8c6da!important;font-size:12px!important;line-height:1.55!important;white-space:normal!important;overflow:visible!important}
+body.coach-v18 .wk-status{width:auto!important;min-height:40px!important;border-radius:999px!important}
+body.coach-v18 .u-badge.gn{background:rgba(62,207,142,.16)!important;color:#3ecf8e!important;border:1px solid rgba(62,207,142,.5)!important}
+body.coach-v18 .u-badge.rd{background:rgba(240,113,106,.14)!important;color:#f0716a!important;border:1px solid rgba(240,113,106,.5)!important}
+body.coach-v18 .tx,body.coach-v18 .u-li{background:#1c2a47!important;border:1px solid #2b3c5e!important;border-radius:14px!important;color:#f2f5f9!important;height:auto!important;overflow:visible!important}
+body.coach-v18 input:not([type=checkbox]):not([type=radio]),body.coach-v18 select,body.coach-v18 textarea{background:#101a2e!important;border:1px solid #35496e!important;border-radius:12px!important;color:#f2f5f9!important;min-height:48px!important}
+body.coach-v18 .cch-nav{background:#0e1729!important;border-inline-end:1px solid #2b3c5e!important;color:#f2f5f9!important}
+body.coach-v18 .cch-nav nav a,body.coach-v18 aside nav a{min-height:48px!important;border-radius:12px!important;color:#c3d2e8!important;border:1px solid transparent!important}
+body.coach-v18 .cch-nav nav a.on,body.coach-v18 aside nav a.on{background:rgba(212,175,55,.16)!important;color:#e3c565!important;border:1px solid rgba(212,175,55,.45)!important}
+body.coach-v18 .fin-kpi .kpi:first-child{background:linear-gradient(180deg,#e3c565,#d4af37)!important;color:#1a1405!important}
+body.coach-v18 .fin-kpi .kpi:first-child *{color:#1a1405!important}
+body.coach-v18 .fin-kpi .kpi:not(:first-child){background:#1c2a47!important}
+body.coach-v18 .pv-eye{border-radius:999px!important;background:#101a2e!important;border:1.5px solid #d4af37!important;color:#e3c565!important;min-height:52px!important;white-space:nowrap!important;overflow:visible!important}
+body.coach-v18 .pv-eye.on{background:linear-gradient(180deg,#e3c565,#d4af37)!important;color:#1a1405!important}
+body.coach-v18 .cch-add{background:linear-gradient(180deg,#e3c565,#d4af37)!important;border-color:#e3c565!important;color:#1a1405!important;border-radius:14px!important}
+@media(max-width:900px){
+ body.coach-v18 aside.cch-nav .cch-add{position:sticky!important;bottom:calc(88px + env(safe-area-inset-bottom,0px))!important;inset-inline-end:auto!important;z-index:41!important;width:auto!important;max-width:calc(100vw - 24px)!important;min-height:48px!important;margin:8px 12px!important;padding:10px 18px!important;box-shadow:0 14px 30px -12px rgba(0,0,0,.65)!important}
+ body.coach-v18 .cch-bn{display:flex!important;overflow-x:auto!important;overflow-y:hidden!important;background:#0e1729!important;border-top:1px solid #d4af37!important;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))!important;scrollbar-width:none}
+ body.coach-v18 .cch-bn a,body.coach-v18 .cch-bn button{flex:0 0 84px!important;min-width:84px!important;min-height:56px!important;border-radius:14px!important;color:#b8c6da!important;background:none!important;border:1px solid transparent!important;padding:5px 4px!important;font-size:11.5px!important;line-height:1.45!important;white-space:normal!important;overflow:visible!important;text-align:center!important}
+ body.coach-v18 .cch-bn a.on,body.coach-v18 .cch-bn button.on{background:linear-gradient(180deg,#e3c565,#d4af37)!important;color:#1a1405!important;border-color:#e3c565!important}
+ body.coach-v18 main,body.coach-v18 .cch-main,body.coach-v18 .team-main,body.coach-v18 .live-main,body.coach-v18 .fin-main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+}
+@media(max-width:760px){
+ body.coach-v18 button.wk-row,body.coach-v18 .wk-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:7px 12px!important;padding:11px 12px!important}
+ body.coach-v18 .wk-name{grid-column:1/-1!important}
+ body.coach-v18 .wk-row .wk-status{grid-column:1/-1!important;width:100%!important;min-height:44px!important}
+}
