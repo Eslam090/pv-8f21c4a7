@@ -275,3 +275,11 @@ button:active,.u-btn:active{transform:scale(.985)}
  .u-card,.card,.panel{padding:11px!important;border-radius:16px!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* v14: trainee name always visible in its box */
+.plr{grid-template-columns:48px minmax(0,1fr) 104px!important}
+.pl-main{display:block;min-width:0}
+.pl-name{display:block;font-size:15px;font-weight:900;line-height:1.45;color:#13243d;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+.pl-pkg{display:block;font-size:11.5px;font-weight:700;color:#5b6b7d;line-height:1.4}
+.pl-status{width:104px}
+@media(max-width:640px){.plr{grid-template-columns:40px minmax(0,1fr) 88px!important}.pl-status{width:88px;font-size:12px}.pl-name{font-size:14.5px}}

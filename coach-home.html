@@ -130,7 +130,7 @@ nav a.on{background:#0e7c86!important;color:#141418!important;border-color:#0e7c
 nav a{color:#f4f1ea}
 .u-h2,h1,h2,h3{color:#0e7c86}
 </style>
-<link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="لوحة الكوتش | د. إسلام راشد"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="لوحة الكوتش | د. إسلام راشد"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><link rel="stylesheet" href="coach-pro.css?v=13"></head><body><div id="lgate"><div><h1>الصفحة دي للكوتش بس</h1><p>سجّل دخولك بحساب الكوتش عشان تفتح الصفحة.</p><a href="login.html">تسجيل الدخول</a></div></div>
+<link rel="icon" type="image/png" sizes="32x32" href="icon-face-32.png?v=face2"><link rel="icon" type="image/png" sizes="192x192" href="icon-face-192.png?v=face2"><link rel="apple-touch-icon" sizes="180x180" href="icon-face-180.png?v=face2"><link rel="shortcut icon" href="favicon.ico?v=face2"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="لوحة الكوتش | د. إسلام راشد"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="لوحة الكوتش | د. إسلام راشد"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><link rel="stylesheet" href="coach-pro.css?v=14"></head><body><div id="lgate"><div><h1>الصفحة دي للكوتش بس</h1><p>سجّل دخولك بحساب الكوتش عشان تفتح الصفحة.</p><a href="login.html">تسجيل الدخول</a></div></div>
 
 <div class="cch">
 <aside class="cch-nav">
@@ -144,7 +144,6 @@ nav a{color:#f4f1ea}
   <a href="coach-money.html">المالية</a>
   <a href="coach-settings.html">الإعدادات</a>
  </nav>
- <a class="cch-inst" href="instinct.html" title="لوحة تحكم الأتمتة"><span class="cch-pulse" id="pulse"></span><div><b>انستنكت</b><small id="instTxt">متصل وبيحدث لحظياً</small></div></a>
  <a class="cch-wa" href="https://wa.me/16508702892" target="_blank" rel="noopener" aria-label="إنستنكت على واتساب" title="إنستنكت على واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg><span>إنستنكت</span></a>
  <button class="cch-thm" type="button" data-thm data-thm-text="1" aria-label="الوضع الفاتح" title="الوضع الفاتح"><span>المظهر</span></button>
  <div class="cch-perf"><h3>أداء المنصة اليوم</h3><div class="cch-big"><b id="pfPct">—</b><span id="pfLbl">التزام المتدربين النهاردة</span></div><p id="pfSub">بيحسب من تسجيلات المتدربين…</p></div>
@@ -185,7 +184,7 @@ nav a{color:#f4f1ea}
   </details>
    <div class="cch-side">
     <section class="u-card cch-water">
-     <h2 class="u-h" style="font-size:15px">المية بتاعة النهاردة</h2>
+     <h2 class="u-h" style="font-size:15px">المية اليوم</h2>
      <div class="cch-wt"><div class="cch-wn" id="wnum">—</div><div class="u-badge bl" id="wpct">—</div></div>
      <div class="cch-wbar"><b id="wfill" style="width:0%"></b></div>
      <p class="u-sub" id="wsub" style="margin-top:9px">—</p>
@@ -304,7 +303,7 @@ function renderPlayers(){
   const D=TD[p.id],dot=D?D.dot:'n',ph=PH[p.id],pk=pkgOf(p.id);
   const note=!D?'—':D.dot==='g'?'قافل يومه':D.dot==='o'?'مفوّت حاجة':'مسجلش حاجة';
   return `<div class="plr${SEL===p.id?' sel':''}" data-p="${p.id}"><span class="u-av">${esc(ini(p))}</span>
-   <b><bdi>${esc(nm(p))}</bdi><small style="display:block;font-weight:700">${note}${pk?' · '+pk:''}</small></b>
+   <span class="pl-main"><b class="pl-name"><bdi>${esc(nm(p))}</bdi></b>${pk?`<small class="pl-pkg">${esc(pk)}</small>`:''}</span>
    <span class="pl-status">${note}</span></div>`}).join(''):'<div class="u-empty">مفيش متدربين لسه. اضغط «إضافة متدرب».</div>';
  $('players').onclick=e=>{const r=e.target.closest('[data-p]');if(!r)return;select(r.dataset.p)};
 }
