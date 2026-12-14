@@ -1,5 +1,5 @@
 (function(){
-  var F='assets/female/', EX=F+'ex/';
+  var F='assets/female/', EX=F+'ex/', IMGVER='?v=esraa1'; /* cache-bust: real Esraa start images */
   var OFF={1:0,2:7};                 /* global exercise numbering offset per day */
   var HAVE={};for(var i=1;i<=18;i++)HAVE[i]=1;
   /* plan slug -> female start/end pair (assets/female/ex/exN_start|end.png).
@@ -47,7 +47,7 @@
   }
   function setFig(fg,key){
     var im=fg.querySelector('img'),b=fg.querySelector('b');
-    if(im){im.src=EX+key+'_start.png';im.classList.add('is-female-pose');im.classList.remove('tg-ex-photo');}
+    if(im){im.src=EX+key+'_start.png'+IMGVER;im.classList.add('is-female-pose');im.classList.remove('tg-ex-photo');}
     if(b)b.textContent='بداية';
   }
   function apply(){
@@ -113,7 +113,7 @@
     var next=fg.getAttribute('data-v')==='start'?'end':'start';
     fg.setAttribute('data-v',next);
     var im=fg.querySelector('img'),b=fg.querySelector('b');
-    if(im)im.src=EX+key+'_'+next+'.png';
+    if(im)im.src=EX+key+'_'+next+'.png'+IMGVER;
     if(b)b.textContent=next==='start'?'بداية':'نهاية';
   },true);
   var tries=0;
@@ -126,8 +126,8 @@
     if(fg.querySelector('.tg-pair'))return;
     var im=fg.querySelector('img'),b=fg.querySelector('b');
     var wrap=document.createElement('span');wrap.className='tg-pair';
-    wrap.innerHTML='<span class="tg-pair-h"><img alt="" src="'+EX+key+'_start.png"><i>بداية</i></span>'
-                  +'<span class="tg-pair-h"><img alt="" src="'+EX+key+'_end.png"><i>نهاية</i></span>';
+    wrap.innerHTML='<span class="tg-pair-h"><img alt="" src="'+EX+key+'_start.png'+IMGVER+'"><i>بداية</i></span>'
+                  +'<span class="tg-pair-h"><img alt="" src="'+EX+key+'_end.png'+IMGVER+'"><i>نهاية</i></span>';
     if(im)im.style.display='none';
     if(b)b.style.display='none';
     fg.appendChild(wrap);
