@@ -13,7 +13,7 @@
    var t=n.nodeValue||'';if(!/\d[\d,.,]{1,}/.test(t))continue;
    if(!/\d/.test(t))continue;out.push(n);
   }
-  out.forEach(function(n){var s=document.createElement('span');s.className='pv-blur';s.textContent=n.nodeValue;p=n.parentNode;p.replaceChild(s,n)});
+  out.forEach(function(n){var s=document.createElement('span');s.className='pv-blur';s.textContent=n.nodeValue;var par=n.parentNode;if(par)par.replaceChild(s,n)});
   return out.length;
  }
  function run(){
