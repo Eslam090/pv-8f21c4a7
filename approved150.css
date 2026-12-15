@@ -1,0 +1,15 @@
+/* v150 coordinated leaning layers: hero < bracket < shelf < contact shadow < character */
+.source143.page-home .hero{isolation:isolate}
+/* shelf plate directly under forearm */
+.source143.page-home .hero::before{content:"";position:absolute;top:86px;inset-inline-start:76px;width:92px;height:12px;border-radius:7px 3px 9px 9px;background:linear-gradient(180deg,#fff3c4 0,#f0cd6b 28%,#c9972f 62%,#8a6414 100%);box-shadow:0 10px 16px rgba(0,0,0,.45),inset 0 1px 0 #fffbe8,inset 0 -3px 4px rgba(70,45,0,.55),inset 3px 0 4px rgba(255,255,255,.35);z-index:1;pointer-events:none}
+/* contact shadow on shelf top, under forearm (below character layer) */
+.source143.page-home .hero::after{content:"";position:absolute;top:81px;inset-inline-start:84px;width:72px;height:11px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(40,25,0,.55),rgba(40,25,0,0) 72%);z-index:2;pointer-events:none}
+/* triangular corbel bracket under shelf, attached to hero plane */
+.source143.page-home .char-home::before{content:"";position:absolute;top:84px;inset-inline-start:110px;width:26px;height:30px;border-radius:0;background:linear-gradient(135deg,#c9972f,#6e4f0b 75%);clip-path:polygon(0 0,100% 0,38% 100%,0 100%);filter:drop-shadow(-4px 7px 7px rgba(0,0,0,.40));z-index:0;pointer-events:none}
+.source143.page-home .char-home{z-index:3}
+.source143.page-home .char-home img{position:relative;z-index:2;filter:drop-shadow(0 14px 16px rgba(0,0,0,.34))}
+@media(min-width:900px){
+.source143.page-home .hero::before{top:113px;inset-inline-start:118px;width:138px;height:16px;border-radius:9px 4px 11px 11px}
+.source143.page-home .hero::after{top:106px;inset-inline-start:132px;width:108px;height:14px}
+.source143.page-home .char-home::before{top:107px;inset-inline-start:150px;width:40px;height:46px}
+}
