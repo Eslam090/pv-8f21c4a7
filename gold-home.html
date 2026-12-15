@@ -465,11 +465,13 @@ else document.documentElement.classList.add('gender-pending');
         var perDay=ME.reduce(function(a,m){return a+(Array.isArray(m.items)?m.items.length:0)},0);if(perDay)set("weekDiet",Math.min(100,Math.round(weekChecked/(perDay*7)*100))+"%");
         $("meals").innerHTML=ME.map(function(m,i){
           var mn=splitMealName(m.name);
+          var food=(Array.isArray(m.items)?m.items:[]).map(function(it){return String((it&&it.name)||"").trim()}).filter(Boolean).join(" · ");
+          var sub=food||mn[1];
           var log=todayLogs[m.id];
           var done=!!(log&&(log.done||(Array.isArray(m.items)&&m.items.length&&log.idx.length>=m.items.length)));
           return '<div class="tg-meal-row'+(done?" is-done":"")+'">'
             +'<img class="tg-meal-thumb" src="'+mealImg(m.name,i)+'" alt="" width="96" height="96" loading="lazy" decoding="async">'
-            +'<span class="tg-meal-name">'+esc(mn[0])+(mn[1]?'<i style="font-style:normal;display:block;font-size:11px;line-height:1.35;opacity:.62;margin-top:2px">'+esc(mn[1])+"</i>":"")+"</span>"
+            +'<span class="tg-meal-name">'+esc(mn[0])+(sub?'<i style="font-style:normal;display:block;font-size:11px;line-height:1.35;color:#42536a;margin-top:2px">'+esc(sub)+"</i>":"")+"</span>"
             +'<span class="tg-meal-check" aria-label="'+(done?"مكتملة":"لم تتم")+'">'
             +(done?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':"")
             +"</span></div>";
