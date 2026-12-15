@@ -86,3 +86,21 @@ html body.coach-v18 .cch-main input,html body.coach-v18 .cch-main select,html bo
  background:#fbf7ec!important;color:#14263f!important}
 html body.coach-v18 .cch-main .fbtn,html body.coach-v18 .cch-main label[class*="btn"]{
  background:#fff!important;color:#7a4d00!important;border:2px solid #c9972f!important;border-radius:12px!important}
+/* v135c: cream/navy/gold wins over exec teal (shape only) */
+html body.coach-v18{background:#f8f2e7!important;background-image:none!important;color:#14263f!important}
+html body.coach-v18 .cch,html body.coach-v18 .cch-main,html body.coach-v18 aside.cch-nav{
+ background:#f8f2e7!important;color:#14263f!important;border-color:#e7dcc4!important}
+html body.coach-v18 aside.cch-nav .cch-add,html body.coach-v18 .cch-add{
+ background:linear-gradient(180deg,#e3b34d,#c9972f)!important;color:#14263f!important;border-color:#c9972f!important}
+html body.coach-v18 .cch-bn{background:#f8f2e7!important;border-color:#e7dcc4!important}
+html body.coach-v18 .cch-bn a,html body.coach-v18 .cch-bn button{color:#42536a!important;background:transparent!important}
+html body.coach-v18 .cch-bn a.on,html body.coach-v18 .cch-bn button.on{
+ background:linear-gradient(180deg,#e3b34d,#c9972f)!important;color:#14263f!important}
+html body.coach-v18 .cch-ic,html body.coach-v18 .cch-ib{
+ background:#10243e!important;color:#ffe08a!important;border:1.5px solid #d9b45c!important}
+html body.coach-v18 .cch-ic svg,html body.coach-v18 .cch-ib svg{stroke:#ffe08a!important;fill:none!important;stroke-width:2.4!important}
+html body.coach-v18 .sec-btn.on .cch-ic{background:#10243e!important;color:#ffe08a!important;border-color:#d9b45c!important}
+html body.coach-v18 .sec-btn.on .cch-ic svg{stroke:#ffe08a!important}
+html body.coach-v18 .king-kpi,html body.coach-v18 .exec-chart,html body.coach-v18 .cch-perf,
+html body.coach-v18 .cl-g div,html body.coach-v18 .slot,html body.coach-v18 .rw{
+ background:#fffdf8!important;border-color:#e7dcc4!important;color:#14263f!important}
