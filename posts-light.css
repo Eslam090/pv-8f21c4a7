@@ -1,4 +1,4 @@
-/* v137 posts page: same light cream/navy/gold + Readex Pro as rest of site.
+/* v138 posts page: same light cream/navy/gold + Readex Pro as rest of site.
    Shape only: no data, logic, functions or text changes. Every visible text >=4.5:1. */
 @import url('https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap');
 :root{
@@ -139,4 +139,34 @@ input::placeholder,textarea::placeholder{color:#42536a!important}
  html body header.vnav .vlogo{width:92px!important;max-width:92px!important}
  html body header.vnav .vlogo img{width:78px!important;max-width:78px!important}
  html body header.vnav .vpill{padding:3px!important;gap:3px!important}
+}
+
+/* v138 posts card mobile layout: read button own row, copy+approve row below,
+   images wrapped inside card. Shape only, no function/data/text changes. */
+html body .card{display:flex!important;flex-direction:column!important;gap:8px!important;
+ min-width:0!important;max-width:100%!important;overflow:hidden}
+html body .card>*{min-width:0!important;max-width:100%!important}
+html body .card .stamp{position:static!important;align-self:flex-start;transform:none!important}
+html body .card .im{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:8px!important;overflow:visible!important;padding:4px 0 8px!important;max-width:100%!important}
+html body .card .im button{flex:none!important;width:100%!important;max-width:100%!important;
+ min-width:0!important;min-height:48px!important;padding:0!important;overflow:hidden}
+html body .card .im img{display:block!important;width:100%!important;max-width:100%!important;
+ height:auto!important;aspect-ratio:4/5;object-fit:contain!important;background:#fbf7ec}
+html body .card .more{position:static!important;display:flex!important;align-items:center;
+ justify-content:center;width:100%!important;max-width:100%!important;flex:0 0 auto!important;
+ min-height:48px!important;margin:0!important;padding:8px 12px!important;white-space:nowrap;
+ text-align:center!important}
+html body .card .bar{position:static!important;display:flex!important;flex-direction:row!important;
+ flex-wrap:nowrap!important;align-items:stretch!important;gap:8px!important;width:100%!important;
+ max-width:100%!important;flex:0 0 auto!important;margin-top:0!important;padding-top:10px!important}
+html body .card .bar .cp{flex:1 1 0!important;width:auto!important;min-width:0!important;
+ max-width:100%!important;min-height:48px!important;padding:8px 6px!important;white-space:nowrap}
+html body .card .bar .ap{flex:1 1 0!important;width:auto!important;min-width:0!important;
+ max-width:100%!important;min-height:48px!important;margin:0!important;padding:8px 6px!important;
+ display:flex!important;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+html body header.vnav .vnav-in{width:100%!important;max-width:100%!important;
+ box-sizing:border-box!important;margin-inline:auto!important}
+@media (max-width:400px){
+ html body .card .bar .cp,html body .card .bar .ap{font-size:12.5px!important}
 }
