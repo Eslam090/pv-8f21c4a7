@@ -1,0 +1,54 @@
+/* v154 no empty spaces: compact professional rhythm, leg still breaks frame */
+/* Home hero: copy compact so buttons sit right above services, no cream band */
+.source143.page-home .hero{padding-top:10px}
+.source143.page-home .hero-copy{padding-top:6px!important}
+.source143.page-home .hero h1{margin-bottom:6px!important}
+.source143.page-home .hero .lead{line-height:1.6!important;margin-bottom:5px!important}
+.source143.page-home .cred{line-height:1.55!important;margin-bottom:8px!important}
+.source143.page-home .cred li{line-height:1.55!important}
+.source143.page-home .hero-actions{gap:8px!important}
+/* Services heading/cards immediately after hero: was padding-top:40px */
+.source143.page-home .icon-panel{padding-top:10px!important;padding-bottom:2px!important;row-gap:8px!important}
+.source143.page-home .icon-panel::before{line-height:1.3!important;padding:0 2px!important}
+.source143.page-home .icon-tile{min-height:0!important;padding:9px 6px 8px!important;grid-template-rows:44px auto auto!important;gap:4px!important}
+/* Section rhythm site-wide public five */
+.source143 main{padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
+.source143 .section{padding-top:10px!important;padding-bottom:10px!important}
+.source143 .section h2{margin-top:0!important;margin-bottom:9px!important}
+.source143 .section .sub{margin-top:0!important;margin-bottom:10px!important}
+.source143 .page-hero{padding-top:6px!important;padding-bottom:2px!important}
+.source143 .page-hero h1{margin-top:0!important;margin-bottom:8px!important}
+.source143 footer{padding-top:8px!important;padding-bottom:10px!important}
+.source143 footer p{margin-bottom:6px!important}
+/* Card internal dead space */
+.source143 .card{min-height:0!important;padding:10px!important;gap:5px 8px!important}
+.source143 .service{padding:10px!important;gap:5px!important}
+.source143 .icon-banner{margin-top:8px!important;margin-bottom:8px!important;padding:9px 11px!important}
+.source143 .goal-out{margin-top:9px!important;margin-bottom:0!important}
+.source143 .plan{padding-top:11px!important;padding-bottom:11px!important}
+.source143 .plan ul{margin-top:3px!important;margin-bottom:9px!important}
+.source143 details{margin-bottom:7px!important}
+.source143 summary{min-height:52px!important}
+.source143.page-faq .journey{padding-top:6px!important}
+.source143.page-faq .journey h2{margin-bottom:10px!important}
+.source143 #calcForm{gap:9px!important;padding:10px!important}
+.source143 #waSend{margin-top:8px!important}
+.source143 .calc-out{margin-top:8px!important}
+.source143 .note{margin-top:9px!important;margin-bottom:0!important}
+.source143.page-trainee .icon-panel{margin-top:10px!important}
+.source143.page-trainee .trainee-actions{margin-top:10px!important;gap:8px!important}
+.source143.page-trainee .welcome-card{min-height:0!important;padding:12px 14px!important}
+@media(max-width:380px){
+ .source143.page-home .hero-copy{padding-top:2px!important}
+ .source143.page-home .hero h1{font-size:26px!important;line-height:1.34!important}
+ .source143.page-home .hero .lead{font-size:13px!important}
+ .source143.page-home .cred,.source143.page-home .cred li{font-size:11px!important}
+ .source143.page-home .icon-panel{padding-top:8px!important}
+}
+@media(min-width:761px){
+ .source143.page-home .icon-panel{padding-top:14px!important}
+ .source143 .section{padding-top:14px!important;padding-bottom:14px!important}
+}
+/* heading row must not stretch: was grid-auto-rows:1fr making ~110px blank under خدماتنا */
+.source143 .icon-panel{grid-auto-rows:auto!important;align-content:start!important}
+.source143.page-home .icon-panel{margin-inline:-14px!important;width:auto!important;max-width:none!important;justify-self:stretch!important}
