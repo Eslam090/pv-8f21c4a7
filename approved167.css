@@ -1,0 +1,108 @@
+/* v167 public visual QA: reserved character space, no cover/clip/legacy drawer */
+.source143{overflow-x:clip}
+.source143 main,.source143 section,.source143 article,.source143 .card,.source143 .plan,.source143 .field{min-width:0}
+.source143 [hidden]{display:none!important}
+.source143 img{max-width:100%}
+.source143 h1,.source143 h2,.source143 h3,.source143 p,.source143 li,.source143 a,.source143 button{overflow-wrap:break-word}
+.source143 .ref-drawer{position:fixed;top:76px;inset-inline-start:12px;z-index:1000;width:min(280px,calc(100vw - 24px));padding:8px;background:#fffefa;border:1px solid #e5d7ba;border-radius:18px;box-shadow:0 18px 42px rgba(16,36,62,.22);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-10px);transition:opacity .18s ease,transform .18s ease,visibility .18s}
+.source143 .ref-drawer.open{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+.source143 .ref-drawer a{display:flex;align-items:center;min-height:52px;padding:8px 14px;border-radius:12px;color:#10243e;font-weight:700;text-decoration:none}
+.source143 .ref-drawer a:hover,.source143 .ref-drawer a:focus-visible{background:#f7ecd2;outline:2px solid #8a6414;outline-offset:1px}
+.source143 footer{padding:18px 14px 104px!important;text-align:center}
+.source143 footer nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 14px}
+.source143 footer nav a{display:inline-flex;align-items:center;min-height:48px;padding:4px 2px;color:#3d4b5c!important}
+.source143 .bottom-nav{z-index:900}
+/* Plans: character gets its own column and can never cover copy or next card */
+.source143.page-plans .plan.featured{display:grid!important;grid-template-columns:minmax(0,1fr) 118px!important;column-gap:10px!important;align-items:start!important;min-height:0!important;padding:16px!important;overflow:hidden!important;text-align:start!important}
+.source143.page-plans .plan.featured>*{grid-column:1;min-width:0}
+.source143.page-plans .plan.featured .char-plan{position:static!important;grid-column:2!important;grid-row:1/span 5!important;width:118px!important;height:292px!important;align-self:end!important;overflow:hidden!important;pointer-events:none}
+.source143.page-plans .plan.featured .char-plan img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:bottom center!important;transform:none!important}
+.source143.page-plans .plan.featured .badge{position:static!important;justify-self:start;margin:0 0 4px!important}
+.source143.page-plans .plan.featured .card-ic{display:none!important}
+.source143.page-plans .plan.featured .price,.source143.page-plans .plan.featured h3{text-align:start!important;margin-inline:0!important}
+.source143.page-plans .plan.featured ul{grid-template-columns:1fr!important;justify-content:start!important;text-align:start!important}
+.source143.page-plans .plan.featured .btn{grid-column:1/-1!important;width:100%}
+.source143.page-plans .plan li{color:#24364d!important}
+.source143.page-plans .plan.featured li{color:#10243e!important}
+/* Calculator: ring and character side by side; fields fill rows */
+.source143.page-calculator .calc-stage{display:grid!important;grid-template-columns:minmax(0,1fr) 126px!important;gap:8px!important;align-items:center!important}
+.source143.page-calculator .char-calc{position:relative!important;width:126px!important;height:218px!important;overflow:hidden!important}
+.source143.page-calculator .char-calc img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:bottom center!important;transform:none!important}
+.source143.page-calculator #calcForm{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px 10px!important}
+.source143.page-calculator #calcForm .field:nth-child(1),.source143.page-calculator #calcForm .field:nth-child(6),.source143.page-calculator #calcForm .err,.source143.page-calculator #calcForm .btn{grid-column:1/-1}
+.source143.page-calculator #calcForm .field{min-width:0}
+.source143.page-calculator #calcForm input,.source143.page-calculator #calcForm select{width:100%!important;min-width:0;box-sizing:border-box}
+.source143.page-calculator .note{color:#3d4b5c!important}
+/* FAQ journey: reserved character column */
+.source143.page-faq .journey-grid{display:grid!important;grid-template-columns:minmax(0,1fr) 112px!important;gap:10px!important;align-items:center!important}
+.source143.page-faq .char-journey{width:112px!important;height:238px!important;overflow:hidden!important}
+.source143.page-faq .char-journey img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:bottom center!important;transform:none!important}
+.source143.page-faq .journey-steps li{min-height:52px}
+.source143.page-faq details summary{min-height:52px;display:flex;align-items:center}
+/* Trainee welcome: reserved character column */
+.source143.page-trainee .welcome-card{display:grid!important;grid-template-columns:minmax(0,1fr) 142px!important;gap:8px!important;align-items:center!important;overflow:hidden!important}
+.source143.page-trainee .char-trainee{width:142px!important;height:196px!important;overflow:hidden!important}
+.source143.page-trainee .char-trainee img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:bottom center!important;transform:none!important}
+.source143.page-trainee .trust-note{color:#3d4b5c!important}
+/* Home: no orphan half-card; keep leg frame-break without covering CTA text */
+.source143.page-home .cards>.card:nth-child(3):last-child{grid-column:1/-1}
+.source143.page-home .hero-actions{position:relative;z-index:4}
+@media(min-width:761px){
+ .source143.page-plans .plan.featured{grid-template-columns:minmax(0,1fr) 150px!important}
+ .source143.page-plans .plan.featured .char-plan{width:150px!important;height:330px!important}
+ .source143.page-calculator .calc-stage{grid-template-columns:minmax(0,1fr) 170px!important}
+ .source143.page-calculator .char-calc{width:170px!important;height:260px!important}
+ .source143.page-faq .journey-grid{grid-template-columns:minmax(0,1fr) 180px!important}
+ .source143.page-faq .char-journey{width:180px!important;height:320px!important}
+ .source143.page-trainee .welcome-card{grid-template-columns:minmax(0,1fr) 210px!important}
+ .source143.page-trainee .char-trainee{width:210px!important;height:250px!important}
+}
+@media(max-width:380px){
+ .source143.page-plans .plan.featured{grid-template-columns:minmax(0,1fr) 104px!important;padding:14px!important}
+ .source143.page-plans .plan.featured .char-plan{width:104px!important;height:268px!important}
+ .source143.page-calculator .calc-stage{grid-template-columns:minmax(0,1fr) 112px!important}
+ .source143.page-calculator .char-calc{width:112px!important;height:198px!important}
+ .source143.page-faq .journey-grid{grid-template-columns:minmax(0,1fr) 100px!important}
+ .source143.page-faq .char-journey{width:100px!important;height:218px!important}
+ .source143.page-trainee .welcome-card{grid-template-columns:minmax(0,1fr) 126px!important}
+ .source143.page-trainee .char-trainee{width:126px!important;height:178px!important}
+}
+/* column-order corrections: character first in RTL grid */
+.source143.page-calculator .calc-stage{grid-template-columns:126px minmax(0,1fr)!important}
+.source143.page-calculator .char-calc{grid-column:1!important;grid-row:1!important}
+.source143.page-calculator .result-ring{grid-column:2!important;grid-row:1!important;width:168px!important;height:168px!important;aspect-ratio:1;justify-self:center}
+.source143.page-calculator #calcForm .field:nth-child(5){grid-column:auto!important}
+.source143.page-faq .journey-grid{grid-template-columns:112px minmax(0,1fr)!important}
+.source143.page-faq .char-journey{grid-column:1!important;grid-row:1!important;margin:0!important}
+.source143.page-faq .journey-steps{grid-column:2!important;grid-row:1!important;min-width:0}
+.source143.page-home .services>.service:nth-child(3):last-child{grid-column:1/-1}
+@media(min-width:761px){
+ .source143.page-calculator .calc-stage{grid-template-columns:170px minmax(0,1fr)!important}
+ .source143.page-calculator .result-ring{width:210px!important;height:210px!important}
+ .source143.page-faq .journey-grid{grid-template-columns:180px minmax(0,1fr)!important}
+}
+@media(max-width:380px){
+ .source143.page-calculator .calc-stage{grid-template-columns:112px minmax(0,1fr)!important}
+ .source143.page-calculator .result-ring{width:150px!important;height:150px!important}
+ .source143.page-faq .journey-grid{grid-template-columns:100px minmax(0,1fr)!important}
+}
+.source143.page-calculator #calcForm select{padding-inline:36px 14px!important;text-align:center}
+.source143.page-home .services>.service:nth-child(3):last-child{min-height:0!important;height:auto!important}
+.source143.page-calculator #calcForm select{font-size:14px!important;padding-inline:28px 8px!important}
+@media(min-width:761px){
+ .source143 main{max-width:1120px;margin-inline:auto}
+ .source143.page-plans .plans{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;align-items:stretch!important}
+ .source143.page-plans .plan{height:100%!important}
+ .source143.page-plans .plan.featured{grid-template-columns:minmax(0,1fr) 104px!important}
+ .source143.page-plans .plan.featured .char-plan{width:104px!important;height:300px!important}
+ .source143.page-home .services{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+ .source143.page-home .services>.service:nth-child(3):last-child{grid-column:auto!important}
+ .source143.page-calculator .calc-card{max-width:880px;margin-inline:auto}
+}
+.source143 .num{background-color:#10243e!important;color:#fff!important}
+.source143.page-home .hero{background-color:#10243e!important}
+.source143.page-home .plan.featured .badge{color:#10243e!important}
+body.source143.page-home section.hero#top{background-color:#10243e!important}
+body.source143.page-home section.hero#top h1{color:#f0c75e!important;background:none!important;-webkit-text-fill-color:#f0c75e!important}
+.source143 .btn-gold{background-color:#dfae45!important;color:#10243e!important}
+.source143 .icon-tile{background-color:#fffefa!important}
