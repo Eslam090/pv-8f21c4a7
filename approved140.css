@@ -1,0 +1,91 @@
+/* v140 approved design: characters inside screens, reserved columns, bottom nav */
+body.approved140{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.approved140 main{max-width:1120px;margin-inline:auto}
+.approved140 .top{background:#f8f2e7}
+.approved140 .char-stage{position:relative;display:flex;align-items:flex-end;justify-content:center;min-width:0;pointer-events:none}
+.approved140 .char-stage img{display:block;width:100%;height:100%;object-fit:contain;object-position:bottom center;filter:drop-shadow(0 10px 12px rgba(18,38,63,.22))}
+/* bottom navigation like approved design */
+.bottom-nav{position:fixed;inset-inline:0;bottom:0;z-index:60;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:#fffefa;border-top:1px solid #e5d7ba;box-shadow:0 -8px 24px rgba(18,38,63,.10)}
+.bottom-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:58px;border-radius:16px;color:#42536a;text-decoration:none;font-size:12.5px;font-weight:800;line-height:1.35;padding-bottom:2px}
+.bottom-link .bottom-ic{display:flex;align-items:center;justify-content:center;width:34px;height:30px;color:#8a6414}
+.bottom-link svg{width:25px;height:25px}
+.bottom-link.active{color:#12263f;background:#fff3d6}
+.bottom-link.active .bottom-ic{color:#12263f}
+/* HOME navy hero with male reserved column */
+.page-home .hero{background:linear-gradient(160deg,#183453,#0f2239);background-color:#12263f;border:2px solid #d9b45c;border-radius:26px;padding:18px 16px 0;grid-template-columns:minmax(0,1fr) 118px;align-items:end;overflow:hidden}
+.page-home .hero-copy{padding-bottom:18px;min-width:0}
+.page-home .eyebrow{color:#ffe08a}
+.page-home h1{color:#fff;text-align:start}
+.page-home .lead{color:#fff;text-align:start}
+.page-home .cred{color:#ffe9b8}
+.page-home .hero-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.page-home .btn-ghost{background:#fff;color:#12263f;border-color:#d9b45c}
+.page-home .char-home{height:330px;align-self:end}
+.page-home .icon-panel{grid-column:1/-1;background:#f8f2e7;margin:0 -16px;padding:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+/* page heroes compact like approved screens */
+.approved140 .page-hero{align-items:center}
+.page-trainee .hero{grid-template-columns:minmax(0,1fr) 132px}
+.page-trainee .char-trainee{height:190px;align-self:center}
+.page-trainee .char-trainee img{object-position:center}
+.page-trainee .icon-panel{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}
+.page-trainee .hero-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.page-trainee .hero-actions .btn-outline{grid-column:1/-1}
+/* CALCULATOR ring + female */
+.calc-stage{display:grid;grid-template-columns:minmax(0,1fr) 118px;align-items:center;gap:10px;margin:2px 0 14px}
+.result-ring{width:168px;height:168px;max-width:100%;margin-inline:auto;border-radius:50%;border:14px solid #dfae45;outline:2px solid #d9b45c;background:#fffefa;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;box-sizing:border-box}
+.result-ring strong{font-size:38px;line-height:1.25;color:#12263f}
+.result-ring span{font-weight:800;color:#42536a;line-height:1.45}
+.char-calc{height:220px}
+.calc-badge{position:absolute;inset-inline-end:-4px;top:34%;width:46px;height:46px;border-radius:14px;background:#12263f;color:#ffe08a;border:2px solid #d9b45c;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(18,38,63,.18)}
+.calc-badge svg{width:27px;height:27px}
+/* PLANS featured female reserved column */
+.plan.featured{display:grid;grid-template-columns:minmax(0,1fr) 104px;column-gap:10px;align-items:start}
+.plan.featured>*{grid-column:1;min-width:0}
+.plan.featured .char-plan{grid-column:2;grid-row:1/span 6;height:250px;align-self:end}
+.plan.featured .btn{grid-column:1/-1}
+/* JOURNEY male flex */
+.journey-grid{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:12px;align-items:center}
+.journey-steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.journey-steps li{display:flex;align-items:center;gap:10px;background:#fffefa;border:1px solid #e5d7ba;border-radius:16px;padding:11px 12px;font-weight:800;color:#12263f;line-height:1.5}
+.journey-steps li span{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:#dfae45;color:#12263f;display:flex;align-items:center;justify-content:center;font-weight:900}
+.char-journey{height:190px;background:#12263f;border:2px solid #d9b45c;border-radius:20px;overflow:hidden;align-items:center}
+.char-journey img{object-fit:contain;object-position:center bottom;filter:none}
+/* easy use */
+.approved140 .btn,.approved140 summary,.approved140 .goal{min-height:52px}
+.approved140 footer{padding-bottom:16px}
+@media(max-width:760px){
+ .approved140 .top{flex-wrap:nowrap;padding:8px 12px}
+ .approved140 .top nav,.approved140 .top .trainee{display:none}
+ .approved140 .brand{margin-inline:auto}
+ .approved140 .brand small{display:none}
+ .page-home .hero{grid-template-columns:minmax(0,1fr) 104px;padding:16px 12px 0}
+ .page-home .char-home{height:300px}
+ .page-home .icon-panel{margin-inline:-12px}
+ .page-trainee .hero{grid-template-columns:minmax(0,1fr) 112px}
+ .page-trainee .char-trainee{height:165px}
+ .calc-stage{grid-template-columns:minmax(0,1fr) 104px}
+ .result-ring{width:150px;height:150px;border-width:12px}
+ .result-ring strong{font-size:34px}
+ .char-calc{height:205px}
+ .plan.featured{grid-template-columns:minmax(0,1fr) 92px}
+ .plan.featured .char-plan{height:230px}
+ .journey-grid{grid-template-columns:minmax(0,1fr) 112px}
+ .char-journey{height:175px}
+ .approved140 h1{font-size:32px}
+ .page-home h1{font-size:30px}
+}
+@media(min-width:761px){
+ .bottom-nav{max-width:760px;margin-inline:auto;border-inline:1px solid #e5d7ba;border-radius:22px 22px 0 0}
+ .page-home .char-home{height:420px}
+ .page-home .hero{grid-template-columns:minmax(0,1fr) 190px;padding:26px 26px 0}
+ .page-home .icon-panel{margin-inline:-26px;padding:16px 26px}
+ .page-trainee .char-trainee{height:260px}
+ .char-calc{height:280px}
+ .plan.featured .char-plan{height:300px}
+}
+
+.approved140 .goal-out a{display:inline;min-height:0;padding:0}
+.approved140 .btn-gold{background-color:#dfae45}
+.approved140 .goal-out a{display:inline-flex;align-items:center;min-height:48px;padding:0 4px;vertical-align:middle}
+.char-journey{height:132px;align-self:center}
+@media(max-width:760px){.char-journey{height:112px}}
