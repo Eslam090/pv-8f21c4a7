@@ -30,9 +30,10 @@ sb.auth.getSession().then(async r=>{
  const weekStart=iso(T.getTime()-6*DAY);
  const weekDone=[...doneDates].filter(d=>d>=weekStart).length;
  const sessionsDone=doneDates.size||WL.length;
- const startRaw=plan.start_date||plan.created_at||null;
+ const startRaw=[plan.start_date,plan.created_at].find(v=>fmtDate(v))||null;
  const startDate=fmtDate(startRaw);
  const startTs=startRaw?new Date(startRaw):null;
+ const planned=Math.max(days,sessionsDone);
  const startedDays=(startTs&&!isNaN(startTs.getTime()))?Math.max(1,Math.round((T-startTs)/DAY)):null;
  const weekNo=startedDays?Math.min(4,Math.ceil(startedDays/7)):null;
  const consistency=(startedDays&&days)?Math.min(100,Math.round(sessionsDone/Math.max(1,startedDays/days)*100)):null;
@@ -41,7 +42,7 @@ sb.auth.getSession().then(async r=>{
  const phase=phaseRaw?String(phaseRaw).replace(/^phase\s*(\d+)$/i,(m,n)=>'المرحلة '+(+n)):null;
  const name=plan.title||plan.name||'برنامج التمرين';
  const stats=[
-  ['حصص مخططة',days?String(days)+' أيام':'غير مسجل'],
+  ['حصص مخططة',planned?String(planned)+' أيام':'غير مسجل'],
   ['حصص مكتملة',sessionsDone?String(sessionsDone):'لسه مفيش'],
   ['المتبقي الأسبوع ده',days?(Math.max(0,days-weekDone)||'خلصت الأسبوع'):'—'],
   ['إنجاز الأسبوع',days?Math.round(Math.min(1,weekDone/Math.max(1,days))*100)+'%':'—'],
