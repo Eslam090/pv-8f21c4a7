@@ -1,0 +1,141 @@
+
+/* v134 remaining trainee pages (diet/progress4/checkin/gold-day/track):
+   same light cream/navy/gold + Readex Pro as gold-home/day4. Shape only:
+   no data, logic or text changes. Every visible text >=4.5:1. */
+:root,body.tg,body.tg-dark,body.t3{
+ --chip:#fff3d6!important;--rd:#9a3412!important;--gn:#9a3412!important;
+ --fi:#fbf7ec!important;--sh:0 6px 18px rgba(122,90,16,.10)!important;
+ --dk-acc:#9a3412!important;--tg-shadow-card:0 6px 18px rgba(122,90,16,.10)!important;
+ --acc-blue:#075985!important;--acc-green:#065f46!important;--acc-orange:#9a3412!important;
+ --acc-purple:#5b21b6!important;--acc-rose:#9d174d!important;--acc-teal:#115e59!important;
+ --acc-blue-soft:#e0f2fe!important;--acc-green-soft:#d1fae5!important;--acc-orange-soft:#ffedd5!important;
+ --acc-purple-soft:#ede9fe!important;--acc-rose-soft:#ffe4e6!important;--acc-teal-soft:#ccfbf1!important;
+ --g-gold-bright:#7a4d00!important;--g-success:#065f46!important;
+ --tg-cream:#14263f!important;--tg-ink:#14263f!important;--tg-muted:#42536a!important;
+}
+html body,body.t3{font-family:"Readex Pro",system-ui,sans-serif!important}
+body.t3,.tv,.mn{background:#f8f2e7!important;color:#14263f!important}
+.tg-wrap,.wrap,.w,.mn{box-sizing:border-box;max-width:100%}
+.tg-wrap{padding-bottom:124px!important}
+.wrap{padding-bottom:150px!important}
+.w,.mn{padding-bottom:104px!important}
+img,svg,video,table{max-width:100%}
+html,body{overflow-x:clip}
+
+/* --- tg pages: diet / progress4 / checkin --- */
+body.tg-dark .tg-card,body.tg-dark .tg-macro-card,body.tg-dark .tg-life-card,
+body.tg-dark .tg-list-row,body.tg-dark .tg-mrow,body.tg-dark .tg-tile,
+body.tg-dark .tg-meal-row2,body.tg-dark .tg-check-hero,body.tg-dark .tg-prog-hero,
+body.tg-dark .tg-diet-summary{background-color:#fffdf8!important;color:#14263f!important;border-color:#e7dcc4!important}
+body.tg-dark .tg-card h2,body.tg-dark .tg-card h3,body.tg-dark .tg-card-head h2,
+body.tg-dark .tg-card-head b,body.tg-dark .tg-card-link,body.tg-dark .lb,
+body.tg-dark .tg-meal-title,body.tg-dark .tg-big-num,body.tg-dark .vl{color:#14263f!important}
+body.tg-dark .tg-note,body.tg-dark .tg-macro-sub,body.tg-dark .prev,body.tg-dark .vl.none,
+body.tg-dark .tg-meta,body.tg-dark .tg-empty,body.tg-dark .tg-glass-hint,
+body.tg-dark .tg-chart-ax,body.tg-dark .tg-week-legend{color:#42536a!important;opacity:1!important}
+body.tg-dark .tg-pill,body.tg-dark .tg-diet-chip,body.tg-dark .tg-time-chip,body.tg-dark .tg-chip{
+ background:#fff3d6!important;color:#7a4d00!important;border:1px solid #e3c47c!important;opacity:1!important}
+body.tg-dark .tg-btn-secondary{background:#fff!important;color:#7a4d00!important;border:2px solid #c9972f!important}
+body.tg-dark .tg-btn,body.tg-dark .tg-btn-primary,body.tg-dark .tg-save{
+ background:linear-gradient(180deg,#e3b34d,#c9972f)!important;color:#14263f!important;border-color:#c9972f!important}
+body.tg-dark .tg-tab{background:#fff!important;color:#42536a!important;border:1.5px solid #e7dcc4!important}
+body.tg-dark .tg-tab.on,body.tg-dark .tg-tab[aria-selected="true"]{
+ background:linear-gradient(180deg,#e3b34d,#c9972f)!important;color:#14263f!important;border-color:#c9972f!important}
+body.tg-dark .tg-fld label,body.tg-dark label{color:#14263f!important}
+body.tg-dark input,body.tg-dark select,body.tg-dark textarea{
+ background:#fbf7ec!important;color:#14263f!important;border:1.5px solid #d8c9a3!important}
+body.tg-dark input::placeholder,body.tg-dark textarea::placeholder{color:#42536a!important;opacity:1!important}
+body.tg-dark input[type="range"]{accent-color:#7a4d00!important}
+body.tg-dark .u,body.tg-dark .tg-slider-val{color:#7a4d00!important}
+body.tg-dark .tg-acc-blue .u,body.tg-dark .tg-acc-blue .tg-slider-val{color:#075985!important}
+body.tg-dark .tg-acc-green .u,body.tg-dark .tg-acc-green .tg-slider-val{color:#065f46!important}
+body.tg-dark .tg-acc-orange .u,body.tg-dark .tg-acc-orange .tg-slider-val{color:#9a3412!important}
+body.tg-dark .tg-acc-purple .u,body.tg-dark .tg-acc-purple .tg-slider-val{color:#5b21b6!important}
+body.tg-dark .tg-acc-rose .u,body.tg-dark .tg-acc-rose .tg-slider-val{color:#9d174d!important}
+body.tg-dark .tg-acc-teal .u,body.tg-dark .tg-acc-teal .tg-slider-val{color:#115e59!important}
+body.tg-dark .tg-energy button{background:#fff!important;color:#14263f!important;border:1.5px solid #d8c9a3!important}
+body.tg-dark .tg-energy button.on{background:linear-gradient(180deg,#e3b34d,#c9972f)!important;color:#14263f!important;border-color:#c9972f!important}
+body.tg-dark .tg-toast{background:#10243e!important;color:#ffe08a!important;border:1px solid #d9b45c!important}
+body.tg-dark .tg-form-msg{color:#42536a!important}
+body.tg-dark .tg-form-msg.err{color:#991b1b!important}
+body.tg-dark .tg-form-msg.ok{color:#065f46!important}
+body.tg-dark .tg-nav{background:#f8f2e7!important;border-top:1px solid #e7dcc4!important}
+body.tg-dark .tg-nav a,body.tg-dark .tg-nav span{color:#42536a!important}
+body.tg-dark .tg-nav a.on,body.tg-dark .tg-nav a.on span{color:#7a4d00!important}
+body.tg-dark svg text{fill:#42536a!important}
+
+/* --- gold-day --- */
+.dyl{color:#7a4d00!important}
+.g-card,.mcard,.tcard{background-color:#fffdf8!important;color:#14263f!important;border-color:#e7dcc4!important}
+.tlab,.exhd .t span,.set .n{color:#42536a!important}
+.ring2 b,.exhd .t b{color:#14263f!important}
+.ring2 .bg{stroke:#e7dcc4!important}
+.ring2 .fg{stroke:#7a4d00!important}
+.tbtns button,.ov .sw button,.ov .cl{background:#fff!important;color:#14263f!important;border:1.5px solid #d8c9a3!important}
+.ov .sw button.on{background:linear-gradient(180deg,#e3b34d,#c9972f)!important;color:#14263f!important;border-color:#c9972f!important}
+.ex{background:#fbf7ec!important;border-color:#e7dcc4!important}
+.exim{background:#10243e!important;border:1.5px solid #d9b45c!important}
+.exim svg{stroke:#ffe08a!important}
+.set input{background:#fbf7ec!important;color:#14263f!important;border:1.5px solid #d8c9a3!important}
+.set input::placeholder{color:#42536a!important;opacity:1!important}
+.set button{background:#fff3d6!important;color:#7a4d00!important;border:1.5px solid #c9972f!important}
+.set button.on{background:#065f46!important;border-color:#065f46!important;color:#fff!important}
+.g-btn{background:linear-gradient(180deg,#e3b34d,#c9972f)!important;color:#14263f!important;border-color:#c9972f!important}
+.finish{background:linear-gradient(180deg,rgba(248,242,231,0),rgba(248,242,231,.97) 42%)!important}
+.ov{background:rgba(248,242,231,.97)!important}
+.toast span{background:#10243e!important;color:#ffe08a!important;border:1px solid #d9b45c!important}
+.hd a{background:#10243e!important;border:1.5px solid #d9b45c!important}
+.hd a svg{stroke:#ffe08a!important}
+.g-empty{color:#42536a!important}
+
+/* --- track --- */
+body.t3 .c,body.t3 .bx{background:#fffdf8!important;color:#14263f!important;border:1px solid #e7dcc4!important;
+ border-radius:18px!important;box-shadow:0 6px 18px rgba(122,90,16,.10)!important}
+body.t3 h2,body.t3 label{color:#14263f!important}
+body.t3 .k,body.t3 .m{color:#42536a!important}
+body.t3 .m.ok{color:#065f46!important}
+body.t3 .m.er{color:#991b1b!important}
+body.t3 input,body.t3 select,body.t3 textarea{background:#fbf7ec!important;color:#14263f!important;border:1.5px solid #d8c9a3!important}
+body.t3 input::placeholder{color:#42536a!important;opacity:1!important}
+body.t3 .sv{background:linear-gradient(180deg,#e3b34d,#c9972f)!important;color:#14263f!important;border:1px solid #c9972f!important}
+body.t3 .sv svg{stroke:#14263f!important}
+body.t3 .bn{background:#f8f2e7!important;border-top:1px solid #e7dcc4!important}
+body.t3 .bn a,body.t3 .bn button{color:#42536a!important}
+body.t3 .bn a.on,body.t3 .bn .on{color:#7a4d00!important}
+body.t3 .bn svg,body.t3 .sd svg{stroke:currentColor!important;fill:none!important}
+body.t3 .sd{background:#f8f2e7!important;color:#14263f!important;border-color:#e7dcc4!important}
+body.t3 .sd a,body.t3 .sd button{color:#14263f!important}
+body.t3 .tb,body.t3 .bub{color:#14263f!important}
+body.t3 .bub{background:#fffdf8!important;border:1px solid #e7dcc4!important}
+body.t3 .ib{background:#10243e!important;color:#ffe08a!important;border:1.5px solid #d9b45c!important}
+body.t3 .ib svg{stroke:#ffe08a!important;fill:none!important}
+body.t3 .av{background:#10243e!important;color:#ffe08a!important;border:1.5px solid #d9b45c!important}
+body.t3 .chip{background:#fff3d6!important;color:#7a4d00!important;border:1px solid #e3c47c!important}
+body.t3 .bd{background:#991b1b!important;color:#fff!important}
+body.t3 .sres{background:#fffdf8!important;color:#14263f!important;border:1px solid #e7dcc4!important}
+body.t3 table{color:#14263f!important}
+body.t3 th{color:#42536a!important}
+body.t3 a{color:#7a4d00!important}
+body.t3 svg text{fill:#42536a!important}
+/* v134b ring/glass centers + nav active + gold-day body */
+html[data-theme] body,html body.tg-dark{background:#f8f2e7!important}
+body.tg-dark .tg-kcal-ring,body.tg-dark .tg-week-ring,body.tg-dark .tg-glass,
+body.tg-dark .tg-water-stage,body.tg-dark .tg-adh-ring{background:#f0e7cf!important}
+body.tg-dark .tg-kcal-ring i,body.tg-dark .tg-week-ring i,body.tg-dark .tg-ring i{
+ background:#fffdf8!important;color:#14263f!important}
+body.tg-dark .tg-kcal-ring b,body.tg-dark .tg-week-ring b{color:#14263f!important}
+body.tg-dark .tg-kcal-ring span,body.tg-dark .tg-week-ring span{color:#42536a!important}
+body.tg-dark .tg-kcal-ring em{background:#ffedd5!important;color:#9a3412!important;border:1px solid #fdba74!important}
+body.tg-dark .tg-glass-btn{background:#e0f2fe!important;border:1.5px solid #075985!important;color:#075985!important}
+body.tg-dark .tg-glass-pct,body.tg-dark .tg-glass-hint{color:#075985!important}
+body.tg-dark .tg-nav a.on,body.tg-dark .tg-nav a.on span{color:#14263f!important}
+body>.wrap{background:#f8f2e7!important}
+html body>.wrap,html body main,html body section,html body header,html body footer{background-color:#f8f2e7!important;background-image:none!important}
+body.tg-dark .tg-meal,body.tg-dark .tg-meal-row{background:#fffdf8!important;color:#14263f!important;border-color:#e7dcc4!important}
+body.tg-dark .tg-meal-row.is-done{background:#d1fae5!important}
+body.tg-dark .tg-meal-check{color:#42536a!important;border-color:#42536a!important}
+body.tg-dark .tg-meal-row.is-done .tg-meal-check{background:#065f46!important;border-color:#065f46!important;color:#fff!important}
+body.tg-dark .bar{background:#f0e7cf!important}
+body.tg-dark .bar i{background:#7a4d00!important}
+body.t3 .tb{background:transparent!important}
+body.t3 .bub{color:#14263f!important}
