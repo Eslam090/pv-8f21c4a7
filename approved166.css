@@ -1,0 +1,12 @@
+/* v166 leg breaks hero frame + contact shadow under character/rack */
+@media(max-width:760px){
+.source143.page-home .hero{background:radial-gradient(210px 290px at 88% 22%,rgba(233,188,85,.24),rgba(233,188,85,0) 62%),linear-gradient(180deg,#142f4f 0,#0c1f36 338px,#f7f0df 338px,#f7f0df 100%)!important}
+.source143.page-home .char-home img{top:-28px!important;filter:drop-shadow(0 10px 10px rgba(18,38,63,.28))!important}
+.source143.page-home .char-home::after{bottom:18px!important;inset-inline-start:14px!important;width:118px!important;height:16px!important;background:radial-gradient(ellipse at center,rgba(18,38,63,.30),rgba(18,38,63,0) 68%)!important}
+}
+@media(min-width:761px){
+.source143.page-home .hero{background:radial-gradient(320px 420px at 88% 24%,rgba(233,188,85,.24),rgba(233,188,85,0) 62%),linear-gradient(180deg,#142f4f 0,#0c1f36 414px,#f7f0df 414px,#f7f0df 100%)!important}
+.source143.page-home .char-home img{top:8px!important;filter:drop-shadow(0 12px 12px rgba(18,38,63,.26))!important}
+.source143.page-home .char-home::after{bottom:10px!important;inset-inline-start:28px!important;width:210px!important}
+.source143.page-home .icon-panel{margin-top:8px!important}
+}
