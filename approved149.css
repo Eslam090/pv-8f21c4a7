@@ -1,0 +1,34 @@
+/* v149 professional QA polish: logical RTL spacing, focus/touch, frame-breaking ledge contact */
+.source143{--qa-navy:#10243e;--qa-gold:#c9972f;--qa-cream:#f7f0df;-webkit-tap-highlight-color:transparent;text-rendering:optimizeLegibility}
+.source143 main{max-width:1180px;margin-inline:auto}
+.source143 .skip{position:absolute!important;inset-block-start:-80px;inset-inline-start:12px;z-index:200;min-height:48px;padding:12px 16px;border-radius:12px;background:var(--qa-navy);color:#fff}
+.source143 .skip:focus-visible{inset-block-start:10px}
+.source143 :focus-visible{outline:3px solid #b57f12;outline-offset:3px;border-radius:8px}
+.source143 .top{min-height:58px}
+.source143 .brand,.source143 .ref-menu,.source143 .ref-lang{min-height:48px}
+.source143 .ref-menu,.source143 .ref-lang{min-width:48px}
+.source143 .btn,.source143 button,.source143 input,.source143 select{min-height:52px}
+.source143 .bottom-nav{padding-bottom:env(safe-area-inset-bottom)}
+.source143 .bottom-link{min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.source143 main{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+.source143 img{max-width:100%;height:auto}
+.source143 .char-stage img{object-fit:contain!important;aspect-ratio:auto}
+/* Home: shelf directly under the horizontal forearm, visible ends + bracket + contact shadow */
+.source143.page-home .hero::before{top:104px;inset-inline-start:52px;width:108px;height:13px;border-radius:8px 8px 10px 10px;background:linear-gradient(180deg,#fff0b8 0,#e5bd55 34%,#b57f12 78%,#7c560c 100%);box-shadow:0 9px 15px rgba(0,0,0,.42),inset 0 1px 0 #fff8dc,inset 0 -2px 3px rgba(70,45,0,.55);z-index:2}
+.source143.page-home .hero::after{content:"";position:absolute;top:96px;inset-inline-start:66px;width:88px;height:14px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.48),rgba(0,0,0,0) 70%);z-index:2;pointer-events:none}
+.source143.page-home .char-home img{transform:none!important;width:100%;height:100%;object-position:top center}
+.source143.page-home .cred{font-size:11px!important;line-height:1.65!important}
+.source143.page-home .hero-copy .lead,.source143.page-home .hero-copy p{line-height:1.65}
+.source143.page-home .hero-actions .btn{min-height:52px}
+/* Calculator: clearer labels/values, no iOS zoom */
+.source143.page-calculator .field input,.source143.page-calculator .field select{font-size:16px}
+.source143.page-calculator .field label{pointer-events:none}
+/* Desktop balance */
+@media(min-width:900px){.source143.page-home .hero::before{top:122px;inset-inline-start:92px;width:164px;height:16px}.source143.page-home .hero::after{top:110px;inset-inline-start:112px;width:132px}.source143 main{padding-inline:24px}.source143 .bottom-nav{max-width:760px;margin-inline:auto;border-radius:18px 18px 0 0}}
+@media(prefers-reduced-motion:reduce){.source143 *, .source143 *::before,.source143 *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.source143 .ref-drawer a{min-height:52px;display:flex;align-items:center}
+.source143.page-home .cred li{font-size:11px!important;line-height:1.65!important}
+.source143.page-home .lead{font-size:12px!important}
+.source143.page-home .hero::before{width:132px}
+.source143.page-home .char-home::before{content:"";position:absolute;top:104px;inset-inline-start:144px;width:11px;height:72px;border-radius:0 0 8px 8px;background:linear-gradient(90deg,#7c560c,#e5bd55 45%,#8a6414);box-shadow:4px 8px 14px rgba(0,0,0,.38);z-index:0}
+@media(min-width:900px){.source143.page-home .char-home::before{top:150px;inset-inline-start:238px;height:96px;width:14px}}
