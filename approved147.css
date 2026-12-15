@@ -1,0 +1,49 @@
+/* v147 home polish: character interaction, hierarchy, matched service icons */
+.source143 .top{box-shadow:0 6px 20px rgba(18,38,63,.08)}
+.source143 .logo-head{border:2px solid #d9b45c;border-radius:50%;box-shadow:0 4px 12px rgba(201,162,39,.35)}
+.source143.page-home .hero{grid-template-columns:148px minmax(0,1fr)!important;gap:4px;min-height:458px;padding:20px 16px 0;border:1px solid rgba(217,180,92,.55);border-radius:22px;overflow:hidden;background:radial-gradient(240px 340px at 88% 30%,rgba(233,188,85,.28),rgba(233,188,85,0) 62%),linear-gradient(180deg,#142f4f 0,#0c1f36 462px,#f7f0df 462px,#f7f0df 100%);box-shadow:0 18px 38px rgba(12,31,54,.28),inset 0 1px 0 rgba(255,255,255,.14)}
+.source143.page-home .char-home{position:relative;height:442px!important;margin-inline-start:0;align-self:end;overflow:visible}
+.source143.page-home .char-home::after{content:"";position:absolute;inset-inline:8px;bottom:4px;height:22px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.42),rgba(0,0,0,0) 68%);z-index:0}
+.source143.page-home .char-home img{position:relative;z-index:1;width:96%;height:100%;margin-inline:auto;object-fit:contain;object-position:bottom center;transform:translateX(-13px);filter:drop-shadow(0 14px 16px rgba(0,0,0,.34))}
+.source143.page-home .hero-copy{padding-bottom:18px}
+.source143.page-home h1{font-size:24.5px!important;line-height:1.45;letter-spacing:-.4px;margin-bottom:8px;background:linear-gradient(180deg,#ffe9a8,#e9bc55);-webkit-background-clip:text;background-clip:text;color:transparent}
+.source143.page-home .lead{font-size:13.5px;line-height:1.7;color:#fff;margin-bottom:9px}
+.source143.page-home .cred{gap:5px;margin-bottom:12px}
+.source143.page-home .cred li{font-size:11px;line-height:1.55;color:#ffe9b8;background:rgba(255,255,255,.07);border:1px solid rgba(255,224,138,.20);border-radius:9px;padding:4px 8px}
+.source143.page-home .cred li::before{content:"✓ ";color:#e9bc55;font-weight:900}
+.source143.page-home .hero-actions{gap:8px}
+.source143.page-home .hero-actions .btn{min-height:52px;height:52px;border-radius:13px;font-size:16.5px;box-shadow:0 10px 20px rgba(0,0,0,.22)}
+.source143.page-home .hero-actions .btn-gold{background:linear-gradient(180deg,#f4cf72,#d9a93f);color:#10243e;border:1px solid #ffe9a8}
+.source143.page-home .hero-actions .btn-ghost{background:#fffefa;color:#8a6414;border:2px solid #d9b45c}
+.source143.page-home .icon-panel{gap:10px;padding-top:12px}
+.source143 .icon-tile{border:1px solid #ecd9ae;border-radius:17px;background:linear-gradient(180deg,#fffefa,#fff7e2);box-shadow:0 8px 20px rgba(122,90,16,.10)}
+.source143 .icon-tile .ic.big{filter:drop-shadow(0 6px 8px rgba(18,38,63,.16))}
+.source143 .bottom-nav{box-shadow:0 -10px 26px rgba(18,38,63,.12)}
+.source143 .bottom-link.active{background:#fff0c4;border-radius:14px;box-shadow:inset 0 2px 0 #c9a227}
+/* character consistency on other pages: integrated, unclipped, grounded */
+.source143 .char-calc,.source143 .char-plan,.source143 .char-journey,.source143 .char-trainee{overflow:visible}
+.source143 .char-calc img,.source143 .char-plan img,.source143 .char-journey img,.source143 .char-trainee img{width:100%;height:100%;object-fit:contain;object-position:bottom center;filter:drop-shadow(0 12px 14px rgba(18,38,63,.24))}
+@media(min-width:761px){.source143.page-home .hero{grid-template-columns:250px minmax(0,1fr);min-height:520px;padding:30px 30px 0}.source143.page-home .char-home{height:500px}.source143.page-home h1{font-size:42px}.source143.page-home .lead{font-size:17px}.source143.page-home .cred li{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.source143 .btn,.source143 .icon-tile{transition:none}}
+.source143 .char-calc img,.source143 .char-plan img,.source143 .char-journey img{transform:translateX(-10px) scale(.97)}
+.source143 .plan.featured .btn{background:#10243e!important;color:#fff!important;border-color:#10243e!important}
+/* v147b exact new home reference */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap');
+.source143.page-home h1,.source143.page-home .btn,.source143.page-home .icon-tile strong,.source143.page-home .brand{font-family:"Cairo","Noto Kufi Arabic",sans-serif!important}
+.source143.page-home .hero{min-height:418px!important;padding-top:16px}
+.source143.page-home .char-home{height:438px!important}
+.source143.page-home .char-home img{transform:translateX(-6px) scale(1.04);object-position:top center}
+.source143.page-home h1{font-size:25px!important;line-height:1.45}
+.source143.page-home .lead{font-size:11.5px;line-height:1.6;margin-bottom:4px}
+.source143.page-home .cred{gap:1px;margin-bottom:10px}
+.source143.page-home .cred li{background:transparent;border:0;padding:0;font-size:10px;line-height:1.55;color:#ffe9b8}
+.source143.page-home .cred li::before{content:""}
+.source143.page-home .hero-actions .btn{min-height:46px;height:46px;font-size:15px;border-radius:999px}
+.source143.page-home .icon-panel::before{content:"خدماتنا";grid-column:1/-1;text-align:right;font-family:"Cairo",sans-serif;font-size:19px;font-weight:900;color:#10243e;padding:2px 2px 0}
+.source143.page-home .icon-tile{min-height:96px;padding:9px 6px 8px!important}
+.source143.page-home .icon-tile .ic.big{width:50px;height:44px}
+.source143.page-home .icon-tile strong{font-size:15px}
+.source143.page-home .hero{position:relative}
+.source143.page-home .hero::before{content:"";position:absolute;top:104px;inset-inline-start:10px;width:76px;height:11px;border-radius:999px;background:linear-gradient(180deg,#ffe9a8,#c9972f);box-shadow:0 7px 14px rgba(0,0,0,.35),inset 0 1px 0 #fff;z-index:2}
+.source143.page-home .char-home{z-index:3}
+.source143.page-home h1{width:216px;margin-inline-end:-20px}
