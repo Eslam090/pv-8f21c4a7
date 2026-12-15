@@ -104,3 +104,10 @@ html body.coach-v18 .sec-btn.on .cch-ic svg{stroke:#ffe08a!important}
 html body.coach-v18 .king-kpi,html body.coach-v18 .exec-chart,html body.coach-v18 .cch-perf,
 html body.coach-v18 .cl-g div,html body.coach-v18 .slot,html body.coach-v18 .rw{
  background:#fffdf8!important;border-color:#e7dcc4!important;color:#14263f!important}
+/* v136: only owner-measured remaining 7 (shape only) */
+html body.coach-v18 main .coach-tab{
+ background:#fff!important;color:#7a4d00!important;border:2px solid #c9972f!important}
+html body.coach-v18 main .coach-tab.on{
+ background:linear-gradient(180deg,#e3b34d,#c9972f)!important;color:#14263f!important;border-color:#c9972f!important}
+html body.coach-v18 main .status.ok{
+ background:#065f46!important;color:#fff!important;border-color:#065f46!important}
