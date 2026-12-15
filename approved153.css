@@ -1,0 +1,60 @@
+/* v153 unified clear Arabic typography + side-by-side compact formatting */
+.source143{font-family:"Noto Sans Arabic",system-ui,sans-serif!important;font-size:15.5px;line-height:1.65;letter-spacing:0!important;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+.source143 :where(h1,h2,h3,h4,.brand,.btn,button,.bottom-link,.badge,.price,.num,summary,label,.eyebrow){font-family:"Noto Kufi Arabic","Noto Sans Arabic",sans-serif!important;letter-spacing:0!important}
+.source143 :where(p,li,small,.lead,.sub,.cred,.note,input,select,textarea){font-family:"Noto Sans Arabic",system-ui,sans-serif!important;letter-spacing:0!important}
+.source143 :where(h1,h2,h3,h4,p,li,button,a,label,summary,small){word-break:normal!important;overflow-wrap:break-word;hyphens:none!important;text-wrap:pretty}
+.source143 :where(h1,h2,h3){text-wrap:balance}
+.source143 h1{font-size:clamp(30px,8.2vw,42px)!important;line-height:1.32!important;font-weight:900!important}
+.source143 h2{font-size:clamp(24px,6.4vw,32px)!important;line-height:1.4!important;font-weight:900!important}
+.source143 h3{font-size:18px!important;line-height:1.45!important;font-weight:800!important}
+.source143 p,.source143 li{font-size:15px;line-height:1.7}
+.source143 small,.source143 .note{font-size:13px!important;line-height:1.65!important}
+.source143 .lead,.source143 .sub{font-size:15.5px!important;line-height:1.7!important}
+.source143 .btn,.source143 button{font-size:16px!important;line-height:1.35!important;font-weight:800!important;min-height:52px;padding-block:12px!important;text-align:center}
+.source143 label{font-size:14.5px!important;line-height:1.45!important;font-weight:800!important}
+.source143 input,.source143 select,.source143 textarea{font-size:16px!important;line-height:1.4!important;font-weight:700}
+.source143 .brand{font-size:19px!important;line-height:1.35!important;font-weight:900!important;white-space:nowrap}
+.source143 .bottom-link{font-size:12.5px!important;line-height:1.3!important;font-weight:800!important}
+.source143 .eyebrow{font-size:13px!important;line-height:1.5!important;font-weight:800!important}
+/* hero letters: two balanced lines, credentials in clean rows */
+.source143.page-home .hero-copy{max-width:none!important;width:auto!important;min-width:0}
+.source143.page-home .hero h1{font-size:clamp(30px,8.6vw,40px)!important;line-height:1.34!important;margin-block:0 10px!important}
+.source143.page-home .hero .lead{font-size:14.5px!important;line-height:1.72!important;margin-block:0 8px!important}
+.source143.page-home .cred{font-size:12.5px!important;line-height:1.75!important}
+.source143.page-home .hero-actions{display:grid!important;grid-template-columns:1fr;gap:9px}
+.source143.page-home .hero-actions .btn{width:100%;white-space:nowrap}
+/* side-by-side equal cards everywhere suitable */
+.source143 .services,.source143.page-home .icon-panel,.source143.page-trainee .icon-panel,.source143 .cards,.source143 .goal-grid,.source143 .calc-out{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:1fr;gap:10px!important;align-items:stretch!important}
+.source143 .service,.source143 .icon-tile,.source143 .card,.source143 .goal,.source143 .out-tile{height:100%!important;min-width:0}
+.source143 .service h3,.source143 .icon-tile h3,.source143 .card h3{font-size:16.5px!important}
+.source143 .service p,.source143 .icon-tile p,.source143 .card p{font-size:13.5px!important;line-height:1.65!important}
+.source143 .icon-panel::before{font-family:"Noto Kufi Arabic",sans-serif!important;font-size:24px!important;line-height:1.4!important;font-weight:900!important}
+.source143 .plan h3{font-size:21px!important}
+.source143 .plan .price{font-size:26px!important;line-height:1.35!important;font-weight:900!important}
+.source143 .plan li{font-size:14px!important;line-height:1.65!important}
+.source143 .plan ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;align-items:start}
+.source143 .plan.featured{min-height:0!important}
+/* calculator: paired fields, labels clear above controls */
+.source143 #calcForm{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px 10px!important;align-items:start}
+.source143 #calcForm .field{display:grid!important;grid-template-rows:auto 52px;gap:7px;min-width:0;margin:0!important}
+.source143 #calcForm .field:first-child,.source143 #calcForm .field:nth-child(5),.source143 #calcForm .field:nth-child(6),.source143 #calcForm button,.source143 #calcForm .err{grid-column:1/-1}
+.source143 #calcForm input,.source143 #calcForm select{width:100%!important;height:52px!important;margin:0!important}
+/* faq/trainee rows aligned */
+.source143 .journey-steps li{display:flex;align-items:center;gap:10px;font-size:16px!important;line-height:1.5!important;font-weight:800}
+.source143 summary{font-size:16.5px!important;line-height:1.55!important;font-weight:800!important}
+.source143 .trainee .icon-panel{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media(min-width:761px){
+ .source143 .services,.source143.page-home .icon-panel,.source143.page-trainee .icon-panel,.source143 .goal-grid,.source143 .calc-out{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .source143 .cards{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .source143 #calcForm{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .source143.page-home .hero h1{font-size:46px!important}
+}
+
+.source143:not(.page-home):not(.page-trainee) .icon-panel{display:none!important}
+.source143.page-home .hero h1{font-size:28px!important;line-height:1.38!important}
+.source143.page-home .hero .lead{font-size:13.5px!important;line-height:1.7!important}
+.source143.page-home .cred{font-size:11.5px!important;line-height:1.7!important}
+.source143 #calcForm .field{display:block!important}
+.source143 #calcForm .field label{display:flex!important;align-items:center;gap:7px;margin:0 0 8px!important;position:static!important;transform:none!important;opacity:1!important;visibility:visible!important}
+.source143 #calcForm .field input,.source143 #calcForm .field select{display:block!important;position:static!important;transform:none!important}
+.source143 #calcForm input[type="number"]{direction:ltr;text-align:center;padding-inline:8px!important}
