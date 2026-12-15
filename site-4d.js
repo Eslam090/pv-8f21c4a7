@@ -29,6 +29,7 @@
     var fat=Math.round(cal*0.25/9);
     var carb=Math.max(0,Math.round((cal-protein*4-fat*9)/4));
     document.getElementById('outCal').textContent=cal;
+    var ring=document.getElementById('ringCal'); if(ring){ring.textContent=cal; document.getElementById('ringLabel').textContent='سعرة / يوم';}
     document.getElementById('outPro').textContent=protein;
     document.getElementById('outCarb').textContent=carb;
     document.getElementById('outFat').textContent=fat;
