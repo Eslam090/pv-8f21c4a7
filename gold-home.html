@@ -15,7 +15,7 @@ var g=(uid&&c&&c.id===uid&&c.g)?c.g:((!uid&&c&&c.g)?c.g:'');
 if(g){window.TRAINEE_GENDER=g;document.documentElement.classList.add('gender-'+g)}
 else document.documentElement.classList.add('gender-pending');
 }catch(e){document.documentElement.classList.add('gender-pending')}})();
-</script><link rel="stylesheet" href="internal-light.css?v=130"><link rel="stylesheet" href="trainee-dark-v171.css?v=171"></head>
+</script><link rel="stylesheet" href="internal-light.css?v=130"><link rel="stylesheet" href="trainee-dark-v172.css?v=172"></head>
 <body class="tg tg-dark">
 <div class="tg-wrap">
 
@@ -30,6 +30,7 @@ else document.documentElement.classList.add('gender-pending');
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
       <span class="tg-dot" aria-hidden="true"></span>
     <span class="tg-bell-label">الإشعارات</span></a>
+    <div class="tg-bubble tg-bubble-wo" id="charBubble" aria-live="polite"></div>
   </header>
 
   <section class="tg-card tg-empty" id="emptyState" hidden>
@@ -57,7 +58,7 @@ else document.documentElement.classList.add('gender-pending');
       </div>
       <div class="tg-card tg-topstat ts-ring">
         <div class="tg-ring tg-ring-sm" id="ring"><i id="ringTxt">—<span>من هدفك</span></i></div>
-        <span class="tg-trend" id="trendTxt" hidden></span>
+        <span class="tg-ts-label">نسبة الهدف</span><span class="tg-trend" id="trendTxt" hidden></span>
       </div>
     </section>
 
@@ -91,6 +92,7 @@ else document.documentElement.classList.add('gender-pending');
           <div class="tg-row-sub" id="woSub">لا يوجد تمرين مسجل في خطتك بعد.</div>
           <span class="tg-pill tg-half-pill" id="woPill">—</span>
         </div>
+        <figure class="tg-ex-fig tg-wo-fig" id="woFig" data-ex-name="" hidden><img alt="" width="800" height="450" loading="lazy" decoding="async"><b>بداية / نهاية</b></figure>
         <div class="tg-wo-details" id="woDetails" hidden></div>
         <div class="tg-btn-row tg-wo-btns">
           <a class="tg-btn tg-btn-primary" id="woBtn" href="plan4.html">عرض خطة التمارين</a>
@@ -98,7 +100,7 @@ else document.documentElement.classList.add('gender-pending');
       
       <div class="tg-char tg-char-wo" id="heroChar" data-char="clipboard" aria-hidden="true"></div>
       <button type="button" class="tg-char-tap tg-char-tap-wo" id="charTap" aria-label="رسالة تحفيزية من الشخصية"></button>
-      <div class="tg-bubble tg-bubble-wo" id="charBubble" aria-live="polite"></div></section>
+</section>
     </div>
 
     <div class="tg-pair">
@@ -409,6 +411,8 @@ else document.documentElement.classList.add('gender-pending');
           +(chips?'<div class="tg-wo-chips">'+chips+"</div>":"");
         det.hidden=false;
       }
+      var fig=$("woFig");
+      if(fig&&g.ex.length){fig.setAttribute("data-ex-name",g.ex[0].name||"");fig.hidden=false;if(window.EXLIB)EXLIB.apply()}
       var btn=$("woBtn");
       btn.href="day4.html?day="+(idx+1)+"&client="+encodeURIComponent(CID);
       btn.textContent=doneCount>0?"أكمل التمرين":"ابدأ التمرين";
@@ -435,12 +439,12 @@ else document.documentElement.classList.add('gender-pending');
         var snackN=0;
         var mealImg=function(name,i){
           var n=String(name||"");
-          if(/سناك|خفيفة|وجبة خفيفة/.test(n)){snackN++;return snackN===1?"assets/meals/meal_snack1.png":"assets/meals/meal_snack2.png";}
-          if(/فطار|إفطار|صباح/.test(n))return "assets/meals/meal_breakfast.png";
-          if(/غداء|غدا|ظهر/.test(n))return "assets/meals/meal_lunch.png";
-          if(/عشاء|عشا|مساء/.test(n))return "assets/meals/meal_dinner.png";
-          var fb=["meal_breakfast","meal_snack1","meal_lunch","meal_snack2","meal_dinner"];
-          return "assets/meals/"+fb[i%5]+".png";
+          if(/سناك|خفيفة|وجبة خفيفة/.test(n)){snackN++;return snackN===1?"assets/meals/meal-snack.svg":"assets/meals/meal-snack.svg";}
+          if(/فطار|إفطار|صباح/.test(n))return "assets/meals/meal-breakfast.svg";
+          if(/غداء|غدا|ظهر/.test(n))return "assets/meals/meal-lunch.svg";
+          if(/عشاء|عشا|مساء/.test(n))return "assets/meals/meal-dinner.svg";
+          var fb=["meal-breakfast","meal-snack","meal-lunch","meal-snack","meal-dinner"];
+          return "assets/meals/"+fb[i%5]+".svg";
         };
         var todayLogs={},weekChecked=0,weekTotal=0,consumed=0,anyKcal=false;
         DL.forEach(function(l){
@@ -469,9 +473,11 @@ else document.documentElement.classList.add('gender-pending');
           var sub=food||mn[1];
           var log=todayLogs[m.id];
           var done=!!(log&&(log.done||(Array.isArray(m.items)&&m.items.length&&log.idx.length>=m.items.length)));
+          var mk=(Array.isArray(m.items)?m.items:[]).reduce(function(a,it){return a+(it&&it.kcal!=null?+it.kcal||0:0)},0);
+          var meta=[mn[1],mk?Math.round(mk)+" سعرة":"",done?"مكتملة":"لم تتم"].filter(Boolean).join(" · ");
           return '<div class="tg-meal-row'+(done?" is-done":"")+'">'
             +'<img class="tg-meal-thumb" src="'+mealImg(m.name,i)+'" alt="" width="96" height="96" loading="lazy" decoding="async">'
-            +'<span class="tg-meal-name">'+esc(mn[0])+(sub?'<i style="font-style:normal;display:block;font-size:11px;line-height:1.35;color:#42536a;margin-top:2px">'+esc(sub)+"</i>":"")+"</span>"
+            +'<span class="tg-meal-name">'+esc(mn[0])+(sub?'<i>'+esc(sub)+"</i>":"")+'<small class="tg-meal-meta">'+esc(meta)+"</small></span>"
             +'<span class="tg-meal-check" aria-label="'+(done?"مكتملة":"لم تتم")+'">'
             +(done?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':"")
             +"</span></div>";
@@ -558,7 +564,7 @@ else document.documentElement.classList.add('gender-pending');
   }
 })();
 </script>
-<script defer src="poses/pose-clipboard.js?v=1"></script>
+<script defer src="exlib.js?v=lib1"></script><script defer src="poses/pose-clipboard.js?v=1"></script>
 <script defer src="hero-char.js?v=21"></script>
 <script defer src="female-ui.js?v=23"></script>
 </body>
