@@ -180,6 +180,7 @@
     });
     document.querySelectorAll('.tg-ex').forEach(function(card,idx){
       var fg=card.querySelector('.tg-ex-fig');if(!fg)return;
+      if(fg.getAttribute('data-exlib')==='1'||fg.getAttribute('data-exlib-unmapped')==='1')return;
       var phSlug=fg.getAttribute('data-ek')||'';
       if(PHOTOS[phSlug]){
         fg.setAttribute('data-slug',phSlug);
@@ -208,6 +209,7 @@
       setFig(fg,key);
     });
     document.querySelectorAll('.tg-ex-fig').forEach(function(fg){
+      if(fg.getAttribute('data-exlib')==='1'||fg.getAttribute('data-exlib-unmapped')==='1')return;
       if(fg.getAttribute('data-femex'))return;
       if(fg.getAttribute('data-photo')==='1')return;
       if(fg.getAttribute('data-png')==='1')return;
@@ -226,6 +228,7 @@
   document.addEventListener('click',function(e){
     var fg=e.target&&e.target.closest?e.target.closest('.tg-ex-fig'):null;
     if(!fg)return;
+    if(fg.getAttribute('data-exlib')==='1'||fg.getAttribute('data-exlib-unmapped')==='1')return;
     if(fg.getAttribute('data-png')==='1'){
       var pslug=fg.getAttribute('data-slug');if(!pslug)return;
       var pb=fg.querySelector('b');
@@ -278,6 +281,7 @@
   window.FEMEX_SHEET_OPEN=function(head){
     if(!head)return;
     var fg=head.querySelector('.tg-ex-fig');if(!fg)return;
+    if(fg.getAttribute('data-exlib')==='1'||fg.getAttribute('data-exlib-unmapped')==='1')return;
     var key=fg.getAttribute('data-femex');if(!key)return;
     if(fg.querySelector('.tg-pair'))return;
     var im=fg.querySelector('img'),b=fg.querySelector('b');
