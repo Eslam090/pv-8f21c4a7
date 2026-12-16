@@ -256,3 +256,5 @@
   else apply();
   window.EXLIB={apply:apply,slugFor:slugFor,load:load,version:VERSION,available:AVAILABLE};
 })();
+
+/* lib1 deploy retry 2026-12-16 */
