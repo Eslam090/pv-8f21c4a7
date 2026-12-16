@@ -227,3 +227,17 @@ p{margin-top:0!important;margin-bottom:7px!important}
 
 /* remove cover/hero containers whole trainee site */
 .hero,.cover,.page-hero,.header-card,.cover-card{background:none!important;border:0!important;box-shadow:none!important;min-height:0!important;padding:4px 2px!important;margin-bottom:8px!important}
+
+/* Dr Fit exercise library posters (800x450, lazy, gender-specific) */
+html body .tg-ex-head.has-exlib{display:block!important}
+html body .tg-ex-head.has-exlib .tg-ex-fig{
+  width:100%!important;height:auto!important;aspect-ratio:16/9!important;
+  min-height:48px!important;background:#181818!important;grid-row:auto!important}
+html body .tg-ex-head.has-exlib .tg-ex-fig img.tg-exlib-img{
+  width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+  display:block!important;object-fit:contain!important;object-position:center center!important}
+html body .tg-sheet-body .tg-ex-head.has-exlib .tg-ex-fig{
+  width:100%!important;height:auto!important;aspect-ratio:16/9!important}
+@media(max-width:430px){
+  html body .tg-ex-head.has-exlib .tg-ex-fig{border-radius:14px!important}
+}

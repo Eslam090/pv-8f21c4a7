@@ -104,7 +104,7 @@
   .mcard{padding:12px 10px 118px 10px;padding-top:12px;min-height:0}
   .herofig{position:fixed;left:0;right:auto;bottom:96px;height:498px;width:auto;max-width:72vw;z-index:5}
 </style>
-<link rel="icon" type="image/png" sizes="32x32" href="drfit-icon-32.png?v=drfit3"><link rel="icon" type="image/png" sizes="192x192" href="drfit-icon-192.png?v=drfit3"><link rel="apple-touch-icon" sizes="180x180" href="drfit-icon-180.png?v=drfit3"><link rel="shortcut icon" href="favicon-drfit.ico?v=drfit3"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="يوم التمرين"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="يوم التمرين"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><link rel="stylesheet" href="trainee-fix.css?v=1"><link rel="stylesheet" href="internal-light.css?v=130"><link rel="stylesheet" href="internal-light2.css?v=134"></head>
+<link rel="icon" type="image/png" sizes="32x32" href="drfit-icon-32.png?v=drfit3"><link rel="icon" type="image/png" sizes="192x192" href="drfit-icon-192.png?v=drfit3"><link rel="apple-touch-icon" sizes="180x180" href="drfit-icon-180.png?v=drfit3"><link rel="shortcut icon" href="favicon-drfit.ico?v=drfit3"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="يوم التمرين"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="يوم التمرين"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><link rel="stylesheet" href="trainee-fix.css?v=compact107"><link rel="stylesheet" href="internal-light.css?v=130"><link rel="stylesheet" href="internal-light2.css?v=134"></head>
 <body>
 <div class="wrap">
   <div class="hd">
@@ -154,7 +154,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=1"></script>
-<script src="ex900.js?v=2"></script>
+<script src="exlib.js?v=lib1"></script>
 <script src="gold-char.js?v=1"></script>
 <script>
 (function(){
@@ -170,9 +170,7 @@
  function toast(t){var e=$('#toastT');e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},2200)}
  function q(p){return Promise.resolve(p).catch(function(){return {data:null}})}
 
- function thumb(x){var ip=(x&&x.image_start)||'';return (window.EX900_THUMB&&window.EX900_THUMB(ip))||(window.EX900_PH||'')}
- function full(x){var ip=(x&&x.image_start)||'';return (window.EX900_URL&&window.EX900_URL(ip))||''}
- function start(x){var ip=(x&&x.image_start)||'';return (window.EX900_START&&window.EX900_START(ip))||''}
+ function posterSlug(x){return window.EXLIB?window.EXLIB.slugFor(x&&x.name,x&&x.image_start):null}
 
  function render(){
   var out=$('#out');
@@ -197,7 +195,6 @@
     +'</div>'+rows+'</div>';
   }).join('');
   $('#finBar').style.display='';
-  if(window.EX900_LOAD)window.EX900_LOAD(ex.map(function(x){return x.image_start||''}).join(','));
  }
 
  document.addEventListener('click',async function(e){
@@ -225,14 +222,21 @@
 
  var curEx=null;
  function openOv(x){
-  curEx=x;var s=start(x),f=full(x);
-  $('#ovIm').src=f||s||thumb(x);
+  curEx=x;var im=$('#ovIm');
+  im.width=800;im.height=450;im.loading='lazy';im.decoding='async';
+  im.alt='بداية ونهاية تمرين '+String(x.name||'');
+  im.src='assets/icons-muscle/chest.svg';
+  $('#swS').classList.add('on');$('#swE').classList.add('on');
   $('#ov').classList.add('on');
-  $('#swS').classList.toggle('on',!f);
-  $('#swE').classList.toggle('on',!!f);
+  var slug=posterSlug(x),g=window.TRAINEE_GENDER;
+  if(slug&&g&&window.EXLIB){
+   window.EXLIB.load(g,slug).then(function(url){
+    if(url&&curEx===x&&window.TRAINEE_GENDER===g)im.src=url;
+   });
+  }
  }
- $('#swS').onclick=function(){if(curEx){$('#ovIm').src=start(curEx)||thumb(curEx);$('#swS').classList.add('on');$('#swE').classList.remove('on')}};
- $('#swE').onclick=function(){if(curEx){$('#ovIm').src=full(curEx)||thumb(curEx);$('#swE').classList.add('on');$('#swS').classList.remove('on')}};
+ $('#swS').onclick=function(){};
+ $('#swE').onclick=function(){};
  $('#ovCl').onclick=function(){$('#ov').classList.remove('on')};
 
  function paint(){
@@ -278,8 +282,10 @@
   plan=(pl&&pl.data&&pl.data[0])||null;
   var r=await Promise.all([
    plan?q(sb.from('plan_exercises').select('*').eq('plan_id',plan.id).order('position')):Promise.resolve({data:[]}),
-   q(sb.from('set_logs').select('exercise_id,log_date,set_no,weight,reps,done').eq('client_id',cid).eq('log_date',today).limit(500))
+   q(sb.from('set_logs').select('exercise_id,log_date,set_no,weight,reps,done').eq('client_id',cid).eq('log_date',today).limit(500)),
+   q(sb.from('profiles').select('gender').eq('id',cid).maybeSingle())
   ]);
+  if(r[2]&&r[2].data&&r[2].data.gender)window.TRAINEE_GENDER=r[2].data.gender;
   var all=(r[0]&&r[0].data)||[];
   logs=(r[1]&&r[1].data)||[];
   logs.forEach(function(l){if(l.done!==false)done.add(l.exercise_id+'|'+l.set_no)});
