@@ -1,0 +1,268 @@
+/* Dr Fit trainee dark gym theme v172 — charcoal + gold, layout safety.
+   Loaded last on trainee pages. Shape only: no data/logic changes. */
+:root:root:root,html:root:root:root body,html:root:root:root body.tg,html:root:root:root body.tg-dark,html:root:root:root body.t3{
+  --tg-bg:#111318!important;--tg-card:#1d2129!important;--tg-card-2:#242a35!important;
+  --tg-ink:#f7f3e8!important;--tg-cream:#f7f3e8!important;--tg-muted:#d2c9b8!important;
+  --tg-gold:#f2c230!important;--tg-gold-border:#4a4230!important;--tg-track:#343a46!important;
+  --acc-blue:#7dd3fc!important;--acc-green:#6ee7b7!important;--acc-orange:#fdba74!important;
+  --acc-purple:#c4b5fd!important;--acc-rose:#fda4af!important;--acc-teal:#5eead4!important;
+  --acc-blue-soft:#172b3a!important;--acc-green-soft:#17352b!important;--acc-orange-soft:#3a2817!important;
+  --acc-purple-soft:#2b2340!important;--acc-rose-soft:#3d2029!important;--acc-teal-soft:#173633!important;
+  --chip:#2b2618!important;--fi:#171a20!important;--rd:#fda4af!important;--gn:#6ee7b7!important;
+  color-scheme:dark;
+}
+html,body{overflow-x:clip!important;background:#111318!important}
+html:root:root:root body,body.tg,body.tg-dark,body.t3,body>.wrap,.wrap,.w,.mn,.tv{
+  background:#111318!important;color:#f7f3e8!important;
+}
+html:root:root:root body main,html:root:root:root body section,html:root:root:root body header,html:root:root:root body footer{background-color:transparent!important;background-image:none!important}
+.tg-wrap,.wrap,.w,.mn{box-sizing:border-box!important;max-width:560px!important;margin-inline:auto!important}
+.tg-wrap{padding:14px 12px calc(104px + env(safe-area-inset-bottom,0px))!important;background:#111318!important}
+img,svg,video,table{max-width:100%}
+*,*::before,*::after{box-sizing:border-box}
+html:root:root:root body h1,html:root:root:root body h2,html:root:root:root body h3,html:root:root:root body h4,html:root:root:root body .tg-name,html:root:root:root body .u-h,html:root:root:root body .u-h2,
+html:root:root:root body .tg-card-head h2,html:root:root:root body .tg-row-title,html:root:root:root body .tg-meal-name,html:root:root:root body .tg-plan-title,
+html:root:root:root body .tg-big-num,html:root:root:root body .tg-meal-title,html:root:root:root body .lb,html:root:root:root body .vl{color:#f7f3e8!important}
+html:root:root:root body p,html:root:root:root body .tg-note,html:root:root:root body .tg-meta,html:root:root:root body .tg-row-sub,html:root:root:root body .tg-ts-sub,
+html:root:root:root body .tg-macro-sub,html:root:root:root body .prev,html:root:root:root body .tg-empty,html:root:root:root body .tg-glass-hint,
+html:root:root:root body .tg-chart-ax,html:root:root:root body .tg-week-legend,html:root:root:root body .tg-date{color:#d2c9b8!important;opacity:1!important}
+html:root:root:root body a{color:#f2c230}
+
+/* unified dark surfaces */
+html:root:root:root body .tg-card,html:root:root:root body .tg-acc,html:root:root:root body .tg-pair,html:root:root:root body .tg-topstats,html:root:root:root body .tg-shortcuts,
+html:root:root:root body .tg-macro-card,html:root:root:root body .tg-life-card,html:root:root:root body .tg-list-row,html:root:root:root body .tg-mrow,html:root:root:root body .tg-tile,
+html:root:root:root body .tg-meal-row2,html:root:root:root body .tg-check-hero,html:root:root:root body .tg-prog-hero,html:root:root:root body .tg-diet-summary,
+html:root:root:root body .tg-day-hero,html:root:root:root body .tg-plan-stat,html:root:root:root body .tg-menu-row,html:root:root:root body .tg-item-row,
+html:root:root:root body .g-card,html:root:root:root body .mcard,html:root:root:root body .tcard,html:root:root:root body .c,html:root:root:root body .bx,html:root:root:root body .card,
+html:root:root:root body .panel,html:root:root:root body .box,html:root:root:root body .stat,html:root:root:root body .section-card{
+  background:#1d2129!important;background-image:none!important;color:#f7f3e8!important;
+  border:1px solid #343a46!important;box-shadow:0 8px 22px rgba(0,0,0,.28)!important;
+}
+html:root:root:root body .tg-pair>.tg-half,html:root:root:root body .tg-pair>.tg-card{background:#1d2129!important;border:1px solid #343a46!important;border-radius:18px!important}
+html:root:root:root body .tg-shortcut,html:root:root:root body .tg-tab,html:root:root:root body .tg-energy button,html:root:root:root body .tbtns button,
+html:root:root:root body .ov .sw button,html:root:root:root body .ov .cl,html:root:root:root body .tg-water-btns button{
+  background:#242a35!important;color:#f7f3e8!important;border:1px solid #3b4250!important;min-height:48px!important;
+}
+html:root:root:root body .tg-shortcut span,html:root:root:root body .tg-sc-ico{color:#f7f3e8!important}
+html:root:root:root body .tg-head-ico,html:root:root:root body .tg-ts-ico,html:root:root:root body .tg-sc-ico,html:root:root:root body .tg-menu-ico{
+  background:#2b2618!important;color:#f2c230!important;border:1px solid #5a4d24!important}
+html:root:root:root body .tg-head-ico svg,html:root:root:root body .tg-ts-ico svg,html:root:root:root body .tg-sc-ico svg{stroke:#f2c230!important}
+html:root:root:root body .tg-chip,html:root:root:root body .tg-pill,html:root:root:root body .tg-fchip,html:root:root:root body .tg-diet-chip,html:root:root:root body .tg-time-chip,html:root:root:root body .chip{
+  background:#2b2618!important;color:#ffe08a!important;border:1px solid #6b5a26!important;opacity:1!important}
+html:root:root:root body .tg-btn,html:root:root:root body .tg-btn-primary,html:root:root:root body .tg-save,html:root:root:root body .g-btn,html:root:root:root body .sv{
+  background:linear-gradient(180deg,#ffd34d,#e8ae1f)!important;color:#241a04!important;border:1px solid #f2c230!important;
+  min-height:50px!important;white-space:normal!important;line-height:1.35!important}
+html:root:root:root body .tg-btn-secondary{background:#242a35!important;color:#ffe08a!important;border:1.5px solid #8a742f!important}
+html:root:root:root body .tg-btn-green{background:linear-gradient(180deg,#6ee7b7,#34d399)!important;color:#052e22!important;border-color:#34d399!important}
+html:root:root:root body .tg-tab.on,html:root:root:root body .tg-tab[aria-selected="true"],html:root:root:root body .tg-energy button.on{
+  background:linear-gradient(180deg,#ffd34d,#e8ae1f)!important;color:#241a04!important;border-color:#f2c230!important}
+html:root:root:root body input,html:root:root:root body select,html:root:root:root body textarea,html:root:root:root body .set input{
+  background:#14171d!important;color:#f7f3e8!important;border:1.5px solid #454d5e!important;min-height:48px}
+html:root:root:root body input::placeholder,html:root:root:root body textarea::placeholder{color:#bdb4a2!important;opacity:1!important}
+html:root:root:root body label,html:root:root:root body .tg-fld label{color:#f7f3e8!important}
+html:root:root:root body .tg-toast,html:root:root:root body .toast span{background:#242a35!important;color:#ffe08a!important;border:1px solid #8a742f!important}
+html:root:root:root body .tg-sheet-panel,html:root:root:root body .ov{background:rgba(17,19,24,.98)!important;color:#f7f3e8!important}
+html:root:root:root body .ex{background:#171a20!important;border-color:#343a46!important;color:#f7f3e8!important}
+html:root:root:root body .finish{background:linear-gradient(180deg,rgba(17,19,24,0),rgba(17,19,24,.97) 42%)!important}
+html:root:root:root body .g-empty,html:root:root:root body .tlab,html:root:root:root body .exhd .t span,html:root:root:root body .set .n{color:#d2c9b8!important}
+html:root:root:root body .ring2 b,html:root:root:root body .exhd .t b{color:#f7f3e8!important}
+html:root:root:root body .ring2 .bg{stroke:#343a46!important}html:root:root:root body .ring2 .fg{stroke:#f2c230!important}
+html:root:root:root body table{color:#f7f3e8!important}html:root:root:root body th{color:#d2c9b8!important}
+html:root:root:root body svg text{fill:#d2c9b8!important}
+
+/* header: nothing clipped, character in flow */
+html:root:root:root body .tg-brand{display:flex!important;align-items:center!important;gap:8px!important;margin:0 0 8px!important;background:transparent!important}
+html:root:root:root body .tg-brand img{width:38px!important;height:38px!important;object-fit:contain!important}
+html:root:root:root body .tg-brand b{color:#f2c230!important}
+html:root:root:root body .tg-header{display:flex!important;flex-wrap:wrap!important;align-items:flex-start!important;gap:8px!important;
+  overflow:visible!important;max-width:100%!important;padding:2px 0 10px!important;margin:0!important;background:transparent!important}
+html:root:root:root body .tg-header-text{flex:1 1 220px!important;min-width:0!important;position:relative!important;z-index:2!important}
+html:root:root:root body .tg-date{margin:0 0 2px!important;font-size:12.5px!important;line-height:1.5!important}
+html:root:root:root body .tg-name{margin:0!important;font-size:23px!important;line-height:1.45!important;overflow-wrap:anywhere!important}
+html:root:root:root body .tg-meta{display:flex!important;flex-wrap:wrap!important;gap:6px!important;margin-top:7px!important;min-width:0!important}
+html:root:root:root body .tg-meta .tg-chip{display:inline-flex!important;align-items:center!important;min-height:32px!important;max-width:100%!important;
+  padding:4px 10px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+  font-size:12px!important;line-height:1.45!important}
+html:root:root:root body .tg-sep{display:none!important}
+html:root:root:root body .tg-bell{flex:0 0 auto!important;min-width:48px!important;min-height:48px!important;display:flex!important;
+  flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;
+  color:#ffe08a!important;background:#242a35!important;border:1px solid #454d5e!important;border-radius:14px!important;padding:4px 6px!important}
+html:root:root:root body .tg-bell svg{width:21px!important;height:21px!important;stroke:#f2c230!important}
+html:root:root:root body .tg-bell-label{font-size:10px!important;line-height:1.3!important;color:#f7f3e8!important;white-space:nowrap!important}
+html:root:root:root body .tg-header .tg-char.in-header,html:root:root:root body .tg-char.in-header{
+  position:relative!important;inset:auto!important;flex:0 0 72px!important;width:72px!important;height:92px!important;
+  max-width:72px!important;max-height:92px!important;margin:0!important;overflow:visible!important;pointer-events:none!important}
+html:root:root:root body .tg-header .tg-char.in-header img,html:root:root:root body .tg-char.in-header img{
+  width:100%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important;display:block!important}
+html:root:root:root body .tg-char{max-width:100%!important}
+html:root:root:root body .tg-char img{max-width:100%!important;object-fit:contain!important}
+
+/* home stats + ring (restore hidden values) */
+html:root:root:root body #ringTxt,html:root:root:root body #weekWorkouts,html:root:root:root body #weekDiet,html:root:root:root body #progDiff,
+html:root:root:root body #sumEx,html:root:root:root body #sumSets,html:root:root:root body #sumVol,html:root:root:root body #sumLast{display:grid!important}
+html:root:root:root body #weekWorkouts,html:root:root:root body #weekDiet,html:root:root:root body #progDiff{display:inline!important}
+html:root:root:root body .tg-topstats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;
+  padding:10px!important;border-radius:20px!important;margin-top:4px!important}
+html:root:root:root body .tg-topstat{min-width:0!important;min-height:122px!important;margin:0!important;padding:12px 10px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;text-align:center!important}
+html:root:root:root body .tg-topstat>b{font-size:25px!important;line-height:1.25!important;color:#f7f3e8!important;overflow-wrap:anywhere!important}
+html:root:root:root body .ts-kcal>b{color:#fdba74!important}html:root:root:root body .ts-goal>b{color:#fda4af!important}html:root:root:root body .ts-weight>b{color:#7dd3fc!important}
+html:root:root:root body .tg-ts-label{font-size:13px!important;font-weight:800!important;line-height:1.45!important;color:#f7f3e8!important}
+html:root:root:root body .tg-ts-sub{font-size:11.5px!important;line-height:1.5!important}
+html:root:root:root body .tg-ring,html:root:root:root body .tg-ring-sm{width:82px!important;height:82px!important;border-radius:50%!important;display:grid!important;place-items:center!important;
+  background:conic-gradient(#f2c230 var(--p,0%),#343a46 0)!important;color:#f7f3e8!important}
+html:root:root:root body .tg-ring i,html:root:root:root body .tg-ring-sm i{width:64px!important;height:64px!important;border-radius:50%!important;
+  background:#1d2129!important;color:#ffe08a!important;display:grid!important;place-items:center!important;align-content:center!important;
+  font-style:normal!important;font-size:17px!important;font-weight:900!important;line-height:1.2!important;text-align:center!important}
+html:root:root:root body .tg-ring i span,html:root:root:root body .tg-ring-sm i span{display:block!important;font-size:10px!important;color:#d2c9b8!important}
+html:root:root:root body .tg-trend{color:#6ee7b7!important;font-size:11px!important;line-height:1.4!important;text-align:center!important}
+
+/* shortcuts + paired cards: full width on phones, no cramped halves */
+html:root:root:root body .tg-shortcuts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;
+  padding:10px!important;border-radius:20px!important;margin-top:10px!important}
+html:root:root:root body .tg-shortcut{min-width:0!important;min-height:76px!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;gap:5px!important;text-decoration:none!important;border-radius:16px!important}
+html:root:root:root body .tg-shortcut span:last-child{font-size:12.5px!important;font-weight:800!important;line-height:1.35!important;white-space:normal!important}
+html:root:root:root body .tg-pair{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;
+  padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;margin-top:10px!important}
+html:root:root:root body .tg-pair>.tg-half,html:root:root:root body .tg-pair>.tg-card{width:100%!important;min-width:0!important;height:auto!important;
+  margin:0!important;padding:14px!important;display:flex!important;flex-direction:column!important}
+html:root:root:root body .tg-card{margin-top:10px!important;padding:14px!important;border-radius:20px!important;overflow:visible!important}
+html:root:root:root body .tg-pair .tg-card{margin-top:0!important}
+html:root:root:root body .tg-card-head{display:flex!important;align-items:center!important;gap:9px!important;margin-bottom:10px!important;min-width:0!important}
+html:root:root:root body .tg-card-head h2{font-size:17px!important;line-height:1.45!important;min-width:0!important;overflow-wrap:anywhere!important}
+html:root:root:root body .tg-btn-row{margin-top:12px!important;padding:0!important}
+html:root:root:root body .tg-btn{width:100%!important;min-width:0!important}
+
+/* meals + workout */
+html:root:root:root body .tg-meal-list{display:grid!important;gap:8px!important}
+html:root:root:root body .tg-meal-row{display:grid!important;grid-template-columns:52px minmax(0,1fr) 30px!important;align-items:center!important;
+  gap:10px!important;min-height:64px!important;padding:7px 9px!important;background:#242a35!important;color:#f7f3e8!important;
+  border:1px solid #343a46!important;border-radius:15px!important;flex:none!important}
+html:root:root:root body .tg-meal-row.is-done{background:#17352b!important}
+html:root:root:root body .tg-meal-thumb{width:52px!important;height:52px!important;border-radius:12px!important;object-fit:cover!important;display:block!important}
+html:root:root:root body .tg-meal-name{min-width:0!important;font-size:14px!important;font-weight:800!important;line-height:1.55!important;
+  white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere!important}
+html:root:root:root body .tg-meal-name i{color:#d2c9b8!important;font-size:12px!important;line-height:1.55!important}
+html:root:root:root body .tg-meal-check{width:28px!important;height:28px!important;border:2px solid #8a742f!important;border-radius:50%!important;
+  display:grid!important;place-items:center!important;color:#d2c9b8!important;background:#171a20!important}
+html:root:root:root body .tg-meal-row.is-done .tg-meal-check{background:#059669!important;border-color:#34d399!important;color:#fff!important}
+html:root:root:root body .tg-kcal-target{margin-top:10px!important;font-size:13px!important}
+html:root:root:root body .tg-wo-text{min-width:0!important}
+html:root:root:root body .tg-row-title{font-size:19px!important;line-height:1.5!important;overflow-wrap:anywhere!important}
+html:root:root:root body .tg-row-sub{font-size:13px!important;line-height:1.6!important;overflow-wrap:anywhere!important}
+html:root:root:root body .tg-wo-details{min-width:0!important;margin-top:10px!important}
+html:root:root:root body .tg-wo-stats{display:flex!important;flex-wrap:wrap!important;gap:7px!important}
+html:root:root:root body .tg-wo-stats span{background:#242a35!important;border:1px solid #343a46!important;color:#f7f3e8!important;
+  border-radius:999px!important;padding:6px 10px!important;font-size:12px!important;line-height:1.4!important}
+html:root:root:root body .tg-wo-chips{display:flex!important;flex-wrap:wrap!important;gap:7px!important;margin-top:9px!important}
+html:root:root:root body .tg-wo-chip{min-height:48px!important;display:inline-flex!important;align-items:center!important;padding:7px 11px!important;
+  background:#2b2618!important;color:#ffe08a!important;border:1px solid #6b5a26!important;border-radius:999px!important;
+  font-size:12px!important;line-height:1.4!important;text-decoration:none!important;overflow-wrap:anywhere!important}
+html:root:root:root body .tg-char-wo{position:relative!important;width:86px!important;height:104px!important;margin:8px auto 0!important;pointer-events:none!important}
+html:root:root:root body .tg-char-wo img{width:100%!important;height:100%!important;object-fit:contain!important}
+html:root:root:root body .tg-char-tap-wo{display:none!important}
+
+/* week / water / coach */
+html:root:root:root body .tg-week-rows{display:grid!important;gap:8px!important}
+html:root:root:root body .tg-week-rows p{display:flex!important;justify-content:space-between!important;gap:10px!important;margin:0!important;
+  padding:9px 10px!important;background:#242a35!important;border:1px solid #343a46!important;border-radius:13px!important}
+html:root:root:root body .tg-week-rows b{color:#ffe08a!important}
+html:root:root:root body .tg-water-bar{background:#343a46!important}html:root:root:root body .tg-water-bar i{background:#38bdf8!important}
+html:root:root:root body .tg-glass-btn{background:#172b3a!important;border:1.5px solid #38bdf8!important;color:#e0f2fe!important;min-height:48px!important}
+html:root:root:root body .tg-glass-pct,html:root:root:root body .tg-glass-hint{color:#bae6fd!important}
+html:root:root:root body .tg-water-big{color:#7dd3fc!important}
+
+/* bottom nav: 7 fit labels */
+html:root:root:root body .tg-nav,html:root:root:root body .bn{position:fixed!important;left:8px!important;right:8px!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;
+  width:auto!important;max-width:544px!important;margin-inline:auto!important;z-index:60!important;
+  display:grid!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important;gap:2px!important;
+  padding:6px!important;background:#1d2129!important;border:1px solid #454d5e!important;border-radius:20px!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.45)!important;overflow:visible!important}
+html:root:root:root body .tg-nav a,html:root:root:root body .bn a,html:root:root:root body .bn button{min-width:0!important;min-height:56px!important;padding:5px 1px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;
+  color:#d2c9b8!important;background:transparent!important;border:0!important;border-radius:14px!important;text-decoration:none!important;text-align:center!important}
+html:root:root:root body .tg-nav a span,html:root:root:root body .bn a span{display:block!important;max-width:100%!important;font-size:10px!important;font-weight:800!important;
+  line-height:1.3!important;white-space:nowrap!important;overflow:visible!important;color:inherit!important}
+html:root:root:root body .tg-nav a svg,html:root:root:root body .bn svg{width:21px!important;height:21px!important;flex:0 0 auto!important;stroke:currentColor!important}
+html:root:root:root body .tg-nav-char{width:23px!important;height:23px!important;border-radius:50%!important;object-fit:cover!important}
+html:root:root:root body .tg-nav a.on,html:root:root:root body .bn a.on{background:linear-gradient(180deg,#ffd34d,#e8ae1f)!important;color:#241a04!important}
+html:root:root:root body .tg-nav a.on span,html:root:root:root body .bn a.on span{color:#241a04!important}
+html:root:root:root body .tg-nav a.on svg{stroke:#241a04!important}
+
+/* track / gold-day leftovers */
+html:root:root:root body.t3 .c,html:root:root:root body.t3 .bx{background:#1d2129!important;color:#f7f3e8!important;border-color:#343a46!important}
+html:root:root:root body.t3 .k,html:root:root:root body.t3 .m{color:#d2c9b8!important}
+html:root:root:root body.t3 .sd{background:#1d2129!important;color:#f7f3e8!important;border-color:#343a46!important}
+html:root:root:root body.t3 .sd a,html:root:root:root body.t3 .sd button{color:#f7f3e8!important}
+html:root:root:root body.t3 .bub{background:#242a35!important;color:#f7f3e8!important;border-color:#343a46!important}
+html:root:root:root body .hd a{background:#242a35!important;border:1.5px solid #8a742f!important}
+html:root:root:root body .hd a svg{stroke:#ffe08a!important}
+html:root:root:root body .set button{background:#2b2618!important;color:#ffe08a!important;border:1.5px solid #8a742f!important;min-height:48px!important}
+html:root:root:root body .set button.on{background:#059669!important;border-color:#34d399!important;color:#fff!important}
+html:root:root:root body .exim{background:#111318!important;border:1.5px solid #8a742f!important}
+
+@media(min-width:700px){
+  html:root:root:root body .tg-pair{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html:root:root:root body .tg-topstats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+@media(max-width:360px){
+  html:root:root:root body .tg-nav a span{font-size:9.5px!important}
+  html:root:root:root body .tg-name{font-size:21px!important}
+}
+html:root:root:root body .tg-wrap,html:root:root:root body.tg-dark .tg-wrap,
+html:root:root:root body .tg-header,html:root:root:root body .tg-brand{background:#111318!important}
+html:root:root:root body .tg-header-text{flex:1 1 calc(100% - 156px)!important;max-width:calc(100% - 148px)!important}
+html:root:root:root body .tg-meal-name i{display:block!important;margin-top:2px!important}
+html:root:root:root body .tg-wo-stats span{width:auto!important;height:auto!important;min-height:38px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;border-radius:999px!important}
+html:root:root:root body .tg-header{flex-wrap:nowrap!important}
+html:root:root:root body .tg-header-text{flex:1 1 auto!important;max-width:none!important}
+html:root:root:root body .tg-bell{flex-basis:56px!important;width:56px!important}
+html:root:root:root body .tg-header .tg-char.in-header{flex-basis:64px!important;width:64px!important;max-width:64px!important}
+html:root:root:root body .tg-wo-stats b{color:#ffe08a!important}
+html:root:root:root body .tg-header>*{align-self:flex-start!important}
+html:root:root:root body .tg-topstat{gap:5px!important}
+
+/* v172 — every element/image in its place (home layout refinement) */
+html:root:root:root body .tg-brand{justify-content:flex-start!important}
+html:root:root:root body .tg-brand img{border-radius:12px!important;background:#242a35!important;border:1px solid #454d5e!important}
+html:root:root:root body .tg-header{display:grid!important;grid-template-columns:minmax(0,1fr) 76px 54px!important;align-items:start!important;gap:8px!important;position:relative!important}
+html:root:root:root body .tg-header-text{grid-column:1!important;min-width:0!important}
+html:root:root:root body .tg-header .tg-char.in-header{grid-column:2!important;position:relative!important;width:76px!important;max-width:76px!important;height:104px!important;max-height:104px!important;margin:0!important;align-self:start!important}
+html:root:root:root body .tg-header .tg-char.in-header img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important}
+html:root:root:root body .tg-bell{grid-column:3!important;width:54px!important;min-width:54px!important}
+html:root:root:root body .tg-meta{display:grid!important;gap:6px!important}
+html:root:root:root body .tg-meta .tg-chip{justify-content:flex-start!important;width:100%!important}
+html:root:root:root body .tg-bubble-wo{position:absolute!important;inset-inline-end:64px!important;top:108px!important;z-index:5!important;max-width:220px!important;background:#242a35!important;color:#ffe08a!important;border:1px solid #8a742f!important;border-radius:14px!important;padding:8px 11px!important;font-size:12.5px!important;line-height:1.5!important;opacity:0!important;pointer-events:none!important;transition:opacity .25s!important}
+html:root:root:root body .tg-bubble-wo.show{opacity:1!important}
+html:root:root:root body .tg-topstat{min-height:132px!important;justify-content:center!important}
+html:root:root:root body .tg-ts-ico{width:40px!important;height:40px!important;display:grid!important;place-items:center!important;border-radius:12px!important}
+html:root:root:root body .tg-ts-ico svg{width:22px!important;height:22px!important;fill:none!important;stroke-width:1.8!important}
+html:root:root:root body .tg-sc-ico{width:42px!important;height:42px!important;display:grid!important;place-items:center!important;border-radius:13px!important}
+html:root:root:root body .tg-sc-ico svg{width:23px!important;height:23px!important;fill:none!important;stroke:#f2c230!important;stroke-width:1.8!important}
+html:root:root:root body .tg-head-ico{width:40px!important;height:40px!important;flex:0 0 40px!important;display:grid!important;place-items:center!important;border-radius:12px!important}
+html:root:root:root body .tg-head-ico svg{width:22px!important;height:22px!important;fill:none!important;stroke-width:1.8!important}
+html:root:root:root body .tg-meal-meta{display:block!important;margin-top:3px!important;font-size:11.5px!important;font-weight:700!important;color:#ffe08a!important;line-height:1.45!important}
+html:root:root:root body .tg-wo-fig{position:relative!important;margin:10px 0 0!important;border-radius:16px!important;overflow:hidden!important;background:#111318!important;border:1px solid #454d5e!important;aspect-ratio:16/9!important}
+html:root:root:root body .tg-wo-fig img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}
+html:root:root:root body .tg-wo-fig b{position:absolute!important;inset-inline-start:8px!important;bottom:8px!important;background:rgba(17,19,24,.88)!important;color:#ffe08a!important;border:1px solid #8a742f!important;border-radius:999px!important;padding:3px 10px!important;font-size:11px!important}
+html:root:root:root body .tg-wo-fig[hidden]{display:none!important}
+html:root:root:root body .tg-water-ref{display:grid!important;grid-template-columns:112px minmax(0,1fr)!important;align-items:center!important;gap:12px!important}
+html:root:root:root body .tg-glass-btn{width:112px!important;padding:8px 4px!important;border-radius:16px!important}
+html:root:root:root body .tg-glass{width:64px!important;height:auto!important;display:block!important;margin-inline:auto!important}
+html:root:root:root body .tg-water-big{font-size:24px!important;font-weight:900!important;text-align:center!important;margin:0!important}
+html:root:root:root body .tg-water-bar{height:10px!important;border-radius:999px!important;overflow:hidden!important;margin-top:10px!important}
+html:root:root:root body .tg-water-bar i{display:block!important;height:100%!important;border-radius:999px!important;transition:width .4s!important}
+html:root:root:root body .tg-water-btns{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important;margin-top:10px!important}
+html:root:root:root body .tg-water-btns button{min-height:48px!important;border-radius:13px!important;font-weight:800!important;font-size:12px!important}
+html:root:root:root body .tg-spark{width:100%!important;height:52px!important;color:#f2c230!important;margin-top:8px!important}
+html:root:root:root body .tg-coach{display:grid!important;gap:10px!important}
+html:root:root:root body .tg-nav a svg{fill:none!important;stroke-width:1.8!important}
+@media(max-width:360px){html:root:root:root body .tg-header{grid-template-columns:minmax(0,1fr) 62px 50px!important}html:root:root:root body .tg-header .tg-char.in-header{width:62px!important;max-width:62px!important;height:88px!important;max-height:88px!important}}
+html:root:root:root body .tg-header-text,html:root:root:root body .tg-header .tg-char.in-header,html:root:root:root body .tg-bell{grid-row:1!important}
+html:root:root:root body .tg-btn{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;text-decoration:none!important}
+html:root:root:root body .tg-meal-thumb{background:#171a20!important}
+html:root:root:root body .tg-wo-fig img{opacity:1!important;visibility:visible!important;filter:none!important}
+html:root:root:root body .tg-wo-fig img{position:absolute!important;inset:0!important;transform:none!important}
+html:root:root:root body .tg-wo-fig::before,html:root:root:root body .tg-wo-fig::after{display:none!important;content:none!important}
