@@ -408,3 +408,6 @@ html:root:root:root body .tg-char-tap{min-width:48px!important;min-height:48px!i
 html:root:root:root body .tg-card-link,html:root:root:root body .back,html:root:root:root body .eye{min-height:48px!important;display:inline-flex!important;align-items:center!important}
 html:root:root:root body .tg-ref-workout .tg-pill{min-width:max-content!important;max-width:none!important;overflow:visible!important}
 html:root:root:root body .tg-wo-fig b{width:auto!important;max-width:calc(100% - 16px)!important}
+html:root:root:root body .tg-bubble{max-width:min(260px,calc(100vw - 32px))!important;inset-inline-start:8px!important;inset-inline-end:auto!important}
+html:root:root:root body button,html:root:root:root body .bn a,html:root:root:root body .sd a{min-height:48px!important}
+html:root:root:root body .ib{min-width:48px!important}
