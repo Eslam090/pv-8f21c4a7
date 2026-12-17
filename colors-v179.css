@@ -1,0 +1,69 @@
+/* Dr Fit colors v179 — semantic tokens (Radix/Primer/Material/Carbon pattern,
+   see REPORT.md). Color only: no layout, data, logic or content changes.
+   Bright gold is a fill with navy text, never text on cream. */
+:root{
+ --v179-cream:#fff7e8;--v179-card:#fffcf4;--v179-navy:#12284b;--v179-muted:#46586e;
+ --v179-gold-fill:#e3b341;--v179-gold-text:#7a5200;--v179-gold-tint:#fbedc8;
+ --v179-border:#8a7a5c;
+ --v179-d-bg:#171512;--v179-d-card:#23201b;--v179-d-raised:#2e2a23;
+ --v179-d-text:#f7efd9;--v179-d-muted:#d6c9ac;--v179-d-gold:#efc25e;--v179-d-on-gold:#1c1503;
+}
+/* ---------- light: public + posts/terms/signup/pwchange/requests ---------- */
+body.v179-light{background-color:var(--v179-cream)}
+body.v179-light ::placeholder{color:#5a6b80!important;opacity:1}
+body.v179-light input:disabled,body.v179-light button:disabled,body.v179-light select:disabled,body.v179-light textarea:disabled{color:#5a6b80!important;opacity:.85}
+body.v179-light :focus-visible{outline:3px solid var(--v179-gold-text);outline-offset:2px}
+/* signup: desktop card was near-black with navy labels (dark-on-dark).
+   Force the same light card as mobile at every width. */
+body.v179-light .card,body.v179-light .card.sum{background:var(--v179-card)!important;color:var(--v179-navy)!important;border-color:#e7dcc4!important}
+body.v179-light .card label,body.v179-light .card .nm,body.v179-light .card h1,body.v179-light .card h2,body.v179-light .card h3{color:var(--v179-navy)!important}
+body.v179-light .card .lead,body.v179-light .card .hint,body.v179-light .card .note,body.v179-light .card .ds,body.v179-light .card em{color:var(--v179-muted)!important}
+body.v179-light .card .full{color:var(--v179-muted)!important}
+body.v179-light .card .pay,body.v179-light .card .payrow{background:var(--v179-gold-tint)!important;color:var(--v179-navy)!important}
+body.v179-light .card .pay *,body.v179-light .card .payrow *{color:var(--v179-navy)!important}
+body.v179-light .alert b,body.v179-light .card .alert b{color:#9a4a00!important}
+/* posts reader controls: navy buttons had navy text */
+body.v179-light .reader button,body.v179-light .reader a,body.v179-light .vreader button,body.v179-light .vreader a{color:#fff7e8!important}
+/* character: never a white box, keep contact shadow, never cover controls */
+body.v179-light img[class*="char"],body.v179-dark img[class*="char"]{background:transparent!important;pointer-events:none}
+/* ---------- coach: light elegant, cream instead of pale blue ---------- */
+body.v179-coach{background-color:var(--v179-cream)!important;color:var(--v179-navy)}
+body.v179-coach ::placeholder{color:#5a6b80!important;opacity:1}
+body.v179-coach :focus-visible{outline:3px solid var(--v179-gold-text);outline-offset:2px}
+/* ---------- dark: trainee + login ---------- */
+body.v179-dark{background-color:var(--v179-d-bg)}
+body.v179-dark ::placeholder{color:#b8ab8d!important;opacity:1}
+body.v179-dark input:disabled,body.v179-dark button:disabled,body.v179-dark select:disabled,body.v179-dark textarea:disabled{color:#b8ab8d!important;opacity:.85}
+body.v179-dark :focus-visible{outline:3px solid var(--v179-d-gold);outline-offset:2px}
+/* weak dark-on-dark text found in audit (light-theme leftovers) */
+body.v179-dark .tg-sep{color:var(--v179-d-gold)!important}
+body.v179-dark .tg-plan-sub,body.v179-dark .tg-row-sub{color:var(--v179-d-muted)!important}
+body.v179-dark .u{color:var(--v179-d-muted)!important}
+body.v179-dark .tg-slider-val{background:#1e3328!important;color:#74d99f!important}
+body.v179-dark .tg-card-link{color:var(--v179-d-gold)!important}
+body.v179-dark .av{color:#ffb877!important}
+/* anatomy / icon tiles: no white boxes on dark */
+body.v179-dark .tg-muscle,body.v179-dark .tg-muscle img,body.v179-dark .muscle,body.v179-dark .muscle img{background:transparent!important}
+/* specificity pass: beat legacy internal-light accent rules */
+body.v179-light .lb button,body.v179-light .lb a,body.v179-light .lb span{color:#fff7e8!important}
+body.v179-light #s3 .stp span,body.v179-light #s3 .stp b,body.v179-light #s3 .oid{color:var(--v179-navy)!important}
+body.v179-light #s3 .lead b{color:#9a4a00!important}
+body.tg-dark.v179-dark .tg-sep{color:var(--v179-d-gold)!important}
+body.tg-dark.v179-dark .tg-plan-sub,body.tg-dark.v179-dark .tg-row-sub{color:var(--v179-d-muted)!important}
+body.tg-dark.v179-dark .u,body.tg-dark.v179-dark [class*="tg-acc-"] .u{color:var(--v179-d-muted)!important}
+body.tg-dark.v179-dark .tg-slider-val,body.tg-dark.v179-dark [class*="tg-acc-"] .tg-slider-val{background:#1e3328!important;color:#74d99f!important}
+body.tg-dark.v179-dark .tg-card-link{color:var(--v179-d-gold)!important}
+body.tg-dark.v179-dark .av{color:#ffb877!important}
+body.v179-light #s3,body.v179-light #s2,body.v179-light #s1{background:var(--v179-card)!important;color:var(--v179-navy)!important}
+body.v179-light #s3 .stp li{background:var(--v179-gold-tint)!important}
+body.v179-light .bx em{color:#fff7e8!important}
+html body.tg-dark.v179-dark #heroCard .tg-plan-sub,html body.tg-dark.v179-dark .tg-plan-sub,html body.tg-dark.v179-dark .tg-row-sub{color:var(--v179-d-muted)!important;opacity:1!important}
+html body.tg-dark.v179-dark .av{color:#ffb877!important}
+html body.tg-dark.v179-dark a{color:var(--v179-d-gold)}
+html:root:root:root body.v179-light .pay .bx em{color:#ffe08a!important}
+html:root:root:root body.v179-light .pay input:checked+.bx em{color:#14263f!important}
+html:root:root:root body.tg-dark.v179-dark .tg-row-sub,html:root:root:root body.tg-dark.v179-dark .tg-plan-sub{color:var(--v179-d-muted)!important;opacity:1!important}
+html:root:root:root body.v179-dark .av{color:#ffb877!important}
+html:root:root:root body.v179-dark b{color:inherit}
+html:root:root:root body.tg-dark.v179-dark #heroCard .tg-row-sub,html:root:root:root body.tg-dark.v179-dark #heroCard .tg-plan-sub{color:var(--v179-d-muted)!important;opacity:1!important}
+html:root:root:root body.v179-dark a b{color:var(--v179-d-gold)!important}
