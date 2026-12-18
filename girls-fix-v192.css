@@ -51,3 +51,21 @@ html:root:root:root:root:root:root.gender-female body.tg .tg-plan-hero .tg-char-
 html:root:root:root:root:root:root.gender-female body.tg .tg-plan-hero:not(:has(.tg-char-plan img)) .tg-char-tap-plan{display:none!important}
 html:root:root:root:root:root:root.gender-female body.tg .tg-plan-hero .tg-plan-stats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;width:100%!important}
 @media(max-width:360px){html:root:root:root:root:root:root.gender-female body.tg .tg-plan-hero:has(.tg-char-plan img) .tg-plan-body{padding-inline-end:88px!important}html:root:root:root:root:root:root.gender-female body.tg .tg-plan-hero .tg-char-plan,html:root:root:root:root:root:root.gender-female body.tg .tg-plan-hero .tg-char-tap-plan{width:80px!important;max-width:80px!important;height:126px!important;max-height:126px!important}}
+
+/* v202: final spacing system — girls header/cards/buttons, no sticking, no empty space */
+html:root:root:root:root:root:root.gender-female body.tg{--sp1:6px;--sp2:10px;--sp3:14px;--sp4:18px}
+html:root:root:root:root:root:root.gender-female body.tg :is(.tg-wrap,.tg-main,main){padding-inline:12px!important;box-sizing:border-box!important}
+html:root:root:root:root:root:root.gender-female body.tg :is(section,.tg-section){margin:0 0 var(--sp3)!important}
+html:root:root:root:root:root:root.gender-female body.tg :is(.tg-card,.tg-panel,.tg-box,.tg-meal-card,.tg-day-card,.tg-ex-card,.tg-plan-hero,.tg-header,.tg-week,.tg-water,.tg-menu,.tg-pwbox){margin:0 0 var(--sp2)!important;padding:var(--sp3)!important;box-sizing:border-box!important}
+html:root:root:root:root:root:root.gender-female body.tg :is(.tg-grid,.tg-cards,.tg-days,.tg-meals,.tg-stats,.tg-plan-stats,.tg-macros,.tg-shortcuts){display:grid!important;gap:var(--sp2)!important}
+html:root:root:root:root:root:root.gender-female body.tg :is(.tg-row,.tg-actions,.tg-btns,.tg-tabs,.tg-chips,.tg-meta){display:flex!important;flex-wrap:wrap!important;gap:8px!important;align-items:center!important}
+html:root:root:root:root:root:root.gender-female body.tg :is(button,.tg-btn,.tg-menu-row){min-height:48px!important;padding:10px 16px!important;box-sizing:border-box!important}
+html:root:root:root:root:root:root.gender-female body.tg .tg-menu{display:grid!important;gap:8px!important;padding:var(--sp2)!important}
+html:root:root:root:root:root:root.gender-female body.tg .tg-menu-row{display:flex!important;align-items:center!important;gap:12px!important;width:100%!important;margin:0!important;text-align:start!important}
+html:root:root:root:root:root:root.gender-female body.tg .tg-menu-text{display:grid!important;gap:2px!important;flex:1!important;min-width:0!important}
+html:root:root:root:root:root:root.gender-female body.tg #installBox{margin:0!important;padding:12px 14px!important}
+html:root:root:root:root:root:root.gender-female body.tg #installSteps{margin:6px 0 0!important;padding:0!important;line-height:1.7!important;font-size:14px!important}
+html:root:root:root:root:root:root.gender-female body.tg :is(h1,h2,h3){margin:0 0 8px!important;line-height:1.35!important}
+html:root:root:root:root:root:root.gender-female body.tg p{margin:0 0 8px!important;line-height:1.65!important}
+html:root:root:root:root:root:root.gender-female body.tg .tg-header{row-gap:8px!important;column-gap:12px!important;margin-bottom:12px!important}
+@media(max-width:360px){html:root:root:root:root:root:root.gender-female body.tg :is(.tg-wrap,.tg-main,main){padding-inline:10px!important}html:root:root:root:root:root:root.gender-female body.tg :is(.tg-card,.tg-panel,.tg-box,.tg-meal-card,.tg-day-card,.tg-ex-card,.tg-plan-hero,.tg-header){padding:12px!important}}
