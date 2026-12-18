@@ -63,11 +63,20 @@ else document.documentElement.classList.add('gender-pending');
         <span class="tg-pill" style="margin-inline-start:auto">على جهازك</span>
       </div>
       <div class="tg-menu">
-        <button class="tg-menu-row tg-acc-orange" id="rInstall" type="button">
-          
-          <span class="tg-menu-text"><b>ثبّت التطبيق على موبايلك</b><span>للوصول السريع من الشاشة الرئيسية</span></span>
+        <button class="tg-menu-row tg-acc-orange" id="rInstall" type="button" aria-expanded="false">
+          <span class="tg-menu-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+          <span class="tg-menu-text"><b>نزّل التطبيق على موبايلك</b><span id="installSub">ينزل كتطبيق على الشاشة الرئيسية</span></span>
           <span class="tg-menu-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span>
         </button>
+        <div class="tg-pwbox" id="installBox" hidden>
+          <p class="tg-form-msg" id="installMsg" aria-live="polite"></p>
+          <ol id="installSteps" style="margin:8px 0 0;padding-inline-start:22px;line-height:1.9">
+            <li>افتح الصفحة دي من متصفح <b>Safari</b> على الأيفون.</li>
+            <li>دوس زرار <b>المشاركة</b> اللي تحت في سفاري.</li>
+            <li>اختار <b>«إضافة إلى الشاشة الرئيسية»</b> وبعدها <b>«إضافة»</b>.</li>
+            <li>هتلاقي <b>Dr Fit</b> كتطبيق على شاشتك، افتحه منه على طول.</li>
+          </ol>
+        </div>
         <button class="tg-menu-row tg-acc-green" id="rPw" type="button" aria-expanded="false">
           <span class="tg-menu-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10" width="15" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/><circle cx="12" cy="15" r="1.6"/></svg></span>
           <span class="tg-menu-text"><b>تغيير كلمة المرور</b><span>احمِ حسابك بكلمة مرور جديدة</span></span>
@@ -209,11 +218,19 @@ else document.documentElement.classList.add('gender-pending');
   }
   var _ct2=$("charTap");if(_ct2)_ct2.addEventListener("click",function(){charReact(LINES[lineIdx++%LINES.length])});
 
-  /* install: real PWA prompt when the browser offers it, honest fallback otherwise */
+  /* install as app: Android real PWA prompt; iPhone Safari Add to Home Screen steps */
   window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e});
+  var _ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  var _standalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+  if(_standalone){set("installSub","التطبيق متثبت على جهازك خلاص")}
+  else if(_ios){set("installSub","للأيفون: نزّله كتطبيق من سفاري")}
   $("rInstall").addEventListener("click",function(){
+    if(_standalone){$("installMsg").textContent="إنت فاتح Dr Fit كتطبيق متثبت خلاص.";$("installSteps").hidden=true;$("installBox").hidden=false;$("rInstall").setAttribute("aria-expanded","true");return}
     if(dp){dp.prompt();dp=null;return}
-    alert("من متصفح الموبايل: زرار المشاركة ← «إضافة إلى الشاشة الرئيسية»");
+    var b=$("installBox"),on=b.hidden;
+    if(_ios){$("installMsg").textContent="على الأيفون التطبيق بينزل من سفاري كده:";$("installSteps").hidden=false}
+    else{$("installMsg").textContent="من قائمة المتصفح اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».";$("installSteps").hidden=true}
+    b.hidden=!on;$("rInstall").setAttribute("aria-expanded",on?"true":"false");
   });
 
   function pwMsg(t,ok){var m=$("pwmsg");m.className="tg-form-msg"+(ok?"":" err");m.textContent=t}
