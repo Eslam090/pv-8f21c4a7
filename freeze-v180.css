@@ -332,6 +332,35 @@ html:root:root:root body.tg .tg-day-title{color:#fff!important}
 html:root:root:root body.tg .tg-day-sub{color:#e8dfc8!important}
 html:root:root:root body.tg .tg-tile,html:root:root:root body.tg .tg-topstat{text-align:right!important;margin-inline:0!important;min-width:0!important}
 html:root:root:root body.tg button,html:root:root:root body.tg .tg-btn{min-height:48px!important}
+/* v183 contrast + achievement: every label readable on dark, done = clear check */
+html:root:root:root body.tg{--tg-muted:#d6c9ac!important;--tg-ink:#f7f3e8!important}
+html:root:root:root body.tg .tg-set-head span,html:root:root:root body.tg .tg-set-prev,html:root:root:root body.tg .tg-ex-sub,html:root:root:root body.tg .tg-ex-last,html:root:root:root body.tg .tg-ex-note,html:root:root:root body.tg .tg-row-sub,html:root:root:root body.tg .tg-date,html:root:root:root body.tg .prev,html:root:root:root body.tg .tg-meal-items2,html:root:root:root body.tg .tg-day-sub{color:#e8dfc8!important;opacity:1!important}
+html:root:root:root body.tg .tg-set-head span{font-size:12.5px!important;font-weight:800!important}
+html:root:root:root body.tg .tg-set-prev{font-size:12.5px!important;font-weight:700!important}
+html:root:root:root body.tg .tg-ex-title{color:#fff!important}
+html:root:root:root body.tg .tg-set-in input,html:root:root:root body.page-gold-day .set input{color:#fff!important;background:#14171d!important;border:1.5px solid #6b7280!important}
+html:root:root:root body.tg .tg-set-in input::placeholder,html:root:root:root body.page-gold-day .set input::placeholder{color:#cbbfa3!important;opacity:1!important}
+html:root:root:root body.tg .tg-set-row.is-done,html:root:root:root body.tg .tg-ex.is-done,html:root:root:root body.tg .tg-meal-row.is-done{opacity:1!important}
+html:root:root:root body.tg .tg-set-row.is-done{background:#12352a!important;border-radius:12px!important;padding-inline:6px!important}
+html:root:root:root body.tg .tg-ex.is-done{border:2px solid #34d399!important}
+html:root:root:root body.tg .tg-set-check{background:#2b2618!important;color:#ffe08a!important;border:1.5px solid #c9a227!important}
+html:root:root:root body.tg .tg-set-check.on{background:#34d399!important;color:#052e16!important;border-color:#34d399!important}
+html:root:root:root body.tg .tg-set-check svg{stroke:currentColor!important;stroke-width:3.5!important}
+html:root:root:root body.page-gold-day .set .n,html:root:root:root body.page-gold-day .exhd .t span{color:#e8dfc8!important}
+html:root:root:root body.page-gold-day .set button{color:#ffe08a!important;border-color:#c9a227!important}
+html:root:root:root body.page-gold-day .set button.on{background:#34d399!important;color:#052e16!important;border-color:#34d399!important}
+html:root:root:root body.tg .tg-ex.is-done .tg-ex-count::before{content:"✓ "!important;color:#34d399!important;font-weight:900!important}
+html:root:root:root body.tg .tg-meal-status.is-done::before,html:root:root:root body.tg .tg-status.done::before{content:"✓ "!important;font-weight:900!important}
+html:root:root:root body.tg .tg-meal-status.is-done,html:root:root:root body.tg .tg-status.done{background:#12352a!important;color:#6ee7b7!important;border:1px solid #34d399!important}
+html:root:root:root body.tg .tg-meal-all.is-done{background:#34d399!important;color:#052e16!important;border-color:#34d399!important}
+html:root:root:root body.tg .tg-item-row.is-ok .tg-item-box{background:#34d399!important;color:#052e16!important;border-color:#34d399!important}
+html:root:root:root body.tg .tg-item-row.is-ok .tg-item-name{color:#fff!important}
+html:root:root:root body.tg .tg-meal-row.is-done .tg-meal-check{background:#34d399!important;color:#052e16!important;border-color:#34d399!important}
+html:root:root:root body.tg #glassBtn.is-done{border-color:#34d399!important}
+html:root:root:root body.tg #glassBtn.is-done .tg-glass-pct{background:#065f46!important;color:#fff!important}
+html:root:root:root body.tg #glassBtn.is-done .tg-glass-pct::after{content:" ✓"!important;font-weight:900!important}
+html:root:root:root body.tg .tg-set-head,html:root:root:root body.tg .tg-set-row{display:grid!important;grid-template-columns:40px minmax(72px,1fr) 64px 56px 52px!important;gap:6px!important;align-items:center!important;width:100%!important}
+html:root:root:root body.tg .tg-set-head span{text-align:center!important;white-space:normal!important;line-height:1.35!important}
 html:root:root:root body.tg .tg-energy label{position:relative!important;overflow:hidden!important;min-height:56px!important;box-sizing:border-box!important}
 html:root:root:root body.tg .tg-energy input{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;opacity:0!important}
 html:root:root:root body.page-gold-day .hd a{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important}

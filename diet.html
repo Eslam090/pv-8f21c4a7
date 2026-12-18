@@ -347,7 +347,8 @@ else document.documentElement.classList.add('gender-pending');
     $("wFill").style.width=(pct||0)+"%";
     $("glassBtn").style.setProperty("--fill",String((pct||0)/100));
     set("glassPct",pct==null?"—":pct+"%");
-    set("wNote",WTGT?("المتبقي اليوم: "+String(Math.round(Math.max(0,WTGT-WATER)/10)/100)+" لتر")
+    $("glassBtn").classList.toggle("is-done",pct!=null&&pct>=100);
+    set("wNote",WTGT?(pct>=100?"✓ أنجزت هدف المياه اليوم":("المتبقي اليوم: "+String(Math.round(Math.max(0,WTGT-WATER)/10)/100)+" لتر"))
                      :"الهدف اليومي: غير مسجل");
   }
   async function addWater(add){

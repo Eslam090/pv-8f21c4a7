@@ -250,9 +250,10 @@ else document.documentElement.classList.add('gender-pending');
     $("wFill").parentElement.style.display=waterTargetMl?"":"none";
     if($("glassBtn"))$("glassBtn").style.setProperty("--fill",String((wpct||0)/100));
     set("wPct",wpct==null?"—":wpct+"%");
+    if($("glassBtn"))$("glassBtn").classList.toggle("is-done",wpct!=null&&wpct>=100);
     if(waterTargetMl){
       var left=waterTargetMl-(waterMl||0);
-      set("wNote","الهدف اليومي: "+litres(waterTargetMl)+" لتر"+(left>0?" · المتبقي "+litres(left)+" لتر":" · وصلت الهدف، أحسنت"));
+      set("wNote","الهدف اليومي: "+litres(waterTargetMl)+" لتر"+(left>0?" · المتبقي "+litres(left)+" لتر":" · ✓ أنجزت هدف المياه"));
     }else set("wNote","الهدف اليومي مش مسجل");
   }
 
