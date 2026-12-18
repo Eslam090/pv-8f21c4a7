@@ -369,3 +369,46 @@ html:root:root:root body.page-gold-day .hd a{width:48px!important;height:48px!im
  html:root:root:root body.tg .tg-diet-grid{grid-template-columns:minmax(0,1fr) 200px!important;align-items:center!important}
 }
 @media(max-width:390px){html:root:root:root body.tg .tg-plan-title{font-size:25px!important}}
+
+/* v184 trainee spacing: no program/goal boxes, no side voids, no protruding set rows.
+   Display only: program/goal data stays in the database and in page logic. */
+html:root:root:root body.tg .tg-wrap{padding-inline:12px!important}
+html:root:root:root body.tg main{padding-inline:0!important;width:100%!important;max-width:100%!important;margin-inline:0!important}
+html:root:root:root body.tg #pkgTxt,html:root:root:root body.tg #goalTxt,html:root:root:root body.tg #planChip{display:none!important}
+html:root:root:root body.tg .tg-meta:has(>#pkgTxt),html:root:root:root body.tg .tg-meta:has(>#goalTxt),html:root:root:root body.tg .tg-meta:has(>#planChip){display:none!important}
+html:root:root:root body.tg .tg-meta{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;width:100%!important;margin-inline:0!important}
+html:root:root:root body.tg .tg-meta .tg-chip{width:100%!important;max-width:100%!important;justify-content:flex-start!important;text-align:right!important;margin-inline:0!important;box-sizing:border-box!important}
+html:root:root:root body.tg .tg-header-text,html:root:root:root body.tg .tg-card,html:root:root:root body.tg .tg-day,html:root:root:root body.tg .tg-ex{text-align:right!important}
+html:root:root:root body.tg .tg-ex{overflow:hidden!important;width:100%!important;max-width:100%!important;margin-inline:0!important;box-sizing:border-box!important}
+/* day hero: muscle capsules span the full card width, text complete */
+html:root:root:root body.tg .tg-day-hero{display:grid!important;grid-template-columns:84px minmax(0,1fr)!important;gap:8px 10px!important;align-items:start!important;overflow:hidden!important}
+html:root:root:root body.tg .tg-day-hero-img{grid-column:1!important;grid-row:1/span 4!important;width:84px!important;height:126px!important;max-width:100%!important}
+html:root:root:root body.tg .tg-day-body{display:contents!important}
+html:root:root:root body.tg .tg-day-body>.tg-plan-kicker,html:root:root:root body.tg .tg-day-body>.tg-plan-title,html:root:root:root body.tg .tg-day-body>.tg-plan-sub,html:root:root:root body.tg .tg-day-body>.tg-day-ringrow{grid-column:2!important;min-width:0!important;width:100%!important;margin-inline:0!important;text-align:right!important}
+html:root:root:root body.tg .tg-day-body>.tg-day-muscles{grid-column:1/-1!important;display:flex!important;flex-wrap:nowrap!important;gap:6px!important;width:100%!important;min-width:0!important}
+html:root:root:root body.tg .tg-muscle-chip{flex:1 1 0!important;min-width:0!important;width:auto!important;max-width:none!important;justify-content:flex-start!important;padding:5px 6px!important;gap:5px!important;box-sizing:border-box!important}
+html:root:root:root body.tg .tg-muscle-chip img{width:24px!important;height:36px!important;flex:0 0 24px!important}
+html:root:root:root body.tg .tg-muscle-chip b{min-width:0!important;white-space:normal!important;overflow-wrap:break-word!important;text-overflow:clip!important;line-height:1.35!important;text-align:right!important}
+html:root:root:root body.tg .tg-day-hero .tg-day-stats,html:root:root:root body.tg .tg-day-hero .tg-btn-row{grid-column:1/-1!important;width:100%!important;margin-inline:0!important}
+/* rings are true circles, never ovals */
+html:root:root:root body.tg .tg-ring,html:root:root:root body.tg .tg-day-ring,html:root:root:root body.tg #dayRing{width:84px!important;height:84px!important;min-width:84px!important;max-width:84px!important;aspect-ratio:1/1!important;flex:0 0 84px!important;border-radius:50%!important;box-sizing:border-box!important}
+html:root:root:root body.tg .tg-ring>i,html:root:root:root body.tg .tg-day-ring>i{width:66px!important;height:66px!important;min-width:66px!important;aspect-ratio:1/1!important;border-radius:50%!important;box-sizing:border-box!important}
+html:root:root:root body.tg .tg-day-ringrow{display:flex!important;align-items:center!important;gap:10px!important;width:100%!important;min-width:0!important}
+html:root:root:root body.tg .tg-day-ringrow>div:last-child{flex:1 1 auto!important;min-width:0!important;text-align:right!important}
+/* set rows stay fully inside the exercise card at every phone width */
+html:root:root:root body.tg .tg-set-head,html:root:root:root body.tg .tg-set-row{display:grid!important;grid-template-columns:36px minmax(0,1fr) minmax(0,58px) minmax(0,52px) 48px!important;gap:5px!important;align-items:center!important;width:100%!important;max-width:100%!important;margin-inline:0!important;padding-inline:0!important;box-sizing:border-box!important;overflow:hidden!important}
+html:root:root:root body.tg .tg-set-row.is-done{padding-inline:4px!important}
+html:root:root:root body.tg .tg-set-head>*,html:root:root:root body.tg .tg-set-row>*{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+html:root:root:root body.tg .tg-set-no{width:36px!important;height:48px!important}
+html:root:root:root body.tg .tg-set-prev{white-space:normal!important;overflow-wrap:break-word!important;text-align:center!important}
+html:root:root:root body.tg .tg-set-in{width:100%!important;min-width:0!important}
+html:root:root:root body.tg .tg-set-in input{width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+html:root:root:root body.tg .tg-set-check{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;margin:0!important;box-sizing:border-box!important}
+html:root:root:root body.page-gold-day .ex{overflow:hidden!important;width:100%!important;max-width:100%!important;margin-inline:0!important;box-sizing:border-box!important}
+html:root:root:root body.page-gold-day .set{display:grid!important;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 48px!important;gap:5px!important;width:100%!important;max-width:100%!important;margin-inline:0!important;padding-inline:0!important;box-sizing:border-box!important;overflow:hidden!important}
+html:root:root:root body.page-gold-day .set>*{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+html:root:root:root body.page-gold-day .set button{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;margin:0!important}
+@media(max-width:360px){
+ html:root:root:root body.tg .tg-set-head,html:root:root:root body.tg .tg-set-row{grid-template-columns:32px minmax(0,1fr) minmax(0,52px) minmax(0,48px) 48px!important;gap:4px!important}
+ html:root:root:root body.tg .tg-set-no{width:32px!important}
+}
