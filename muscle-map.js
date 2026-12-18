@@ -35,7 +35,7 @@
   /* dance days (girls): character dancing, one distinct pose per
      dance day card, cycling 1..4 so no two neighbouring cards repeat */
   window.DANCE_IMG=function(n){
-    return "assets/day-dance/female/dance-"+(((Number(n)||1)-1)%4+1)+".svg?v=196";
+    return "assets/day-dance/female/dance-"+(((Number(n)||1)-1)%4+1)+".svg?v=197";
   };
   window.MUSCLE_ICON=function(name,label){
     return window.MUSCLE_ZOOM(window.MUSCLE_OF(name,label));
