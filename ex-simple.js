@@ -1,8 +1,12 @@
 /* ex-simple.js — أسماء تمارين عربية قصيرة للعرض فقط (الداتا ما بتتغيرش) */
 window.EX_SIMPLE=function(name){
   var n=String(name||"").trim(); if(!n) return "تمرين";
+  if(/^[A-Za-z]/.test(n)) return n.replace(/\s*\(كل (رجل|ذراع)\)/g,"").replace(/^db-hammer-curl$/i,"Dumbbell Hammer Curl").replace(/^incline-db-curl$/i,"Incline Dumbbell Curl").replace(/^flat-db-press$/i,"Flat Dumbbell Press").replace(/-/g," ").replace(/\b\w/g,function(c){return c.toUpperCase()});
   var k=n.toLowerCase().replace(/[\-_]+/g," ").replace(/\s+/g," ");
   var M=[
+    [/باي هامر حبل|هامر كيرل كابل حبل/,"Cable Rope Hammer Curl"],
+    [/باي دامبل مايل/,"Incline Dumbbell Curl"],
+    [/رو ماشين بمسند|سحب آلة مسند/,"Chest-Supported Machine Row"],
     [/leg press|ليج بريس|لج بريس/,"دفع أرجل"],
     [/hip thrust|هيب ثراست|هب ثراست/,"هيب ثراست"],
     [/hip abduction|ابداكشن|أبداكشن/,"فتح أرجل"],
