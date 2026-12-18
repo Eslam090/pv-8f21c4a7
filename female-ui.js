@@ -103,7 +103,7 @@
   if(female()){
     /* never flash the male logo/avatar/anatomy before the swap below */
     _hide=document.createElement('style');
-    _hide.textContent='img[src*="logo-face"],.tg-muscle-ico,.tg-nav-char{visibility:hidden!important}';
+    _hide.textContent='img[src*="logo-face"],.tg-nav-char{visibility:hidden!important}';
     document.head.appendChild(_hide);
   }
   function srcFor(n){
@@ -149,6 +149,7 @@
         if(im.getAttribute('data-male')==='1')return;
         im.setAttribute('data-male','1');im.src='icon-face-male-512.png?v=face4';
       });
+      if(window.MUSCLE_REFRESH)window.MUSCLE_REFRESH();
       unhide();return;
     }
     if(!female()) return;
@@ -159,25 +160,7 @@
       im.classList.add('is-female-avatar');
     });
     var dn=dayNo();
-    document.querySelectorAll('.tg-day').forEach(function(tile){
-      var numEl=tile.querySelector('.tg-day-num');
-      var n=parseInt((numEl&&numEl.textContent)||'0',10);
-      if(!n) return;
-      var im=tile.querySelector('.tg-muscle-ico');
-      if(!im) return;
-      var want=srcFor(n);
-      if(im.getAttribute('data-fem')===want) return;
-      im.setAttribute('data-fem',want);
-      im.src=want;
-      im.classList.add('is-female-pose');
-    });
-    document.querySelectorAll('.tg-muscle-chip img,.tg-muscle-tag img').forEach(function(im){
-      var want=srcFor(dn);
-      if(im.getAttribute('data-fem')===want) return;
-      im.setAttribute('data-fem',want);
-      im.src=want;
-      im.classList.add('is-female-pose');
-    });
+    if(window.MUSCLE_REFRESH)window.MUSCLE_REFRESH();
     document.querySelectorAll('.tg-ex').forEach(function(card,idx){
       var fg=card.querySelector('.tg-ex-fig');if(!fg)return;
       if(fg.getAttribute('data-exlib')==='1'||fg.getAttribute('data-exlib-unmapped')==='1')return;
