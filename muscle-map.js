@@ -21,19 +21,19 @@
     for(var j=0;j<RULES.length;j++)if(RULES[j][1].test(l))return RULES[j][0];
     return null;
   };
+  window.MUSCLE_GENDER=function(){
+    var c=document.documentElement.classList;
+    if(c.contains("gender-female")||window.TRAINEE_GENDER==="female")return "female";
+    if(c.contains("gender-male")||window.TRAINEE_GENDER==="male")return "male";
+    return null;
+  };
+  window.MUSCLE_ZOOM=function(m){
+    var g=window.MUSCLE_GENDER();
+    if(!g||!m)return "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 640'%3E%3C/svg%3E";
+    return "assets/icons-muscle-zoom/"+g+"/"+m+".svg?v=194";
+  };
   window.MUSCLE_ICON=function(name,label){
-    var t=String(name||"")+" "+String(label||"");
-    /* day combos: anatomy character, yellow mask, target muscles red,
-       front/back view chosen anatomically */
-    if(/صدر|chest/i.test(t)&&/تراي|tricep/i.test(t))return "assets/anat/chest-triceps.svg";
-    if(/ظهر|back/i.test(t)&&/باي|bicep/i.test(t))return "assets/anat/back-biceps.svg";
-    if(/أكتاف|اكتاف|كتف|shoulder/i.test(t)&&/بطن|abs|كور|core/i.test(t))return "assets/anat/shoulders-abs.svg";
-    if(/أرجل|ارجل|رجل|legs/i.test(t))return "assets/anat/legs.svg";
-    if(/صدر|chest/i.test(t))return "assets/anat/chest-triceps.svg";
-    if(/ظهر|back/i.test(t))return "assets/anat/back-biceps.svg";
-    if(/أكتاف|اكتاف|كتف|shoulder|بطن|abs/i.test(t))return "assets/anat/shoulders-abs.svg";
-    var m=window.MUSCLE_OF(name,label);
-    return m?"assets/icons-muscle/"+m+".svg":"assets/day/muscle-hero.svg";
+    return window.MUSCLE_ZOOM(window.MUSCLE_OF(name,label));
   };
   window.MUSCLE_NAME={chest:"الصدر",back:"الظهر",shoulders:"الأكتاف",
     biceps:"البايسبس",triceps:"الترايسبس",abs:"البطن",legs:"الأرجل",
