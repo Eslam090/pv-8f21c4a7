@@ -504,3 +504,63 @@ html:root:root:root.gender-female body.tg .tg-glass-btn,html:root:root:root.gend
 html:root:root:root.gender-female body.tg a{color:#8f2f4e}
 html:root:root:root.gender-female body.tg :is(.tg-done,.is-done,.done){border-color:#35704f!important}
 html:root:root:root.gender-female body.tg .tg-check-done,html:root:root:root.gender-female body.tg .tg-meal-check.done{background:#35704f!important;color:#fff!important}
+
+
+/* v188 rose quartz root fix + balanced rings + uncropped main character.
+   Authoritative female selectors beat legacy dark stacks element by element. */
+html:root:root:root:root.gender-female body.tg.tg-dark,html:root:root:root:root.gender-female body.page-gold-day{background:linear-gradient(180deg,#fff7f9 0,#fdeef3 55%,#fae3ec 100%)!important;color:#35202a!important}
+html:root:root:root:root.gender-female body.tg.tg-dark .tg-wrap,html:root:root:root:root.gender-female body.tg.tg-dark main{background:transparent!important;color:#35202a!important}
+html:root:root:root:root.gender-female body.tg.tg-dark .tg-header{background:transparent!important;border:0!important;box-shadow:none!important;color:#35202a!important;overflow:visible!important}
+html:root:root:root:root.gender-female body.tg.tg-dark :is(.tg-name,.tg-header-text h1,.tg-header-text h2){color:#35202a!important}
+html:root:root:root:root.gender-female body.tg.tg-dark :is(.tg-date,.tg-note,.tg-row-sub,.tg-ts-sub,.tg-ts-label,.tg-trend,.tg-chart-ax,.tg-week-legend,.tg-glass-hint,.tg-ex-sub,.tg-ex-last,.tg-ex-note){color:#6f4353!important;opacity:1!important}
+html:root:root:root:root.gender-female body.tg.tg-dark :is(.tg-card,.tg-acc,.tg-half,.tg-pair,.tg-topstats,.tg-shortcuts,.tg-list-row,.tg-mrow,.tg-meal-row2,.tg-check-hero,.tg-sheet,.tg-modal){background:#fff!important;border:1px solid #efcbd8!important;color:#35202a!important;box-shadow:0 6px 18px rgba(156,47,82,.08)!important}
+html:root:root:root:root.gender-female body.tg.tg-dark :is(.tg-topstat,.tg-tile,.tg-macro-card,.tg-shortcut,.tg-meas,.tg-stat,.tg-plan-stat,.tg-day,.tg-ex,.tg-meal,.tg-water-stage,.tg-tab,.tg-energy button,.tbtns button){background:#fff0f5!important;border:1px solid #efcbd8!important;color:#35202a!important;box-shadow:none!important}
+html:root:root:root:root.gender-female body.tg.tg-dark :is(h1,h2,h3,h4,p,span,small,label,b,strong,li,td,th,a){color:#35202a;opacity:1!important}
+html:root:root:root:root.gender-female body.tg.tg-dark :is(.tg-shortcut span,.tg-shortcut span:last-child,.tg-topstat>b,.tg-topstat span,.tg-tile b,.tg-meas b,.tg-stat b){color:#35202a!important;opacity:1!important}
+html:root:root:root:root.gender-female body.tg.tg-dark :is(.tg-head-ico,.tg-ts-ico,.tg-sc-ico){background:#f9dbe6!important;color:#8f2f4e!important;border:1px solid #eeb9ca!important}
+html:root:root:root:root.gender-female body.tg.tg-dark :is(.tg-head-ico,.tg-ts-ico,.tg-sc-ico) svg{stroke:#8f2f4e!important;color:#8f2f4e!important;fill:none!important;opacity:1!important}
+html:root:root:root:root.gender-female body.tg.tg-dark :is(.tg-chip,.tg-pill,.tg-diet-chip,.tg-fchip,.tg-wo-chip,.tg-muscle-chip,.tg-time-chip,.tg-meta .tg-chip){background:#fae0e9!important;border:1px solid #d98aa5!important;color:#7c2442!important;opacity:1!important}
+html:root:root:root:root.gender-female body.tg.tg-dark :is(input,select,textarea){background:#fff!important;color:#35202a!important;border:1px solid #dfaec0!important}
+html:root:root:root:root.gender-female body.tg.tg-dark :is(input,textarea)::placeholder{color:#75505f!important;opacity:1!important}
+html:root:root:root:root.gender-female body.tg.tg-dark :is(.tg-btn-primary,.tg-btn-gold,.tg-btn-green){background:#9c2f52!important;color:#fff!important;border-color:#9c2f52!important}
+html:root:root:root:root.gender-female body.tg.tg-dark .tg-btn{background:#fff!important;color:#7c2442!important;border:1.5px solid #c65c7c!important}
+html:root:root:root:root.gender-female body.tg.tg-dark :is(.tg-nav,.bn){background:#fff!important;border:1px solid #efcbd8!important;box-shadow:0 8px 22px rgba(156,47,82,.16)!important}
+html:root:root:root:root.gender-female body.tg.tg-dark :is(.tg-nav,.bn) a,html:root:root:root:root.gender-female body.tg.tg-dark :is(.tg-nav,.bn) a span{color:#6f4353!important;background:transparent!important;opacity:1!important}
+html:root:root:root:root.gender-female body.tg.tg-dark :is(.tg-nav,.bn) a svg{stroke:#6f4353!important;opacity:1!important}
+html:root:root:root:root.gender-female body.tg.tg-dark :is(.tg-nav,.bn) a.on{background:#9c2f52!important;color:#fff!important}
+html:root:root:root:root.gender-female body.tg.tg-dark :is(.tg-nav,.bn) a.on span{color:#fff!important}
+html:root:root:root:root.gender-female body.tg.tg-dark :is(.tg-nav,.bn) a.on svg{stroke:#fff!important}
+/* balanced ring numbers for every trainee */
+html:root:root:root body.tg .tg-kcal-ring{width:168px!important;height:168px!important;min-width:168px!important}
+html:root:root:root body.tg .tg-kcal-ring>i{width:142px!important;height:142px!important;padding:8px 10px!important;gap:0!important;overflow:hidden!important}
+html:root:root:root body.tg .tg-kcal-ring b{font-size:26px!important;line-height:1.08!important;font-variant-numeric:tabular-nums!important}
+html:root:root:root body.tg .tg-kcal-ring span{font-size:11px!important;line-height:1.35!important}
+html:root:root:root body.tg .tg-kcal-ring em{font-size:11.5px!important;line-height:1.3!important;padding:2px 10px!important;margin-top:4px!important}
+html:root:root:root body.tg :is(.tg-ring,.tg-day-ring,#dayRing){width:80px!important;height:80px!important;min-width:80px!important;max-width:80px!important;flex-basis:80px!important}
+html:root:root:root body.tg :is(.tg-ring,.tg-day-ring,#dayRing)>i{width:62px!important;height:62px!important;min-width:62px!important;padding:4px!important;overflow:hidden!important;font-size:17px!important;line-height:1.1!important;font-variant-numeric:tabular-nums!important}
+html:root:root:root body.tg :is(.tg-ring,.tg-day-ring,#dayRing)>i span{display:block!important;font-size:9.5px!important;line-height:1.3!important;font-weight:700!important}
+html:root:root:root body.tg .tg-week-ring{width:112px!important;height:112px!important}
+html:root:root:root body.tg .tg-week-ring>i{width:92px!important;height:92px!important;padding:6px!important;overflow:hidden!important}
+html:root:root:root body.tg .tg-week-ring b{font-size:24px!important;line-height:1.1!important;font-variant-numeric:tabular-nums!important}
+html:root:root:root body.tg .tg-week-ring span{font-size:10.5px!important;line-height:1.35!important}
+html:root:root:root:root.gender-female body.tg.tg-dark :is(.tg-ring,.tg-kcal-ring,.tg-week-ring,.tg-adh-ring,.tg-day-ring){background:conic-gradient(#b83a63 var(--p),#f3d3df 0)!important}
+html:root:root:root:root.gender-female body.tg.tg-dark :is(.tg-ring,.tg-kcal-ring,.tg-week-ring,.tg-adh-ring,.tg-day-ring)>i{background:#fff!important;color:#7c2442!important}
+html:root:root:root:root.gender-female body.tg.tg-dark :is(.tg-ring,.tg-day-ring,.tg-week-ring) b,html:root:root:root:root.gender-female body.tg.tg-dark #ringTxt,html:root:root:root:root.gender-female body.tg.tg-dark #weekPct{color:#7c2442!important;opacity:1!important}
+html:root:root:root:root.gender-female body.tg.tg-dark :is(.tg-ring,.tg-day-ring,.tg-week-ring,.tg-kcal-ring) span{color:#6f4353!important;opacity:1!important}
+html:root:root:root:root.gender-female body.tg.tg-dark .tg-kcal-ring b{color:#35202a!important}
+html:root:root:root:root.gender-female body.tg.tg-dark .tg-kcal-ring em{background:#9c2f52!important;color:#fff!important}
+/* main character: whole head/body, never cropped, big and leaning in */
+html:root:root:root body.tg .tg-char,html:root:root:root body.tg [data-char]{overflow:visible!important}
+html:root:root:root body.tg .tg-char img,html:root:root:root body.tg [data-char] img{width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;object-position:center bottom!important;display:block!important}
+html:root:root:root:root.gender-female body.tg.tg-dark .tg-header{grid-template-columns:minmax(0,1fr) 112px 58px!important;overflow:visible!important}
+html:root:root:root:root.gender-female body.tg.tg-dark .tg-header .tg-char.in-header{width:112px!important;max-width:112px!important;height:168px!important;max-height:168px!important;overflow:visible!important;align-self:start!important}
+html:root:root:root:root.gender-female body.tg.tg-dark .tg-char-wo{width:132px!important;height:176px!important;overflow:visible!important}
+@media(max-width:360px){html:root:root:root:root.gender-female body.tg.tg-dark .tg-header{grid-template-columns:minmax(0,1fr) 96px 52px!important}html:root:root:root:root.gender-female body.tg.tg-dark .tg-header .tg-char.in-header{width:96px!important;max-width:96px!important;height:144px!important;max-height:144px!important}}
+/* her exercise poster: start/end complete, familiar equipment, no crop */
+html:root:root:root body.tg .tg-ex-fig,html:root:root:root body.page-gold-day .tg-ex-fig{width:100%!important;height:auto!important;aspect-ratio:16/9!important;overflow:hidden!important;border-radius:16px!important;position:relative!important}
+html:root:root:root body.tg .tg-ex-fig img,html:root:root:root body.page-gold-day .tg-ex-fig img{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center center!important;padding:0 0 24px!important;box-sizing:border-box!important;display:block!important}
+html:root:root:root body.tg .tg-ex-fig .tg-pair{position:absolute!important;inset:0!important;display:grid!important;grid-template-columns:1fr 1fr!important}
+html:root:root:root body.tg .tg-ex-fig .tg-pair img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important;padding:4px 4px 26px!important;box-sizing:border-box!important}
+html:root:root:root:root.gender-female body.tg.tg-dark .tg-ex-fig{background:#fff0f5!important;border:1px solid #efcbd8!important}
+html:root:root:root:root.gender-female body.tg.tg-dark .tg-ex-fig img{background:#fff0f5!important}
+html:root:root:root:root.gender-female body.tg.tg-dark .tg-ex-fig b{background:#9c2f52!important;color:#fff!important}

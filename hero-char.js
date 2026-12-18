@@ -33,7 +33,7 @@
     if(window[K]||loading[name]) return;
     loading[name]=1;
     var s=document.createElement('script');
-    s.src='poses/pose-f-'+name+'.js?v=1';
+    s.src='poses/pose-f-'+name+'.js?v=rose188';
     s.onload=function(){ refresh(); };
     s.onerror=function(){ loading[name]=0; };
     document.head.appendChild(s);
