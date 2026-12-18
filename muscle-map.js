@@ -35,6 +35,23 @@
   window.MUSCLE_ICON=function(name,label){
     return window.MUSCLE_ZOOM(window.MUSCLE_OF(name,label));
   };
+  /* re-point every muscle image at the zoom for the now-known gender;
+     renderers tag images with data-m="<muscle>", legacy ones are
+     inferred from their zoom path or Arabic label. Never a full pose. */
+  window.MUSCLE_REFRESH=function(){
+    if(!window.MUSCLE_GENDER())return;
+    var rev={};Object.keys(window.MUSCLE_NAME||{}).forEach(function(k){rev[window.MUSCLE_NAME[k]]=k});
+    document.querySelectorAll("img[data-m],.tg-muscle-ico,.tg-muscle-chip img,.tg-muscle-tag img,.tg-day-hero-img").forEach(function(im){
+      var m=im.getAttribute("data-m");
+      if(!m){var mm=String(im.getAttribute("src")||"").match(/icons-muscle-zoom\/(?:female|male)\/(\w+)\.svg/);if(mm)m=mm[1];}
+      if(!m){var b=im.parentElement&&im.parentElement.querySelector("b");if(b)m=rev[String(b.textContent||"").trim()];}
+      if(!m)return;
+      im.setAttribute("data-m",m);
+      var want=window.MUSCLE_ZOOM(m);
+      if(im.getAttribute("src")!==want)im.src=want;
+      im.classList.remove("is-female-pose");
+    });
+  };
   window.MUSCLE_NAME={chest:"الصدر",back:"الظهر",shoulders:"الأكتاف",
     biceps:"البايسبس",triceps:"الترايسبس",abs:"البطن",legs:"الأرجل",
     glutes:"الجلوتس",calves:"السمانة",cardio:"الكارديو"};
