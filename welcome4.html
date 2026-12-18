@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#111318">
 <link rel="preconnect" href="https://lgutkwkezliikzqmibih.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preload" as="script" href="supabase-v180.js?v=180"><link rel="stylesheet" href="fonts.css?v=1" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="fonts.css?v=1"></noscript><link rel="stylesheet" href="trainee-gold.css?v=68">
 <link rel="manifest" href="manifest-trainee.json?v=drfit3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit">
-<style>@media(max-width:900px){.tg-wrap,body.tg-dark .tg-wrap{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}</style><link rel="icon" type="image/png" sizes="32x32" href="drfit-icon-32.png?v=drfit3"><link rel="icon" type="image/png" sizes="192x192" href="drfit-icon-192.png?v=drfit3"><link rel="apple-touch-icon" sizes="180x180" href="drfit-icon-180.png?v=drfit3"><link rel="shortcut icon" href="favicon-drfit.ico?v=drfit3"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="أول مرة — Dr Fit"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="أول مرة — Dr Fit"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><link rel="stylesheet" href="trainee-fix.css?v=compact106"><script>/* pre-paint gender gate: cached gender only, never male default */
+<style>@media(max-width:900px){.tg-wrap,body.tg-dark .tg-wrap{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}</style><link rel="icon" type="image/png" sizes="32x32" href="drfit-icon-32.png?v=drfit3"><link rel="icon" type="image/png" sizes="192x192" href="drfit-icon-192.png?v=drfit3"><link rel="apple-touch-icon" sizes="180x180" href="drfit-icon-180.png?v=drfit3"><link rel="shortcut icon" href="favicon-drfit.ico?v=drfit3"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="أول مرة — Dr Fit"><meta property="og:description" content="تطبيق د. إسلام راشد للمتدربين — تمارين وتغذية ومتابعة كل يوم."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="أول مرة — Dr Fit"><meta name="twitter:description" content="تطبيق د. إسلام راشد للمتدربين — تمارين وتغذية ومتابعة كل يوم."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><link rel="stylesheet" href="trainee-fix.css?v=compact106"><script>/* pre-paint gender gate: cached gender only, never male default */
 (function(){try{var s=null;for(var k=0;k<localStorage.length;k++){var key=localStorage.key(k);if(key&&/^sb-.*-auth-token$/.test(key)){s=JSON.parse(localStorage.getItem(key));break}}
 var uid=new URLSearchParams(location.search).get('client')||(s&&s.user&&s.user.id);
 var c=JSON.parse(localStorage.getItem('drfit-gender')||'null');
@@ -16,7 +16,7 @@ var g=(uid&&c&&c.id===uid&&c.g)?c.g:((!uid&&c&&c.g)?c.g:'');
 if(g){window.TRAINEE_GENDER=g;document.documentElement.classList.add('gender-'+g)}
 else document.documentElement.classList.add('gender-pending');
 }catch(e){document.documentElement.classList.add('gender-pending')}})();
-</script><link rel="stylesheet" href="trainee-dark-v177.css?v=177"><link rel="stylesheet" href="colors-v179.css?v=1793" data-v179><link rel="stylesheet" href="freeze-v180.css?v=186" data-v180></head>
+</script><link rel="stylesheet" href="trainee-dark-v177.css?v=177"><link rel="stylesheet" href="colors-v179.css?v=1793" data-v179><link rel="stylesheet" href="freeze-v180.css?v=187" data-v180></head>
 <body class="page-welcome4 v179-dark tg tg-dark">
 <div class="tg-wrap">
   <div class="tg-brand"><img loading="lazy" decoding="async" src="icon-face-male-512.png?v=face4" alt="" width="256" height="256"><b>Dr Fit</b><span>إزيك</span></div>
@@ -45,7 +45,7 @@ else document.documentElement.classList.add('gender-pending');
       </div>
     
       <div class="tg-char tg-char-scene" id="heroChar" data-char="flex" aria-hidden="true"></div>
-      <button type="button" class="tg-char-tap tg-char-tap-scene" id="charTap" aria-label="رسالة تحفيزية من الشخصية"></button>
+      <button type="button" class="tg-char-tap tg-char-tap-scene" id="charTap" aria-label="رسالة من الشخصية"></button>
       <div class="tg-bubble" id="charBubble" aria-live="polite"></div></section>
 
     <section class="tg-card tg-acc tg-acc-orange" aria-label="اختيار الهدف">
@@ -80,7 +80,7 @@ else document.documentElement.classList.add('gender-pending');
           <input id="startW" type="number" inputmode="decimal" step="0.1" min="30" max="300" placeholder="مثال: 86.5">
         </div>
         <div class="tg-fld">
-          <label for="targetW">الوزن المستهدف <span class="u">كجم</span></label>
+          <label for="targetW">وزن الهدف <span class="u">كجم</span></label>
           <input id="targetW" type="number" inputmode="decimal" step="0.1" min="30" max="300" placeholder="مثال: 80">
         </div>
       </div>
@@ -94,7 +94,7 @@ else document.documentElement.classList.add('gender-pending');
   </main>
 </div>
 
-<nav class="tg-nav" aria-label="التنقل الرئيسي">
+<nav class="tg-nav" aria-label="التنقل">
   <a href="gold-home.html" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 10.8 12 4l7.5 6.8V19a1.6 1.6 0 0 1-1.6 1.6h-3.4v-5.4h-5v5.4H6.1A1.6 1.6 0 0 1 4.5 19z"/></svg><span>الرئيسية</span></a>
   <a href="plan4.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 6.8v10.4M17.2 6.8v10.4M3.9 9.4v5.2M20.1 9.4v5.2M6.8 12h10.4"/></svg><span>التمارين</span></a>
   <a href="diet.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5h16"/><path d="M5.5 16.5a6.5 6.5 0 0 1 13 0"/><path d="M12 10V8.2"/><circle cx="12" cy="6.8" r="1.1"/><path d="M3.5 19.5h17"/></svg><span>التغذية</span></a>
@@ -138,7 +138,7 @@ else document.documentElement.classList.add('gender-pending');
   function msg(t,ok){var m=$("msg");m.textContent=t;m.className="tg-msg "+(ok?"ok":"bad")}
 
   (async function init(){
-    if(!window.supabase||!window.SB){showEmpty("تعذر تحميل الصفحة، حدّثها.");return}
+    if(!window.supabase||!window.SB){showEmpty("الصفحة ما اتحملتش، حدّثها.");return}
     var db=supabase.createClient(SB.url,SB.key,window.SB_OPTS);
     var s=await q(db.auth.getSession());
     var sess=s&&s.data&&s.data.session;
@@ -189,7 +189,7 @@ else document.documentElement.classList.add('gender-pending');
         .eq("client_id",me).eq("metric","weight"));
       else r3=await q(db.from("coach_targets")
         .insert({client_id:me,metric:"weight",target:target}));
-      if(r3&&!r3.error)done.push("الوزن المستهدف");else failed.push("الوزن المستهدف");
+      if(r3&&!r3.error)done.push("وزن الهدف");else failed.push("وزن الهدف");
       $("saveBtn").disabled=false;
       if(done.length&&!failed.length){
         msg("اتحفظ: "+done.join("، ")+". يلا بينا!",true);
@@ -201,7 +201,7 @@ else document.documentElement.classList.add('gender-pending');
         msg("لم يتسجل شيء. سجّل وزنك من متابعة الأسبوع أو كلم مدربك.",false);
       }
     });
-  })().catch(function(){showEmpty("تعذر تحميل الصفحة، حدّثها.")});
+  })().catch(function(){showEmpty("الصفحة ما اتحملتش، حدّثها.")});
 })();
 </script>
 

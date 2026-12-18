@@ -104,7 +104,7 @@
   .mcard{padding:12px 10px 118px 10px;padding-top:12px;min-height:0}
   .herofig{position:fixed;left:0;right:auto;bottom:96px;height:498px;width:auto;max-width:72vw;z-index:5}
 </style>
-<link rel="icon" type="image/png" sizes="32x32" href="drfit-icon-32.png?v=drfit3"><link rel="icon" type="image/png" sizes="192x192" href="drfit-icon-192.png?v=drfit3"><link rel="apple-touch-icon" sizes="180x180" href="drfit-icon-180.png?v=drfit3"><link rel="shortcut icon" href="favicon-drfit.ico?v=drfit3"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="يوم التمرين"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="يوم التمرين"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><link rel="stylesheet" href="trainee-fix.css?v=compact107"><link rel="stylesheet" href="internal-light.css?v=130"><link rel="stylesheet" href="internal-light2.css?v=134"><link rel="stylesheet" href="trainee-dark-v177.css?v=177"><link rel="stylesheet" href="colors-v179.css?v=1793" data-v179><link rel="stylesheet" href="freeze-v180.css?v=186" data-v180><meta name="theme-color" content="#111318"><link rel="manifest" href="manifest-trainee.json?v=180"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"></head>
+<link rel="icon" type="image/png" sizes="32x32" href="drfit-icon-32.png?v=drfit3"><link rel="icon" type="image/png" sizes="192x192" href="drfit-icon-192.png?v=drfit3"><link rel="apple-touch-icon" sizes="180x180" href="drfit-icon-180.png?v=drfit3"><link rel="shortcut icon" href="favicon-drfit.ico?v=drfit3"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="يوم التمرين"><meta property="og:description" content="تطبيق د. إسلام راشد للمتدربين — تمارين وتغذية ومتابعة كل يوم."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="يوم التمرين"><meta name="twitter:description" content="تطبيق د. إسلام راشد للمتدربين — تمارين وتغذية ومتابعة كل يوم."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><link rel="stylesheet" href="trainee-fix.css?v=compact107"><link rel="stylesheet" href="internal-light.css?v=130"><link rel="stylesheet" href="internal-light2.css?v=134"><link rel="stylesheet" href="trainee-dark-v177.css?v=177"><link rel="stylesheet" href="colors-v179.css?v=1793" data-v179><link rel="stylesheet" href="freeze-v180.css?v=187" data-v180><meta name="theme-color" content="#111318"><link rel="manifest" href="manifest-trainee.json?v=180"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"></head>
 <body class="page-gold-day v179-dark">
 <div class="wrap">
   <div class="hd">
@@ -147,7 +147,7 @@
     <button id="swS">البداية</button>
     <button id="swE" class="on">النهاية</button>
   </div>
-  <button class="cl" id="ovCl">إغلاق</button>
+  <button class="cl" id="ovCl">اقفل</button>
 </div>
 
 <div class="toast" id="toast"><span id="toastT"></span></div>
@@ -174,7 +174,7 @@
 
  function render(){
   var out=$('#out');
-  if(!ex.length){out.innerHTML='<div class="g-empty">لا توجد تمارين مسجلة في هذا اليوم</div>';$('#finBar').style.display='none';return}
+  if(!ex.length){out.innerHTML='<div class="g-empty">لسه مفيش تمارين مسجلة في هذا اليوم</div>';$('#finBar').style.display='none';return}
   out.innerHTML=ex.map(function(x){
    var n=(x.sets||[]).length||1,rows='';
    for(var i=1;i<=n;i++){
@@ -206,10 +206,10 @@
    var ins=row.querySelectorAll('input');
    var wv=ins[0].value===''?null:Number(ins[0].value);
    var rv=ins[1].value===''?null:Number(ins[1].value);
-   if(!cid){toast('سجّل الدخول من حساب المتدرب');return}
+   if(!cid){toast('سجّل دخولك من حسابك');return}
    var rec={client_id:cid,exercise_id:id,log_date:today,set_no:no,weight:wv,reps:rv,done:true};
    var r=await sb.from('set_logs').upsert(rec,{onConflict:'client_id,exercise_id,log_date,set_no'});
-   if(r.error){var r2=await sb.from('set_logs').insert(rec);if(r2.error){toast('تعذر الحفظ — تحقق من الصلاحية');return}}
+   if(r.error){var r2=await sb.from('set_logs').insert(rec);if(r2.error){toast('ما اتحفظش — اتأكد من الصلاحية');return}}
    done.add(id+'|'+no);ck.classList.add('on');
    var i=logs.findIndex(function(l){return l.exercise_id===id&&l.set_no===no});
    if(i>=0)logs[i]=rec;else logs.push(rec);
@@ -257,7 +257,7 @@
  paint();
 
  $('#fin').onclick=async function(){
-  if(!cid){toast('سجّل الدخول من حساب المتدرب');return}
+  if(!cid){toast('سجّل دخولك من حسابك');return}
   var totSets=0,doneEx=0;
   ex.forEach(function(x){var n=(x.sets||[]).length;totSets+=n;var c=0;for(var i=1;i<=n;i++)if(done.has(x.id+'|'+i))c++;if(n>0&&c>=n)doneEx++});
   if(!sess){toast('ابدأ التمرين الأول');return}
@@ -294,7 +294,7 @@
   var sec=day&&secs.indexOf(day)>=0?day:(secs[0]||'');
   ex=all.filter(function(x){return String(x.section||'').trim()===sec});
   var lbl=(ex[0]&&ex[0].section_label)||sec;
-  $('#dyName').textContent=lbl?('يوم '+lbl+' · '+AN(ex.length)+' تمارين'):'لا توجد تمارين';
+  $('#dyName').textContent=lbl?('يوم '+lbl+' · '+AN(ex.length)+' تمارين'):'لسه مفيش تمارين';
   sess=Date.now();
   render();
  })();

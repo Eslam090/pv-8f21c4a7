@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#111318">
 <title>التمارين — Dr Fit</title>
 <link rel="preconnect" href="https://lgutkwkezliikzqmibih.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preload" as="script" href="supabase-v180.js?v=180"><link rel="stylesheet" href="fonts.css?v=1" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="fonts.css?v=1"></noscript><link rel="stylesheet" href="trainee-gold.css?v=68">
-<link rel="manifest" href="manifest-trainee.json?v=drfit3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"><style>@media(max-width:900px){.tg-wrap,body.tg-dark .tg-wrap{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}</style><link rel="icon" type="image/png" sizes="32x32" href="drfit-icon-32.png?v=drfit3"><link rel="icon" type="image/png" sizes="192x192" href="drfit-icon-192.png?v=drfit3"><link rel="apple-touch-icon" sizes="180x180" href="drfit-icon-180.png?v=drfit3"><link rel="shortcut icon" href="favicon-drfit.ico?v=drfit3"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="التمارين — Dr Fit"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="التمارين — Dr Fit"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><link rel="stylesheet" href="trainee-fix.css?v=compact106"><script>/* pre-paint gender gate: cached gender only, never male default */
+<link rel="manifest" href="manifest-trainee.json?v=drfit3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"><style>@media(max-width:900px){.tg-wrap,body.tg-dark .tg-wrap{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}</style><link rel="icon" type="image/png" sizes="32x32" href="drfit-icon-32.png?v=drfit3"><link rel="icon" type="image/png" sizes="192x192" href="drfit-icon-192.png?v=drfit3"><link rel="apple-touch-icon" sizes="180x180" href="drfit-icon-180.png?v=drfit3"><link rel="shortcut icon" href="favicon-drfit.ico?v=drfit3"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="التمارين — Dr Fit"><meta property="og:description" content="تطبيق د. إسلام راشد للمتدربين — تمارين وتغذية ومتابعة كل يوم."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="التمارين — Dr Fit"><meta name="twitter:description" content="تطبيق د. إسلام راشد للمتدربين — تمارين وتغذية ومتابعة كل يوم."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><link rel="stylesheet" href="trainee-fix.css?v=compact106"><script>/* pre-paint gender gate: cached gender only, never male default */
 (function(){try{var s=null;for(var k=0;k<localStorage.length;k++){var key=localStorage.key(k);if(key&&/^sb-.*-auth-token$/.test(key)){s=JSON.parse(localStorage.getItem(key));break}}
 var uid=new URLSearchParams(location.search).get('client')||(s&&s.user&&s.user.id);
 var c=JSON.parse(localStorage.getItem('drfit-gender')||'null');
@@ -15,7 +15,7 @@ var g=(uid&&c&&c.id===uid&&c.g)?c.g:((!uid&&c&&c.g)?c.g:'');
 if(g){window.TRAINEE_GENDER=g;document.documentElement.classList.add('gender-'+g)}
 else document.documentElement.classList.add('gender-pending');
 }catch(e){document.documentElement.classList.add('gender-pending')}})();
-</script><link rel="stylesheet" href="trainee-dark-v177.css?v=177"><link rel="stylesheet" href="colors-v179.css?v=1793" data-v179><link rel="stylesheet" href="freeze-v180.css?v=186" data-v180></head>
+</script><link rel="stylesheet" href="trainee-dark-v177.css?v=177"><link rel="stylesheet" href="colors-v179.css?v=1793" data-v179><link rel="stylesheet" href="freeze-v180.css?v=187" data-v180></head>
 <body class="page-plan4 v179-dark tg tg-dark">
 <div class="tg-wrap">
 
@@ -24,7 +24,7 @@ else document.documentElement.classList.add('gender-pending');
       <p class="tg-date" id="todayTxt">—</p>
       <h1 class="tg-name" id="pname">إزيك</h1>
       <div class="tg-meta">
-        <span class="tg-chip" id="planChip">البرنامج: غير مسجل</span>
+        <span class="tg-chip" id="planChip">البرنامج: مش متسجل</span>
       </div>
     </div>
     <a class="tg-bell" id="bellBtn" href="notifications.html" aria-label="الإشعارات">
@@ -34,7 +34,7 @@ else document.documentElement.classList.add('gender-pending');
   </header>
 
   <section class="tg-card tg-empty" id="emptyState" hidden>
-    <p id="emptyTxt">سجّل الدخول أولًا لعرض بياناتك.</p>
+    <p id="emptyTxt">سجّل دخولك عشان بياناتك تظهر.</p>
     <a class="tg-btn" href="login.html">تسجيل الدخول</a>
   </section>
 
@@ -43,8 +43,8 @@ else document.documentElement.classList.add('gender-pending');
     <section class="tg-card tg-acc tg-acc-orange tg-plan-hero" id="planHero" aria-label="برنامج التمارين">
       <div class="tg-plan-body">
         <p class="tg-plan-kicker">برنامج التمارين</p>
-        <h2 class="tg-plan-title" id="planTitle">غير مسجل</h2>
-        <p class="tg-plan-sub" id="planSub">لا يوجد برنامج مسجل بعد.</p>
+        <h2 class="tg-plan-title" id="planTitle">مش متسجل</h2>
+        <p class="tg-plan-sub" id="planSub">لسه مفيش برنامج مسجل بعد.</p>
         <div class="tg-plan-stats">
           <div class="tg-plan-stat st-days"><b id="statDays">0</b><span>أيام تدريب</span></div>
           <div class="tg-plan-stat st-ex"><b id="statEx">0</b><span>إجمالي التمارين</span></div>
@@ -54,7 +54,7 @@ else document.documentElement.classList.add('gender-pending');
       </div>
     
       <div class="tg-char tg-char-plan" id="planChar" data-char="explain" aria-hidden="true"></div>
-      <button type="button" class="tg-char-tap tg-char-tap-plan" id="charTap" aria-label="رسالة تحفيزية من الشخصية"></button>
+      <button type="button" class="tg-char-tap tg-char-tap-plan" id="charTap" aria-label="رسالة من الشخصية"></button>
       <div class="tg-bubble" id="charBubble" aria-live="polite"></div></section>
 
     <section class="tg-card tg-acc tg-acc-orange tg-days-card" aria-label="أيام البرنامج">
@@ -64,7 +64,7 @@ else document.documentElement.classList.add('gender-pending');
         <span class="tg-days-head-count" id="daysCount" hidden></span>
       </div>
       <div class="tg-days" id="days">
-        <p class="tg-note tg-days-empty">لا توجد أيام مسجلة في البرنامج بعد.</p>
+        <p class="tg-note tg-days-empty">لسه مفيش أيام مسجلة في البرنامج بعد.</p>
       </div>
     </section>
 
@@ -74,14 +74,14 @@ else document.documentElement.classList.add('gender-pending');
           <span class="tg-head-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.6 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/><path d="M4.5 12h4l1.6-3 2.4 5 1.7-2h5.3"/></svg></span>
           <h2>الكارديو والإحماء</h2>
         </div>
-        <p class="tg-note">لا توجد تعليمات مسجلة بعد.</p>
+        <p class="tg-note">لسه مفيش تعليمات مسجلة بعد.</p>
       </section>
     </div>
 
   </main>
 </div>
 
-<nav class="tg-nav" aria-label="التنقل الرئيسي">
+<nav class="tg-nav" aria-label="التنقل">
   <a href="gold-home.html" aria-label="الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 10.8 12 4l7.5 6.8V19a1.6 1.6 0 0 1-1.6 1.6h-3.4v-5.4h-5v5.4H6.1A1.6 1.6 0 0 1 4.5 19z"/></svg><span>الرئيسية</span></a>
   <a href="plan4.html" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 6.8v10.4M17.2 6.8v10.4M3.9 9.4v5.2M20.1 9.4v5.2M6.8 12h10.4"/></svg><span>التمارين</span></a>
   <a href="diet.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5h16"/><path d="M5.5 16.5a6.5 6.5 0 0 1 13 0"/><path d="M12 10V8.2"/><circle cx="12" cy="6.8" r="1.1"/><path d="M3.5 19.5h17"/></svg><span>التغذية</span></a>
@@ -120,7 +120,7 @@ else document.documentElement.classList.add('gender-pending');
     $("appMain").hidden=true;
   }
 
-  if(!window.supabase||!window.SB){showEmpty("تعذر تحميل البيانات، حدّث الصفحة.");return}
+  if(!window.supabase||!window.SB){showEmpty("البيانات ما اتحملتش، حدّث الصفحة.");return}
   var db=supabase.createClient(window.SB.url,window.SB.key,window.SB_OPTS);
   var q=function(p){return Promise.resolve(p).catch(function(e){return{data:null,error:e}})};
 
@@ -179,11 +179,11 @@ else document.documentElement.classList.add('gender-pending');
     var train=groups.filter(function(g){return !g.rest});
 
     /* status from the latest logged session of each day:
-       all planned sets done -> مكتمل, some done -> جاري, none -> لم يبدأ */
+       all planned sets done -> مكتمل, some done -> جاري, none -> لسه ما بدأش */
     var exGroup={};
     groups.forEach(function(g){g.ex.forEach(function(x){exGroup[x.id]=g})});
     groups.forEach(function(g){
-      g.lastDate=null;g.doneSets=0;g.doneEx=0;g.status="لم يبدأ";g.statusCls="";
+      g.lastDate=null;g.doneSets=0;g.doneEx=0;g.status="لسه ما بدأش";g.statusCls="";
     });
     SL.forEach(function(r){
       var g=exGroup[r.exercise_id];if(!g||g.rest)return;
@@ -256,10 +256,10 @@ else document.documentElement.classList.add('gender-pending');
       $("days").innerHTML=groups.map(function(g){
         dayNo++;
         var title=g.rest?"يوم راحة":(g.label||("يوم "+dayNo));
-        var exWord=g.ex.length===1?"تمرين واحد":(g.ex.length===2?"تمرينان":g.ex.length+(g.ex.length<=10?" تمارين":" تمرين"));
+        var exWord=g.ex.length===1?"تمرين واحد":(g.ex.length===2?"تمرينين":g.ex.length+(g.ex.length<=10?" تمارين":" تمرين"));
         var sub=g.rest
-          ?"استشفاء: راحة ونوم كافٍ، لا توجد تمارين في هذا اليوم."
-          :exWord+" · "+(g.totalSets===1?"مجموعة واحدة":g.totalSets===2?"مجموعتين":g.totalSets+(g.totalSets<=10?" مجموعات":" مجموعة"))
+          ?"استشفاء: راحة ونوم كافٍ، لسه مفيش تمارين في هذا اليوم."
+          :exWord+" · "+(g.totalSets===1?"مجموعة":g.totalSets===2?"مجموعتين":g.totalSets+(g.totalSets<=10?" مجموعات":" مجموعة"))
             +(g.lastDate?" · آخر مرة: "+fmtDate(g.lastDate):" · لم يُسجَّل بعد");
         var tag="";
         if(g===current&&!g.rest){
@@ -315,14 +315,14 @@ else document.documentElement.classList.add('gender-pending');
           +'<h2>'+esc(c.title||"تعليمات")+'</h2></div>'
           +(steps.length?'<ul class="tg-steps">'+steps.map(function(t){
               return "<li>"+esc(t)+"</li>"}).join("")+"</ul>"
-            :'<p class="tg-note">لا توجد خطوات مسجلة.</p>')
+            :'<p class="tg-note">لسه مفيش خطوات مسجلة.</p>')
           +'</section>';
       }).join("");
       $("cardioWrap").innerHTML=blocks.length>1
         ?'<div class="tg-pair">'+cards+'</div>':cards;
     }
   })().catch(function(){
-    showEmpty("تعذر تحميل البيانات، حدّث الصفحة.");
+    showEmpty("البيانات ما اتحملتش، حدّث الصفحة.");
   });
 })();
 </script>

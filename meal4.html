@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#111318">
 <link rel="preconnect" href="https://lgutkwkezliikzqmibih.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preload" as="script" href="supabase-v180.js?v=180"><link rel="stylesheet" href="fonts.css?v=1" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="fonts.css?v=1"></noscript><link rel="stylesheet" href="trainee-gold.css?v=68">
-<link rel="manifest" href="manifest-trainee.json?v=drfit3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"><link rel="icon" type="image/png" sizes="32x32" href="drfit-icon-32.png?v=drfit3"><link rel="icon" type="image/png" sizes="192x192" href="drfit-icon-192.png?v=drfit3"><link rel="apple-touch-icon" sizes="180x180" href="drfit-icon-180.png?v=drfit3"><link rel="shortcut icon" href="favicon-drfit.ico?v=drfit3"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="تفاصيل الوجبة — Dr Fit"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="تفاصيل الوجبة — Dr Fit"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><link rel="stylesheet" href="trainee-fix.css?v=compact106"><script>/* pre-paint gender gate: cached gender only, never male default */
+<link rel="manifest" href="manifest-trainee.json?v=drfit3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"><link rel="icon" type="image/png" sizes="32x32" href="drfit-icon-32.png?v=drfit3"><link rel="icon" type="image/png" sizes="192x192" href="drfit-icon-192.png?v=drfit3"><link rel="apple-touch-icon" sizes="180x180" href="drfit-icon-180.png?v=drfit3"><link rel="shortcut icon" href="favicon-drfit.ico?v=drfit3"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="تفاصيل الوجبة — Dr Fit"><meta property="og:description" content="تطبيق د. إسلام راشد للمتدربين — تمارين وتغذية ومتابعة كل يوم."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="تفاصيل الوجبة — Dr Fit"><meta name="twitter:description" content="تطبيق د. إسلام راشد للمتدربين — تمارين وتغذية ومتابعة كل يوم."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><link rel="stylesheet" href="trainee-fix.css?v=compact106"><script>/* pre-paint gender gate: cached gender only, never male default */
 (function(){try{var s=null;for(var k=0;k<localStorage.length;k++){var key=localStorage.key(k);if(key&&/^sb-.*-auth-token$/.test(key)){s=JSON.parse(localStorage.getItem(key));break}}
 var uid=new URLSearchParams(location.search).get('client')||(s&&s.user&&s.user.id);
 var c=JSON.parse(localStorage.getItem('drfit-gender')||'null');
@@ -15,7 +15,7 @@ var g=(uid&&c&&c.id===uid&&c.g)?c.g:((!uid&&c&&c.g)?c.g:'');
 if(g){window.TRAINEE_GENDER=g;document.documentElement.classList.add('gender-'+g)}
 else document.documentElement.classList.add('gender-pending');
 }catch(e){document.documentElement.classList.add('gender-pending')}})();
-</script><link rel="stylesheet" href="trainee-dark-v177.css?v=177"><link rel="stylesheet" href="colors-v179.css?v=1793" data-v179><link rel="stylesheet" href="freeze-v180.css?v=186" data-v180></head>
+</script><link rel="stylesheet" href="trainee-dark-v177.css?v=177"><link rel="stylesheet" href="colors-v179.css?v=1793" data-v179><link rel="stylesheet" href="freeze-v180.css?v=187" data-v180></head>
 <body class="page-meal4 v179-dark tg tg-dark">
 <div class="tg-wrap">
 
@@ -32,7 +32,7 @@ else document.documentElement.classList.add('gender-pending');
 
   <section class="tg-card tg-empty" id="emptyState" hidden>
     
-    <p id="emptyTxt">سجّل الدخول أولًا لعرض وجبتك.</p>
+    <p id="emptyTxt">سجّل دخولك عشان وجبتك تظهر.</p>
     <a class="tg-btn" id="emptyBtn" href="login.html">تسجيل الدخول</a>
   </section>
 
@@ -52,7 +52,7 @@ else document.documentElement.classList.add('gender-pending');
           <img src="assets/diet/macro-protein.svg" alt="" width="480" height="480" loading="lazy" decoding="async">
           <div>
             <div class="tg-macro-top"><span class="tg-macro-name">بروتين</span><b id="mP">—</b><span class="tg-macro-unit">جم</span><em id="pP">—</em></div>
-            <div class="tg-macro-sub" id="sP">غير مسجل</div>
+            <div class="tg-macro-sub" id="sP">مش متسجل</div>
             <div class="tg-mbar"><i id="bP"></i></div>
           </div>
         </div>
@@ -60,7 +60,7 @@ else document.documentElement.classList.add('gender-pending');
           <img src="assets/diet/macro-carbs.svg" alt="" width="480" height="480" loading="lazy" decoding="async">
           <div>
             <div class="tg-macro-top"><span class="tg-macro-name">كارب</span><b id="mC">—</b><span class="tg-macro-unit">جم</span><em id="pC">—</em></div>
-            <div class="tg-macro-sub" id="sC">غير مسجل</div>
+            <div class="tg-macro-sub" id="sC">مش متسجل</div>
             <div class="tg-mbar"><i id="bC"></i></div>
           </div>
         </div>
@@ -68,7 +68,7 @@ else document.documentElement.classList.add('gender-pending');
           <img src="assets/diet/macro-fat.svg" alt="" width="480" height="480" loading="lazy" decoding="async">
           <div>
             <div class="tg-macro-top"><span class="tg-macro-name">دهون</span><b id="mF">—</b><span class="tg-macro-unit">جم</span><em id="pF">—</em></div>
-            <div class="tg-macro-sub" id="sF">غير مسجل</div>
+            <div class="tg-macro-sub" id="sF">مش متسجل</div>
             <div class="tg-mbar"><i id="bF"></i></div>
           </div>
         </div>
@@ -95,7 +95,7 @@ else document.documentElement.classList.add('gender-pending');
 
 <div class="tg-toast" id="toast" role="status" aria-live="polite"></div>
 
-<nav class="tg-nav" aria-label="التنقل الرئيسي">
+<nav class="tg-nav" aria-label="التنقل">
   <a href="gold-home.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 10.8 12 4l7.5 6.8V19a1.6 1.6 0 0 1-1.6 1.6h-3.4v-5.4h-5v5.4H6.1A1.6 1.6 0 0 1 4.5 19z"/></svg><span>الرئيسية</span></a>
   <a href="plan4.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 6.8v10.4M17.2 6.8v10.4M3.9 9.4v5.2M20.1 9.4v5.2M6.8 12h10.4"/></svg><span>التمارين</span></a>
   <a href="diet.html" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5h16"/><path d="M5.5 16.5a6.5 6.5 0 0 1 13 0"/><path d="M12 10V8.2"/><circle cx="12" cy="6.8" r="1.1"/><path d="M3.5 19.5h17"/></svg><span>التغذية</span></a>
@@ -176,7 +176,7 @@ else document.documentElement.classList.add('gender-pending');
     });
     var box=$("items");
     if(!items.length){
-      box.innerHTML='<p class="tg-note">لا توجد أصناف مسجلة في هذه الوجبة.</p>';
+      box.innerHTML='<p class="tg-note">لسه مفيش أصناف مسجلة في هذه الوجبة.</p>';
     }else{
       box.innerHTML=items.map(function(it,i){
         var ok=IDX.indexOf(i)>-1;
@@ -189,7 +189,7 @@ else document.documentElement.classList.add('gender-pending');
           +'aria-pressed="'+(ok?"true":"false")+'" aria-label="'+(ok?"إلغاء تعليم ":"تعليم ")+esc(it.name||"الصنف")+'">'
           +'<span class="tg-item-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg></span>'
           +'<span><span class="tg-item-name">'+esc(it.name||"صنف")+'</span>'
-          +'<span class="tg-item-sub" style="display:block">'+esc(sub.join(" · ")||"غير مسجل")+'</span></span>'
+          +'<span class="tg-item-sub" style="display:block">'+esc(sub.join(" · ")||"مش متسجل")+'</span></span>'
           +'<span class="tg-item-kcal">'+(num(it.kcal)!=null?Math.round(+it.kcal):"—")+'<span>سعرة</span></span>'
           +'</button>';
       }).join("");
@@ -246,7 +246,7 @@ else document.documentElement.classList.add('gender-pending');
   function q(p){return Promise.resolve(p).catch(function(e){return {data:null,error:e}})}
 
   (async function init(){
-    if(!window.supabase||!window.SB){showEmpty("تعذر تحميل بياناتك، حدّث الصفحة.");return}
+    if(!window.supabase||!window.SB){showEmpty("بياناتك ما اتحملتش، حدّث الصفحة.");return}
     db=supabase.createClient(SB.url,SB.key,window.SB_OPTS);
     /* security gate (main): session required even with ?client=; no unfiltered fallback */
     var s=await q(db.auth.getSession());
@@ -265,7 +265,7 @@ else document.documentElement.classList.add('gender-pending');
     ]);
     var plan=((R[0]&&R[0].data)||[])[0]||null;
     if(!plan){
-      showEmpty("لا توجد خطة تغذية مسجلة بعد.","رجوع للتغذية","diet.html");
+      showEmpty("لسه مفيش خطة تغذية مسجلة بعد.","رجوع للتغذية","diet.html");
       return;
     }
     var mm=await q(db.from("diet_meals").select("*").eq("plan_id",plan.id)
