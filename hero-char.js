@@ -38,6 +38,18 @@
     s.onerror=function(){ loading[name]=0; };
     document.head.appendChild(s);
   }
+  var loadingM={};
+  function ensureMale(name){
+    if(window.TRAINEE_GENDER!=='male') return;
+    var K='POSE_'+String(name).toUpperCase();
+    if(window[K]||loadingM[name]) return;
+    loadingM[name]=1;
+    var s=document.createElement('script');
+    s.src='poses/pose-'+name+'.js?v=1';
+    s.onload=function(){ P[name]=window[K]; WH[name]=window[K+'_WH']||''; refresh(); };
+    s.onerror=function(){ loadingM[name]=0; };
+    document.head.appendChild(s);
+  }
   function pick(name){
     if(female()){
       var K='POSE_F_'+String(name).toUpperCase();
@@ -47,7 +59,8 @@
       return {src:null,wh:''};
     }
     if(window.TRAINEE_GENDER!=='male') return {src:null,wh:''};
-    return {src:P[name]||P.flex||P.cartoon||null,wh:WH[name]||WH.flex||''};
+    if(!P[name]){ ensureMale(name); return {src:null,wh:''}; }
+    return {src:P[name],wh:WH[name]||''};
   }
   function refresh(){
     [].slice.call(document.querySelectorAll('[data-char]')).forEach(function(el){
