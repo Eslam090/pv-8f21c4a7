@@ -250,82 +250,122 @@ html body.v179-light header.top a.brand img.logo-head{
  max-width:40px!important;max-height:40px!important;transform:none!important;flex:0 0 40px!important}
 html body.v179-light header.top a.brand{min-height:48px!important;height:48px!important}
 
-/* v181 trainee boxes: everything in its box, visible on dark */
-body.tg .tg-card,body.tg .tg-macro-card,body.tg .tg-tile,body.tg .tg-topstat{overflow:hidden!important;text-align:right}
-body.tg .tg-pair{display:grid!important;grid-template-columns:1fr!important;gap:12px!important}
-body.tg .tg-half{width:100%!important;min-width:0!important}
-body.tg .tg-meta{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
-body.tg .tg-meta .tg-chip{justify-content:center;text-align:center;min-height:48px!important;padding:8px!important;line-height:1.45!important}
-body.tg .tg-diet-grid{display:grid!important;grid-template-columns:1fr!important;gap:12px!important;align-items:start!important}
-body.tg .tg-macro-cards{display:grid!important;grid-template-columns:1fr!important;gap:10px!important}
-body.tg .tg-macro-card{display:grid!important;grid-template-columns:48px minmax(0,1fr)!important;gap:10px!important;align-items:center!important;padding:10px 12px!important}
-body.tg .tg-macro-card>div{min-width:0!important}
-body.tg .tg-macro-top{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px 8px!important;line-height:1.4!important}
-body.tg .tg-macro-top b{color:#fff!important;font-size:19px!important;white-space:nowrap}
-body.tg .tg-macro-top span{color:var(--df-text)!important;font-weight:700}
-body.tg .tg-macro-top em{position:static!important;margin-inline-start:auto;background:var(--df-gold)!important;color:var(--df-on-gold)!important;border-radius:999px;padding:2px 10px;font-weight:800;font-style:normal;white-space:nowrap}
-body.tg .tg-macro-sub{color:#e8dfc8!important;font-size:12.5px!important;line-height:1.5!important;margin-top:2px}
-body.tg .tg-mbar{height:8px!important;border-radius:999px;background:var(--df-track)!important;overflow:hidden;margin-top:6px}
-body.tg .tg-mbar i{display:block;height:100%;border-radius:999px}
-body.tg .tg-kcal-ring{--ring-size:152px!important;--ring-stroke:12px;margin-inline:auto!important}
-body.tg .tg-kcal-ring>i{padding:10px!important;gap:2px!important;overflow:hidden!important}
-body.tg .tg-kcal-ring svg{width:22px!important;height:22px!important;stroke:var(--df-gold)!important;fill:none!important;stroke-width:2}
-body.tg .tg-kcal-ring b{font-size:27px!important;color:#fff!important;max-width:100%;overflow-wrap:anywhere}
-body.tg .tg-kcal-ring span{color:#e8dfc8!important;font-size:11px!important;max-width:92px}
-body.tg .tg-kcal-ring em{inset-inline-end:auto!important;left:50%!important;transform:translateX(-50%);bottom:-10px!important}
-body.tg .tg-water-stage{padding:10px!important}
-body.tg .tg-glass-btn{display:grid!important;place-items:center!important;gap:4px!important;width:118px!important;min-height:132px!important;padding:8px!important}
-body.tg .tg-glass{width:54px!important;height:76px!important}
-body.tg .tg-glass-pct{color:#fff!important;font-weight:800!important;font-size:17px!important;line-height:1.2}
-body.tg .tg-glass-hint{color:#e0f2fe!important;margin-top:0!important;font-size:11.5px!important}
-body.tg .tg-water-big{font-size:21px!important;font-weight:800;text-align:right;margin:10px 0 6px!important;color:#fff!important}
-body.tg .tg-water-bar{height:10px!important;border-radius:999px;background:var(--df-track)!important;overflow:hidden}
-body.tg .tg-water-bar i{display:block;height:100%;background:#38bdf8!important;border-radius:999px}
-body.tg .tg-water-btns{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;margin-top:10px}
-body.tg .tg-water-btns button{min-height:48px!important;padding:6px 2px!important;border-radius:12px!important;background:var(--df-raised)!important;color:#fff!important;border:1px solid var(--df-border)!important;font-weight:700;white-space:nowrap}
-body.tg .tg-note{color:#e8dfc8!important;line-height:1.6!important}
-body.tg .tg-week-ring{--ring-size:118px!important;margin:4px auto 10px!important}
-body.tg .tg-week-ring>i{padding:8px!important;gap:2px!important}
-body.tg .tg-week-ring b{color:var(--df-gold)!important;font-size:29px!important;line-height:1.15}
-body.tg .tg-week-ring span{color:#fff!important;font-size:12px!important;font-weight:700}
-body.tg .tg-week-days{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:6px!important;align-items:end!important;min-height:56px;margin-top:8px}
-body.tg .tg-week-days>*{border-radius:8px 8px 4px 4px!important;min-height:8px}
-body.tg .tg-week-legend{display:grid!important;gap:6px!important;margin-top:10px}
-body.tg .tg-week-legend>*{display:flex!important;align-items:center!important;gap:8px!important;color:#fff!important;line-height:1.5}
-body.tg .tg-days{display:grid!important;grid-template-columns:1fr!important;gap:10px!important}
-body.tg .tg-day{display:block!important;width:100%!important;text-align:right!important;padding:12px!important;border-radius:14px!important;background:var(--df-raised)!important;border:1px solid var(--df-border)!important;color:#fff!important}
-body.tg .tg-day-title,body.tg .tg-day-sub,body.tg .tg-plan-title,body.tg .tg-plan-sub{display:block!important;text-align:right!important;margin-inline:0!important;padding-inline:0!important;color:#fff!important;line-height:1.5!important}
-body.tg .tg-day-sub,body.tg .tg-plan-sub{color:#e8dfc8!important}
-body.tg .tg-plan-hero,body.tg .tg-days-card{text-align:right!important}
-body.tg .tg-plan-stats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
-body.tg .tg-plan-stat{text-align:center!important;padding:8px 4px!important;color:#fff!important}
-@media(min-width:700px){body.tg .tg-pair{grid-template-columns:1fr 1fr!important}body.tg .tg-diet-grid{grid-template-columns:minmax(0,1fr) auto!important}}
 
-/* v182 trainee spacing: right-aligned, compact, no side voids, no clipped ring */
-body.tg main{padding-inline:12px!important}
-body.tg .tg-card{width:100%!important;margin-inline:0!important;padding:14px!important;text-align:right!important}
-body.tg .tg-card-head{justify-content:flex-start!important;text-align:right!important;gap:10px!important}
-body.tg .tg-plan-hero{padding:14px!important}
-body.tg .tg-plan-body{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;text-align:right!important}
-body.tg .tg-plan-kicker{display:inline-flex!important;margin:0 0 8px!important}
-body.tg .tg-plan-title{text-align:right!important;font-size:27px!important;line-height:1.35!important;margin:0 0 6px!important}
-body.tg .tg-plan-sub{text-align:right!important;margin:0 0 12px!important}
-body.tg .tg-plan-stats{width:100%!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:0!important}
-body.tg .tg-plan-stat{min-height:76px!important;display:grid!important;place-items:center!important;align-content:center!important;gap:2px!important;padding:8px 4px!important}
-body.tg .tg-plan-stat b{font-size:25px!important;line-height:1.1!important;color:#fff!important}
-body.tg .tg-plan-stat span{font-size:12.5px!important;line-height:1.4!important;color:#e8dfc8!important;text-align:center!important}
-body.tg .tg-plan-bar{width:100%!important;height:10px!important;margin:12px 0 0!important;border-radius:999px!important;background:var(--df-track)!important;overflow:hidden!important}
-body.tg .tg-plan-bar i{display:block!important;height:100%!important;border-radius:999px!important}
-body.tg .tg-diet-grid{gap:12px!important}
-body.tg .tg-kcal-ring{--ring-size:172px!important;width:172px!important;height:172px!important;margin-inline:auto!important;position:relative!important;overflow:visible!important}
-body.tg .tg-kcal-ring>i{position:absolute!important;inset:14px!important;width:auto!important;height:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;padding:8px!important;overflow:visible!important}
-body.tg .tg-kcal-ring b{direction:ltr!important;unicode-bidi:isolate!important;white-space:nowrap!important;font-size:31px!important;line-height:1.1!important;letter-spacing:0!important}
-body.tg .tg-kcal-ring span{white-space:normal!important;text-align:center!important;max-width:110px!important}
-body.tg .tg-macro-card{grid-template-columns:52px minmax(0,1fr)!important;padding:10px!important}
-body.tg .tg-macro-card img{width:52px!important;height:52px!important;object-fit:cover!important;border-radius:12px!important}
-body.tg .tg-macro-top{display:grid!important;grid-template-columns:auto auto minmax(0,1fr)!important;align-items:center!important;gap:7px!important}
-body.tg .tg-macro-top b{font-size:17px!important;white-space:nowrap!important}
-body.tg .tg-macro-top span{white-space:nowrap!important;font-size:15px!important}
-body.tg .tg-macro-top em{justify-self:end!important;margin:0!important;position:static!important;transform:none!important}
-body.tg .tg-day,body.tg .tg-tile,body.tg .tg-topstat{text-align:right!important;margin-inline:0!important}
-@media(max-width:390px){body.tg .tg-plan-title{font-size:25px!important}body.tg .tg-macro-top b{font-size:16px!important}}
+/* v183 trainee layout: ONE authoritative section.
+   Root cause of v181/v182 not applying: legacy trainee-dark-v177.css uses
+   html:root:root:root selectors, which outrank plain body.tg rules even when
+   loaded earlier. Every rule below therefore uses the same prefix plus .tg,
+   and the stacked v181/v182 sections were removed instead of layered over. */
+html:root:root:root body.tg .tg-wrap,html:root:root:root body.tg main{padding-inline:12px!important}
+html:root:root:root body.tg .tg-card{width:100%!important;margin-inline:0!important;padding:14px!important;text-align:right!important;min-width:0!important}
+html:root:root:root body.tg .tg-card-head{display:flex!important;justify-content:flex-start!important;align-items:center!important;text-align:right!important;gap:10px!important}
+html:root:root:root body.tg .tg-card-head h2{margin:0!important;color:#fff!important}
+html:root:root:root body.tg .tg-note{color:#e8dfc8!important;line-height:1.6!important;text-align:right!important}
+html:root:root:root body.tg .tg-pair{display:grid!important;grid-template-columns:1fr!important;gap:12px!important}
+html:root:root:root body.tg .tg-half{width:100%!important;min-width:0!important}
+html:root:root:root body.tg .tg-meta{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+html:root:root:root body.tg .tg-meta .tg-chip{justify-content:center!important;text-align:center!important;min-height:48px!important;padding:8px!important;line-height:1.45!important}
+/* diet summary: macros full width, ring below, nothing squeezed side by side */
+html:root:root:root body.tg .tg-diet-summary{overflow:visible!important}
+html:root:root:root body.tg .tg-diet-grid{display:grid!important;grid-template-columns:1fr!important;gap:12px!important;align-items:start!important;width:100%!important}
+html:root:root:root body.tg .tg-diet-grid>*{grid-column:auto!important;grid-row:auto!important;min-width:0!important}
+html:root:root:root body.tg .tg-macro-cards,html:root:root:root body.tg .tg-meal-macros{display:grid!important;grid-template-columns:1fr!important;gap:8px!important;min-width:0!important;width:100%!important}
+html:root:root:root body.tg .tg-macro-card{display:grid!important;grid-template-columns:52px minmax(0,1fr)!important;gap:10px!important;align-items:center!important;padding:10px!important;min-height:0!important;height:auto!important;width:100%!important}
+html:root:root:root body.tg .tg-macro-card>div{min-width:0!important}
+html:root:root:root body.tg .tg-macro-card img{width:52px!important;height:52px!important;object-fit:cover!important;border-radius:12px!important}
+html:root:root:root body.tg .tg-macro-top{display:grid!important;grid-template-columns:auto auto auto minmax(0,1fr)!important;align-items:center!important;gap:6px!important;line-height:1.4!important;flex-wrap:nowrap!important}
+html:root:root:root body.tg .tg-macro-name{color:#fff!important;font-size:15px!important;font-weight:800!important;white-space:nowrap!important}
+html:root:root:root body.tg .tg-macro-top b{color:#fff!important;font-size:20px!important;font-weight:800!important;white-space:nowrap!important;direction:ltr!important;unicode-bidi:isolate!important}
+html:root:root:root body.tg .tg-macro-unit{color:#e8dfc8!important;font-size:12.5px!important;font-weight:700!important;white-space:nowrap!important}
+html:root:root:root body.tg .tg-macro-top em{justify-self:end!important;position:static!important;transform:none!important;margin:0!important;background:#f2c230!important;color:#241a04!important;border:0!important;border-radius:999px!important;padding:3px 10px!important;min-width:54px!important;text-align:center!important;font-size:13px!important;font-weight:800!important;font-style:normal!important;white-space:nowrap!important}
+html:root:root:root body.tg .tg-macro-sub{color:#e8dfc8!important;font-size:12.5px!important;line-height:1.5!important;margin-top:2px!important;text-align:right!important;white-space:normal!important}
+html:root:root:root body.tg .tg-mbar{height:8px!important;border-radius:999px!important;background:#454e5e!important;overflow:hidden!important;margin-top:6px!important;width:100%!important}
+html:root:root:root body.tg .tg-mbar i{display:block!important;height:100%!important;border-radius:999px!important;background:#f2c230!important}
+html:root:root:root body.tg .tg-acc-purple .tg-mbar i{background:#c4b5fd!important}
+html:root:root:root body.tg .tg-acc-blue .tg-mbar i{background:#7dd3fc!important}
+html:root:root:root body.tg .tg-acc-green .tg-mbar i{background:#6ee7b7!important}
+/* kcal ring: every label inside the circle, pct is a normal in-flow pill */
+html:root:root:root body.tg .tg-kcal-ring{--p:0%;width:184px!important;height:184px!important;min-width:184px!important;margin-inline:auto!important;position:relative!important;overflow:visible!important;border:0!important;border-radius:50%!important;display:grid!important;place-items:center!important;background:conic-gradient(#f2c230 var(--p),#454e5e 0)!important;padding:0!important}
+html:root:root:root body.tg .tg-kcal-ring>i{width:158px!important;height:158px!important;border-radius:50%!important;background:#1d2129!important;color:#fff!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;padding:10px 14px!important;overflow:visible!important;font-style:normal!important;text-align:center!important}
+html:root:root:root body.tg .tg-kcal-ring svg{width:20px!important;height:20px!important;stroke:#f2c230!important;fill:none!important;stroke-width:2!important;flex:0 0 auto!important}
+html:root:root:root body.tg .tg-kcal-ring b{color:#fff!important;font-size:32px!important;line-height:1.1!important;font-weight:800!important;white-space:nowrap!important;direction:ltr!important;unicode-bidi:isolate!important}
+html:root:root:root body.tg .tg-kcal-ring span{color:#e8dfc8!important;font-size:12.5px!important;line-height:1.4!important;font-weight:700!important;white-space:nowrap!important;max-width:none!important}
+html:root:root:root body.tg .tg-kcal-ring em{position:static!important;transform:none!important;margin-top:5px!important;background:#f2c230!important;color:#241a04!important;border:0!important;border-radius:999px!important;padding:2px 12px!important;min-width:54px!important;text-align:center!important;font-size:13px!important;font-weight:800!important;font-style:normal!important;white-space:nowrap!important}
+html:root:root:root body.tg .tg-diet-chips{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin-top:12px!important;width:100%!important}
+html:root:root:root body.tg .tg-diet-chips>.tg-diet-chip{min-width:0!important;min-height:48px!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;padding:7px 5px!important;font-size:13px!important;line-height:1.45!important}
+html:root:root:root body.tg .tg-diet-chips>.tg-diet-chip:nth-child(4){grid-column:1/-1!important}
+/* water + week */
+html:root:root:root body.tg .tg-water-stage{padding:12px!important;display:grid!important;place-items:center!important;overflow:hidden!important}
+html:root:root:root body.tg .tg-glass-btn,html:root:root:root body.tg #glassBtn{position:relative!important;display:grid!important;grid-template-rows:auto auto auto!important;place-items:center!important;align-content:center!important;gap:5px!important;width:172px!important;max-width:100%!important;min-height:188px!important;padding:12px 14px!important;margin-inline:auto!important;overflow:hidden!important;background:#262c38!important;border:1.5px solid #38bdf8!important;border-radius:16px!important;color:#fff!important}
+html:root:root:root body.tg .tg-glass{width:62px!important;height:88px!important;display:block!important}
+html:root:root:root body.tg .tg-glass-pct{position:static!important;transform:none!important;color:#fff!important;background:#075985!important;border-radius:999px!important;padding:2px 14px!important;font-weight:800!important;font-size:17px!important;line-height:1.35!important;white-space:nowrap!important}
+html:root:root:root body.tg .tg-glass-hint{display:block!important;width:100%!important;max-width:144px!important;color:#e0f2fe!important;margin:0!important;font-size:12.5px!important;font-weight:700!important;line-height:1.5!important;text-align:center!important;white-space:normal!important;overflow-wrap:break-word!important}
+html:root:root:root body.tg .tg-water-big{font-size:21px!important;font-weight:800!important;text-align:right!important;margin:10px 0 6px!important;color:#fff!important}
+html:root:root:root body.tg .tg-water-bar{height:10px!important;border-radius:999px!important;background:#454e5e!important;overflow:hidden!important}
+html:root:root:root body.tg .tg-water-bar i{display:block!important;height:100%!important;background:#38bdf8!important;border-radius:999px!important}
+html:root:root:root body.tg .tg-water-btns{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;margin-top:10px!important}
+html:root:root:root body.tg .tg-water-btns button{min-height:48px!important;padding:6px 2px!important;border-radius:12px!important;background:#262c38!important;color:#fff!important;border:1px solid #39414f!important;font-weight:700!important;white-space:nowrap!important}
+html:root:root:root body.tg .tg-week-ring{--ring-size:118px!important;width:118px!important;height:118px!important;margin:4px auto 10px!important}
+html:root:root:root body.tg .tg-week-ring>i{width:98px!important;height:98px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;padding:8px!important;gap:2px!important;overflow:visible!important}
+html:root:root:root body.tg .tg-week-ring b{color:#f2c230!important;font-size:29px!important;line-height:1.15!important}
+html:root:root:root body.tg .tg-week-ring span{color:#fff!important;font-size:12px!important;font-weight:700!important;white-space:nowrap!important}
+html:root:root:root body.tg .tg-week-days{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:6px!important;align-items:end!important;min-height:56px!important;margin-top:8px!important}
+html:root:root:root body.tg .tg-week-days>*{border-radius:8px 8px 4px 4px!important;min-height:8px!important}
+html:root:root:root body.tg .tg-week-legend{display:grid!important;gap:6px!important;margin-top:10px!important}
+html:root:root:root body.tg .tg-week-legend>*{display:flex!important;align-items:center!important;gap:8px!important;color:#fff!important;line-height:1.5!important}
+/* plan + days: right aligned, full width, no side voids */
+html:root:root:root body.tg .tg-plan-hero{padding:14px!important;text-align:right!important}
+html:root:root:root body.tg .tg-plan-body{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;text-align:right!important}
+html:root:root:root body.tg .tg-plan-kicker{display:inline-flex!important;margin:0 0 8px!important}
+html:root:root:root body.tg .tg-plan-title{display:block!important;text-align:right!important;font-size:27px!important;line-height:1.35!important;margin:0 0 6px!important;color:#fff!important}
+html:root:root:root body.tg .tg-plan-sub{display:block!important;text-align:right!important;margin:0 0 12px!important;color:#e8dfc8!important;line-height:1.5!important}
+html:root:root:root body.tg .tg-plan-stats{display:grid!important;width:100%!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:0!important}
+html:root:root:root body.tg .tg-plan-stat{min-height:76px!important;display:grid!important;place-items:center!important;align-content:center!important;gap:2px!important;padding:8px 4px!important;text-align:center!important}
+html:root:root:root body.tg .tg-plan-stat b{font-size:25px!important;line-height:1.1!important;color:#fff!important}
+html:root:root:root body.tg .tg-plan-stat span{font-size:12.5px!important;line-height:1.4!important;color:#e8dfc8!important;text-align:center!important}
+html:root:root:root body.tg .tg-plan-bar{width:100%!important;height:10px!important;margin:12px 0 0!important;border-radius:999px!important;background:#454e5e!important;overflow:hidden!important}
+html:root:root:root body.tg .tg-plan-bar i{display:block!important;height:100%!important;border-radius:999px!important}
+html:root:root:root body.tg .tg-days{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+html:root:root:root body.tg .tg-day{display:block!important;width:100%!important;text-align:right!important;margin-inline:0!important;padding:12px!important;border-radius:14px!important;background:#262c38!important;border:1px solid #39414f!important;color:#fff!important;min-width:0!important}
+html:root:root:root body.tg .tg-day-title,html:root:root:root body.tg .tg-day-sub{display:block!important;text-align:right!important;margin-inline:0!important;padding-inline:0!important;line-height:1.5!important}
+html:root:root:root body.tg .tg-day-title{color:#fff!important}
+html:root:root:root body.tg .tg-day-sub{color:#e8dfc8!important}
+html:root:root:root body.tg .tg-tile,html:root:root:root body.tg .tg-topstat{text-align:right!important;margin-inline:0!important;min-width:0!important}
+html:root:root:root body.tg button,html:root:root:root body.tg .tg-btn{min-height:48px!important}
+/* v183 contrast + achievement: every label readable on dark, done = clear check */
+html:root:root:root body.tg{--tg-muted:#d6c9ac!important;--tg-ink:#f7f3e8!important}
+html:root:root:root body.tg .tg-set-head span,html:root:root:root body.tg .tg-set-prev,html:root:root:root body.tg .tg-ex-sub,html:root:root:root body.tg .tg-ex-last,html:root:root:root body.tg .tg-ex-note,html:root:root:root body.tg .tg-row-sub,html:root:root:root body.tg .tg-date,html:root:root:root body.tg .prev,html:root:root:root body.tg .tg-meal-items2,html:root:root:root body.tg .tg-day-sub{color:#e8dfc8!important;opacity:1!important}
+html:root:root:root body.tg .tg-set-head span{font-size:12.5px!important;font-weight:800!important}
+html:root:root:root body.tg .tg-set-prev{font-size:12.5px!important;font-weight:700!important}
+html:root:root:root body.tg .tg-ex-title{color:#fff!important}
+html:root:root:root body.tg .tg-set-in input,html:root:root:root body.page-gold-day .set input{color:#fff!important;background:#14171d!important;border:1.5px solid #6b7280!important}
+html:root:root:root body.tg .tg-set-in input::placeholder,html:root:root:root body.page-gold-day .set input::placeholder{color:#cbbfa3!important;opacity:1!important}
+html:root:root:root body.tg .tg-set-row.is-done,html:root:root:root body.tg .tg-ex.is-done,html:root:root:root body.tg .tg-meal-row.is-done{opacity:1!important}
+html:root:root:root body.tg .tg-set-row.is-done{background:#12352a!important;border-radius:12px!important;padding-inline:6px!important}
+html:root:root:root body.tg .tg-ex.is-done{border:2px solid #34d399!important}
+html:root:root:root body.tg .tg-set-check{background:#2b2618!important;color:#ffe08a!important;border:1.5px solid #c9a227!important}
+html:root:root:root body.tg .tg-set-check.on{background:#34d399!important;color:#052e16!important;border-color:#34d399!important}
+html:root:root:root body.tg .tg-set-check svg{stroke:currentColor!important;stroke-width:3.5!important}
+html:root:root:root body.page-gold-day .set .n,html:root:root:root body.page-gold-day .exhd .t span{color:#e8dfc8!important}
+html:root:root:root body.page-gold-day .set button{color:#ffe08a!important;border-color:#c9a227!important}
+html:root:root:root body.page-gold-day .set button.on{background:#34d399!important;color:#052e16!important;border-color:#34d399!important}
+html:root:root:root body.tg .tg-ex.is-done .tg-ex-count::before{content:"✓ "!important;color:#34d399!important;font-weight:900!important}
+html:root:root:root body.tg .tg-meal-status.is-done::before,html:root:root:root body.tg .tg-status.done::before{content:"✓ "!important;font-weight:900!important}
+html:root:root:root body.tg .tg-meal-status.is-done,html:root:root:root body.tg .tg-status.done{background:#12352a!important;color:#6ee7b7!important;border:1px solid #34d399!important}
+html:root:root:root body.tg .tg-meal-all.is-done{background:#34d399!important;color:#052e16!important;border-color:#34d399!important}
+html:root:root:root body.tg .tg-item-row.is-ok .tg-item-box{background:#34d399!important;color:#052e16!important;border-color:#34d399!important}
+html:root:root:root body.tg .tg-item-row.is-ok .tg-item-name{color:#fff!important}
+html:root:root:root body.tg .tg-meal-row.is-done .tg-meal-check{background:#34d399!important;color:#052e16!important;border-color:#34d399!important}
+html:root:root:root body.tg #glassBtn.is-done{border-color:#34d399!important}
+html:root:root:root body.tg #glassBtn.is-done .tg-glass-pct{background:#065f46!important;color:#fff!important}
+html:root:root:root body.tg #glassBtn.is-done .tg-glass-pct::after{content:" ✓"!important;font-weight:900!important}
+html:root:root:root body.tg .tg-set-head,html:root:root:root body.tg .tg-set-row{display:grid!important;grid-template-columns:40px minmax(72px,1fr) 64px 56px 52px!important;gap:6px!important;align-items:center!important;width:100%!important}
+html:root:root:root body.tg .tg-set-head span{text-align:center!important;white-space:normal!important;line-height:1.35!important}
+html:root:root:root body.tg .tg-energy label{position:relative!important;overflow:hidden!important;min-height:56px!important;box-sizing:border-box!important}
+html:root:root:root body.tg .tg-energy input{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;opacity:0!important}
+html:root:root:root body.page-gold-day .hd a{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important}
+@media(min-width:700px){
+ html:root:root:root body.tg .tg-pair{grid-template-columns:1fr 1fr!important}
+ html:root:root:root body.tg .tg-diet-grid{grid-template-columns:minmax(0,1fr) 200px!important;align-items:center!important}
+}
+@media(max-width:390px){html:root:root:root body.tg .tg-plan-title{font-size:25px!important}}
