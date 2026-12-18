@@ -249,3 +249,54 @@ html body.v179-light header.top a.brand img.logo-head{
  width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;
  max-width:40px!important;max-height:40px!important;transform:none!important;flex:0 0 40px!important}
 html body.v179-light header.top a.brand{min-height:48px!important;height:48px!important}
+
+/* v181 trainee boxes: everything in its box, visible on dark */
+body.tg .tg-card,body.tg .tg-macro-card,body.tg .tg-tile,body.tg .tg-topstat{overflow:hidden!important;text-align:right}
+body.tg .tg-pair{display:grid!important;grid-template-columns:1fr!important;gap:12px!important}
+body.tg .tg-half{width:100%!important;min-width:0!important}
+body.tg .tg-meta{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+body.tg .tg-meta .tg-chip{justify-content:center;text-align:center;min-height:48px!important;padding:8px!important;line-height:1.45!important}
+body.tg .tg-diet-grid{display:grid!important;grid-template-columns:1fr!important;gap:12px!important;align-items:start!important}
+body.tg .tg-macro-cards{display:grid!important;grid-template-columns:1fr!important;gap:10px!important}
+body.tg .tg-macro-card{display:grid!important;grid-template-columns:48px minmax(0,1fr)!important;gap:10px!important;align-items:center!important;padding:10px 12px!important}
+body.tg .tg-macro-card>div{min-width:0!important}
+body.tg .tg-macro-top{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px 8px!important;line-height:1.4!important}
+body.tg .tg-macro-top b{color:#fff!important;font-size:19px!important;white-space:nowrap}
+body.tg .tg-macro-top span{color:var(--df-text)!important;font-weight:700}
+body.tg .tg-macro-top em{position:static!important;margin-inline-start:auto;background:var(--df-gold)!important;color:var(--df-on-gold)!important;border-radius:999px;padding:2px 10px;font-weight:800;font-style:normal;white-space:nowrap}
+body.tg .tg-macro-sub{color:#e8dfc8!important;font-size:12.5px!important;line-height:1.5!important;margin-top:2px}
+body.tg .tg-mbar{height:8px!important;border-radius:999px;background:var(--df-track)!important;overflow:hidden;margin-top:6px}
+body.tg .tg-mbar i{display:block;height:100%;border-radius:999px}
+body.tg .tg-kcal-ring{--ring-size:152px!important;--ring-stroke:12px;margin-inline:auto!important}
+body.tg .tg-kcal-ring>i{padding:10px!important;gap:2px!important;overflow:hidden!important}
+body.tg .tg-kcal-ring svg{width:22px!important;height:22px!important;stroke:var(--df-gold)!important;fill:none!important;stroke-width:2}
+body.tg .tg-kcal-ring b{font-size:27px!important;color:#fff!important;max-width:100%;overflow-wrap:anywhere}
+body.tg .tg-kcal-ring span{color:#e8dfc8!important;font-size:11px!important;max-width:92px}
+body.tg .tg-kcal-ring em{inset-inline-end:auto!important;left:50%!important;transform:translateX(-50%);bottom:-10px!important}
+body.tg .tg-water-stage{padding:10px!important}
+body.tg .tg-glass-btn{display:grid!important;place-items:center!important;gap:4px!important;width:118px!important;min-height:132px!important;padding:8px!important}
+body.tg .tg-glass{width:54px!important;height:76px!important}
+body.tg .tg-glass-pct{color:#fff!important;font-weight:800!important;font-size:17px!important;line-height:1.2}
+body.tg .tg-glass-hint{color:#e0f2fe!important;margin-top:0!important;font-size:11.5px!important}
+body.tg .tg-water-big{font-size:21px!important;font-weight:800;text-align:right;margin:10px 0 6px!important;color:#fff!important}
+body.tg .tg-water-bar{height:10px!important;border-radius:999px;background:var(--df-track)!important;overflow:hidden}
+body.tg .tg-water-bar i{display:block;height:100%;background:#38bdf8!important;border-radius:999px}
+body.tg .tg-water-btns{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;margin-top:10px}
+body.tg .tg-water-btns button{min-height:48px!important;padding:6px 2px!important;border-radius:12px!important;background:var(--df-raised)!important;color:#fff!important;border:1px solid var(--df-border)!important;font-weight:700;white-space:nowrap}
+body.tg .tg-note{color:#e8dfc8!important;line-height:1.6!important}
+body.tg .tg-week-ring{--ring-size:118px!important;margin:4px auto 10px!important}
+body.tg .tg-week-ring>i{padding:8px!important;gap:2px!important}
+body.tg .tg-week-ring b{color:var(--df-gold)!important;font-size:29px!important;line-height:1.15}
+body.tg .tg-week-ring span{color:#fff!important;font-size:12px!important;font-weight:700}
+body.tg .tg-week-days{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:6px!important;align-items:end!important;min-height:56px;margin-top:8px}
+body.tg .tg-week-days>*{border-radius:8px 8px 4px 4px!important;min-height:8px}
+body.tg .tg-week-legend{display:grid!important;gap:6px!important;margin-top:10px}
+body.tg .tg-week-legend>*{display:flex!important;align-items:center!important;gap:8px!important;color:#fff!important;line-height:1.5}
+body.tg .tg-days{display:grid!important;grid-template-columns:1fr!important;gap:10px!important}
+body.tg .tg-day{display:block!important;width:100%!important;text-align:right!important;padding:12px!important;border-radius:14px!important;background:var(--df-raised)!important;border:1px solid var(--df-border)!important;color:#fff!important}
+body.tg .tg-day-title,body.tg .tg-day-sub,body.tg .tg-plan-title,body.tg .tg-plan-sub{display:block!important;text-align:right!important;margin-inline:0!important;padding-inline:0!important;color:#fff!important;line-height:1.5!important}
+body.tg .tg-day-sub,body.tg .tg-plan-sub{color:#e8dfc8!important}
+body.tg .tg-plan-hero,body.tg .tg-days-card{text-align:right!important}
+body.tg .tg-plan-stats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+body.tg .tg-plan-stat{text-align:center!important;padding:8px 4px!important;color:#fff!important}
+@media(min-width:700px){body.tg .tg-pair{grid-template-columns:1fr 1fr!important}body.tg .tg-diet-grid{grid-template-columns:minmax(0,1fr) auto!important}}
