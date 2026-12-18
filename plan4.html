@@ -95,7 +95,7 @@ else document.documentElement.classList.add('gender-pending');
 <script src="supabase-v180.js?v=180"></script>
 <script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=2"></script>
 <script src="ex-simple.js?v=4"></script>
-<script src="muscle-map.js?v=195"></script>
+<script src="muscle-map.js?v=daymuscle1"></script>
 <script>
 (function(){
   "use strict";
@@ -254,6 +254,31 @@ else document.documentElement.classList.add('gender-pending');
       var dc=$("daysCount");
       if(dc){dc.hidden=false;dc.textContent=groups.length===1?"يوم واحد":groups.length===2?"يومان":groups.length+(groups.length<=10?" أيام":" يوم");}
       var dayNo=0;
+      /* one distinct muscle image per day card: the day's own muscles
+         (label first, then its exercises in order), never repeating a
+         muscle already shown on an earlier card while this day has
+         another real muscle to show. Accessory-only muscles
+         (cardio/calves/abs) don't hijack a day whose label names
+         nothing. A true repeat (same focus, no other muscle) flips
+         the zoom so the pose still differs. */
+      var usedMuscle={};
+      function dayMuscle(g){
+        var names=g.ex.map(function(x){return x.name});
+        var cands=window.MUSCLES_OF?window.MUSCLES_OF(g.label,names):[];
+        var labelled=window.MUSCLES_OF?window.MUSCLES_OF(g.label,[]):[];
+        if(!labelled.length){
+          var acc={cardio:1,calves:1,abs:1};
+          cands=cands.filter(function(m){return !acc[m]})
+            .concat(cands.filter(function(m){return acc[m]}));
+        }
+        var pick=null;
+        for(var i=0;i<cands.length;i++)
+          if(!usedMuscle[cands[i]]){pick=cands[i];break}
+        if(!pick)pick=cands[0]||null;
+        var variant=pick?(usedMuscle[pick]||0):0;
+        if(pick)usedMuscle[pick]=variant+1;
+        return {m:pick,variant:variant};
+      }
       $("days").innerHTML=groups.map(function(g){
         dayNo++;
         var title=g.rest?"يوم راحة":(g.label||("يوم "+dayNo));
@@ -270,7 +295,8 @@ else document.documentElement.classList.add('gender-pending');
         }
         var pct=g.totalSets>0?Math.min(100,Math.round(g.doneSets/g.totalSets*100)):0;
         var statusCls=g.rest?"rest":g.statusCls;
-        var inner='<span class="tg-day-top"><img class="tg-muscle-ico" data-m="'+(window.MUSCLE_OF(g.label,g.ex.map(function(x){return x.name}).join(" "))||"")+'" src="'+window.MUSCLE_ICON(g.label,g.ex.map(function(x){return x.name}).join(" "))+'" alt="عضلة اليوم" width="520" height="780" loading="lazy" decoding="async"><span class="tg-day-num">'+dayNo+'</span>'
+        var dm=g.rest?{m:null,variant:0}:dayMuscle(g);
+        var inner='<span class="tg-day-top"><img class="tg-muscle-ico" data-m="'+(dm.m||"")+'" data-variant="'+dm.variant+'"'+(dm.variant?' style="transform:scaleX(-1)"':"")+' src="'+window.MUSCLE_ZOOM(dm.m)+'" alt="عضلة اليوم'+(dm.m&&window.MUSCLE_NAME[dm.m]?": "+window.MUSCLE_NAME[dm.m]:"")+'" width="520" height="780" loading="lazy" decoding="async"><span class="tg-day-num">'+dayNo+'</span>'
           +(g.rest?"":'<span class="tg-day-go"><svg viewBox="0 0 24 24" aria-hidden="true">'
             +'<path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span>')
           +'</span>'
