@@ -1,0 +1,57 @@
+/* v190 girls: rose quartz everywhere, compact, text visible, no dark/empty */
+html.gender-female body.tg{background:#fdf3f6!important;color:#35202a!important}
+html.gender-female body.tg :is(.tg-card,.card,.panel,.tg-tile,.tg-stat,.tg-meas,.tg-day,.tg-ex,.tg-meal,.tg-meal-row,.tg-meal-row2,.tg-item-row,.tg-set-row,.tg-list-row,.tg-mrow,.tg-hero-stat,.tg-plan-stat,.tg-day-stat,.tg-topstat,.tg-shortcut,.tg-check-hero,.tg-water-stage,.tg-glass,.ex,.set,.tg-log,.tg-notif2,.tg-menu-row,.tg-summary,.tg-session,.tg-wo-stats span){background:#fff0f5!important;border:1px solid #efcbd8!important;color:#35202a!important;box-shadow:none!important}
+html.gender-female body.tg :is(h1,h2,h3,b,strong,.tg-name,.tg-day-title,.tg-item-name,.tg-meal-name,.tg-ex-name){color:#35202a!important}
+html.gender-female body.tg :is(p,span,small,em,.tg-note,.tg-date,.tg-item-sub,.tg-day-sub,.tg-meal-meta,.tg-ex-sub,.tg-row-sub,.tg-macro-sub,.tg-ts-sub,.tg-ts-label){color:#6f4353!important;opacity:1!important}
+html.gender-female body.tg :is(.tg-chip,.tg-pill,.tg-status,.tg-day-tag,.tg-muscle-chip,.tg-time-chip,.chip,.pill,.tg-diet-chip,.tg-fchip,.tg-tab){background:#fae0e9!important;border:1px solid #d98aa5!important;color:#7c2442!important}
+html.gender-female body.tg :is(.tg-btn-secondary,.tg-btn-ghost,.tbtns button,.tg-energy button,.tg-water-btns button,.tg-rest-btns button){background:#fff0f5!important;border:1.5px solid #d98aa5!important;color:#7c2442!important}
+html.gender-female body.tg :is(.tg-btn-primary,.tg-btn-gold,.tg-btn-green,.tg-meal-all.on,.tg-diet-chip.on,.tg-fchip.on,.tg-tab.on,.tbtns button.on){background:#9c2f52!important;border-color:#9c2f52!important;color:#fff!important}
+html.gender-female body.tg :is(.tg-btn-primary,.tg-btn-gold,.tg-btn-green) *{color:#fff!important}
+html.gender-female body.tg :is(.tg-head-ico,.tg-tile-ico,.tg-ts-ico,.tg-sc-ico,.tg-muscle-ico,.tg-rest-ico,.tg-day-num){background:#f9dbe6!important;border:1px solid #eeb9ca!important;color:#8f2f4e!important}
+html.gender-female body.tg :is(.tg-head-ico,.tg-tile-ico,.tg-ts-ico,.tg-sc-ico,.tg-rest-ico) svg{stroke:#8f2f4e!important;color:#8f2f4e!important;fill:none!important;opacity:1!important}
+html.gender-female body.tg svg{opacity:1!important}
+/* compact: every box sized to content */
+html.gender-female body.tg .tg-wrap{padding:10px 10px calc(96px + env(safe-area-inset-bottom,0px))!important}
+html.gender-female body.tg :is(.tg-card,.card,.panel){padding:10px!important;margin:0 0 8px!important;min-height:0!important}
+html.gender-female body.tg :is(.tg-pair,.tg-topstats,.tg-shortcuts,.tg-statgrid,.tg-meas-grid,.tg-days,.tg-meal-macros,.tg-diet-grid,.tg-week-grid,.grid,.cards){gap:8px!important;margin-bottom:8px!important}
+html.gender-female body.tg .tg-card-head{margin:0 0 8px!important;min-height:0!important}
+/* meal components: use the space, 160 never breaks */
+html.gender-female body.tg .tg-item-rows{display:grid!important;gap:6px!important}
+html.gender-female body.tg .tg-item-row{display:grid!important;grid-template-columns:44px minmax(0,1fr) 62px!important;gap:8px!important;align-items:center!important;width:100%!important;padding:8px 10px!important;min-height:56px!important;margin:0!important;text-align:right!important;overflow-wrap:normal!important}
+html.gender-female body.tg .tg-item-row>span:nth-child(2){min-width:0!important;text-align:right!important}
+html.gender-female body.tg .tg-item-name{display:block!important;font-size:16px!important;font-weight:800!important;line-height:1.35!important;color:#35202a!important}
+html.gender-female body.tg .tg-item-sub{display:block!important;font-size:13px!important;line-height:1.45!important;color:#6f4353!important;overflow-wrap:normal!important}
+html.gender-female body.tg .tg-item-box{width:36px!important;height:36px!important;margin-inline:auto!important;border-radius:11px!important;border:2px solid #d98aa5!important;background:#fff!important;color:#9c2f52!important;display:grid!important;place-items:center!important}
+html.gender-female body.tg .tg-item-box svg{width:19px!important;height:19px!important;stroke:#9c2f52!important;fill:none!important}
+html.gender-female body.tg .tg-item-row.is-ok{background:#e9f5ee!important;border-color:#a9d3ba!important}
+html.gender-female body.tg .tg-item-row.is-ok .tg-item-box{background:#35704f!important;border-color:#35704f!important;color:#fff!important}
+html.gender-female body.tg .tg-item-row.is-ok .tg-item-box svg{stroke:#fff!important}
+html.gender-female body.tg .tg-item-row.is-ok .tg-item-name{color:#35202a!important;text-decoration:none!important}
+html.gender-female body.tg .tg-item-kcal{white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important;text-align:center!important;font-size:18px!important;font-weight:900!important;line-height:1.15!important;color:#9c2f52!important;font-variant-numeric:tabular-nums!important}
+html.gender-female body.tg .tg-item-kcal span{display:block!important;white-space:nowrap!important;font-size:11px!important;font-weight:700!important;color:#6f4353!important}
+html.gender-female body.tg .tg-btn-row{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin:0 0 8px!important}
+html.gender-female body.tg .tg-btn{min-height:48px!important;display:grid!important;place-items:center!important;text-align:center!important;padding:8px 10px!important}
+/* body composition / measurements icons rose, compact tiles */
+html.gender-female body.tg :is(.tg-statgrid,.tg-meas-grid){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+html.gender-female body.tg .tg-statgrid2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html.gender-female body.tg :is(.tg-tile,.tg-meas){padding:9px 6px!important;min-height:0!important;text-align:center!important}
+html.gender-female body.tg .tg-tile-ico{width:38px!important;height:38px!important;margin:0 auto 5px!important;border-radius:12px!important;display:grid!important;place-items:center!important}
+html.gender-female body.tg .tg-tile-ico svg{width:21px!important;height:21px!important;stroke:#8f2f4e!important;fill:none!important;stroke-width:2!important}
+/* program days: girl pose image per card, compact, visible */
+html.gender-female body.tg .tg-days{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+html.gender-female body.tg .tg-day{display:block!important;padding:9px!important;min-height:0!important;text-align:right!important}
+html.gender-female body.tg .tg-day-top{display:flex!important;align-items:flex-start!important;gap:6px!important;margin:0 0 6px!important}
+html.gender-female body.tg .tg-muscle-ico{width:58px!important;height:76px!important;object-fit:contain!important;object-position:bottom center!important;background:#f9dbe6!important;border:1px solid #eeb9ca!important;border-radius:12px!important;filter:drop-shadow(0 3px 3px rgba(124,36,66,.25))!important}
+html.gender-female body.tg .tg-day-num{min-width:34px!important;height:34px!important;border-radius:11px!important;display:grid!important;place-items:center!important;font-weight:900!important;color:#7c2442!important}
+html.gender-female body.tg .tg-day-title{font-size:15px!important;font-weight:800!important;line-height:1.4!important}
+html.gender-female body.tg .tg-day-sub{font-size:12.5px!important;line-height:1.45!important}
+html.gender-female body.tg .tg-day-go{margin-inline-start:auto!important;color:#8f2f4e!important}
+html.gender-female body.tg .tg-day-go svg{stroke:#8f2f4e!important;fill:none!important}
+html.gender-female body.tg .tg-day-prog{background:#f3d3df!important}
+html.gender-female body.tg .tg-day-prog i{background:#b83a63!important}
+/* character: soft real contact shadow, no empty side space */
+html.gender-female body.tg .tg-header{display:flex!important;align-items:flex-end!important;gap:8px!important;min-height:0!important;padding:6px 2px 8px!important}
+html.gender-female body.tg .tg-header-text{flex:1 1 auto!important;min-width:0!important}
+html.gender-female body.tg :is(.tg-char,[data-char]){position:relative!important;flex:0 0 auto!important;pointer-events:none!important}
+html.gender-female body.tg :is(.tg-char,[data-char])::after{content:""!important;position:absolute!important;left:12%!important;right:12%!important;bottom:1px!important;height:12px!important;border-radius:50%!important;background:radial-gradient(ellipse at center,rgba(124,36,66,.38) 0%,rgba(124,36,66,.16) 55%,rgba(124,36,66,0) 75%)!important;filter:blur(2px)!important;z-index:0!important}
+html.gender-female body.tg :is(.tg-char,[data-char]) img{position:relative!important;z-index:1!important;filter:drop-shadow(0 5px 6px rgba(124,36,66,.20))!important}
