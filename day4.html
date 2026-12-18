@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#111318">
 <link rel="stylesheet" href="trainee-gold.css?v=68">
   <link rel="stylesheet" href="day-hero-v1.css?v=1">
-<link rel="manifest" href="manifest-trainee.json?v=drfit3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"><style>@media(max-width:900px){.tg-wrap,body.tg-dark .tg-wrap{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}</style><link rel="icon" type="image/png" sizes="32x32" href="drfit-icon-32.png?v=drfit3"><link rel="icon" type="image/png" sizes="192x192" href="drfit-icon-192.png?v=drfit3"><link rel="apple-touch-icon" sizes="180x180" href="drfit-icon-180.png?v=drfit3"><link rel="shortcut icon" href="favicon-drfit.ico?v=drfit3"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="يوم التمرين — Dr Fit"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="يوم التمرين — Dr Fit"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><link rel="stylesheet" href="trainee-fix.css?v=compact107"><script>/* pre-paint gender gate: cached gender only, never male default */
+<link rel="manifest" href="manifest-trainee.json?v=drfit3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dr Fit"><style>@media(max-width:900px){.tg-wrap,body.tg-dark .tg-wrap{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}</style><link rel="icon" type="image/png" sizes="32x32" href="drfit-icon-32.png?v=drfit3"><link rel="icon" type="image/png" sizes="192x192" href="drfit-icon-192.png?v=drfit3"><link rel="apple-touch-icon" sizes="180x180" href="drfit-icon-180.png?v=drfit3"><link rel="shortcut icon" href="favicon-drfit.ico?v=drfit3"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="يوم التمرين — Dr Fit"><meta property="og:description" content="تطبيق د. إسلام راشد للمتدربين — تمارين وتغذية ومتابعة كل يوم."><meta property="og:image" content="https://dr-eslam.de5.net/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="يوم التمرين — Dr Fit"><meta name="twitter:description" content="تطبيق د. إسلام راشد للمتدربين — تمارين وتغذية ومتابعة كل يوم."><meta name="twitter:image" content="https://dr-eslam.de5.net/og-cover.png"><link rel="stylesheet" href="trainee-fix.css?v=compact107"><script>/* pre-paint gender gate: cached gender only, never male default */
 (function(){try{var s=null;for(var k=0;k<localStorage.length;k++){var key=localStorage.key(k);if(key&&/^sb-.*-auth-token$/.test(key)){s=JSON.parse(localStorage.getItem(key));break}}
 var uid=new URLSearchParams(location.search).get('client')||(s&&s.user&&s.user.id);
 var c=JSON.parse(localStorage.getItem('drfit-gender')||'null');
@@ -17,7 +17,7 @@ var g=(uid&&c&&c.id===uid&&c.g)?c.g:((!uid&&c&&c.g)?c.g:'');
 if(g){window.TRAINEE_GENDER=g;document.documentElement.classList.add('gender-'+g)}
 else document.documentElement.classList.add('gender-pending');
 }catch(e){document.documentElement.classList.add('gender-pending')}})();
-</script><link rel="stylesheet" href="internal-light.css?v=130"><link rel="stylesheet" href="trainee-dark-v177.css?v=177"><link rel="stylesheet" href="colors-v179.css?v=1793" data-v179><link rel="stylesheet" href="freeze-v180.css?v=186" data-v180></head>
+</script><link rel="stylesheet" href="internal-light.css?v=130"><link rel="stylesheet" href="trainee-dark-v177.css?v=177"><link rel="stylesheet" href="colors-v179.css?v=1793" data-v179><link rel="stylesheet" href="freeze-v180.css?v=187" data-v180></head>
 <body class="page-day4 v179-dark tg tg-dark">
 <div class="tg-wrap">
 
@@ -35,7 +35,7 @@ else document.documentElement.classList.add('gender-pending');
 
   <section class="tg-card tg-empty" id="emptyState" hidden>
     
-    <p id="emptyTxt">سجّل الدخول أولًا لعرض تمرينك.</p>
+    <p id="emptyTxt">سجّل دخولك عشان تمرينك تظهر.</p>
     <a class="tg-btn" href="login.html">تسجيل الدخول</a>
   </section>
 
@@ -52,7 +52,7 @@ else document.documentElement.classList.add('gender-pending');
           <div class="tg-ring tg-day-ring" id="dayRing"><i id="dayRingTxt">—<span>من اليوم</span></i></div>
           <div>
             <div class="tg-row-title" id="doneTxt">—</div>
-            <div class="tg-row-sub" id="volTxt">حجم الجلسة: غير مسجل</div>
+            <div class="tg-row-sub" id="volTxt">حجم الجلسة: مش متسجل</div>
           </div>
         </div>
       </div>
@@ -67,7 +67,7 @@ else document.documentElement.classList.add('gender-pending');
       </div>
     
       <div class="tg-char tg-char-day" id="heroChar" data-char="explain" aria-hidden="true"></div>
-      <button type="button" class="tg-char-tap tg-char-tap-day" id="charTap" aria-label="رسالة تحفيزية من الشخصية"></button>
+      <button type="button" class="tg-char-tap tg-char-tap-day" id="charTap" aria-label="رسالة من الشخصية"></button>
       <div class="tg-bubble" id="charBubble" aria-live="polite"></div></section>
 
     <p class="tg-note" id="coachNote" hidden></p>
@@ -94,12 +94,12 @@ else document.documentElement.classList.add('gender-pending');
           <h2>ملخص الجلسة</h2>
         </div>
         <div class="tg-week-rows">
-          <p><span>تمارين مكتملة</span><b id="sumEx">غير مسجل</b></p>
-          <p><span>مجموعات مسجلة</span><b id="sumSets">غير مسجل</b></p>
-          <p><span>حجم الجلسة</span><b id="sumVol">غير مسجل</b></p>
-          <p><span>مدة آخر جلسة</span><b id="sumLast">غير مسجل</b></p>
+          <p><span>تمارين مكتملة</span><b id="sumEx">مش متسجل</b></p>
+          <p><span>مجموعات مسجلة</span><b id="sumSets">مش متسجل</b></p>
+          <p><span>حجم الجلسة</span><b id="sumVol">مش متسجل</b></p>
+          <p><span>مدة آخر جلسة</span><b id="sumLast">مش متسجل</b></p>
         </div>
-        <div class="tg-btn-row"><a class="tg-btn tg-btn-secondary tg-btn-wide" href="progress4.html">عرض التقدم</a></div>
+        <div class="tg-btn-row"><a class="tg-btn tg-btn-secondary tg-btn-wide" href="progress4.html">تقدمك</a></div>
       </section>
     </div>
 
@@ -126,7 +126,7 @@ else document.documentElement.classList.add('gender-pending');
 
 <div class="tg-toast" id="toast" role="status" aria-live="polite"></div>
 
-<nav class="tg-nav" aria-label="التنقل الرئيسي">
+<nav class="tg-nav" aria-label="التنقل">
   <a href="gold-home.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 10.8 12 4l7.5 6.8V19a1.6 1.6 0 0 1-1.6 1.6h-3.4v-5.4h-5v5.4H6.1A1.6 1.6 0 0 1 4.5 19z"/></svg><span>الرئيسية</span></a>
   <a href="plan4.html" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 6.8v10.4M17.2 6.8v10.4M3.9 9.4v5.2M20.1 9.4v5.2M6.8 12h10.4"/></svg><span>التمارين</span></a>
   <a href="diet.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5h16"/><path d="M5.5 16.5a6.5 6.5 0 0 1 13 0"/><path d="M12 10V8.2"/><circle cx="12" cy="6.8" r="1.1"/><path d="M3.5 19.5h17"/></svg><span>التغذية</span></a>
@@ -169,7 +169,7 @@ else document.documentElement.classList.add('gender-pending');
     clearTimeout(toastT);toastT=setTimeout(function(){m.classList.remove("show")},2800)}
 
   /* ---- character interactivity (image character: transform/shadow/bubble) ---- */
-  var LINES=["يلا، مجموعة واحدة في كل مرة.","ركّز في الأداء قبل الوزن.","برافو، كمّل بنفس القوة.","اشرب مياه وخد نفسك.","آخر مجموعة هي اللي بتعمل الفرق."];
+  var LINES=["يلا، مجموعة في كل مرة.","ركّز في الأداء قبل الوزن.","برافو، كمّل بنفس القوة.","اشرب مياه وخد نفسك.","آخر مجموعة هي اللي بتعمل الفرق."];
   var lineIdx=0,bubbleT=null,flexT=null;
   function charReact(text){
     var char=$("heroChar"),bubble=$("charBubble"),card=$("heroCard");
@@ -283,12 +283,12 @@ else document.documentElement.classList.add('gender-pending');
       +'<span class="tg-ex-num">'+(i+1)+'</span><img alt="" width="800" height="450" loading="lazy" decoding="async" fetchpriority="low"><b>بداية / نهاية</b></button>'
       +'<div><h3 class="tg-ex-title">'+esc(window.EX_SIMPLE?EX_SIMPLE(x.name):(x.name||"تمرين"))+'</h3>'
       +'<p class="tg-ex-sub">'+n+' مجموعة'+(x.section_label?" · "+esc(x.section_label):"")+'</p>'
-      +'<p class="tg-ex-last">آخر أداء: '+esc(prevTxt(x.id))+'</p>'
+      +'<p class="tg-ex-last">آخر مرة: '+esc(prevTxt(x.id))+'</p>'
       +(note?'<p class="tg-ex-note">'+esc(note)+'</p>':"")
       +'</div>'
       +'<span class="tg-muscle-tag"><img class="tg-muscle-ico" src="'+window.MUSCLE_ICON(x.name,x.section_label)+'" alt="العضلة المستهدفة" width="520" height="780" loading="lazy" decoding="async"><b>'+esc(window.MUSCLE_NAME[window.MUSCLE_OF(x.name,x.section_label)]||"العضلة")+'</b></span>'
       +'<span class="tg-ex-count">'+dc+"/"+n+'</span></div>'
-      +'<div class="tg-set-head"><span>المجموعة</span><span>آخر أداء</span>'+(window.NO_WEIGHT?"":'<span>كجم</span>')+'<span>عدة</span><span></span></div>'
+      +'<div class="tg-set-head"><span>المجموعة</span><span>آخر مرة</span>'+(window.NO_WEIGHT?"":'<span>كجم</span>')+'<span>عدة</span><span></span></div>'
       +rows+'</article>';
   }
 
@@ -301,14 +301,14 @@ else document.documentElement.classList.add('gender-pending');
   function paint(){
     var t=totals(),pct=t.tot?Math.round(t.done/t.tot*100):0;
     set("stEx",ex.length);set("stSets",t.tot);set("stDone",t.done);
-    set("doneTxt",t.done+" من "+(t.tot===1?"مجموعة واحدة":t.tot===2?"مجموعتين":t.tot+(t.tot<=10?" مجموعات":" مجموعة")));
-    set("volTxt","حجم الجلسة: "+(t.vol?fmt(t.vol)+" كجم":"غير مسجل"));
+    set("doneTxt",t.done+" من "+(t.tot===1?"مجموعة":t.tot===2?"مجموعتين":t.tot+(t.tot<=10?" مجموعات":" مجموعة")));
+    set("volTxt","حجم الجلسة: "+(t.vol?fmt(t.vol)+" كجم":"مش متسجل"));
     $("dayRing").style.setProperty("--p",pct+"%");
     $("dayRingTxt").innerHTML=pct+"%<span>من اليوم</span>";
-    set("sumEx",ex.length?t.doneEx+" من "+ex.length:"غير مسجل");
-    set("sumSets",t.tot?t.done+" من "+t.tot:"غير مسجل");
-    set("sumVol",t.vol?fmt(t.vol)+" كجم":"غير مسجل");
-    set("sumLast",lastSess?fmtDur(lastSess.ms):"غير مسجل");
+    set("sumEx",ex.length?t.doneEx+" من "+ex.length:"مش متسجل");
+    set("sumSets",t.tot?t.done+" من "+t.tot:"مش متسجل");
+    set("sumVol",t.vol?fmt(t.vol)+" كجم":"مش متسجل");
+    set("sumLast",lastSess?fmtDur(lastSess.ms):"مش متسجل");
     var arDay=String(dayNo); /* Latin digits */
     if(ex[0]&&ex[0].section_label){
       var lab=String(ex[0].section_label).replace(/^\s*يوم\s*[٠-٩0-9]+\s*[—\-–·:\s]*/,"").trim();
@@ -330,7 +330,7 @@ else document.documentElement.classList.add('gender-pending');
     }
     $("dyList").innerHTML=ex.length?ex.map(exCard).join("")
       :'<section class="tg-card tg-empty">'
-       +'<p>لا توجد تمارين مسجلة في هذا اليوم بعد.</p>'
+       +'<p>لسه مفيش تمارين مسجلة في هذا اليوم بعد.</p>'
        +'<a class="tg-btn" href="plan4.html">عرض أيام البرنامج</a></section>';
     ekFill();
     (function(){var h=decodeURIComponent((location.hash||"").replace(/^#ex-/,""));
@@ -370,7 +370,7 @@ else document.documentElement.classList.add('gender-pending');
       .upsert(rec,{onConflict:"client_id,exercise_id,log_date,set_no"});
     if(r.error){
       var r2=await db.from("set_logs").insert(rec);
-      if(r2.error){busy=false;toast("تعذر الحفظ، حاول مرة أخرى");return}
+      if(r2.error){busy=false;toast("ما اتحفظش، جرّب تاني");return}
     }
     busy=false;
     doneSet.add(id+"|"+setNo);
@@ -397,9 +397,9 @@ else document.documentElement.classList.add('gender-pending');
       try{
         var r=await db.from("workout_sessions").insert(row)
           .select("id,started_at,finished_at,duration_min").single();
-        if(r.error)toast("التمرين انتهى، لكن المدة لم تحفظ");
+        if(r.error)toast("التمرين خلص، بس الوقت ما اتحفظش");
         else{lastSess={ms:dur};paint()}
-      }catch(e){toast("التمرين انتهى، لكن المدة لم تحفظ")}
+      }catch(e){toast("التمرين خلص، بس الوقت ما اتحفظش")}
     }else{
       sess={start:Date.now()};saveSess();paintSess();
       toast("بدأ التمرين، بالتوفيق");charReact("يلا بينا، أول مجموعة!");
@@ -426,7 +426,7 @@ else document.documentElement.classList.add('gender-pending');
     var r=await db.from("set_logs")
       .upsert(all,{onConflict:"client_id,exercise_id,log_date,set_no"});
     busy=false;
-    if(r.error){toast("تعذر إنهاء اليوم، حاول مرة أخرى");return}
+    if(r.error){toast("اليوم ما خلصش، جرّب تاني");return}
     all.forEach(function(a){
       doneSet.add(a.exercise_id+"|"+a.set_no);
       var i=logs.findIndex(function(l){
@@ -437,7 +437,7 @@ else document.documentElement.classList.add('gender-pending');
     charReact("يوم كامل خلص، برافو عليك!");
   });
 
-  if(!window.supabase||!window.SB){showEmpty("تعذر تحميل البيانات، حدّث الصفحة.");return}
+  if(!window.supabase||!window.SB){showEmpty("البيانات ما اتحملتش، حدّث الصفحة.");return}
   db=supabase.createClient(window.SB.url,window.SB.key,window.SB_OPTS);
   var q=function(p){return Promise.resolve(p).catch(function(e){return{data:null,error:e}})};
 
