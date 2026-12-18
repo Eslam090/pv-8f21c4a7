@@ -10,7 +10,7 @@
     ["triceps",/ترايسبس|تراي|tricep|ديبس|dips|بوش داون|pushdown/i],
     ["biceps",/بايسبس|باي|bicep|كيرل|curl|هامر|hammer/i],
     ["shoulders",/كتف|أكتاف|اكتاف|shoulder|ميلتري|military|رفرفة|لateral|أوفرهيد|overhead/i],
-    ["back",/ظهر|سحب|لات|عقلة|back|row|lat|pull|ديدليفت|deadlift/i],
+    ["back",/ظهر|سحب|لات|عقلة|back|row|\blat\b|pull|ديدليفت|deadlift/i],
     ["legs",/رجل|أرجل|ارجل|فخذ|سكوات|ليج|squat|leg|lunge|لانج|هامسترنج|hamstring/i],
     ["chest",/صدر|بنش|chest|bench|فلاي|fly|ضغط صدر|push.?up|بوش أب/i]
   ];
