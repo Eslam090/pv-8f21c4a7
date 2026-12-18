@@ -15,7 +15,7 @@ var g=(uid&&c&&c.id===uid&&c.g)?c.g:((!uid&&c&&c.g)?c.g:'');
 if(g){window.TRAINEE_GENDER=g;document.documentElement.classList.add('gender-'+g)}
 else document.documentElement.classList.add('gender-pending');
 }catch(e){document.documentElement.classList.add('gender-pending')}})();
-</script><link rel="stylesheet" href="internal-light.css?v=130"><link rel="stylesheet" href="internal-light2.css?v=134"><link rel="stylesheet" href="trainee-dark-v177.css?v=177"><link rel="stylesheet" href="colors-v179.css?v=1793" data-v179><link rel="stylesheet" href="freeze-v180.css?v=182" data-v180></head>
+</script><link rel="stylesheet" href="internal-light.css?v=130"><link rel="stylesheet" href="internal-light2.css?v=134"><link rel="stylesheet" href="trainee-dark-v177.css?v=177"><link rel="stylesheet" href="colors-v179.css?v=1793" data-v179><link rel="stylesheet" href="freeze-v180.css?v=183" data-v180></head>
 <body class="page-diet v179-dark tg tg-dark">
 <div class="tg-wrap">
 
@@ -49,7 +49,7 @@ else document.documentElement.classList.add('gender-pending');
           <div class="tg-macro-card tg-acc tg-acc-purple">
             <img src="assets/diet/macro-protein.svg" alt="" width="480" height="480" loading="lazy" decoding="async">
             <div>
-              <div class="tg-macro-top"><b id="mP">—</b><span>بروتين</span><em id="pP">—</em></div>
+              <div class="tg-macro-top"><span class="tg-macro-name">بروتين</span><b id="mP">—</b><span class="tg-macro-unit">جم</span><em id="pP">—</em></div>
               <div class="tg-macro-sub" id="sP">غير مسجل</div>
               <div class="tg-mbar"><i id="bP"></i></div>
             </div>
@@ -57,7 +57,7 @@ else document.documentElement.classList.add('gender-pending');
           <div class="tg-macro-card tg-acc tg-acc-blue">
             <img src="assets/diet/macro-carbs.svg" alt="" width="480" height="480" loading="lazy" decoding="async">
             <div>
-              <div class="tg-macro-top"><b id="mC">—</b><span>كارب</span><em id="pC">—</em></div>
+              <div class="tg-macro-top"><span class="tg-macro-name">كارب</span><b id="mC">—</b><span class="tg-macro-unit">جم</span><em id="pC">—</em></div>
               <div class="tg-macro-sub" id="sC">غير مسجل</div>
               <div class="tg-mbar"><i id="bC"></i></div>
             </div>
@@ -65,7 +65,7 @@ else document.documentElement.classList.add('gender-pending');
           <div class="tg-macro-card tg-acc tg-acc-green">
             <img src="assets/diet/macro-fat.svg" alt="" width="480" height="480" loading="lazy" decoding="async">
             <div>
-              <div class="tg-macro-top"><b id="mF">—</b><span>دهون</span><em id="pF">—</em></div>
+              <div class="tg-macro-top"><span class="tg-macro-name">دهون</span><b id="mF">—</b><span class="tg-macro-unit">جم</span><em id="pF">—</em></div>
               <div class="tg-macro-sub" id="sF">غير مسجل</div>
               <div class="tg-mbar"><i id="bF"></i></div>
             </div>
@@ -75,9 +75,10 @@ else document.documentElement.classList.add('gender-pending');
           <i>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3-2.5 4.6-2.5 7a2.6 2.6 0 0 0 5.2 0c0-1-.5-1.9-1.1-2.7 2 1.2 3.4 3.2 3.4 5.7a5.1 5.1 0 0 1-10.2 0C6.8 8.6 10.6 6.4 12 3z"/></svg>
             <b id="kNow">—</b>
-            <span id="kSub">سعرة مستهلكة اليوم</span>
+            <span id="kSub">سعرة</span>
+            <span id="kTarget">مستهلكة اليوم</span>
+            <em id="kPct">—</em>
           </i>
-          <em id="kPct">—</em>
         </div>
       </div>
       <div class="tg-diet-chips" id="dietChips">
@@ -247,18 +248,18 @@ else document.documentElement.classList.add('gender-pending');
     set("kNow",String(Math.round(sum.kcal)));
     if(target){
       var pct=Math.round(sum.kcal/target*100);
-      set("kSub","سعرة من "+Math.round(target));
+      set("kSub","سعرة");set("kTarget","من "+Math.round(target));
       set("kPct",pct+"%");
       $("kRing").style.setProperty("--p",Math.min(100,pct)+"%");
     }else{
-      set("kSub","سعرة مستهلكة اليوم");
+      set("kSub","سعرة");set("kTarget","مستهلكة اليوم");
       set("kPct","الهدف غير مسجل");
       $("kRing").style.setProperty("--p","0%");
     }
     [["protein_g","p","mP","sP","bP","pP"],["carbs_g","c","mC","sC","bC","pC"],
      ["fat_g","f","mF","sF","bF","pF"]].forEach(function(m){
       var got=Math.round(sum[m[1]]),tgt=PLAN?num(PLAN[m[0]]):null;
-      set(m[2],got+" جم");
+      set(m[2],String(got));
       if(tgt){
         var pc=Math.round(got/tgt*100);
         set(m[3],"من "+fmt(tgt)+" جم");
