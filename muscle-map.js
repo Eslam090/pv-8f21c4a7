@@ -32,6 +32,11 @@
     if(!g||!m)return "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 640'%3E%3C/svg%3E";
     return "assets/icons-muscle-zoom/"+g+"/"+m+".svg?v=194";
   };
+  /* dance days (girls): character dancing, one distinct pose per
+     dance day card, cycling 1..4 so no two neighbouring cards repeat */
+  window.DANCE_IMG=function(n){
+    return "assets/day-dance/female/dance-"+(((Number(n)||1)-1)%4+1)+".svg?v=196";
+  };
   window.MUSCLE_ICON=function(name,label){
     return window.MUSCLE_ZOOM(window.MUSCLE_OF(name,label));
   };
@@ -42,6 +47,12 @@
     if(!window.MUSCLE_GENDER())return;
     var rev={};Object.keys(window.MUSCLE_NAME||{}).forEach(function(k){rev[window.MUSCLE_NAME[k]]=k});
     document.querySelectorAll("img[data-m],.tg-muscle-ico,.tg-muscle-chip img,.tg-muscle-tag img,.tg-day-hero-img").forEach(function(im){
+      var dn=im.getAttribute("data-dance");
+      if(dn&&window.MUSCLE_GENDER()==="female"){
+        var dw=window.DANCE_IMG(dn);
+        if(im.getAttribute("src")!==dw)im.src=dw;
+        return;
+      }
       var m=im.getAttribute("data-m");
       if(!m){var mm=String(im.getAttribute("src")||"").match(/icons-muscle-zoom\/(?:female|male)\/(\w+)\.svg/);if(mm)m=mm[1];}
       if(!m){var b=im.parentElement&&im.parentElement.querySelector("b");if(b)m=rev[String(b.textContent||"").trim()];}

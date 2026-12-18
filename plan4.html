@@ -95,7 +95,7 @@ else document.documentElement.classList.add('gender-pending');
 <script src="supabase-v180.js?v=180"></script>
 <script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=2"></script>
 <script src="ex-simple.js?v=4"></script>
-<script src="muscle-map.js?v=daymuscle1"></script>
+<script src="muscle-map.js?v=dance1"></script>
 <script>
 (function(){
   "use strict";
@@ -262,6 +262,11 @@ else document.documentElement.classList.add('gender-pending');
          nothing. A true repeat (same focus, no other muscle) flips
          the zoom so the pose still differs. */
       var usedMuscle={};
+      var danceCount=0;
+      function isDanceDay(g){
+        var t=(g.label||"")+" "+g.ex.map(function(x){return x.name}).join(" ");
+        return /رقص|dance|belly/i.test(t);
+      }
       function dayMuscle(g){
         var names=g.ex.map(function(x){return x.name});
         var cands=window.MUSCLES_OF?window.MUSCLES_OF(g.label,names):[];
@@ -296,7 +301,9 @@ else document.documentElement.classList.add('gender-pending');
         var pct=g.totalSets>0?Math.min(100,Math.round(g.doneSets/g.totalSets*100)):0;
         var statusCls=g.rest?"rest":g.statusCls;
         var dm=g.rest?{m:null,variant:0}:dayMuscle(g);
-        var inner='<span class="tg-day-top"><img class="tg-muscle-ico" data-m="'+(dm.m||"")+'" data-variant="'+dm.variant+'"'+(dm.variant?' style="transform:scaleX(-1)"':"")+' src="'+window.MUSCLE_ZOOM(dm.m)+'" alt="عضلة اليوم'+(dm.m&&window.MUSCLE_NAME[dm.m]?": "+window.MUSCLE_NAME[dm.m]:"")+'" width="520" height="780" loading="lazy" decoding="async"><span class="tg-day-num">'+dayNo+'</span>'
+        var dance=(!g.rest&&isDanceDay(g))?(danceCount++%4)+1:0;
+        var danceSrc=(dance&&window.MUSCLE_GENDER&&window.MUSCLE_GENDER()==="female"&&window.DANCE_IMG)?window.DANCE_IMG(dance):null;
+        var inner='<span class="tg-day-top"><img class="tg-muscle-ico" data-m="'+(dm.m||"")+'"'+(dance?' data-dance="'+dance+'"':"")+' data-variant="'+dm.variant+'"'+(!dance&&dm.variant?' style="transform:scaleX(-1)"':"")+' src="'+(danceSrc||window.MUSCLE_ZOOM(dm.m))+'" alt="'+(dance?"الشخصية بترقص":"عضلة اليوم"+(dm.m&&window.MUSCLE_NAME[dm.m]?": "+window.MUSCLE_NAME[dm.m]:""))+'" width="520" height="780" loading="lazy" decoding="async"><span class="tg-day-num">'+dayNo+'</span>' 
           +(g.rest?"":'<span class="tg-day-go"><svg viewBox="0 0 24 24" aria-hidden="true">'
             +'<path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span>')
           +'</span>'
