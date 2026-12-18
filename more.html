@@ -15,7 +15,7 @@ var g=(uid&&c&&c.id===uid&&c.g)?c.g:((!uid&&c&&c.g)?c.g:'');
 if(g){window.TRAINEE_GENDER=g;document.documentElement.classList.add('gender-'+g)}
 else document.documentElement.classList.add('gender-pending');
 }catch(e){document.documentElement.classList.add('gender-pending')}})();
-</script><link rel="stylesheet" href="trainee-dark-v177.css?v=177"><link rel="stylesheet" href="colors-v179.css?v=1793" data-v179><link rel="stylesheet" href="freeze-v180.css?v=189" data-v180><link rel="stylesheet" href="girls-fix-v190.css?v=190"><link rel="stylesheet" href="girls-fix-v191.css?v=191"><link rel="stylesheet" href="girls-fix-v192.css?v=202">
+</script><link rel="stylesheet" href="trainee-dark-v177.css?v=177"><link rel="stylesheet" href="colors-v179.css?v=1793" data-v179><link rel="stylesheet" href="freeze-v180.css?v=189" data-v180><link rel="stylesheet" href="girls-fix-v190.css?v=190"><link rel="stylesheet" href="girls-fix-v191.css?v=191"><link rel="stylesheet" href="girls-fix-v192.css?v=203">
 <link rel="stylesheet" href="fix-v193.css?v=193"></head>
 <body class="page-more v179-dark tg tg-dark">
 <div class="tg-wrap">
@@ -70,7 +70,7 @@ else document.documentElement.classList.add('gender-pending');
         </button>
         <div class="tg-pwbox" id="installBox" hidden>
           <p class="tg-form-msg" id="installMsg" aria-live="polite"></p>
-          <p id="installSteps" style="margin:6px 0 0;line-height:1.7">للأيفون: افتح <b>سفاري</b> ← <b>المشاركة</b> ← <b>«إضافة إلى الشاشة الرئيسية»</b> ← <b>«إضافة»</b>، وهتلاقي التطبيق على شاشتك.</p>
+          <p id="installSteps" style="margin:6px 0 0;line-height:1.7">للأيفون: افتح <b>سفاري</b>، ثم <b>المشاركة</b>، ثم <b>إضافة إلى الشاشة الرئيسية</b>، ثم <b>إضافة</b>. وهتلاقي التطبيق على شاشتك.</p>
         </div>
         <button class="tg-menu-row tg-acc-green" id="rPw" type="button" aria-expanded="false">
           <span class="tg-menu-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10" width="15" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/><circle cx="12" cy="15" r="1.6"/></svg></span>
@@ -224,7 +224,7 @@ else document.documentElement.classList.add('gender-pending');
     if(dp){dp.prompt();dp=null;return}
     var b=$("installBox"),on=b.hidden;
     if(_ios){$("installMsg").textContent="على الأيفون التطبيق بينزل من سفاري كده:";$("installSteps").hidden=false}
-    else{$("installMsg").textContent="من قائمة المتصفح اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».";$("installSteps").hidden=true}
+    else{$("installMsg").textContent="من قائمة المتصفح اختار تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية.";$("installSteps").hidden=true}
     b.hidden=!on;$("rInstall").setAttribute("aria-expanded",on?"true":"false");
   });
 
