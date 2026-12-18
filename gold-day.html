@@ -154,7 +154,7 @@
 
 <script src="supabase-v180.js?v=180"></script>
 <script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=1"></script>
-<script src="exlib.js?v=lib3"></script>
+<script src="muscle-map.js?v=194"></script><script src="exlib.js?v=lib4"></script>
 <script src="gold-char.js?v=1"></script>
 <script>
 (function(){
@@ -225,7 +225,7 @@
   curEx=x;var im=$('#ovIm');
   im.width=800;im.height=450;im.loading='lazy';im.decoding='async';
   im.alt='بداية ونهاية تمرين '+String(x.name||'');
-  im.src='assets/icons-muscle/chest.svg';
+  im.src=window.MUSCLE_ICON?window.MUSCLE_ICON(x.name,x.section_label):'';
   $('#swS').classList.add('on');$('#swE').classList.add('on');
   $('#ov').classList.add('on');
   var slug=posterSlug(x),g=window.TRAINEE_GENDER;
