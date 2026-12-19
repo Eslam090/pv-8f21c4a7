@@ -17,7 +17,15 @@ else document.documentElement.classList.add('gender-pending');
 }catch(e){document.documentElement.classList.add('gender-pending')}})();
 </script><link rel="stylesheet" href="internal-light.css?v=130"><link rel="stylesheet" href="trainee-dark-v177.css?v=177"><link rel="stylesheet" href="colors-v179.css?v=1793" data-v179><link rel="stylesheet" href="freeze-v180.css?v=189" data-v180><link rel="stylesheet" href="girls-fix-v190.css?v=190"><link rel="stylesheet" href="girls-fix-v191.css?v=191"><link rel="stylesheet" href="girls-fix-v192.css?v=203">
 <link rel="stylesheet" href="fix-v193.css?v=193"><link rel="stylesheet" href="girls-food-v194.css?v=194">
-<link rel="stylesheet" href="meals-compact-v195.css?v=195"></head>
+<link rel="stylesheet" href="meals-compact-v195.css?v=195"><style data-v210>
+.tg-wo-bigbtn{display:none}
+html.gender-male body.page-gold-home #workoutCard{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+html.gender-male body.page-gold-home #workoutCard>*:not(.tg-wo-bigbtn){display:none!important}
+html.gender-male body.page-gold-home .tg-wo-bigbtn{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;min-height:150px;padding:26px 18px;border-radius:24px;background:linear-gradient(180deg,#f8c94c,#f2b93b);color:#1a1405!important;text-decoration:none;text-align:center;box-shadow:0 10px 24px rgba(242,185,59,.22)}
+html.gender-male body.page-gold-home .tg-wo-bigbtn b{font-size:30px;line-height:1.25;font-weight:800;color:#1a1405}
+html.gender-male body.page-gold-home .tg-wo-bigbtn span{font-size:17px;line-height:1.5;color:#1a1405}
+html.gender-male body.page-gold-home .tg-wo-bigbtn i{font-size:15px;line-height:1.4;font-style:normal;color:#3d2f08}
+</style></head>
 <body class="page-gold-home v179-dark tg tg-dark">
 <div class="tg-wrap">
 
@@ -85,6 +93,7 @@ else document.documentElement.classList.add('gender-pending');
       </section>
 
       <section class="tg-card tg-acc tg-acc-orange tg-half tg-ref-workout" id="workoutCard" aria-label="تمرين اليوم">
+        <a class="tg-wo-bigbtn" id="woBigBtn" href="plan4.html"><b id="woBigTitle">ابدأ تمرين النهارده</b><span id="woBigSub">لسه مفيش تمرين في خطتك.</span><i id="woBigPill">—</i></a>
         <div class="tg-card-head">
           <span class="tg-head-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.8 9.5v5M20.2 9.5v5M6.5 12h11"/></svg></span>
           <h2>تمرين اليوم</h2>
@@ -420,6 +429,10 @@ else document.documentElement.classList.add('gender-pending');
       var btn=$("woBtn");
       btn.href="day4.html?day="+(idx+1)+"&client="+encodeURIComponent(CID);
       btn.textContent=doneCount>0?"أكمل التمرين":"ابدأ التمرين";
+      var big=$("woBigBtn");
+      if(big){big.href=btn.href;set("woBigTitle",doneCount>0?"أكمل تمرين النهارده":"ابدأ تمرين النهارده");
+        set("woBigSub",(g.label||("يوم "+(idx+1)))+"، "+(g.ex.length===1?"تمرين واحد":g.ex.length===2?"تمرينين":g.ex.length+(g.ex.length<=10?" تمارين":" تمرين")));
+        set("woBigPill",doneCount===0?"لسه ما بدأش":(doneCount>=g.ex.length?"مكتمل":"جاري"));}
     }
 
     /* weekly summary: distinct training days logged in last 7 days */
