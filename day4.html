@@ -140,7 +140,7 @@ else document.documentElement.classList.add('gender-pending');
 <script src="supabase-v180.js?v=180"></script>
 <script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=2"></script>
 <script src="ex-simple.js?v=4"></script>
-<script src="muscle-map.js?v=195"></script>
+<script src="muscle-map.js?v=204"></script>
 <script>
 (function(){
   "use strict";
@@ -324,7 +324,7 @@ else document.documentElement.classList.add('gender-pending');
       hi.setAttribute("data-m",mus[0]);hi.src=window.MUSCLE_ZOOM(mus[0]);
       hi.alt="عضلات اليوم: "+mus.map(function(m){
         return window.MUSCLE_NAME[m]||m}).join(" و");
-      $("dayMuscles").innerHTML=mus.map(function(m){
+      $("dayMuscles").innerHTML=mus.slice(0,3).map(function(m){
         return '<span class="tg-muscle-chip"><img data-m="'+m+'" src="'+window.MUSCLE_ZOOM(m)+'" alt="" width="520" height="780" loading="lazy" decoding="async"><b>'
           +esc(window.MUSCLE_NAME[m]||m)+"</b></span>"}).join("");
     }

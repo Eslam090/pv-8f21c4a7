@@ -95,7 +95,7 @@ else document.documentElement.classList.add('gender-pending');
 <script src="supabase-v180.js?v=180"></script>
 <script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=2"></script>
 <script src="ex-simple.js?v=4"></script>
-<script src="muscle-map.js?v=dance-hq1"></script>
+<script src="muscle-map.js?v=204"></script>
 <script>
 (function(){
   "use strict";
@@ -272,7 +272,7 @@ else document.documentElement.classList.add('gender-pending');
         var cands=window.MUSCLES_OF?window.MUSCLES_OF(g.label,names):[];
         var labelled=window.MUSCLES_OF?window.MUSCLES_OF(g.label,[]):[];
         if(!labelled.length){
-          var acc={cardio:1,calves:1,abs:1};
+          var acc={cardio:1,"gastrocnemius":1,"soleus":1,"tibialis-anterior":1,"rectus-abdominis":1,"obliquus-externus":1,"transversus-abdominis":1};
           cands=cands.filter(function(m){return !acc[m]})
             .concat(cands.filter(function(m){return acc[m]}));
         }
