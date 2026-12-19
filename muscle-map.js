@@ -7,6 +7,16 @@
    never the other gender's character. */
 (function(){
   var EX=[
+    ["transversus-abdominis",/diaphragmatic breathing|pelvic tilts|تنفس حجابي|إمالة الحوض/i],
+    ["tibialis-anterior",/ankle pumps|تحريك الكاحل/i],
+    ["quadriceps-femoris",/heel slides|quad set|تحريك الكعب|عصر عضلة الفخذ/i],
+    ["biceps-femoris",/hamstring stretch|استريتش خلفية الفخذ/i],
+    ["gastrocnemius",/calf stretch|استريتش السمانة/i],
+    ["musculi-adductores",/adductor slide/i],
+    ["rhomboids",/scapular setting|تثبيت لوح الكتف/i],
+    ["pectoralis-major",/chest stretch|استريتش الصدر/i],
+    ["brachioradialis",/forearm stretch|استريتش الرسغ|استريتش الساعد/i],
+    ["trapezius",/neck side stretch|استريتش الرقبة/i],
     ["serratus-anterior",/serratus|سيراتس/i],
     ["deltoideus-posterior",/face pull|reverse pec|rear delt|external rotation|بيك ديك عكسي|كتف خلفي|رفرفة خلفية/i],
     ["deltoideus-lateralis",/lateral raise|رفرفة جانبية|رفع جانبي|كتف جانبي/i],
@@ -67,7 +77,7 @@
     if(!g||!m)return "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 640'%3E%3C/svg%3E";
     m=LEGACY[m]||m;
     if(m==="cardio")return "assets/icons-muscle-zoom/"+g+"/cardio.svg?v=194";
-    return "assets/muscle-targets/"+g+"/"+m+".svg?v=204";
+    return "assets/muscle-targets/"+g+"/"+m+".svg?v=206";
   };
   /* dance days (girls): character dancing, one distinct pose per
      dance day card, cycling 1..4 so no two neighbouring cards repeat */
