@@ -245,3 +245,6 @@ html body .tg-sheet-body .tg-ex-head.has-exlib .tg-ex-fig{
 @media(max-width:430px){
   html body .tg-ex-head.has-exlib .tg-ex-fig{border-radius:14px!important}
 }
+
+/* desktop: keep the trainee nav as the left rail (undo the frozen bottom-bar left/right/bottom/transform resets) */
+@media (min-width:901px){html:root:root:root body.tg .tg-nav{top:50%!important;bottom:auto!important;left:14px!important;right:auto!important;width:106px!important;max-width:106px!important;margin:0!important;transform:translateY(-50%)!important}}
