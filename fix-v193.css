@@ -86,3 +86,15 @@ html:root:root:root:root.gender-male body.tg .tg-meal-all.is-done svg{background
   html:root:root:root:root body.tg .tg-meal-plate{width:46px!important;height:46px!important}
   html:root:root:root:root body.tg .tg-meal-wrap{grid-template-columns:minmax(0,1fr) 54px!important}
 }
+
+/* v207 male day hero: same charcoal/gold layout, no overlap */
+html:root:root:root:root:root.gender-male body.page-day4 .tg-day-hero{display:grid!important;grid-template-columns:84px minmax(0,1fr)!important;gap:8px 10px!important;align-items:start!important}
+html:root:root:root:root:root.gender-male body.page-day4 .tg-day-hero-img{position:static!important;grid-column:1!important;grid-row:1/span 3!important;width:84px!important;height:126px!important;object-fit:cover!important}
+html:root:root:root:root:root.gender-male body.page-day4 .tg-day-body{display:contents!important}
+html:root:root:root:root:root.gender-male body.page-day4 .tg-day-body>.tg-plan-kicker{grid-column:2!important;grid-row:1!important;justify-self:start!important}
+html:root:root:root:root:root.gender-male body.page-day4 .tg-day-body>.tg-plan-title{grid-column:2!important;grid-row:2!important}
+html:root:root:root:root:root.gender-male body.page-day4 .tg-day-body>.tg-plan-sub{grid-column:2!important;grid-row:3!important}
+html:root:root:root:root:root.gender-male body.page-day4 .tg-day-body>.tg-day-muscles{grid-column:1/-1!important;grid-row:4!important}
+html:root:root:root:root:root.gender-male body.page-day4 .tg-day-body>.tg-day-ringrow{grid-column:1/-1!important;grid-row:5!important}
+html:root:root:root:root:root.gender-male body.page-day4 .tg-day-hero .tg-day-stats{grid-column:1/-1!important;grid-row:6!important}
+html:root:root:root:root:root.gender-male body.page-day4 .tg-day-hero .tg-btn-row{grid-column:1/-1!important;grid-row:7!important}
