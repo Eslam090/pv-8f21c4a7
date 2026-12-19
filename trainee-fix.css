@@ -102,6 +102,10 @@ html body .tg-acc-gold{background-image:linear-gradient(150deg,rgba(255,201,60,.
 html.gender-pending [data-char],html.gender-pending .tg-brand img,html.gender-pending .tg-avatar img,
 html.gender-pending .tg-nav-char,html.gender-pending .charwrap,html.gender-pending .pc-art img{visibility:hidden!important}
 html.gender-female img[src*="icon-face-male"]:not(.is-female-avatar){visibility:hidden!important}
+/* v205: male logo face never paints for female (or unknown-gender) accounts,
+   not even one frame before female-ui.js swaps it; swapped female avatar exempt */
+html.gender-female img[src*="logo-face"]:not(.is-female-avatar),
+html.gender-pending img[src*="logo-face"]:not(.is-female-avatar){visibility:hidden!important}
 /* male muscle icons consistently visible */
 html body .tg-muscle-ico{visibility:visible!important;opacity:1!important}
 html.gender-pending .tg-muscle-ico{visibility:hidden!important}

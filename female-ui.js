@@ -1,3 +1,4 @@
+/* v205: female accounts never get male/photo imagery - photo set removed, no male fallback, logo-face gated in trainee-fix.css */
 (function(){
   var F='assets/female/', EX=F+'ex/', IMGVER='?v=esraa2'; /* cache-bust: real Esraa start images */
   /* no day-offset guessing: slug map is the only authority (days >2 included) */
@@ -16,19 +17,15 @@
     'hiit-cat-stretch':'ex14','hiit-bear-hold':'ex15','hiit-child-pose':'ex16',
     'hiit-mountain-climber':'ex17','hiit-hip-flexor-stretch':'ex18'
   };
-  /* real photographs (preview): one slug at a time, everything else keeps the
-     character pair. Same start/end contract as the exN pairs. */
-  var PHOTOS={
-    'hiit-mountain-climber':{s:'assets/female/photo/mc_start.png?v=mc2',e:'assets/female/photo/mc_end.png?v=mc2'}
-  };
   /* transparent PNG set: assets/exercises/<slug>-start|end.png — exactly the
      paths plan_exercises.image_start / image_end carry. Probed at runtime, so a
      missing file keeps the old character pair instead of showing a broken img. */
   var PNGVER='?v=png1', PNG_CACHE={};
-  /* female trainees use the female shoot in assets/exercises/female/, everyone
-     else the gold set in assets/exercises/; the second dir is the fallback so a
-     partially uploaded set never leaves a card blank */
-  function pngDirs(){ return female() ? ['assets/exercises/female/','assets/exercises/'] : ['assets/exercises/']; }
+  /* v205: female trainees use ONLY the female shoot in
+     assets/exercises/female/. There is NO fallback to the male gold set in
+     assets/exercises/ - a missing female image keeps the generic female
+     character, never the male one. */
+  function pngDirs(){ return female() ? ['assets/exercises/female/'] : ['assets/exercises/']; }
   function pngUrl(dir,slug,v,ext){ return dir+slug+'-'+v+'.'+ext+PNGVER; }
   function probePng(url){
     return new Promise(function(res){
@@ -40,6 +37,7 @@
     });
   }
   function setPng(fg,slug,v,hasEnd,kind,dir){
+    if(female()&&dir==='assets/exercises/')return; /* v205: male set never paints in a female account */
     var b=fg.querySelector('b'),im=fg.querySelector('img'),pic=fg.querySelector('picture');
     var webp=pngUrl(dir,slug,v,'webp'),png=pngUrl(dir,slug,v,'png');
     if(kind==='webp'){
@@ -69,9 +67,12 @@
     if(!slug||fg.getAttribute('data-pngchk'))return;
     fg.setAttribute('data-pngchk','1');
     function done(kind,hasEnd,dir){
+      /* v205: probes resolve late - re-check gender/exlib before painting */
+      if(!female())return;
+      if(fg.getAttribute('data-exlib')==='1'||fg.getAttribute('data-exlib-unmapped')==='1')return;
+      if(dir==='assets/exercises/')return;
       var hd=fg.closest?fg.closest('.tg-ex-head'):null;
-      if(hd){hd.classList.add('has-png');hd.classList.remove('has-photo');}
-      fg.removeAttribute('data-photo');
+      if(hd)hd.classList.add('has-png');
       setPng(fg,slug,'start',hasEnd,kind,dir);
     }
     var dirs=pngDirs();
@@ -124,11 +125,6 @@
     if(im){im.src=EX+key+'_start.png'+IMGVER;im.classList.add('is-female-pose');im.classList.remove('tg-ex-photo');}
     if(b)b.textContent='بداية';
   }
-  function setPhoto(fg,ph,v){
-    var im=fg.querySelector('img'),b=fg.querySelector('b');
-    if(im){im.src=(v==='end'?ph.e:ph.s);im.classList.add('tg-ex-photo');im.classList.remove('is-female-pose');}
-    if(b)b.textContent=(v==='end'?'نهاية':'بداية');
-  }
   function apply(){
     if(window.TRAINEE_GENDER){document.documentElement.classList.remove('gender-pending');
       document.documentElement.classList.add('gender-'+window.TRAINEE_GENDER);}
@@ -164,20 +160,6 @@
     document.querySelectorAll('.tg-ex').forEach(function(card,idx){
       var fg=card.querySelector('.tg-ex-fig');if(!fg)return;
       if(fg.getAttribute('data-exlib')==='1'||fg.getAttribute('data-exlib-unmapped')==='1')return;
-      var phSlug=fg.getAttribute('data-ek')||'';
-      if(PHOTOS[phSlug]){
-        fg.setAttribute('data-slug',phSlug);
-        fg.setAttribute('data-photo','1');
-        var _hd=fg.closest?fg.closest('.tg-ex-head'):null;
-        if(_hd)_hd.classList.add('has-photo');
-        if(fg.getAttribute('data-ready')!=='p'){
-          fg.setAttribute('data-ready','p');
-          fg.setAttribute('data-v','start');
-          fg.setAttribute('aria-label','تبديل صورة بداية ونهاية التمرين');
-          setPhoto(fg,PHOTOS[phSlug],'start');
-        }
-        return;
-      }
       tryPng(fg,fg.getAttribute('data-ek')||'');
       if(fg.getAttribute('data-png')==='1')return;
       var key=fg.getAttribute('data-femex')||SLUGMAP[fg.getAttribute('data-ek')]||'';
@@ -194,7 +176,6 @@
     document.querySelectorAll('.tg-ex-fig').forEach(function(fg){
       if(fg.getAttribute('data-exlib')==='1'||fg.getAttribute('data-exlib-unmapped')==='1')return;
       if(fg.getAttribute('data-femex'))return;
-      if(fg.getAttribute('data-photo')==='1')return;
       if(fg.getAttribute('data-png')==='1')return;
       var im=fg.querySelector('img');if(!im)return;
       var want=srcFor(dn);
@@ -218,13 +199,7 @@
       if(pb&&pb.style.display==='none')return;
       e.preventDefault();e.stopPropagation();
       var pv=fg.getAttribute('data-v')==='start'?'end':'start';
-      setPng(fg,pslug,pv,true,fg.getAttribute('data-kind')||'png',fg.getAttribute('data-dir')||'assets/exercises/');return;
-    }
-    if(fg.getAttribute('data-photo')==='1'){
-      var ph=PHOTOS[fg.getAttribute('data-slug')];if(!ph)return;
-      e.preventDefault();e.stopPropagation();
-      var nv=fg.getAttribute('data-v')==='start'?'end':'start';
-      fg.setAttribute('data-v',nv);setPhoto(fg,ph,nv);return;
+      setPng(fg,pslug,pv,true,fg.getAttribute('data-kind')||'png',fg.getAttribute('data-dir')||(female()?'assets/exercises/female/':'assets/exercises/'));return;
     }
     var key=fg.getAttribute('data-femex');if(!key)return;
     e.preventDefault();e.stopPropagation();
