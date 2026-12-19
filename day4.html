@@ -504,7 +504,7 @@ else document.documentElement.classList.add('gender-pending');
 
 
 <script defer src="hero-char.js?v=23"></script>
-<script defer src="exlib.js?v=lib8"></script>
+<script defer src="exlib.js?v=lib9"></script>
 <script defer src="female-ui.js?v=205"></script>
 <script defer src="ex-sheet.js?v=4"></script>
 <script>/* v193 perf: girls-only bundles load only for female accounts */(function(){function go(){["rose-char-v189.js?v=189","girls-fix-v190.js?v=190","girls-fix-v191.js?v=191"].forEach(function(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s);});}if(document.documentElement.classList.contains("gender-female"))go();else{var o=new MutationObserver(function(){if(document.documentElement.classList.contains("gender-female")){o.disconnect();go();}});o.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});setTimeout(function(){o.disconnect();},30000);}})();</script></body>
