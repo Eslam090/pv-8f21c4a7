@@ -13,7 +13,7 @@ html.locked #lgate{display:grid}
 #lgate a{display:inline-flex;align-items:center;min-height:48px;background:#0e7c86;color:#fff;font-weight:800;padding:12px 24px;border-radius:10px;text-decoration:none}
 </style>
 
-<link rel="icon" type="image/png" sizes="32x32" href="drfit-icon-32.png?v=drfit3"><link rel="icon" type="image/png" sizes="192x192" href="drfit-icon-192.png?v=drfit3"><link rel="apple-touch-icon" sizes="180x180" href="drfit-icon-180.png?v=drfit3"><link rel="shortcut icon" href="favicon-drfit.ico?v=drfit3"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="لوحة الكوتش | د. إسلام راشد"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="لوحة الكوتش | د. إسلام راشد"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><link rel="stylesheet" href="internal-light.css?v=128"><link rel="stylesheet" href="coach-dash-v231.css?v=231"></head><body class="page-coach-home coach-dash"><div id="lgate"><div><h1>الصفحة دي للكوتش بس</h1><p>الصفحة مقفولة لحد ما يتأكد إن الحساب حساب الكوتش.</p><p><a href="login.html">تسجيل دخول الكوتش</a></p></div></div>
+<link rel="icon" type="image/png" sizes="32x32" href="drfit-icon-32.png?v=drfit3"><link rel="icon" type="image/png" sizes="192x192" href="drfit-icon-192.png?v=drfit3"><link rel="apple-touch-icon" sizes="180x180" href="drfit-icon-180.png?v=drfit3"><link rel="shortcut icon" href="favicon-drfit.ico?v=drfit3"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="لوحة الكوتش | د. إسلام راشد"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="لوحة الكوتش | د. إسلام راشد"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><link rel="stylesheet" href="internal-light.css?v=128"><link rel="stylesheet" href="coach-dash-v231.css?v=232"></head><body class="page-coach-home coach-dash"><div id="lgate"><div><h1>الصفحة دي للكوتش بس</h1><p>الصفحة مقفولة لحد ما يتأكد إن الحساب حساب الكوتش.</p><p><a href="login.html">تسجيل دخول الكوتش</a></p></div></div>
 
 <div class="cch">
 <aside class="cch-nav" aria-label="صفحات الكوتش">
@@ -470,7 +470,7 @@ function renderOverview(rows){
  const list=Object.values(byKey).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0).slice(0,5);
  if($('ovRecent'))$('ovRecent').innerHTML=list.length?list.map(e=>{
   const p=P.find(x=>x.id===e.id),nmx=p?nm(p):'—';
-  const val=e.k==='تمرين'?ar(e.c)+' مجموعة':e.k==='وجبة'?ar(e.c)+' وجبة':e.k==='مية'?ar(e.c)+' تسجيل مية':e.v;
+  const val=e.k==='تمرين'?ar(e.c)+' مجموعة':e.k==='وجبة'?ar(e.c)+' وجبة':e.k==='مية'?ar(e.c)+' تسجيل مياه':e.v;
   return '<div class="tbl-row"><span class="who"><i>'+esc(ini(p||{full_name:nmx}))+'</i><span><b>'+esc(nmx)+'</b><small>'+e.k+' · '+fmtDay(e.d)+'</small></span></span><span class="num" style="grid-column:2/4">'+val+'</span></div>'
  }).join(''):'<div class="u-empty">مفيش عمليات آخر أسبوعين</div>';
 }
