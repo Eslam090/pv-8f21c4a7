@@ -123,7 +123,7 @@ img{max-width:100%;height:auto}
 .cch-top{margin-bottom:10px}.cch-ib{width:48px;height:48px;flex:0 0 48px}
 .sec-btns{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 10px}
 .sec-btn{grid-column:span 2;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 4px;background:#fff;border:1.5px solid #d9e6ee;border-radius:16px;color:#17324a;font-family:inherit;cursor:pointer;text-align:center}
-.sec-btn:nth-child(4),.sec-btn:nth-child(5){grid-column:span 3}
+.sec-btn:nth-child(4),.sec-btn:nth-child(5),.sec-btn:nth-child(6){grid-column:span 2}
 .sec-btn .cch-ic{margin:0;width:28px;height:28px;flex-basis:28px}
 .sec-btn b{font-size:13.5px;font-weight:900;line-height:1.5;white-space:nowrap}
 .sec-btn small{font-size:11px;font-weight:700;color:#5f7488;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -137,12 +137,18 @@ img{max-width:100%;height:auto}
 .cch-ring,.cch-ring svg{width:96px!important;height:96px!important}
 .cch-rep{margin-top:0!important}.cch-rep-body{margin-top:10px!important}
 @media(min-width:1100px){
- .sec-btns{grid-template-columns:repeat(5,minmax(0,1fr))}
- .sec-btn,.sec-btn:nth-child(4),.sec-btn:nth-child(5){grid-column:auto;min-height:60px;flex-direction:row;gap:8px;padding:8px 10px}
+ .sec-btns{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .sec-btn,.sec-btn:nth-child(4),.sec-btn:nth-child(5),.sec-btn:nth-child(6){grid-column:auto;min-height:60px;flex-direction:row;gap:8px;padding:8px 10px}
  .sec-btn small{display:none}
  .sec-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
  .sec-grid.money{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+.prj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.prj{display:block;background:#fff;border:1.5px solid #d9e6ee;border-radius:16px;padding:12px;color:#17324a;text-decoration:none;min-height:92px}
+.prj b{display:block;font-size:14px;font-weight:900;line-height:1.5}
+.prj strong{display:block;font-size:19px;font-weight:900;line-height:1.5;margin-top:2px}
+.prj small{display:block;font-size:11.5px;font-weight:700;color:#5f7488;line-height:1.6}
+@media(min-width:1100px){.prj-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){.sec-grid{grid-template-columns:1fr}.sec-panel .u-card{padding:12px!important}}
 </style><link rel="stylesheet" href="internal-light.css?v=128"><link rel="stylesheet" href="coach-light.css?v=136"><link rel="stylesheet" href="colors-v179.css?v=1793" data-v179><link rel="stylesheet" href="freeze-v180.css?v=180" data-v180></head><body class="page-coach-home v179-coach coach-v18"><div id="lgate"><div><h1>الصفحة دي للكوتش بس</h1><p>الصفحة مقفولة لحد ما يتأكد إن الحساب حساب الكوتش.</p><p><a href="login.html">تسجيل دخول الكوتش</a></p></div></div>
 
@@ -173,13 +179,25 @@ img{max-width:100%;height:auto}
   </header>
 
 <nav class="sec-btns" aria-label="أقسام لوحة الكوتش">
-   <button class="sec-btn on" type="button" data-sec="week" aria-pressed="true"><span class="cch-ic" data-ic="live" aria-hidden="true"></span><b>آخر أسبوع</b><small id="hintWeek">متابعة 7 أيام</small></button>
+   <button class="sec-btn on" type="button" data-sec="projects" aria-pressed="true"><span class="cch-ic" data-ic="analytics" aria-hidden="true"></span><b>مشروعاتي</b><small>كل حاجة في مكان واحد</small></button>
+   <button class="sec-btn" type="button" data-sec="week" aria-pressed="false"><span class="cch-ic" data-ic="live" aria-hidden="true"></span><b>آخر أسبوع</b><small id="hintWeek">متابعة 7 أيام</small></button>
    <button class="sec-btn" type="button" data-sec="players" aria-pressed="false"><span class="cch-ic" data-ic="clients" aria-hidden="true"></span><b>المتدربين</b><small id="hintPlayers">القائمة كلها</small></button>
    <button class="sec-btn" type="button" data-sec="sel" aria-pressed="false"><span class="cch-ic" data-ic="home" aria-hidden="true"></span><b>التفاصيل</b><small id="hintSel">تقرير النهاردة</small></button>
    <button class="sec-btn" type="button" data-sec="money" aria-pressed="false"><span class="cch-ic" data-ic="money" aria-hidden="true"></span><b>الإيرادات والأهداف</b><small>الشهر والسنة و2027</small></button>
    <button class="sec-btn" type="button" data-sec="chart" aria-pressed="false"><span class="cch-ic" data-ic="analytics" aria-hidden="true"></span><b>التحليلات</b><small>آخر 8 أسابيع</small></button>
   </nav>
-  <div class="sec-panel on" data-panel="week"><section class="u-card king-dev" id="kingDev">
+  <div class="sec-panel on" data-panel="projects"><section class="u-card" aria-label="متابعة مشروعاتي">
+   <div class="u-between" style="margin-bottom:10px"><h2 class="u-h">مشروعاتي</h2><span class="u-badge nu">بيانات حقيقية بس</span></div>
+   <div class="prj-grid">
+    <a class="prj" href="coach-analytics.html"><b>الموقع والزيارات</b><strong id="prVisits">بيحسب…</strong><small id="prVisitors">آخر 7 أيام</small></a>
+    <a class="prj" href="coach-clients.html"><b>المتدربين</b><strong id="prTrainees">بيحسب…</strong><small id="prActive">النشاط آخر 7 أيام</small></a>
+    <a class="prj" href="coach-money.html"><b>المشتريات والمدفوعات</b><strong id="prMoney">بيحسب…</strong><small id="prRequests">طلبات مستنية الرد</small></a>
+    <div class="prj"><b>كتب التلوين</b><strong>4 كتب بتتجهز</strong><small>لسه ما اتنشرتش، والمبيعات مفيش مصدر مربوط بيها</small></div>
+    <div class="prj"><b>رسالة الماجستير</b><strong>جاهزة للطباعة</strong><small>المتابعة مع المشرف</small></div>
+    <div class="prj"><b>كورس CPT</b><strong>لسه بيتجهز</strong><small>التسجيل بصوتك</small></div>
+   </div>
+  </section></div>
+  <div class="sec-panel" data-panel="week"><section class="u-card king-dev" id="kingDev">
    <div class="u-between" style="flex-wrap:wrap;gap:8px"><h2 class="u-h"><span class="cch-ic" data-ic="clients" aria-hidden="true"></span>لوحة قيادة المدرب — آخر 7 أيام</h2><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="pv-eye" type="button" data-pv-eye aria-label="إظهار المبالغ" title="إظهار المبالغ" aria-pressed="false"><span>المبالغ</span></button><a class="u-btn pri" href="coach-live.html">المتابعة الحية</a></span></div>
    <div class="king-kpis"><div class="king-kpi"><span class="cch-ic" data-ic="analytics" aria-hidden="true"></span><b id="kdAvg">—</b><span>متوسط الالتزام بالتسجيل</span><small>أيام فيها تسجيل من 7، لكل المتدربين</small></div><div class="king-kpi"><span class="cch-ic" data-ic="money" aria-hidden="true"></span><b id="kdRev" data-pv>—</b><span>إيراد الشهر</span><small>من مدفوعات مسجلة فعليًا</small></div><div class="king-kpi"><span class="cch-ic" data-ic="live" aria-hidden="true"></span><b id="kdActive">—</b><span>نشطين آخر 7 أيام</span><small id="kdLateSub">سجّلوا تمرين فعليًا</small></div><div class="king-kpi"><span class="cch-ic" data-ic="clients" aria-hidden="true"></span><b class="gold" id="kdBest">—</b><span>الأفضل الأسبوع ده</span><small id="kdBestSub">أكتر مجموعات مكتملة آخر 7 أيام</small></div></div>
    <span id="kdLate" hidden>—</span>
@@ -665,4 +683,4 @@ function bellSheet(){
 <script>document.addEventListener("DOMContentLoaded",function(){try{SideWidgets(window.__sb)}catch(e){}})</script>
 
 
-<script src="coach-sections.js?v=1" defer></script></body></html>
+<script src="coach-projects.js?v=1" defer></script><script src="coach-sections.js?v=1" defer></script></body></html>
