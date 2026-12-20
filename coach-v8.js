@@ -56,16 +56,20 @@
     return Promise.all([
       sb.from('profiles').select('id,full_name,role').eq('role', 'trainee'),
       sb.from('set_logs').select('client_id,log_date,done').eq('done', true).gte('log_date', weekAgo).limit(5000),
-      sb.from('payments').select('client_id,client_name,amount,months,paid_on')
-        .gte('paid_on', monthStart).lt('paid_on', nextMonth).order('paid_on', { ascending: true }).limit(5000)
+      sb.from('payments').select('client_id,client_name,amount,months,paid_on,note')
+        .order('paid_on', { ascending: false }).limit(5000)
     ]).then(function (r) {
       if (r[0].error || r[1].error || r[2].error) throw new Error('v8 data');
       var trainees = r[0].data || [], logs = r[1].data || [], pays = (r[2].data || []).map(function (p) {
+        /* amount + paid_on هما المصدر؛ note fallback بس لو واحد منهم فاضي */
+        var m = /^PAY\|([0-9.]+)\|(\d{4}-\d{2}-\d{2})\|/.exec(String(p.note || ''));
+        var amt = (p.amount == null || p.amount === '') ? (m ? +m[1] : 0) : +p.amount;
+        var dt = String(p.paid_on || (m ? m[2] : '') || '').slice(0, 10);
         return {
           cid: p.client_id, name: (p.client_name || '').trim() || 'من غير اسم',
-          amount: +p.amount || 0, months: +p.months || 0, date: String(p.paid_on || '').slice(0, 10)
+          amount: amt || 0, months: +p.months || 0, date: dt
         };
-      }).filter(function (p) { return p.date; });
+      }).filter(function (p) { return p.date && p.date >= monthStart && p.date < nextMonth; });
       var ids = {};
       trainees.forEach(function (t) { ids[t.id] = (t.full_name || '').trim() || 'من غير اسم'; });
       var activeIds = {}, activeByDay = {};
