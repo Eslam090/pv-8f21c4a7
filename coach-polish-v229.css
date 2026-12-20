@@ -1,0 +1,93 @@
+/* coach-polish-v229 — tidy mobile pass for the coach dashboard (coach-home).
+   Scope: mobile layout only (<=900px). Desktop untouched. Loaded last. */
+
+
+/* ---- all widths: the two visible defects, not a layout change ---- */
+html body.coach-v18 #app .prj-hero h2{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important;border:0!important}
+html body.coach-v18 #app .prj-hero p{color:#ffe9a8!important}
+html body.coach-v18 #app .prj{text-align:start!important}
+html body.coach-v18 #app .prj b,html body.coach-v18 #app .prj strong,html body.coach-v18 #app .prj small{text-align:start!important}
+
+@media(max-width:900px){
+
+  /* 1) one identity block, not two */
+  body.page-coach-home .cch-main::before{display:none!important;content:none!important}
+  body.page-coach-home .cch-me{min-height:64px!important;padding:8px 12px 10px!important;gap:12px!important;border-bottom:1px solid #ece2cd!important}
+  body.page-coach-home .cch-me b{font-size:16px!important;line-height:1.35!important}
+  body.page-coach-home .cch-me small{font-size:12px!important;line-height:1.4!important}
+  body.page-coach-home .cch-me .u-av.lg{width:44px!important;height:44px!important;flex:0 0 44px!important;border-radius:13px!important}
+
+  /* add-trainee button: in the flow, not floating over the page */
+  body.page-coach-home .cch-add{position:static!important;top:auto!important;inset-inline:auto!important;
+    width:calc(100% - 20px)!important;margin:4px 10px 12px!important;min-height:50px!important;
+    border-radius:14px!important;font-size:15px!important;font-weight:900!important;letter-spacing:.2px;
+    box-shadow:0 10px 20px -14px rgba(201,151,47,.95)!important}
+  body.page-coach-home .cch-main{padding-top:2px!important}
+
+  /* 2) search + bell + logout on one line */
+  body.page-coach-home .cch-top{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important;margin:0 0 12px!important}
+  body.page-coach-home .cch-top .cch-search{flex:1 1 auto!important;min-width:0!important;order:0!important}
+  body.page-coach-home .cch-search input{min-height:46px!important;font-size:13.5px!important}
+  body.page-coach-home .cch-top .cch-ib{width:46px!important;height:46px!important;flex:0 0 46px!important;border-radius:13px!important}
+
+  /* 3) section tabs: 3 x 2, equal cards, no cut text */
+  body.page-coach-home #app .sec-btns{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:1fr!important;gap:9px!important;margin:0 0 12px!important}
+  body.page-coach-home #app .sec-btn,
+  body.page-coach-home #app .sec-btn:nth-child(4),
+  body.page-coach-home #app .sec-btn:nth-child(5),
+  body.page-coach-home #app .sec-btn:nth-child(6){
+    grid-column:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;
+    justify-content:center!important;gap:8px!important;min-height:98px!important;height:100%!important;padding:12px 6px!important;
+    border-radius:16px!important;background:#fffdf8!important;border:1px solid #e7dcc4!important;
+    box-shadow:0 8px 16px -14px rgba(16,42,67,.55)!important;text-align:center!important}
+  body.page-coach-home #app .sec-btn b{font-size:13px!important;font-weight:900!important;line-height:1.4!important;white-space:normal!important;color:#14263f!important;margin:0!important}
+  body.page-coach-home #app .sec-btn small{display:none!important}
+  body.page-coach-home #app .sec-btn .cch-ic{width:34px!important;height:34px!important;flex:0 0 34px!important;margin:0!important;border-radius:11px!important;border:0!important;box-shadow:none!important}
+  body.page-coach-home #app .sec-btn.on{background:linear-gradient(180deg,#ecd07c,#d2a22d)!important;border-color:#c9972f!important;
+    box-shadow:0 14px 24px -16px rgba(201,151,47,.95)!important}
+  body.page-coach-home #app .sec-btn.on b{color:#2a1f02!important}
+
+  /* 4) projects hero: stacked, readable, nothing on top of anything */
+  body.page-coach-home #app .prj-wrap{padding:12px!important;border-radius:22px!important}
+  body.page-coach-home #app .prj-hero{display:block!important;padding:16px!important;border-radius:18px!important;margin-bottom:12px!important;text-align:start!important}
+  body.page-coach-home #app .prj-hero h2{font-size:20px!important;line-height:1.45!important;margin:0!important}
+  body.page-coach-home #app .prj-hero p{font-size:12.5px!important;line-height:1.7!important;margin:5px 0 0!important}
+  body.page-coach-home #app .prj-live{position:static!important;display:inline-flex!important;align-items:center!important;gap:6px!important;text-align:start!important;
+    margin:12px 0 0!important;padding:5px 10px!important;font-size:11px!important;line-height:1.3!important;
+    background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,233,168,.55)!important;color:#fff!important}
+
+  /* 5) project cards: equal boxes, tidy rhythm */
+  body.page-coach-home #app .prj-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:1fr!important;gap:10px!important}
+  body.page-coach-home #app .prj{display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+    min-height:150px!important;height:100%!important;padding:14px 13px 13px!important;border-radius:18px!important;gap:0!important}
+  body.page-coach-home #app .prj-ic{width:38px!important;height:38px!important;border-radius:12px!important;margin:0 0 9px!important}
+  body.page-coach-home #app .prj-ic svg{width:20px!important;height:20px!important}
+  body.page-coach-home #app .prj b{font-size:13px!important;line-height:1.4!important;margin:0!important;padding-inline-end:26px}
+  body.page-coach-home #app .prj strong{font-size:17px!important;line-height:1.4!important;margin:2px 0 0!important}
+  body.page-coach-home #app .prj small{font-size:11px!important;line-height:1.6!important;margin:2px 0 0!important;
+    display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  body.page-coach-home #app .prj-pill{margin-top:auto!important}
+  body.page-coach-home #app .prj-go{top:12px!important;inset-inline-end:10px!important;width:24px!important;height:24px!important;font-size:14px!important}
+
+  /* 6) bottom bar: comfortable spacing, full titles, swipe for the rest */
+  body.page-coach-home .cch-bn{display:grid!important;grid-auto-flow:column!important;grid-template-columns:none!important;grid-auto-columns:calc((100vw - 44px)/5)!important;
+    justify-content:start!important;overflow-x:auto!important;overflow-y:hidden!important;
+    gap:4px!important;padding:6px 8px!important;inset-inline:6px!important;bottom:6px!important;border-radius:18px!important;height:auto!important;min-height:0!important;
+    scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  body.page-coach-home .cch-bn::-webkit-scrollbar{height:0;display:none}
+  body.page-coach-home .cch-bn>*{scroll-snap-align:center}
+  body.page-coach-home .cch-bn a,body.page-coach-home .cch-bn button{min-height:60px!important;padding:6px 2px!important;
+    font-size:10px!important;line-height:1.15!important;white-space:normal!important;overflow-wrap:anywhere;gap:4px!important;border-radius:12px!important}
+  body.page-coach-home .cch-bn a::before,body.page-coach-home .cch-bn button::before{width:24px!important;height:24px!important;flex:0 0 24px!important;background-size:17px 17px!important}
+}
+
+/* active tab keeps its icon (legacy sheets blank it with a background shorthand) */
+html body.coach-v18 #app .sec-btn.on .cch-ic[data-ic="home"]{background-color:#ffffff!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%230b6e6e%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2010.5%2012%203l9%207.5%22%2F%3E%3Cpath%20d%3D%22M5%209.5V21h14V9.5%22%2F%3E%3Cpath%20d%3D%22M9.5%2021v-6h5v6%22%2F%3E%3C%2Fsvg%3E")!important;background-repeat:no-repeat!important;background-position:center!important;background-size:19px 19px!important}
+  html body.coach-v18 #app .sec-btn.on .cch-ic[data-ic="clients"]{background-color:#ffffff!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%232456b8%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%228%22%20r%3D%223.4%22%2F%3E%3Cpath%20d%3D%22M2.8%2020c.7-3.3%203.2-5.2%206.2-5.2s5.5%201.9%206.2%205.2%22%2F%3E%3Cpath%20d%3D%22M15.8%205.1a3.4%203.4%200%200%201%200%206.2%22%2F%3E%3Cpath%20d%3D%22M18.2%2015.2c1.6.8%202.6%202.3%203%204.8%22%2F%3E%3C%2Fsvg%3E")!important;background-repeat:no-repeat!important;background-position:center!important;background-size:19px 19px!important}
+  html body.coach-v18 #app .sec-btn.on .cch-ic[data-ic="programs"]{background-color:#ffffff!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%230b6e6e%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6.5%206.5v11%22%2F%3E%3Cpath%20d%3D%22M3.5%209.2v5.6%22%2F%3E%3Cpath%20d%3D%22M17.5%206.5v11%22%2F%3E%3Cpath%20d%3D%22M20.5%209.2v5.6%22%2F%3E%3Cpath%20d%3D%22M6.5%2012h11%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.6%22%2F%3E%3C%2Fsvg%3E")!important;background-repeat:no-repeat!important;background-position:center!important;background-size:19px 19px!important}
+  html body.coach-v18 #app .sec-btn.on .cch-ic[data-ic="diet"]{background-color:#ffffff!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23157347%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%207.2c.4-2%201.8-3.4%204-3.7-.2%202.2-1.5%203.7-3.5%204%22%2F%3E%3Cpath%20d%3D%22M12%208c-1.2-1-2.7-1.4-4.2-.8C5.4%208.2%204.3%2011%205%2014c.7%203.2%202.8%206.5%204.7%206.5%201%200%201.3-.4%202.3-.4s1.3.4%202.3.4c1.9%200%204-3.3%204.7-6.5.7-3-.4-5.8-2.8-6.8C14.7%206.6%2013.2%207%2012%208z%22%2F%3E%3Cpath%20d%3D%22M9%2013.5v3%22%2F%3E%3Cpath%20d%3D%22M12%2012.5v4%22%2F%3E%3Cpath%20d%3D%22M15%2014.5v2%22%2F%3E%3C%2Fsvg%3E")!important;background-repeat:no-repeat!important;background-position:center!important;background-size:19px 19px!important}
+  html body.coach-v18 #app .sec-btn.on .cch-ic[data-ic="live"]{background-color:#ffffff!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%236d4bb0%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2012h4l2.4-6.2%204.2%2012.4L16%2012h5%22%2F%3E%3C%2Fsvg%3E")!important;background-repeat:no-repeat!important;background-position:center!important;background-size:19px 19px!important}
+  html body.coach-v18 #app .sec-btn.on .cch-ic[data-ic="analytics"]{background-color:#ffffff!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%234353c4%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2020V12%22%2F%3E%3Cpath%20d%3D%22M9%2020V7%22%2F%3E%3Cpath%20d%3D%22M14%2020v-9%22%2F%3E%3Cpath%20d%3D%22M19%2020V5%22%2F%3E%3Cpath%20d%3D%22M3%2020.5h18%22%2F%3E%3Cpath%20d%3D%22M4.5%209l4.7-3%204.3%202.2L19%204.5%22%2F%3E%3C%2Fsvg%3E")!important;background-repeat:no-repeat!important;background-position:center!important;background-size:19px 19px!important}
+  html body.coach-v18 #app .sec-btn.on .cch-ic[data-ic="money"]{background-color:#ffffff!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%230f766e%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%2218%22%20height%3D%2213%22%20rx%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M3%2010.2h18%22%2F%3E%3Cpath%20d%3D%22M6.5%2015.5h4%22%2F%3E%3C%2Fsvg%3E")!important;background-repeat:no-repeat!important;background-position:center!important;background-size:19px 19px!important}
+  html body.coach-v18 #app .sec-btn.on .cch-ic[data-ic="team"]{background-color:#ffffff!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%236d4bb0%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203l7%202.5v5.2c0%204.6-2.9%208-7%209.8-4.1-1.8-7-5.2-7-9.8V5.5z%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%229%22%20r%3D%222.4%22%2F%3E%3Cpath%20d%3D%22M8.2%2016.2c.7-1.9%202-2.8%203.8-2.8s3.1.9%203.8%202.8%22%2F%3E%3C%2Fsvg%3E")!important;background-repeat:no-repeat!important;background-position:center!important;background-size:19px 19px!important}
+  html body.coach-v18 #app .sec-btn.on .cch-ic[data-ic="settings"]{background-color:#ffffff!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%234d6478%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%207h8%22%2F%3E%3Cpath%20d%3D%22M18%207h2%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%227%22%20r%3D%222.1%22%2F%3E%3Cpath%20d%3D%22M4%2012h2%22%2F%3E%3Cpath%20d%3D%22M12%2012h8%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2212%22%20r%3D%222.1%22%2F%3E%3Cpath%20d%3D%22M4%2017h10%22%2F%3E%3Cpath%20d%3D%22M20%2017h0%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2217%22%20r%3D%222.1%22%2F%3E%3C%2Fsvg%3E")!important;background-repeat:no-repeat!important;background-position:center!important;background-size:19px 19px!important}
