@@ -13,7 +13,7 @@ html.locked #lgate{display:grid}
 #lgate a{display:inline-flex;align-items:center;min-height:48px;background:#0e7c86;color:#fff;font-weight:800;padding:12px 24px;border-radius:10px;text-decoration:none}
 </style>
 
-<link rel="icon" type="image/png" sizes="32x32" href="drfit-icon-32.png?v=drfit3"><link rel="icon" type="image/png" sizes="192x192" href="drfit-icon-192.png?v=drfit3"><link rel="apple-touch-icon" sizes="180x180" href="drfit-icon-180.png?v=drfit3"><link rel="shortcut icon" href="favicon-drfit.ico?v=drfit3"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="لوحة الكوتش | د. إسلام راشد"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="لوحة الكوتش | د. إسلام راشد"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><link rel="stylesheet" href="internal-light.css?v=128"><link rel="stylesheet" href="coach-dash-v231.css?v=232"></head><body class="page-coach-home coach-dash"><div id="lgate"><div><h1>الصفحة دي للكوتش بس</h1><p>الصفحة مقفولة لحد ما يتأكد إن الحساب حساب الكوتش.</p><p><a href="login.html">تسجيل دخول الكوتش</a></p></div></div>
+<link rel="icon" type="image/png" sizes="32x32" href="drfit-icon-32.png?v=drfit3"><link rel="icon" type="image/png" sizes="192x192" href="drfit-icon-192.png?v=drfit3"><link rel="apple-touch-icon" sizes="180x180" href="drfit-icon-180.png?v=drfit3"><link rel="shortcut icon" href="favicon-drfit.ico?v=drfit3"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="لوحة الكوتش | د. إسلام راشد"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="لوحة الكوتش | د. إسلام راشد"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><link rel="stylesheet" href="internal-light.css?v=128"><link rel="stylesheet" href="coach-dash-v231.css?v=233"></head><body class="page-coach-home coach-dash"><div id="lgate"><div><h1>الصفحة دي للكوتش بس</h1><p>الصفحة مقفولة لحد ما يتأكد إن الحساب حساب الكوتش.</p><p><a href="login.html">تسجيل دخول الكوتش</a></p></div></div>
 
 <div class="cch">
 <aside class="cch-nav" aria-label="صفحات الكوتش">
@@ -70,6 +70,7 @@ html.locked #lgate{display:grid}
     <header><h2>الإيرادات</h2><span>شهري</span></header>
     <div class="rev-head"><b id="ovRevBig">—</b><span id="ovRevBigSub">—</span></div>
     <div id="ovRevChart" class="rev-chart"><div class="u-empty">بيحسب…</div></div>
+    <p class="rev-note">محصّل = الدفعات المسجلة</p>
    </section>
    <section class="dash-card">
     <header><h2>المتدربين</h2><span id="ovDonutTotal">—</span></header>
@@ -726,7 +727,13 @@ function bellSheet(){
   sb.from('client_phases').select('*'),
   sb.from('booking_requests').select('id').eq('status','pending'),sb.from('set_logs').select('client_id,log_date,done').gte('log_date',wk28).order('log_date',{ascending:false}).limit(3000),sb.from('diet_logs').select('client_id,log_date,done').gte('log_date',wk28).order('log_date',{ascending:false}).limit(3000),sb.from('diet_water').select('client_id,log_date,ml').gte('log_date',wk28).order('log_date',{ascending:false}).limit(3000),sb.from('payments').select('client_id,client_name,amount,months,paid_on').order('paid_on',{ascending:false}).limit(5000)]),15000);
  P=(p.data||[]);C=c.data||[];window.__WK={sets:ws.data||[],meals:wm.data||[],water:ww.data||[]};
- PAY=(n.data||[]).map(r=>{const m=/^PAY\|([0-9.]+)\|(\d{4}-\d{2}-\d{2})\|(\d+)\|?(.*)$/.exec(String(r.note||''));return m?{amt:+m[1],date:m[2],months:+m[3],name:m[4]||'',cid:r.client_id}:null}).filter(Boolean);
+ PAY=(n.data||[]).map(function(r){var m=/^PAY\|([0-9.]+)\|(\d{4}-\d{2}-\d{2})\|(\d+)\|?(.*)$/.exec(String(r.note||''));
+  var amt=(r.amount==null||r.amount==='')?(m?+m[1]:NaN):+r.amount;
+  var date=String(r.paid_on||(m?m[2]:'')||'').slice(0,10);
+  var months=(r.months==null||r.months==='')?(m?+m[3]:0):+r.months;
+  var nm2=r.client_name||(m?m[4]:'')||'';
+  if(!isFinite(amt)||amt<=0||!date)return null;
+  return {amt:amt,date:date,months:months||0,name:nm2,cid:r.client_id}}).filter(Boolean);
  const seenPay=new Set(PAY.map(x=>[x.cid,x.amt,x.date,x.months].join('|')));
  ((payT&&payT.data)||[]).forEach(r=>{const x={amt:+r.amount,date:String(r.paid_on||'').slice(0,10),months:+r.months||0,name:r.client_name||'',cid:r.client_id};const k=[x.cid,x.amt,x.date,x.months].join('|');if(x.date&&!seenPay.has(k)){seenPay.add(k);PAY.push(x)}});
  (ph.data||[]).forEach(r=>PH[r.client_id]=r);bk=(b.data||[]).length;

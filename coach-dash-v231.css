@@ -215,3 +215,4 @@ body.coach-dash .srow .s-tx small{font-size:7px}
  body.coach-dash .donut-legend div{font-size:11px;justify-content:space-between;gap:10px}
  body.coach-dash .donut-legend b{font-size:11.5px}
 }
+body.coach-dash .rev-note{font-size:7.5px;color:var(--mut);font-weight:500;margin:4px 0 0;text-align:end}
