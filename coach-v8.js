@@ -57,19 +57,37 @@
       sb.from('profiles').select('id,full_name,role').eq('role', 'trainee'),
       sb.from('set_logs').select('client_id,log_date,done').eq('done', true).gte('log_date', weekAgo).limit(5000),
       sb.from('payments').select('client_id,client_name,amount,months,paid_on,note')
-        .order('paid_on', { ascending: false }).limit(5000)
+        .order('paid_on', { ascending: false }).limit(5000),
+      sb.from('coach_notes').select('client_id,note').like('note', 'PAY|%').order('id', { ascending: false }).limit(5000)
     ]).then(function (r) {
       if (r[0].error || r[1].error || r[2].error) throw new Error('v8 data');
-      var trainees = r[0].data || [], logs = r[1].data || [], pays = (r[2].data || []).map(function (p) {
-        /* amount + paid_on هما المصدر؛ note fallback بس لو واحد منهم فاضي */
-        var m = /^PAY\|([0-9.]+)\|(\d{4}-\d{2}-\d{2})\|/.exec(String(p.note || ''));
+      var trainees = r[0].data || [], logs = r[1].data || [];
+      /* المصدر الأول: جدول payments — amount/paid_on، والـnote fallback لو واحد منهم فاضي */
+      var payRows = (r[2].data || []).map(function (p) {
+        var m = /PAY\|([0-9.]+)\|(\d{4}-\d{2}-\d{2})\|/.exec(String(p.note || ''));
         var amt = (p.amount == null || p.amount === '') ? (m ? +m[1] : 0) : +p.amount;
         var dt = String(p.paid_on || (m ? m[2] : '') || '').slice(0, 10);
         return {
           cid: p.client_id, name: (p.client_name || '').trim() || 'من غير اسم',
           amount: amt || 0, months: +p.months || 0, date: dt
         };
-      }).filter(function (p) { return p.date && p.date >= monthStart && p.date < nextMonth; });
+      });
+      /* المصدر التاني: دفعات PAY| القديمة المحفوظة في coach_notes */
+      var legacyRows = ((r[3] && !r[3].error && r[3].data) || []).map(function (p) {
+        var m = /PAY\|([0-9.]+)\|(\d{4}-\d{2}-\d{2})\|(\d+)\|?([^\n|]*)/.exec(String(p.note || ''));
+        if (!m) return null;
+        return { cid: p.client_id, name: (m[4] || '').trim() || 'من غير اسم',
+          amount: +m[1] || 0, months: +m[3] || 0, date: m[2] };
+      }).filter(Boolean);
+      /* دمج بدون تكرار: نفس الاسم + نفس المبلغ + نفس الشهر = دفعة واحدة */
+      var merged = [], seenPay = {};
+      payRows.concat(legacyRows).forEach(function (p) {
+        if (!p.date || p.date < monthStart || p.date >= nextMonth) return;
+        var k = (p.name || '').trim() + '|' + p.amount + '|' + p.date.slice(0, 7);
+        if (seenPay[k]) return;
+        seenPay[k] = 1; merged.push(p);
+      });
+      var pays = merged;
       var ids = {};
       trainees.forEach(function (t) { ids[t.id] = (t.full_name || '').trim() || 'من غير اسم'; });
       var activeIds = {}, activeByDay = {};
@@ -168,7 +186,7 @@
         '<label>' + k.label + '</label><div class="v8-num">' + k.num + '</div>' +
         '<span class="v8-delta">' + esc(k.delta) + '</span> <span class="v8-vs">' + esc(k.vs) + '</span>' +
         k.spark + '</div>';
-    }).join('') + '</div>';
+    }).join('') + '</div><p class="v8-note">محصّل = الدفعات المسجلة</p>';
   }
 
   function donutHTML(d, mini) {
