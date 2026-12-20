@@ -4,106 +4,7 @@
 
 <meta name="theme-color" content="#f8f2e7">
 <link rel="stylesheet" href="ui2.css?v=20">
-<style>
-.cch{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
-
-.cch-main{padding:18px 22px 44px;min-width:0}
-.cch-top{display:flex;gap:10px;align-items:center;margin-bottom:16px}
-.cch-search{flex:1;position:relative;min-width:0}
-.cch-search input{width:100%;border:1px solid var(--line);background:var(--card);border-radius:11px;padding:11px 14px;font-family:inherit;font-size:14px;font-weight:700;color:var(--ink)}
-.cch-search input::placeholder{color:var(--mut);font-weight:600}
-.cch-sres{position:absolute;inset-inline:0;top:calc(100% + 6px);background:var(--card);border:1px solid var(--line);border-radius:11px;box-shadow:var(--sh2);z-index:20;overflow:hidden}
-.cch-sres a{display:flex;justify-content:space-between;padding:10px 13px;font-weight:800;font-size:13.5px}
-.cch-sres a:hover{background:rgba(100,116,139,.08)}
-.cch-sres small{color:var(--mut);font-weight:700}
-.cch-ib{width:44px;height:44px;border-radius:11px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;position:relative;color:var(--ink)}
-.cch-ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.cch-bd{position:absolute;top:-5px;left:-5px;min-width:18px;height:18px;border-radius:9px;background:var(--rd);color:#F2F5F8;font-size:11px;font-weight:900;display:grid;place-items:center;padding:0 4px}
-.cch-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
-.cch-rep{margin-top:16px}
-.u-sec{font-size:11px;font-weight:900;color:var(--mut);padding:10px 13px 4px;letter-spacing:.2px}
-.cch-rep>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;justify-content:space-between;padding:13px 15px}
-.cch-rep>summary::-webkit-details-marker{display:none}
-.cch-rep-t{min-width:0}
-.cch-rep-t b{display:block;font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cch-rep-t small{display:block;color:var(--mut);font-size:11.5px;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cch-rep-x{flex:0 0 auto;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:800;color:var(--ink2)}
-.cch-rep[open]>summary{border-bottom-left-radius:0;border-bottom-right-radius:0;margin-bottom:-1px}
-.cch-rep[open] .cch-rep-x{display:none}
-.cch-rep-body{margin-top:10px}
-.cch-side{display:grid;gap:16px}
-.cch-grid>*,.cch-side>*{min-width:0}
-.plr{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:10px;cursor:pointer;border:1px solid transparent}
-.plr:hover{background:rgba(100,116,139,.07)}
-.plr.sel{background:rgba(59,130,246,.09);border-color:rgba(59,130,246,.28)}
-.plr b{font-size:13.5px;font-weight:800;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.plr small{color:var(--mut);font-size:11px;font-weight:700}
-.cch-water{background:linear-gradient(160deg,#e8fbff,#f6feff);border-color:#d3f2fa;position:relative;overflow:hidden}
-
-.cch-wt{display:flex;align-items:flex-end;justify-content:space-between;gap:8px 10px;margin-top:8px;flex-wrap:wrap}
-.cch-wt .u-badge{flex:0 0 auto}
-.cch-wn{white-space:nowrap}
-.cch-wn{font-size:34px;font-weight:900;line-height:1;letter-spacing:-1px}
-.cch-wn small{font-size:14px;font-weight:800;color:var(--mut)}
-.cch-wbar{height:10px;border-radius:6px;background:rgba(34,211,238,.22);overflow:hidden;margin-top:12px}
-.cch-wbar b{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#19a7b5,#19a7b5)}
-.cch-ring{position:relative;width:132px;height:132px;margin:4px auto 0}
-.cch-ring svg{transform:rotate(-90deg)}
-.cch-ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:26px;font-weight:900}
-.mtl{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line)}
-.mtl:last-child{border-bottom:0}
-.mtl .mi{flex:1;min-width:0}
-.mtl .mi b{display:block;font-size:13.5px;font-weight:900}
-.mtl .mi span{display:block;color:var(--mut);font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mtl .mm{text-align:left;flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
-.mtl .mm small{color:var(--mut);font-size:11.5px;font-weight:800}
-.wkx{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
-.wkx:last-child{border-bottom:0}
-.wkx .wn{flex:1;min-width:0}
-.wkx .wn b{display:block;font-size:13.5px;font-weight:800}
-.wkx .wn small{color:var(--mut);font-size:11.5px;font-weight:700}
-.wkx .wv{font-size:12.5px;font-weight:900;color:var(--ink2);white-space:nowrap}
-.cch-bn{display:none}
-@media(max-width:1240px){.cch-grid{grid-template-columns:minmax(0,1fr)}.cch-side{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-
-/* ===== إضافة متدرب: شات ===== */
-.acsh{position:fixed;inset:0;background:rgba(8,12,16,.62);display:grid;place-items:center;padding:14px;z-index:70}
-.acs{width:min(520px,100%);height:min(640px,88vh);background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh2);display:flex;flex-direction:column;overflow:hidden}
-.acs-h{display:flex;align-items:center;gap:10px;padding:13px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(14,124,134,.10),transparent)}
-.acs-av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#19a7b5,#0e7c86);color:#fff;display:grid;place-items:center;font-weight:900;font-size:17px;flex:0 0 auto}
-.acs-tt{flex:1;min-width:0}
-.acs-tt b{display:block;font-size:15.5px;font-weight:900}
-.acs-tt small{display:block;color:var(--mut);font-size:11.5px;font-weight:700}
-.acs-x{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;cursor:pointer;flex:0 0 auto}
-.acs-b{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
-.acs-bub{max-width:88%;padding:10px 13px;border-radius:16px;font-size:13.5px;font-weight:700;line-height:1.75;word-break:break-word}
-.acs-bub.bot{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-end-start-radius:5px}
-.acs-bub.me{align-self:flex-end;background:rgba(14,124,134,.16);border:1px solid rgba(14,124,134,.3);border-end-end-radius:5px}
-.acs-bub.err{background:rgba(255,107,107,.13);border-color:rgba(255,107,107,.42);color:#FF9B9B}
-.acs-bub.ok{background:rgba(61,214,140,.13);border-color:rgba(61,214,140,.42)}
-.acs-bub .hint{display:block;margin-top:5px;font-size:11.5px;font-weight:700;color:var(--mut)}
-.acs-bub a{color:#19a7b5;text-decoration:underline}
-.acs-sum{margin-top:9px;border-top:1px dashed var(--line);padding-top:8px;display:grid;gap:5px}
-.acs-sum div{display:flex;justify-content:space-between;gap:10px;font-size:12.5px}
-.acs-sum span{color:var(--mut);font-weight:700;flex:0 0 auto}
-.acs-sum b{font-weight:800;text-align:left;word-break:break-word}
-.acs-f{border-top:1px solid var(--line);padding:11px 12px;display:flex;gap:8px;align-items:center;background:var(--card);flex-wrap:wrap}
-.acs-f .in{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;font-size:14px;font-weight:700;background:var(--bg);color:var(--ink)}
-.acs-f .in:focus{outline:none;border-color:var(--rd)}
-.acs-f .go{border:0;border-radius:12px;background:var(--rd);color:#fff;font-weight:900;font-size:14px;padding:11px 16px;cursor:pointer;white-space:nowrap}
-.acs-f .go[disabled]{opacity:.6}
-.acs-f .gh{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 13px;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap}
-.acs-eye{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:12px;width:44px;height:44px;flex:0 0 auto;cursor:pointer;font-size:15px}
-@media(max-width:520px){.acs{height:min(88vh,660px);border-radius:16px}.acs-bub{max-width:92%}}
-@media(max-width:900px){
- .cch{grid-template-columns:1fr}.cch-nav{display:none}
- .cch-main{padding:14px 13px 92px}
- .cch-grid{grid-template-columns:minmax(0,1fr)}.cch-side{grid-template-columns:minmax(0,1fr)}
- .cch-bn{display:grid;grid-template-columns:repeat(7,1fr);position:fixed;inset-inline:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 4px 10px;z-index:40}
- .cch-bn a,.cch-bn button{display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:800;color:var(--mut);background:none;border:0;padding:4px}
- .cch-bn .on{color:var(--ink)}
-}
-</style><style>html.locked body>*:not(#lgate){display:none!important}
+<style>html.locked body>*:not(#lgate){display:none!important}
 html.locked #lgate{display:grid}
 #lgate{display:none;min-height:100vh;place-items:center;padding:24px;background:#eaf1f4;color:#17324a;font-family:Cairo,system-ui,Tahoma,sans-serif}
 #lgate>div{background:#fff;border:1px solid #d7e3e8;border-radius:16px;box-shadow:0 18px 40px -24px rgba(15,23,42,.45);padding:26px;max-width:400px;text-align:center}
@@ -112,171 +13,247 @@ html.locked #lgate{display:grid}
 #lgate a{display:inline-flex;align-items:center;min-height:48px;background:#0e7c86;color:#fff;font-weight:800;padding:12px 24px;border-radius:10px;text-decoration:none}
 </style>
 
-<link rel="icon" type="image/png" sizes="32x32" href="drfit-icon-32.png?v=drfit3"><link rel="icon" type="image/png" sizes="192x192" href="drfit-icon-192.png?v=drfit3"><link rel="apple-touch-icon" sizes="180x180" href="drfit-icon-180.png?v=drfit3"><link rel="shortcut icon" href="favicon-drfit.ico?v=drfit3"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="لوحة الكوتش | د. إسلام راشد"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="لوحة الكوتش | د. إسلام راشد"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><link rel="stylesheet" href="coach-pro.css?v=26"><link rel="stylesheet" href="coach-exec.css?v=compact106"><style id="coach-a11y">
-a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #19a7b5;outline-offset:2px}
-img{max-width:100%;height:auto}
-.cch-main,.cch-grid>*,.cch-side>*,.u-card{min-width:0}
-.u-card{overflow-wrap:break-word}
-@media(max-width:430px){.cch-main{padding-inline:10px}.cch-top{flex-wrap:wrap}.cch-search{flex:1 1 100%;order:-1}.cch-bn a,.cch-bn button{min-height:48px;min-width:0;overflow-wrap:anywhere}.coach-track{overflow-x:auto;max-width:100%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-</style><style id="coach-short">
-.cch-top{margin-bottom:10px}.cch-ib{width:48px;height:48px;flex:0 0 48px}
-.sec-btns{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 10px}
-.sec-btn{grid-column:span 2;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 4px;background:#fff;border:1.5px solid #d9e6ee;border-radius:16px;color:#17324a;font-family:inherit;cursor:pointer;text-align:center}
-.sec-btn:nth-child(4),.sec-btn:nth-child(5),.sec-btn:nth-child(6){grid-column:span 2}
-.sec-btn .cch-ic{margin:0;width:28px;height:28px;flex-basis:28px}
-.sec-btn b{font-size:13.5px;font-weight:900;line-height:1.5;white-space:nowrap}
-.sec-btn small{font-size:11px;font-weight:700;color:#5f7488;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.sec-btn.on{background:#0e7c86;border-color:#0e7c86;color:#fff;box-shadow:0 10px 20px -12px rgba(14,124,134,.8)}
-.sec-btn.on small{color:#d7f0f2}
-.sec-panel{display:none}.sec-panel.on{display:block}
-.sec-grid{display:grid;gap:10px}
-.sec-panel .u-card{padding:14px!important}
-.king-kpis{gap:8px!important;margin:10px 0!important}
-.king-kpi{padding:9px 6px!important}.king-kpi b{font-size:21px!important}
-.cch-ring,.cch-ring svg{width:96px!important;height:96px!important}
-.cch-rep{margin-top:0!important}.cch-rep-body{margin-top:10px!important}
-@media(min-width:1100px){
- .sec-btns{grid-template-columns:repeat(6,minmax(0,1fr))}
- .sec-btn,.sec-btn:nth-child(4),.sec-btn:nth-child(5),.sec-btn:nth-child(6){grid-column:auto;min-height:60px;flex-direction:row;gap:8px;padding:8px 10px}
- .sec-btn small{display:none}
- .sec-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
- .sec-grid.money{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-.prj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.prj{display:block;background:#fff;border:1.5px solid #d9e6ee;border-radius:16px;padding:12px;color:#17324a;text-decoration:none;min-height:92px}
-.prj b{display:block;font-size:14px;font-weight:900;line-height:1.5}
-.prj strong{display:block;font-size:19px;font-weight:900;line-height:1.5;margin-top:2px}
-.prj small{display:block;font-size:11.5px;font-weight:700;color:#5f7488;line-height:1.6}
-@media(min-width:1100px){.prj-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:640px){.sec-grid{grid-template-columns:1fr}.sec-panel .u-card{padding:12px!important}}
-/* premium projects v3 aurora-glass */
-.sec-panel .prj-wrap{padding:12px!important;background:radial-gradient(120% 90% at 100% 0%,#fdf3d8 0%,#fffdf6 45%,#eef4fa 100%)!important;border:1px solid #e6d9ae!important;border-radius:26px!important;box-shadow:0 18px 40px rgba(16,42,67,.14),inset 0 1px 0 #fff}
-.prj-hero{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;background:radial-gradient(90% 160% at 0% 0%,rgba(31,122,140,.85),transparent 55%),radial-gradient(80% 150% at 100% 100%,rgba(201,162,39,.9),transparent 55%),linear-gradient(120deg,#081c30,#123453 60%,#0b2239);border:1px solid rgba(255,233,168,.45);border-radius:20px;padding:16px 18px;margin-bottom:12px;color:#fff;box-shadow:0 12px 26px rgba(8,28,48,.35),inset 0 1px 0 rgba(255,255,255,.35)}
-.prj-hero:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;inset-inline-end:-55px;top:-75px;background:radial-gradient(circle,rgba(255,233,168,.5),transparent 70%)}
-.prj-hero h2{position:relative;z-index:1;margin:0!important;color:#fff!important;font-size:24px!important;font-weight:900;line-height:1.3;letter-spacing:.2px}
-.prj-hero p{position:relative;z-index:1;margin:2px 0 0;color:#ffe9a8;font-size:12.5px;font-weight:700;line-height:1.6}
-.prj-live{position:relative;z-index:1;margin-inline-start:auto;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);border:1px solid rgba(255,233,168,.7);color:#fff;border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:900;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
-.prj-live i{width:8px;height:8px;border-radius:50%;background:#35d07f;box-shadow:0 0 0 3px rgba(53,208,127,.3),0 0 10px #35d07f}
-.sec-panel .prj-grid{gap:10px}
-.sec-panel .prj{position:relative;overflow:hidden;background:linear-gradient(165deg,#fff 55%,var(--tint,#fdf6df))!important;border:1px solid #e9dfc4!important;border-radius:20px!important;padding:14px 13px 12px!important;min-height:126px;box-shadow:0 8px 20px rgba(16,42,67,.09),inset 0 1px 0 #fff;color:#102a43!important;transition:transform .15s ease,box-shadow .15s ease}
-.sec-panel a.prj:active{transform:scale(.98)}
-.sec-panel .prj:before{content:"";position:absolute;inset-inline:0;top:0;height:5px;background:linear-gradient(90deg,var(--ac,#c9a227),var(--ac2,#e8cf7a))}
-.sec-panel .prj:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;inset-inline-end:-40px;bottom:-50px;background:radial-gradient(circle,var(--glow,rgba(201,162,39,.22)),transparent 70%);pointer-events:none}
-.prj-ic{position:relative;z-index:1;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,var(--ac2,#e8cf7a),var(--ac,#c9a227));margin-bottom:8px;box-shadow:0 7px 15px rgba(16,42,67,.25),inset 0 1px 0 rgba(255,255,255,.55)}
-.prj-ic svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
-.sec-panel .prj b{position:relative;z-index:1;font-size:13.5px!important;color:#5a4a12!important}
-.sec-panel .prj strong{position:relative;z-index:1;font-size:21px!important;color:#102a43!important;margin-top:1px}
-.sec-panel .prj small{position:relative;z-index:1;font-size:11.5px!important;color:#46617a!important}
-.prj-go{position:absolute;top:13px;inset-inline-end:11px;z-index:1;width:27px;height:27px;border-radius:50%;background:linear-gradient(145deg,#fff,#fdf3d8);border:1px solid #e8d9a8;color:#8a6d1f;display:grid;place-items:center;font-weight:900;font-size:15px;box-shadow:0 3px 8px rgba(16,42,67,.14)}
-.prj-pill{position:relative;z-index:1;display:inline-block;margin-top:7px;background:linear-gradient(145deg,#eaf7ee,#d7efdf);color:#14532d;border:1px solid #a9d8b8;border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:900}
-.prj-pill.wait{background:linear-gradient(145deg,#fff7dd,#fbeec0);color:#6b4e00;border-color:#e3c96f}
-</style><link rel="stylesheet" href="internal-light.css?v=128"><link rel="stylesheet" href="coach-light.css?v=136"><link rel="stylesheet" href="colors-v179.css?v=1793" data-v179><link rel="stylesheet" href="freeze-v180.css?v=180" data-v180><link rel="stylesheet" href="coach-polish-v229.css?v=229"></head><body class="page-coach-home v179-coach coach-v18"><div id="lgate"><div><h1>الصفحة دي للكوتش بس</h1><p>الصفحة مقفولة لحد ما يتأكد إن الحساب حساب الكوتش.</p><p><a href="login.html">تسجيل دخول الكوتش</a></p></div></div>
+<link rel="icon" type="image/png" sizes="32x32" href="drfit-icon-32.png?v=drfit3"><link rel="icon" type="image/png" sizes="192x192" href="drfit-icon-192.png?v=drfit3"><link rel="apple-touch-icon" sizes="180x180" href="drfit-icon-180.png?v=drfit3"><link rel="shortcut icon" href="favicon-drfit.ico?v=drfit3"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="لوحة الكوتش | د. إسلام راشد"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="لوحة الكوتش | د. إسلام راشد"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><link rel="stylesheet" href="internal-light.css?v=128"><link rel="stylesheet" href="coach-dash-v231.css?v=231"></head><body class="page-coach-home coach-dash"><div id="lgate"><div><h1>الصفحة دي للكوتش بس</h1><p>الصفحة مقفولة لحد ما يتأكد إن الحساب حساب الكوتش.</p><p><a href="login.html">تسجيل دخول الكوتش</a></p></div></div>
 
 <div class="cch">
-<aside class="cch-nav">
- <a class="cch-me" href="coach-home.html" style="text-decoration:none;color:inherit" title="الرئيسية"><div class="u-av lg"><img loading="lazy" decoding="async" src="icon-face-male-192.png?v=face4" alt="د. إسلام راشد" width="46" height="46"></div><div><b>د. إسلام راشد</b><small>لوحة الكوتش</small></div></a>
+<aside class="cch-nav" aria-label="صفحات الكوتش">
+ <a class="cch-me" href="coach-home.html" title="الرئيسية"><span class="u-av lg"><img loading="lazy" decoding="async" src="icon-face-male-192.png?v=face4" alt="د. إسلام راشد" width="44" height="44"></span><span><b>د. إسلام راشد</b><small>لوحة الكوتش</small></span></a>
  <nav aria-label="صفحات الكوتش">
-  <a class="on" aria-current="page" href="coach-home.html">الرئيسية</a>
-  <a href="coach-clients.html">المتدربين</a>
-  <a href="coach-programs.html">البرامج</a>
-  <a href="coach-diet.html">التغذية</a>
-  <a href="coach-live.html">المتابعة الحية</a>
-  <a href="coach-analytics.html">التحليلات</a>
-  <a href="coach-money.html">المالية</a>
-  <a href="coach-team.html">الفريق</a>
-  <a href="coach-settings.html">الإعدادات</a>
+  <a class="on" aria-current="page" href="coach-home.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5M5 9.5V21h14V9.5"/></svg>الرئيسية</a>
+  <a href="coach-clients.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20c.7-3.3 3.2-5.2 6.2-5.2s5.5 1.9 6.2 5.2M15.8 5.1a3.4 3.4 0 010 6.2"/></svg>المتدربين</a>
+  <a href="coach-programs.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M3.5 9.2v5.6M17.5 6.5v11M20.5 9.2v5.6M6.5 12h11"/></svg>البرامج</a>
+  <a href="coach-diet.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v7M4.5 3v4a2.5 2.5 0 005 0V3M7 10v11M17.5 3c-1.8 1.9-2.7 4.4-2.7 7.2 0 1.9 1 2.8 2.7 2.8v8"/></svg>التغذية</a>
+  <a href="coach-live.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.4-6.2 4.2 12.4L16 12h5"/></svg>المتابعة الحية</a>
+  <a href="coach-analytics.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V4M16 19v-6M22 19H2"/></svg>التحليلات</a>
+  <a href="coach-money.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg>المالية</a>
+  <a href="coach-team.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg>الفريق</a>
+  <a href="coach-settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h8M18 7h2M4 12h2M12 12h8M4 17h10M20 17h0"/><circle cx="15" cy="7" r="2.1"/><circle cx="9" cy="12" r="2.1"/><circle cx="17" cy="17" r="2.1"/></svg>الإعدادات</a>
  </nav>
- <div class="cch-perf"><h3><span class="cch-ic" data-ic="live" aria-hidden="true"></span>نشاط آخر 7 أيام</h3><div class="cch-big"><b id="pfPct">—</b><span id="pfLbl">سجّلوا آخر 7 أيام</span></div><p id="pfSub">بيحسب من تسجيلات المتدربين…</p></div>
- <button class="cch-add" type="button" id="bAdd">+ إضافة متدرب</button>
+ <div class="side-cta"><b>إضافة متدرب</b><small>اعمله حساب جاهز في دقيقة، وبيظهر في القائمة على طول.</small><button class="cch-add" type="button" data-add>+ إضافة متدرب</button></div>
 </aside>
+
 <main class="cch-main">
  <div id="need" class="u-card" style="display:none">لازم تسجّل دخول الكوتش الأول. <a href="login.html"><b>دخول</b></a></div>
- <div id="app" class="home-app" style="display:none">
-  <header class="cch-top">
-   <div class="cch-search"><input id="q" type="search" placeholder="دوّر على متدرب أو صفحة..." autocomplete="off" aria-label="دوّر على متدرب أو صفحة"><div class="cch-sres" id="sres" style="display:none"></div></div>
-   <button class="cch-ib" id="bBell" type="button" aria-label="التنبيهات"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21h4"/></svg><span class="cch-bd" id="bdg" style="display:none">0</span></button>
-   <button class="cch-ib" data-logout type="button" aria-label="تسجيل خروج" title="تسجيل خروج"><svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h9"/></svg></button>
+ <div id="app" class="home-app" style="display:none"><span id="kdLate" hidden>0</span><span id="kdActive" hidden>0</span><b id="kdBest" hidden>—</b><small id="kdBestSub" hidden>—</small>
+
+  <header class="dash-top cch-top">
+   <a class="m-brand" href="coach-home.html"><span class="u-av"><img loading="lazy" decoding="async" src="icon-face-male-192.png?v=face4" alt="Dr Fit" width="34" height="34"></span><b>لوحة الكوتش</b></a>
+   <div class="cch-search"><input id="q" type="search" placeholder="بحث عن متدرب، مشروع، دفعة..." autocomplete="off" aria-label="دوّر على متدرب أو صفحة"><div class="cch-sres" id="sres" style="display:none"></div></div>
+   <button class="cch-ib" id="bBell" type="button" aria-label="التنبيهات"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4z"/><path d="M10 21h4"/></svg><span class="cch-bd" id="bdg" style="display:none">0</span></button>
+   <button class="cch-ib" id="bAdd" type="button" aria-label="إضافة متدرب" title="إضافة متدرب"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+   <div class="dash-user">
+    <span class="u-av"><img loading="lazy" decoding="async" src="icon-face-male-192.png?v=face4" alt="د. إسلام راشد" width="36" height="36"></span>
+    <span><b>د. إسلام راشد</b><small>صاحب الحساب</small></span>
+    <button class="cch-ib" data-logout id="bOut" type="button" aria-label="تسجيل خروج" title="تسجيل خروج"><svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h9"/></svg></button>
+   </div>
   </header>
 
-<nav class="sec-btns" aria-label="أقسام لوحة الكوتش">
-   <button class="sec-btn on" type="button" data-sec="projects" aria-pressed="true"><span class="cch-ic" data-ic="analytics" aria-hidden="true"></span><b>مشروعاتي</b><small>كل حاجة في مكان واحد</small></button>
-   <button class="sec-btn" type="button" data-sec="week" aria-pressed="false"><span class="cch-ic" data-ic="live" aria-hidden="true"></span><b>آخر أسبوع</b><small id="hintWeek">متابعة 7 أيام</small></button>
-   <button class="sec-btn" type="button" data-sec="players" aria-pressed="false"><span class="cch-ic" data-ic="clients" aria-hidden="true"></span><b>المتدربين</b><small id="hintPlayers">القائمة كلها</small></button>
-   <button class="sec-btn" type="button" data-sec="sel" aria-pressed="false"><span class="cch-ic" data-ic="home" aria-hidden="true"></span><b>التفاصيل</b><small id="hintSel">تقرير النهاردة</small></button>
-   <button class="sec-btn" type="button" data-sec="money" aria-pressed="false"><span class="cch-ic" data-ic="money" aria-hidden="true"></span><b>الإيرادات والأهداف</b><small>الشهر والسنة و2027</small></button>
-   <button class="sec-btn" type="button" data-sec="chart" aria-pressed="false"><span class="cch-ic" data-ic="analytics" aria-hidden="true"></span><b>التحليلات</b><small>آخر 8 أسابيع</small></button>
-  </nav>
-  <div class="sec-panel on" data-panel="projects"><section class="u-card prj-wrap" aria-label="متابعة مشروعاتي">
-   <div class="prj-hero"><div><h2>مشروعاتي</h2><p>كل مشروعاتك ومتابعتها في مكان واحد</p></div><span class="prj-live"><i></i>بيانات حقيقية بس</span></div>
-   <div class="prj-grid">
-    <a class="prj" style="--ac:#146b7d;--ac2:#2aa5b8;--tint:#e3f3f6;--glow:rgba(31,122,140,.25)" href="coach-analytics.html"><span class="prj-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class="prj-go">‹</span><b>الموقع والزيارات</b><strong id="prVisits">بيحسب…</strong><small id="prVisitors">آخر 7 أيام</small></a>
-    <a class="prj" style="--ac:#6b3f96;--ac2:#9a6fc4;--tint:#f0e8f8;--glow:rgba(122,79,163,.25)" href="coach-clients.html"><span class="prj-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5.5a3.5 3.5 0 0 1 0 6M18.5 14.8c1.7.8 2.8 2.6 2.8 5.2"/></svg></span><span class="prj-go">‹</span><b>المتدربين</b><strong id="prTrainees">بيحسب…</strong><small id="prActive">النشاط آخر 7 أيام</small></a>
-    <a class="prj" style="--ac:#157347;--ac2:#2fbf71;--tint:#e4f5ea;--glow:rgba(29,138,78,.25)" href="coach-money.html"><span class="prj-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg></span><span class="prj-go">‹</span><b>المشتريات والمدفوعات</b><strong id="prMoney">بيحسب…</strong><small id="prRequests">طلبات مستنية الرد</small></a>
-    <div class="prj" style="--ac:#c2571b;--ac2:#f08c3c;--tint:#fdeee1;--glow:rgba(217,108,44,.28)"><span class="prj-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1z"/><path d="M4 18a2 2 0 0 1 2-2h13M9 8h6"/></svg></span><b>كتب التلوين</b><strong>4 كتب بتتجهز</strong><small>لسه ما اتنشرتش، والمبيعات مفيش مصدر مربوط بيها</small><span class="prj-pill wait">قيد التجهيز</span></div>
-    <div class="prj" style="--ac:#102a43;--ac2:#c9a227;--tint:#fdf3d8;--glow:rgba(201,162,39,.3)"><span class="prj-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4 2.5 9 12 14l9.5-5z"/><path d="M6.5 11.5V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.5M21.5 9v5"/></svg></span><b>رسالة الماجستير</b><strong>جاهزة للطباعة</strong><small>المتابعة مع المشرف</small><span class="prj-pill">جاهزة</span></div>
-    <div class="prj" style="--ac:#a93226;--ac2:#e05a4e;--tint:#fbe9e7;--glow:rgba(192,57,43,.25)"><span class="prj-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10 8.5v7l6-3.5z"/></svg></span><b>كورس CPT</b><strong>لسه بيتجهز</strong><small>التسجيل بصوتك</small><span class="prj-pill wait">قيد التجهيز</span></div>
+    <section class="dash-hero">
+   <div>
+    <h1>لوحة التحكم</h1>
+    <p class="dash-hi">أهلًا د. إسلام · كل اللي بيحصل في شغلك في مكان واحد</p>
    </div>
-  </section></div>
-  <div class="sec-panel" data-panel="week"><section class="u-card king-dev" id="kingDev">
-   <div class="u-between" style="flex-wrap:wrap;gap:8px"><h2 class="u-h"><span class="cch-ic" data-ic="clients" aria-hidden="true"></span>لوحة قيادة المدرب — آخر 7 أيام</h2><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="pv-eye" type="button" data-pv-eye aria-label="إظهار المبالغ" title="إظهار المبالغ" aria-pressed="false"><span>المبالغ</span></button><a class="u-btn pri" href="coach-live.html">المتابعة الحية</a></span></div>
-   <div class="king-kpis"><div class="king-kpi"><span class="cch-ic" data-ic="analytics" aria-hidden="true"></span><b id="kdAvg">—</b><span>متوسط الالتزام بالتسجيل</span><small>أيام فيها تسجيل من 7، لكل المتدربين</small></div><div class="king-kpi"><span class="cch-ic" data-ic="money" aria-hidden="true"></span><b id="kdRev" data-pv>—</b><span>إيراد الشهر</span><small>من مدفوعات مسجلة فعليًا</small></div><div class="king-kpi"><span class="cch-ic" data-ic="live" aria-hidden="true"></span><b id="kdActive">—</b><span>نشطين آخر 7 أيام</span><small id="kdLateSub">سجّلوا تمرين فعليًا</small></div><div class="king-kpi"><span class="cch-ic" data-ic="clients" aria-hidden="true"></span><b class="gold" id="kdBest">—</b><span>الأفضل الأسبوع ده</span><small id="kdBestSub">أكتر مجموعات مكتملة آخر 7 أيام</small></div></div>
-   <span id="kdLate" hidden>—</span>
-   <div class="exec-grid"><div>
-    <div class="exec-head" aria-hidden="true"><span>العميل والحالة</span><span>التمرين</span><span>الأكل</span><span>المية</span><span>الالتزام والاتجاه</span></div>
-    <div id="kdList"><div class="u-empty">بنجيب سجل آخر 7 أيام…</div></div>
-    <p class="def-note">الالتزام = أيام فيها أي تسجيل (تمرين أو وجبة أو مية) من 7 أيام. الحالة «ماشي كويس» بس لو فيه مجموعات مكتملة آخر 7 أيام، وغير كده «محتاج متابعة». السهم بيظهر بس لو الأسبوع اللي قبله فيه تسجيل فعلي للمقارنة، وغير كده مكتوب «مفيش مقارنة».</p>
+   <div class="dash-side-actions">
+    <div class="dash-range"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="dashRange">آخر 7 أيام</span></div>
    </div>
-   <div class="exec-chart"><h3>تطور التقدم — آخر 4 أسابيع</h3><p class="u-sub" style="margin:0 0 8px">مجموعات مكتملة ووجبات مسجلة كل أسبوع</p><div id="execChart"><div class="u-empty">بنجيب بيانات آخر 4 أسابيع…</div></div><p class="def-note">المصدر: مجموعات مكتملة من set_logs ووجبات من diet_logs المسجلة فعليًا، في فترات 7 أيام. الصفر يعني مفيش تسجيل في الأسبوع ده، مش رقم تقديري.</p></div>
-   </div>
-  </section></div>
-  <div class="sec-panel" data-panel="players"><section class="u-card" id="players-card">
-    <div class="u-between" style="margin-bottom:8px"><h2 class="u-h"><span class="cch-ic" data-ic="clients" aria-hidden="true"></span>المتدربين</h2><span class="u-badge nu" id="cn">—</span></div>
-    
-    <div id="players" class="u-scroll" style="max-height:min(44vh,360px)"></div>
-    <a class="u-btn" href="coach-clients.html" style="width:100%;margin-top:8px">شوف كل المتدربين</a>
-   </section></div>
-  <div class="sec-panel" data-panel="sel"><details class="cch-rep" id="rep" open>
-   <summary class="u-card"><span class="cch-rep-t"><b>تفاصيل المتدرب: <bdi id="selName0">—</bdi></b><small id="repSum">اختار متدرب من القائمة</small></span><span class="cch-rep-x">افتح</span></summary>
-   <section class="u-card cch-rep-body" id="tracker">
-    <div class="u-between" style="margin-bottom:4px"><h2 class="u-h"><span class="cch-ic" data-ic="home" aria-hidden="true"></span>تقرير النهاردة: <bdi id="selName">—</bdi></h2><span class="u-badge nu" id="selDate">—</span></div>
-    
-    <div class="sel-actions"><a class="u-btn pri" id="selPlan" href="coach-programs.html">خطة التمرين</a><a class="u-btn" id="selDiet" href="coach-diet.html">خطة التغذية</a><button class="u-btn" id="selPhase" type="button">مرحلة OPT</button></div>
-    <div class="u-h2" style="margin:0 0 2px">أكل النهاردة</div>
-    <p class="u-sub" id="dietSub" style="margin-bottom:6px">—</p>
-    <div id="meals"></div>
-    <div class="u-h2" style="margin:18px 0 2px">تمرين النهاردة</div>
-    <p class="u-sub" id="workSub" style="margin-bottom:6px">—</p>
-    <div id="work"></div>
+  </section>
+
+  <div class="kpi-grid">
+   <article class="kpi-card" style="--c:#FF7FB0"><span class="kpi-ic"><svg viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9-5.3-2.9-5.3 2.9 1.1-5.9L3.5 9.8l5.9-.8z"/></svg></span><span class="kpi-lb">متوسط العميل</span><b id="ovAvgClient">—</b><small id="ovAvgClientSub">من المدفوعات المسجلة</small></article>
+   <article class="kpi-card" style="--c:#9B7BFF"><span class="kpi-ic"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V4M16 19v-6M22 19H2"/></svg></span><span class="kpi-lb">مشاريع شغالة</span><b id="ovProj">—</b><small id="ovProjSub">من مركز الأهداف</small></article>
+   <article class="kpi-card" style="--c:#33C7C7"><span class="kpi-ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20c.7-3.3 3.2-5.2 6.2-5.2s5.5 1.9 6.2 5.2M15.8 5.1a3.4 3.4 0 010 6.2"/></svg></span><span class="kpi-lb">المتدربين</span><b id="ovCount">—</b><small id="ovCountSub">مسجلين على الموقع</small></article>
+   <article class="kpi-card" style="--c:#4C7DFF"><span class="kpi-ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg></span><span class="kpi-lb">إيرادات الشهر</span><b id="kdRev">—</b><small id="ovRevSub">من مدفوعات مسجلة فعليًا</small></article>
+  </div>
+
+  <div class="dash-row two stack">
+   <section class="dash-card">
+    <header><h2>الإيرادات</h2><span>شهري</span></header>
+    <div class="rev-head"><b id="ovRevBig">—</b><span id="ovRevBigSub">—</span></div>
+    <div id="ovRevChart" class="rev-chart"><div class="u-empty">بيحسب…</div></div>
    </section>
-  </details>
-   <div class="sec-grid" style="margin-top:10px"><section class="u-card cch-water">
-     <h2 class="u-h" style="font-size:15px"><span class="cch-ic" data-ic="diet" aria-hidden="true"></span>المية اليوم</h2>
-     <div class="cch-wt"><div class="cch-wn" id="wnum">—</div><div class="u-badge bl" id="wpct">—</div></div>
-     <div class="cch-wbar"><b id="wfill" style="width:0%"></b></div>
-     <p class="u-sub" id="wsub" style="margin-top:9px">—</p>
-    </section><section class="u-card">
-     <h2 class="u-h" style="font-size:15px"><span class="cch-ic" data-ic="analytics" aria-hidden="true"></span>التزام النهاردة</h2>
-     <div class="cch-ring"><svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="rgba(100,116,139,.18)" stroke-width="12"/><circle id="ring" cx="66" cy="66" r="56" fill="none" stroke="#d4af37" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 352"/></svg><span id="score">—</span></div>
-     <p class="u-sub" id="scoreSub" style="text-align:center;margin-top:6px">—</p>
-    </section><section class="u-card"><h2 class="u-h" style="font-size:15px"><span class="cch-ic" data-ic="analytics" aria-hidden="true"></span>قبل وبعد الوزن</h2><div id="ba" class="ba-box">اختار متدرب من القائمة.</div></section></div>
+   <section class="dash-card">
+    <header><h2>المتدربين</h2><span id="ovDonutTotal">—</span></header>
+    <div class="donut-wrap"><div id="ovDonut"></div><div class="donut-legend" id="ovDonutLegend"></div></div>
+   </section>
   </div>
-  <div class="sec-panel" data-panel="money"><div class="sec-grid money"><section class="u-card">
-     <div class="u-between"><h2 class="u-h" style="font-size:15px"><span class="cch-ic" data-ic="money" aria-hidden="true"></span>إيراد الشهر</h2><span style="display:flex;align-items:center;gap:8px"><button class="pv-eye" type="button" data-pv-eye aria-label="إظهار المبالغ" title="إظهار المبالغ" aria-pressed="false"><span>المبالغ</span></button><button class="u-btn" type="button" id="bPay">المدفوعات</button></span></div>
-     <div class="cch-wt"><div class="cch-wn" id="rev" data-pv>—</div><span class="u-badge nu" id="revLeft">—</span></div>
-     <div class="cch-wbar" style="background:rgba(14,124,134,.14)"><b id="revFill" style="width:0%"></b></div>
-     <p class="u-sub" id="revSub" data-pv-scan style="margin-top:9px">—</p><div id="revTrend" data-pv-scan></div>
-    </section><section class="u-card"><h2 class="u-h" style="font-size:15px"><span class="cch-ic" data-ic="money" aria-hidden="true"></span>هدفك ماشي إزاي؟</h2><div class="tgt-grid" data-pv-scan><div class="tgt"><span>هدف الشهر</span><b id="tgtMo">—</b><small id="tgtMoSub">لسه مسجلش</small></div><div class="tgt"><span>هدف السنة</span><b id="tgtYr">—</b><small id="tgtYrSub">لسه مسجلش</small></div><div class="tgt"><span>هدف 2027</span><b id="tgt27">—</b><small id="tgt27Sub">لسه مسجلش</small></div></div></section></div></div>
-  <div class="sec-panel" data-panel="chart"><section class="u-card">
-     <h2 class="u-h" style="font-size:15px"><span class="cch-ic" data-ic="analytics" aria-hidden="true"></span>التزامهم آخر 8 أسابيع</h2>
-     <div id="chart"></div>
-    </section>
-   <a class="u-btn" href="coach-analytics.html" style="width:100%;margin-top:10px">التحليلات الكاملة</a>
+
+  <section class="dash-card" id="sec-projects">
+   <header><h2>مشاريعي</h2><a href="#sec-projects">الكل</a></header>
+   <div id="ovProjects" class="proj-list"><div class="u-empty">بيجهّز…</div></div>
+  </section>
+
+  <div class="dash-row two">
+   <section class="dash-card">
+    <header><h2>كتب أمازون</h2><span>KDP</span></header>
+    <div class="srow" style="--c:#8B5CF6"><span class="s-ic"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 015.5 4H11v16H5.5A1.5 1.5 0 014 18.5zM20 5.5A1.5 1.5 0 0018.5 4H13v16h5.5A1.5 1.5 0 0020 18.5z"/></svg></span><span class="s-tx"><b>Nono and the Dinosaur</b><small>نونو والديناصور · ٩٨ صفحة تجريبية</small></span><span class="tag o">قرار المنصة</span></div>
+    <div class="srow" style="--c:#05CD99"><span class="s-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 13.5c1 1.2 2.1 1.8 3.5 1.8s2.5-.6 3.5-1.8M9 9.5v.01M15 9.5v.01"/></svg></span><span class="s-tx"><b>كتب تلوين الأطفال</b><small>١ من ٤ جاهز · لولو وفوفو وسوسو لسه</small></span><span class="tag b">شغال</span></div>
+    <div class="srow" style="--c:#FFB547"><span class="s-ic"><svg viewBox="0 0 24 24"><path d="M12 4v12M7.5 11.5L12 16l4.5-4.5M4 20h16"/></svg></span><span class="s-tx"><b>النشر والبيع</b><small>مفيش حساب أمازون ولا حاجة اتنشرت</small></span><span class="tag n">لسه</span></div>
+   </section>
+   <section class="dash-card">
+    <header><h2>مصادر الدخل</h2><span>الشهر ده</span></header>
+    <div id="ovIncome"><div class="u-empty">بيحسب…</div></div>
+   </section>
   </div>
- </div>
+
+  <section class="dash-card">
+   <header><h2>آخر العمليات</h2><a href="coach-live.html">الكل</a></header>
+   <div id="ovRecent" class="table-list"><div class="u-empty">بيحسب…</div></div>
+  </section>
+
+<div id="legacy" hidden>
+<section class="dash-hero">
+   <div>
+    <p class="dash-hi">أهلاً د. إسلام 👋</p>
+    <h1>لوحة الكوتش</h1>
+    <p class="dash-sub">ده اللي بيحصل في برنامجك آخر 7 أيام.</p>
+   </div>
+   <div class="dash-side-actions">
+    <button class="u-btn pri m-add" data-add type="button">+ إضافة متدرب</button>
+    <div class="dash-range"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="dashRange">آخر 7 أيام</span></div>
+   </div>
+  </section>
+
+  <div class="kpi-grid">
+   <article class="kpi-card"><span class="kpi-ic" style="background:#e8efff"><svg viewBox="0 0 24 24" stroke="#2563EB"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20c.7-3.3 3.2-5.2 6.2-5.2s5.5 1.9 6.2 5.2M15.8 5.1a3.4 3.4 0 010 6.2"/></svg></span><span>المتدربين</span><b id="ovCount">—</b><small id="ovCountSub">مسجلين على الموقع</small></article>
+   <article class="kpi-card"><span class="kpi-ic" style="background:#fff3e4"><svg viewBox="0 0 24 24" stroke="#F79009"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg></span><span>محتاجين متابعة</span><b id="ovNeed">—</b><small id="ovNeedSub">مفيش تمرين آخر 7 أيام</small><em id="ovNeedTrend" class="kpi-trend"></em></article>
+   <article class="kpi-card"><span class="kpi-ic" style="background:#e6f8f0"><svg viewBox="0 0 24 24" stroke="#12B76A"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg></span><span>إيرادات الشهر</span><b id="kdRev">—</b><small id="ovRevSub">من مدفوعات مسجلة فعليًا</small></article>
+   <article class="kpi-card"><span class="kpi-ic" style="background:#eee9ff"><svg viewBox="0 0 24 24" stroke="#7C5CFC"><path d="M4 19V9M10 19V4M16 19v-6M22 19H2"/></svg></span><span>الالتزام الأسبوعي</span><b id="kdAvg">—</b><small id="ovAvgSub">أيام فيها تسجيل من 7</small></article>
+  </div>
+
+  <section class="dash-card" style="margin-bottom:16px">
+   <header><h2>إيرادات آخر 8 أسابيع</h2><span>من المدفوعات المسجلة</span></header>
+   <div class="rev-head"><b id="ovRevBig">—</b><span id="ovRevBigSub">—</span></div>
+   <div id="ovRevChart" class="rev-chart"><div class="u-empty">بيحسب…</div></div>
+  </section>
+
+  <div class="dash-row two">
+   <section class="dash-card">
+    <header><h2>حالة المتدربين</h2><span id="ovDonutTotal">—</span></header>
+    <div class="donut-wrap"><div id="ovDonut"></div><div class="donut-legend" id="ovDonutLegend"></div></div>
+   </section>
+   <section class="dash-card">
+    <header><h2>محتاجين متابعة</h2><a href="coach-live.html">الكل</a></header>
+    <div id="ovNeeds" class="table-list"><div class="u-empty">بيحسب…</div></div>
+   </section>
+  </div>
+
+  <section class="dash-card" style="margin-bottom:16px">
+   <header><h2>آخر العمليات</h2><span>أحدث التسجيلات والمدفوعات</span></header>
+   <div id="ovRecent" class="table-list"><div class="u-empty">بيحسب…</div></div>
+  </section>
+
+  <div class="dash-row two">
+   <section class="dash-card">
+    <header><h2>تطور التقدم</h2><span>آخر 4 أسابيع</span></header>
+    <div id="execChart"><div class="u-empty">بنجيب بيانات آخر 4 أسابيع…</div></div>
+    <p class="def-note">مجموعات مكتملة من set_logs ووجبات من diet_logs، في فترات 7 أيام. الصفر يعني مفيش تسجيل، مش رقم تقديري.</p>
+   </section>
+   <section class="dash-card">
+    <header><h2>زيارات الموقع</h2><a href="coach-analytics.html">التحليلات</a></header>
+    <div class="stat-duo"><div><b id="prVisits">—</b><small>زيارات آخر 7 أيام</small></div><div><b id="prVisitors">—</b><small>زائر فريد</small></div></div>
+    <div id="ovFunnel" class="bar-list"><div class="u-empty">بيحسب…</div></div>
+   </section>
+  </div>
+
+  <div class="dash-row half">
+   <section class="dash-card">
+    <header><h2>أفضل المتدربين</h2><span>مجموعات مكتملة آخر 7 أيام</span></header>
+    <div class="tbl-head"><span>المتدرب</span><span>أيام</span><span>مجموعات</span></div>
+    <div id="kdList" class="table-list"><div class="u-empty">بنجيب سجل آخر 7 أيام…</div></div>
+   </section>
+   <section class="dash-card">
+    <header><h2>التزامهم آخر 8 أسابيع</h2><a href="coach-analytics.html">التحليلات الكاملة</a></header>
+    <div id="chart"></div>
+   </section>
+  </div>
+
+  <div class="dash-row two" id="players-card">
+   <section class="dash-card">
+    <header><h2>المتدربين</h2><span class="u-badge nu" id="cn">—</span></header>
+    <div id="players" class="u-scroll"></div>
+    <a class="u-btn" href="coach-clients.html" style="width:100%;margin-top:10px">شوف كل المتدربين</a>
+   </section>
+   <section class="dash-card">
+    <header><h2>تفاصيل المتدرب</h2><span id="selDate">—</span></header>
+    <div id="rep">
+     <div class="u-between"><h3 class="u-h">تقرير النهاردة: <bdi id="selName">—</bdi></h3><span class="u-badge nu" id="selName0" hidden>—</span></div>
+     <p class="u-sub" id="repSum">اختار متدرب من القائمة</p>
+     <div class="sel-actions"><a class="u-btn pri" id="selPlan" href="coach-programs.html">خطة التمرين</a><a class="u-btn" id="selDiet" href="coach-diet.html">خطة التغذية</a><button class="u-btn" id="selPhase" type="button">مرحلة OPT</button></div>
+     <div id="tracker">
+      <div class="u-h2" style="margin:4px 0 2px;font-size:12.5px;font-weight:700">أكل النهاردة</div>
+      <p class="u-sub" id="dietSub">—</p>
+      <div id="meals"></div>
+      <div class="u-h2" style="margin:16px 0 2px;font-size:12.5px;font-weight:700">تمرين النهاردة</div>
+      <p class="u-sub" id="workSub">—</p>
+      <div id="work"></div>
+     </div>
+    </div>
+   </section>
+  </div>
+
+  <div class="sec-grid" style="margin-bottom:16px">
+   <section class="dash-card">
+    <header><h2>المية اليوم</h2><span>للمتدرب المختار</span></header>
+    <div class="cch-wt"><div class="cch-wn" id="wnum">—</div><div class="u-badge bl" id="wpct">—</div></div>
+    <div class="cch-wbar"><b id="wfill" style="width:0%"></b></div>
+    <p class="u-sub" id="wsub" style="margin-top:9px">—</p>
+   </section>
+   <section class="dash-card">
+    <header><h2>التزام النهاردة</h2><span>من الوجبات والتمرين</span></header>
+    <div class="cch-ring"><svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="#eef1fa" stroke-width="12"/><circle id="ring" cx="66" cy="66" r="56" fill="none" stroke="#4f6ef7" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 352"/></svg><span id="score">—</span></div>
+    <p class="u-sub" id="scoreSub" style="text-align:center;margin-top:6px">—</p>
+   </section>
+   <section class="dash-card">
+    <header><h2>قبل وبعد الوزن</h2><span>من المتابعات</span></header>
+    <div id="ba" class="ba-box">اختار متدرب من القائمة.</div>
+   </section>
+  </div>
+
+  <div class="dash-row two">
+   <section class="dash-card">
+    <header><h2>إيراد الشهر</h2><span><button class="u-btn" type="button" id="bPay" style="min-height:30px;font-size:11.5px;padding:0 10px">المدفوعات</button></span></header>
+    <div class="cch-wt"><div class="cch-wn" id="rev">—</div><span class="u-badge nu" id="revLeft">—</span></div>
+    <div class="cch-wbar"><b id="revFill" style="width:0%"></b></div>
+    <p class="u-sub" id="revSub" style="margin-top:9px">—</p>
+    <div id="revTrend"></div>
+   </section>
+   <section class="dash-card">
+    <header><h2>هدفك ماشي إزاي؟</h2><span>الشهر والسنة و2027</span></header>
+    <div class="tgt-grid"><div class="tgt"><span>هدف الشهر</span><b id="tgtMo">—</b><small id="tgtMoSub">لسه مسجلش</small></div><div class="tgt"><span>هدف السنة</span><b id="tgtYr">—</b><small id="tgtYrSub">لسه مسجلش</small></div><div class="tgt"><span>هدف 2027</span><b id="tgt27">—</b><small id="tgt27Sub">لسه مسجلش</small></div></div>
+    <p class="def-note">الهدف الشهري 10,000 ج. الأرقام من المدفوعات المسجلة فعليًا.</p>
+   </section>
+  </div>
+
+  <div class="dash-row two">
+   <section class="dash-card">
+    <header><h2>التزامهم آخر 8 أسابيع</h2><a href="coach-analytics.html">التحليلات الكاملة</a></header>
+    <div id="chart"></div>
+   </section>
+   <section class="dash-card">
+    <header><h2>مشروعاتي</h2><span>بيانات حقيقية بس</span></header>
+    <div class="table-list">
+     <div class="tbl-row"><span class="who"><i>◧</i><span><b>المشتريات والمدفوعات</b><small id="prRequests">طلبات مستنية الرد</small></span></span><span class="num" id="prMoney">—</span><span class="st"><span class="pill g">متابعة</span></span></div>
+     <div class="tbl-row"><span class="who"><i>▤</i><span><b>كتب التلوين</b><small>لسه ما اتنشرتش</small></span></span><span class="num">4 كتب</span><span class="st"><span class="pill o">قيد التجهيز</span></span></div>
+     <div class="tbl-row"><span class="who"><i>✎</i><span><b>رسالة الماجستير</b><small>المتابعة مع المشرف</small></span></span><span class="num">جاهزة</span><span class="st"><span class="pill g">جاهزة</span></span></div>
+     <div class="tbl-row"><span class="who"><i>▷</i><span><b>كورس CPT</b><small>التسجيل بصوتك</small></span></span><span class="num">—</span><span class="st"><span class="pill o">قيد التجهيز</span></span></div>
+    </div>
+   </section>
+  </div>
+</div>
+</div>
 </main>
 </div>
-<nav class="cch-bn" aria-label="صفحات الكوتش"><a class="on" aria-current="page" href="coach-home.html">الرئيسية</a><a href="coach-clients.html">المتدربين</a><a href="coach-programs.html">البرامج</a><a href="coach-diet.html">التغذية</a><a href="coach-live.html">المتابعة الحية</a><a href="coach-analytics.html">التحليلات</a><a href="coach-money.html">المالية</a><a href="coach-team.html">الفريق</a><a href="coach-settings.html">الإعدادات</a></nav>
+<nav class="cch-bn" aria-label="صفحات الكوتش">
+ <a class="on" aria-current="page" href="coach-home.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5M5 9.5V21h14V9.5"/></svg>الرئيسية</a>
+ <a href="coach-clients.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20c.7-3.3 3.2-5.2 6.2-5.2s5.5 1.9 6.2 5.2"/></svg>المتدربين</a>
+ <a href="#sec-projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg>المشاريع</a>
+ <a href="coach-money.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/></svg>المالية</a>
+ <a href="coach-programs.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 6.5v11M3.5 9.2v5.6M17.5 6.5v11M20.5 9.2v5.6M6.5 12h11"/></svg>البرامج</a>
+ <a href="coach-diet.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3v7M4.5 3v4a2.5 2.5 0 005 0V3M7 10v11M17.5 3c-1.8 1.9-2.7 4.4-2.7 7.2 0 1.9 1 2.8 2.7 2.8v8"/></svg>التغذية</a>
+ <a href="coach-live.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l2.4-6.2 4.2 12.4L16 12h5"/></svg>المتابعة</a>
+ <a href="coach-team.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg>الفريق</a>
+ <a href="coach-settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h8M18 7h2M4 12h2M12 12h8M4 17h10M20 17h0"/><circle cx="15" cy="7" r="2.1"/><circle cx="9" cy="12" r="2.1"/><circle cx="17" cy="17" r="2.1"/></svg>الإعدادات</a>
+</nav>
 <script src="supabase-v180.js?v=180"></script><script src="config.js?v=icons3"></script>
 <script src="privacy.js?v=5" defer></script>
 <script>
@@ -415,6 +392,89 @@ function renderSide(){
  $('ring').setAttribute('stroke',sc==null?'#94a3b8':sc>=80?'#3ecf8e':sc>=50?'#e3c565':'#f0716a');
  $('scoreSub').textContent=sc!=null?'محسوب من الوجبات والتمرين والمياه المسجلة النهاردة':'مفيش بيانات كفاية النهاردة';
 }
+function fmtDay(s){const t=iso(new Date()),y=iso(new Date(Date.now()-864e5));if(s===t)return 'النهاردة';if(s===y)return 'أمس';const d=dd(s);return d.toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'short'})}
+function renderOverview(rows){
+ const n=rows.length,WK=window.__WK||{sets:[],meals:[],water:[]};
+ const dayMs=864e5,today0=dd(iso(new Date()));
+ const age=r=>Math.floor((today0-dd(r.log_date))/dayMs);
+ const inW=(r,w)=>{const a=age(r);return a>=w*7&&a<w*7+7};
+ const act=rows.filter(r=>r.active).length,need=n-act;
+ const prevActIds=new Set(WK.sets.filter(r=>r.done&&inW(r,1)).map(r=>r.client_id));
+ const prevNeed=n-prevActIds.size;
+ const set=(id,txt)=>{const e=$(id);if(e)e.textContent=txt};
+ const html=(id,h)=>{const e=$(id);if(e)e.innerHTML=h};
+ set('ovCount',ar(n)); set('ovCountSub',n?'متدرب مسجل':'لسه مفيش متدربين');
+ set('ovNeed',ar(need)); set('ovNeedSub',need?'مفيش تمرين آخر 7 أيام':'كله سجّل تمرين');
+ if($('ovNeedTrend')){
+  if(!prevActIds.size)html('ovNeedTrend','<span class="trend-none">مفيش مقارنة</span>');
+  else{const d=need-prevNeed;html('ovNeedTrend','<span class="'+(d>0?'trend-down':d<0?'trend-up':'trend-flat')+'">'+(d>0?'↑ +'+ar(d)+' عن الأسبوع اللي فاته':d<0?'↓ '+ar(Math.abs(d))+' عن الأسبوع اللي فاته':'→ زي الأسبوع اللي فاته')+'</span>')}
+ }
+ const mo=iso(new Date()).slice(0,7),rv=PAY.filter(x=>x.date.slice(0,7)===mo).reduce((a,b)=>a+b.amt,0);
+ const pc=Math.min(100,Math.round(rv/TG*100));
+ if($('ovRevSub'))$('ovRevSub').innerHTML=rv?'<span class="trend-up">'+ar(pc)+'%</span> من الهدف '+ar(TG.toLocaleString('en')):'من مدفوعات مسجلة فعليًا';
+ const prevDays=rows.map(p=>new Set([].concat(
+   WK.sets.filter(r=>r.client_id===p.p.id&&r.done&&inW(r,1)).map(r=>r.log_date),
+   WK.meals.filter(r=>r.client_id===p.p.id&&r.done&&inW(r,1)).map(r=>r.log_date),
+   WK.water.filter(r=>r.client_id===p.p.id&&(+r.ml||0)>0&&inW(r,1)).map(r=>r.log_date))).size);
+ const prevAvg=n?Math.round(prevDays.reduce((a,b)=>a+b,0)/(n*7)*100):0;
+ const avg=n?Math.round(rows.reduce((a,r)=>a+r.logDays,0)/(n*7)*100):0;
+ if($('ovAvgSub')){
+  if(!prevAvg)$('ovAvgSub').textContent='أيام فيها تسجيل من 7';
+  else{const d=avg-prevAvg;html('ovAvgSub','<span class="'+(d>0?'trend-up':d<0?'trend-down':'trend-flat')+'">'+(d>0?'↑ +':d<0?'↓ ':'→ ')+ar(Math.abs(d))+' نقطة عن الأسبوع اللي فاته</span>')}
+ }
+ set('ovRevBig',ar(Math.round(rv).toLocaleString('en'))+' ج');
+ var payers={};PAY.forEach(function(x){if(String(x.date||'').slice(0,7)===mo)payers[x.cid]=1});
+ var npc=Object.keys(payers).length;
+ set('ovAvgClient',npc?ar(Math.round(rv/npc).toLocaleString('en'))+' ج':'لسه');
+ if($('ovAvgClientSub'))$('ovAvgClientSub').textContent=npc?('من '+ar(npc)+' عميل دفع'):'لسه مفيش مدفوعات';
+ window.__goals={rv:rv,TG:TG}; if(window.renderGoals)window.renderGoals(rv,TG);
+ set('ovRevBigSub',rv?'من أول '+new Date().toLocaleDateString('ar-EG-u-nu-latn',{month:'long'})+' لحد النهاردة':'لسه مفيش مدفوعات مسجلة الشهر ده');
+ const wkRev=[7,6,5,4,3,2,1,0].map(w=>PAY.filter(x=>{const a=Math.floor((today0-dd(x.date))/dayMs);return a>=w*7&&a<w*7+7}).reduce((a,b)=>a+b.amt,0));
+ if($('ovRevChart')){
+  const W=320,H=120,L=6,R=6,T=10,B=18,mx=Math.max(...wkRev,1);
+  const X=i=>L+(W-L-R)*i/7,Y=v=>T+(H-T-B)*(1-v/mx);
+  const line=wkRev.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
+  const area=line+' L'+X(7).toFixed(1)+' '+(H-B)+' L'+X(0).toFixed(1)+' '+(H-B)+' Z';
+  const labels=['-7','-6','-5','-4','-3','-2','-1','الآن'];
+  const xl=labels.map((s,i)=>`<text x="${X(i)}" y="${H-4}" text-anchor="middle" font-size="9" font-weight="600" fill="#94a3b8">${s}</text>`).join('');
+  const dots=wkRev.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="${i===7?5:3}" fill="#fff" stroke="#4C7DFF" stroke-width="${i===7?3:2}"/>`).join('');
+  $('ovRevChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;direction:ltr"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4C7DFF"/><stop offset="1" stop-color="#8FB4FF"/></linearGradient><linearGradient id="rg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4C7DFF" stop-opacity=".24"/><stop offset="1" stop-color="#8FB4FF" stop-opacity="0"/></linearGradient></defs><path d="${area}" fill="url(#rg1)"/><path d="${line}" fill="none" stroke="url(#lg1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${dots}${xl}</svg>`;
+ }
+ const ok=rows.filter(r=>r.active&&r.adh>=60).length;
+ const reg=rows.filter(r=>r.active&&r.adh<60).length;
+ const off=n-ok-reg;
+ const segs=[[ok,'#33C7C7','ملتزم'],[reg,'#4C7DFF','منتظم'],[off,'#9B7BFF','محتاج متابعة']];
+ const tot=Math.max(1,n);let acc=0;const stops=segs.map(s=>{const a=acc/tot*360,b=(acc+s[0])/tot*360;acc+=s[0];return s[1]+' '+a.toFixed(2)+'deg '+b.toFixed(2)+'deg'}).join(',');
+ if($('ovDonut'))$('ovDonut').innerHTML=n
+   ?'<div style="width:150px;height:150px;border-radius:50%;background:conic-gradient('+stops+');display:grid;place-items:center"><div style="width:104px;height:104px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;line-height:1.3"><span style="font-size:24px;font-weight:700;color:#0f172a">'+ar(n)+'</span><small style="font-size:10.5px;color:#94a3b8;font-weight:600">متدرب</small></div></div>'
+   :'<div class="u-empty" style="width:150px">مفيش متدربين</div>';
+ set('ovDonutTotal',n?ar(act)+' نشطين من '+ar(n):'—');
+ if($('ovDonutLegend'))$('ovDonutLegend').innerHTML=segs.map(s=>'<div><i style="background:'+s[1]+'"></i>'+s[2]+'<b>'+ar(s[0])+'</b></div>').join('');
+ const lastSet=id=>{const l=WK.sets.filter(r=>r.client_id===id&&r.done).map(r=>r.log_date).sort();return l.length?l[l.length-1]:null};
+ const needs=rows.filter(r=>!r.active||r.adh<60).sort((a,b)=>a.adh-b.adh).slice(0,5);
+ if($('ovNeeds'))$('ovNeeds').innerHTML=needs.length?needs.map(r=>{
+  const ls=lastSet(r.p.id),d=ls?Math.floor((today0-dd(ls))/dayMs):null;
+  const line=!ls?'مفيش تسجيل آخر 7 أيام':d===0?'تمرّن النهاردة':d===1?'تمرّن امبارح':'آخر تمرين من '+ar(d)+' أيام';
+  const cls=!r.active?'o':'n',txt=!r.active?'متأخر':r.adh<40?'متابعة':'تمام';
+  return '<div class="tbl-row"><span class="who"><i>'+esc(ini(r.p))+'</i><span><b>'+esc(nm(r.p))+'</b><small>'+line+'</small></span></span><span class="st"><span class="pill '+cls+'">'+txt+'</span></span></div>'
+ }).join(''):'<div class="u-empty">مفيش حد محتاج متابعة 👌</div>';
+ const pct=v=>n?Math.round(v/n*100):0;
+ const bars=[['تمرين',rows.filter(r=>r.sets>0).length,'#2563EB'],['وجبات',rows.filter(r=>r.meals>0).length,'#12B76A'],['مية',rows.filter(r=>r.water>0).length,'#7C5CFC']];
+ if($('ovFunnel'))$('ovFunnel').innerHTML=n?bars.map(b=>'<div class="bar-item"><span>'+b[0]+'</span><span class="track"><b style="width:'+Math.max(2,pct(b[1]))+'%;background:'+b[2]+'"></b></span><em>'+ar(pct(b[1]))+'%</em></div>').join(''):'<div class="u-empty">لسه مفيش متدربين</div>';
+ const ev=[];
+ WK.sets.filter(r=>r.done&&inW(r,0)).forEach(r=>ev.push({id:r.client_id,d:r.log_date,k:'تمرين'}));
+ WK.meals.filter(r=>r.done&&inW(r,0)).forEach(r=>ev.push({id:r.client_id,d:r.log_date,k:'وجبة'}));
+ WK.water.filter(r=>(+r.ml||0)>0&&inW(r,0)).forEach(r=>ev.push({id:r.client_id,d:r.log_date,k:'مية'}));
+ PAY.filter(x=>x.date&&x.date>=iso(new Date(Date.now()-13*864e5))).forEach(x=>ev.push({id:x.cid,d:x.date,k:'دفعة',v:ar(Math.round(x.amt).toLocaleString('en'))+' ج'}));
+ const byKey={};ev.forEach(e=>{const k=e.id+'|'+e.d+'|'+e.k;if(!byKey[k])byKey[k]={...e,c:0};byKey[k].c++});
+ const list=Object.values(byKey).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0).slice(0,5);
+ if($('ovRecent'))$('ovRecent').innerHTML=list.length?list.map(e=>{
+  const p=P.find(x=>x.id===e.id),nmx=p?nm(p):'—';
+  const val=e.k==='تمرين'?ar(e.c)+' مجموعة':e.k==='وجبة'?ar(e.c)+' وجبة':e.k==='مية'?ar(e.c)+' تسجيل مية':e.v;
+  return '<div class="tbl-row"><span class="who"><i>'+esc(ini(p||{full_name:nmx}))+'</i><span><b>'+esc(nmx)+'</b><small>'+e.k+' · '+fmtDay(e.d)+'</small></span></span><span class="num" style="grid-column:2/4">'+val+'</span></div>'
+ }).join(''):'<div class="u-empty">مفيش عمليات آخر أسبوعين</div>';
+}
+
 function renderDev(){
  const WK=window.__WK||{sets:[],meals:[],water:[]};
  const dayMs=864e5,today0=dd(iso(new Date()));
@@ -452,14 +512,15 @@ function renderDev(){
  /* development chart: real completed sets + meals per rolling week, last 4 */
  const wkSets=[3,2,1,0].map(w=>WK.sets.filter(r=>r.done&&inW(r,w)).length);
  const wkMeals=[3,2,1,0].map(w=>WK.meals.filter(r=>r.done&&inW(r,w)).length);
- const labels=['قبل 3 أسابيع','قبل أسبوعين','الأسبوع اللي فات','آخر 7 أيام'];
+ const labels=['-3','-2','-1','الآن'];
  const mx=Math.max(...wkSets,...wkMeals,1),W=340,H=190,L=34,R=14,T=22,B=30;
  const X=i=>L+(W-L-R)*i/3,Y=v=>T+(H-T-B)*(1-v/mx);
  const line=a=>a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
  const grid=[0,.5,1].map(f=>{const v=Math.round(mx*f);return `<path d="M${L} ${Y(v)}H${W-R}" stroke="#2b3c5e" stroke-width="1"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="10" font-weight="800" fill="#a7b4c8">${ar(v)}</text>`}).join('');
  const pts=(a,c)=>a.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="4" fill="${c}"/><text x="${X(i)}" y="${Y(v)-9}" text-anchor="middle" font-size="11" font-weight="900" fill="${c}">${ar(v)}</text>`).join('');
  const xl=labels.map((s,i)=>`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#a7b4c8">${s}</text>`).join('');
- $('execChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="direction:ltr" role="img" aria-label="رسم تطور المجموعات والوجبات آخر 4 أسابيع">${grid}<path d="${line(wkMeals)}" fill="none" stroke="#4a5fa5" stroke-width="2.4" stroke-linecap="round"/>${pts(wkMeals,'#4a5fa5')}<path d="${line(wkSets)}" fill="none" stroke="#0e7c86" stroke-width="3" stroke-linecap="round"/>${pts(wkSets,'#0e7c86')}${xl}</svg><div class="exec-legend"><span><i style="background:#0e7c86"></i>مجموعات مكتملة</span><span><i style="background:#4a5fa5"></i>وجبات مسجلة</span></div>`;
+ $('execChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="direction:ltr" role="img" aria-label="رسم تطور المجموعات والوجبات آخر 4 أسابيع">${grid}<path d="${line(wkMeals)}" fill="none" stroke="#8b5cf6" stroke-width="2.4" stroke-linecap="round"/>${pts(wkMeals,'#8b5cf6')}<path d="${line(wkSets)}" fill="none" stroke="#4f6ef7" stroke-width="3" stroke-linecap="round"/>${pts(wkSets,'#4f6ef7')}${xl}</svg><div class="exec-legend"><span><i style="background:#4f6ef7"></i>مجموعات مكتملة</span><span><i style="background:#8b5cf6"></i>وجبات مسجلة</span></div>`;
+ renderOverview(rows);
  if(window.PV)PV();
 }
 function renderMoney(){
@@ -685,23 +746,20 @@ function bellSheet(){
 
 <script>
 (function(){
- var btns=[].slice.call(document.querySelectorAll('.sec-btn')),panels=[].slice.call(document.querySelectorAll('.sec-panel'));
- function show(k){btns.forEach(function(b){var on=b.dataset.sec===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});panels.forEach(function(p){p.classList.toggle('on',p.dataset.panel===k)})}
- btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.sec)})});
- document.addEventListener('click',function(e){
-   if(e.target.closest('[data-p],[data-kd]')){show('sel');var r=document.getElementById('rep');if(r)r.open=true;return}
-   var a=e.target.closest('a[href="#players-card"],a[href="#tracker"]');
-   if(a)show(a.getAttribute('href')==='#tracker'?'sel':'players');
- },true);
- function mirror(src,dst,fmt){var a=document.getElementById(src),b=document.getElementById(dst);if(!a||!b)return;function up(){var t=(a.textContent||'').trim();if(t&&t!=='—')b.textContent=fmt?fmt(t):t}up();new MutationObserver(up).observe(a,{childList:true,characterData:true,subtree:true})}
- mirror('cn','hintPlayers',function(t){return t+' في القائمة'});
- mirror('kdLate','hintWeek',function(t){return t==='0'?'كله ماشي كويس':t+' محتاج متابعة'});
- mirror('selName0','hintSel');
- var h=location.hash;if(h==='#players-card')show('players');else if(h==='#tracker'||h==='#rep')show('sel');
+  document.querySelectorAll('[data-add]').forEach(function(b){b.addEventListener('click',function(){var m=document.getElementById('bAdd');if(m)m.click()})});
+  function tidyVisits(){var a=document.getElementById('prVisits'),v=document.getElementById('prVisitors');
+    if(a){var m=String(a.textContent).match(/[\d,]+/);if(m&&a.textContent.trim()!==m[0])a.textContent=m[0]}
+    if(v){var n=String(v.textContent).match(/[\d,]+/);if(n&&v.textContent.trim()!==n[0])v.textContent=n[0]}}
+  setTimeout(tidyVisits,1200);setTimeout(tidyVisits,2600);
+  document.addEventListener('click',function(e){
+    var k=e.target.closest('[data-kd],[data-p]');
+    if(k){var t=document.getElementById('tracker');if(t)setTimeout(function(){t.scrollIntoView({behavior:'smooth',block:'start'})},150)}
+  },true);
 })();
 </script>
 <script src="side-widgets.js?v=6" defer></script>
 <script>document.addEventListener("DOMContentLoaded",function(){try{SideWidgets(window.__sb)}catch(e){}})</script>
 
 
-<script src="coach-projects.js?v=2" defer></script><script src="coach-sections.js?v=1" defer></script></body></html>
+<script src="coach-projects.js?v=2" defer></script><script src="coach-sections.js?v=1" defer></script><script src="coach-goals.js"></script>
+</body></html>
