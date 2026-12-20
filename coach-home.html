@@ -150,6 +150,25 @@ img{max-width:100%;height:auto}
 .prj small{display:block;font-size:11.5px;font-weight:700;color:#5f7488;line-height:1.6}
 @media(min-width:1100px){.prj-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){.sec-grid{grid-template-columns:1fr}.sec-panel .u-card{padding:12px!important}}
+/* premium projects v2 */
+.sec-panel .prj-wrap{padding:10px!important;background:linear-gradient(160deg,#fffdf6,#fdf3d8)!important;border:1.5px solid #e8d9a8!important;border-radius:22px!important;box-shadow:0 10px 28px rgba(16,42,67,.10)}
+.prj-hero{display:flex;align-items:center;gap:10px;background:linear-gradient(120deg,#0b2239,#173a5c 60%,#8a6d1f);border-radius:16px;padding:14px 16px;margin-bottom:10px;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.prj-hero h2{margin:0!important;color:#fff!important;font-size:22px!important;font-weight:900;line-height:1.3}
+.prj-hero p{margin:2px 0 0;color:#ffe9a8;font-size:12.5px;font-weight:700;line-height:1.6}
+.prj-live{margin-inline-start:auto;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,233,168,.65);color:#fff;border-radius:999px;padding:6px 10px;font-size:11.5px;font-weight:900;white-space:nowrap}
+.prj-live i{width:8px;height:8px;border-radius:50%;background:#35d07f;box-shadow:0 0 0 3px rgba(53,208,127,.25)}
+.sec-panel .prj-grid{gap:9px}
+.sec-panel .prj{position:relative;overflow:hidden;background:#fff!important;border:1.5px solid #e7ddc2!important;border-radius:18px!important;padding:13px 12px 11px!important;min-height:118px;box-shadow:0 5px 16px rgba(16,42,67,.07);color:#102a43!important}
+.sec-panel a.prj:active{transform:scale(.985)}
+.sec-panel .prj:before{content:"";position:absolute;inset-inline:0;top:0;height:5px;background:var(--ac,#c9a227)}
+.prj-ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--ac,#c9a227);margin-bottom:7px;box-shadow:0 4px 10px rgba(16,42,67,.18)}
+.prj-ic svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.sec-panel .prj b{font-size:13.5px!important;color:#5a4a12!important}
+.sec-panel .prj strong{font-size:20px!important;color:#102a43!important;margin-top:1px}
+.sec-panel .prj small{font-size:11.5px!important;color:#52687c!important}
+.prj-go{position:absolute;top:12px;inset-inline-end:10px;width:26px;height:26px;border-radius:50%;background:#fdf3d8;color:#8a6d1f;display:grid;place-items:center;font-weight:900;font-size:15px}
+.prj-pill{display:inline-block;margin-top:6px;background:#eef6ee;color:#1d6b3a;border:1px solid #bfe3c8;border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:900}
+.prj-pill.wait{background:#fff4d6;color:#7a5b00;border-color:#ecd28a}
 </style><link rel="stylesheet" href="internal-light.css?v=128"><link rel="stylesheet" href="coach-light.css?v=136"><link rel="stylesheet" href="colors-v179.css?v=1793" data-v179><link rel="stylesheet" href="freeze-v180.css?v=180" data-v180></head><body class="page-coach-home v179-coach coach-v18"><div id="lgate"><div><h1>الصفحة دي للكوتش بس</h1><p>الصفحة مقفولة لحد ما يتأكد إن الحساب حساب الكوتش.</p><p><a href="login.html">تسجيل دخول الكوتش</a></p></div></div>
 
 <div class="cch">
@@ -186,15 +205,15 @@ img{max-width:100%;height:auto}
    <button class="sec-btn" type="button" data-sec="money" aria-pressed="false"><span class="cch-ic" data-ic="money" aria-hidden="true"></span><b>الإيرادات والأهداف</b><small>الشهر والسنة و2027</small></button>
    <button class="sec-btn" type="button" data-sec="chart" aria-pressed="false"><span class="cch-ic" data-ic="analytics" aria-hidden="true"></span><b>التحليلات</b><small>آخر 8 أسابيع</small></button>
   </nav>
-  <div class="sec-panel on" data-panel="projects"><section class="u-card" aria-label="متابعة مشروعاتي">
-   <div class="u-between" style="margin-bottom:10px"><h2 class="u-h">مشروعاتي</h2><span class="u-badge nu">بيانات حقيقية بس</span></div>
+  <div class="sec-panel on" data-panel="projects"><section class="u-card prj-wrap" aria-label="متابعة مشروعاتي">
+   <div class="prj-hero"><div><h2>مشروعاتي</h2><p>كل مشروعاتك ومتابعتها في مكان واحد</p></div><span class="prj-live"><i></i>بيانات حقيقية بس</span></div>
    <div class="prj-grid">
-    <a class="prj" href="coach-analytics.html"><b>الموقع والزيارات</b><strong id="prVisits">بيحسب…</strong><small id="prVisitors">آخر 7 أيام</small></a>
-    <a class="prj" href="coach-clients.html"><b>المتدربين</b><strong id="prTrainees">بيحسب…</strong><small id="prActive">النشاط آخر 7 أيام</small></a>
-    <a class="prj" href="coach-money.html"><b>المشتريات والمدفوعات</b><strong id="prMoney">بيحسب…</strong><small id="prRequests">طلبات مستنية الرد</small></a>
-    <div class="prj"><b>كتب التلوين</b><strong>4 كتب بتتجهز</strong><small>لسه ما اتنشرتش، والمبيعات مفيش مصدر مربوط بيها</small></div>
-    <div class="prj"><b>رسالة الماجستير</b><strong>جاهزة للطباعة</strong><small>المتابعة مع المشرف</small></div>
-    <div class="prj"><b>كورس CPT</b><strong>لسه بيتجهز</strong><small>التسجيل بصوتك</small></div>
+    <a class="prj" style="--ac:#1f7a8c" href="coach-analytics.html"><span class="prj-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class="prj-go">‹</span><b>الموقع والزيارات</b><strong id="prVisits">بيحسب…</strong><small id="prVisitors">آخر 7 أيام</small></a>
+    <a class="prj" style="--ac:#7a4fa3" href="coach-clients.html"><span class="prj-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5.5a3.5 3.5 0 0 1 0 6M18.5 14.8c1.7.8 2.8 2.6 2.8 5.2"/></svg></span><span class="prj-go">‹</span><b>المتدربين</b><strong id="prTrainees">بيحسب…</strong><small id="prActive">النشاط آخر 7 أيام</small></a>
+    <a class="prj" style="--ac:#1d8a4e" href="coach-money.html"><span class="prj-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg></span><span class="prj-go">‹</span><b>المشتريات والمدفوعات</b><strong id="prMoney">بيحسب…</strong><small id="prRequests">طلبات مستنية الرد</small></a>
+    <div class="prj" style="--ac:#d96c2c"><span class="prj-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1z"/><path d="M4 18a2 2 0 0 1 2-2h13M9 8h6"/></svg></span><b>كتب التلوين</b><strong>4 كتب بتتجهز</strong><small>لسه ما اتنشرتش، والمبيعات مفيش مصدر مربوط بيها</small><span class="prj-pill wait">قيد التجهيز</span></div>
+    <div class="prj" style="--ac:#102a43"><span class="prj-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4 2.5 9 12 14l9.5-5z"/><path d="M6.5 11.5V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.5M21.5 9v5"/></svg></span><b>رسالة الماجستير</b><strong>جاهزة للطباعة</strong><small>المتابعة مع المشرف</small><span class="prj-pill">جاهزة</span></div>
+    <div class="prj" style="--ac:#c0392b"><span class="prj-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10 8.5v7l6-3.5z"/></svg></span><b>كورس CPT</b><strong>لسه بيتجهز</strong><small>التسجيل بصوتك</small><span class="prj-pill wait">قيد التجهيز</span></div>
    </div>
   </section></div>
   <div class="sec-panel" data-panel="week"><section class="u-card king-dev" id="kingDev">
@@ -683,4 +702,4 @@ function bellSheet(){
 <script>document.addEventListener("DOMContentLoaded",function(){try{SideWidgets(window.__sb)}catch(e){}})</script>
 
 
-<script src="coach-projects.js?v=1" defer></script><script src="coach-sections.js?v=1" defer></script></body></html>
+<script src="coach-projects.js?v=2" defer></script><script src="coach-sections.js?v=1" defer></script></body></html>
