@@ -36,6 +36,25 @@ else document.documentElement.classList.add('gender-pending');
 .mint-src-title,.mint-src-title h1,.mint-head-fixed{color:#1e2622!important;-webkit-text-fill-color:#1e2622!important}
 .tg-sheet .tg-ex-sub,.tg-sheet .tg-ex-last,.tg-sheet .tg-ex-note,.tg-sheet .tg-set-prev{color:#5c665f}
 .tg-sheet .tg-set-head span,.tg-sheet th,.tg-sheet .tg-set-row span{color:#5c665f}
+</style><style>/* exercise sheet: his structure and his pill family */
+.tg-sheet .tg-ex-head{display:block!important}
+.tg-sheet .exx-head{text-align:center;margin:4px 0 10px}
+.tg-sheet .tg-ex-title{font-size:22px!important;font-weight:800!important;color:#1e2622!important;margin:0!important;text-align:center!important}
+.tg-sheet .exx-ar{font-size:13px!important;color:#5c665f!important;margin:3px 0 0!important;text-align:center!important}
+.tg-sheet .tg-ex-fig{width:100%!important;margin:0 0 10px!important;border-radius:20px!important}
+.tg-sheet .exx-pills{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:0 0 12px}
+.tg-sheet .exx-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:linear-gradient(180deg,#EAF9F1,#DDF3E7);border:1px solid #C9E7D6;box-shadow:0 2px 6px rgba(60,150,110,.10)}
+.tg-sheet .exx-pill b{font-size:11.5px;font-weight:800;color:#1f5f45;white-space:nowrap}
+.tg-sheet .exx-pill-ico{width:16px!important;height:16px!important;object-fit:contain!important;display:block!important}
+.tg-sheet .exx-steps{background:#fff;border:1px solid #E4EBE6;border-radius:18px;padding:12px 14px;margin:0 0 10px;box-shadow:0 4px 12px rgba(24,32,28,.05)}
+.tg-sheet .exx-steps h4{margin:0 0 8px;font-size:13px;font-weight:800;color:#1e2622;text-align:right}
+.tg-sheet .exx-step{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-top:1px solid #F0F4F1}
+.tg-sheet .exx-step:first-of-type{border-top:0}
+.tg-sheet .exx-step p{margin:0;font-size:12.5px;line-height:1.65;color:#3f4a43;flex:1 1 auto;text-align:right}
+.tg-sheet .exx-step-n{width:22px;height:22px;border-radius:50%;background:#DCF3E6;color:#1f5f45;font-size:11px;font-weight:800;display:grid;place-items:center;flex:0 0 auto}
+.tg-sheet .exx-log{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;box-sizing:border-box!important;padding:14px 16px!important;border:0!important;border-radius:999px!important;background:linear-gradient(180deg,#B9EBD6,#9FE2C6)!important;color:#12402c!important;font-size:15px!important;font-weight:800!important;box-shadow:0 8px 18px rgba(60,150,110,.22)!important;margin:6px 0 10px!important}
+.tg-sheet .exx-log svg{width:17px;height:17px;fill:none;stroke:#12402c;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.tg-sheet .tg-ex-count{display:none!important}
 </style></head>
 <body class="page-day4 v179-dark tg tg-dark">
 <div class="tg-wrap">
@@ -276,6 +295,27 @@ else document.documentElement.classList.add('gender-pending');
              .replace(/\.(png|jpg|jpeg|webp)$/i,"");
   }
 
+
+  /* exercise detail: Arabic name + three performance steps in the coach's voice */
+  var EXD = {
+    "lat pulldown":{ar:"سحب علوي من الأعلى",st:["اقعد على الجهاز وثبت رجليك وامسك البار بإيدك واسعة","شد البار لتحت لحد صدرك وضم كتافك لورا","سيب البار يطلع براحة لحد ما دراعك يتفرد خالص"]},
+    "seated cable row":{ar:"تجديف جالس بالكابل",st:["اقعد وثبت ضهرك وسحب المقبض بإيدك مفرودة","اسحب المقبض ناحية بطنك وضم لوح كتافك","سيب المقبض يرجع قدام براحة من غير ما ضهرك يتقوس"]},
+    "barbell curl":{ar:"تمرين بايبس بالبار",st:["قف وامسك البار بعرض كتفك والكوع جنب جسمك","اطلع بالبار لتحت لحد ما البايبس يتشد","نزّل البار براحة لحد ما دراعك يتفرد خالص"]},
+    "flat dumbbell press":{ar:"بنش دمبل مستوي",st:["اتمدد على البنش وامسك الدمبلز جنب صدرك","ادفع الدمبلز لفوق لحد ما دراعك يتفرد","نزّلهم براحة لحد مستوى صدرك"]},
+    "cable external rotation":{ar:"تدوير خارجي بالكابل",st:["قف جنب الجهاز وامسك المقبض والكوع ثابت على جنبك بزاوية ٩٠","لف دراعك لبره براحة لحد آخر المدى","رجّع براحة لنفس نقطة البداية"]},
+    "back cable lateral":{ar:"رفرفة جانبية بالكابل",st:["قف وسيب المقبض جنب جسمك","ارفع دراعك على الجنب لحد مستوى كتفك","نزّل براحة لنفس نقطة البداية"]},
+    "leg press":{ar:"دفع بالرجلين على الجهاز",st:["اقعد على الجهاز وحط رجليك على المنصة بعرض كتفك","ادفع المنصة لفوق لحد ما رجلك تقرب تتفرد من غير ما تقفل الركبة","رجّع المنصة براحة لحد ما ركبتك تبقى زاوية ٩٠"]},
+    "split squat":{ar:"سكوات بلغاري",st:["حط رجل ورا على البنش والتانية قدامك بمسافة كويسة","انزل بركبتك اللي ورا لتحت لحد ما الفخذ اللي قدام يوصل لمستوى الأرض","اطلع تاني براحة من غير ما ركبتك تلف لداخل"]},
+    "leg extension":{ar:"تمديد الرجل على الجهاز",st:["اقعد على الجهاز وحط رجلك تحت الوسادة والركبة على زاوية ٩٠","افرد رجلك لفوق لحد ما تتشد خالص","نزّل براحة لنفس نقطة البداية"]},
+    "lying leg curl":{ar:"ثني الرجل نايم على الجهاز",st:["اتمدد على بطنك وحط رجلك تحت الوسادة","اسحب الوسادة لفوق ناحية مؤخرتك براحة","سيبها ترجع لتحت براحة لحد ما رجلك تتفرد"]}
+  };
+  function exDetail(name){
+    var k=String(name||"").toLowerCase().trim();
+    var hit=EXD[k];
+    if(!hit){for(var key in EXD){if(k.indexOf(key)>=0||key.indexOf(k)>=0&&k){hit=EXD[key];break}}}
+    return hit||{ar:"",st:["خد وضعك الصح على الجهاز وثبت جسمك","نفّذ الحركة في مداها الكامل من غير هز","رجّع الوزن براحة لنفس نقطة البداية"]};
+  }
+
   function exCard(x,i){
     var sets=setsOf(x),n=sets.length,ok=isDone(x),dc=doneCount(x),pr=prev[x.id];
     var note=String(x.notes||x.note||x.coach_note||"").trim();
@@ -301,13 +341,19 @@ else document.documentElement.classList.add('gender-pending');
       +'<div class="tg-ex-head">'
       +'<button type="button" class="tg-ex-fig" data-muscle="'+window.MUSCLE_ICON(x.name,x.section_label)+'" data-ek="'+esc(slugOf(x))+'" data-ex-name="'+esc(x.name||"")+'" data-ex-image="'+esc(x.image_start||"")+'" aria-label="صورة بداية ونهاية التمرين">'
       +'<span class="tg-ex-num">'+(i+1)+'</span><img alt="" width="800" height="450" loading="lazy" decoding="async" fetchpriority="low"><b>بداية / نهاية</b></button>'
-      +'<div><h3 class="tg-ex-title">'+esc(window.EX_SIMPLE?EX_SIMPLE(x.name):(x.name||"تمرين"))+'</h3>'
-      +'<p class="tg-ex-sub">'+n+' مجموعة'+(x.section_label?" · "+esc(x.section_label):"")+'</p>'
+      +'<div class="exx-head"><h3 class="tg-ex-title">'+esc(window.EX_SIMPLE?EX_SIMPLE(x.name):(x.name||"تمرين"))+'</h3>'
+      +'<p class="exx-ar">'+esc(exDetail(x.name).ar)+'</p></div>'
+      +'<div class="exx-pills">'
+      +'<span class="exx-pill"><b>'+esc(window.MUSCLE_NAME[window.MUSCLE_OF(x.name,x.section_label)]||"العضلة")+'</b><img class="exx-pill-ico" src="'+window.MUSCLE_ICON(x.name,x.section_label)+'" alt="" width="18" height="18" loading="lazy" decoding="async"></span>'
+      +'<span class="exx-pill"><b>'+(sets[0]&&sets[0].reps?n+' مجموعات × '+esc(sets[0].reps)+' عدة':n+' مجموعات')+'</b></span>'
+      +'<span class="exx-pill"><b>راحة ٦٠ ثانية</b></span></div>'
+      +'<div class="exx-steps"><h4>خطوات الأداء</h4>'
+      +exDetail(x.name).st.map(function(s,si){return '<div class="exx-step"><span class="exx-step-n">'+(si+1)+'</span><p>'+esc(s)+'</p></div>'}).join("")
+      +'</div>'
       +'<p class="tg-ex-last">آخر مرة: '+esc(prevTxt(x.id))+'</p>'
       +(note?'<p class="tg-ex-note">'+esc(note)+'</p>':"")
-      +'</div>'
-      +'<span class="tg-muscle-tag"><img class="tg-muscle-ico" data-m="'+(window.MUSCLE_OF(x.name,x.section_label)||"")+'" src="'+window.MUSCLE_ICON(x.name,x.section_label)+'" alt="العضلة المستهدفة" width="520" height="780" loading="lazy" decoding="async"><b>'+esc(window.MUSCLE_NAME[window.MUSCLE_OF(x.name,x.section_label)]||"العضلة")+'</b></span>'
-      +'<span class="tg-ex-count">'+dc+"/"+n+'</span></div>'
+      +'<span class="tg-ex-count">'+dc+"/"+n+'</span>'
+      +'<button type="button" class="exx-log">سجل مجموعاتك<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></div>'
       +'<div class="tg-set-head"><span>المجموعة</span><span>آخر مرة</span>'+(window.NO_WEIGHT?"":'<span>كجم</span>')+'<span>عدة</span><span></span></div>'
       +rows+'</article>';
   }
