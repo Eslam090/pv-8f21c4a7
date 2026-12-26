@@ -27,7 +27,7 @@ html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn s
 html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn i{font-size:15px!important;line-height:1.4!important;font-style:normal!important;color:#3d2f08!important}
 </style>
 
-<link rel="stylesheet" href="mint-v243.css?v=244"></head>
+<link rel="stylesheet" href="mint-v243.css?v=246"></head>
 <body class="page-gold-home v179-dark tg tg-dark">
 <div class="tg-wrap">
 
@@ -84,7 +84,7 @@ html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn i
     </nav>
 
     <div class="tg-pair">
-      <section class="tg-card tg-acc tg-acc-green tg-half tg-ref-nutrition" aria-label="أكلك النهاردة">
+      <section style="position:relative;overflow:hidden" class="tg-card tg-acc tg-acc-green tg-half tg-ref-nutrition" aria-label="أكلك النهاردة">
         <div class="tg-wo-text">
           <div class="tg-row-title tg-half-title" id="woName">مش متسجل</div>
           <div class="tg-row-sub" id="woSub">لسه مفيش تمرين في خطتك.</div>
@@ -96,7 +96,7 @@ html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn i
           <a class="tg-btn tg-btn-primary" id="woBtn" href="plan4.html">خطة التمارين</a>
         </div>
       
-      <div class="tg-char tg-char-wo" id="heroChar" data-char="clipboard" aria-hidden="true"></div>
+      <img class="v246-char" src="char-yellow.svg" alt="" aria-hidden="true" style="position:absolute;left:0;bottom:-70px;width:110px;height:200px;object-fit:contain;object-position:top;pointer-events:none"><div class="tg-char tg-char-wo" id="heroChar" data-char="clipboard" aria-hidden="true"></div>
       <button type="button" class="tg-char-tap tg-char-tap-wo" id="charTap" aria-label="رسالة من الشخصية"></button>
 </section>
     </div>
@@ -412,7 +412,7 @@ html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn i
         det.hidden=false;
       }
       var fig=$("woFig");
-      if(fig&&g.ex.length){fig.setAttribute("data-ex-name",g.ex[0].name||"");fig.hidden=false;if(window.EXLIB)EXLIB.apply()}
+      if(fig){fig.hidden=true;var fi=fig.querySelector("img");if(fi)fi.removeAttribute("src")}
       var btn=$("woBtn");
       btn.href="day4.html?day="+(idx+1)+"&client="+encodeURIComponent(CID);
       btn.textContent=doneCount>0?"أكمل التمرين":"ابدأ التمرين";
@@ -573,5 +573,5 @@ html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn i
 <script defer src="female-ui.js?v=205"></script>
 <script>/* v193 perf: girls-only bundles load only for female accounts */(function(){function go(){["rose-char-v189.js?v=189","girls-fix-v190.js?v=190","girls-fix-v191.js?v=191","girls-food-v194.js?v=194"].forEach(function(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s);});}if(document.documentElement.classList.contains("gender-female"))go();else{var o=new MutationObserver(function(){if(document.documentElement.classList.contains("gender-female")){o.disconnect();go();}});o.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});setTimeout(function(){o.disconnect();},30000);}})();</script>
 
-<script src="mint-v243.js?v=244"></script></body>
+<script src="mint-v243.js?v=246"></script></body>
 </html>
