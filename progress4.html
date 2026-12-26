@@ -328,8 +328,8 @@ svg#chartAll{width:100%!important;height:150px!important;display:block!important
     var bmi=(last!=null&&height)?+(last/Math.pow(height/100,2)).toFixed(1):null;
 
     set("readingsPill",pts.length?pts.length+" قراءة وزن":"لا قراءات بعد");
-    drawChart("chartAll",pts,"#B18CFF");
-    drawChart("chartW",pts,"#B18CFF");
+    drawChart("chartAll",pts,"#7FD8A6");
+    drawChart("chartW",pts,"#7FD8A6");
     if(pts.length){
       set("axLAll",dfw(pts[0].d));set("axRAll",dfw(pts[pts.length-1].d));
       set("axLW",dfw(pts[0].d));set("axRW",dfw(pts[pts.length-1].d));
