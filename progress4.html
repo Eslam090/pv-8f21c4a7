@@ -18,7 +18,38 @@ else document.documentElement.classList.add('gender-pending');
 </script><link rel="stylesheet" href="internal-light.css?v=130"><link rel="stylesheet" href="internal-light2.css?v=134"><link rel="stylesheet" href="trainee-dark-v177.css?v=177"><link rel="stylesheet" href="colors-v179.css?v=1793" data-v179><link rel="stylesheet" href="freeze-v180.css?v=189" data-v180><link rel="stylesheet" href="girls-fix-v190.css?v=190"><link rel="stylesheet" href="girls-fix-v191.css?v=191"><link rel="stylesheet" href="girls-fix-v192.css?v=203">
 <link rel="stylesheet" href="fix-v193.css?v=193">
 
-<link rel="stylesheet" href="mint-v243.css?v=251"></head>
+<link rel="stylesheet" href="mint-v243.css?v=251"><style>
+/* progress page: built to Dr Eslam's progress source */
+.tg-tabs{display:none}
+.prog-card{background:#fff;border:1px solid #e3e8e4;border-radius:24px;box-shadow:0 6px 18px rgba(35,50,42,.06);padding:16px;margin-bottom:14px}
+.prog-card-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.prog-card-head h2{font-size:18px;font-weight:800;color:#1e2622;margin:0;margin-inline-start:auto}
+.prog-chip{font-size:11px;color:#234034;background:linear-gradient(180deg,#c2f2df,#a9e8d2);border-radius:999px;padding:4px 10px;line-height:1.6;white-space:nowrap}
+.prog-bignum{display:flex;align-items:baseline;gap:6px;justify-content:flex-start}
+.prog-bignum b{font-size:40px;font-weight:800;color:#1e2622;line-height:1}
+.prog-bignum span{font-size:13px;color:#46524b}
+.prog-sub{margin:4px 0 8px;font-size:12px;color:#6B6B6B}
+.prog-chart{width:100%;height:150px;display:block}
+.prog-ax{display:flex;justify-content:space-between;font-size:11px;color:#6B6B6B;margin-top:2px}
+.prog-meas{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:12px;align-items:start}
+.prog-meas-row{display:flex;align-items:center;justify-content:space-between;background:#f4f6f4;border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.prog-meas-row span{font-size:13px;color:#46524b}
+.prog-meas-row b{font-size:16px;color:#1e2622}
+.prog-meas-row small{font-size:11px;font-weight:500;color:#46524b}
+.prog-photos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.prog-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px dashed #cfe3d9;border-radius:16px;background:#f7fbf9;min-height:104px;text-decoration:none;color:#46524b;font-size:11px;overflow:hidden;padding:6px}
+.prog-slot img{width:100%;height:104px;object-fit:cover;border-radius:14px}
+.prog-slot b{font-size:11px;font-weight:600;color:#46524b}
+.prog-slot span{background:linear-gradient(180deg,#c2f2df,#a9e8d2);color:#234034;border-radius:999px;padding:4px 10px;font-weight:600}
+.prog-ticks{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.prog-tick{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #e3e8e4;border-radius:999px;padding:8px 12px;font-size:12px;color:#46524b;background:#fff}
+.prog-tick i{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#eef7f2;color:#1d6b4d;font-style:normal;font-size:11px;opacity:.35}
+.prog-tick.is-on{border-color:#a9e8d2;background:#f2fbf7;color:#1e2622}
+.prog-tick.is-on i{background:linear-gradient(180deg,#c2f2df,#a9e8d2);opacity:1}
+.prog-send{display:block;text-align:center;background:linear-gradient(180deg,#c2f2df,#a9e8d2);color:#234034;border-radius:999px;padding:14px;font-weight:800;font-size:15px;text-decoration:none}
+.prog-avatar{width:46px;height:46px;border-radius:50%;background:#23262B;display:grid;place-items:center;overflow:hidden;flex:0 0 auto}
+.prog-avatar img{width:40px;height:40px;object-fit:contain;display:block}
+</style></head>
 <body class="page-progress4 v179-dark tg tg-dark">
 <div class="tg-wrap">
 
@@ -32,6 +63,7 @@ else document.documentElement.classList.add('gender-pending');
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
       <span class="tg-dot" aria-hidden="true"></span>
     <span class="tg-bell-label">الإشعارات</span></a>
+    <span class="prog-avatar" aria-hidden="true"><img src="char-yellow.svg" alt="" width="40" height="40" loading="lazy" decoding="async"></span>
   </header>
 
   <section class="tg-card tg-empty" id="emptyState" hidden>
@@ -50,38 +82,34 @@ else document.documentElement.classList.add('gender-pending');
       <button type="button" class="tg-tab" role="tab" aria-selected="false" data-tab="photos">الصور</button>
     </div>
 
-    <!-- الكل -->
+    <!-- الكل: built to his source -->
     <div class="tg-tabpanel" id="panel-all" role="tabpanel">
-      <section class="tg-card tg-acc tg-acc-purple tg-prog-hero" id="heroCard" aria-label="ملخص التقدم">
-        <div class="tg-card-head">
-          <span class="tg-head-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v15.5h16"/><path d="M7.5 15.5l3.5-4 3 2.5 4.5-5.5"/></svg></span>
-          <h2>رحلة تقدمك</h2>
-          <span class="tg-pill" id="readingsPill" style="margin-inline-start:auto">—</span>
+      <section class="prog-card" aria-label="تقدم الوزن">
+        <div class="prog-card-head">
+          <span class="prog-chip" id="wDeltaChip">—</span>
+          <h2>تقدم الوزن</h2>
         </div>
-        <div class="tg-chart-wrap">
-          <svg class="tg-chart" id="chartAll" viewBox="0 0 320 150" preserveAspectRatio="none" aria-hidden="true"></svg>
-          <div class="tg-chart-ax"><span id="axLAll">—</span><span id="axRAll">—</span></div>
-        </div>
-        <div class="tg-statgrid" id="heroStats" style="margin-top:12px">
-      <div class="tg-char tg-char-prog" id="heroChar" data-char="explain" aria-hidden="true"></div>
-      <button type="button" class="tg-char-tap tg-char-tap-prog" id="charTap" aria-label="رسالة من الشخصية"></button>
-      <div class="tg-bubble" id="charBubble" aria-live="polite"></div></div>
+        <div class="prog-bignum"><b id="pwNow">—</b><span>كجم</span></div>
+        <p class="prog-sub">آخر تحديث: <span id="pwDate">—</span></p>
+        <svg class="prog-chart" id="chartAll" viewBox="0 0 320 150" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="prog-ax"><span id="axLAll">—</span><span id="axRAll">—</span></div>
       </section>
 
-      <section class="tg-card tg-acc tg-acc-blue" aria-label="الالتزام بالتفصيل">
-        <div class="tg-card-head">
-          <span class="tg-head-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V11m5 8V6m5 13v-6m5 6V9"/></svg></span>
-          <h2>أيام الالتزام آخر 14 يوم</h2>
+      <section class="prog-card" aria-label="الجسم والقياسات">
+        <div class="prog-card-head"><h2>الجسم والقياسات</h2></div>
+        <div class="prog-meas">
+          <div id="pwMeas"></div>
+          <div class="prog-photos" id="pwPhotos"></div>
         </div>
-        <div id="adhRows"><p class="tg-note">بنحمّل…</p></div>
       </section>
 
-      <section class="tg-card tg-acc tg-acc-teal" aria-label="السجل الأسبوعي">
-        <div class="tg-card-head">
-          <span class="tg-head-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span>
-          <h2>السجل الأسبوعي</h2>
+      <section class="prog-card" aria-label="آخر متابعة">
+        <div class="prog-card-head">
+          <span class="prog-chip" id="pwLastChip">اليوم</span>
+          <h2>آخر متابعة</h2>
         </div>
-        <div id="weekly"><p class="tg-note">بنحمّل…</p></div>
+        <div class="prog-ticks" id="pwTicks"></div>
+        <a class="prog-send" href="checkin.html">ابعت متابعتك</a>
       </section>
     </div>
 
@@ -236,7 +264,7 @@ else document.documentElement.classList.add('gender-pending');
     var area=dd+" L"+xs(pts.length-1).toFixed(1)+" "+(H-2)+" L"+xs(0).toFixed(1)+" "+(H-2)+" Z";
     var dots=pts.map(function(p,i){
       return '<circle cx="'+xs(i).toFixed(1)+'" cy="'+ys(p.w).toFixed(1)
-        +'" r="'+(i===pts.length-1?5:3)+'" fill="'+color+'" stroke="#0A0A12" stroke-width="1.6"/>';
+        +'" r="'+(i===pts.length-1?5:3)+'" fill="'+color+'" stroke="#fff" stroke-width="1.6"/>';
     }).join("");
     svg.innerHTML='<defs><linearGradient id="g'+svgId+'" x1="0" y1="0" x2="0" y2="1">'
       +'<stop offset="0" stop-color="'+color+'" stop-opacity=".32"/>'
@@ -309,6 +337,24 @@ else document.documentElement.classList.add('gender-pending');
       tile("tg-acc-blue",last==null?"مش متسجل":fmt(last),last==null?"":"كجم","وزنك دلوقتي")
       +tile("tg-acc-green",diffTxt,diff==null?"":"كجم","التغير الكلي")
       +tile("tg-acc-rose",target==null?"مش متسجل":fmt(target),target==null?"":"كجم","الهدف"));
+    /* source cards: weight, body+measurements, last follow-up */
+    set("pwNow", last==null?"—":fmt(last));
+    set("pwDate", pts.length?dfw(pts[pts.length-1].d):"—");
+    set("wDeltaChip", diff==null?"مفيش تغيير":((diff<0?"نزلت ":"زودت ")+fmt(Math.abs(diff))+" كجم"));
+    var lastCK=(CK||[]).filter(function(c){return c&&c.week_date})[0]||{};
+    html("pwMeas",[["chest","الصدر"],["waist","الخصر"],["arm","الذراع"]].map(function(p){
+      var v=num(lastCK[p[0]]);
+      return '<div class="prog-meas-row"><span>'+p[1]+'</span><b>'+(v==null?"—":fmt(v)+' <small>سم</small>')+'</b></div>';
+    }).join(""));
+    var hasW=num(lastCK.weight)!=null,
+        hasP=Array.isArray(lastCK.photos)&&lastCK.photos.length>0,
+        hasM=num(lastCK.chest)!=null||num(lastCK.waist)!=null||num(lastCK.arm)!=null;
+    html("pwTicks",[["الوزن",hasW],["الصور",hasP],["القياسات",hasM]].map(function(t){
+      return '<span class="prog-tick'+(t[1]?" is-on":"")+'"><i>✓</i>'+t[0]+'</span>';
+    }).join(""));
+    set("pwLastChip", lastCK.week_date?dfw(lastCK.week_date):"اليوم");
+    html("pwPhotos",'<a class="prog-slot" href="checkin.html"><b>أمام</b><span>ارفع الصورة</span></a>'
+      +'<a class="prog-slot" href="checkin.html"><b>خلف</b><span>ارفع الصورة</span></a>');
     set("wPill",pts.length?pts.length+" قراءة":"لا قراءات بعد");
     set("wNow",last==null?"—":fmt(last));
     set("wNowUnit",last==null?"وزنك دلوقتي مش متسجل":"كجم · وزنك دلوقتي");
@@ -447,6 +493,12 @@ else document.documentElement.classList.add('gender-pending');
           shown.push({u:signed.data.signedUrl,d:latest.week_date});
       });
       set("phPill",shown.length?shown.length+" صورة":"لا صور بعد");
+      if(shown.length){
+        html("pwPhotos",shown.slice(0,2).map(function(p){
+          return '<a class="prog-slot" href="checkin.html"><img src="'+esc(p.u)+'" alt="صورة تقدم" loading="lazy" decoding="async"></a>';
+        }).join(""));
+      }
+
       html("photos",shown.length
         ?'<div class="tg-photo-grid">'+shown.map(function(p){
             return '<figure><img src="'+esc(p.u)+'" alt="صورة تقدم" loading="lazy" decoding="async">'
