@@ -161,6 +161,11 @@ else document.documentElement.classList.add('gender-pending');
 #hmMeals .meal-card__item span{display:block!important;text-align:right!important;line-height:1.4!important;word-break:normal!important;overflow-wrap:normal!important}
 #hmMeals .meal-card__items{gap:1px!important}
 #hmMeals .meal-card__kcal{width:auto!important;max-width:100%!important;font-size:11px!important;line-height:1.4!important;padding:4px 12px!important;border-radius:999px!important;white-space:nowrap!important}
+/* one column at 360: dish left, text takes the rest of the card */
+#hmMeals .meal-card__link{display:grid!important;grid-template-columns:60px minmax(0,1fr)!important;gap:8px!important;align-items:start!important;width:100%!important;min-width:0!important;direction:ltr!important}
+#hmMeals .meal-card__plate{grid-column:1!important;grid-row:1!important;width:60px!important;height:60px!important;min-width:60px!important;object-fit:contain!important;border-radius:0!important;background:transparent!important}
+#hmMeals .meal-card__body{grid-column:2!important;grid-row:1!important;direction:rtl!important;width:100%!important;min-width:0!important}
+#hmMeals .meal-card__item{direction:rtl!important}
 </style>
 </head>
 <body class="page-diet v179-dark tg tg-dark">
