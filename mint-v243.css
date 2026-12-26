@@ -675,3 +675,7 @@ html.gender-male body.page-plan4 .tg-plan-bar{height:8px!important;background:#E
 html.gender-male body.page-plan4 .tg-plan-bar i{display:block!important;height:100%!important;background:#ADE3CC!important;border-radius:999px!important}
 html.gender-male body.page-day4 .tg-ex-row,html.gender-male body.page-day4 .tg-ex{display:flex!important;gap:12px!important;align-items:center!important;min-height:48px!important;padding:12px!important;background:#fff!important;border-radius:24px!important;margin-bottom:12px!important;min-width:0!important}
 html.gender-male body.page-day4 .tg-ex-fig img{border-radius:16px!important;max-width:100%!important;height:auto!important}
+/* v250 detail numbers: LTR, full muscle chip, set rows */
+html.gender-male .tg-chip,html.gender-male .tg-pill,html.gender-male .tg-rest-time,html.gender-male input[type=number]{unicode-bidi:isolate!important}
+html.gender-male .tg-rest-time,html.gender-male input[type=number]{direction:ltr!important;text-align:center!important;font-variant-numeric:tabular-nums!important}
+html.gender-male body.page-day4 .tg-set-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;gap:10px!important;align-items:center!important;min-height:48px!important}
