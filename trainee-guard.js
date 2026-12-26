@@ -38,7 +38,7 @@ window.TG_WAIT_SB=function(){
     var iv=setInterval(function(){
       tries++;show();
       if(window.supabase&&window.SB)finish(true);
-      else if(tries>=100)finish(false);
+      else if(tries>=50)finish(false);
     },100);
     window.addEventListener('load',function(){
       if(window.supabase&&window.SB)finish(true);
