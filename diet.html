@@ -113,6 +113,17 @@ else document.documentElement.classList.add('gender-pending');
 .wt-count b{font-size:17px!important;line-height:1.15!important}
 .wt-count span{font-size:10.5px!important;color:#5c665f!important}
 .wt-drops{grid-area:drops!important;width:100%!important;justify-content:space-between!important;padding:0!important;min-width:0!important}
+/* id-level: beat the legacy male-meals pill styling on the item rows and the water row grid */
+#hmMeals .meal-card__item{background:none!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:4px 0!important;min-height:0!important;height:auto!important;width:100%!important;font:inherit!important;color:#46524b!important}
+#hmMeals .meal-card__item i{width:18px!important;height:18px!important;border-radius:50%!important}
+#hmMeals .meal-card__item b{font-size:12.5px!important;font-weight:600!important;color:#1e2622!important;line-height:1.55!important;display:block!important}
+#hmMeals .meal-card__item em{font-size:11px!important;font-style:normal!important;color:#6B6B6B!important;line-height:1.55!important;display:block!important}
+#wtRow{display:grid!important;grid-template-columns:auto 1fr!important;grid-template-areas:"add count" "drops drops"!important;row-gap:9px!important;column-gap:10px!important;align-items:center!important}
+#wtRow .wt-add{grid-area:add!important}
+#wtRow .wt-count{grid-area:count!important;justify-self:end!important;align-items:flex-end!important;min-width:0!important;white-space:nowrap!important}
+#wtRow .wt-count b{font-size:17px!important;line-height:1.15!important;display:block!important}
+#wtRow .wt-count span{font-size:10.5px!important;color:#5c665f!important;display:block!important}
+#wtRow .wt-drops{grid-area:drops!important;width:100%!important;justify-content:space-between!important;padding:0!important;min-width:0!important;gap:4px!important}
 </style>
 </head>
 <body class="page-diet v179-dark tg tg-dark">
