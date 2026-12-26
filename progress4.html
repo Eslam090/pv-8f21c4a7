@@ -30,6 +30,9 @@ else document.documentElement.classList.add('gender-pending');
 .prog-bignum span{font-size:13px;color:#46524b}
 .prog-sub{margin:4px 0 8px;font-size:12px;color:#6B6B6B}
 .prog-chart{width:100%;height:150px;display:block}
+svg#chartAll{width:100%!important;height:150px!important;display:block!important}
+.v243-dr{display:none!important}
+.prog-avatar{width:52px;height:52px}
 .prog-ax{display:flex;justify-content:space-between;font-size:11px;color:#6B6B6B;margin-top:2px}
 .prog-meas{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:12px;align-items:start}
 .prog-meas-row{display:flex;align-items:center;justify-content:space-between;background:#f4f6f4;border-radius:14px;padding:10px 12px;margin-bottom:8px}
@@ -342,13 +345,21 @@ else document.documentElement.classList.add('gender-pending');
     set("pwDate", pts.length?dfw(pts[pts.length-1].d):"—");
     set("wDeltaChip", diff==null?"مفيش تغيير":((diff<0?"نزلت ":"زودت ")+fmt(Math.abs(diff))+" كجم"));
     var lastCK=(CK||[]).filter(function(c){return c&&c.week_date})[0]||{};
-    html("pwMeas",[["chest","الصدر"],["waist","الخصر"],["arm","الذراع"]].map(function(p){
-      var v=num(lastCK[p[0]]);
-      return '<div class="prog-meas-row"><span>'+p[1]+'</span><b>'+(v==null?"—":fmt(v)+' <small>سم</small>')+'</b></div>';
+    function latestOf(keys){
+      for(var i=0;i<CK.length;i++){
+        for(var k=0;k<keys.length;k++){
+          var v=num(CK[i][keys[k]]);
+          if(v!=null)return v;
+        }
+      }
+      return null;
+    }
+    html("pwMeas",[["الصدر",latestOf(["chest"])],["الخصر",latestOf(["waist"])],["الذراع",latestOf(["arm","arm_cm"])]].map(function(p){
+      return '<div class="prog-meas-row"><span>'+p[0]+'</span><b>'+(p[1]==null?"—":fmt(p[1])+' <small>سم</small>')+'</b></div>';
     }).join(""));
     var hasW=num(lastCK.weight)!=null,
         hasP=Array.isArray(lastCK.photos)&&lastCK.photos.length>0,
-        hasM=num(lastCK.chest)!=null||num(lastCK.waist)!=null||num(lastCK.arm)!=null;
+        hasM=latestOf(["chest","waist","arm","arm_cm"])!=null;
     html("pwTicks",[["الوزن",hasW],["الصور",hasP],["القياسات",hasM]].map(function(t){
       return '<span class="prog-tick'+(t[1]?" is-on":"")+'"><i>✓</i>'+t[0]+'</span>';
     }).join(""));
