@@ -430,3 +430,23 @@ var n=0,iv=setInterval(function(){build();if(++n>120)clearInterval(iv);},500);
 })();
 
 ;
+/* v237 water by bottle/drops + realistic icons */
+(function(){
+var SCALE='<svg width="68" height="68" viewBox="0 0 80 80" aria-hidden="true"><defs><linearGradient id="v237sc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef1ef"/><stop offset=".45" stop-color="#aeb6b2"/><stop offset="1" stop-color="#767f7a"/></linearGradient><radialGradient id="v237dial" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9dfdc"/></radialGradient></defs><ellipse cx="40" cy="73" rx="30" ry="5" fill="rgba(45,65,58,.28)"/><rect x="8" y="8" width="64" height="62" rx="15" fill="url(#v237sc)" stroke="#6f7772" stroke-width="2"/><rect x="13" y="13" width="54" height="52" rx="12" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="2"/><circle cx="40" cy="34" r="17" fill="url(#v237dial)" stroke="#69716c" stroke-width="3"/><path d="M40 34 L49 24" stroke="#1d2421" stroke-width="3.5" stroke-linecap="round"/><circle cx="40" cy="34" r="3" fill="#1d2421"/><path d="M27 25l3 3M40 19v5M53 25l-3 3M24 36h5M56 36h-5" stroke="#69716c" stroke-width="2.4" stroke-linecap="round"/><path d="M17 16c8-4 20-5 30-3" stroke="rgba(255,255,255,.8)" stroke-width="4" stroke-linecap="round" fill="none"/></svg>';
+var BOTTLE='<svg width="42" height="94" viewBox="0 0 48 104" aria-hidden="true"><defs><linearGradient id="v237bt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4fbfa" stop-opacity=".95"/><stop offset=".35" stop-color="#c9ded8"/><stop offset=".7" stop-color="#eef7f4"/><stop offset="1" stop-color="#9fb8b0"/></linearGradient><linearGradient id="v237wa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe9da"/><stop offset="1" stop-color="#7fcdb2"/></linearGradient></defs><ellipse cx="24" cy="99" rx="17" ry="4" fill="rgba(45,65,58,.28)"/><rect x="16" y="2" width="16" height="11" rx="2.5" fill="#202624" style="fill:#202624!important"/><path d="M19 3v9M24 3v9M29 3v9" stroke="#4a5450" style="fill:none!important;stroke:#4a5450!important" stroke-width="2"/><path d="M17 13h14v8c6 3.5 9 9 9 17v48a10 10 0 0 1-10 10H18a10 10 0 0 1-10-10V38c0-8 3-13.5 9-17z" fill="url(#v237bt)" style="fill:url(#v237bt)!important;stroke:#7f9a91!important" stroke="#7f9a91" stroke-width="2"/><path d="M10 48h28v38a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8z" fill="url(#v237wa)" style="fill:url(#v237wa)!important;stroke:none!important" opacity=".75"/><path d="M15 34v52" stroke="#fff" style="fill:none!important;stroke:#fff!important" stroke-width="5" stroke-linecap="round" opacity=".9"/><path d="M34 38v42" stroke="rgba(255,255,255,.55)" style="fill:none!important;stroke:rgba(255,255,255,.55)!important" stroke-width="3" stroke-linecap="round"/></svg>';
+function apply(){
+ if(!document.documentElement.classList.contains('gender-male'))return;
+ document.querySelectorAll('.mint-pair .tg-water-btns,.v233-btns').forEach(function(b){b.remove();});
+ var pair=document.querySelector('.mint-pair');if(!pair)return;
+ var wIco=pair.querySelector('.ts-weight .v233-ico');
+ if(wIco&&!wIco.dataset.v237){wIco.innerHTML=SCALE;wIco.dataset.v237='1';}
+ var water=document.getElementById('waterCard');if(!water)return;
+ var bIco=water.querySelector('.v233-ico');
+ if(bIco&&!bIco.dataset.v237){bIco.innerHTML=BOTTLE;bIco.dataset.v237='1';bIco.setAttribute('role','button');bIco.setAttribute('aria-label','زود ميه');bIco.title='اضغط تزود ميه';}
+ [bIco,document.getElementById('v233Drops')].forEach(function(el){
+  if(el&&!el.dataset.v237tap){el.dataset.v237tap='1';el.addEventListener('click',function(){var g=document.getElementById('glassBtn');if(g&&!g.disabled)g.click();});}
+ });
+}
+document.addEventListener('DOMContentLoaded',apply);apply();
+var n=0,iv=setInterval(function(){apply();if(++n>160)clearInterval(iv);},400);
+})();

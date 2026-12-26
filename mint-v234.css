@@ -483,3 +483,10 @@ html.gender-male #waterCard .v233-ico svg{width:38px!important;height:88px!impor
 html.gender-male #waterCard .v233-ico svg path{stroke-width:2!important}
 html.gender-male .v233-drops{display:flex!important;gap:2px!important;direction:ltr!important;margin-top:4px!important}
 html.gender-male .v236-drop{width:10px!important;height:14px!important;flex:0 0 10px!important;display:block!important}
+
+/* v237: no ml buttons; realistic shaded scale/bottle */
+html.gender-male .v233-btns,html.gender-male .mint-pair .tg-water-btns{display:none!important}
+html.gender-male #waterCard .v233-ico,html.gender-male #v233Drops{cursor:pointer!important;-webkit-tap-highlight-color:transparent}
+html.gender-male #waterCard .v233-ico:active,html.gender-male #v233Drops:active{transform:scale(.96)}
+html.gender-male .v233-ico svg{filter:drop-shadow(0 7px 7px rgba(45,65,58,.28))!important}
+html.gender-male #waterCard .v233-ico svg path{fill:revert!important;stroke:revert!important}
