@@ -65,8 +65,33 @@ html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn i
 .tg-header{padding-top:calc(env(safe-area-inset-top,0px) + 8px)!important}
 .tg-nav{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 6px)!important}
 body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0px)!important}
+
+/* home workout card: character column + content column, per the source screen */
+.hw-card{display:grid!important;grid-template-columns:104px 1fr;column-gap:10px;align-items:start}
+.hw-char2{grid-column:1;grid-row:1/span 3;align-self:end;width:104px;min-height:120px;display:flex;align-items:flex-end;justify-content:center;overflow:visible}
+.hw-char2 img{display:block;width:104px!important;height:auto!important;max-height:190px!important;object-fit:contain!important;object-position:bottom center!important}
+.hw-top{grid-column:2;grid-row:1;min-height:0!important}
+.hw-details{display:none!important}
+.hw-btn{grid-column:2;grid-row:2;margin-top:10px}
+.hw-fig{grid-column:2;grid-row:3}
+.hw-title{font-size:15px!important}
+.hw-sub{font-size:11.5px!important}
+/* water card: bottle + «الميه 6/8» + droplets, as in the source screen */
+#waterCard{display:grid!important;grid-template-columns:44px 1fr;column-gap:8px;align-items:center;padding:10px 10px 8px!important;height:auto!important;min-height:104px}
+#waterCard .tg-glass-btn{display:flex!important;grid-column:1;grid-row:1/span 2;width:44px!important;height:60px!important;min-height:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+#waterCard .tg-glass-btn .tg-glass{width:44px!important;height:60px!important;display:block!important}
+#waterCard .tg-glass-pct,#waterCard .tg-glass-hint{display:none!important}
+#waterCard .mint-water-title{grid-column:2;grid-row:1;font-size:12.5px!important;font-weight:800!important;margin:0 0 2px!important;color:#16241c!important;text-align:right}
+#waterCard .v233-txt{grid-column:2;grid-row:2;width:auto!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:3px}
+#waterCard .v233-big{font-size:15px!important;font-weight:800!important;color:#16241c!important;width:auto!important;height:auto!important}
+#waterCard .v233-drops{width:auto!important;gap:2px!important;display:flex!important;flex-wrap:wrap}
+#waterCard .v236-drop{width:9px!important;height:13px!important}
+/* calorie card: keep the three numbers legible at 360 */
+.mint-cal-grid b{font-size:16px!important;font-weight:800!important}
+.mint-cal-grid span{font-size:10.5px!important}
 </style>
 </head>
+<span id="mKcal" hidden></span>
 <body class="page-gold-home v179-dark tg tg-dark">
 <div class="tg-wrap">
 
@@ -123,6 +148,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0px)!important}
     </nav>
 
     <section class="hw-card" aria-label="تمرين النهارده">
+      <div class="hw-char2" id="hwChar" aria-hidden="true"></div>
       <div class="hw-top">
         <div class="hw-text">
           <div class="hw-title" id="woName">مش متسجل</div>
@@ -617,5 +643,10 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0px)!important}
 <script defer src="female-ui.js?v=205"></script>
 <script>/* v193 perf: girls-only bundles load only for female accounts */(function(){function go(){["rose-char-v189.js?v=189","girls-fix-v190.js?v=190","girls-fix-v191.js?v=191","girls-food-v194.js?v=194"].forEach(function(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s);});}if(document.documentElement.classList.contains("gender-female"))go();else{var o=new MutationObserver(function(){if(document.documentElement.classList.contains("gender-female")){o.disconnect();go();}});o.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});setTimeout(function(){o.disconnect();},30000);}})();</script>
 
-<script src="mint-v243.js?v=248"></script></body>
+<script src="mint-v243.js?v=248"></script><script>
+(function(){var n=0,iv=setInterval(function(){var s=document.querySelector("#heroChar img"),d=document.getElementById("hwChar");
+if(s&&d&&!d.firstChild){var i=s.cloneNode(true);i.removeAttribute("id");d.appendChild(i);}
+if((s&&d&&d.firstChild)||++n>60)clearInterval(iv);},200);})();
+</script>
+</body>
 </html>
