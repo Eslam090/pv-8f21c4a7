@@ -230,7 +230,7 @@ var n=0,iv=setInterval(function(){n++;run();if(n>40)clearInterval(iv);},500);})(
 function rgb(s){var m=/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/.exec(s||'');return m?[+m[1],+m[2],+m[3],m[4]==null?1:+m[4]]:null}
 function lum(c){return (0.2126*c[0]+0.7152*c[1]+0.0722*c[2])/255}
 function fix(){if(!male())return;document.querySelectorAll('body *').forEach(function(el){
- if(el.tagName==='IMG'||el.tagName==='svg'||el.closest('.tg-nav')||el.classList.contains('logo-face'))return;
+ if(el.tagName==='IMG'||el.tagName==='svg'||el.closest('.tg-nav')||el.classList.contains('logo-face')||el.classList.contains('v243-dr'))return;
  var cs=getComputedStyle(el),bg=rgb(cs.backgroundColor),fg=rgb(cs.color);
  if(bg&&bg[3]>0.5&&lum(bg)<0.28){el.style.setProperty('background','#ffffff','important');el.style.setProperty('color','#1e2622','important');el.style.setProperty('border-color','#e3e8e4','important')}
  else if(bg&&bg[3]>0.5&&bg[0]>200&&bg[1]>160&&bg[2]<120){el.style.setProperty('background','linear-gradient(180deg,#c2f2df,#a9e8d2)','important');el.style.setProperty('color','#234034','important')}
@@ -246,7 +246,7 @@ fix();setInterval(fix,1200);new MutationObserver(function(){clearTimeout(window.
 (function(){function male(){try{var c=JSON.parse(localStorage.getItem('drfit-gender')||'null');if(c&&c.g==='male')document.documentElement.classList.add('gender-male')}catch(e){}return document.documentElement.classList.contains('gender-male')||window.TRAINEE_GENDER==='male'}
 function rgb(s){var m=/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/.exec(s||'');return m?[+m[1],+m[2],+m[3],m[4]==null?1:+m[4]]:null}
 function lum(c){return (0.2126*c[0]+0.7152*c[1]+0.0722*c[2])/255}
-function fix(){if(!male())return;document.documentElement.classList.add('gender-male');document.querySelectorAll('body *').forEach(function(el){if(el.tagName==='IMG'||el.closest('.tg-nav'))return;var cs=getComputedStyle(el),bg=rgb(cs.backgroundColor);if(bg&&bg[3]>0.5&&lum(bg)<0.3){el.style.setProperty('background','#ffffff','important');el.style.setProperty('background-image','none','important');el.style.setProperty('color','#1e2622','important');el.style.setProperty('border-color','#e3e8e4','important')}else if(bg&&bg[3]>0.5&&bg[0]>200&&bg[1]>150&&bg[2]<130){el.style.setProperty('background','linear-gradient(180deg,#c2f2df,#a9e8d2)','important');el.style.setProperty('color','#234034','important')}var fg=rgb(cs.color);if(fg&&fg[0]>160&&fg[1]>140&&fg[2]>100&&fg[2]<200)el.style.setProperty('color','#46524b','important')})}
+function fix(){if(!male())return;document.documentElement.classList.add('gender-male');document.querySelectorAll('body *').forEach(function(el){if(el.tagName==='IMG'||el.closest('.tg-nav')||el.classList.contains('v243-dr'))return;var cs=getComputedStyle(el),bg=rgb(cs.backgroundColor);if(bg&&bg[3]>0.5&&lum(bg)<0.3){el.style.setProperty('background','#ffffff','important');el.style.setProperty('background-image','none','important');el.style.setProperty('color','#1e2622','important');el.style.setProperty('border-color','#e3e8e4','important')}else if(bg&&bg[3]>0.5&&bg[0]>200&&bg[1]>150&&bg[2]<130){el.style.setProperty('background','linear-gradient(180deg,#c2f2df,#a9e8d2)','important');el.style.setProperty('color','#234034','important')}var fg=rgb(cs.color);if(fg&&fg[0]>160&&fg[1]>140&&fg[2]>100&&fg[2]<200)el.style.setProperty('color','#46524b','important')})}
 function boot(){fix();new MutationObserver(function(){clearTimeout(window.__m222);window.__m222=setTimeout(fix,250)}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});setInterval(fix,1000)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot()})();
 
@@ -458,7 +458,7 @@ document.addEventListener('DOMContentLoaded',run);run();var n=0,iv=setInterval(f
 /*v243*/
 (function(){function male(){return document.documentElement.classList.contains('gender-male')||window.TRAINEE_GENDER==='male'}
 function run(){if(!male())return;
- var head=document.querySelector('.tg-header,.mint-src-head');if(head&&!head.querySelector('.v243-dr')){var d=document.createElement('div');d.className='v243-dr';d.textContent='DR';head.insertBefore(d,head.firstChild)}
+ var head=document.querySelector('.tg-header,.mint-src-head');if(head&&!head.querySelector('.v243-dr')){var d=document.createElement('div');d.className='v243-dr';d.textContent='DR';d.style.cssText='background:#23262B!important;color:#fff!important;border-radius:18px;width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;font:900 20px Arial';head.insertBefore(d,head.firstChild)}
  document.querySelectorAll('.tg-nav a,.mint-nav a').forEach(function(a){if(/progress|more/.test(a.href)||/تقدمي|المزيد/.test(a.textContent))a.remove()});
  var wo=document.getElementById('workoutCard');
  if(wo){if(!wo.querySelector('.v243-char')){var im=document.createElement('img');im.className='v243-char';im.src='char-yellow.svg';im.alt='';wo.appendChild(im)}
@@ -477,3 +477,12 @@ function run(){if(!male())return;
  }
 }
 run();setInterval(run,700)})();
+/*v244 unified*/
+(function(){function run(){if(!(document.documentElement.classList.contains('gender-male')||window.TRAINEE_GENDER==='male'))return;
+document.querySelectorAll('.mint-src-logo,.tg-brand img,img[src*="logo-salute"]').forEach(function(e){e.style.display='none'});
+var nav=document.querySelector('.tg-nav');if(nav){var page=location.pathname.split('/').pop();var tabs=[['gold-home.html','الرئيسية','M4.5 10.8 12 4l7.5 6.8V19a1.6 1.6 0 0 1-1.6 1.6h-3.4v-5.4h-5v5.4H6.1A1.6 1.6 0 0 1 4.5 19z'],['plan4.html','التمرين','M6.8 6.8v10.4M17.2 6.8v10.4M3.9 9.4v5.2M20.1 9.4v5.2M6.8 12h10.4'],['diet.html','الأكل','M5.5 16.5a6.5 6.5 0 0 1 13 0M3.5 19.5h17'],['account.html','حسابي','M12 11a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2M5 20c1.4-3.4 4-5 7-5s5.6 1.6 7 5']];
+var cur=nav.querySelectorAll('a').length;if(cur!==4||nav.dataset.v244!=='1'){nav.dataset.v244='1';nav.classList.add('mint-nav');nav.innerHTML=tabs.map(function(t){var on=(page===t[0]||(t[0]==='plan4.html'&&/day4|week4/.test(page))||(t[0]==='account.html'&&/progress4|body|more|achievements|notifications|log4|chat4|checkin|photos4/.test(page)));return '<a href="'+t[0]+'"'+(on?' class="on" aria-current="page"':'')+'><svg viewBox="0 0 24 24"><path d="'+t[2]+'"/></svg><span>'+t[1]+'</span></a>'}).join('')}}
+document.querySelectorAll('.tg-water-btns button,button').forEach(function(b){if(/^\+\s*(250|500|750)|1\s*لتر/.test((b.textContent||'').trim())&&b.id!=='v243Cup')b.remove()});
+}
+run();setInterval(run,700)})();
+(function(){function r(){document.querySelectorAll('.v243-dr').forEach(function(e){e.style.setProperty('background','#23262B','important');e.style.setProperty('color','#fff','important')})}r();setInterval(r,500)})();

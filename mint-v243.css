@@ -618,3 +618,18 @@ html.gender-male #meals{display:grid!important;grid-template-columns:1fr 1fr!imp
 html.gender-male #meals .tg-meal-wrap{background:#fff;border-radius:24px;padding:12px;box-shadow:0 10px 24px rgba(60,50,40,.06)}
 html.gender-male .v243-shop{background:#fff;border-radius:24px;padding:16px;margin:16px 0 96px;box-shadow:0 10px 24px rgba(60,50,40,.06)}
 html.gender-male .v243-shop label{display:flex;gap:10px;align-items:center;min-height:48px}
+/*v244 unified header/nav + exact list*/
+html.gender-male .v243-dr{background:#23262B!important;color:#fff!important;border-radius:18px!important;width:52px!important;height:52px!important;flex:0 0 52px!important;display:grid!important;place-items:center!important;font:900 20px Arial!important;box-shadow:0 8px 18px rgba(0,0,0,.14)!important;order:1!important}
+html.gender-male .tg-header,html.gender-male .mint-src-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
+html.gender-male .tg-nav.mint-nav{background:#ECEAE5!important;border-radius:28px!important;box-shadow:0 8px 20px rgba(0,0,0,.06)!important;display:flex!important}
+html.gender-male .tg-nav.mint-nav a{flex:1!important;min-height:56px!important}
+html.gender-male .v243-shop input[type=checkbox],html.gender-male .v243-check input[type=checkbox]{width:24px!important;height:24px!important;min-height:24px!important;accent-color:#57c79b!important;appearance:auto!important}
+html.gender-male .v243-shop label{justify-content:flex-start!important}
+html.gender-male #workoutCard .v243-char{width:145px!important;height:270px!important;bottom:-100px!important;left:0!important}
+html.gender-male #waterCard .v233-ico svg{height:82px!important;width:auto!important}
+html:root:root:root:root:root:root.gender-male .v243-dr{background:#23262B!important;color:#fff!important}
+html:root:root:root:root:root:root.gender-male .tg-nav.mint-nav{background:#ECEAE5!important}
+html.gender-male #workoutCard .tg-card-head{display:none!important}
+html.gender-male #workoutCard:before{background:#EFE6D8!important;opacity:.55!important}
+html.gender-male .tg-nav.mint-nav svg{width:24px;height:24px;fill:currentColor}
+html:root:root:root:root:root:root.gender-male #workoutCard .tg-card-head{display:none!important}
