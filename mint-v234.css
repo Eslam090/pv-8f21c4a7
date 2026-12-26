@@ -457,7 +457,7 @@ html.gender-male .v233-title,html.gender-male .v233-big{white-space:nowrap!impor
 html.gender-male .v233-title{font-size:18px!important}
 html.gender-male .v233-big{font-size:28px!important}
 html.gender-male .v233-sub{max-width:110px!important;font-size:12.5px!important}
-html.gender-male .ts-weight .v233-ico svg{width:62px!important;height:62px!important;max-width:62px!important}
-html.gender-male #waterCard .v233-ico svg{width:34px!important;height:80px!important;max-width:34px!important}
+html:root:root:root:root:root:root.gender-male .ts-weight .v233-ico svg{width:62px!important;height:62px!important;max-width:62px!important}
+html:root:root:root:root:root:root.gender-male #waterCard .v233-ico svg{width:34px!important;height:80px!important;max-width:34px!important}
 html.gender-male .v233-drops{gap:3px!important}
 html.gender-male .v233-drops i{width:11px!important;height:15px!important;flex:0 0 11px!important}
