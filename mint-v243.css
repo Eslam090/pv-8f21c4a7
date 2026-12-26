@@ -731,3 +731,8 @@ html.gender-male .v253-face img{width:72px;height:72px;object-fit:cover;object-p
 html.gender-male section[aria-label="الالتزام"],html.gender-male section[aria-label="الهدف القادم"]{display:none!important}
 html.gender-male .tg-diet-grid{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important}
 html.gender-male .tg-diet-grid>*,html.gender-male .tg-diet-summary{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+html.gender-male .tg-statgrid,html.gender-male .tg-pair,html.gender-male .tg-meas-grid,html.gender-male .tg-topstats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+html.gender-male .tg-statgrid>*,html.gender-male .tg-pair>*,html.gender-male .tg-meas-grid>*,html.gender-male .tg-topstats>*{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+html.gender-male #waterCard,html.gender-male .v243-food-water{min-width:0!important;overflow:hidden!important}
+html.gender-male #waterCard .v233-num,html.gender-male #v243WaterN{white-space:nowrap!important;direction:ltr!important;unicode-bidi:isolate!important;flex:0 0 auto!important}
+html.gender-male .v243-drops{min-width:0!important;flex-wrap:nowrap!important}
