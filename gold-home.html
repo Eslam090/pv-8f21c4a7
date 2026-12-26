@@ -36,7 +36,8 @@ html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn i
 .hw-pill{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:#EAF7F0;color:#1f6b4d;border:0}
 .hw-pill.is-done{background:linear-gradient(#C2F2DF,#A9E8D2);color:#234034}
 .hw-pill.is-doing{background:#E8F4FF;color:#1d5b86}
-.hw-char{flex:0 0 auto;width:86px;height:86px;position:static;inset:auto;background-repeat:no-repeat;background-position:center bottom;background-size:contain;pointer-events:none}
+.hw-char{display:block!important;flex:0 0 auto;width:78px;height:96px;position:static!important;inset:auto!important;background:none!important;pointer-events:none;overflow:visible!important;z-index:auto!important;align-self:flex-end;margin-bottom:-6px}
+.hw-char img{display:block!important;width:78px!important;height:auto!important;max-height:96px!important;object-fit:contain!important;object-position:bottom center!important}
 .hw-chartap{display:none}
 .hw-fig{margin:10px 0 0}
 .hw-fig img{width:100%;height:auto;border-radius:14px;display:block}
@@ -190,7 +191,7 @@ html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn i
 
     <section class="tg-card tg-acc" aria-label="وجبات النهاردة">
       <div class="tg-card-head"><h2>وجبات النهاردة</h2></div>
-      <div class="hm-rows" id="meals"><p class="tg-note">جاري تحميل وجباتك…</p></div>
+      <div class="hm-rows" id="hmMeals"><p class="tg-note">جاري تحميل وجباتك…</p></div>
     </section>
 
     <section class="tg-card tg-acc tg-acc-rose tg-coach" aria-label="رسالة من المدرب">
@@ -505,7 +506,7 @@ html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn i
           set("kcalSub","هدف سعراتك اليومي");
         }
         var perDay=ME.reduce(function(a,m){return a+(Array.isArray(m.items)?m.items.length:0)},0);if(perDay)set("weekDiet",Math.min(100,Math.round(weekChecked/(perDay*7)*100))+"%");
-        if($("meals"))$("meals").innerHTML=ME.map(function(m,i){
+        if($("hmMeals"))$("hmMeals").innerHTML=ME.map(function(m,i){
           var mn=splitMealName(m.name);
           var food=(Array.isArray(m.items)?m.items:[]).map(function(it){return String((it&&it.name)||"").trim()}).filter(Boolean).join(" · ");
           var sub=food||mn[1];
