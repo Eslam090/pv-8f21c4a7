@@ -635,3 +635,23 @@ html.gender-male .tg-nav.mint-nav svg{width:24px;height:24px;fill:currentColor}
 html:root:root:root:root:root:root.gender-male #workoutCard .tg-card-head{display:none!important}
 
 html:root:root:root:root:root:root:root.gender-male body.page-gold-home #workoutCard>.tg-card-head{display:none!important}
+
+/* v247 one-pass type/spacing (six trainee pages): single scale, no crowding */
+html.gender-male h1{font-size:23px!important;font-weight:800!important;line-height:1.2!important}
+html.gender-male h2,html.gender-male .tg-card-title{font-size:18px!important;font-weight:800!important;line-height:1.2!important}
+html.gender-male h3{font-size:17px!important;font-weight:800!important;line-height:1.2!important}
+html.gender-male body,html.gender-male p,html.gender-male li,html.gender-male label{font-size:14px!important;font-weight:600!important;line-height:1.5!important}
+html.gender-male small,html.gender-male .tg-note,html.gender-male .tg-ts-sub,html.gender-male .tg-row-sub{font-size:12px!important;font-weight:500!important;color:#7A7A7A!important;line-height:1.5!important}
+html.gender-male .tg-chip,html.gender-male .tg-pill{font-size:13px!important;font-weight:700!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+html.gender-male .tg-nav a span{font-size:11px!important;font-weight:600!important}
+html.gender-male .v233-big,html.gender-male .tg-topstat b,html.gender-male .tg-big-num b{font-size:30px!important;font-weight:900!important;line-height:1.2!important}
+html.gender-male .tg-wrap{padding-inline:16px!important;box-sizing:border-box!important}
+html.gender-male .tg-card{padding:14px!important;margin-bottom:16px!important;box-sizing:border-box!important;min-width:0!important}
+html.gender-male .tg-pair{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important;align-items:start!important}
+html.gender-male .tg-pair>.tg-card{margin-bottom:0!important;width:auto!important;min-width:0!important}
+html.gender-male body.page-gold-home .tg-pair{grid-template-columns:minmax(0,1fr)!important}
+html.gender-male .tg-meal-row{display:flex!important;align-items:center!important;gap:12px!important;min-height:48px!important;padding:8px 0!important;min-width:0!important}
+html.gender-male .tg-meal-name{min-width:0!important;overflow-wrap:anywhere!important}
+html.gender-male img{max-width:100%!important}
+html.gender-male .tg-wo-fig[hidden]{display:none!important}
+@media(max-width:430px){html.gender-male .tg-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}}
