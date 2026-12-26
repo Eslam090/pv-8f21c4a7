@@ -468,3 +468,18 @@ html.gender-male #waterCard .v233-ico svg path{fill:#cfe0da!important;stroke:#8f
 html.gender-male .v233-ico{width:54px!important;flex:0 0 54px!important}
 html.gender-male #waterCard .v233-ico{width:36px!important;flex:0 0 36px!important}
 html.gender-male .v233-ico svg{max-width:none!important}
+
+/* v236 scale/bottle/drops source */
+html.gender-male .mint-pair{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+html.gender-male .ts-weight,html.gender-male #waterCard{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;height:118px!important;min-height:118px!important;padding:12px 14px!important;overflow:hidden!important}
+html.gender-male .v233-txt{flex:1 1 auto!important;min-width:0!important;width:auto!important}
+html.gender-male .v233-title{font-size:18px!important;white-space:nowrap!important;word-break:keep-all!important}
+html.gender-male .v233-big{font-size:27px!important;white-space:nowrap!important}
+html.gender-male .v233-sub{max-width:100%!important;font-size:10.5px!important;white-space:nowrap!important;overflow:visible!important}
+html.gender-male .ts-weight .v233-ico{width:64px!important;flex:0 0 64px!important}
+html.gender-male .ts-weight .v233-ico svg{width:64px!important;height:64px!important;max-width:64px!important}
+html.gender-male #waterCard .v233-ico{width:38px!important;flex:0 0 38px!important}
+html.gender-male #waterCard .v233-ico svg{width:38px!important;height:88px!important;max-width:38px!important}
+html.gender-male #waterCard .v233-ico svg path{stroke-width:2!important}
+html.gender-male .v233-drops{display:flex!important;gap:2px!important;direction:ltr!important;margin-top:4px!important}
+html.gender-male .v236-drop{width:10px!important;height:14px!important;flex:0 0 10px!important;display:block!important}
