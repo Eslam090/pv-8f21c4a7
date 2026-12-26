@@ -1,0 +1,50 @@
+/* mint-rebuild-v217: source layout, male only */
+html.gender-male body.tg .tg-wrap{max-width:560px!important;margin:0 auto!important;padding:14px 14px 120px!important}
+html.gender-male .mint-src-head{display:grid!important;grid-template-columns:56px 1fr 56px!important;align-items:start!important;gap:6px!important;text-align:center!important;background:transparent!important;padding:2px 0 10px!important}
+html.gender-male .mint-src-head .tg-bell{order:3!important;width:52px!important;height:52px!important;border-radius:50%!important;background:#fff!important;box-shadow:0 5px 14px rgba(35,50,42,.12)!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important}
+html.gender-male .mint-src-head .tg-bell-label{display:none!important}
+html.gender-male .mint-src-logo{order:1!important;width:56px!important;height:56px!important;border-radius:50%!important;object-fit:cover!important;border:2px solid #d4af37!important;background:#111!important}
+html.gender-male .mint-src-title{order:2!important;text-align:center!important}
+html.gender-male .mint-src-title h1{font-size:34px!important;line-height:1.25!important;margin:2px 0!important;color:#1e2622!important}
+html.gender-male .mint-src-title p{margin:0!important;color:#46524b!important;font-size:15px!important}
+html.gender-male .tg-brand{display:none!important}
+html.gender-male .mint-card{background:#fff!important;border:1px solid #e3e8e4!important;border-radius:26px!important;box-shadow:0 6px 18px rgba(35,50,42,.07),inset 0 1px 0 #fff!important;padding:16px!important;margin:0 0 14px!important}
+html.gender-male .mint-card h2{font-size:21px!important;margin:0 0 12px!important;color:#1e2622!important}
+html.gender-male .mint-cal-grid{display:grid!important;grid-template-columns:1fr 1fr 1fr!important;gap:8px!important}
+html.gender-male .mint-cal-grid div{background:#f1f3f1!important;border-radius:18px!important;padding:10px 4px!important;text-align:center!important}
+html.gender-male .mint-cal-grid span{display:block!important;color:#46524b!important;font-size:14px!important}
+html.gender-male .mint-cal-grid b{font-size:24px!important;color:#1e2622!important}
+html.gender-male .mint-bar{height:16px!important;background:#e8ecea!important;border-radius:999px!important;margin:14px 0 8px!important;overflow:hidden!important}
+html.gender-male .mint-bar i{display:block!important;height:100%!important;background:linear-gradient(90deg,#8fe0c2,#a9e8d2)!important;border-radius:999px!important;width:0}
+html.gender-male .mint-wo{display:grid!important;grid-template-columns:1fr 118px!important;gap:10px!important;align-items:center!important}
+html.gender-male .mint-wo img{width:118px!important;height:170px!important;object-fit:contain!important}
+html.gender-male .mint-pair{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important;margin-bottom:14px!important}
+html.gender-male .mint-pair>*{margin:0!important}
+html.gender-male .tg-pair{display:grid!important;grid-template-columns:1fr!important;gap:14px!important}
+html.gender-male .tg-shortcuts{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:10px!important;margin:0 0 14px!important}
+html.gender-male .tg-days{display:flex!important;gap:6px!important;overflow-x:auto!important;padding:4px!important}
+html.gender-male .tg-day,.tg-days>*{flex:1 0 auto!important;border-radius:18px!important}
+html.gender-male .tg-meal-rows{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+@media(max-width:430px){html.gender-male .tg-meal-rows{grid-template-columns:1fr 1fr!important}}
+html.gender-male .mint-ex-pair{position:relative!important;padding-bottom:30px!important}
+html.gender-male .mint-ex-pair::after{content:"DR";position:absolute;left:4px;right:4px;bottom:2px;height:24px;border-radius:9px;background:linear-gradient(180deg,#a9e8d2 0 4px,#232a28 4px);color:#d4af37;font-weight:800;letter-spacing:3px;display:flex;align-items:center;justify-content:center;padding-top:4px}
+html.gender-male .tg-menu-row{min-height:56px!important}
+html.gender-male #logoutBtn{background:linear-gradient(180deg,#c2f2df,#a9e8d2)!important;border-radius:999px!important;justify-content:center!important;font-weight:800!important}
+html.gender-male body.tg .tg-brand{display:none!important}
+html.gender-male .mint-src-head{grid-template-columns:56px minmax(0,1fr) 56px!important;width:100%!important}
+html.gender-male .mint-src-title{min-width:0!important}
+html.gender-male .mint-src-title h1{white-space:nowrap!important}
+html.gender-male .mint-src-title p{white-space:normal!important}
+html.gender-male .tg-char,html.gender-male .tg-char-tap{display:none!important}
+html.gender-male .tg-kcal-ring,html.gender-male .tg-ring{background:#eef7f2!important;color:#234034!important}
+html.gender-male .tg-macro-unit,html.gender-male .tg-pill{background:linear-gradient(180deg,#c2f2df,#a9e8d2)!important;color:#234034!important}
+html.gender-male .tg-mbar,html.gender-male .tg-plan-bar{background:#e8ecea!important}
+html.gender-male .tg-plan-kicker{background:#eef7f2!important;color:#234034!important}
+html.gender-male .tg-tab.on,html.gender-male .tg-macro-unit{background:linear-gradient(180deg,#c2f2df,#a9e8d2)!important;color:#234034!important}
+html.gender-male .tg-kcal-ring{background:#eef7f2!important}
+html.gender-male .tg-menu-text b,html.gender-male .tg-menu-row b{color:#234034!important}
+html.gender-male .mint-src-head>.tg-header-text,html.gender-male .mint-src-head>.tg-bubble{display:none!important}
+html.gender-male body.tg header.mint-src-head{display:flex!important;flex-direction:row!important;align-items:flex-start!important;justify-content:space-between!important}
+html.gender-male body.tg header.mint-src-head .mint-src-title{flex:1 1 auto!important;text-align:center!important}
+html.gender-male body.tg header.mint-src-head .mint-src-logo{flex:0 0 56px!important}
+html.gender-male body.tg header.mint-src-head .tg-bell{flex:0 0 52px!important}
