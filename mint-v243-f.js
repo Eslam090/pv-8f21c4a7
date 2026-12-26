@@ -108,7 +108,7 @@ function run(){
  head.insertBefore(logo,head.firstChild);head.insertBefore(title,head.children[1]);
  var pname0=txt('pname');var old=head.querySelector('.tg-header-text');if(old){old.style.setProperty('display','none','important');}
  function syncTitle(){title.querySelector('h1').textContent=(page==='gold-home.html'?((document.getElementById('pname')?document.getElementById('pname').textContent.trim():'')||pname0||'إزيك'):t[0]);}
- syncTitle();setInterval(syncTitle,800);
+ syncTitle();setInterval(syncTitle,800);title.querySelector('h1').style.setProperty('font-size','24px','important');title.querySelector('h1').style.setProperty('white-space','nowrap','important');title.querySelector('h1').style.setProperty('line-height','1.25','important');
  document.querySelectorAll('.tg-kcal-ring,.tg-glass-btn').forEach(function(e){e.style.setProperty('background','#eef7f2','important');e.style.setProperty('color','#234034','important');});document.querySelectorAll('.tg-macro-unit,.tg-pill,.tg-tab.on').forEach(function(e){e.style.setProperty('background','linear-gradient(180deg,#c2f2df,#a9e8d2)','important');e.style.setProperty('color','#234034','important');});var main=document.getElementById('appMain');if(!main)return;
  if(page==='gold-home.html'){
   var cal=document.createElement('section');cal.className='mint-card';cal.setAttribute('aria-label','سعرات النهارده');
