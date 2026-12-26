@@ -1,0 +1,15 @@
+/* v232: full-body character legs/feet, week card flow no overlap */
+html:root:root:root:root:root:root:root:root:root:root.gender-male .mint-wo-img,
+html:root:root:root:root:root:root:root:root:root:root.gender-male .mint-wo-full{height:210px!important;width:auto!important;max-width:110px!important;object-fit:contain!important;object-position:bottom center!important;overflow:visible!important}
+html:root:root:root:root:root:root:root:root:root:root.gender-male #workoutCard,
+html:root:root:root:root:root:root:root:root:root:root.gender-male .mint-wo{min-height:232px!important;overflow:hidden!important}
+html:root:root:root:root:root:root:root:root:root:root.gender-male .tg-char-wo{width:86px!important;height:auto!important;bottom:6px!important;overflow:visible!important}
+html:root:root:root:root:root:root:root:root:root:root.gender-male .tg-char-wo img{width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important}
+/* week + shortcuts in normal flow, nothing overlaps, text stays in its box */
+html:root:root:root:root:root:root:root:root:root:root.gender-male .tg-shortcuts{position:static!important;clear:both!important;margin:14px 0!important;transform:none!important}
+html:root:root:root:root:root:root:root:root:root:root.gender-male .tg-pair{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important;align-items:start!important;margin-top:12px!important;clear:both!important}
+html:root:root:root:root:root:root:root:root:root:root.gender-male .tg-pair>.tg-card{min-width:0!important;overflow:hidden!important;position:relative!important;margin:0!important;transform:none!important}
+html:root:root:root:root:root:root:root:root:root:root.gender-male .tg-week-rows{position:static!important;transform:none!important;margin:0!important}
+html:root:root:root:root:root:root:root:root:root:root.gender-male .tg-week-rows p{display:flex!important;flex-wrap:wrap!important;gap:2px 8px!important;align-items:baseline!important;justify-content:space-between!important;margin:0 0 8px!important;min-width:0!important}
+html:root:root:root:root:root:root:root:root:root:root.gender-male .tg-week-rows p span,
+html:root:root:root:root:root:root:root:root:root:root.gender-male .tg-week-rows p b{white-space:normal!important;word-break:break-word!important;min-width:0!important;max-width:100%!important}
