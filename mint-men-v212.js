@@ -6,7 +6,7 @@
     document.documentElement.classList.add('gender-male');
     /* salute logo */
     document.querySelectorAll('img[src*="logo-face"]').forEach(function(im){
-      im.src='logo-salute.svg?v=mint212';im.classList.add('mint-logo');
+      im.src='logo-salute.svg?v=mint213';im.classList.add('mint-logo');
     });
     /* 5-tab grey bar, RTL, الرئيسية far right */
     var nav=document.querySelector('.tg-nav');
@@ -35,7 +35,7 @@
       document.querySelectorAll('figure[data-exlib-slug]:not([data-mint-ex])').forEach(function(fig){
         fig.setAttribute('data-mint-ex','1');
         var slug=ALIAS[fig.getAttribute('data-exlib-slug')]||fig.getAttribute('data-exlib-slug');
-        var start='assets/exercises/'+slug+'-start.png',end='assets/exercises/'+slug+'-end.png';
+        var ext=(slug==='wide-grip-lat-pulldown')?'-back-start.svg?v=213':'-start.png?v=213';var ext2=(slug==='wide-grip-lat-pulldown')?'-back-end.svg?v=213':'-end.png?v=213';var start='assets/exercises/'+slug+ext,end='assets/exercises/'+slug+ext2;
         var probe=new Image();
         probe.onload=function(){
           var wrap=document.createElement('div');wrap.className='mint-ex-pair';
