@@ -635,3 +635,87 @@ html.gender-male .tg-nav.mint-nav svg{width:24px;height:24px;fill:currentColor}
 html:root:root:root:root:root:root.gender-male #workoutCard .tg-card-head{display:none!important}
 
 html:root:root:root:root:root:root:root.gender-male body.page-gold-home #workoutCard>.tg-card-head{display:none!important}
+
+/* v247 one-pass type/spacing (six trainee pages): single scale, no crowding */
+html.gender-male h1{font-size:23px!important;font-weight:800!important;line-height:1.2!important}
+html.gender-male h2,html.gender-male .tg-card-title{font-size:18px!important;font-weight:800!important;line-height:1.2!important}
+html.gender-male h3{font-size:17px!important;font-weight:800!important;line-height:1.2!important}
+html.gender-male body,html.gender-male p,html.gender-male li,html.gender-male label{font-size:14px!important;font-weight:600!important;line-height:1.5!important}
+html.gender-male small,html.gender-male .tg-note,html.gender-male .tg-ts-sub,html.gender-male .tg-row-sub{font-size:12px!important;font-weight:500!important;color:#7A7A7A!important;line-height:1.5!important}
+html.gender-male .tg-chip,html.gender-male .tg-pill{font-size:13px!important;font-weight:700!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+html.gender-male .tg-nav a span{font-size:11px!important;font-weight:600!important}
+html.gender-male .v233-big,html.gender-male .tg-topstat b,html.gender-male .tg-big-num b{font-size:30px!important;font-weight:900!important;line-height:1.2!important}
+html.gender-male .tg-wrap{padding-inline:16px!important;box-sizing:border-box!important}
+html.gender-male .tg-card{padding:14px!important;margin-bottom:16px!important;box-sizing:border-box!important;min-width:0!important}
+html.gender-male .tg-pair{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important;align-items:start!important}
+html.gender-male .tg-pair>.tg-card{margin-bottom:0!important;width:auto!important;min-width:0!important}
+html.gender-male body.page-gold-home .tg-pair{grid-template-columns:minmax(0,1fr)!important}
+html.gender-male .tg-meal-row{display:flex!important;align-items:center!important;gap:12px!important;min-height:48px!important;padding:8px 0!important;min-width:0!important}
+html.gender-male .tg-meal-name{min-width:0!important;overflow-wrap:anywhere!important}
+html.gender-male img{max-width:100%!important}
+html.gender-male .tg-wo-fig[hidden]{display:none!important}
+@media(max-width:430px){html.gender-male .tg-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}}
+/* v248 home+food source rebuild: calories/workout/meals, ring/macros/meals grid */
+html.gender-male body.page-gold-home .tg-topstats{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important}
+html.gender-male body.page-gold-home .tg-topstat{background:#F4F4F4!important;border-radius:16px!important;padding:14px!important;min-width:0!important;text-align:center!important}
+html.gender-male body.page-gold-home .tg-ref-nutrition{position:relative!important;overflow:hidden!important;min-height:190px!important}
+html.gender-male body.page-gold-home .v243-char{position:absolute!important;left:0!important;bottom:0!important;width:110px!important;height:150px!important;object-fit:cover!important;object-position:top!important;pointer-events:none!important}
+html.gender-male body.page-gold-home .tg-wo-text,html.gender-male body.page-gold-home .tg-wo-btns{max-width:calc(100% - 120px)!important}
+html.gender-male body.page-diet .tg-diet-grid{display:grid!important;grid-template-columns:minmax(0,1fr) 128px!important;gap:14px!important;align-items:center!important}
+html.gender-male body.page-diet .tg-kcal-ring{width:128px!important;height:128px!important;border-radius:50%!important;background:conic-gradient(#ADE3CC var(--p,0%),#ECECEC 0)!important;display:grid!important;place-items:center!important}
+html.gender-male body.page-diet .tg-kcal-ring i{background:#fff!important;border-radius:50%!important;width:102px!important;height:102px!important;display:grid!important;place-items:center!important;text-align:center!important}
+html.gender-male body.page-diet .tg-mbar{height:8px!important;background:#ECECEC!important;border-radius:999px!important;overflow:hidden!important}
+html.gender-male body.page-diet .tg-mbar i{display:block!important;height:100%!important;background:#ADE3CC!important;border-radius:999px!important}
+html.gender-male body.page-diet .tg-meal-rows{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important}
+html.gender-male body.page-diet .tg-meal-row{background:#F4F4F4!important;border-radius:16px!important;padding:12px!important;align-items:flex-start!important}
+/* v249 workout source rebuild */
+html.gender-male body.page-plan4 .tg-days{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+html.gender-male body.page-plan4 .tg-day,html.gender-male body.page-plan4 .tg-plan-stat{background:#F4F4F4!important;border-radius:16px!important;padding:14px!important;min-width:0!important;min-height:48px!important}
+html.gender-male body.page-plan4 .tg-plan-bar{height:8px!important;background:#ECECEC!important;border-radius:999px!important;overflow:hidden!important}
+html.gender-male body.page-plan4 .tg-plan-bar i{display:block!important;height:100%!important;background:#ADE3CC!important;border-radius:999px!important}
+html.gender-male body.page-day4 .tg-ex-row,html.gender-male body.page-day4 .tg-ex{display:flex!important;gap:12px!important;align-items:center!important;min-height:48px!important;padding:12px!important;background:#fff!important;border-radius:24px!important;margin-bottom:12px!important;min-width:0!important}
+html.gender-male body.page-day4 .tg-ex-fig img{border-radius:16px!important;max-width:100%!important;height:auto!important}
+/* v250 detail numbers: LTR, full muscle chip, set rows */
+html.gender-male .tg-chip,html.gender-male .tg-pill,html.gender-male .tg-rest-time,html.gender-male input[type=number]{unicode-bidi:isolate!important}
+html.gender-male .tg-rest-time,html.gender-male input[type=number]{direction:ltr!important;text-align:center!important;font-variant-numeric:tabular-nums!important}
+html.gender-male body.page-day4 .tg-set-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;gap:10px!important;align-items:center!important;min-height:48px!important}
+/* v251 progress source: chart/body/follow-up only, extras removed */
+html.gender-male body.page-progress4 .tg-tabs,html.gender-male body.page-progress4 .tg-char-prog,html.gender-male body.page-progress4 .tg-char-tap-prog,html.gender-male body.page-progress4 .tg-bubble{display:none!important}
+html.gender-male body.page-progress4 .tg-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:start!important}
+html.gender-male body.page-progress4 .tg-chart-wrap{min-width:0!important;overflow:hidden!important}
+
+/* v252 account source: profile/weight/fat/measurements/settings/logout */
+html.gender-male body.page-account .acc-profile{display:flex!important;align-items:center!important;gap:12px!important}
+html.gender-male body.page-account .acc-avatar{width:96px!important;height:96px!important;border-radius:50%!important;background:#23262B!important;object-fit:cover!important;flex:0 0 auto!important;border:3px solid #D9A441!important}
+html.gender-male body.page-account .acc-id{min-width:0!important;flex:1!important}
+html.gender-male body.page-account .acc-email{font-size:14px!important;font-weight:600!important;color:#7A7A7A!important;text-align:right!important;overflow-wrap:anywhere!important;margin:4px 0 8px!important}
+html.gender-male body.page-account .acc-edit{display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;min-width:48px!important;min-height:48px!important;color:#2E2F34!important;text-decoration:none!important;font-size:14px!important;font-weight:600!important}
+html.gender-male body.page-account .acc-edit svg{width:24px!important;height:24px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important}
+html.gender-male body.page-account .acc-pair{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important;margin-bottom:12px!important}
+html.gender-male body.page-account .acc-pair>.tg-card{margin:0!important;min-width:0!important}
+html.gender-male body.page-account .acc-stat-head{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:8px!important}
+html.gender-male body.page-account .acc-ico{width:40px!important;height:40px!important;border-radius:12px!important;background:#ADE3CC!important;display:grid!important;place-items:center!important;font-size:20px!important}
+html.gender-male body.page-account .acc-big{margin:8px 0!important}
+html.gender-male body.page-account .acc-big b{font-size:30px!important;font-weight:900!important;line-height:1.2!important}
+html.gender-male body.page-account .acc-meas .tg-card-head{display:flex!important;justify-content:space-between!important;align-items:center!important}
+html.gender-male body.page-account .acc-meas-edit{color:#3d9b78!important;font-size:14px!important;font-weight:700!important;text-decoration:none!important;min-height:48px!important;display:flex!important;align-items:center!important}
+html.gender-male body.page-account .acc-meas-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+html.gender-male body.page-account .acc-meas-grid .tg-tile{background:#F4F4F4!important;border-radius:16px!important;padding:12px 4px!important;text-align:center!important;min-width:0!important}
+html.gender-male body.page-account .acc-meas-grid span{display:block!important;font-size:14px!important;font-weight:600!important}
+html.gender-male body.page-account .acc-meas-grid b{font-size:22px!important;font-weight:900!important;line-height:1.2!important}
+html.gender-male body.page-account .acc-meas-grid small{font-size:12px!important;font-weight:500!important;color:#7A7A7A!important}
+html.gender-male body.page-account .acc-settings .tg-menu-row{min-height:48px!important}
+html.gender-male body.page-account .acc-logout{width:100%!important;min-height:56px!important;border-radius:999px!important;font-size:17px!important;font-weight:800!important;margin-bottom:12px!important}
+html.gender-male body.page-account .acc-avatar{display:block!important;visibility:visible!important;opacity:1!important}
+html.gender-male body.page-account .acc-delta{display:inline-flex!important;white-space:normal!important;height:auto!important;min-height:32px!important;align-items:center!important;line-height:1.5!important}
+html.gender-male body.page-account .acc-pair{align-items:stretch!important}
+html.gender-male body.page-account .acc-meas-grid .tg-tile{border-radius:16px!important}
+html.gender-male body.page-account .acc-settings .tg-menu-row{display:flex!important;align-items:center!important;gap:12px!important;text-decoration:none!important;color:#2E2F34!important;padding:8px 4px!important}
+html.gender-male body.page-account .acc-settings .tg-menu-ico{width:40px!important;height:40px!important;border-radius:50%!important;background:#F4F4F4!important;display:grid!important;place-items:center!important;flex:0 0 auto!important}
+html.gender-male body.page-account .acc-settings .tg-menu-ico svg{width:22px!important;height:22px!important;fill:none!important;stroke:#2E2F34!important;stroke-width:1.8!important}
+html.gender-male body.page-account .acc-settings .tg-menu-text{flex:1!important}
+html.gender-male body.page-account .acc-settings .tg-menu-go svg{width:20px!important;height:20px!important;fill:none!important;stroke:#7A7A7A!important;stroke-width:2!important}
+html.gender-male body.page-account .acc-avatar{object-fit:contain!important;object-position:center!important;padding:6px!important;box-sizing:border-box!important}
+html.gender-male body.page-account .acc-profile .acc-avatar{width:96px!important;height:96px!important;min-width:96px!important}
+html.gender-male body.page-account .acc-profile .acc-avatar{object-fit:cover!important;object-position:center 4%!important;padding:0!important;aspect-ratio:1!important}
+html.gender-male body.page-account .acc-email{font-size:12px!important;white-space:nowrap!important}

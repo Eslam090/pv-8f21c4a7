@@ -27,7 +27,7 @@ html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn s
 html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn i{font-size:15px!important;line-height:1.4!important;font-style:normal!important;color:#3d2f08!important}
 </style>
 
-<link rel="stylesheet" href="mint-v243.css?v=244"></head>
+<link rel="stylesheet" href="mint-v243.css?v=248"></head>
 <body class="page-gold-home v179-dark tg tg-dark">
 <div class="tg-wrap">
 
@@ -158,6 +158,11 @@ html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn i
         </div>
       </section>
     </div>
+
+    <section class="tg-card tg-acc" aria-label="وجبات النهاردة">
+      <div class="tg-card-head"><h2>وجبات النهاردة</h2></div>
+      <div class="tg-meal-rows" id="meals"><p class="tg-note">جاري تحميل وجباتك…</p></div>
+    </section>
 
     <section class="tg-card tg-acc tg-acc-rose tg-coach" aria-label="رسالة من المدرب">
       
@@ -412,7 +417,7 @@ html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn i
         det.hidden=false;
       }
       var fig=$("woFig");
-      if(fig&&g.ex.length){fig.setAttribute("data-ex-name",g.ex[0].name||"");fig.hidden=false;if(window.EXLIB)EXLIB.apply()}
+      if(fig&&g.ex.length){fig.setAttribute("data-ex-name",g.ex[0].name||"");if(window.EXLIB)EXLIB.apply();var _im=fig.querySelector("img");fig.hidden=!(_im&&_im.getAttribute("src"))}
       var btn=$("woBtn");
       btn.href="day4.html?day="+(idx+1)+"&client="+encodeURIComponent(CID);
       btn.textContent=doneCount>0?"أكمل التمرين":"ابدأ التمرين";
@@ -471,7 +476,7 @@ html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn i
           set("kcalSub","هدف سعراتك اليومي");
         }
         var perDay=ME.reduce(function(a,m){return a+(Array.isArray(m.items)?m.items.length:0)},0);if(perDay)set("weekDiet",Math.min(100,Math.round(weekChecked/(perDay*7)*100))+"%");
-        $("meals").innerHTML=ME.map(function(m,i){
+        if($("meals"))$("meals").innerHTML=ME.map(function(m,i){
           var mn=splitMealName(m.name);
           var food=(Array.isArray(m.items)?m.items:[]).map(function(it){return String((it&&it.name)||"").trim()}).filter(Boolean).join(" · ");
           var sub=food||mn[1];
@@ -503,8 +508,9 @@ html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn i
       set("noteTxt",note);
       $("bellBtn").classList.add("has-note");
     }
-  })().catch(function(){
-    showEmpty("البيانات ما اتحملتش، حدّث الصفحة.");
+  })().catch(function(e){
+    console.error(e);
+    $("appMain").hidden=false;
   });
 })();
 </script>
@@ -573,5 +579,5 @@ html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn i
 <script defer src="female-ui.js?v=205"></script>
 <script>/* v193 perf: girls-only bundles load only for female accounts */(function(){function go(){["rose-char-v189.js?v=189","girls-fix-v190.js?v=190","girls-fix-v191.js?v=191","girls-food-v194.js?v=194"].forEach(function(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s);});}if(document.documentElement.classList.contains("gender-female"))go();else{var o=new MutationObserver(function(){if(document.documentElement.classList.contains("gender-female")){o.disconnect();go();}});o.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});setTimeout(function(){o.disconnect();},30000);}})();</script>
 
-<script src="mint-v243.js?v=244"></script></body>
+<script src="mint-v243.js?v=248"></script></body>
 </html>
