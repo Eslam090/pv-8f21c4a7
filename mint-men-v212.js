@@ -5,9 +5,10 @@
     if(!male())return;
     document.documentElement.classList.add('gender-male');
     /* salute logo */
-    document.querySelectorAll('img[src*="logo-face"]').forEach(function(im){
-      im.src='logo-salute.svg?v=mint213';im.classList.add('mint-logo');
-    });
+    function salute(){document.querySelectorAll('.tg-brand img,img[src*="logo-face"],img[src*="icon-face"]').forEach(function(im){
+      if(!/logo-salute/.test(im.src))im.src='logo-salute.svg?v=mint214';im.classList.add('mint-logo');
+    });}
+    salute();var sn=0,siv=setInterval(function(){sn++;salute();if(sn>30)clearInterval(siv);},500);
     /* 5-tab grey bar, RTL, الرئيسية far right */
     var nav=document.querySelector('.tg-nav');
     if(nav&&!nav.classList.contains('mint-nav')){
@@ -35,7 +36,7 @@
       document.querySelectorAll('figure[data-exlib-slug]:not([data-mint-ex])').forEach(function(fig){
         fig.setAttribute('data-mint-ex','1');
         var slug=ALIAS[fig.getAttribute('data-exlib-slug')]||fig.getAttribute('data-exlib-slug');
-        var ext=(slug==='wide-grip-lat-pulldown')?'-back-start.svg?v=213':'-start.png?v=213';var ext2=(slug==='wide-grip-lat-pulldown')?'-back-end.svg?v=213':'-end.png?v=213';var start='assets/exercises/'+slug+ext,end='assets/exercises/'+slug+ext2;
+        var ext=(slug==='wide-grip-lat-pulldown')?'-back-start.svg?v=214':'-start.png?v=214';var ext2=(slug==='wide-grip-lat-pulldown')?'-back-end.svg?v=214':'-end.png?v=214';var start='assets/exercises/'+slug+ext,end='assets/exercises/'+slug+ext2;
         var probe=new Image();
         probe.onload=function(){
           var wrap=document.createElement('div');wrap.className='mint-ex-pair';
