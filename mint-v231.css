@@ -1,0 +1,14 @@
+/* v231: full character legs, week/shortcuts overlap, checkin sticky padding, remove weekday pills */
+html:root:root:root:root:root:root:root:root:root:root.gender-male .mint-day-chips{display:none!important}
+/* character full body with legs, uncropped inside workout card */
+html:root:root:root:root:root:root:root:root:root:root.gender-male .mint-wo-img{height:196px!important;width:auto!important;max-width:96px!important;object-fit:contain!important;object-position:bottom center!important;overflow:visible!important}
+html:root:root:root:root:root:root:root:root:root:root.gender-male .tg-wo-card,
+html:root:root:root:root:root:root:root:root:root:root.gender-male .mint-wo,
+html:root:root:root:root:root:root:root:root:root:root.gender-male #workoutCard{overflow:hidden!important;min-height:216px!important}
+html:root:root:root:root:root:root:root:root:root:root.gender-male .tg-char-wo{height:auto!important;width:78px!important;bottom:8px!important;overflow:visible!important}
+html:root:root:root:root:root:root:root:root:root:root.gender-male .tg-char-wo img{width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important}
+/* week card must not overlap shortcut tiles */
+html:root:root:root:root:root:root:root:root:root:root.gender-male .tg-shortcuts{position:static!important;clear:both!important;margin-top:14px!important;transform:none!important;z-index:auto!important}
+html:root:root:root:root:root:root:root:root:root:root.gender-male .tg-week-rows{position:static!important;margin-bottom:0!important;transform:none!important}
+/* checkin sticky save button must not cover content */
+html:root:root:root:root:root:root:root:root:root:root.gender-male body{padding-bottom:170px!important}
