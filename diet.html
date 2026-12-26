@@ -19,7 +19,24 @@ else document.documentElement.classList.add('gender-pending');
 <link rel="stylesheet" href="fix-v193.css?v=193"><link rel="stylesheet" href="girls-food-v194.css?v=194">
 <link rel="stylesheet" href="meals-compact-v195.css?v=195">
 
-<link rel="stylesheet" href="mint-v243.css?v=248"><style>/* meal card: internal override, wins over stacked-root reset */html:root:root:root:root:root:root:root:root.gender-male body.tg .tg-meal-wrap{display:block!important;min-width:0!important}html:root:root:root:root:root:root:root:root.gender-male body.tg .tg-meal-row2{display:grid!important;grid-template-columns:64px minmax(0,1fr)!important;gap:8px!important;align-items:center!important;min-width:0!important;width:100%!important}html:root:root:root:root:root:root:root:root.gender-male body.tg .tg-meal-main,html:root:root:root:root:root:root:root:root.gender-male body.tg .tg-meal-title,html:root:root:root:root:root:root:root:root.gender-male body.tg .tg-meal-items2,html:root:root:root:root:root:root:root:root.gender-male body.tg .tg-meal-side{min-width:0!important;white-space:normal!important;overflow-wrap:break-word!important}html:root:root:root:root:root:root:root:root.gender-male body.tg .tg-meal-plate{width:64px!important;height:64px!important;object-fit:cover!important}</style></head>
+<link rel="stylesheet" href="mint-v243.css?v=248"><style>
+/* meal card: built to Dr Eslam's nutrition source */
+#meals{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.meal-card{background:#fff;border:1px solid #e3e8e4;border-radius:22px;box-shadow:0 6px 18px rgba(35,50,42,.06);padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.meal-card__link{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:start;text-decoration:none;color:inherit;min-width:0}
+.meal-card__plate{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#eef7f2;display:block}
+.meal-card__body{display:flex;flex-direction:column;gap:4px;min-width:0}
+.meal-card__title{font-size:15px;font-weight:700;color:#1e2622;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meal-card__time{align-self:flex-start;font-size:11px;color:#46524b;background:#eef7f2;border-radius:999px;padding:2px 8px;line-height:1.7}
+.meal-card__items{font-size:12px;line-height:1.85;color:#46524b;overflow-wrap:break-word;word-break:normal}
+.meal-card__foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.meal-card__kcal{display:inline-flex;align-items:baseline;gap:3px;background:linear-gradient(180deg,#c2f2df,#a9e8d2);color:#234034;border-radius:999px;padding:5px 10px;font-size:13px;font-weight:700;line-height:1}
+.meal-card__kcal span{font-size:10px;font-weight:500}
+.meal-card__check{width:32px;height:32px;border-radius:50%;border:2px solid #9adcc3;background:#fff;display:grid;place-items:center;padding:0;cursor:pointer;flex:0 0 auto}
+.meal-card__check svg{width:16px;height:16px;fill:none;stroke:#1d6b4d;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.35}
+.meal-card__check.is-done{background:linear-gradient(180deg,#c2f2df,#a9e8d2);border-color:transparent}
+.meal-card__check.is-done svg{stroke:#234034;opacity:1}
+</style></head>
 <body class="page-diet v179-dark tg tg-dark">
 <div class="tg-wrap">
 
@@ -299,19 +316,21 @@ else document.documentElement.classList.add('gender-pending');
       if(done)doneMeals++;
       var names=items.map(function(it){return it.name?it.name+(it.qty?" "+it.qty:""):""}).filter(Boolean).join(" · ");
       var mn=splitMealName(m.name);
-      var time=m.time_label?'<span class="tg-time-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>'+esc(m.time_label)+'</span>':"";
-      return '<div class="tg-meal-wrap">'
-        +'<a class="tg-meal-row2 '+ACC[i%ACC.length]+'" href="meal4.html?meal='+encodeURIComponent(m.id)+'" aria-label="تفاصيل '+esc(m.name||"الوجبة")+'">'
-        +'<img class="tg-meal-plate" src="'+mealImg(m.name,i,m)+'" alt="" width="480" height="480" loading="lazy" decoding="async">'
-        +'<span class="tg-meal-main"><span class="tg-meal-title"><b>'+esc(mn[0])+'</b>'+time+'</span>'
-        +'<span class="tg-meal-items2">'+(mn[1]?esc(mn[1])+"<br>":"")+esc(names||"لسه مفيش أصناف مسجلة")+'</span></span>'
-        +'<span class="tg-meal-side"><span class="tg-meal-kcal">'+Math.round(kcal)+'<span>سعرة</span></span>'
-        +'<span class="tg-meal-status'+(done?" is-done":(doing?" is-doing":""))+'">'
-        +(done?"مكتملة":(doing?"جارية "+idx.length+"/"+items.length:"لم تسجل"))+'</span></span></a>'
-        +'<button type="button" class="tg-meal-all '+ACC[i%ACC.length]+(done?" is-done":"")+'" data-all="'+esc(m.id)+'" '
+      var time=m.time_label?'<span class="meal-card__time">'+esc(m.time_label)+'</span>':"";
+      return '<div class="meal-card">'
+        +'<a class="meal-card__link" href="meal4.html?meal='+encodeURIComponent(m.id)+'" aria-label="تفاصيل '+esc(m.name||"الوجبة")+'">'
+        +'<img class="meal-card__plate" src="'+mealImg(m.name,i,m)+'" alt="" width="480" height="480" loading="lazy" decoding="async">'
+        +'<span class="meal-card__body">'
+        +'<span class="meal-card__title"><b>'+esc(mn[0])+'</b></span>'
+        +time
+        +'<span class="meal-card__items">'+(mn[1]?esc(mn[1])+"<br>":"")+esc(names||"لسه مفيش أصناف مسجلة")+'</span>'
+        +'</span></a>'
+        +'<span class="meal-card__foot">'
+        +'<span class="meal-card__kcal">'+Math.round(kcal)+'<span>سعرة</span></span>'
+        +'<button type="button" class="meal-card__check'+(done?' is-done':'')+'" data-all="'+esc(m.id)+'" '
         +'aria-label="'+(done?"إلغاء تعليم ":"تعليم كل أصناف ")+esc(m.name||"الوجبة")+'">'
         +'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg>'
-        +(done?"تمت":"الكل")+'</button></div>';
+        +'</button></span></div>';
     }).join("");
     set("mCount",doneMeals+" من "+MEALS.length+" وجبات");
     box.querySelectorAll("[data-all]").forEach(function(b){
