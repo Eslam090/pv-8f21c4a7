@@ -45,10 +45,10 @@ else document.documentElement.classList.add('gender-pending');
 .tg-card.tg-ex .ex-last{color:#46524b!important;font-size:12px!important;font-weight:600!important;line-height:1.6!important;margin:6px 0 0!important;text-align:right!important;direction:rtl!important}
 .tg-card.tg-ex .tg-ex-fig{position:relative!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important;padding:0!important;overflow:visible!important;background:#fff!important;border:0!important;border-radius:18px!important;display:block!important;margin:0 0 6px!important}
 .tg-card.tg-ex .tg-ex-fig img{width:100%!important;height:auto!important;max-height:210px!important;object-fit:contain!important;object-position:center!important;padding:0!important;display:block!important;border-radius:14px!important}
-.tg-card.tg-ex .ex-card-head .tg-ex-fig>b{position:static!important;display:block!important;width:auto!important;height:auto!important;margin:6px 0 0!important;padding:0!important;background:transparent!important;color:#1e2622!important;font-size:11px!important;font-weight:700!important;text-align:center!important;border-radius:0!important;line-height:1.4!important}
+.tg-card.tg-ex .ex-card-head .ex-cap{position:static!important;display:block!important;width:auto!important;height:auto!important;margin:6px 0 0!important;padding:0!important;background:transparent!important;color:#1e2622!important;font-size:11px!important;font-weight:700!important;text-align:center!important;border-radius:0!important;line-height:1.4!important}
 .tg-card.tg-ex .ex-card-head .tg-ex-note{color:#1e2622!important;font-size:12px!important;line-height:1.6!important}
 .tg-card.tg-ex .ex-card-head .ex-head h3.ex-title{text-align:center!important;direction:ltr!important;unicode-bidi:isolate!important;font-size:21px!important;line-height:1.3!important;margin:0!important;color:#1e2622!important}
-.tg-card.tg-ex .tg-ex-fig b.ex-cap{position:static!important;display:block!important;width:auto!important;height:auto!important;margin:6px 0 0!important;padding:0!important;background:transparent!important;color:#46524b!important;font-size:11px!important;font-weight:700!important;text-align:center!important;border-radius:0!important;line-height:1.4!important}
+.tg-card.tg-ex .ex-card-head .ex-cap{position:static!important;display:block!important;width:auto!important;height:auto!important;margin:6px 0 0!important;padding:0!important;background:transparent!important;color:#46524b!important;font-size:11px!important;font-weight:700!important;text-align:center!important;border-radius:0!important;line-height:1.4!important}
 .tg-card.tg-ex .ex-ar{font-size:13px!important;color:#5c665f!important;margin:3px 0 0!important;text-align:center!important}
 .tg-card.tg-ex .tg-ex-fig{width:100%!important;margin:0 0 10px!important;border-radius:20px!important}
 .tg-card.tg-ex .ex-pills{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:0 0 12px}
@@ -349,7 +349,7 @@ else document.documentElement.classList.add('gender-pending');
     return '<article class="tg-card tg-acc '+ACC[i%ACC.length]+' tg-ex'+(ok?" is-done":"")+'" data-id="'+esc(x.id)+'">'
       +'<div class="ex-card-head">'
       +'<button type="button" class="tg-ex-fig" data-muscle="'+window.MUSCLE_ICON(x.name,x.section_label)+'" data-ek="'+esc(slugOf(x))+'" data-ex-name="'+esc(x.name||"")+'" data-ex-image="'+esc(x.image_start||"")+'" aria-label="صورة بداية ونهاية التمرين">'
-      +'<span class="tg-ex-num">'+(i+1)+'</span><img alt="" width="800" height="450" loading="lazy" decoding="async" fetchpriority="low"><b class="ex-cap">بداية / نهاية</b></button>'
+      +'<span class="tg-ex-num">'+(i+1)+'</span><img alt="" width="800" height="450" loading="lazy" decoding="async" fetchpriority="low"></button><b class="ex-cap">بداية / نهاية</b>'
       +'<div class="ex-head"><h3 class="ex-title">'+esc(window.EX_SIMPLE?EX_SIMPLE(x.name):(x.name||"تمرين"))+'</h3>'
       +'<p class="ex-ar">'+esc(exDetail(x.name).ar)+'</p></div>'
       +'<div class="ex-pills">'
