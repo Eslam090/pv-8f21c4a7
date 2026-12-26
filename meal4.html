@@ -109,7 +109,7 @@ else document.documentElement.classList.add('gender-pending');
 </nav>
 
 <script src="supabase-v180.js?v=180"></script>
-<script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=2"></script>
+<script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=3"></script>
 <script>
 (function(){
   "use strict";
@@ -242,14 +242,14 @@ else document.documentElement.classList.add('gender-pending');
     busy=false;
   });
   function showEmpty(txt,btnTxt,href){
-    $("emptyState").hidden=false;$("appMain").hidden=true;
+    $("emptyState").hidden=false;
     if(txt)set("emptyTxt",txt);
     if(btnTxt){var b=$("emptyBtn");b.textContent=btnTxt;b.setAttribute("href",href)}
   }
   function q(p){return Promise.resolve(p).catch(function(e){return {data:null,error:e}})}
 
   (async function init(){
-    if(!window.supabase||!window.SB){showEmpty("بياناتك ما اتحملتش، حدّث الصفحة.");return}
+    if(!(window.TG_WAIT_SB?await window.TG_WAIT_SB():!!(window.supabase&&window.SB))){showEmpty("بياناتك ما اتحملتش، حدّث الصفحة.");return}
     db=supabase.createClient(SB.url,SB.key,window.SB_OPTS);
     /* security gate (main): session required even with ?client=; no unfiltered fallback */
     var s=await q(db.auth.getSession());
@@ -287,7 +287,7 @@ else document.documentElement.classList.add('gender-pending');
                                   :"علّم على كل صنف تاكله");
     $("heroImg").src=mealImg(MEAL.name);
     if(MEAL.notes){var n=$("mealNotes");n.hidden=false;n.textContent=MEAL.notes}
-    $("appMain").hidden=false;
+    $("emptyState").hidden=true;$("appMain").hidden=false;
     paint();
   })();
 })();

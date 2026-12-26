@@ -94,7 +94,7 @@ else document.documentElement.classList.add('gender-pending');
 </nav>
 
 <script src="supabase-v180.js?v=180"></script>
-<script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=2"></script>
+<script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=3"></script>
 <script>
 (function(){
   "use strict";
@@ -135,14 +135,14 @@ else document.documentElement.classList.add('gender-pending');
     });
   }
   function showEmpty(txt){
-    $("emptyState").hidden=false;$("appMain").hidden=true;
+    $("emptyState").hidden=false;
     if(txt)set("emptyTxt",txt);
   }
   function q(p){return Promise.resolve(p).catch(function(e){return {data:null,error:e}})}
 
   var CID=new URLSearchParams(location.search).get("client")||null;
   (async function init(){
-    if(!window.supabase||!window.SB){showEmpty("صورك ما اتحملتش، حدّث الصفحة.");return}
+    if(!(window.TG_WAIT_SB?await window.TG_WAIT_SB():!!(window.supabase&&window.SB))){showEmpty("صورك ما اتحملتش، حدّث الصفحة.");return}
     var db=supabase.createClient(SB.url,SB.key,window.SB_OPTS);
     /* security gate (main): session required even with ?client=; no unfiltered fallback */
     var s=await q(db.auth.getSession());
@@ -156,7 +156,7 @@ else document.documentElement.classList.add('gender-pending');
     ]);
     var prof=(R[0]&&R[0].data)||{}, CK=(R[1]&&R[1].data)||[];
     if(prof.full_name)window.TRAINEE_GENDER=window.TRAINEE_GENDER||(function(){try{if(typeof prof!=="undefined"&&prof&&prof.gender)return prof.gender;if(typeof P!=="undefined"&&P&&P.gender)return P.gender}catch(e){}return ""})();set("pname",prof.full_name?("إزيك يا "+String(prof.full_name).trim().split(/\s+/)[0]):"صورك");
-    $("appMain").hidden=false;
+    $("emptyState").hidden=true;$("appMain").hidden=false;
 
     /* photo sets: every checkin that has photos, newest first.
        Order inside photos[] follows body page convention: أمامي، خلفي، جانبي */

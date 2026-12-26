@@ -95,11 +95,11 @@ else document.documentElement.classList.add('gender-pending');
 </nav>
 
 <script src="supabase-v180.js?v=180"></script>
-<script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=2"></script>
+<script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=3"></script>
 <script src="ex-simple.js?v=4"></script>
 <script src="muscle-map.js?v=206"></script>
 <script>
-(function(){
+(async function(){
   "use strict";
   var $=function(id){return document.getElementById(id)};
   function set(id,v){var e=$(id);if(e)e.textContent=v}
@@ -120,10 +120,10 @@ else document.documentElement.classList.add('gender-pending');
   function showEmpty(msg){
     if(msg)set("emptyTxt",msg);
     $("emptyState").hidden=false;
-    $("appMain").hidden=true;
+    
   }
 
-  if(!window.supabase||!window.SB){showEmpty("البيانات ما اتحملتش، حدّث الصفحة.");return}
+  if(!(window.TG_WAIT_SB?await window.TG_WAIT_SB():!!(window.supabase&&window.SB))){showEmpty("البيانات ما اتحملتش، حدّث الصفحة.");return}
   var db=supabase.createClient(window.SB.url,window.SB.key,window.SB_OPTS);
   var q=function(p){return Promise.resolve(p).catch(function(e){return{data:null,error:e}})};
 
@@ -135,7 +135,7 @@ else document.documentElement.classList.add('gender-pending');
     var session=s&&s.data&&s.data.session;
     if(!session||!session.user){location.replace('login.html');return}
     if(!CID)CID=session.user.id;
-    $("appMain").hidden=false;
+    $("emptyState").hidden=true;$("appMain").hidden=false;
 
     var R=await Promise.all([
       q(db.from("profiles").select("*").eq("id",CID).maybeSingle()),

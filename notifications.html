@@ -75,7 +75,7 @@ else document.documentElement.classList.add('gender-pending');
 </nav>
 
 <script src="supabase-v180.js?v=180"></script>
-<script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=2"></script>
+<script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=3"></script>
 <script>
 (function(){
   "use strict";
@@ -101,7 +101,7 @@ else document.documentElement.classList.add('gender-pending');
   }
   var _ct2=$("charTap");if(_ct2)_ct2.addEventListener("click",function(){charReact(LINES[lineIdx++%LINES.length])});
   function showEmpty(txt){
-    $("emptyState").hidden=false;$("appMain").hidden=true;
+    $("emptyState").hidden=false;
     if(txt)set("emptyTxt",txt);
   }
   function q(p){return Promise.resolve(p).catch(function(e){return {data:null,error:e}})}
@@ -109,14 +109,14 @@ else document.documentElement.classList.add('gender-pending');
   var ACCS=["tg-acc-teal","tg-acc-purple","tg-acc-orange","tg-acc-rose","tg-acc-blue","tg-acc-green"];
   var CID=new URLSearchParams(location.search).get("client")||null;
   (async function init(){
-    if(!window.supabase||!window.SB){showEmpty("إشعاراتك ما اتحملتش، حدّث الصفحة.");return}
+    if(!(window.TG_WAIT_SB?await window.TG_WAIT_SB():!!(window.supabase&&window.SB))){showEmpty("إشعاراتك ما اتحملتش، حدّث الصفحة.");return}
     var db=supabase.createClient(SB.url,SB.key,window.SB_OPTS);
     /* security gate (main): session required even with ?client=; no unfiltered fallback */
     var s=await q(db.auth.getSession());
     var sess=s&&s.data&&s.data.session;
     if(!sess){location.replace('login.html');return}
     if(!CID)CID=sess.user.id;
-    $("appMain").hidden=false;
+    $("emptyState").hidden=true;$("appMain").hidden=false;
 
     /* Notifications are the coach notes addressed to this trainee.
        Machine-encoded rows (payments/intake markers) are never shown. */

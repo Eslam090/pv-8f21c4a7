@@ -105,7 +105,7 @@ else document.documentElement.classList.add('gender-pending');
 </nav>
 
 <script src="supabase-v180.js?v=180"></script>
-<script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=2"></script>
+<script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=3"></script>
 <script>
 (function(){
   "use strict";
@@ -124,7 +124,7 @@ else document.documentElement.classList.add('gender-pending');
       clearTimeout(bubbleT);bubbleT=setTimeout(function(){bubble.classList.remove("show")},3400)}
   });
   function showEmpty(txt){
-    $("emptyState").hidden=false;$("appMain").hidden=true;
+    $("emptyState").hidden=false;
     if(txt)set("emptyTxt",txt);
   }
   function q(p){return Promise.resolve(p).catch(function(e){return {data:null,error:e}})}
@@ -134,7 +134,7 @@ else document.documentElement.classList.add('gender-pending');
     catch(e){return String(s).slice(0,10)}}
 
   (async function init(){
-    if(!window.supabase||!window.SB){showEmpty("حسابك ما اتحملش، حدّث الصفحة.");return}
+    if(!(window.TG_WAIT_SB?await window.TG_WAIT_SB():!!(window.supabase&&window.SB))){showEmpty("حسابك ما اتحملش، حدّث الصفحة.");return}
     var db=supabase.createClient(SB.url,SB.key,window.SB_OPTS);
     /* auth entry preserved: session required, ?client= overrides for coach view */
     var s=await q(db.auth.getSession());
@@ -176,7 +176,7 @@ else document.documentElement.classList.add('gender-pending');
     if(P.created_at&&dfw(P.created_at))set("memberSince",dfw(P.created_at));
     if(CK.length&&dfw(CK[0].week_date))
       set("lastCk","آخر متابعة أسبوعية: "+dfw(CK[0].week_date));
-    $("appMain").hidden=false;
+    $("emptyState").hidden=true;$("appMain").hidden=false;
   })().catch(function(){showEmpty("حسابك ما اتحملش، حدّث الصفحة.")});
 })();
 </script>

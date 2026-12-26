@@ -193,7 +193,7 @@ else document.documentElement.classList.add('gender-pending');
 </nav>
 
 <script src="supabase-v180.js?v=180"></script>
-<script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=2"></script>
+<script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=3"></script>
 <script>
 (function(){
   "use strict";
@@ -272,13 +272,13 @@ else document.documentElement.classList.add('gender-pending');
       +(unit?' <small>'+esc(unit)+'</small>':"")+'</b><span>'+esc(label)+'</span></div>';
   }
   function showEmpty(txt){
-    $("emptyState").hidden=false;$("appMain").hidden=true;
+    $("emptyState").hidden=false;
     if(txt)set("emptyTxt",txt);
   }
   function q(p){return Promise.resolve(p).catch(function(e){return {data:null,error:e}})}
 
   (async function init(){
-    if(!window.supabase||!window.SB){showEmpty("بياناتك ما اتحملتش، حدّث الصفحة.");return}
+    if(!(window.TG_WAIT_SB?await window.TG_WAIT_SB():!!(window.supabase&&window.SB))){showEmpty("بياناتك ما اتحملتش، حدّث الصفحة.");return}
     db=supabase.createClient(SB.url,SB.key,window.SB_OPTS);
     /* security gate (main): session required even with ?client=; no unfiltered fallback */
     var s=await q(db.auth.getSession());
@@ -302,7 +302,7 @@ else document.documentElement.classList.add('gender-pending');
 
     window.TRAINEE_GENDER=window.TRAINEE_GENDER||(function(){try{if(typeof prof!=="undefined"&&prof&&prof.gender)return prof.gender;if(typeof P!=="undefined"&&P&&P.gender)return P.gender}catch(e){}return ""})();set("pname",prof.full_name?("إزيك يا "+String(prof.full_name).trim().split(/\s+/)[0]):"التقدم");
     set("metaTxt","تقدمك بالأرقام الحقيقية");
-    $("appMain").hidden=false;
+    $("emptyState").hidden=true;$("appMain").hidden=false;
 
     /* weight series: checkins + weight_logs, one value per day */
     var M=new Map();

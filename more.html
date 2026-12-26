@@ -186,7 +186,7 @@ else document.documentElement.classList.add('gender-pending');
 </nav>
 
 <script src="supabase-v180.js?v=180"></script>
-<script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=2"></script>
+<script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=3"></script>
 <script>
 (function(){
   "use strict";
@@ -258,13 +258,13 @@ else document.documentElement.classList.add('gender-pending');
   });
 
   function showEmpty(txt){
-    $("emptyState").hidden=false;$("appMain").hidden=true;
+    $("emptyState").hidden=false;
     if(txt)set("emptyTxt",txt);
   }
   function q(p){return Promise.resolve(p).catch(function(e){return {data:null,error:e}})}
 
   (async function init(){
-    if(!window.supabase||!window.SB){showEmpty("بياناتك ما اتحملتش، حدّث الصفحة.");return}
+    if(!(window.TG_WAIT_SB?await window.TG_WAIT_SB():!!(window.supabase&&window.SB))){showEmpty("بياناتك ما اتحملتش، حدّث الصفحة.");return}
     db=supabase.createClient(SB.url,SB.key,window.SB_OPTS);
     var s=await q(db.auth.getSession());
     var sess=s&&s.data&&s.data.session;
@@ -279,7 +279,7 @@ else document.documentElement.classList.add('gender-pending');
     window.TRAINEE_GENDER=window.TRAINEE_GENDER||(function(){try{if(typeof prof!=="undefined"&&prof&&prof.gender)return prof.gender;if(typeof P!=="undefined"&&P&&P.gender)return P.gender}catch(e){}return ""})();set("pname",name?("إزيك يا "+String(name).trim().split(/\s+/)[0]):"حسابك");
     if(goal)set("goalTxt","الهدف: "+goal);
     if(pkg)set("pkgTxt","البرنامج: "+pkg);
-    $("appMain").hidden=false;
+    $("emptyState").hidden=true;$("appMain").hidden=false;
   })();
 })();
 </script>

@@ -13,6 +13,37 @@
    which must be verified separately (not changed here). */
 (function(){
   'use strict';
+  /* Wait for supabase-v180.js + config.js instead of failing on a load race.
+     Shows a small loading pill; never hides page content. */
+  window.TG_WAIT_SB=function(){
+    if(window.supabase&&window.SB)return Promise.resolve(true);
+    return new Promise(function(resolve){
+      var done=false,pill=null,tries=0;
+      function show(){
+        if(pill||!document.body)return;
+        pill=document.createElement('div');
+        pill.id='tgLoading';pill.setAttribute('role','status');
+        pill.textContent='بنحمّل بياناتك…';
+        pill.style.cssText='position:fixed;inset-inline:0;bottom:96px;margin:auto;width:fit-content;max-width:80vw;padding:8px 16px;border-radius:999px;background:#ECEAE5;color:#2E2F34;font:600 13px/1.5 inherit;box-shadow:0 8px 20px rgba(0,0,0,.08);z-index:9999';
+        document.body.appendChild(pill);
+      }
+      function finish(ok){
+        if(done)return;done=true;clearInterval(iv);
+        if(pill)pill.remove();
+        resolve(ok);
+      }
+      show();
+      if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show);
+      var iv=setInterval(function(){
+        tries++;show();
+        if(window.supabase&&window.SB)finish(true);
+        else if(tries>=100)finish(false);
+      },100);
+      window.addEventListener('load',function(){
+        if(window.supabase&&window.SB)finish(true);
+      });
+    });
+  };
   var page=(location.pathname.split('/').pop()||'').toLowerCase();
   var EXEMPT={'login.html':1,'signup.html':1};
   /* theme lock: approved dark colourful everywhere, no light toggle */

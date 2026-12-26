@@ -170,17 +170,17 @@ html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;max-w
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=1"></script>
+<script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=3"></script>
 <script src="gold-char.js?v=3"></script>
 <script>
-(function(){
+(async function(){
   var CID=new URLSearchParams(location.search).get('client')||null;
   var hero=document.getElementById('hero');
   if(window.GOLD_CHAR_LEAN) hero.src=window.GOLD_CHAR_LEAN;
   var today=new Date().toISOString().slice(0,10);
   function set(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}
   function num(v,d){return (v===null||v===undefined||v==='')?'—':(d===undefined?String(v):Number(v).toFixed(d));}
-  if(!window.supabase||!window.SB) return;
+  if(!(window.TG_WAIT_SB?await window.TG_WAIT_SB():!!(window.supabase&&window.SB))) return;
   var db=supabase.createClient(window.SB.url,window.SB.key);
   function q(table,build){try{return build(db.from(table)).then(function(r){return r.data||[]}).catch(function(){return []})}catch(e){return Promise.resolve([])}}
   var withCid=function(b){return CID?b.eq('client_id',CID):b};
