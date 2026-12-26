@@ -112,19 +112,22 @@ function run(){
  document.querySelectorAll('.tg-kcal-ring,.tg-glass-btn').forEach(function(e){e.style.setProperty('background','#eef7f2','important');e.style.setProperty('color','#234034','important');});document.querySelectorAll('.tg-macro-unit,.tg-pill,.tg-tab.on').forEach(function(e){e.style.setProperty('background','linear-gradient(180deg,#c2f2df,#a9e8d2)','important');e.style.setProperty('color','#234034','important');});var main=document.getElementById('appMain');if(!main)return;
  if(page==='gold-home.html'){
   var cal=document.createElement('section');cal.className='mint-card';cal.setAttribute('aria-label','سعرات النهارده');
-  cal.innerHTML='<h2>سعرات النهارده</h2><div class="mint-cal-grid"><div><span>الهدف</span><b data-k="goal">—</b></div><div><span>اتسجل</span><b data-k="logged">—</b></div><div><span>المتبقي</span><b data-k="left">—</b></div></div><div class="mint-bar"><i></i></div><p data-k="pct" style="text-align:center;margin:0"></p>';
+  cal.innerHTML='<h2>سعرات النهارده</h2><div class="mint-cal-grid"><div><span>الهدف</span><b data-k="goal">—</b></div><div><span>اتسجل</span><b data-k="logged">—</b></div><div><span>المتبقي</span><b data-k="left">—</b></div></div><div class="mint-bar"><i></i></div><p data-k="pct"><span data-k="pctn"></span><span data-k="msg"></span></p>';
   main.insertBefore(cal,main.firstChild);
+  var lastGoal=null,lastLogged=null;
   function syncCal(){var goal=num(txt('mKcal')),logged=num(txt('kcalNow'));
    /* mKcal has no element on gold-home; goal lives in kcalSub text */
    var sub=txt('kcalSub'),sm=sub.match(/من\s*([\d.,]+)/);
    if(goal==null&&sm)goal=num(sm[1]);
    if(goal==null&&logged!=null&&/هدف سعراتك/.test(sub)){goal=logged;logged=0;}
+   if(goal!=null)lastGoal=goal;else goal=lastGoal;
+   if(logged!=null)lastLogged=logged;else logged=lastLogged;
    cal.querySelector('[data-k=goal]').textContent=goal==null?'—':goal.toLocaleString('en-US');
    cal.querySelector('[data-k=logged]').textContent=logged==null?'—':logged.toLocaleString('en-US');
    cal.querySelector('[data-k=left]').textContent=(goal==null||logged==null)?'—':Math.max(0,goal-logged).toLocaleString('en-US');
    var pct=(goal&&logged!=null)?Math.min(100,Math.round(logged/goal*100)):0;
    cal.querySelector('.mint-bar i').style.width=pct+'%';
-   cal.querySelector('[data-k=pct]').textContent=pct?('%'+pct+' من هدفك'):'';
+   cal.querySelector('[data-k=pctn]').textContent=pct?(pct+'%'):'';cal.querySelector('[data-k=msg]').textContent=pct>=50?'أحسنت.. قريب من هدفك':(pct?'كمّل.. أنت ماشي صح':'');
   }
   syncCal();setInterval(syncCal,800);
   var wo=document.getElementById('workoutCard');
@@ -134,7 +137,7 @@ function run(){
   var pair=document.createElement('div');pair.className='mint-pair';
   var weight=document.querySelector('.ts-weight'),water=document.getElementById('waterCard');
   if(weight&&water){main.insertBefore(pair,wo?wo.nextSibling:cal.nextSibling);pair.appendChild(weight);pair.appendChild(water);}
-  var meals=document.querySelector('.tg-ref-nutrition');
+  var meals=document.getElementById('mealsCard');
   if(meals)main.insertBefore(meals,pair.nextSibling);
  }
  if(page==='plan4.html'){
@@ -165,7 +168,7 @@ function run(){
    var im=wo.querySelector('.mint-wo-img');
    if(!im){im=document.createElement('img');im.className='mint-wo-img';im.src='assets/icons-char/char-flex.svg';im.alt='';wo.insertBefore(im,wo.firstChild);}
    im.style.display='block';
-   var a=document.createElement('a');a.className='mint-start-pill';a.href='plan4.html';a.innerHTML='ابدأ التمرين <span aria-hidden="true">▶</span>';
+   var a=document.createElement('a');a.className='mint-start-pill';a.href='plan4.html';a.innerHTML='<span aria-hidden="true">▶</span> ابدأ التمرين';
    wo.appendChild(a);
   }
   var water=document.getElementById('waterCard');
@@ -472,6 +475,17 @@ function run(){if(!male())return;
  var water=document.getElementById('waterCard');
  if(water){var seen=0;water.querySelectorAll('*').forEach(function(e){if(e.children.length===0&&(e.textContent||'').trim()==='الميه'){seen++;if(seen>1)e.classList.add('v243-hide')}})}
  var wc=document.getElementById('wChange');if(wc){var m=(wc.textContent||'').match(/-?\d+(?:\.\d+)?/);if(m)wc.textContent='−'+Math.abs(parseFloat(m[0]))+' كجم من بداية الرحلة'}
+ if(/gold-home\.html/.test(location.pathname)){
+  document.querySelectorAll('.tg-shortcuts,#heroChar,#charTap,.mint-wo-img,.mint-wo-full,section[aria-label="أسبوعك"],.tg-coach').forEach(function(e){e.remove()});
+  if(document.querySelector('.mint-pair .ts-weight'))document.querySelectorAll('.tg-topstats').forEach(function(e){e.remove()});
+  var pair=document.querySelector('.mint-pair'),mc=document.getElementById('mealsCard');
+  if(pair&&mc&&mc.previousElementSibling!==pair)pair.parentNode.insertBefore(mc,pair.nextSibling);
+  var wn=document.getElementById('woName'),ws=document.getElementById('woSub');
+  if(wn&&ws){var label=(wn.textContent||'').trim();
+   if(label&&label!=='تمرين النهارده'&&label!=='مش متسجل'){wn.dataset.woLabel=label;wn.textContent='تمرين النهارده';}
+   var lab=wn.dataset.woLabel,sub=(ws.textContent||'').trim();
+   if(lab&&sub&&sub.indexOf(lab)<0)ws.textContent=lab+' · '+sub;}
+ }
  if(/diet\.html/.test(location.pathname)){
   var meals=document.getElementById('meals');
   if(meals&&!document.querySelector('.v243-food-water')){var row=document.createElement('section');row.className='v243-food-water';row.innerHTML='<button type="button" id="v243Cup">+ كوباية</button><div class="v243-drops">'+'<i></i>'.repeat(8)+'</div><b id="v243WaterN">0/8</b>';meals.parentNode.insertBefore(row,meals);
