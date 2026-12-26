@@ -55,7 +55,18 @@ else document.documentElement.classList.add('gender-pending');
 .tg-sheet .exx-log{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;box-sizing:border-box!important;padding:14px 16px!important;border:0!important;border-radius:999px!important;background:linear-gradient(180deg,#B9EBD6,#9FE2C6)!important;color:#12402c!important;font-size:15px!important;font-weight:800!important;box-shadow:0 8px 18px rgba(60,150,110,.22)!important;margin:6px 0 10px!important}
 .tg-sheet .exx-log svg{width:17px;height:17px;fill:none;stroke:#12402c;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .tg-sheet .tg-ex-count{display:none!important}
-</style></head>
+</style><style id="exhead-fix">
+/* exercise card head: the legacy has-exlib grid collapsed to 0px + 66px at 360, squeezing every line */
+.tg-ex-head.has-exlib{display:block!important;grid-template-columns:none!important;grid-template-areas:none!important;width:100%!important;max-width:100%!important}
+.tg-ex-head.has-exlib>*{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+.tg-ex-head.has-exlib .tg-ex-fig{max-width:230px!important;margin:0 auto 10px!important;display:block!important}
+.tg-ex-head.has-exlib .exx-ar{font-size:13px!important;line-height:1.6!important;white-space:normal!important;word-break:normal!important}
+.tg-ex-head.has-exlib .exx-pills{display:flex!important;flex-wrap:wrap!important;gap:7px!important;justify-content:center!important}
+.tg-ex-head.has-exlib .exx-pill{width:auto!important;max-width:none!important;white-space:nowrap!important;font-size:11.5px!important;padding:6px 12px!important}
+.tg-ex-head.has-exlib .exx-steps{width:100%!important}
+.tg-ex-head.has-exlib .exx-log{width:100%!important}
+</style>
+</head>
 <body class="page-day4 v179-dark tg tg-dark">
 <div class="tg-wrap">
 
