@@ -55,7 +55,18 @@ else document.documentElement.classList.add('gender-pending');
 .acc-email{font-size:11px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:100%!important;word-break:break-all!important;line-height:1.5!important}
 .acc-sub{white-space:normal!important;font-size:10.5px!important;padding:3px 9px!important;line-height:1.5!important;max-width:100%!important}
 .acc-delta:empty{display:none!important}
-</style></head>
+</style><style id="pf-css">
+.pf-card{display:flex;flex-wrap:wrap;align-items:flex-start;background:#fff;border:1px solid #e3e8e4;border-radius:22px;padding:14px;box-shadow:0 6px 18px rgba(35,50,42,.06);box-sizing:border-box;max-width:100%;overflow:hidden}
+.pf-head{display:flex;align-items:flex-start;gap:10px;direction:rtl;width:100%;min-width:0}
+.pf-avatar{width:64px;height:64px;min-width:64px;border-radius:50%;object-fit:cover;object-position:50% 0;flex:0 0 64px}
+.pf-id{flex:1 1 auto;min-width:0;text-align:right;display:block}
+#nm2{font-size:15px;font-weight:800;line-height:1.35;color:#16241c;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pf-email{font-size:10.5px;line-height:1.45;color:#5c665f;margin:3px 0 0;direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;word-break:normal}
+.pf-edit{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:#5c665f;text-decoration:none}
+.pf-edit svg{width:16px;height:16px;fill:none;stroke:#5c665f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pf-chip{flex:0 0 auto;margin:10px 0 0 auto;display:inline-flex;align-items:center;font-size:10.5px;line-height:1.6;padding:4px 12px;border-radius:999px;background:#eef7f2;color:#1f5f45;white-space:nowrap;max-width:100%}
+</style>
+</head>
 <body class="page-account v179-dark tg tg-dark">
 <div class="tg-wrap">
   <div class="tg-brand"><img src="logo-face.svg?v=brand1" alt="" width="256" height="256" decoding="async"><b>Dr Fit</b><span>حسابي</span></div>
@@ -78,14 +89,16 @@ else document.documentElement.classList.add('gender-pending');
   </section>
 
   <main id="appMain" hidden>
-    <section class="tg-card acc-profile" aria-label="بيانات الحساب">
-      <img class="acc-avatar" src="char-yellow.svg" alt="" width="240" height="240" decoding="async">
-      <div class="acc-id">
-        <h2 id="nm2">—</h2>
-        <p class="acc-email" id="accEmail" dir="ltr">—</p>
-        <span class="tg-pill acc-sub" id="subChip">اشتراكك شغال ✓</span>
+    <section class="pf-card" aria-label="بيانات الحساب">
+      <div class="pf-head">
+        <img class="pf-avatar" src="char-yellow.svg" alt="" width="240" height="240" decoding="async">
+        <div class="pf-id">
+          <h2 id="nm2">—</h2>
+          <p class="pf-email" id="accEmail" dir="ltr">—</p>
+        </div>
+        <a class="pf-edit" href="welcome4.html" aria-label="تعديل بياناتي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="m13.5 6.5 3 3"/></svg><span>تعديل</span></a>
       </div>
-      <a class="acc-edit" href="welcome4.html" aria-label="تعديل بياناتي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="m13.5 6.5 3 3"/></svg><span>تعديل</span></a>
+      <span class="pf-chip" id="subChip">اشتراكك شغال ✓</span>
     </section>
 
     <div class="tg-pair acc-pair">
