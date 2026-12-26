@@ -115,6 +115,10 @@ function run(){
   cal.innerHTML='<h2>سعرات النهارده</h2><div class="mint-cal-grid"><div><span>الهدف</span><b data-k="goal">—</b></div><div><span>اتسجل</span><b data-k="logged">—</b></div><div><span>المتبقي</span><b data-k="left">—</b></div></div><div class="mint-bar"><i></i></div><p data-k="pct" style="text-align:center;margin:0"></p>';
   main.insertBefore(cal,main.firstChild);
   function syncCal(){var goal=num(txt('mKcal')),logged=num(txt('kcalNow'));
+   /* mKcal has no element on gold-home; goal lives in kcalSub text */
+   var sub=txt('kcalSub'),sm=sub.match(/من\s*([\d.,]+)/);
+   if(goal==null&&sm)goal=num(sm[1]);
+   if(goal==null&&logged!=null&&/هدف سعراتك/.test(sub)){goal=logged;logged=0;}
    cal.querySelector('[data-k=goal]').textContent=goal==null?'—':goal.toLocaleString('en-US');
    cal.querySelector('[data-k=logged]').textContent=logged==null?'—':logged.toLocaleString('en-US');
    cal.querySelector('[data-k=left]').textContent=(goal==null||logged==null)?'—':Math.max(0,goal-logged).toLocaleString('en-US');
@@ -165,7 +169,7 @@ function run(){
    wo.appendChild(a);
   }
   var water=document.getElementById('waterCard');
-  if(water&&!water.querySelector('.mint-drops')){
+  if(water&&!water.classList.contains('v233-done')&&!water.querySelector('.mint-drops')){
    var h=document.createElement('p');h.className='mint-water-title';h.textContent='الميه';
    water.insertBefore(h,water.firstChild);
    var drops=document.createElement('div');drops.className='mint-drops';drops.setAttribute('aria-hidden','true');
@@ -413,6 +417,8 @@ function build(){
   if(btns)btns.remove();
   water.classList.add('v233-done');
  }
+ /* drop duplicate pre-v233 title/drops re-added by older blocks */
+ water.querySelectorAll('.mint-drops,.mint-water-title').forEach(function(e){e.remove();});
  /* mirror water */
  var t=(document.getElementById('wTxt')||{}).textContent||'';
  var note=(document.getElementById('wNote')||{}).textContent||'';
