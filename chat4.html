@@ -17,7 +17,7 @@ else document.documentElement.classList.add('gender-pending');
 }catch(e){document.documentElement.classList.add('gender-pending')}})();
 </script><link rel="stylesheet" href="trainee-dark-v177.css?v=177"><link rel="stylesheet" href="colors-v179.css?v=1793" data-v179><link rel="stylesheet" href="freeze-v180.css?v=189" data-v180><link rel="stylesheet" href="girls-fix-v190.css?v=190"><link rel="stylesheet" href="girls-fix-v191.css?v=191"><link rel="stylesheet" href="girls-fix-v192.css?v=203">
 <link rel="stylesheet" href="fix-v193.css?v=193">
-<link rel="stylesheet" href="mint-v244.css?v=245"></head>
+<link rel="stylesheet" href="mint-v243.css?v=244"></head>
 <body class="page-chat4 v179-dark tg tg-dark">
 <div class="tg-wrap">
   <header class="tg-header">
@@ -75,7 +75,7 @@ else document.documentElement.classList.add('gender-pending');
   <a href="more.html" class="on" aria-current="page"><img class="tg-nav-char" src="logo-face.svg?v=brand1" alt="" width="240" height="240" loading="lazy" decoding="async"><span>المزيد</span></a>
 </nav>
 <script src="supabase-v180.js?v=180"></script>
-<script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=3"></script>
+<script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=2"></script>
 <script>
 (function(){
   "use strict";
@@ -96,7 +96,7 @@ else document.documentElement.classList.add('gender-pending');
       clearTimeout(bubbleT);bubbleT=setTimeout(function(){bubble.classList.remove("show")},3400)}
   }
   function bindChar(lines){var t=$("charTap");if(t)t.addEventListener("click",function(){charReact(lines[lineIdx++%lines.length])})}
-  function showEmpty(txt){$("emptyState").hidden=false;if(txt)set("emptyTxt",txt)}
+  function showEmpty(txt){$("emptyState").hidden=false;var m=$("appMain");if(m)m.hidden=true;if(txt)set("emptyTxt",txt)}
   function q(p){return Promise.resolve(p).catch(function(e){return {data:null,error:e}})}
   var ACCS=["tg-acc-orange","tg-acc-green","tg-acc-blue","tg-acc-purple","tg-acc-rose","tg-acc-teal"];
   function fmtDate(d){try{return new Intl.DateTimeFormat("ar-EG-u-nu-latn",{day:"numeric",month:"long"}).format(d)}catch(e){return d.toISOString().slice(0,10)}}
@@ -150,7 +150,7 @@ else document.documentElement.classList.add('gender-pending');
     });
   }
   (async function init(){
-    if(!(window.TG_WAIT_SB?await window.TG_WAIT_SB():!!(window.supabase&&window.SB))){showEmpty("المحادثة ما اتحملتش، حدّث الصفحة.");return}
+    if(!window.supabase||!window.SB){showEmpty("المحادثة ما اتحملتش، حدّث الصفحة.");return}
     db=supabase.createClient(SB.url,SB.key,window.SB_OPTS);
     var s=await q(db.auth.getSession());
     var sess=s&&s.data&&s.data.session;
@@ -162,7 +162,7 @@ else document.documentElement.classList.add('gender-pending');
     var cr=await q(db.from("profiles").select("id,full_name").eq("role","coach").limit(1));
     coach=cr.data&&cr.data[0];
     if(!coach){showEmpty("مش عارفين نوصل للكوتش دلوقتي.");return}
-    $("emptyState").hidden=true;$("appMain").hidden=false;
+    $("appMain").hidden=false;
     set("heroPill",coach.full_name||"مدربك");
     set("coachName",coach.full_name||"مدربك");
     await Promise.all([load(),markRead()]);
@@ -175,5 +175,5 @@ else document.documentElement.classList.add('gender-pending');
 </script>
 <script defer src="female-ui.js?v=205"></script>
 <script>/* v193 perf: girls-only bundles load only for female accounts */(function(){function go(){["rose-char-v189.js?v=189","girls-fix-v190.js?v=190","girls-fix-v191.js?v=191"].forEach(function(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s);});}if(document.documentElement.classList.contains("gender-female"))go();else{var o=new MutationObserver(function(){if(document.documentElement.classList.contains("gender-female")){o.disconnect();go();}});o.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});setTimeout(function(){o.disconnect();},30000);}})();</script>
-<script src="mint-v244.js?v=245"></script></body>
+<script src="mint-v243.js?v=244"></script></body>
 </html>
