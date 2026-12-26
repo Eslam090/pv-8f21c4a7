@@ -1,0 +1,30 @@
+/* v229 source-exact positions sizes spacing icons colours quality + defect fixes */
+html:root:root:root:root:root:root:root:root.gender-male{--mint:#a9e8d2;--mint2:#dff5ea;--ink:#17352a;--mut:#4a5d55;--surf:#fff;--bg:#f7f8f6;--line:#e3e8e4}
+html:root:root:root:root:root:root:root:root.gender-male body{background:var(--bg)!important;color:var(--ink)!important}
+/* headings dark readable everywhere */
+html:root:root:root:root:root:root:root:root.gender-male h1,html:root:root:root:root:root:root:root:root.gender-male h2,html:root:root:root:root:root:root:root:root.gender-male h3,html:root:root:root:root:root:root:root:root.gender-male .tg-card-head,html:root:root:root:root:root:root:root:root.gender-male .tg-card-head *,html:root:root:root:root:root:root:root:root.gender-male .tg-plan-title,html:root:root:root:root:root:root:root:root.gender-male .tg-day-title,html:root:root:root:root:root:root:root:root.gender-male .tg-meal-title,html:root:root:root:root:root:root:root:root.gender-male .tg-row-title{color:var(--ink)!important;opacity:1!important;text-shadow:none!important}
+html:root:root:root:root:root:root:root:root.gender-male .tg-card{background:var(--surf)!important;border:1px solid var(--line)!important;border-radius:24px!important;box-shadow:0 6px 18px rgba(23,53,42,.07)!important;color:var(--ink)!important}
+html:root:root:root:root:root:root:root:root.gender-male .tg-wrap{padding:14px 14px 110px!important;max-width:560px!important;margin:auto!important;display:flex!important;flex-direction:column!important;gap:12px!important}
+/* character full uncropped */
+html:root:root:root:root:root:root:root:root.gender-male .tg-wo-card,html:root:root:root:root:root:root:root:root.gender-male .mint-wo{min-height:210px!important;overflow:visible!important}
+html:root:root:root:root:root:root:root:root.gender-male .tg-wo-card img,html:root:root:root:root:root:root:root:root.gender-male .mint-char{height:190px!important;width:auto!important;object-fit:contain!important;object-position:bottom!important}
+/* weekly mini cards */
+html:root:root:root:root:root:root:root:root.gender-male .tg-week-days,html:root:root:root:root:root:root:root:root.gender-male .tg-week-rows{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(64px,1fr))!important;gap:8px!important;overflow:visible!important}
+html:root:root:root:root:root:root:root:root.gender-male .tg-week-days>*,html:root:root:root:root:root:root:root:root.gender-male .tg-week-rows>*{min-width:0!important;height:auto!important;min-height:64px!important;padding:8px 4px!important;text-align:center!important;overflow:visible!important;white-space:normal!important}
+/* workout */
+html:root:root:root:root:root:root:root:root.gender-male .tg-day-chips{display:flex!important;flex-wrap:wrap!important;overflow:visible!important;gap:8px!important}
+html:root:root:root:root:root:root:root:root.gender-male .tg-day-chips>*{flex:1 1 22%!important;min-width:64px!important;text-align:center!important;white-space:nowrap!important}
+html:root:root:root:root:root:root:root:root.gender-male .tg-days{align-items:start!important}
+html:root:root:root:root:root:root:root:root.gender-male .tg-day-card{height:auto!important;min-height:0!important}
+/* food chips */
+html:root:root:root:root:root:root:root:root.gender-male .tg-diet-chips{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
+html:root:root:root:root:root:root:root:root.gender-male .tg-diet-chip{min-width:0!important;padding:10px 6px!important;text-align:center!important;white-space:normal!important;line-height:1.5!important;color:var(--ink)!important;background:var(--mint2)!important;border-radius:16px!important}
+/* progress */
+html:root:root:root:root:root:root:root:root.gender-male .tg-photo-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important;max-height:none!important}
+html:root:root:root:root:root:root:root:root.gender-male .tg-photo-grid>*{aspect-ratio:3/4!important;max-height:220px!important;min-height:0!important;height:auto!important;position:relative!important;overflow:hidden!important;background:#eef7f2!important;color:var(--ink)!important}
+html:root:root:root:root:root:root:root:root.gender-male .mint-photo-label{position:static!important;display:block!important;color:var(--ink)!important;font-weight:700!important;margin:6px!important}
+html:root:root:root:root:root:root:root:root.gender-male label,html:root:root:root:root:root:root:root:root.gender-male .tg-label,html:root:root:root:root:root:root:root:root.gender-male small{color:var(--mut)!important;opacity:1!important}
+/* BMI / stats no clip */
+html:root:root:root:root:root:root:root:root.gender-male .tg-stats,html:root:root:root:root:root:root:root:root.gender-male .tg-mini-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(96px,1fr))!important;gap:8px!important;overflow:visible!important}
+html:root:root:root:root:root:root:root:root.gender-male .tg-stats>*,html:root:root:root:root:root:root:root:root.gender-male .tg-mini-grid>*{min-width:0!important;overflow:visible!important;white-space:normal!important;color:var(--ink)!important}
+html:root:root:root:root:root:root:root:root.gender-male img{image-rendering:auto!important}
