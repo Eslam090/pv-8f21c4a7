@@ -1,0 +1,23 @@
+/* v230 root fix: headings visible, weekday fit, character legs */
+html:root:root:root:root:root:root:root:root:root:root.gender-male{--ink:#17352a}
+html:root:root:root:root:root:root:root:root:root:root.gender-male h1,
+html:root:root:root:root:root:root:root:root:root:root.gender-male h2,
+html:root:root:root:root:root:root:root:root:root:root.gender-male h3,
+html:root:root:root:root:root:root:root:root:root:root.gender-male h4,
+html:root:root:root:root:root:root:root:root:root:root.gender-male .tg-card-head,
+html:root:root:root:root:root:root:root:root:root:root.gender-male .tg-card-head *,
+html:root:root:root:root:root:root:root:root:root:root.gender-male .dxwh,
+html:root:root:root:root:root:root:root:root:root:root.gender-male .mint-head-fixed{color:#17352a!important;-webkit-text-fill-color:#17352a!important;background:none!important;opacity:1!important;visibility:visible!important;text-shadow:none!important}
+html:root:root:root:root:root:root:root:root:root:root.gender-male .tg-card-head{display:flex!important;visibility:visible!important;opacity:1!important}
+html:root:root:root:root:root:root:root:root:root:root.gender-male #waterCard .tg-card-head{display:flex!important}
+/* weekday chips: all 7 fit one row */
+html:root:root:root:root:root:root:root:root:root:root.gender-male .mint-day-chips{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:4px!important;overflow:visible!important;width:100%!important;box-sizing:border-box!important}
+html:root:root:root:root:root:root:root:root:root:root.gender-male .mint-day-chips>*{min-width:0!important;padding:8px 1px!important;font-size:12px!important;text-align:center!important;white-space:nowrap!important;overflow:visible!important}
+/* character full with legs */
+html:root:root:root:root:root:root:root:root:root:root.gender-male .tg-wo-card,
+html:root:root:root:root:root:root:root:root:root:root.gender-male .mint-wo,
+html:root:root:root:root:root:root:root:root:root:root.gender-male #workoutCard{overflow:visible!important;min-height:230px!important}
+html:root:root:root:root:root:root:root:root:root:root.gender-male .mint-char,
+html:root:root:root:root:root:root:root:root:root:root.gender-male .tg-char-wo img,
+html:root:root:root:root:root:root:root:root:root:root.gender-male .tg-wo-card .tg-char img{height:215px!important;width:auto!important;max-height:none!important;object-fit:contain!important;object-position:bottom center!important;overflow:visible!important}
+html:root:root:root:root:root:root:root:root:root:root.gender-male .tg-char-wo{height:215px!important;overflow:visible!important;bottom:0!important}
