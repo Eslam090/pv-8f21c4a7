@@ -19,7 +19,7 @@ else document.documentElement.classList.add('gender-pending');
 <link rel="stylesheet" href="fix-v193.css?v=193"><link rel="stylesheet" href="girls-food-v194.css?v=194">
 <link rel="stylesheet" href="meals-compact-v195.css?v=195">
 
-<link rel="stylesheet" href="mint-v244.css?v=245"></head>
+<link rel="stylesheet" href="mint-v243.css?v=244"></head>
 <body class="page-diet v179-dark tg tg-dark">
 <div class="tg-wrap">
 
@@ -178,7 +178,7 @@ else document.documentElement.classList.add('gender-pending');
 </nav>
 
 <script src="supabase-v180.js?v=180"></script>
-<script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=3"></script>
+<script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=2"></script>
 <script>
 (function(){
   "use strict";
@@ -408,13 +408,13 @@ else document.documentElement.classList.add('gender-pending');
     }
   }
   function showEmpty(txt){
-    $("emptyState").hidden=false;
+    $("emptyState").hidden=false;$("appMain").hidden=true;
     if(txt)set("emptyTxt",txt);
   }
   function q(p){return Promise.resolve(p).catch(function(e){return {data:null,error:e}})}
 
   (async function init(){
-    if(!(window.TG_WAIT_SB?await window.TG_WAIT_SB():!!(window.supabase&&window.SB))){showEmpty("بياناتك ما اتحملتش، حدّث الصفحة.");return}
+    if(!window.supabase||!window.SB){showEmpty("بياناتك ما اتحملتش، حدّث الصفحة.");return}
     db=supabase.createClient(SB.url,SB.key,window.SB_OPTS);
     /* security gate (main): session required even with ?client=; no unfiltered fallback */
     var s=await q(db.auth.getSession());
@@ -447,7 +447,7 @@ else document.documentElement.classList.add('gender-pending');
     window.TRAINEE_GENDER=window.TRAINEE_GENDER||(function(){try{if(typeof prof!=="undefined"&&prof&&prof.gender)return prof.gender;if(typeof P!=="undefined"&&P&&P.gender)return P.gender}catch(e){}return ""})();set("pname",(prof&&prof.full_name)?("إزيك يا "+String(prof.full_name).trim().split(/\s+/)[0]):"التغذية");
     set("planMeta",PLAN&&PLAN.diet_type?("خطة التغذية · "+PLAN.diet_type):"خطة التغذية");
     set("planNotes",PLAN&&PLAN.notes?PLAN.notes:"لسه مفيش ملاحظات مسجلة على الخطة.");
-    $("emptyState").hidden=true;$("appMain").hidden=false;
+    $("appMain").hidden=false;
     paintSummary();paintMeals();paintWater();
     paintWeek((R[4]&&R[4].data)||[],(R[5]&&R[5].data)||[]);
   })();
@@ -459,5 +459,5 @@ else document.documentElement.classList.add('gender-pending');
 <script defer src="female-ui.js?v=205"></script>
 <script>/* v193 perf: girls-only bundles load only for female accounts */(function(){function go(){["rose-char-v189.js?v=189","girls-fix-v190.js?v=190","girls-fix-v191.js?v=191","girls-food-v194.js?v=194"].forEach(function(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s);});}if(document.documentElement.classList.contains("gender-female"))go();else{var o=new MutationObserver(function(){if(document.documentElement.classList.contains("gender-female")){o.disconnect();go();}});o.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});setTimeout(function(){o.disconnect();},30000);}})();</script><script>/* v210 male meals compact no empty space; male gate only */(function(){function go(){var s=document.createElement("script");s.src="male-meals-v210.js?v=210";s.async=false;document.body.appendChild(s);}if(document.documentElement.classList.contains("gender-male"))go();else{var o=new MutationObserver(function(){if(document.documentElement.classList.contains("gender-male")){o.disconnect();go();}});o.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});setTimeout(function(){o.disconnect();},30000);}})();</script>
 
-<script src="mint-v244.js?v=245"></script></body>
+<script src="mint-v243.js?v=244"></script></body>
 </html>
