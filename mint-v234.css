@@ -461,3 +461,7 @@ html:root:root:root:root:root:root.gender-male .ts-weight .v233-ico svg{width:62
 html:root:root:root:root:root:root.gender-male #waterCard .v233-ico svg{width:34px!important;height:80px!important;max-width:34px!important}
 html.gender-male .v233-drops{gap:3px!important}
 html.gender-male .v233-drops i{width:11px!important;height:15px!important;flex:0 0 11px!important}
+html:root:root:root:root:root:root.gender-male .ts-weight .v233-ico svg{width:54px!important;height:54px!important}
+html:root:root:root:root:root:root.gender-male #waterCard .v233-ico svg{width:36px!important;height:84px!important}
+html.gender-male .v233-sub{max-width:118px!important;font-size:12px!important}
+html.gender-male #waterCard .v233-ico svg path{fill:#cfe0da!important;stroke:#8fa8a0!important;stroke-width:2!important}
