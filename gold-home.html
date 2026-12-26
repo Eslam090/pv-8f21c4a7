@@ -18,17 +18,13 @@ else document.documentElement.classList.add('gender-pending');
 </script><link rel="stylesheet" href="internal-light.css?v=130"><link rel="stylesheet" href="trainee-dark-v177.css?v=177"><link rel="stylesheet" href="colors-v179.css?v=1793" data-v179><link rel="stylesheet" href="freeze-v180.css?v=189" data-v180><link rel="stylesheet" href="girls-fix-v190.css?v=190"><link rel="stylesheet" href="girls-fix-v191.css?v=191"><link rel="stylesheet" href="girls-fix-v192.css?v=203">
 <link rel="stylesheet" href="fix-v193.css?v=193"><link rel="stylesheet" href="girls-food-v194.css?v=194">
 <link rel="stylesheet" href="meals-compact-v195.css?v=195"><style data-v211>
-#workoutCard{display:grid!important;grid-template-columns:104px minmax(0,1fr)!important;gap:10px 12px!important;align-items:center!important;background:#fff!important;border:0!important;border-radius:24px!important;padding:14px!important;box-shadow:0 6px 18px rgba(24,32,28,.06)!important;box-sizing:border-box!important;width:100%!important}
-#workoutCard .tg-char-wo{grid-column:1!important;grid-row:1/3!important;width:104px!important;height:120px!important;background:url(char-yellow.svg) center bottom/contain no-repeat!important;border-radius:18px!important}
-#workoutCard .tg-wo-text{grid-column:2!important;min-width:0!important;text-align:right!important}
-#workoutCard .tg-row-title{font-size:19px!important;font-weight:800!important;color:#1e2622!important;line-height:1.3!important}
-#workoutCard .tg-row-sub{font-size:12.5px!important;color:#5c665f!important;line-height:1.5!important;margin-top:2px!important}
-#workoutCard .tg-pill{font-size:11px!important;margin-top:4px!important}
-#workoutCard .tg-wo-details{grid-column:2!important;font-size:11.5px!important;color:#5c665f!important;min-width:0!important}
-#workoutCard .tg-wo-fig{display:none!important}
-#workoutCard .tg-wo-btns{grid-column:1/-1!important;margin:8px 0 0!important;padding:0!important}
-#workoutCard #woBtn{display:block!important;width:100%!important;box-sizing:border-box!important;border-radius:999px!important;background:#A9E8D2!important;color:#1e2622!important;font-size:16px!important;font-weight:800!important;text-align:center!important;padding:13px 0!important;text-decoration:none!important;border:0!important;box-shadow:0 6px 14px rgba(60,150,110,.18)!important}
-#workoutCard .tg-char-tap{grid-column:1!important;grid-row:1/3!important;background:transparent!important;border:0!important}
+.tg-wo-bigbtn{display:none}
+html.gender-male body.page-gold-home #workoutCard{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+html.gender-male body.page-gold-home #workoutCard>*:not(.tg-wo-bigbtn){display:none!important}
+html.gender-male body.page-gold-home .tg-wo-bigbtn{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;min-height:150px;padding:26px 18px;border-radius:24px;background:linear-gradient(180deg,#f8c94c,#f2b93b);color:#1a1405!important;text-decoration:none;text-align:center;box-shadow:0 10px 24px rgba(242,185,59,.22)}
+html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn b{font-size:30px!important;line-height:1.25!important;font-weight:800!important;color:#1a1405!important}
+html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn span{font-size:17px!important;line-height:1.5!important;color:#1a1405!important}
+html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn i{font-size:15px!important;line-height:1.4!important;font-style:normal!important;color:#3d2f08!important}
 </style>
 
 <link rel="stylesheet" href="mint-v243.css?v=248"></head>
@@ -88,7 +84,7 @@ else document.documentElement.classList.add('gender-pending');
     </nav>
 
     <div class="tg-pair">
-      <section class="tg-card tg-acc tg-acc-green tg-half tg-ref-nutrition" id="workoutCard" aria-label="تمرين النهارده">
+      <section class="tg-card tg-acc tg-acc-green tg-half tg-ref-nutrition" aria-label="أكلك النهاردة">
         <div class="tg-wo-text">
           <div class="tg-row-title tg-half-title" id="woName">مش متسجل</div>
           <div class="tg-row-sub" id="woSub">لسه مفيش تمرين في خطتك.</div>
