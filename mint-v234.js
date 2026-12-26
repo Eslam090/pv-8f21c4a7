@@ -450,3 +450,8 @@ function apply(){
 document.addEventListener('DOMContentLoaded',apply);apply();
 var n=0,iv=setInterval(function(){apply();if(++n>160)clearInterval(iv);},400);
 })();
+/* v238 character visible + boxes */
+(function(){function run(){if(!document.documentElement.classList.contains('gender-male'))return;
+document.querySelectorAll('#workoutCard .mint-wo-full,#workoutCard .mint-wo-img').forEach(function(im){var s='assets/icons-char/char-flex-cut.svg?v=238';if(im.getAttribute('src')!==s)im.setAttribute('src',s);im.style.cssText='position:absolute!important;left:8px!important;bottom:0!important;width:96px!important;height:188px!important;object-fit:contain!important;display:block!important;visibility:visible!important;opacity:1!important';});
+}
+document.addEventListener('DOMContentLoaded',run);run();var n=0,iv=setInterval(function(){run();if(++n>40)clearInterval(iv)},500);})();
