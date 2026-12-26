@@ -1,0 +1,18 @@
+/* girls-rose: the rose palette for female trainees on the mint structure.
+   One file, one place. No legacy sheets are layered on top of this. */
+html.gender-female body.tg,html.gender-female body.tg-dark{background:#FDF3F5!important;color:#2A2124!important}
+html.gender-female body.tg .tg-card,html.gender-female body.tg .tg-meal,html.gender-female body.tg .tg-ex,
+html.gender-female body.tg section[class*="card"],html.gender-female body.tg .tg-row-card{
+  background:#fff!important;border:1px solid #F2DCE2!important;box-shadow:0 6px 18px rgba(160,90,110,.08)!important}
+html.gender-female body.tg :is(h1,h2,h3,h4,b,strong,.tg-name,.tg-day-title){color:#2A2124!important}
+html.gender-female body.tg :is(p,span,small,em,.tg-note,.tg-date,.tg-meta){color:#6B5A60!important}
+html.gender-female body.tg :is(.tg-btn-primary,.tg-btn-gold,.tg-btn-green,.tg-cta,.ex-log){
+  background:linear-gradient(180deg,#F9CBD8,#F0A9C0)!important;color:#5E1B2E!important;border-color:transparent!important}
+html.gender-female body.tg :is(.tg-chip,.tg-pill,.tg-status,.tg-day-chip){
+  background:#FCE9EE!important;color:#7A2E45!important;border-color:#F3D3DC!important}
+html.gender-female body.tg :is(.tg-head-ico,.tg-tile-ico,.tg-ts-ico){background:#FCE9EE!important;color:#B4516E!important}
+html.gender-female body.tg .tg-nav{background:#fff!important;border-top:1px solid #F2DCE2!important}
+html.gender-female body.tg .tg-nav a{color:#8A6B74!important}
+html.gender-female body.tg .tg-nav a.on,html.gender-female body.tg .tg-nav a[aria-current]{color:#B4516E!important}
+html.gender-female body.tg .tg-nav a.on svg{fill:#B4516E!important;stroke:#B4516E!important}
+html.gender-female body.tg .tg-ring,html.gender-female body.tg .tg-progress{--acc:#E48BA6!important}
