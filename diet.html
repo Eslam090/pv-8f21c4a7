@@ -154,7 +154,7 @@ else document.documentElement.classList.add('gender-pending');
     </section>
 
       <section class="wt-card" id="wtRow" aria-label="شرب المياه">
-      <div class="wt-add" id="glassBtn" role="button" tabindex="0">+ كوباية</div>
+      <div class="wt-add" id="wtAdd" role="button" tabindex="0">+ كوباية</div>
       <div class="wt-drops" id="wDrops"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
       <div class="wt-count"><b id="wTxt">0 / 8</b><span>كوبايات المية</span></div>
       <span class="wt-note" id="wNote" hidden></span>
@@ -441,20 +441,20 @@ else document.documentElement.classList.add('gender-pending');
     var prev=WATER;
     busy=true;
     document.querySelectorAll(".tg-water-btns button").forEach(function(x){x.disabled=true});
-    $("glassBtn").disabled=true;
+    $("wtAdd").disabled=true;
     WATER+=add;paintWater();
     var r=await db.from("diet_water")
       .upsert({client_id:CID,log_date:TODAY,ml:WATER},{onConflict:"client_id,log_date"});
     if(r.error){WATER=prev;paintWater();toast("الحفظ ما تمش، حاول تاني")}
     else{toast("اتسجلت المياه، برافو");charReact("برافو، كمّل شرب المياه!")}
     document.querySelectorAll(".tg-water-btns button").forEach(function(x){x.disabled=false});
-    $("glassBtn").disabled=false;
+    $("wtAdd").disabled=false;
     busy=false;
   }
   document.querySelectorAll(".tg-water-btns button").forEach(function(b){
     b.addEventListener("click",function(){addWater(+b.getAttribute("data-ml"))});
   });
-  $("glassBtn").addEventListener("click",function(){addWater(250)});
+  $("wtAdd").addEventListener("click",function(){addWater(250)});
   function paintWeek(logs,checkins){
     var totalItems=MEALS.reduce(function(a,m){return a+itemsOf(m).length},0);
     var byDate={};
