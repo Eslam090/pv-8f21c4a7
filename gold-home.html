@@ -484,11 +484,13 @@ html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn i
           var done=!!(log&&(log.done||(Array.isArray(m.items)&&m.items.length&&log.idx.length>=m.items.length)));
           var mk=(Array.isArray(m.items)?m.items:[]).reduce(function(a,it){return a+(it&&it.kcal!=null?+it.kcal||0:0)},0);
           var meta=[mn[1],mk?Math.round(mk)+" سعرة":"",done?"مكتملة":"ما خلصتش"].filter(Boolean).join(" · ");
+          var isMale=document.documentElement.classList.contains("gender-male")||window.TRAINEE_GENDER==="male";
           return '<div class="tg-meal-row'+(done?" is-done":"")+'">'
             +'<img class="tg-meal-thumb" src="'+mealImg(m.name,i)+'" alt="" width="96" height="96" loading="lazy" decoding="async">'
-            +'<span class="tg-meal-name">'+esc(mn[0])+"</span>"
+            +(isMale?'<span class="tg-meal-name">'+esc(mn[0])+"</span>"
             +(sub?'<span class="tg-meal-desc">'+esc(sub)+"</span>":"")
             +(mk?'<span class="tg-meal-kcal">'+Math.round(mk)+" سعره</span>":"")
+            :'<span class="tg-meal-name">'+esc(mn[0])+(sub?'<i>'+esc(sub)+"</i>":"")+'<small class="tg-meal-meta">'+esc(meta)+"</small></span>")
             +'<span class="tg-meal-check" aria-label="'+(done?"مكتملة":"ما خلصتش")+'">'
             +(done?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':"")
             +"</span></div>";
