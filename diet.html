@@ -38,7 +38,9 @@ else document.documentElement.classList.add('gender-pending');
 #meals .meal-card__item i{width:18px;height:18px;border-radius:50%;border:2px solid #cfe3d9;background:#fff;flex:0 0 auto;display:grid;place-items:center;font-style:normal}
 #meals .meal-card__item.is-on i{background:linear-gradient(180deg,#c2f2df,#a9e8d2);border-color:transparent}
 #meals .meal-card__item.is-on i::after{content:"\2713";font-size:11px;color:#234034;line-height:1}
-#meals .meal-card__item span{font-size:12px;line-height:1.7;min-width:0;overflow-wrap:break-word;text-align:start;flex:1 1 auto}
+#meals .meal-card__item span{font-size:12px;line-height:1.6;min-width:0;text-align:start;flex:1 1 auto;word-break:normal;overflow-wrap:break-word}
+#meals .meal-card__item b{display:block;font-weight:600;color:#1e2622;word-break:normal}
+#meals .meal-card__item em{display:block;font-style:normal;font-size:11px;color:#6B6B6B;word-break:normal}
 .meal-card__item{max-width:100%}
 .meal-card__kcal{display:inline-flex;align-items:baseline;gap:3px;white-space:nowrap;flex:0 0 auto;background:linear-gradient(180deg,#c2f2df,#a9e8d2);color:#234034;border-radius:999px;padding:5px 10px;font-size:13px;font-weight:700;line-height:1}
 .meal-card__kcal span{font-size:10px;font-weight:500}
@@ -337,7 +339,7 @@ else document.documentElement.classList.add('gender-pending');
         +(items.length?items.map(function(it,ii){
             var on=idx.indexOf(ii)>=0;
             return '<button type="button" class="meal-card__item'+(on?" is-on":"")+'" data-item="'+esc(m.id)+'" data-idx="'+ii+'" aria-pressed="'+(on?"true":"false")+'">'
-              +'<i aria-hidden="true"></i><span>'+(esc(it.name||"صنف")+(it.qty?" "+esc(it.qty):""))+'</span></button>';
+              +'<i aria-hidden="true"></i><span><b>'+esc(it.name||"صنف")+'</b>'+(it.qty?'<em>'+esc(it.qty)+'</em>':'')+'</span></button>';
           }).join(""):'<span class="meal-card__item"><span>لسه مفيش أصناف مسجلة</span></span>')
         +'</span>'
         +'</span></a>'
