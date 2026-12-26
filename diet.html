@@ -29,7 +29,12 @@ else document.documentElement.classList.add('gender-pending');
 .meal-card__title{font-size:15px;font-weight:700;color:#1e2622;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .meal-card__time{align-self:flex-start;font-size:11px;color:#46524b;background:#eef7f2;border-radius:999px;padding:2px 8px;line-height:1.7}
 .meal-card__items{font-size:12px;line-height:1.85;color:#46524b;overflow-wrap:break-word;word-break:normal}
-.meal-card__foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.meal-card__foot{display:flex;align-items:center;justify-content:flex-start;gap:8px;margin-top:auto}
+.meal-card__item{display:flex;align-items:center;gap:6px;background:none;border:0;padding:2px 0;margin:0;font:inherit;color:#46524b;text-align:start;cursor:pointer;width:100%;min-width:0}
+.meal-card__item i{width:18px;height:18px;border-radius:50%;border:2px solid #cfe3d9;background:#fff;flex:0 0 auto;display:grid;place-items:center;font-style:normal}
+.meal-card__item.is-on i{background:linear-gradient(180deg,#c2f2df,#a9e8d2);border-color:transparent}
+.meal-card__item.is-on i::after{content:"\2713";font-size:11px;color:#234034;line-height:1}
+.meal-card__item span{font-size:12px;line-height:1.7;min-width:0;overflow-wrap:break-word}
 .meal-card__kcal{display:inline-flex;align-items:baseline;gap:3px;white-space:nowrap;flex:0 0 auto;background:linear-gradient(180deg,#c2f2df,#a9e8d2);color:#234034;border-radius:999px;padding:5px 10px;font-size:13px;font-weight:700;line-height:1}
 .meal-card__kcal span{font-size:10px;font-weight:500}
 .meal-card__check{width:32px;height:32px;border-radius:50%;border:2px solid #9adcc3;background:#fff;display:grid;place-items:center;padding:0;cursor:pointer;flex:0 0 auto}
@@ -323,20 +328,42 @@ else document.documentElement.classList.add('gender-pending');
         +'<span class="meal-card__body">'
         +'<span class="meal-card__title"><b>'+esc(mn[0])+'</b></span>'
         +time
-        +'<span class="meal-card__items">'+(mn[1]?esc(mn[1])+"<br>":"")+esc(names||"لسه مفيش أصناف مسجلة")+'</span>'
+        +'<span class="meal-card__items">'
+        +(items.length?items.map(function(it,ii){
+            var on=idx.indexOf(ii)>=0;
+            return '<button type="button" class="meal-card__item'+(on?" is-on":"")+'" data-item="'+esc(m.id)+'" data-idx="'+ii+'" aria-pressed="'+(on?"true":"false")+'">'
+              +'<i aria-hidden="true"></i><span>'+(esc(it.name||"صنف")+(it.qty?" "+esc(it.qty):""))+'</span></button>';
+          }).join(""):'<span class="meal-card__item"><span>لسه مفيش أصناف مسجلة</span></span>')
+        +'</span>'
         +'</span></a>'
         +'<span class="meal-card__foot">'
         +'<span class="meal-card__kcal">'+Math.round(kcal)+'<span>سعرة</span></span>'
-        +'<button type="button" class="meal-card__check'+(done?' is-done':'')+'" data-all="'+esc(m.id)+'" '
-        +'aria-label="'+(done?"إلغاء تعليم ":"تعليم كل أصناف ")+esc(m.name||"الوجبة")+'">'
-        +'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg>'
-        +'</button></span></div>';
+        +'</span></div>';
     }).join("");
     set("mCount",doneMeals+" من "+MEALS.length+" وجبات");
+    box.querySelectorAll("[data-item]").forEach(function(b){
+      b.addEventListener("click",function(ev){ev.preventDefault();toggleItem(b.getAttribute("data-item"),+b.getAttribute("data-idx"),b)});
+    });
     box.querySelectorAll("[data-all]").forEach(function(b){
       b.addEventListener("click",function(){toggleAll(b.getAttribute("data-all"),b)});
     });
   }
+  async function toggleItem(mid,i,btn){
+    if(busy||window.TG_OWN===false)return;
+    var m=MEALS.filter(function(x){return String(x.id)===String(mid)})[0];
+    if(!m)return;
+    var was=checkedIdx(m);
+    var next=was.indexOf(i)>=0?was.filter(function(x){return x!==i})
+      :was.concat([i]).sort(function(a,b){return a-b});
+    busy=true;if(btn)btn.disabled=true;
+    try{
+      await saveLog(m,next);
+      paintMeals();paintSummary();
+      if(next.length>=itemsOf(m).length){toast("برافو، كمّلت "+(m.name||"الوجبة"));charReact("برافو، وجبة كاملة في الجيب!")}
+    }catch(e){toast("الحفظ ما تمش، حاول تاني")}
+    finally{busy=false}
+  }
+
   async function saveLog(m,idx){
     if(window.TG_OWN===false)throw new Error("read-only");
     var items=itemsOf(m);
