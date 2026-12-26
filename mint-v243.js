@@ -7,7 +7,7 @@
   function male(){return (document.documentElement.classList.contains('gender-male')||document.documentElement.classList.contains('gender-female'))||(window.TRAINEE_GENDER==='male'||window.TRAINEE_GENDER==='female');}
   function run(){
     if(!male())return;
-    document.documentElement.classList.add('gender-male');
+    /* the theme never changes the account's gender class */
     /* salute logo */
     function salute(){document.querySelectorAll('.tg-brand img,img[src*="logo-face"],img[src*="icon-face"]').forEach(function(im){
       if(!/logo-salute/.test(im.src))im.src='logo-salute.svg?v=mint214';im.classList.add('mint-logo');
@@ -246,7 +246,7 @@ fix();setInterval(fix,1200);new MutationObserver(function(){clearTimeout(window.
 (function(){function male(){try{var c=JSON.parse(localStorage.getItem('drfit-gender')||'null');if(c&&c.g==='male')document.documentElement.classList.add('gender-male')}catch(e){}return (document.documentElement.classList.contains('gender-male')||document.documentElement.classList.contains('gender-female'))||(window.TRAINEE_GENDER==='male'||window.TRAINEE_GENDER==='female')}
 function rgb(s){var m=/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/.exec(s||'');return m?[+m[1],+m[2],+m[3],m[4]==null?1:+m[4]]:null}
 function lum(c){return (0.2126*c[0]+0.7152*c[1]+0.0722*c[2])/255}
-function fix(){if(!male())return;document.documentElement.classList.add('gender-male');document.querySelectorAll('body *').forEach(function(el){if(el.tagName==='IMG'||el.closest('.tg-nav')||el.classList.contains('v243-dr'))return;var cs=getComputedStyle(el),bg=rgb(cs.backgroundColor);if(bg&&bg[3]>0.5&&lum(bg)<0.3){el.style.setProperty('background','#ffffff','important');el.style.setProperty('background-image','none','important');el.style.setProperty('color','#1e2622','important');el.style.setProperty('border-color','#e3e8e4','important')}else if(bg&&bg[3]>0.5&&bg[0]>200&&bg[1]>150&&bg[2]<130){el.style.setProperty('background','linear-gradient(180deg,#c2f2df,#a9e8d2)','important');el.style.setProperty('color','#234034','important')}var fg=rgb(cs.color);if(fg&&fg[0]>160&&fg[1]>140&&fg[2]>100&&fg[2]<200)el.style.setProperty('color','#46524b','important')})}
+function fix(){if(!male())return;/* the theme never changes the account's gender class */document.querySelectorAll('body *').forEach(function(el){if(el.tagName==='IMG'||el.closest('.tg-nav')||el.classList.contains('v243-dr'))return;var cs=getComputedStyle(el),bg=rgb(cs.backgroundColor);if(bg&&bg[3]>0.5&&lum(bg)<0.3){el.style.setProperty('background','#ffffff','important');el.style.setProperty('background-image','none','important');el.style.setProperty('color','#1e2622','important');el.style.setProperty('border-color','#e3e8e4','important')}else if(bg&&bg[3]>0.5&&bg[0]>200&&bg[1]>150&&bg[2]<130){el.style.setProperty('background','linear-gradient(180deg,#c2f2df,#a9e8d2)','important');el.style.setProperty('color','#234034','important')}var fg=rgb(cs.color);if(fg&&fg[0]>160&&fg[1]>140&&fg[2]>100&&fg[2]<200)el.style.setProperty('color','#46524b','important')})}
 function boot(){fix();new MutationObserver(function(){clearTimeout(window.__m222);window.__m222=setTimeout(fix,250)}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});setInterval(fix,1000)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot()})();
 
@@ -254,7 +254,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* mint-v223.js */
 ;/* v223: transparent character cutouts for male accounts, all pages */
 (function(){function male(){try{var c=JSON.parse(localStorage.getItem('drfit-gender')||'null');if(c&&c.g==='male')document.documentElement.classList.add('gender-male')}catch(e){}return (document.documentElement.classList.contains('gender-male')||document.documentElement.classList.contains('gender-female'))||(window.TRAINEE_GENDER==='male'||window.TRAINEE_GENDER==='female')}
-function fix(){if(!male())return;document.documentElement.classList.add('gender-male');
+function fix(){if(!male())return;/* the theme never changes the account's gender class */
 document.querySelectorAll('img[src*="assets/icons-char/"]').forEach(function(im){var s=im.getAttribute('src')||'';if(s.indexOf('-cut.svg')<0)im.setAttribute('src',s.replace(/\.svg(\?.*)?$/,'-cut.svg?v=223'));});
 document.querySelectorAll('.mint-wo-img').forEach(function(im){var s=im.getAttribute('src')||'';if(s.indexOf('-cut')<0)im.setAttribute('src','assets/icons-char/char-flex-cut.svg?v=223');});}
 function boot(){fix();new MutationObserver(function(){clearTimeout(window.__m223);window.__m223=setTimeout(fix,200)}).observe(document.documentElement,{childList:true,subtree:true});setInterval(fix,1200)}
