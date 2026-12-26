@@ -27,7 +27,7 @@ html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn s
 html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn i{font-size:15px!important;line-height:1.4!important;font-style:normal!important;color:#3d2f08!important}
 </style>
 
-<link rel="stylesheet" href="mint-v243.css?v=249"></head>
+<link rel="stylesheet" href="mint-v243.css?v=250"></head>
 <body class="page-gold-home v179-dark tg tg-dark">
 <div class="tg-wrap">
 
@@ -84,7 +84,7 @@ html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn i
     </nav>
 
     <div class="tg-pair">
-      <section class="tg-card tg-acc tg-acc-green tg-half tg-ref-nutrition" aria-label="أكلك النهاردة">
+      <section class="tg-card tg-acc tg-acc-green tg-half tg-ref-nutrition" id="workoutCard" aria-label="تمرين النهارده">
         <div class="tg-wo-text">
           <div class="tg-row-title tg-half-title" id="woName">مش متسجل</div>
           <div class="tg-row-sub" id="woSub">لسه مفيش تمرين في خطتك.</div>
@@ -159,7 +159,7 @@ html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn i
       </section>
     </div>
 
-    <section class="tg-card tg-acc" aria-label="وجبات النهاردة">
+    <section class="tg-card tg-acc mint-home-meals" id="mealsCard" aria-label="وجبات النهاردة">
       <div class="tg-card-head"><h2>وجبات النهاردة</h2></div>
       <div class="tg-meal-rows" id="meals"><p class="tg-note">جاري تحميل وجباتك…</p></div>
     </section>
@@ -486,7 +486,9 @@ html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn i
           var meta=[mn[1],mk?Math.round(mk)+" سعرة":"",done?"مكتملة":"ما خلصتش"].filter(Boolean).join(" · ");
           return '<div class="tg-meal-row'+(done?" is-done":"")+'">'
             +'<img class="tg-meal-thumb" src="'+mealImg(m.name,i)+'" alt="" width="96" height="96" loading="lazy" decoding="async">'
-            +'<span class="tg-meal-name">'+esc(mn[0])+(sub?'<i>'+esc(sub)+"</i>":"")+'<small class="tg-meal-meta">'+esc(meta)+"</small></span>"
+            +'<span class="tg-meal-name">'+esc(mn[0])+"</span>"
+            +(sub?'<span class="tg-meal-desc">'+esc(sub)+"</span>":"")
+            +(mk?'<span class="tg-meal-kcal">'+Math.round(mk)+" سعره</span>":"")
             +'<span class="tg-meal-check" aria-label="'+(done?"مكتملة":"ما خلصتش")+'">'
             +(done?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':"")
             +"</span></div>";
@@ -579,5 +581,5 @@ html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn i
 <script defer src="female-ui.js?v=205"></script>
 <script>/* v193 perf: girls-only bundles load only for female accounts */(function(){function go(){["rose-char-v189.js?v=189","girls-fix-v190.js?v=190","girls-fix-v191.js?v=191","girls-food-v194.js?v=194"].forEach(function(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s);});}if(document.documentElement.classList.contains("gender-female"))go();else{var o=new MutationObserver(function(){if(document.documentElement.classList.contains("gender-female")){o.disconnect();go();}});o.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});setTimeout(function(){o.disconnect();},30000);}})();</script>
 
-<script src="mint-v243.js?v=249"></script></body>
+<script src="mint-v243.js?v=250"></script></body>
 </html>
