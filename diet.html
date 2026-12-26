@@ -99,7 +99,15 @@ else document.documentElement.classList.add('gender-pending');
 #wtRow .wt-note,#wtRow .wt-fill,#wtRow .wt-pct{display:none}
 #dietChips{display:none!important}
 .v243-food-water,.v243-shop{display:none!important}
-</style></head>
+</style><style id="hm-grid-css">
+.hm-grid{display:grid;grid-template-columns:1fr;gap:10px;min-width:0}
+.hm-grid .meal-card{min-width:0}
+.hm-grid .meal-card__items{grid-column:1/-1;min-width:0}
+.hm-grid .meal-card__item span{min-width:0}
+.hm-grid .meal-card__item b,.hm-grid .meal-card__item em{overflow-wrap:break-word;word-break:normal}
+@media (min-width:392px){.hm-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
 <body class="page-diet v179-dark tg tg-dark">
 <div class="tg-wrap">
 
@@ -169,7 +177,7 @@ else document.documentElement.classList.add('gender-pending');
         <h2>وجبات اليوم</h2>
         <span class="tg-pill" id="mCount" style="margin-inline-start:auto">—</span>
       </div>
-      <div class="tg-meal-rows" id="meals"><p class="tg-note">جاري تحميل وجباتك…</p></div>
+      <div class="hm-grid" id="hmMeals"><p class="tg-note">جاري تحميل وجباتك…</p></div>
     </section>
 
     <section class="tg-card grc-card" aria-label="قائمة المشتريات">
@@ -346,7 +354,7 @@ else document.documentElement.classList.add('gender-pending');
     });
   }
   function paintMeals(){
-    var box=$("meals");
+    var box=$("hmMeals");
     if(!MEALS.length){
       box.innerHTML='<p class="tg-note">لسه مفيش وجبات في خطتك.</p>';
       set("mCount","0 وجبات");return;
