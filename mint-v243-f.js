@@ -114,7 +114,7 @@ function run(){
   var cal=document.createElement('section');cal.className='mint-card';cal.setAttribute('aria-label','سعرات النهارده');
   cal.innerHTML='<h2>سعرات النهارده</h2><div class="mint-cal-grid"><div><span>الهدف</span><b data-k="goal">—</b></div><div><span>اتسجل</span><b data-k="logged">—</b></div><div><span>المتبقي</span><b data-k="left">—</b></div></div><div class="mint-bar"><i></i></div><p data-k="pct" style="text-align:center;margin:0"></p>';
   main.insertBefore(cal,main.firstChild);
-  function syncCal(){var goal=num(txt('mKcal')),logged=num(txt('kcalNow'));
+  function syncCal(){var goal=num(txt('mKcal')),sub=txt('kcalSub'),logged=(sub&&sub.indexOf('سعرات النهاردة')===0)?num(txt('kcalNow')):0;
    cal.querySelector('[data-k=goal]').textContent=goal==null?'—':goal.toLocaleString('en-US');
    cal.querySelector('[data-k=logged]').textContent=logged==null?'—':logged.toLocaleString('en-US');
    cal.querySelector('[data-k=left]').textContent=(goal==null||logged==null)?'—':Math.max(0,goal-logged).toLocaleString('en-US');
@@ -129,7 +129,7 @@ function run(){
   }
   var pair=document.createElement('div');pair.className='mint-pair';
   var weight=document.querySelector('.ts-weight'),water=document.getElementById('waterCard');
-  if(weight&&water){main.insertBefore(pair,wo?wo.nextSibling:cal.nextSibling);pair.appendChild(weight);pair.appendChild(water);}
+  if(weight&&water){main.insertBefore(pair,wo?wo.nextSibling:cal.nextSibling);pair.appendChild(weight);pair.appendChild(water);var tsOld=document.querySelector('.tg-topstats');if(tsOld)tsOld.style.setProperty('display','none','important');}
   var meals=document.querySelector('.tg-ref-nutrition');
   if(meals)main.insertBefore(meals,pair.nextSibling);
  }
