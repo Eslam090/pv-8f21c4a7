@@ -50,14 +50,14 @@ else document.documentElement.classList.add('gender-pending');
 .meal-card__check.is-done svg{stroke:#234034;opacity:1}
 
 .dsum-card{background:#fff;border-radius:22px;padding:16px 14px;box-shadow:0 6px 18px rgba(24,32,28,.06)}
-.dsum{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center}
-.dsum-ring{position:relative;width:112px;height:112px;border-radius:50%;background:conic-gradient(#7FD8A6 var(--p,0%),#EDEFEC 0);display:grid;place-items:center;flex:none}
+.dsum{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center;direction:ltr}
+.dsum-ring{direction:rtl;position:relative;width:112px;height:112px;border-radius:50%;background:conic-gradient(#7FD8A6 var(--p,0%),#EDEFEC 0);display:grid;place-items:center;flex:none}
 .dsum-ring::before{content:"";position:absolute;inset:9px;background:#fff;border-radius:50%}
 .dsum-ring i{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.15;font-style:normal}
 .dsum-ring b{font-size:19px;color:#1e2622;font-weight:800}
 .dsum-ring span{font-size:11px;color:#5c665f}
 .dsum-ring em{font-size:10px;color:#2f7d5b;font-style:normal;background:#E7F5EC;border-radius:999px;padding:1px 7px;margin-top:4px}
-.dsum-macros{display:flex;flex-direction:column;gap:11px;min-width:0}
+.dsum-macros{display:flex;flex-direction:column;gap:11px;min-width:0;direction:rtl;text-align:right}
 .dsum-top{display:flex;align-items:baseline;gap:6px;font-size:12px;color:#1e2622}
 .dsum-name{font-weight:700}
 .dsum-top b{font-size:13px;font-weight:800}
