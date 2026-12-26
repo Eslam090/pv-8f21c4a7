@@ -106,6 +106,13 @@ else document.documentElement.classList.add('gender-pending');
 .hm-grid .meal-card__item span{min-width:0}
 .hm-grid .meal-card__item b,.hm-grid .meal-card__item em{overflow-wrap:break-word;word-break:normal}
 @media (min-width:392px){.hm-grid{grid-template-columns:1fr 1fr}}
+/* water row: two clean rows - pill + count on top, droplets underneath, nothing overlapping */
+.wt-card{grid-template-columns:auto 1fr!important;grid-template-areas:"add count" "drops drops"!important;row-gap:9px!important;column-gap:10px!important;align-items:center!important}
+.wt-add{grid-area:add!important}
+.wt-count{grid-area:count!important;justify-self:end!important;align-items:flex-end!important;min-width:0!important}
+.wt-count b{font-size:17px!important;line-height:1.15!important}
+.wt-count span{font-size:10.5px!important;color:#5c665f!important}
+.wt-drops{grid-area:drops!important;width:100%!important;justify-content:space-between!important;padding:0!important;min-width:0!important}
 </style>
 </head>
 <body class="page-diet v179-dark tg tg-dark">
