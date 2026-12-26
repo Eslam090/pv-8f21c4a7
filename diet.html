@@ -24,13 +24,13 @@ else document.documentElement.classList.add('gender-pending');
 #meals{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
 .meal-card{background:#fff;border:1px solid #e3e8e4;border-radius:22px;box-shadow:0 6px 18px rgba(35,50,42,.06);padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .meal-card__link{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:start;text-decoration:none;color:inherit;min-width:0}
-.meal-card__plate{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#eef7f2;display:block}
-.meal-card__body{display:flex;flex-direction:column;gap:4px;min-width:0}
+.meal-card__plate{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#eef7f2;display:block;grid-column:2;grid-row:1}
+.meal-card__body{display:flex;flex-direction:column;gap:4px;min-width:0;grid-column:1;grid-row:1}
 .meal-card__title{font-size:15px;font-weight:700;color:#1e2622;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .meal-card__time{align-self:flex-start;font-size:11px;color:#46524b;background:#eef7f2;border-radius:999px;padding:2px 8px;line-height:1.7}
 .meal-card__items{font-size:12px;line-height:1.85;color:#46524b;overflow-wrap:break-word;word-break:normal}
 .meal-card__foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
-.meal-card__kcal{display:inline-flex;align-items:baseline;gap:3px;background:linear-gradient(180deg,#c2f2df,#a9e8d2);color:#234034;border-radius:999px;padding:5px 10px;font-size:13px;font-weight:700;line-height:1}
+.meal-card__kcal{display:inline-flex;align-items:baseline;gap:3px;white-space:nowrap;flex:0 0 auto;background:linear-gradient(180deg,#c2f2df,#a9e8d2);color:#234034;border-radius:999px;padding:5px 10px;font-size:13px;font-weight:700;line-height:1}
 .meal-card__kcal span{font-size:10px;font-weight:500}
 .meal-card__check{width:32px;height:32px;border-radius:50%;border:2px solid #9adcc3;background:#fff;display:grid;place-items:center;padding:0;cursor:pointer;flex:0 0 auto}
 .meal-card__check svg{width:16px;height:16px;fill:none;stroke:#1d6b4d;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.35}
