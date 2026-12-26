@@ -124,6 +124,12 @@ else document.documentElement.classList.add('gender-pending');
 #wtRow .wt-count b{font-size:17px!important;line-height:1.15!important;display:block!important}
 #wtRow .wt-count span{font-size:10.5px!important;color:#5c665f!important;display:block!important}
 #wtRow .wt-drops{grid-area:drops!important;width:100%!important;justify-content:space-between!important;padding:0!important;min-width:0!important;gap:4px!important}
+/* ticks + time chip on the meal cards */
+#hmMeals .meal-card__item i{display:grid!important;place-items:center!important;width:18px!important;height:18px!important;min-width:18px!important;flex:0 0 18px!important;border:2px solid #cfe3d9!important;border-radius:50%!important;background:#fff!important;box-sizing:border-box!important}
+#hmMeals .meal-card__item.is-on i{background:linear-gradient(180deg,#c2f2df,#a9e8d2)!important;border-color:transparent!important}
+#hmMeals .meal-card__item.is-on i::after{content:"\2713"!important;font-size:11px!important;line-height:1!important;color:#234034!important}
+#hmMeals .meal-card__time{display:inline-block!important;width:auto!important;max-width:max-content!important;justify-self:end!important;align-self:start!important;padding:3px 10px!important;font-size:11px!important;line-height:1.6!important;border-radius:999px!important;background:#eef7f2!important;color:#46524b!important}
+#hmMeals .meal-card__link{grid-template-columns:44px minmax(0,1fr)!important;align-items:start!important}
 </style>
 </head>
 <body class="page-diet v179-dark tg tg-dark">
