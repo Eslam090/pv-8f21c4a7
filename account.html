@@ -19,7 +19,7 @@ else document.documentElement.classList.add('gender-pending');
 </script><link rel="stylesheet" href="trainee-dark-v177.css?v=177"><link rel="stylesheet" href="colors-v179.css?v=1793" data-v179><link rel="stylesheet" href="freeze-v180.css?v=189" data-v180><link rel="stylesheet" href="girls-fix-v190.css?v=190"><link rel="stylesheet" href="girls-fix-v191.css?v=191"><link rel="stylesheet" href="girls-fix-v192.css?v=203">
 <link rel="stylesheet" href="fix-v193.css?v=193">
 
-<link rel="stylesheet" href="mint-v244.css?v=245"></head>
+<link rel="stylesheet" href="mint-v243.css?v=244"></head>
 <body class="page-account v179-dark tg tg-dark">
 <div class="tg-wrap">
   <div class="tg-brand"><img src="logo-face.svg?v=brand1" alt="" width="256" height="256" decoding="async"><b>Dr Fit</b><span>حسابي</span></div>
@@ -105,7 +105,7 @@ else document.documentElement.classList.add('gender-pending');
 </nav>
 
 <script src="supabase-v180.js?v=180"></script>
-<script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=3"></script>
+<script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=2"></script>
 <script>
 (function(){
   "use strict";
@@ -124,7 +124,7 @@ else document.documentElement.classList.add('gender-pending');
       clearTimeout(bubbleT);bubbleT=setTimeout(function(){bubble.classList.remove("show")},3400)}
   });
   function showEmpty(txt){
-    $("emptyState").hidden=false;
+    $("emptyState").hidden=false;$("appMain").hidden=true;
     if(txt)set("emptyTxt",txt);
   }
   function q(p){return Promise.resolve(p).catch(function(e){return {data:null,error:e}})}
@@ -134,7 +134,7 @@ else document.documentElement.classList.add('gender-pending');
     catch(e){return String(s).slice(0,10)}}
 
   (async function init(){
-    if(!(window.TG_WAIT_SB?await window.TG_WAIT_SB():!!(window.supabase&&window.SB))){showEmpty("حسابك ما اتحملش، حدّث الصفحة.");return}
+    if(!window.supabase||!window.SB){showEmpty("حسابك ما اتحملش، حدّث الصفحة.");return}
     var db=supabase.createClient(SB.url,SB.key,window.SB_OPTS);
     /* auth entry preserved: session required, ?client= overrides for coach view */
     var s=await q(db.auth.getSession());
@@ -176,7 +176,7 @@ else document.documentElement.classList.add('gender-pending');
     if(P.created_at&&dfw(P.created_at))set("memberSince",dfw(P.created_at));
     if(CK.length&&dfw(CK[0].week_date))
       set("lastCk","آخر متابعة أسبوعية: "+dfw(CK[0].week_date));
-    $("emptyState").hidden=true;$("appMain").hidden=false;
+    $("appMain").hidden=false;
   })().catch(function(){showEmpty("حسابك ما اتحملش، حدّث الصفحة.")});
 })();
 </script>
@@ -186,5 +186,5 @@ else document.documentElement.classList.add('gender-pending');
 <script defer src="female-ui.js?v=205"></script>
 <script>/* v193 perf: girls-only bundles load only for female accounts */(function(){function go(){["rose-char-v189.js?v=189","girls-fix-v190.js?v=190","girls-fix-v191.js?v=191"].forEach(function(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s);});}if(document.documentElement.classList.contains("gender-female"))go();else{var o=new MutationObserver(function(){if(document.documentElement.classList.contains("gender-female")){o.disconnect();go();}});o.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});setTimeout(function(){o.disconnect();},30000);}})();</script>
 
-<script src="mint-v244.js?v=245"></script></body>
+<script src="mint-v243.js?v=244"></script></body>
 </html>
