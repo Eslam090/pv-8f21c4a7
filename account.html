@@ -140,9 +140,7 @@ else document.documentElement.classList.add('gender-pending');
     var s=await q(db.auth.getSession());
     var sess=s&&s.data&&s.data.session;
     if(!sess){location.replace('login.html');return}
-    /* entry lands on home; account page only via ?view=1 (nav) or coach ?client= */
-    var qs=new URLSearchParams(location.search);
-    if(!qs.get("view")&&!qs.get("client")){location.replace('gold-home.html');return}
+    /* account opens for the signed-in trainee; coach may pass ?client= */
     var me=sess.user.id;
     var CID=new URLSearchParams(location.search).get("client")||me;
 
