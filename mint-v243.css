@@ -633,3 +633,5 @@ html.gender-male #workoutCard .tg-card-head{display:none!important}
 html.gender-male #workoutCard:before{background:#EFE6D8!important;opacity:.55!important}
 html.gender-male .tg-nav.mint-nav svg{width:24px;height:24px;fill:currentColor}
 html:root:root:root:root:root:root.gender-male #workoutCard .tg-card-head{display:none!important}
+
+html:root:root:root:root:root:root:root.gender-male body.page-gold-home #workoutCard>.tg-card-head{display:none!important}
