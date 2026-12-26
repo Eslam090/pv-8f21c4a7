@@ -1,0 +1,25 @@
+/* v220 literal source fixes, male only */
+html:root:root:root:root.gender-male body.tg .tg-kcal-ring,html:root:root:root:root.gender-male body.tg .tg-week-ring{background:conic-gradient(#63d6ae var(--p,65%),#e8ecea 0)!important;border:0!important;color:#1e2622!important}
+html:root:root:root:root.gender-male body.tg .tg-kcal-ring::before,html:root:root:root:root.gender-male body.tg .tg-week-ring::before{background:#fff!important}
+html:root:root:root:root.gender-male body.tg .tg-kcal-ring *,html:root:root:root:root.gender-male body.tg .tg-week-ring *{color:#1e2622!important}
+html:root:root:root:root.gender-male body.tg .tg-mbar i,html:root:root:root:root.gender-male body.tg .tg-acc .tg-mbar i{background:#63d6ae!important}
+html:root:root:root:root.gender-male body.tg .tg-acc::before,html:root:root:root:root.gender-male body.tg .tg-acc::after{background:#a9e8d2!important}
+html:root:root:root:root.gender-male body.tg .tg-diet-chip,html:root:root:root:root.gender-male body.tg .tg-chip,html:root:root:root:root.gender-male body.tg .tg-pill{background:linear-gradient(180deg,#c2f2df,#a9e8d2)!important;color:#234034!important;border:0!important}
+html:root:root:root:root.gender-male body.page-progress4 .tg-tabs{display:none!important}
+html:root:root:root:root.gender-male body.page-progress4 .tg-tabpanel{display:block!important}
+html:root:root:root:root.gender-male body.tg .tg-photo-grid>*{background:#eef7f2!important;border:2px dashed #a9e8d2!important;border-radius:20px!important;color:#2f7d62!important}
+html:root:root:root:root.gender-male body.tg .tg-photo-grid svg,html:root:root:root:root.gender-male body.tg .tg-photo-grid [class*="avatar"]{color:#2f7d62!important;fill:#a9e8d2!important}
+html:root:root:root:root.gender-male body.tg .tg-char,html:root:root:root:root.gender-male body.tg .mint-wo-img{background:transparent!important;box-shadow:none!important}
+html:root:root:root:root.gender-male body.tg .tg-card,html:root:root:root:root.gender-male body.tg .tg-tile,html:root:root:root:root.gender-male body.tg .tg-menu-row{background:#fff!important;color:#1e2622!important}
+html:root:root:root:root.gender-male body.page-account .tg-statgrid{grid-template-columns:repeat(3,1fr)!important}
+html:root:root:root:root.gender-male body.tg .tg-menu-ico,html:root:root:root:root.gender-male body.tg .tg-head-ico{background:#e3f6ee!important;color:#2f7d62!important}
+html:root:root:root:root.gender-male body.tg .tg-kcal-ring>i,html:root:root:root:root.gender-male body.tg .tg-week-ring>i{background:#fff!important;color:#1e2622!important;border-radius:50%!important}
+html:root:root:root:root.gender-male body.tg .tg-macro-top em,html:root:root:root:root.gender-male body.tg .tg-kcal-ring em{background:linear-gradient(180deg,#c2f2df,#a9e8d2)!important;color:#234034!important;border:0!important}
+html:root:root:root:root.gender-male body.tg .tg-mbar{background:#e8ecea!important}
+html:root:root:root:root.gender-male body.tg .tg-photo-grid img{filter:hue-rotate(90deg) saturate(.6)!important}
+html:root:root:root:root.gender-male body.tg .mint-photo-label{color:#1e2622!important;opacity:1!important}
+html:root:root:root:root.gender-male body.tg .tg-photo-grid svg *,html:root:root:root:root.gender-male body.tg .tg-photo-grid [fill]{fill:#63d6ae!important;color:#2f7d62!important}
+html:root:root:root:root.gender-male body.tg .tg-photo-grid *{color:#1e2622!important}
+html:root:root:root:root.gender-male body.tg .mbp-empty{filter:grayscale(1) sepia(1) hue-rotate(95deg) saturate(2)!important}
+html:root:root:root:root.gender-male body.tg .mbp b,html:root:root:root:root.gender-male body.tg .tg-tile *{color:#1e2622!important;opacity:1!important}
+html:root:root:root:root.gender-male body.tg .tg-plan-bar,html:root:root:root:root.gender-male body.tg [class*="bar"]{background-color:#e8ecea!important}
