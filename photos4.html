@@ -17,7 +17,7 @@ else document.documentElement.classList.add('gender-pending');
 }catch(e){document.documentElement.classList.add('gender-pending')}})();
 </script><link rel="stylesheet" href="trainee-dark-v177.css?v=177"><link rel="stylesheet" href="colors-v179.css?v=1793" data-v179><link rel="stylesheet" href="freeze-v180.css?v=189" data-v180><link rel="stylesheet" href="girls-fix-v190.css?v=190"><link rel="stylesheet" href="girls-fix-v191.css?v=191"><link rel="stylesheet" href="girls-fix-v192.css?v=203">
 <link rel="stylesheet" href="fix-v193.css?v=193">
-<link rel="stylesheet" href="mint-v243.css?v=244"></head>
+<link rel="stylesheet" href="mint-v244.css?v=245"></head>
 <body class="page-photos4 v179-dark tg tg-dark">
 <div class="tg-wrap">
 
@@ -94,7 +94,7 @@ else document.documentElement.classList.add('gender-pending');
 </nav>
 
 <script src="supabase-v180.js?v=180"></script>
-<script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=2"></script>
+<script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=3"></script>
 <script>
 (function(){
   "use strict";
@@ -135,14 +135,14 @@ else document.documentElement.classList.add('gender-pending');
     });
   }
   function showEmpty(txt){
-    $("emptyState").hidden=false;$("appMain").hidden=true;
+    $("emptyState").hidden=false;
     if(txt)set("emptyTxt",txt);
   }
   function q(p){return Promise.resolve(p).catch(function(e){return {data:null,error:e}})}
 
   var CID=new URLSearchParams(location.search).get("client")||null;
   (async function init(){
-    if(!window.supabase||!window.SB){showEmpty("صورك ما اتحملتش، حدّث الصفحة.");return}
+    if(!(window.TG_WAIT_SB?await window.TG_WAIT_SB():!!(window.supabase&&window.SB))){showEmpty("صورك ما اتحملتش، حدّث الصفحة.");return}
     var db=supabase.createClient(SB.url,SB.key,window.SB_OPTS);
     /* security gate (main): session required even with ?client=; no unfiltered fallback */
     var s=await q(db.auth.getSession());
@@ -156,7 +156,7 @@ else document.documentElement.classList.add('gender-pending');
     ]);
     var prof=(R[0]&&R[0].data)||{}, CK=(R[1]&&R[1].data)||[];
     if(prof.full_name)window.TRAINEE_GENDER=window.TRAINEE_GENDER||(function(){try{if(typeof prof!=="undefined"&&prof&&prof.gender)return prof.gender;if(typeof P!=="undefined"&&P&&P.gender)return P.gender}catch(e){}return ""})();set("pname",prof.full_name?("إزيك يا "+String(prof.full_name).trim().split(/\s+/)[0]):"صورك");
-    $("appMain").hidden=false;
+    $("emptyState").hidden=true;$("appMain").hidden=false;
 
     /* photo sets: every checkin that has photos, newest first.
        Order inside photos[] follows body page convention: أمامي، خلفي، جانبي */
@@ -248,5 +248,5 @@ else document.documentElement.classList.add('gender-pending');
 <script defer src="hero-char.js?v=23"></script>
 <script defer src="female-ui.js?v=205"></script>
 <script>/* v193 perf: girls-only bundles load only for female accounts */(function(){function go(){["rose-char-v189.js?v=189","girls-fix-v190.js?v=190","girls-fix-v191.js?v=191"].forEach(function(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s);});}if(document.documentElement.classList.contains("gender-female"))go();else{var o=new MutationObserver(function(){if(document.documentElement.classList.contains("gender-female")){o.disconnect();go();}});o.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});setTimeout(function(){o.disconnect();},30000);}})();</script>
-<script src="mint-v243.js?v=244"></script></body>
+<script src="mint-v244.js?v=245"></script></body>
 </html>

@@ -27,7 +27,7 @@ html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn s
 html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn i{font-size:15px!important;line-height:1.4!important;font-style:normal!important;color:#3d2f08!important}
 </style>
 
-<link rel="stylesheet" href="mint-v243.css?v=244"></head>
+<link rel="stylesheet" href="mint-v244.css?v=245"></head>
 <body class="page-gold-home v179-dark tg tg-dark">
 <div class="tg-wrap">
 
@@ -182,10 +182,10 @@ html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn i
 </nav>
 
 <script src="supabase-v180.js?v=180"></script>
-<script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=2"></script>
+<script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=3"></script>
 <script src="ex-simple.js?v=4"></script>
 <script>
-(function(){
+(async function(){
   "use strict";
   var $=function(id){return document.getElementById(id)};
   function set(id,v){var e=$(id);if(e)e.textContent=v}
@@ -205,7 +205,7 @@ html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn i
   function showEmpty(msg){
     if(msg)set("emptyTxt",msg);
     $("emptyState").hidden=false;
-    $("appMain").hidden=true;
+    
   }
 
   /* water: glass tap (+250) and quick-add buttons, real upsert, optimistic fill */
@@ -255,7 +255,7 @@ html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn i
     }else set("wNote","الهدف اليومي مش مسجل");
   }
 
-  if(!window.supabase||!window.SB){showEmpty("البيانات ما اتحملتش، حدّث الصفحة.");return}
+  if(!(window.TG_WAIT_SB?await window.TG_WAIT_SB():!!(window.supabase&&window.SB))){showEmpty("البيانات ما اتحملتش، حدّث الصفحة.");return}
   db=supabase.createClient(window.SB.url,window.SB.key,window.SB_OPTS);
   var q=function(p){return Promise.resolve(p).catch(function(e){return{data:null,error:e}})};
 
@@ -267,7 +267,7 @@ html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn i
     var session=s&&s.data&&s.data.session;
     if(!session||!session.user){location.replace('login.html');return}
     if(!CID)CID=session.user.id;
-    $("appMain").hidden=false;
+    $("emptyState").hidden=true;$("appMain").hidden=false;
 
     var R=await Promise.all([
       q(db.from("profiles").select("*").eq("id",CID).maybeSingle()),
@@ -504,7 +504,7 @@ html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn i
       $("bellBtn").classList.add("has-note");
     }
   })().catch(function(){
-    showEmpty("البيانات ما اتحملتش، حدّث الصفحة.");
+    if($("appMain").hidden)showEmpty("البيانات ما اتحملتش، حدّث الصفحة.");
   });
 })();
 </script>
@@ -573,5 +573,5 @@ html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn i
 <script defer src="female-ui.js?v=205"></script>
 <script>/* v193 perf: girls-only bundles load only for female accounts */(function(){function go(){["rose-char-v189.js?v=189","girls-fix-v190.js?v=190","girls-fix-v191.js?v=191","girls-food-v194.js?v=194"].forEach(function(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s);});}if(document.documentElement.classList.contains("gender-female"))go();else{var o=new MutationObserver(function(){if(document.documentElement.classList.contains("gender-female")){o.disconnect();go();}});o.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});setTimeout(function(){o.disconnect();},30000);}})();</script>
 
-<script src="mint-v243.js?v=244"></script></body>
+<script src="mint-v244.js?v=245"></script></body>
 </html>
