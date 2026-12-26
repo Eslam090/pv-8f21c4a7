@@ -18,7 +18,7 @@
     if(nav&&!nav.classList.contains('mint-nav')){
       var client=new URLSearchParams(location.search).get('client');
       var q=client?('?client='+encodeURIComponent(client)):'';
-      var page=(location.pathname.split('/').pop()||'gold-home.html');
+      var page=((location.pathname.split('/').pop()||'gold-home.html').replace(/-f\.html$/,'.html'));
       var tabs=[
         ['gold-home.html','الرئيسية','<path d="M4.5 10.8 12 4l7.5 6.8V19a1.6 1.6 0 0 1-1.6 1.6h-3.4v-5.4h-5v5.4H6.1A1.6 1.6 0 0 1 4.5 19z"/>'],
         ['plan4.html','التمرين','<path d="M6.8 6.8v10.4M17.2 6.8v10.4M3.9 9.4v5.2M20.1 9.4v5.2M6.8 12h10.4"/>'],
@@ -97,7 +97,7 @@ function txt(id){var e=document.getElementById(id);return e?e.textContent.trim()
 function num(s){var n=parseFloat(String(s||'').replace(/[^0-9.]/g,''));return isNaN(n)?null:n;}
 function run(){
  if(!male())return;
- var page=(location.pathname.split('/').pop()||'gold-home.html');
+ var page=((location.pathname.split('/').pop()||'gold-home.html').replace(/-f\.html$/,'.html'));
  var head=document.querySelector('.tg-header');if(!head)return;
  head.classList.add('mint-src-head');head.style.cssText+='display:flex!important;flex-direction:row!important;align-items:flex-start!important;justify-content:space-between!important';var br=document.querySelector('.tg-brand');if(br)br.style.setProperty('display','none','important');
  var logo=document.createElement('img');logo.className='mint-src-logo';logo.src='logo-salute.svg?v=mint214';logo.alt='Dr Fit';
@@ -154,7 +154,7 @@ var n=0,iv=setInterval(function(){n++;if(male()){run();if(document.querySelector
 function male(){return (document.documentElement.classList.contains('gender-male')||document.documentElement.classList.contains('gender-female'))||(window.TRAINEE_GENDER==='male'||window.TRAINEE_GENDER==='female');}
 function run(){
  if(!male())return;
- var page=(location.pathname.split('/').pop()||'gold-home.html');
+ var page=((location.pathname.split('/').pop()||'gold-home.html').replace(/-f\.html$/,'.html'));
  if(page==='gold-home.html'){
   var wo=document.getElementById('workoutCard');
   if(wo&&!wo.querySelector('.mint-start-pill')){
