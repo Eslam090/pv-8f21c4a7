@@ -96,7 +96,7 @@ var TITLES={'gold-home.html':['','مستمر .. وأنت قدها'],'plan4.html'
 function txt(id){var e=document.getElementById(id);return e?e.textContent.trim():'';}
 function num(s){var n=parseFloat(String(s||'').replace(/[^0-9.]/g,''));return isNaN(n)?null:n;}
 function run(){
- if(!male()||document.querySelector('.mint-src-head'))return;
+ if(!male())return;
  var page=(location.pathname.split('/').pop()||'gold-home.html');
  var head=document.querySelector('.tg-header');if(!head)return;
  head.classList.add('mint-src-head');head.style.cssText+='display:flex!important;flex-direction:row!important;align-items:flex-start!important;justify-content:space-between!important';var br=document.querySelector('.tg-brand');if(br)br.style.setProperty('display','none','important');
