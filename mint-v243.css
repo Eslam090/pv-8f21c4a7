@@ -719,3 +719,25 @@ html.gender-male body.page-account .acc-avatar{object-fit:contain!important;obje
 html.gender-male body.page-account .acc-profile .acc-avatar{width:96px!important;height:96px!important;min-width:96px!important}
 html.gender-male body.page-account .acc-profile .acc-avatar{object-fit:cover!important;object-position:center 4%!important;padding:0!important;aspect-ratio:1!important}
 html.gender-male body.page-account .acc-email{font-size:12px!important;white-space:nowrap!important}
+
+/*v253 shared header/nav rule*/
+html.gender-male .v253-face{width:52px;height:52px;flex:0 0 52px;background:#23262B!important;border-radius:50%;display:grid;place-items:center;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.14);order:1}
+html.gender-male .v253-face img{width:46px;height:46px;object-fit:contain;display:block}
+html.gender-male.v253-five .tg-nav a[href*="progress"]{display:flex!important}
+html.gender-male #meals,html.gender-male .tg-meal-rows{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+html.gender-male #meals>*,html.gender-male .tg-meal-rows>*,html.gender-male .tg-meal-wrap,html.gender-male .tg-meal-row{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+html.gender-male #meals img,html.gender-male .tg-meal-rows img{max-width:100%!important;height:auto}
+html.gender-male .v253-face img{width:72px;height:72px;object-fit:cover;object-position:top center}
+html.gender-male section[aria-label="الالتزام"],html.gender-male section[aria-label="الهدف القادم"]{display:none!important}
+html.gender-male .tg-diet-grid{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important}
+html.gender-male .tg-diet-grid>*,html.gender-male .tg-diet-summary{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+html.gender-male .tg-statgrid,html.gender-male .tg-pair,html.gender-male .tg-meas-grid,html.gender-male .tg-topstats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+html.gender-male .tg-statgrid>*,html.gender-male .tg-pair>*,html.gender-male .tg-meas-grid>*,html.gender-male .tg-topstats>*{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+html.gender-male #waterCard,html.gender-male .v243-food-water{min-width:0!important;overflow:hidden!important}
+html.gender-male #waterCard .v233-num,html.gender-male #v243WaterN{white-space:nowrap!important;direction:ltr!important;unicode-bidi:isolate!important;flex:0 0 auto!important}
+html.gender-male .v243-drops{min-width:0!important;flex-wrap:nowrap!important}
+
+/* v254 meal wrap fix: zero-width middle column crushed Arabic text */
+.tg-meal-wrap{display:block!important;min-width:0!important}
+html.gender-male .tg-meal-wrap{display:block!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+html.gender-male .tg-meal-wrap>.tg-meal-row2,html.gender-male a.tg-meal-row2{display:block!important;padding:12px!important;width:auto!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
