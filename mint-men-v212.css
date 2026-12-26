@@ -42,3 +42,8 @@ html:root:root:root:root:root.gender-male .mint-ex-pair img{width:100%;height:au
 html:root:root:root:root:root:root.gender-male body .tg-brand,html:root:root:root:root:root:root.gender-male body .tg-header{background:#f7f8f6!important;background-image:none!important}
 html:root:root:root:root:root:root.gender-male body .tg-brand b{color:#232a26!important}
 html:root:root:root:root:root:root.gender-male body .tg-bell-label{color:#6b766f!important}
+/* v213 reviewer fixes: no black top bar, salute logo visible (male only) */
+html:root:root:root:root:root:root:root.gender-male body.tg .tg-brand,html:root:root:root:root:root:root:root.gender-male body.tg .tg-header{background:#f7f8f6!important;background-image:none!important;border:0!important;box-shadow:none!important}
+html:root:root:root:root:root:root:root.gender-male body.tg .tg-brand{display:flex!important;align-items:center!important;gap:10px!important;padding:6px 2px!important;margin:0 0 6px!important}
+html:root:root:root:root:root:root:root.gender-male body.tg .tg-brand img.mint-logo{display:block!important;width:54px!important;height:54px!important;border-radius:50%!important;object-fit:cover!important;background:#111!important;border:2px solid #d4af37!important;opacity:1!important;visibility:visible!important}
+html:root:root:root:root:root:root:root.gender-male body.tg .tg-brand b{color:#232a26!important}
