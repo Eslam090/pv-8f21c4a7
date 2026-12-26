@@ -648,5 +648,56 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0px)!important}
 if(s&&d&&!d.firstChild){var i=s.cloneNode(true);i.removeAttribute("id");d.appendChild(i);}
 if((s&&d&&d.firstChild)||++n>60)clearInterval(iv);},200);})();
 </script>
+<style id="hm360-css">
+/* male home 360: character left in workout card, water one row */
+html.gender-male body.page-gold-home .hw-card{direction:ltr!important;grid-template-columns:96px minmax(0,1fr)!important;column-gap:8px!important}
+html.gender-male body.page-gold-home .hw-top,html.gender-male body.page-gold-home .hw-btn{direction:rtl!important;min-width:0!important}
+html.gender-male body.page-gold-home .hw-char2{width:96px!important;min-height:110px!important}
+html.gender-male body.page-gold-home .hw-char2 img{width:96px!important;max-height:170px!important}
+html.gender-male body.page-gold-home #waterCard{grid-template-columns:36px minmax(0,1fr)!important;column-gap:6px!important;min-height:122px!important;height:auto!important}
+html.gender-male body.page-gold-home #waterCard .mint-water-title{display:none!important}
+html.gender-male body.page-gold-home #waterCard .v233-txt{min-width:0!important;width:auto!important;overflow:visible!important}
+html.gender-male body.page-gold-home #waterCard .mint-drops{display:none!important}
+html.gender-male body.page-gold-home #waterCard .v233-title{display:block!important}
+html.gender-male body.page-gold-home #emptyState[hidden]{display:none!important}
+html.gender-male body.page-gold-home #waterCard .v233-drops{flex-wrap:nowrap!important;gap:1px!important;width:auto!important}
+html.gender-male body.page-gold-home #waterCard .v236-drop{width:8px!important;height:12px!important;flex:0 0 8px!important}
+html.gender-male body.page-gold-home .mint-pair{align-items:start!important}
+html.gender-male body.page-gold-home #waterCard{overflow:visible!important}
+html.gender-male body.page-gold-home #waterCard .v233-big{font-size:20px!important;line-height:1.2!important}
+html.gender-male body.page-gold-home #waterCard .v233-drops{margin-top:2px!important}
+html.gender-male body.page-gold-home #waterCard .v233-txt{grid-row:1/span 2!important;align-self:center!important}
+</style>
+<script>
+/* male home: character lives in workout card; calorie goal/left from real values */
+(function(){
+ function male(){return document.documentElement.classList.contains('gender-male')||window.TRAINEE_GENDER==='male'}
+ function num(t){var n=parseFloat(String(t||'').replace(/[^0-9.]/g,''));return isNaN(n)?null:n}
+ function txt(id){var e=document.getElementById(id);return e?e.textContent.trim():''}
+ function run(){
+  if(!male())return;
+  var d=document.getElementById('hwChar');
+  if(d&&!d.querySelector('img')){
+   var s=document.querySelector('#heroChar img'),i=document.createElement('img');
+   i.alt='';i.src=(s&&s.getAttribute('src'))||'char-yellow.svg';d.appendChild(i);
+  }
+  document.querySelectorAll('#waterCard .mint-drops').forEach(function(e){e.remove()});
+  var cal=document.querySelector('.mint-cal-grid');if(!cal)return;
+  var goal=num(txt('mKcal'));
+  if(goal==null){var m=txt('kcalSub').match(/من\s*([0-9,]+)/);if(m)goal=num(m[1]);}
+  var logged=num(txt('kcalNow'));
+  if(txt('kcalSub')==='هدف سعراتك اليومي')logged=0;
+  if(goal==null||logged==null)return;
+  var set=function(k,v){var e=cal.querySelector('[data-k="'+k+'"]');if(e)e.textContent=v};
+  set('goal',goal.toLocaleString('en-US'));
+  set('logged',logged.toLocaleString('en-US'));
+  set('left',Math.max(0,goal-logged).toLocaleString('en-US'));
+  var pct=Math.min(100,Math.round(logged/goal*100));
+  var bar=document.querySelector('.mint-bar i');if(bar)bar.style.width=pct+'%';
+  var p=document.querySelector('[data-k="pct"]');if(p)p.textContent='%'+pct+' من هدفك';
+ }
+ run();setInterval(run,400);
+})();
+</script>
 </body>
 </html>
