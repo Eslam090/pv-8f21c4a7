@@ -410,7 +410,7 @@ function build(){
   ['wTxt','wNote','wFill','wPct','glassBtn'].forEach(function(id){var el=document.getElementById(id);if(el)keep.appendChild(el);});
   water.innerHTML='<div class="v233-txt"><span class="v233-title">الميه</span><span class="v233-big" id="v233WaterBig">0/8</span><span class="v233-drops" id="v233Drops">'+('<svg class="v236-drop" width="13" height="18" viewBox="0 0 14 19"><path d="M7 0C7 0 0 8.5 0 12.5a7 7 0 0 0 14 0C14 8.5 7 0 7 0Z" fill="#dfe5e2"/></svg>'.repeat(8))+'</span></div><span class="v233-ico">'+BOTTLE+'</span>';
   water.appendChild(keep);
-  if(btns){btns.classList.add('v233-btns');pair.appendChild(btns);}
+  if(btns)btns.remove();
   water.classList.add('v233-done');
  }
  /* mirror water */
