@@ -1,0 +1,12 @@
+/* v227 home exact source: character uncropped, compact equal weight/water */
+html:root:root:root:root:root:root.gender-male body.page-gold-home #workoutCard{min-height:196px!important;overflow:hidden!important;padding:20px!important}
+html:root:root:root:root:root:root.gender-male body.page-gold-home #workoutCard>.mint-wo-img{width:126px!important;height:176px!important;left:10px!important;bottom:10px!important;object-fit:contain!important;object-position:center bottom!important}
+html:root:root:root:root:root:root.gender-male body.page-gold-home #workoutCard>.tg-wo-bigbtn,html:root:root:root:root:root:root.gender-male body.page-gold-home .mint-start-pill{margin-left:134px!important}
+html:root:root:root:root:root:root.gender-male .mint-pair{align-items:stretch!important}
+html:root:root:root:root:root:root.gender-male .mint-pair .ts-weight{justify-content:center!important;padding:16px 12px!important}
+html:root:root:root:root:root:root.gender-male #waterCard{padding:16px 14px!important;display:flex!important;flex-direction:column!important;justify-content:center!important}
+html:root:root:root:root:root:root.gender-male #waterCard .tg-water-big{font-size:17px!important}
+html:root:root:root:root:root:root.gender-male #waterCard .mint-drops{margin:6px 0!important}
+html:root:root:root:root:root:root.gender-male #waterCard .tg-water-btns button{min-height:36px!important;font-size:13px!important}
+@media(min-width:901px){html:root:root:root:root:root:root.gender-male body :is(.tg-wrap,main,.tg-main){max-width:560px!important}}
+@media(max-width:430px){html:root:root:root:root:root:root.gender-male body.page-gold-home #workoutCard{min-height:184px!important}html:root:root:root:root:root:root.gender-male body.page-gold-home #workoutCard>.mint-wo-img{width:112px!important;height:164px!important}html:root:root:root:root:root:root.gender-male body.page-gold-home #workoutCard>.tg-wo-bigbtn,html:root:root:root:root:root:root.gender-male body.page-gold-home .mint-start-pill{margin-left:120px!important}}
