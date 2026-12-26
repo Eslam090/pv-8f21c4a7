@@ -295,7 +295,7 @@ else document.documentElement.classList.add('gender-pending');
       var done=items.length>0&&idx.length>=items.length;
       var doing=!done&&idx.length>0;
       if(done)doneMeals++;
-      var names=items.map(function(it){return it.name||""}).filter(Boolean).join(" · ");
+      var names=items.map(function(it){return it.name?it.name+(it.qty?" "+it.qty:""):""}).filter(Boolean).join(" · ");
       var mn=splitMealName(m.name);
       var time=m.time_label?'<span class="tg-time-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>'+esc(m.time_label)+'</span>':"";
       return '<div class="tg-meal-wrap">'

@@ -28,6 +28,29 @@
         return '<a href="'+t[0]+q+'"'+(on?' class="on" aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+t[2]+'</svg><span>'+t[1]+'</span></a>';
       }).join('');
     }
+
+    /* exercise PNG cutouts: character+equipment, start/end pair on DR mat */
+    var ALIAS={'seated-cable-row-neutral-grip':'seated-cable-row'};
+    function exPair(){
+      document.querySelectorAll('figure[data-exlib-slug]:not([data-mint-ex])').forEach(function(fig){
+        fig.setAttribute('data-mint-ex','1');
+        var slug=ALIAS[fig.getAttribute('data-exlib-slug')]||fig.getAttribute('data-exlib-slug');
+        var start='assets/exercises/'+slug+'-start.png',end='assets/exercises/'+slug+'-end.png';
+        var probe=new Image();
+        probe.onload=function(){
+          var wrap=document.createElement('div');wrap.className='mint-ex-pair';
+          fig.parentNode.insertBefore(wrap,fig);
+          [['بداية',start],['نهاية',end]].forEach(function(p){
+            var f=document.createElement('figure');
+            f.innerHTML='<img src="'+p[1]+'" alt="'+p[0]+' التمرين" loading="lazy" decoding="async"><b>'+p[0]+'</b>';
+            wrap.appendChild(f);
+          });
+          fig.remove();
+        };
+        probe.src=start;
+      });
+    }
+    exPair();var en=0,eiv=setInterval(function(){en++;exPair();if(en>40)clearInterval(eiv);},700);
     /* progress: client front/back PNG photos + upload button when missing */
     if(/progress4\.html$/.test(location.pathname)&&!document.querySelector('.mint-body-photos')){
       var host=document.querySelector('#panel-photos')||document.querySelector('main')||document.body;
@@ -41,7 +64,7 @@
       var tries=0;
       var iv=setInterval(function(){
         tries++;
-        var imgs=document.querySelectorAll('#photos img');
+        var all=[].slice.call(document.querySelectorAll('#photos img'));var imgs=[all.filter(function(i){return /أمام/.test(i.alt)})[0],all.filter(function(i){return /خلفي|خلف/.test(i.alt)})[0]];if(!imgs[0]&&all.length)imgs=all;
         if(imgs.length){
           ['أمام','خلف'].forEach(function(l,i){
             if(!imgs[i])return;
