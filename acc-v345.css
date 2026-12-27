@@ -30,3 +30,12 @@ body.tg .tg-goal b,body .tg-goal span,body .tg-goal{overflow-wrap:normal !import
   html:root:root:root body .tg-goal-grid > .tg-goal{
     width:100% !important;min-width:0 !important;padding:12px 14px !important;min-height:0 !important}
 }
+
+/* acc-v348 : one brand mark in the header. The character art (div.hw-char.in-header)
+   sat in the header on some pages and the DR disc on others, so the same app showed
+   two different headers. Header keeps the DR disc everywhere; the character art stays
+   on the day card where it belongs. */
+html:root:root:root body header .hw-char,
+html:root:root:root body .tg-header .hw-char,
+html:root:root:root body header .hw-char.in-header{display:none !important;visibility:hidden !important}
+html:root:root:root body header .v243-dr{display:grid !important;place-items:center !important;flex:0 0 auto !important}
