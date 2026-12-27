@@ -235,12 +235,14 @@ function latinMuscle(ar,name){
 
 var db=null,CID=null,own=true,plan=null,dayEx=[],hit=null,logs=[],prev={},doneSet=new Set(),lastSess=null,sess=null,sessT=null,busy=false,noWeight=false;
 
-function setsOf(x){return Array.isArray(x.sets)?x.sets:[]}
+function setsOf(x){if(Array.isArray(x.sets))return x.sets;var n=Number(lat(x.sets));return isFinite(n)&&n>0?Array.from({length:Math.floor(n)},function(){return{}}):[]}
+function setsCount(x){return (Array.isArray(x.sets)&&x.sets.length)?x.sets.length:(Number(lat(x.sets))||0)}
+function secKey(x){return String((x&&x.section)||"1")}
 function doneCount(x){var n=setsOf(x).length,c=0;for(var i=1;i<=n;i++)if(doneSet.has(x.id+"|"+i))c++;return c}
 function isDone(x){var n=setsOf(x).length;return n>0&&doneCount(x)>=n}
 function totals(){
   var tot=0,done=0,vol=0,ids={};
-  dayEx.forEach(function(x){tot+=setsOf(x).length;done+=doneCount(x);ids[x.id]=1});
+  dayEx.forEach(function(x){tot+=setsCount(x);done+=doneCount(x);ids[x.id]=1});
   logs.forEach(function(l){if(ids[l.exercise_id]&&l.weight!=null&&l.reps!=null&&doneSet.has(l.exercise_id+"|"+l.set_no))vol+=(+l.weight)*(+l.reps)});
   return {tot:tot,done:done,vol:vol,doneEx:dayEx.filter(isDone).length};
 }
@@ -259,9 +261,9 @@ function restSecs(x){
   return 60;
 }
 function dayInfo(){
-  var label=String((dayEx[0]&&dayEx[0].section_label)||"").trim();
+  var label=String((hit&&hit.section_label)||(dayEx[0]&&dayEx[0].section_label)||"").trim();
   var m=lat(label).match(/(?:اليوم|يوم)\s*(\d+)/);
-  var sec=String((hit&&hit.section)||"").trim();
+  var sec=secKey(hit);
   var no=m?parseInt(m[1],10):(/^[A-Ha-h]$/.test(sec)?sec.toUpperCase().charCodeAt(0)-64:(parseInt(sec,10)||1));
   var clean=lat(label).replace(/^\s*(?:اليوم|يوم)\s*\d+\s*[—\-–·:]*\s*/,"").trim();
   return {no:no,title:clean};
@@ -455,7 +457,8 @@ function paintExercise(){
     q(db.from("plan_exercises").select("*").eq("plan_id",plan.id).eq("client_id",CID).order("position")),
     q(db.from("set_logs").select("exercise_id,log_date,set_no,weight,reps,done").eq("client_id",CID).eq("log_date",TODAY).limit(500)),
     q(db.from("set_logs").select("exercise_id,log_date,set_no,weight,reps").eq("client_id",CID).lt("log_date",TODAY).order("log_date",{ascending:false}).limit(800)),
-    q(db.from("workout_sessions").select("started_at,finished_at,duration_min").eq("client_id",CID).order("finished_at",{ascending:false}).limit(1))
+    q(db.from("workout_sessions").select("started_at,finished_at,duration_min").eq("client_id",CID).order("finished_at",{ascending:false}).limit(1)),
+    q(db.from("set_logs").select("exercise_id,log_date").eq("client_id",CID).eq("done",true).order("log_date",{ascending:false}).limit(500))
   ]);
   var all=(R[0]&&R[0].data)||[];
   logs=(R[1]&&R[1].data)||[];
@@ -464,14 +467,27 @@ function paintExercise(){
   if(w){var a=Date.parse(w.started_at),b=Date.parse(w.finished_at);lastSess=(isFinite(a)&&isFinite(b))?Math.max(0,b-a):(w.duration_min||0)*60000}
   hist.forEach(function(h){var e=prev[h.exercise_id]||(prev[h.exercise_id]={date:h.log_date,sets:[]});if(h.log_date===e.date)e.sets.push(h)});
   if(!all.length){showEmpty("لسه مفيش تمارين مسجلة في خطتك.");return}
+  /* current day: same pick as mint-plan.html (group by section; the group
+     after the latest done day, or that same group if it was done today) */
+  var groups=[],byKey={};
+  all.forEach(function(x){var k=secKey(x);if(!byKey[k]){byKey[k]={key:k,items:[]};groups.push(byKey[k])}byKey[k].items.push(x)});
+  var secOf={},lastBy={};
+  all.forEach(function(x){secOf[x.id]=secKey(x)});
+  ((R[4]&&R[4].data)||[]).forEach(function(r){var k=secOf[r.exercise_id];if(k&&(!lastBy[k]||r.log_date>lastBy[k]))lastBy[k]=r.log_date});
+  var pick=groups[0],best=null;
+  groups.forEach(function(g){if(lastBy[g.key]&&(!best||lastBy[g.key]>best.d))best={k:g.key,d:lastBy[g.key]}});
+  if(best){var gi=groups.map(function(g){return g.key}).indexOf(best.k);pick=best.d===TODAY?groups[gi]:groups[(gi+1)%groups.length]}
   if(wantId)hit=all.filter(function(x){return String(x.id)===wantId})[0]||null;
-  if(!hit&&wantSlug)hit=all.filter(function(x){
-    var sl=(window.EXLIB&&window.EXLIB.slugFor)?window.EXLIB.slugFor(x.name||"",x.image_start||""):null;
-    return sl===wantSlug;
-  })[0]||null;
+  if(!hit&&wantSlug){
+    var cands=all.filter(function(x){
+      var sl=(window.EXLIB&&window.EXLIB.slugFor)?window.EXLIB.slugFor(x.name||"",x.image_start||""):null;
+      return sl===wantSlug;
+    });
+    hit=cands.filter(function(x){return secKey(x)===pick.key})[0]||cands[0]||null;
+  }
   if(!hit&&(wantSlug||wantId)){showEmpty("التمرين ده مش موجود في خطتك الحالية.");return}
-  if(!hit)hit=all[0];
-  dayEx=all.filter(function(x){return String(x.section||"")===String(hit.section||"")});
+  if(!hit)hit=(pick&&pick.items[0])||all[0];
+  dayEx=byKey[secKey(hit)].items.slice();
   logs.forEach(function(l){if(l.done!==false)doneSet.add(l.exercise_id+"|"+l.set_no)});
   paintExercise();paintSets();paintStats();paintSess();
   $("loadCard").hidden=true;$("app").hidden=false;

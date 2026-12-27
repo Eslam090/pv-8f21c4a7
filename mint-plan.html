@@ -211,7 +211,7 @@ body.ready .wrap{opacity:1}
         var sn=Array.isArray(x.sets)?x.sets.length:(num(x.sets)||0);
         var rp=repsOf(x.sets);
         var rep=sn?(rp!=null?(sn+' × '+rp):(sn+' مجموعات')):'';
-        return '<div class="ex">'+(rep?'<span class="rep">'+rep+'</span>':'')+
+        return '<div class="ex" data-id="'+String(x.id||'').replace(/"/g,'&quot;')+'">'+(rep?'<span class="rep">'+rep+'</span>':'')+
           '<div class="nm"><b>'+String(x.name||'').replace(/</g,'&lt;')+'</b>'+(x.note?'<small>'+String(x.note).replace(/</g,'&lt;')+'</small>':'')+'</div>'+
           '<div class="th" data-nm="'+String(x.name||'').replace(/"/g,'&quot;')+'">'+
             '<figure class="exfig" aria-label="بداية التمرين"><img alt=""><b>بداية</b></figure>'+
@@ -260,15 +260,16 @@ body.ready .wrap{opacity:1}
         }
       });
     }
-    var firstSlug=null;
+    var firstSlug=null,firstId='';
     document.querySelectorAll('#exlist .ex').forEach(function(row){
       var th=row.querySelector('.th');var slug=th&&th.getAttribute('data-slug');
       if(!slug)return;
-      if(!firstSlug)firstSlug=slug;
-      row.addEventListener('click',function(){location.href='mint-exercise.html?slug='+encodeURIComponent(slug);});
+      var exId=row.getAttribute('data-id')||'';
+      if(!firstSlug){firstSlug=slug;firstId=exId;}
+      row.addEventListener('click',function(){location.href='mint-exercise.html?id='+encodeURIComponent(exId)+'&slug='+encodeURIComponent(slug);});
     });
     var sb=$('startBtn');
-    if(sb){if(firstSlug){sb.addEventListener('click',function(){location.href='mint-exercise.html?slug='+encodeURIComponent(firstSlug);});}else{sb.disabled=true;sb.style.opacity='.55';}}
+    if(sb){if(firstSlug){sb.addEventListener('click',function(){location.href='mint-exercise.html?id='+encodeURIComponent(firstId)+'&slug='+encodeURIComponent(firstSlug);});}else{sb.disabled=true;sb.style.opacity='.55';}}
     document.body.classList.add('ready');
   })().catch(function(){document.body.classList.add('ready');});
   setTimeout(function(){document.body.classList.add('ready');},2500);
