@@ -228,8 +228,10 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-
 
     // weight: latest weight_logs first (same as home/progress);
     // checkins only when there is no weight log at all
-    var wsrc=WL.some(function(x){return num(x.weight)!=null})?WL.map(function(x){return{v:num(x.weight),d:String(x.log_date||'').slice(0,10)}})
-      :CK.map(function(x){return{v:num(x.weight),d:String(x.week_date||'').slice(0,10)}});
+    var _wm=new Map();
+    CK.forEach(function(x){var v=num(x.weight),d=String(x.week_date||'').slice(0,10);if(v!=null&&d)_wm.set(d,{v:v,d:d})});
+    WL.forEach(function(x){var v=num(x.weight),d=String(x.log_date||'').slice(0,10);if(v!=null&&d)_wm.set(d,{v:v,d:d})});
+    var wsrc=Array.from(_wm.values());
     wsrc=wsrc.filter(function(x){return x.v!=null&&x.d}).sort(function(a,b){return a.d<b.d?1:-1});
     var best=wsrc[0]||null;
     if(best){set('wNow',best.v+' كجم')}else{set('wNow',NA);$('wNow').classList.add('na')}
@@ -403,5 +405,5 @@ html.gold-male .logout{margin-bottom:28px!important}
   }catch(e){}})();
 })();
 </script>
-<script src="drfit-sync.js?v=2"></script></body>
+<script src="drfit-sync.js?v=3"></script></body>
 </html>
