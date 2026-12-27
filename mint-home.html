@@ -21,7 +21,10 @@
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:"Cairo","Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:96px}
-.wrap{max-width:520px;margin:0 auto;padding:14px var(--pad) 0}
+.wrap{max-width:520px;margin:0 auto;padding:14px var(--pad) 0;opacity:0;transition:opacity .18s ease}
+body.ready .wrap{opacity:1}
+body.ready .skel{display:none}
+.skel{position:fixed;inset:0;background:var(--bg);z-index:5}
 /* header */
 .hd{display:flex;align-items:center;gap:12px;padding:6px 0 14px}
 .hd .bell{order:3}.hd .mid{order:2}.hd .dr{order:1}
@@ -76,6 +79,7 @@ body{background:var(--bg);color:var(--ink);font-family:"Cairo","Tajawal",system-
 </style>
 </head>
 <body>
+<div class="skel" aria-hidden="true"></div>
 <div class="wrap">
   <div class="hd">
     <button class="bell" type="button" aria-label="الإشعارات"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
@@ -169,12 +173,20 @@ body{background:var(--bg);color:var(--ink);font-family:"Cairo","Tajawal",system-
     try{
       var wp=await db.from('workout_plans').select('id,title').eq('client_id',u.id).order('created_at',{ascending:false}).limit(1);
       if(wp.data&&wp.data[0]){
-        var pe=await db.from('plan_exercises').select('id').eq('plan_id',wp.data[0].id);
-        var cnt=pe.data?pe.data.length:0;
-        if(cnt) t('woMeta',(wp.data[0].title||'تمرين النهاردة')+' · '+cnt+' تمارين');
+        var pe=await db.from('plan_exercises').select('section,section_label,position,sets').eq('plan_id',wp.data[0].id).order('position');
+        var rows=pe.data||[], secs=[], map={};
+        rows.forEach(function(r){var s=r.section||''; if(!map[s]){map[s]=[];secs.push(s);} map[s].push(r);});
+        if(secs.length){
+          var idx=new Date().getDay()%secs.length, sec=secs[idx], list=map[sec];
+          var lab=(list[0]&&list[0].section_label)||'جلسة النهاردة';
+          var sets=list.reduce(function(a,r){return a+((Array.isArray(r.sets)&&r.sets.length)?r.sets.length:(+r.sets||0));},0);
+          t('woMeta',lab+' · '+list.length+' تمارين · '+sets+' مجموعات');
+        }
       }
     }catch(e){}
-  })().catch(function(){t('sub','في حاجة مش راضية تحمّل، حدّث الصفحة.');});
+    document.body.classList.add('ready');
+  })().catch(function(){t('sub','في حاجة مش راضية تحمّل، حدّث الصفحة.');document.body.classList.add('ready');});
+  setTimeout(function(){document.body.classList.add('ready');},2500);
 })();
 </script>
 <script src="hero-char.js?v=23"></script>
