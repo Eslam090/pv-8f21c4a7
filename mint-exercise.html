@@ -17,20 +17,20 @@
 :root{--bg:#F6F5F1;--card:#FFFFFF;--ink:#222226;--muted:#6F6B67;--line:#EEEEEE;--mint:#B4E4D2;--mint-ink:#0F4B39;--mint-soft:#D7F6EA;--stat:#F3F2F1;--r:22px;--pad:14px;--gap:9px;--shadow:0 8px 18px rgba(40,36,32,.06);--font:"Noto Kufi Arabic","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .wrap{max-width:520px;margin:0 auto;padding:14px var(--pad) 0}
 .hd2{display:flex;align-items:center;gap:10px;padding:4px 0 12px}
 .hd2 .back{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow);flex:0 0 auto;text-decoration:none}
 .hd2 .back svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .hd2 .mid{flex:1 1 auto;text-align:center;min-width:0}
-.hd2 h1{margin:0;font-size:20px;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr}
+.hd2 h1{margin:0;font-size:27px;font-weight:700;line-height:1.18;direction:ltr;overflow-wrap:anywhere}
 .hd2 p{margin:3px 0 0;font-size:12px;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hd2 .ava{position:relative;width:44px;height:44px;border-radius:50%;border:2px solid #D9A441;background:#F6F2EA;overflow:hidden;flex:0 0 auto}
 .hd2 .ava img{position:absolute !important;inset:0 !important;width:100%;height:100%;object-fit:contain;object-position:bottom center;transform:scale(1.15);transform-origin:bottom center}
 .card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:11px;margin:0 0 var(--gap)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:14px;overflow:hidden;background:#EFEDE9}
 .pane{position:relative;background:#EFEDE9;aspect-ratio:5/6;overflow:hidden}
-.pane img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transform:scale(1.12);transform-origin:center}
+.pane img{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
 .pane .tag{position:absolute;inset-inline:0;bottom:6px;display:flex;justify-content:center}
 .pane .tag b{background:#fff;color:var(--ink);border-radius:999px;padding:3px 12px;font-size:11px;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.08)}
 .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:9px 0 0}
@@ -41,6 +41,8 @@ h2{margin:0;font-size:15.5px;font-weight:700}
 .steps{margin:8px 0 0;display:flex;flex-direction:column;gap:6px}
 .step{display:flex;align-items:flex-start;gap:8px;background:var(--stat);border-radius:12px;padding:8px 10px;font-size:11.5px;line-height:1.5;color:var(--ink)}
 .step i{width:18px;height:18px;border-radius:50%;background:#fff;color:var(--mint-ink);display:grid;place-items:center;font-style:normal;font-size:10.5px;font-weight:700;flex:0 0 auto}
+.note{display:none;margin:8px 2px 0;font-size:10.5px;font-weight:500;color:var(--muted);text-align:right}
+.note.on{display:block}
 .cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;margin:10px 0 0;border:0;border-radius:999px;background:#BAEAD2;color:#0B3A29;font-family:inherit;font-size:14.5px;font-weight:700;text-decoration:none}
 .cta svg{width:18px;height:18px;stroke:#0B3A29;fill:none;stroke-width:1.8;stroke-linejoin:round}
 .na{color:var(--muted)}
@@ -79,6 +81,7 @@ h2{margin:0;font-size:15.5px;font-weight:700}
       <span class="chip" id="cSets"><svg viewBox="0 0 24 24"><path d="M6.8 6.8v10.4M17.2 6.8v10.4M3.9 9.4v5.2M20.1 9.4v5.2M6.8 12h10.4"/></svg><span>—</span></span>
       <span class="chip na" id="cMuscle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span>مش متاح دلوقتي</span></span>
     </div>
+    <p class="note" id="exNote"></p>
   </div>
 
   <div class="card">
@@ -90,7 +93,7 @@ h2{margin:0;font-size:15.5px;font-weight:700}
 <div class="sheet" id="sheet"><div class="inner">
   <div class="shd"><b id="shTitle">سجل مجموعاتك</b><button class="x" id="shClose" type="button" aria-label="إغلاق">×</button></div>
   <div class="fld"><label>الوزن (كجم)</label><input id="inW" type="number" inputmode="decimal" step="0.5" placeholder="—"></div>
-  <div class="fld"><label>العدات</label><input id="inR" type="number" inputmode="numeric" placeholder="—"></div>
+  <div class="fld"><label>العدة</label><input id="inR" type="number" inputmode="numeric" placeholder="—"></div>
   <div class="fld"><label>المجموعة</label><input id="inS" type="number" inputmode="numeric" min="1" value="1"></div>
   <button class="cta2" id="shSave" type="button">احفظ المجموعة</button>
   <p class="msg" id="shMsg"></p>
@@ -146,7 +149,8 @@ h2{margin:0;font-size:15.5px;font-weight:700}
     $('cRest').querySelector('span').textContent='راحة 60 ثانية';
     var C=(window.EXCONTENT||{})[slug||''];
     if(C&&C.a){$('exAr').textContent=C.a}
-    if(C&&C.m){$('cMuscle').classList.remove('na');$('cMuscle').querySelector('span').textContent=C.m}
+    if(ar){var nt=$('exNote');nt.textContent=ar;nt.classList.add('on')}
+    if(C&&C.m){$('cMuscle').classList.remove('na');$('cMuscle').querySelector('span').textContent='عضلة '+String(C.m).replace(/\s*\([^)]*\)/g,'').trim()}
     if(C&&C.s&&C.s.length){
       $('steps').innerHTML=C.s.map(function(t,i){return '<div class="step"><i>'+(i+1)+'</i><span>'+t+'</span></div>'}).join('');
     }
