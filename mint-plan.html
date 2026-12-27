@@ -153,7 +153,7 @@ section[data-planfix]{padding:6px 12px}
     <div class="txt">
       <p class="k" id="dayK">تمرين اليوم</p>
       <h1 id="dayTitle"></h1>
-      <p class="meta" id="dayMeta"></p>
+      <div id="heroDone"></div><p class="meta" id="dayMeta"></p>
       <div class="chips" id="chipsRow"><span class="chip"><svg viewBox="0 0 24 24"><path d="M6.8 6.8v10.4M17.2 6.8v10.4M3.9 9.4v5.2M20.1 9.4v5.2M6.8 12h10.4"/></svg><span id="chipSets"></span></span><span class="chip"><svg viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span id="chipEx"></span></span></div>
       <button class="btn" type="button" id="startBtn">ابدأ التمرين <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
     </div>
@@ -204,9 +204,9 @@ section[data-planfix]{padding:6px 12px}
     if(plan){try{var er=await db.from('plan_exercises').select('id,section,section_label,position,name,sets,note').eq('plan_id',plan.id).eq('client_id',CID).order('position');ex=er.data||[];}catch(e){}}
     var groups=[],byKey={};
     ex.forEach(function(x){var k=String(x.section||'1');if(!byKey[k]){byKey[k]={key:k,label:x.section_label||'',items:[]};groups.push(byKey[k]);}byKey[k].items.push(x);});
-    var lastBy={};
+    var lastBy={},doneTodayIds={};
     try{var sl=await db.from('set_logs').select('exercise_id,log_date').eq('client_id',CID).eq('done',true).order('log_date',{ascending:false}).limit(500);
-      if(!sl.error){var secOf={};ex.forEach(function(x){secOf[x.id]=String(x.section||'1');});(sl.data||[]).forEach(function(r){var k=secOf[r.exercise_id];if(k&&(!lastBy[k]||r.log_date>lastBy[k]))lastBy[k]=r.log_date;});}
+      if(!sl.error){var secOf={};ex.forEach(function(x){secOf[x.id]=String(x.section||'1');});(sl.data||[]).forEach(function(r){if(r.log_date===new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10))doneTodayIds[r.exercise_id]=1;var k=secOf[r.exercise_id];if(k&&(!lastBy[k]||r.log_date>lastBy[k]))lastBy[k]=r.log_date;});}
     }catch(e){}
     var pick=groups[0],pickDone=false;
     if(groups.length){var today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);var best=null;
@@ -220,6 +220,8 @@ section[data-planfix]{padding:6px 12px}
       if($('sectTitle'))$('sectTitle').textContent=isToday?'تمارين اليوم':'تمارين '+dayName;
       var title=(pick&&pick.label?pick.label:'').replace(/^اليوم\s*\d+\s*·\s*/,'')||'لسه مفيش تمرين في خطتك.';
       $('dayTitle').textContent=title;
+      var isRest=/rest|راحة|استشفاء/i.test(title)||((pick&&pick.items)||[]).some(function(x){return /rest day|يوم راحة/i.test(x.name||'');});
+      var hd=$('heroDone');if(hd)hd.innerHTML=isRest?'<span class="donebadge"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>تم · يوم راحة</span>':(pickDone?'<span class="donebadge"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>تم · خلصت تمرين النهاردة</span>':'');
       var items=(pick&&pick.items)||[];
       var setsN=items.reduce(function(a,x){return a+((Array.isArray(x.sets)&&x.sets.length)?x.sets.length:(num(x.sets)||0));},0);
       var estMin=setsN?Math.round(setsN*3.75):0;
@@ -243,15 +245,23 @@ section[data-planfix]{padding:6px 12px}
           var rep=sn?(rp!=null?(sn+' × '+rp):(sn+' مجموعات')):'';
           var nmLen=String(x.name||'').length;var nmCls=nmLen>24?' class="xxlong"':(nmLen>20?' class="xlong"':(nmLen>15?' class="long"':''));
           var cue=cueOf(x.note);
-          return '<div class="ex" data-exid="'+String(x.id||'').replace(/"/g,'&quot;')+'"><span class="no">'+(i+1)+'</span>'+(rep?'<span class="rep">'+rep+'</span>':'')+
+          var restRow=isRest||/rest day|يوم راحة/i.test(x.name||'');
+          var doneRow=doneTodayIds[x.id]||restRow;
+          var moon='<svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 1 0 10.5 10.5z"/></svg>';
+          var figs=restRow?
+              '<figure class="exfig rest" aria-label="يوم راحة">'+moon+'<div data-char="calm"></div><b>راحة</b></figure>'+
+              '<figure class="exfig rest" aria-label="استشفاء">'+moon+'<div data-char="calm"></div><b>استشفاء</b></figure>'
+            : '<figure class="exfig" aria-label="بداية التمرين"><img alt=""><b>بداية</b></figure>'+
+              '<figure class="exfig" aria-label="نهاية التمرين"><img alt=""><b>نهاية</b></figure>';
+          return '<div class="ex" data-exid="'+String(x.id||'').replace(/"/g,'&quot;')+'"><span class="no">'+(i+1)+'</span>'+(rep&&!restRow?'<span class="rep">'+rep+'</span>':'')+
+            (doneRow?'<span class="donebadge"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>تم</span>':'')+
             '<div class="nm"><b'+nmCls+'>'+String(x.name||'').replace(/</g,'&lt;')+'</b>'+(cue?'<small>'+cue.replace(/</g,'&lt;')+'</small>':'')+'</div>'+
-            '<div class="th" data-nm="'+String(x.name||'').replace(/"/g,'&quot;')+'">'+
-              '<figure class="exfig" aria-label="بداية التمرين"><img alt=""><b>بداية</b></figure>'+
-              '<figure class="exfig" aria-label="نهاية التمرين"><img alt=""><b>نهاية</b></figure>'+
+            '<div class="th" data-nm="'+String(x.name||'').replace(/"/g,'&quot;')+'">'+figs+
             '</div></div>';
         }).join('');
         var figs=[].slice.call(document.querySelectorAll('.th'));
         figs.forEach(function(th){
+          if(th.querySelector('.exfig.rest'))return;
           var nm=th.getAttribute('data-nm')||'';
           var slug=(window.EXLIB&&window.EXLIB.slugFor)?window.EXLIB.slugFor(nm,''):null;
           if(!slug&&window.TRAINEE_GENDER==='male'&&/lat\s*pulldown/i.test(nm))slug='wide-grip-lat-pulldown';
@@ -303,12 +313,14 @@ section[data-planfix]{padding:6px 12px}
           }
         });
       }
+      if(window.HERO_CHAR&&window.HERO_CHAR.refresh)window.HERO_CHAR.refresh();
       var firstSlug=null,firstId=null;
       document.querySelectorAll('#exlist .ex').forEach(function(row){
         var th=row.querySelector('.th');var slug=th&&th.getAttribute('data-slug');
         var exid=row.getAttribute('data-exid')||'';
         if(!slug&&!exid)return;
         if(!firstSlug&&slug){firstSlug=slug;firstId=exid;}
+        if(row.querySelector('.exfig.rest'))return;
         row.addEventListener('click',function(){location.href='mint-exercise.html?slug='+encodeURIComponent(slug||'')+(exid?'&id='+encodeURIComponent(exid):'')+(preview?'&client='+encodeURIComponent(CID):'');});
       });
       var sb=$('startBtn');
@@ -375,7 +387,18 @@ html.gender-male:not(.gender-female) .nav a.on::before{background:linear-gradien
    if(apply(g)){try{localStorage.setItem('drfit-gender',JSON.stringify({id:cid,g:g}))}catch(e){}}
  }catch(e){}})();
 })();</script>
-<script src="drfit-sync.js?v=3"></script></body>
+<script src="drfit-sync.js?v=3"></script><style id="rest-done-v1">
+.ex .exfig.rest{background:radial-gradient(120% 140% at 50% 0%,#3a3a3a 0%,#1c1c1c 70%)}
+.ex .exfig.rest [data-char]{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.ex .exfig.rest [data-char] img{height:96%;width:auto;max-width:88%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.ex .exfig.rest .moon{position:absolute;top:6px;inset-inline-start:8px;width:20px;height:20px;color:#F6D98B;z-index:2}
+.donebadge{display:inline-flex;align-items:center;gap:5px;background:#2F9E6B;color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:4px 12px;box-shadow:0 4px 10px rgba(47,158,107,.35)}
+.donebadge svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ex .donebadge{position:absolute;top:8px;inset-inline-end:8px;z-index:4}
+.ex{position:relative}
+#heroDone{margin-top:8px}
+</style>
+</body>
 </html>
 
 <style id="ex-img-gold-small">
