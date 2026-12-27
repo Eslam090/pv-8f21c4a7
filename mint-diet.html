@@ -64,7 +64,10 @@ body.ready .wrap{opacity:1}
 .mcard li i svg{width:11px;height:11px;display:none}
 .mcard li.on i svg{display:block}
 .mcard li.on i{background:#57C79E;border-color:#57C79E}
-.mcard .pill{display:block;margin-top:6px;text-align:center;background:var(--mint-soft);color:var(--mint-ink);border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:700}
+.mcard .mbody{display:grid;grid-template-columns:minmax(0,1fr) 66px;gap:6px;align-items:start}
+.mcard .mside{display:flex;flex-direction:column;gap:5px;min-width:0}
+.mcard .plate{width:100%;height:56px;object-fit:contain;display:block}
+.mcard .pill{display:block;text-align:center;background:var(--mint-soft);color:var(--mint-ink);border-radius:999px;padding:5px 6px;font-size:12px;font-weight:700;white-space:nowrap}
 .shophead{display:flex;align-items:center;gap:8px;margin:0 0 8px}
 .shophead h2{margin:0;font-size:17px}
 .grows{display:flex;flex-direction:column}
@@ -186,15 +189,71 @@ body.ready .wrap{opacity:1}
     $('wVal').textContent=wErr?'مش متاح':((cups==null?0:cups)+' / 8');
     var drops=$('drops');drops.innerHTML='';
     for(var i=0;i<8;i++){var d=document.createElement('i');if(cups!=null&&i<cups)d.className='on';drops.appendChild(d);}
+    function dishKey(text){
+      var t=String(text||'');
+      function has(w){return w.some(function(k){return t.indexOf(k)>-1})}
+      if(has(["فراولة","شوكولاتة"]))return "yogurt-strawberry-chocolate";
+      if(has(["زبادي"])&&has(["فول سوداني","توست"]))return "yogurt-peanut-toast";
+      if(has(["فول مدمس","فول"]))return "foul";
+      if(has(["توست"])&&has(["فاصوليا"]))return "eggs-toast-beans";
+      if(has(["شوفان"])&&has(["موز"]))return "breakfast-banana";
+      if(has(["شوفان"]))return "breakfast";
+      if(has(["تفاح","تفاحة"])&&has(["لوز"]))return "apple-almonds";
+      if(has(["زبادي"])&&has(["تفاح","تفاحة"]))return "yogurt-apple";
+      if(has(["زبادي"])&&has(["مكسرات"]))return "yogurt-nuts-honey";
+      if(has(["زبادي"])&&has(["عسل","لوز"]))return "yogurt-honey-almond";
+      if(has(["زبادي"])&&has(["موز","تمر"]))return "yogurt-banana";
+      if(has(["لحم","بقري"])&&has(["بطاطا"]))return "beef-sweet-potato";
+      if(has(["لحم","بقري"]))return "beef-potato-veg";
+      if(has(["فراخ","فرخة"])&&has(["بطاطس"]))return "chicken-potato-beans";
+      if(has(["فراخ","فرخة"]))return "chicken-rice";
+      if(has(["سمك","بلطي"]))return "fish-rice-veg";
+      if(has(["تونة"])&&has(["بطاطس"]))return "tuna-potato";
+      if(has(["تونة"])&&has(["عيش","خبز","توست"]))return "tuna-bread";
+      if(has(["تونة"]))return "tuna-yogurt-salad";
+      if(has(["جبن","جبنة","قريش"])&&has(["طماطم"]))return "cottage-veg";
+      if(has(["جبن","جبنة","قريش"]))return "cottage-cucumber";
+      if(has(["بطاطس"]))return "potato";
+      if(has(["فطار","إفطار"]))return "breakfast";
+      if(has(["غدا","غداء"]))return "chicken-rice";
+      if(has(["عشا","عشاء"]))return "tuna-potato";
+      return "yogurt-banana";
+    }
+    var __dishLoading={};
+    function loadDish(key,cb){
+      window.__MALE_DISHES=window.__MALE_DISHES||{};
+      if(window.__MALE_DISHES[key]){cb(window.__MALE_DISHES[key]);return}
+      if(__dishLoading[key]){__dishLoading[key].push(cb);return}
+      __dishLoading[key]=[cb];
+      var sc=document.createElement('script');sc.src='male-dish-'+key+'.js?v=208';sc.async=true;
+      sc.onload=function(){var v=window.__MALE_DISHES[key];(__dishLoading[key]||[]).forEach(function(f){f(v)});delete __dishLoading[key]};
+      sc.onerror=function(){delete __dishLoading[key]};
+      document.body.appendChild(sc);
+    }
+    function paintDishes(){
+      var cards=document.querySelectorAll('#meals .mcard');
+      for(var i=0;i<cards.length;i++){
+        (function(card){
+          var img=card.querySelector('.plate');if(!img)return;
+          var key=dishKey(card.textContent);
+          if(img.getAttribute('data-dish')===key)return;
+          img.setAttribute('data-dish',key);
+          loadDish(key,function(src){
+            if(src&&img.getAttribute('data-dish')===key){img.src=src}else{img.style.visibility='hidden'}
+          });
+        })(cards[i]);
+      }
+    }
     if(meals.length){
       $('meals').innerHTML=meals.map(function(m){
         var items=(m.items||[]).slice(0,6).map(function(it){return '<li class="on"><span>'+String(it.name||'').replace(/</g,'&lt;')+'</span><i><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.4 6.2l2.3 2.3 4.9-5" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></i></li>';}).join('');
         var kc=(m.items||[]).reduce(function(a,it){return a+(num(it.kcal)||0);},0);
-        return '<div class="mcard"><h3>'+String(m.name||'').replace(/</g,'&lt;')+'</h3><ul>'+items+'</ul><span class="pill">'+Math.round(kc)+' سعره</span></div>';
+        return '<div class="mcard"><h3>'+String(m.name||'').replace(/</g,'&lt;')+'</h3><div class="mbody"><ul>'+items+'</ul><div class="mside"><img class="plate" alt=""><span class="pill">'+Math.round(kc)+' سعره</span></div></div></div>';
       }).join('');
     } else {
       $('meals').innerHTML='<div class="card empty" style="grid-column:1/-1">لسه مفيش وجبات في خطتك.</div>';
     }
+    paintDishes();
     try{
       var seen={},names=[];
       meals.forEach(function(m){(m.items||[]).forEach(function(it){var nm=String(it.name||'').trim();if(!nm||seen[nm])return;seen[nm]=1;names.push(nm);});});
