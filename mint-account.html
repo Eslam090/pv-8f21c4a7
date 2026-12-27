@@ -23,7 +23,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;padding-bottom:calc(128px + env(safe-area-inset-bottom))}
 .wrap{max-width:520px;margin:0 auto;padding:14px var(--pad) 0}
 button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 
@@ -32,7 +32,7 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 .face{border-radius:50%;background:#0B0B10;border:2px solid var(--gold);overflow:hidden;flex:0 0 auto;position:relative}
 .face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 10%;transform:scale(1.68);visibility:hidden}
 .face.show img{visibility:visible}
-.hd .face{width:56px;height:56px;margin-top:2px}
+.hd .face{width:56px;height:56px;margin-top:2px;order:1}.hd .mid{order:2}.hd .bell{order:3}
 .hd .mid{flex:1 1 auto;text-align:center;min-width:0;padding-top:4px}
 .hd h1{margin:0;font-size:34px;font-weight:800;line-height:1.2}
 .hd p{margin:5px 0 0;font-size:13px;letter-spacing:-.2px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -220,11 +220,13 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
     var wQ=Q(db.from('weight_logs').select('weight,log_date').eq('user_id',u.id).order('log_date',{ascending:false}).limit(40));
     var cQ=Q(db.from('checkins').select('*').eq('user_id',u.id).order('week_date',{ascending:false}).limit(60));
     var tQ=Q(db.from('coach_targets').select('target').eq('client_id',u.id).eq('metric','weight').limit(1));
+    var wpQ=Q(db.from('workout_plans').select('title').eq('client_id',u.id).order('created_at',{ascending:false}).limit(1));
     var P={},WL=[],CK=[],TG=[];
     try{var r=await pQ;P=r.data||{}}catch(e){}
     try{var r2=await wQ;WL=(r2.data||[])}catch(e){}
     try{var r3=await cQ;CK=(r3.data||[])}catch(e){}
     try{var r4=await tQ;TG=(r4.data||[])}catch(e){}
+    var WP=[];try{var r5=await wpQ;WP=(r5.data||[])}catch(e){}
     window.__acc={P:P,CK:CK,TG:TG,db:db,u:u};
 
     /* male face only on a male account; never flash it on a female one */
@@ -239,19 +241,23 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 
     /* subscription chip from real fields only: an explicit active status,
        else the real package label, else honestly unrecorded. Never invented. */
-    var sub=String(P.subscription_status||P.status||'').trim().toLowerCase();
-    var pkg=String(P.package_label||P.package||P.plan_name||'').trim();
+    var sub=String(P.subscription_status||P.sub_status||P.subscription||P.status||'').trim().toLowerCase();
+    var pkg=String(P.package_label||P.package||P.package_name||P.plan_name||P.plan||(WP[0]&&WP[0].title)||'').trim();
+    var endD=String(P.subscription_end||P.sub_end||P.expires_at||P.end_date||'').slice(0,10);
     var chip=$('pSub');
-    if(/^(active|paid|شغال|مفعّل|مفعل)$/.test(sub)){chip.classList.remove('off');set('pSubTxt','اشتراكك شغال')}
+    if(/^(active|paid|شغال|مفعّل|مفعل)$/.test(sub)||P.active===true||P.is_active===true){chip.classList.remove('off');set('pSubTxt','اشتراكك شغال')}
     else if(/^(expired|inactive|cancelled|canceled|منتهي|متوقف)$/.test(sub)){chip.classList.add('off');set('pSubTxt','الاشتراك مش شغال')}
-    else if(pkg){chip.classList.add('off');set('pSubTxt',pkg)}
+    else if(endD&&endD>=new Date().toISOString().slice(0,10)){chip.classList.remove('off');set('pSubTxt','اشتراكك شغال')}
+    else if(endD){chip.classList.add('off');set('pSubTxt','الاشتراك خلص')}
+    else if(pkg){chip.classList.remove('off');set('pSubTxt',pkg)}
     else{chip.classList.add('off');set('pSubTxt','الاشتراك مش متسجل')}
 
     /* weight: latest real reading (logs + checkins), weekly delta only when
        a real reading exists 5-14 days before it (closest to 7) */
-    var readings=[];
-    WL.forEach(function(x){var v=num(x.weight),d=String(x.log_date||'').slice(0,10);if(v!=null&&d)readings.push({v:v,d:d})});
-    CK.forEach(function(x){var v=num(x.weight),d=String(x.week_date||'').slice(0,10);if(v!=null&&d)readings.push({v:v,d:d})});
+    var wMap=new Map();
+    CK.forEach(function(x){var v=num(x.weight),d=String(x.week_date||'').slice(0,10);if(v!=null&&d)wMap.set(d,v)});
+    WL.forEach(function(x){var v=num(x.weight),d=String(x.log_date||'').slice(0,10);if(v!=null&&d)wMap.set(d,v)});
+    var readings=Array.from(wMap.entries()).map(function(e){return {v:e[1],d:e[0]}});
     readings.sort(function(a,b){return a.d<b.d?1:-1});
     var best=readings[0]||null;
     if(best){$('wNow').innerHTML='<span class="num">'+fmt(best.v)+'</span> <small>كجم</small>'}
