@@ -17,7 +17,7 @@
 :root{--bg:#F7F4EF;--card:#FFFFFF;--ink:#222226;--muted:#6F6B67;--line:#EEEEEE;--mint:#ADE3CC;--mint-ink:#0F4B39;--mint-soft:#D7F6EA;--stat:#F3F2F1;--r:24px;--pad:16px;--gap:12px;--shadow:0 8px 18px rgba(40,36,32,.06);--font:"Readex Pro",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+body{font-variant-numeric:tabular-nums;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 .wrap{max-width:520px;margin:0 auto;padding:14px var(--pad) 0}
 .hd2{display:flex;align-items:center;gap:10px;padding:4px 0 14px}
 .hd2 .bell{order:3;width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow);flex:0 0 auto;text-decoration:none}
@@ -36,24 +36,24 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-
 .wval small{font-size:13px;font-weight:600;color:var(--muted);margin-inline-start:4px}
 .wupd{font-size:11px;font-weight:500;color:var(--muted);margin:3px 0 0}
 .chart{margin:8px 0 0;position:relative}
-.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart svg{display:block;width:100%;height:auto;overflow:visible;direction:ltr}
 .ax{display:flex;justify-content:space-between;font-size:9.5px;font-weight:500;color:var(--muted);padding:0 0 0 2px}
 .ylab{position:absolute;left:0;width:26px;display:flex;flex-direction:column;justify-content:space-between;font-size:9px;color:var(--muted);pointer-events:none}
 h2{margin:0;font-size:19px;font-weight:800}
-.body2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:9px 0 0}
-.mrows{display:flex;flex-direction:column;gap:7px}
-.mrow{display:flex;align-items:center;justify-content:space-between;background:var(--stat);border-radius:16px;padding:13px 11px;min-height:50px;box-sizing:border-box;font-size:15px;font-weight:500;color:var(--muted)}
+.body2{display:grid;grid-template-columns:1.18fr .82fr;gap:9px;margin:9px 0 0}
+.mrows{display:flex;flex-direction:column;gap:7px;height:100%}
+.mrow{flex:1;display:flex;align-items:center;justify-content:space-between;background:var(--stat);border-radius:16px;padding:13px 10px;min-height:50px;box-sizing:border-box;font-size:15px;font-weight:500;color:var(--muted)}
 .mrow{gap:6px}.mrow b{font-size:15px;font-weight:700;color:var(--ink);direction:ltr;white-space:nowrap}
 .mrow b small{font-size:10.5px;font-weight:600;color:var(--muted);margin-inline-start:3px}
-.slots{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.slot{background:var(--stat);border-radius:16px;padding:10px 4px 8px;min-height:48px;text-align:center;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:5px}
-.slot .fig{width:100%;height:72px;border-radius:9px;background:#EFEDE9;display:grid;place-items:center;overflow:hidden}
-.slot .fig img{width:100%;height:100%;object-fit:contain;object-position:center bottom;transform:scale(1.06)}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:7px;height:100%}
+.slot{background:var(--stat);border-radius:16px;padding:10px 3px 8px;min-height:48px;height:100%;text-align:center;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:5px}
+.slot .fig{width:100%;flex:1 1 auto;min-height:72px;border-radius:9px;background:#EFEDE9;display:grid;place-items:center;overflow:hidden}
+.slot .fig img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 .slot .fig svg{width:22px;height:22px;stroke:#B9B5AE;fill:none;stroke-width:1.6}
 .slot b{font-size:12px;font-weight:700}
-.slot span{font-size:10.5px;font-weight:700;color:var(--mint-ink);background:var(--mint-soft);border-radius:999px;padding:5px 9px;white-space:nowrap}
+.slot span{font-size:10px;font-weight:700;color:var(--mint-ink);background:var(--mint-soft);border-radius:999px;padding:5px 7px;white-space:nowrap;line-height:1.3}
 .lhead{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}
-.day{font-size:10.5px;font-weight:700;color:var(--muted);background:var(--stat);border-radius:999px;padding:4px 9px}
+.day{font-size:10.5px;white-space:nowrap;font-weight:700;color:var(--muted);background:var(--stat);border-radius:999px;padding:4px 9px}
 .ticks{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 .tick{display:flex;align-items:center;justify-content:center;gap:5px;background:var(--stat);border-radius:999px;padding:8px 6px;min-height:50px;box-sizing:border-box;font-size:13px;font-weight:600;color:var(--muted)}
 .tick i{width:14px;height:14px;border-radius:50%;background:#DCD9D4;display:grid;place-items:center;font-style:normal;font-size:9px;color:#fff}
@@ -71,9 +71,9 @@ h2{margin:0;font-size:19px;font-weight:800}
 <body>
 <div class="wrap">
   <div class="hd2">
-    <a class="bell" href="mint-notifications.html" aria-label="الإشعارات"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></a>
-    <div class="mid"><h1>تقدمي</h1><p>تابع تطورك شهر بشهر</p></div>
     <div class="ava" data-char="flex" aria-hidden="true"></div>
+    <div class="mid"><h1>تقدمي</h1><p>تابع تطورك شهر بشهر</p></div>
+    <a class="bell" href="mint-notifications.html" aria-label="الإشعارات"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></a>
   </div>
 
   <div class="card">
@@ -87,7 +87,7 @@ h2{margin:0;font-size:19px;font-weight:800}
     </div>
     <div class="chart">
       
-      <svg id="chart" viewBox="0 0 320 130" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <svg id="chart" viewBox="0 0 296 150" aria-hidden="true"></svg>
       
     </div>
   </div>
@@ -117,7 +117,7 @@ h2{margin:0;font-size:19px;font-weight:800}
   <a href="mint-home.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>الرئيسية</span></a>
   <a href="mint-plan.html"><svg viewBox="0 0 24 24"><path d="M6.8 6.8v10.4M17.2 6.8v10.4M3.9 9.4v5.2M20.1 9.4v5.2M6.8 12h10.4"/></svg><span>التمرين</span></a>
   <a href="mint-diet.html"><svg viewBox="0 0 24 24"><path d="M12 7c-2-3-6-3-7 0-1 3 2 4 2 7a4 4 0 0 0 5 4"/><path d="M12 7c2-3 6-3 7 0 1 3-2 4-2 7a4 4 0 0 1-5 4"/><path d="M12 7v11"/></svg><span>الأكل</span></a>
-  <a href="mint-progress.html" class="on"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><span>تقدمي</span></a>
+  <a href="mint-progress.html" class="on" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><span>تقدمي</span></a>
   <a href="mint-account.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>حسابي</span></a>
 </nav>
 <script>
@@ -131,16 +131,20 @@ h2{margin:0;font-size:19px;font-weight:800}
     var s=await db.auth.getSession();
     var u=s&&s.data&&s.data.session&&s.data.session.user;
     if(!u){location.replace('login.html');return}
+    var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    var uid=(window.TG_COACH&&window.TG_CID)?window.TG_CID:u.id;
     var WL=[],CK=[];
-    try{var rp=await db.from('profiles').select('gender').eq('id',u.id).maybeSingle();
+    try{var rp=await db.from('profiles').select('gender').eq('id',uid).maybeSingle();
         if(rp&&rp.data&&rp.data.gender)window.TRAINEE_GENDER=rp.data.gender;}catch(e){}
-    try{var r=await db.from('weight_logs').select('weight,log_date').eq('user_id',u.id).order('log_date',{ascending:false}).limit(365);WL=r.data||[]}catch(e){}
-    try{var r2=await db.from('checkins').select('*').eq('user_id',u.id).order('week_date',{ascending:false}).limit(60);CK=r2.data||[]}catch(e){}
+    try{var r=await db.from('weight_logs').select('weight,log_date').eq('user_id',uid).order('log_date',{ascending:false}).limit(365);WL=r.data||[]}catch(e){}
+    try{var r2=await db.from('checkins').select('*').eq('user_id',uid).order('week_date',{ascending:false}).limit(60);CK=r2.data||[]}catch(e){}
     window.__pg={CK:CK,db:db,u:u};
-    // one value per day
+    /* Latest weight = same source as the home page (mint-home): the newest
+       weight_logs row. Checkin weights only fill in when there is no
+       weight_logs row at all, so the two pages can never disagree. */
     var M=new Map();
-    WL.forEach(function(x){var v=num(x.weight),d=String(x.log_date||'').slice(0,10);if(v!=null&&d)M.set(d,v)});
-    CK.forEach(function(x){var v=num(x.weight),d=String(x.week_date||'').slice(0,10);if(v!=null&&d&&!M.has(d))M.set(d,v)});
+    WL.forEach(function(x){var v=num(x.weight),d=String(x.log_date||'').slice(0,10);if(v!=null&&d&&!M.has(d))M.set(d,v)});
+    if(!M.size)CK.forEach(function(x){var v=num(x.weight),d=String(x.week_date||'').slice(0,10);if(v!=null&&d&&!M.has(d))M.set(d,v)});
     var pts=Array.from(M.entries()).sort(function(a,b){return a[0]<b[0]?-1:1});
     if(pts.length){
       var last=pts[pts.length-1], first=pts[0];
@@ -148,17 +152,19 @@ h2{margin:0;font-size:19px;font-weight:800}
       var diff=prev==null?null:Math.round((last[1]-prev)*10)/10;
       $('wPill').textContent=diff==null?'أول قراية':(diff<0?'آخر قراية نزلت '+Math.abs(diff)+' كجم':(diff>0?'آخر قراية زادت '+diff+' كجم':'آخر قراية زي اللي قبلها'));
       $('wNow').innerHTML=last[1]+' <small>كجم</small>';
-      var dd=new Date(last[0]);
-      var today=new Date();today.setHours(0,0,0,0);
-      var diffDays=Math.round((today-dd)/864e5);
-      $('wUpd').textContent='آخر قراية من '+(diffDays<=0?'النهاردة':(diffDays===1?'يوم':diffDays+' يوم'))+' فاتوا';
+      var lp=last[0].split('-'), now=new Date();
+      var diffDays=Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(+lp[0],+lp[1]-1,+lp[2]))/864e5);
+      $('wUpd').textContent=diffDays<=0?'آخر قراية النهاردة':('آخر قراية من '+diffDays+(diffDays===1?' يوم فات':' يوم فاتوا'));
       draw(pts);
     }else{
       $('wPill').textContent='مفيش قراءات';$('wNow').textContent=NA;$('wNow').classList.add('na');$('wUpd').textContent='لسه ما سجلتش وزن';
     }
     function draw(pts){
-      var tail=pts.slice(-6);
-      var W=330,H=160,L=34,R=18,T=12,B=22;
+      /* one point per month (latest reading in that month), last 6 months */
+      var byMonth=new Map();
+      pts.forEach(function(p){byMonth.set(p[0].slice(0,7),p)});
+      var tail=Array.from(byMonth.values()).slice(-6);
+      var W=296,H=150,L=32,R=14,T=14,B=20;
       var pw=W-L-R, ph=H-T-B;
       var vals=tail.map(function(p){return p[1]});
       var mn=Math.min.apply(null,vals), mx=Math.max.apply(null,vals);
@@ -167,50 +173,48 @@ h2{margin:0;font-size:19px;font-weight:800}
       if(mx-mn<0.4){mx=Math.round((mn+0.4)*10)/10}
       var step=tail.length>1?pw/(tail.length-1):0;
       var ordered=tail.map(function(p,i){
-        var x=L+i*step;
+        var x=tail.length>1?L+i*step:L+pw/2;
         var y=T+(1-(p[1]-mn)/(mx-mn))*ph;
         return {x:x,y:y,p:p};
       });
       var svg='<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ADE3CC" stop-opacity=".35"/><stop offset="1" stop-color="#ADE3CC" stop-opacity="0"/></linearGradient></defs>';
-      // gridlines + y labels, evenly spaced
       for(var k=0;k<3;k++){
         var val=mn+(mx-mn)*k/2;
         var gy=T+ph-(ph*k/2);
         svg+='<line x1="'+L+'" y1="'+gy.toFixed(1)+'" x2="'+(W-R)+'" y2="'+gy.toFixed(1)+'" stroke="#EDEDED" stroke-width="1"/>';
         svg+='<text x="'+(L-5)+'" y="'+(gy+3).toFixed(1)+'" font-size="9" fill="#6F6B67" text-anchor="end" font-family="inherit">'+(Math.round(val*10)/10)+'</text>';
       }
-      var line=ordered.map(function(o){return o.x.toFixed(1)+','+o.y.toFixed(1)}).join(' ');
-      svg+='<path d="M'+ordered[0].x.toFixed(1)+','+(T+ph)+' L'+line.replace(/ /g,' L')+' L'+ordered[ordered.length-1].x.toFixed(1)+','+(T+ph)+' Z" fill="url(#g)"/>';
-      svg+='<polyline points="'+line+'" fill="none" stroke="#ADE3CC" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+      if(ordered.length>1){
+        var line=ordered.map(function(o){return o.x.toFixed(1)+','+o.y.toFixed(1)}).join(' ');
+        svg+='<path d="M'+ordered[0].x.toFixed(1)+','+(T+ph)+' L'+line.replace(/ /g,' L')+' L'+ordered[ordered.length-1].x.toFixed(1)+','+(T+ph)+' Z" fill="url(#g)"/>';
+        svg+='<polyline points="'+line+'" fill="none" stroke="#ADE3CC" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+      }
       ordered.forEach(function(o,i){
         var isLast=i===ordered.length-1;
         svg+='<circle cx="'+o.x.toFixed(1)+'" cy="'+o.y.toFixed(1)+'" r="'+(isLast?4:3.2)+'" fill="#fff" stroke="#4FC79B" stroke-width="2"/>';
-        var d=new Date(o.p[0]);
-        var lbl=d.toLocaleDateString('ar-EG',{month:'short'});
-        if(i>0){var pd=new Date(ordered[i-1].p[0]);if(pd.getMonth()===d.getMonth()&&pd.getFullYear()===d.getFullYear())lbl='';}
-        var anchor=i===0?'start':(isLast?'end':'middle');
-        var tx=i===0?o.x-2:(isLast?o.x+2:o.x);
-        svg+='<text x="'+tx.toFixed(1)+'" y="'+(H-6)+'" font-size="9" fill="#6F6B67" text-anchor="'+anchor+'" font-family="inherit">'+lbl+'</text>';
+        var lbl=MONTHS[+o.p[0].slice(5,7)-1]||'';
+        /* keep the first/last month label fully inside the card */
+        var anchor=ordered.length===1?'middle':(i===0?'start':(isLast?'end':'middle'));
+        var tx=ordered.length===1?o.x:(i===0?Math.max(0,o.x-14):(isLast?Math.min(W,o.x+14):o.x));
+        svg+='<text x="'+tx.toFixed(1)+'" y="'+(H-5)+'" font-size="9.5" fill="#6F6B67" text-anchor="'+anchor+'" font-family="inherit">'+lbl+'</text>';
       });
       var lo=ordered[ordered.length-1];
-      svg+='<text x="'+Math.min(W-R-8,lo.x).toFixed(1)+'" y="'+Math.max(10,lo.y-8).toFixed(1)+'" font-size="9" font-weight="700" fill="#0F4B39" text-anchor="middle" font-family="inherit">'+lo.p[1]+'</text>';
+      var vx=Math.max(L+14,Math.min(W-R-14,lo.x));
+      svg+='<text x="'+vx.toFixed(1)+'" y="'+Math.max(10,lo.y-9).toFixed(1)+'" font-size="9.5" font-weight="700" fill="#0F4B39" text-anchor="middle" font-family="inherit">'+lo.p[1]+'</text>';
       $('chart').setAttribute('viewBox','0 0 '+W+' '+H);
       $('chart').innerHTML=svg;
     }
-    function latest(k){for(var i=0;i<CK.length;i++){var v=num(CK[i][k]);if(v!=null)return v}return null}
-    var c=latest('chest'),w=latest('waist'),a=(latest('arm')!=null?latest('arm'):latest('arm_cm'));
+    var measCK=CK.filter(function(x){return num(x.chest)!=null||num(x.waist)!=null||num(x.arm)!=null||num(x.arm_cm)!=null})[0]||{};
+    var c=num(measCK.chest),w=num(measCK.waist),a=(num(measCK.arm)!=null?num(measCK.arm):num(measCK.arm_cm));
     function cell(id,v){var e=$(id);if(v==null){e.textContent='—';e.classList.add('na')}else{e.innerHTML=v+' <small>سم</small>'}}
     cell('mChest',c);cell('mWaist',w);cell('mArm',a);
     var lastCK=CK[0]||null;
-    $('lastDay').textContent=lastCK&&lastCK.week_date?new Date(lastCK.week_date).toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'short'}):'مفيش متابعة';
-    var anyW=false,anyP=false,anyM=false;
-    CK.forEach(function(x){
-      if(num(x.weight)!=null)anyW=true;
-      if(Array.isArray(x.photos)&&x.photos.length)anyP=true;
-      if(num(x.chest)!=null||num(x.waist)!=null||num(x.arm)!=null||num(x.arm_cm)!=null)anyM=true;
-    });
-    if(pts.length)anyW=true;
-    var hasW=anyW,hasP=anyP,hasM=anyM;
+    if(lastCK&&lastCK.week_date){var dp=String(lastCK.week_date).slice(0,10).split('-');
+      $('lastDay').textContent=(+dp[2])+' '+(MONTHS[+dp[1]-1]||'');}
+    else $('lastDay').textContent='مفيش متابعة';
+    var hasW=!!(lastCK&&num(lastCK.weight)!=null);
+    var hasP=!!(lastCK&&Array.isArray(lastCK.photos)&&lastCK.photos.length);
+    var hasM=!!(lastCK&&(num(lastCK.chest)!=null||num(lastCK.waist)!=null||num(lastCK.arm)!=null||num(lastCK.arm_cm)!=null));
     $('ticks').innerHTML=[['الوزن',hasW],['الصور',hasP],['القياسات',hasM]].map(function(t){
       return '<span class="tick'+(t[1]?' on':'')+'"><i>✓</i>'+t[0]+'</span>'}).join('');
     // photos from the latest checkin that has any
