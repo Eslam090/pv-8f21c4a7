@@ -60,3 +60,6 @@ html:root:root:root:root:root:root:root:root:root:root body main[hidden],
 html:root:root:root:root:root:root:root:root:root:root body section[hidden]{display:none !important}
 /* v352 — "drank / target" must not be reordered by the RTL paragraph direction */
 #wTxt,.wt-count b{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* v353 — unrecorded measurement reads as words, not a dash */
+.acc-meas-grid b.meas-empty{font-size:13px;font-weight:700;letter-spacing:0}
