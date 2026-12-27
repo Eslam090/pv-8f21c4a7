@@ -737,7 +737,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0px)!important}
 </script>
 <script defer src="exlib.js?v=lib4"></script>
 <script defer src="hero-char.js?v=23"></script>
-<script defer src="female-ui.js?v=361"></script>
+<script>/* female-only bundles: never load on a male home (lag + mint/rose fight) */(function(){function go(){["female-ui.js?v=361"].forEach(function(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s);});}if(document.documentElement.classList.contains("gender-female"))go();else{var o=new MutationObserver(function(){if(document.documentElement.classList.contains("gender-female")){o.disconnect();go();}});o.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});setTimeout(function(){o.disconnect();},30000);}})();</script>
 <script>/* v193 perf: girls-only bundles load only for female accounts */(function(){function go(){["rose-char-v189.js?v=189","girls-fix-v190.js?v=190","girls-fix-v191.js?v=191","girls-food-v194.js?v=194"].forEach(function(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s);});}if(document.documentElement.classList.contains("gender-female"))go();else{var o=new MutationObserver(function(){if(document.documentElement.classList.contains("gender-female")){o.disconnect();go();}});o.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});setTimeout(function(){o.disconnect();},30000);}})();</script>
 
 <script>/* mint-v303 is female-only on home now: the old mint rebuild must never
@@ -748,6 +748,18 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0px)!important}
 if(document.documentElement.classList.contains("gender-female"))go();
 else{var o=new MutationObserver(function(){if(document.documentElement.classList.contains("gender-female")){o.disconnect();go();}});
 o.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});setTimeout(function(){o.disconnect();},30000);}})();</script>
+<script>/* male template: authoritative profile gender on home, session mandatory */
+(function(){(async function(){try{
+ if(!(window.supabase&&window.SB))return;
+ var db=supabase.createClient(SB.url,SB.key,window.SB_OPTS||{});
+ var r=await db.auth.getSession();var u=r&&r.data&&r.data.session&&r.data.session.user;if(!u)return;
+ var cid=new URLSearchParams(location.search).get('client')||u.id;
+ var pr=await db.from('profiles').select('gender').eq('id',cid).maybeSingle();
+ var g=pr&&pr.data&&pr.data.gender;if(g!=='male'&&g!=='female')return;
+ window.TRAINEE_GENDER=g;var h=document.documentElement;
+ h.classList.toggle('gender-male',g==='male');h.classList.toggle('gender-female',g==='female');h.classList.remove('gender-pending');
+ try{localStorage.setItem('drfit-gender',JSON.stringify({id:cid,g:g}))}catch(e){}
+}catch(e){}})();})();</script>
 <script>/* gold-home builder (male only): builds the approved gold home structure
    directly -- DR tile + bell + greeting, calorie card, workout card stays
    as-is (character = GOLD_CHAR_HOME_PNG half-body via gold-char.js), water and
@@ -914,7 +926,7 @@ o.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
   route();
  }
  sync();
- nativeInterval(sync,800);
+ nativeInterval(function(){if(!document.hidden)sync()},2500);
  /* perf guard parity: mint-v303 used to cap the late scripts' intervals;
     keep that cap for scripts after this one (builder sync above is exempt) */
  var OSI=window.setInterval;
@@ -924,9 +936,7 @@ o.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
 if(s&&d&&!d.firstChild){var i=s.cloneNode(true);i.removeAttribute("id");d.appendChild(i);}
 if((s&&d&&d.firstChild)||++n>60)clearInterval(iv);},200);})();
 </script>
-<script src="her-char-v305.js?v=1"></script>
-<script src="rose-v311.js?v=1"></script><script src="rose-v312.js?v=1"></script>
-<script src="cta-v313.js?v=1"></script>
+<script>/* female-only bundles: never load on a male home (lag + mint/rose fight) */(function(){function go(){["her-char-v305.js?v=1","rose-v311.js?v=1","rose-v312.js?v=1","cta-v313.js?v=1"].forEach(function(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s);});}if(document.documentElement.classList.contains("gender-female"))go();else{var o=new MutationObserver(function(){if(document.documentElement.classList.contains("gender-female")){o.disconnect();go();}});o.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});setTimeout(function(){o.disconnect();},30000);}})();</script>
 <script src="toast-v314.js?v=1"></script>
 <script>/* home-source: cream/gold sweep is female-only here; male home is mint */
 (function(){function go(){["acc-v324.js?v=1","acc-v325.js?v=1","acc-v326.js?v=1","acc-v327.js?v=1","acc-v328.js?v=1","acc-v329.js?v=1","acc-v330.js?v=1","acc-v331.js?v=1","acc-v332.js?v=1","acc-v333.js?v=1","acc-v334.js?v=1","acc-v335.js?v=1","acc-v336.js?v=1","acc-v337.js?v=1","acc-v338.js?v=1","acc-v339.js?v=1","acc-v340.js?v=1","acc-v341.js?v=1"].forEach(function(u){var x=document.createElement("script");x.src=u;x.async=false;document.body.appendChild(x)})}
@@ -984,7 +994,7 @@ html.gender-male body.page-gold-home #waterCard .v233-txt{grid-row:1/span 2!impo
   var bar=document.querySelector('.mint-bar i');if(bar&&bar.style.width!==pct+'%')bar.style.width=pct+'%';
   var p=document.querySelector('[data-k="pct"]'),ph='<b dir="ltr">'+pct+'%</b>';if(p&&p.innerHTML!==ph)p.innerHTML=ph;var nt=document.querySelector('[data-k="note"]'),nv=pct>0?'أحسنت .. قريب من هدفك':'';if(nt&&nt.textContent!==nv)nt.textContent=nv;
  }
- run();setInterval(run,1000);
+ run();setInterval(function(){if(!document.hidden)run()},2500);
 })();
 </script>
 <script>
@@ -1081,7 +1091,7 @@ html.gender-male body.page-gold-home #waterCard .v233-txt{grid-row:1/span 2!impo
   if(water){var seen=0;water.querySelectorAll('*').forEach(function(e){
     if(e.children.length===0&&/^(الميه|مياه النهاردة)$/.test((e.textContent||'').trim())){
       seen++;if(seen>1)e.remove();else e.textContent='الميه'}})}
- run();setInterval(run,1000);
+ run();setInterval(function(){if(!document.hidden)run()},2500);
 })();
 </script>
 <script>window.addEventListener('pageshow',function(e){if(e.persisted)location.reload()});document.addEventListener('visibilitychange',function(){if(!document.hidden&&window.__hmHiddenAt&&Date.now()-window.__hmHiddenAt>3000)location.reload();if(document.hidden)window.__hmHiddenAt=Date.now()});</script>
@@ -1095,6 +1105,6 @@ function run(){if(!male()||!window.GOLD_CHAR_HOME_PNG)return;
  if(!i){i=document.createElement('img');i.alt='';d.appendChild(i)}
  if(i.getAttribute('src')!==window.GOLD_CHAR_HOME_PNG)i.src=window.GOLD_CHAR_HOME_PNG;
  i.classList.add('hs-char-src');}
-run();setInterval(run,1000);})();</script>
+run();setInterval(function(){if(!document.hidden)run()},2500);})();</script>
 <script src="drfit-sync.js?v=3"></script></body>
 </html>
