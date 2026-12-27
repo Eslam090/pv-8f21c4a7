@@ -84,10 +84,11 @@ $('eye').onclick=()=>{const p=$('pw');p.type=p.type==='password'?'text':'passwor
 const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
 async function land(session){
   if(!session)return false;
-  let role='';
-  try{const r=await withTimeout(sb.from('profiles').select('role').eq('id',session.user.id).maybeSingle(),4000);role=(r.data&&r.data.role)||''}catch(e){}
+  let role='',g='';
+  try{const r=await withTimeout(sb.from('profiles').select('role,gender').eq('id',session.user.id).maybeSingle(),4000);role=(r.data&&r.data.role)||'';g=(r.data&&r.data.gender)||''}catch(e){}
   if(role==='coach'){location.replace('coach-home.html');return true}
-  location.replace('gold-home.html');return true;
+  /* v362: male trainees land on the mint home; female accounts keep gold */
+  location.replace(g==='female'?'gold-home.html':'mint-home.html');return true;
 }
 (async()=>{try{const {data}=await withTimeout(sb.auth.getSession(),4000);if(data&&data.session){await land(data.session)}}catch(e){}})();
 async function directLogin(em,pw){
