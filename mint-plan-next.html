@@ -193,7 +193,7 @@ body.ready .wrap{opacity:1}
         var rep=sn?(rp!=null?(sn+' × '+rp):(sn+' مجموعات')):'';
         return '<div class="ex">'+(rep?'<span class="rep">'+rep+'</span>':'')+
           '<div class="nm"><b>'+String(x.name||'').replace(/</g,'&lt;')+'</b>'+(x.note?'<small>'+String(x.note).replace(/</g,'&lt;')+'</small>':'')+'</div>'+
-          '<figure class="tg-ex-fig exfig" data-ex-name="'+String(x.name||'').replace(/"/g,'&quot;')+'"></figure>'+
+          '<figure class="tg-ex-fig exfig" data-ex-name="'+String(x.name||'').replace(/"/g,'&quot;')+'"><img alt=""></figure>'+
           '<span class="no">'+(i+1)+'</span></div>';
       }).join('');
       if(window.EXLIB)window.EXLIB.apply();
