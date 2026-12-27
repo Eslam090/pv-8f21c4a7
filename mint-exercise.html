@@ -53,9 +53,9 @@ main .card:last-child{margin-bottom:0}
 .exname{margin:0;font-size:23px;font-weight:800;line-height:1.3;direction:ltr;text-align:right;overflow-wrap:anywhere}
 .exar{margin:2px 0 0;font-size:14px;font-weight:500;color:var(--muted);line-height:1.5}
 .muscle{margin:0;font-size:13.5px;font-weight:700;color:var(--red);direction:ltr;text-align:right;line-height:1.45;overflow-wrap:anywhere}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:10px;border-radius:18px;overflow:hidden;background:#141414}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:10px;border-radius:18px;overflow:hidden;background:#2e2c29}
 .pair.single{grid-template-columns:minmax(0,220px);justify-content:center}
-.pane{position:relative;overflow:hidden;background:#141414;aspect-ratio:760/443}
+.pane{position:relative;overflow:hidden;background:#2e2c29;aspect-ratio:760/443}
 .pane.pairposter{aspect-ratio:6/5}
 .pane img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;background:#141414;transform:scale(1.35);transform-origin:center 45%}
 .pane.pairposter img{position:absolute;top:0;left:0;width:200%;height:100%;object-fit:cover;object-position:center 72%;background:#141414;transform:none}
@@ -415,19 +415,24 @@ function paintExercise(){
     };
     [["imgStart","start",false],["imgEnd","end",true]].forEach(function(cfg){
       var img=$(cfg[0]),fig=img.parentNode,stage=0;
-      img.onerror=function(){
-        stage++;
-        if(stage===1){img.src="assets/exercises/thumbs/"+slug+"-"+cfg[1]+".jpg";return}
-        img.onerror=function(){failPane(fig)};
-        var g=window.TRAINEE_GENDER||"male";
-        if(window.EXLIB&&window.EXLIB.load){
-          window.EXLIB.load(g,slug).then(function(u){
-            if(!u){failPane(fig);return}
-            fig.classList.add("pairposter");if(cfg[2])fig.classList.add("cend");img.src=u;
-          }).catch(function(){failPane(fig)});
-        }else failPane(fig);
+      var g=window.TRAINEE_GENDER||"male";
+      var hasPoster=!!(window.EXLIB&&window.EXLIB.available&&window.EXLIB.available[g]&&window.EXLIB.available[g][slug]);
+      var photoChain=function(){
+        img.onerror=function(){
+          stage++;
+          if(stage===1){img.src="assets/exercises/thumbs/"+slug+"-"+cfg[1]+".jpg";return}
+          failPane(fig);
+        };
+        img.src="assets/exercises/photo/"+slug+"-"+cfg[1]+".jpg";
       };
-      img.src="assets/exercises/photo/"+slug+"-"+cfg[1]+".jpg";
+      if(hasPoster){
+        /* Notion poster first: one approved background for every exercise */
+        fig.classList.add("pairposter");if(cfg[2])fig.classList.add("cend");
+        window.EXLIB.load(g,slug).then(function(u){
+          if(u){img.onerror=function(){fig.classList.remove("pairposter","cend");photoChain()};img.src=u}
+          else{fig.classList.remove("pairposter","cend");photoChain()}
+        }).catch(function(){fig.classList.remove("pairposter","cend");photoChain()});
+      }else photoChain();
     });
   }else{$("pair").hidden=true;$("noImg").hidden=false}
   var sets=setsOf(hit),rp=repsTxt(sets),rest=restSecs(hit);
@@ -586,6 +591,7 @@ html.gold-male .hd h1{white-space:normal!important;overflow:visible!important;te
 
 <style id="ex-img-gold-small">
 html.gender-male:not(.gender-female) .pane img{filter:saturate(.88) hue-rotate(-7deg) brightness(.97) contrast(1.06)}
+html.gender-male:not(.gender-female) .pane.pairposter img{filter:saturate(.7) hue-rotate(-13deg) brightness(.95) contrast(1.08) sepia(.22)}
 </style>
 
 <style id="buttons-approved-gold">html.gender-male:not(.gender-female) .btn.primary{background:linear-gradient(180deg,#FBE7AE 0%,#F6D98B 42%,#E9B94E 100%)!important;color:#2A1E05!important;border:1px solid rgba(201,150,39,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(160,110,20,.35),0 8px 18px rgba(217,164,65,.38)!important}html.gender-male:not(.gender-female) .btn:not(.primary){background:linear-gradient(180deg,#E6FBF1 0%,#C9F2E1 45%,#9EDCC1 100%)!important;color:#0F4B39!important}</style>
