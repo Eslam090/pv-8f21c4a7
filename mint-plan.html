@@ -115,10 +115,11 @@ body.ready .wrap{opacity:1}
 .ex{display:grid;grid-template-columns:24px minmax(0,1fr) auto;grid-template-areas:"no nm rep" "no th th";column-gap:8px;row-gap:8px;align-items:center;padding:11px 0;box-sizing:border-box;cursor:pointer;border-bottom:1px solid var(--line)}
 .ex:last-child{border-bottom:0}
 .ex .no{grid-area:no;width:24px;height:24px;border-radius:50%;background:#F1EEE8;display:grid;place-items:center;font-size:12px;font-weight:700;color:#5C636D}
-.th{grid-area:th;display:flex;gap:6px;width:172px;max-width:100%}
-.ex .exfig{flex:1 1 0;min-width:0;height:50px;margin:0;position:relative;overflow:hidden;border-radius:14px;background:#141414}
-.ex .exfig img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;transform:none;object-position:center;display:block;background:#141414;color:transparent;font-size:0}
-.ex .exfig.pair img{width:200%;height:100%;object-fit:contain;left:0}
+.th{grid-area:th;display:flex;gap:6px;width:min(264px,100%);max-width:100%}
+.ex .exfig{flex:1 1 0;min-width:0;height:auto;aspect-ratio:760/443;margin:0;position:relative;overflow:hidden;border-radius:14px;background:#141414}
+.ex .exfig.pair{aspect-ratio:6/5}
+.ex .exfig img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;transform:scale(1.35);transform-origin:center 45%;object-position:center;display:block;background:#141414;color:transparent;font-size:0}
+.ex .exfig.pair img{width:200%;height:100%;object-fit:cover;object-position:center 72%;left:0;transform:none}
 .ex .exfig.pair.cend img{left:-100%}
 .ex .exfig b{position:absolute;inset-inline:0;bottom:6px;margin:0 auto;width:fit-content;font-size:11px;line-height:1.6;font-weight:700;text-align:center;background:rgba(255,255,255,.95);color:#3B424C;padding:1px 14px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.18);z-index:2}
 .ex .nm{grid-area:nm;min-width:0}
