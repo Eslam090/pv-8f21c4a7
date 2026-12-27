@@ -171,6 +171,7 @@ else document.documentElement.classList.add('gender-pending');
 #hmMeals .meal-card__body{grid-column:2!important;grid-row:1!important;direction:rtl!important;width:100%!important;min-width:0!important}
 #hmMeals .meal-card__item{direction:rtl!important}
 </style>
+<script src="pair-v362.js?v=1"></script>
 </head>
 <body class="page-diet v179-dark tg tg-dark">
 <div class="tg-wrap">
@@ -200,25 +201,21 @@ else document.documentElement.classList.add('gender-pending');
         <div class="dsum-ring" id="kRing">
           <i>
             <b id="kNow">—</b>
-            <span id="kSub">سعرة</span>
             <span id="kTarget">سعرات النهاردة</span>
-            <em id="kPct">—</em>
+            <span id="kSub">سعرة</span>
           </i>
         </div>
         <div class="dsum-macros">
           <div class="dsum-macro">
-            <div class="dsum-top"><span class="dsum-name">بروتين</span><b id="mP">—</b><span class="dsum-unit">جم</span><em id="pP">—</em></div>
-            <div class="dsum-sub" id="sP">مش متسجل</div>
+            <div class="dsum-top"><span class="dsum-name">بروتين</span><span class="pair" id="pairP"></span></div>
             <div class="dsum-bar"><i id="bP"></i></div>
           </div>
           <div class="dsum-macro">
-            <div class="dsum-top"><span class="dsum-name">كارب</span><b id="mC">—</b><span class="dsum-unit">جم</span><em id="pC">—</em></div>
-            <div class="dsum-sub" id="sC">مش متسجل</div>
+            <div class="dsum-top"><span class="dsum-name">كارب</span><span class="pair" id="pairC"></span></div>
             <div class="dsum-bar"><i id="bC"></i></div>
           </div>
           <div class="dsum-macro">
-            <div class="dsum-top"><span class="dsum-name">دهون</span><b id="mF">—</b><span class="dsum-unit">جم</span><em id="pF">—</em></div>
-            <div class="dsum-sub" id="sF">مش متسجل</div>
+            <div class="dsum-top"><span class="dsum-name">دهون</span><span class="pair" id="pairF"></span></div>
             <div class="dsum-bar"><i id="bF"></i></div>
           </div>
         </div>
@@ -369,26 +366,22 @@ else document.documentElement.classList.add('gender-pending');
     set("kNow",String(Math.round(sum.kcal)));
     if(target){
       var pct=Math.round(sum.kcal/target*100);
-      set("kSub","سعرة");set("kTarget","من "+Math.round(target));
-      set("kPct",pct+"%");
+      set("kSub","سعرة");set("kTarget","/ "+fmt(target));
       $("kRing").style.setProperty("--p",Math.min(100,pct)+"%");
     }else{
       set("kSub","سعرة");set("kTarget","سعرات النهاردة");
-      set("kPct","الهدف مش متسجل");
       $("kRing").style.setProperty("--p","0%");
     }
     [["protein_g","p","mP","sP","bP","pP"],["carbs_g","c","mC","sC","bC","pC"],
      ["fat_g","f","mF","sF","bF","pF"]].forEach(function(m){
       var got=Math.round(sum[m[1]]),tgt=PLAN?num(PLAN[m[0]]):null;
-      set(m[2],String(got));
+      var pe=$("pair"+m[2].slice(1));
       if(tgt){
         var pc=Math.round(got/tgt*100);
-        set(m[3],"/ "+fmt(tgt)+" جم");
-        set(m[5],pc+"%");
+        window.drPairSet(pe,got,fmt(tgt),"جم");
         $(m[4]).style.width=Math.min(100,pc)+"%";
       }else{
-        set(m[3],"الهدف مش متسجل");
-        set(m[5],"—");
+        window.drPairSet(pe,got,null,"جم");
         $(m[4]).style.width="0%";
       }
     });
