@@ -1,0 +1,10 @@
+/* acc-v342 : Arabic never breaks inside a word.
+   The base sheets set overflow-wrap:break-word on every span/button, which splits
+   Arabic labels mid-word once a pill gets narrow at 360. Pills and chips keep whole
+   words and wrap at spaces instead. */
+.tg-goal,.tg-chip,.tg-badge,.tg-tag,[class*="pill"],[class*="chip"],[class*="badge"]{
+  overflow-wrap:normal !important;word-break:keep-all !important;hyphens:none !important;
+  text-align:center;line-height:1.5 !important;min-height:auto !important;height:auto !important;
+}
+.tg-goal-grid{gap:8px !important}
+.tg-goal-grid .tg-goal{padding:10px 6px !important;font-size:13px !important}
