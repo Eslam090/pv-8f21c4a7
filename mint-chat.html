@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>كلامك مع الكوتش — Dr Fit</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F5F1">
+<link rel="icon" href="favicon-drfit.ico?v=drfit3">
+<link rel="stylesheet" href="fonts.css?v=1">
+<script src="supabase-v180.js?v=180"></script>
+<script src="config.js?v=icons3"></script>
+<script src="trainee-guard.js?v=2"></script>
+<style>
+@font-face{font-family:"Noto Kufi Arabic";font-style:normal;font-weight:100 900;font-display:swap;src:url("noto-kufi-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:"Noto Kufi Arabic";font-style:normal;font-weight:100 900;font-display:swap;src:url("noto-kufi-latin.woff2") format("woff2");}
+:root{--bg:#F6F5F1;--card:#FFFFFF;--ink:#222226;--muted:#6F6B67;--line:#EEEEEE;--mint:#B4E4D2;--mint-ink:#0F4B39;--mint-soft:#D7F6EA;--stat:#F3F2F1;--r:22px;--pad:14px;--gap:9px;--shadow:0 8px 18px rgba(40,36,32,.06);--font:"Noto Kufi Arabic","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;padding-bottom:calc(190px + env(safe-area-inset-bottom))}
+.wrap{max-width:520px;margin:0 auto;padding:14px var(--pad) 0}
+.hd2{display:flex;align-items:center;gap:10px;padding:4px 0 14px}
+.hd2 .bell{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow);flex:0 0 auto;text-decoration:none}
+.hd2 .bell svg{width:21px;height:21px;stroke:var(--ink);fill:none;stroke-width:1.8}
+.hd2 .mid{flex:1 1 auto;text-align:center;min-width:0}
+.hd2 h1{margin:0;font-size:21px;font-weight:700;line-height:1.3}
+.hd2 p{margin:3px 0 0;font-size:12px;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd2 .ava{position:relative;width:46px;height:46px;border-radius:50%;border:2px solid #D9A441;background:#F6F2EA;overflow:hidden;flex:0 0 auto}
+.hd2 .ava img{position:absolute !important;inset:0 !important;width:100%;height:100%;object-fit:contain;object-position:bottom center;transform:scale(1.15);transform-origin:bottom center}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:12px;margin:0 0 var(--gap)}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 9px}
+h2{margin:0;font-size:15.5px;font-weight:700}
+.pill{background:var(--mint-soft);color:var(--mint-ink);border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;white-space:nowrap}
+.chat{display:flex;flex-direction:column;gap:7px}
+.msg{max-width:84%;border-radius:16px;padding:9px 12px;font-size:13px;font-weight:500;line-height:1.75;background:var(--stat);color:var(--ink);align-self:flex-start;word-wrap:break-word}
+.msg time{display:block;font-size:9.5px;font-weight:600;color:var(--muted);margin-top:3px;direction:ltr;text-align:left}
+.msg.me{background:var(--mint-soft);align-self:flex-end;color:#0B3A29}
+.msg.me time{text-align:right}
+.note{font-size:11.5px;font-weight:500;color:var(--muted);line-height:1.8;margin:0}
+.err{font-size:11.5px;font-weight:600;color:#A33B3B;margin:7px 0 0;min-height:0}
+.wa{display:flex;align-items:center;gap:10px;background:var(--stat);border-radius:14px;padding:10px 11px;text-decoration:none;color:var(--ink);margin-top:2px}
+.wa .tx{flex:1 1 auto}
+.wa .tx b{display:block;font-size:13px;font-weight:700}
+.wa .tx span{display:block;font-size:10.5px;font-weight:500;color:var(--muted);margin-top:2px}
+.wa .go{width:18px;height:18px;stroke:#9A968F;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.composer{position:fixed;inset-inline:8.5px;bottom:calc(71px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;background:#fff;border-radius:999px;box-shadow:0 10px 22px rgba(40,36,32,.12);display:flex;align-items:center;gap:8px;padding:7px 8px 7px 12px;z-index:25}
+.composer input{flex:1 1 auto;border:0;background:transparent;font-family:inherit;font-size:13.5px;font-weight:500;color:var(--ink);padding:6px 4px;outline:none;min-width:0}
+.composer input::placeholder{color:#B4B0AA}
+.composer button{flex:0 0 auto;border:0;border-radius:999px;background:#BAEAD2;color:#0B3A29;font-family:inherit;font-size:12.5px;font-weight:700;height:38px;padding:0 15px;display:flex;align-items:center;gap:6px}
+.composer button[disabled]{opacity:.6}
+.composer svg{width:15px;height:15px;stroke:#0B3A29;fill:none;stroke-width:1.8;stroke-linejoin:round}
+.nav{position:fixed;inset-inline:8.5px;bottom:8.5px;background:#C6C6C6;display:flex;justify-content:space-around;align-items:center;height:54px;padding:0 6px;border-radius:27px;box-shadow:0 6px 18px rgba(20,32,46,.10);z-index:20}
+.nav a{position:relative;z-index:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:var(--ink);font-size:10.5px;font-weight:500;min-width:0;flex:1 1 0}
+.nav a svg{width:19px;height:19px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav a.on::before{content:"";position:absolute;inset:-6px -8px;background:#BEEBD7;border-radius:23px;z-index:-1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd2">
+    <a class="bell" href="mint-notifications.html" aria-label="الإشعارات"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></a>
+    <div class="mid"><h1>كلامك مع الكوتش</h1><p id="coachSub">كلم مدربك مباشرة</p></div>
+    <div class="ava" data-char="tablet" aria-hidden="true"></div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><h2 id="coachName">مدربك</h2><span class="pill">رد المدرب يظهر هنا</span></div>
+    <div class="chat" id="chatList"><p class="note">بنحمّل…</p></div>
+    <p class="err" id="chatErr" role="alert"></p>
+  </div>
+
+  <div class="card">
+    <a class="wa" href="https://wa.me/201094042817" target="_blank" rel="noopener">
+      <span class="tx"><b>واتساب المدرب</b><span>لو الموضوع مستعجل</span></span>
+      <svg class="go" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+    </a>
+  </div>
+</div>
+
+<div class="composer">
+  <input id="chatInput" type="text" maxlength="2000" placeholder="اكتب للكوتش…" aria-label="اكتب للكوتش">
+  <button type="button" id="sendBtn"><svg viewBox="0 0 24 24"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg>إرسال</button>
+</div>
+
+<nav class="nav">
+  <a href="mint-home.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>الرئيسية</span></a>
+  <a href="mint-plan.html"><svg viewBox="0 0 24 24"><path d="M6.8 6.8v10.4M17.2 6.8v10.4M3.9 9.4v5.2M20.1 9.4v5.2M6.8 12h10.4"/></svg><span>التمرين</span></a>
+  <a href="mint-diet.html"><svg viewBox="0 0 24 24"><path d="M12 7c-2-3-6-3-7 0-1 3 2 4 2 7a4 4 0 0 0 5 4"/><path d="M12 7c2-3 6-3 7 0 1 3-2 4-2 7a4 4 0 0 1-5 4"/><path d="M12 7v11"/></svg><span>الأكل</span></a>
+  <a href="mint-progress.html"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><span>تقدمي</span></a>
+  <a href="mint-account.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>حسابي</span></a>
+</nav>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+  function set(id,v){var e=$(id);if(e)e.textContent=v}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function q(p){return Promise.resolve(p).catch(function(e){return {data:null,error:e}})}
+  function fmtTime(t){
+    var d=new Date(t),h=d.getHours(),m=String(d.getMinutes()).padStart(2,"0");
+    return (h%12||12)+":"+m+(h<12?" ص":" م");
+  }
+  var db=null,me=null,coach=null,loading=false,pollT=null;
+
+  function paint(msgs){
+    if(!msgs.length){
+      $('chatList').innerHTML='<p class="note">مفيش رسايل لسه. ابعت أول رسالة لمدربك من تحت.</p>';
+      return;
+    }
+    $('chatList').innerHTML=msgs.map(function(m){
+      var mine=m.sender_id===me;
+      return '<div class="msg'+(mine?' me':'')+'">'+esc(m.body)+'<time>'+fmtTime(m.created_at)+'</time></div>';
+    }).join('');
+    window.scrollTo(0,document.documentElement.scrollHeight);
+  }
+
+  function load(){
+    if(loading||!db||!coach)return Promise.resolve();
+    loading=true;
+    return q(db.from('messages').select('id,sender_id,recipient_id,body,created_at,read_at')
+      .or('and(sender_id.eq.'+me+',recipient_id.eq.'+coach.id+'),and(sender_id.eq.'+coach.id+',recipient_id.eq.'+me+')')
+      .order('created_at',{ascending:false}).limit(300))
+      .then(function(r){
+        loading=false;
+        var rows=((r&&r.data)||[]).slice().reverse();
+        paint(rows);
+        if(rows.some(function(m){return m.recipient_id===me&&!m.read_at}))markRead();
+      },function(){loading=false});
+  }
+
+  function markRead(){
+    return q(db.from('messages').update({read_at:new Date().toISOString()})
+      .eq('recipient_id',me).eq('sender_id',coach.id).is('read_at',null).select('id'));
+  }
+
+  function send(){
+    var inp=$('chatInput'),t=(inp.value||'').trim();
+    if(!t||!coach)return;
+    inp.value='';$('sendBtn').disabled=true;
+    q(db.from('messages').insert({sender_id:me,recipient_id:coach.id,body:t})).then(function(r){
+      $('sendBtn').disabled=false;
+      if(r&&r.error){inp.value=t;set('chatErr','مقدرتش أبعت، جرّب تاني.');return}
+      set('chatErr','');load();
+    });
+  }
+
+  (async function init(){
+    if(!window.supabase||!window.SB){$('chatList').innerHTML='<p class="note">المحادثة ما اتحملتش، حدّث الصفحة.</p>';return}
+    db=supabase.createClient(SB.url,SB.key,window.SB_OPTS||{});
+    var s=await q(db.auth.getSession());
+    var sess=s&&s.data&&s.data.session;
+    if(!sess){location.replace('login.html');return}
+    me=sess.user.id;
+    var pr=await q(db.from('profiles').select('role').eq('id',me).maybeSingle());
+    if(!pr.data||pr.data.role!=='trainee'){$('chatList').innerHTML='<p class="note">المحادثة متاحة لحساب المتدرب فقط.</p>';return}
+    var cr=await q(db.from('profiles').select('id,full_name').eq('role','coach').limit(1));
+    coach=cr.data&&cr.data[0];
+    if(!coach){$('chatList').innerHTML='<p class="note">مش عارفين نوصل للكوتش دلوقتي.</p>';return}
+    set('coachName',coach.full_name||'مدربك');
+    set('coachSub',coach.full_name||'كلم مدربك مباشرة');
+    await load();
+    $('sendBtn').addEventListener('click',send);
+    $('chatInput').addEventListener('keydown',function(e){
+      if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}
+    });
+    pollT=setInterval(function(){if(document.hidden)return;load()},15000);
+  })().catch(function(){$('chatList').innerHTML='<p class="note">المحادثة ما اتحملتش، حدّث الصفحة.</p>'});
+})();
+</script>
+<script src="hero-char.js?v=24"></script>
+</body>
+</html>
