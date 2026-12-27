@@ -148,8 +148,9 @@ body.ready .skel{display:none}
     try{var r=await db.from('profiles').select('*').eq('id',u.id).maybeSingle(); p=r.data||null;}catch(e){}
     var nm=(p&&(p.name||p.full_name||p.first_name))||'';
     t('hi', nm?('إزيك يا '+String(nm).split(' ')[0]):'إزيك');
-    var tgt=null;
-    try{var ct=await db.from('coach_targets').select('*').eq('client_id',u.id).maybeSingle(); if(ct.data) tgt=n(ct.data.kcal);}catch(e){}
+    var tgt=null, planRow=null;
+    try{var dpl=await db.from('diet_plans').select('kcal,protein_g,carbs_g,fat_g').eq('client_id',u.id).order('created_at',{ascending:false}).limit(1); if(dpl.data&&dpl.data[0]){planRow=dpl.data[0]; tgt=n(planRow.kcal);} }catch(e){}
+    if(tgt==null){try{var ct=await db.from('coach_targets').select('*').eq('client_id',u.id).maybeSingle(); if(ct.data) tgt=n(ct.data.kcal);}catch(e){}}
     var logged=null;
     try{
       var today=new Date().toISOString().slice(0,10);
@@ -157,8 +158,8 @@ body.ready .skel{display:none}
       if(dl.data&&dl.data.length) logged=dl.data.reduce(function(a,x){return a+(n(x.kcal)||0);},0);
     }catch(e){}
     t('kcalT',tgt?fmt(tgt):'0'); t('kcalN',fmt(logged||0));
-    if(tgt&&logged!=null){var left=Math.max(0,tgt-logged); t('kcalL',fmt(left)); var pc=Math.min(100,Math.round(logged/tgt*100)); document.getElementById('kcalBar').style.width=pc+'%'; t('kcalPct',pc+'%'); t('kcalFoot','أحسنت.. قريب من هدفك');}
-    else{t('kcalL',tgt?fmt(tgt):'0'); document.getElementById('kcalPct').textContent=''; t('kcalFoot',tgt?'لسه مفيش سعرات مسجلة النهاردة.':'هدف السعرات مش متسجل لسه.');}
+    if(tgt!=null){var left=Math.max(0,tgt-(logged||0)); t('kcalL',fmt(left)); var pc=Math.min(100,Math.round((logged||0)/tgt*100)); document.getElementById('kcalBar').style.width=pc+'%'; document.getElementById('kcalPct').textContent=pc+'%'; t('kcalFoot','فاضل '+fmt(left)+' سعرة');}
+    else{t('kcalL','0'); document.getElementById('kcalPct').textContent=''; t('kcalFoot','هدف السعرات مش متسجل لسه.');}
     try{
       var today2=new Date().toISOString().slice(0,10);
       var w=await db.from('diet_water').select('cups').eq('client_id',u.id).eq('date',today2).maybeSingle();
@@ -174,7 +175,7 @@ body.ready .skel{display:none}
         if(wl.data[0].date){var dd=String(wl.data[0].date).slice(5).replace('-','/'); t('weightSub','آخر تسجيل: '+dd);}
         if(wl.data[1]&&n(wl.data[1].weight)!=null){var dw=(n(wl.data[0].weight)-n(wl.data[1].weight)); t('weightSub','أسبوعيًا: '+(dw>0?'+':'')+dw.toFixed(1)+' كجم');}
       }else{
-        var wv=document.getElementById('weightV'); if(wv){wv.innerHTML='<a href="account.html" style="display:inline-block;color:#0F4B39;font-size:13.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap">سجّل وزنك</a>';}
+        var wv=document.getElementById('weightV'); if(wv){wv.innerHTML='<a href="account.html" style="display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 14px;border-radius:999px;background:#8ED9BF;color:#0B3A29;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap">سجّل وزنك</a>';}
         var ws=document.getElementById('weightSub'); if(ws) ws.textContent='';
       }
     }catch(e){}
