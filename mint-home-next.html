@@ -94,7 +94,7 @@ body.ready .skel{display:none}
       <div class="stat"><span>اتسجل</span><b id="kcalN">—</b></div>
       <div class="stat"><span>المتبقي</span><b id="kcalL">—</b></div>
     </div>
-    <div class="barrow"><div class="bar"><i id="kcalBar"></i></div><em id="kcalPct">—</em></div>
+    <div class="barrow"><div class="bar"><i id="kcalBar"></i></div><em id="kcalPct"></em></div>
     <p class="foot" id="kcalFoot">لسه مفيش سعرات مسجلة النهاردة.</p>
   </section>
 
@@ -156,7 +156,7 @@ body.ready .skel{display:none}
     }catch(e){}
     t('kcalT',tgt?fmt(tgt):'—'); t('kcalN',logged!=null?fmt(logged):'—');
     if(tgt&&logged!=null){var left=Math.max(0,tgt-logged); t('kcalL',fmt(left)); var pc=Math.min(100,Math.round(logged/tgt*100)); document.getElementById('kcalBar').style.width=pc+'%'; t('kcalPct',pc+'%'); t('kcalFoot','أحسنت.. قريب من هدفك');}
-    else{t('kcalL','—'); t('kcalPct',''); t('kcalFoot',tgt?'لسه مفيش سعرات مسجلة النهاردة.':'هدف السعرات مش متسجل لسه.');}
+    else{t('kcalL','—'); document.getElementById('kcalPct').textContent=''; t('kcalFoot',tgt?'لسه مفيش سعرات مسجلة النهاردة.':'هدف السعرات مش متسجل لسه.');}
     try{
       var today2=new Date().toISOString().slice(0,10);
       var w=await db.from('diet_water').select('cups').eq('client_id',u.id).eq('date',today2).maybeSingle();
@@ -198,9 +198,9 @@ body.ready .skel{display:none}
             else{ var i=secs.indexOf(best.s); pick=secs[(i+1)%secs.length]; }
           }
           var list=map[pick];
-          var lab=(list[0]&&list[0].section_label)||('يوم '+(secs.indexOf(pick)+1));
+          var lab=((list[0]&&list[0].section_label)||'جلسة النهاردة').replace(/^اليوم\s*\d+\s*·\s*/,'');
           var setsN=list.reduce(function(a,r){return a+((Array.isArray(r.sets)&&r.sets.length)?r.sets.length:(+r.sets||0));},0);
-          t('woMeta',lab+' · '+list.length+' تمارين · '+setsN+' مجموعات'+(pickDone?' · خلصتها النهاردة':''));
+          t('woMeta',lab+' · '+list.length+' تمارين'+(pickDone?' · خلصتها النهاردة':''));
         }
       }
     }catch(e){}
