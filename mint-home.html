@@ -159,7 +159,7 @@ body.ready .skel{display:none}
     var Q=function(b){return Promise.resolve(b)};
     var pQ=Q(db.from('profiles').select('*').eq('id',u.id).maybeSingle());
     var dplQ=Q(db.from('diet_plans').select('id,kcal,protein_g,carbs_g,fat_g,diet_meals(id,name,items,img,position)').eq('client_id',u.id).order('created_at',{ascending:false}).limit(1));
-    var dlQ=Q(db.from('diet_logs').select('meal_id,done,log_date').eq('client_id',u.id).eq('log_date',todayStr));
+    var dlQ=Q(db.from('diet_logs').select('meal_id,done,items_done,log_date').eq('client_id',u.id).eq('log_date',todayStr));
     var wQ=Q(db.from('diet_water').select('ml').eq('client_id',u.id).eq('log_date',todayStr).maybeSingle());
     var wlQ=Q(db.from('weight_logs').select('weight,log_date').eq('user_id',u.id).order('log_date',{ascending:false}).limit(2));
     var wpQ=Q(db.from('workout_plans').select('id,title,plan_exercises(id,section,section_label,position,sets)').eq('client_id',u.id).order('created_at',{ascending:false}).limit(1));
@@ -180,8 +180,21 @@ body.ready .skel{display:none}
       else if(planRow){
         if(mealsAll===null){ loggedErr=true; }
         else{
-          var kcById={}; mealsAll.forEach(function(m){ kcById[m.id]=(m.items||[]).reduce(function(a2,it){return a2+(n(it.kcal)||0);},0); });
-          logged=0; (dl.data||[]).forEach(function(r){ if(r.done&&kcById[r.meal_id]) logged+=kcById[r.meal_id]; });
+          /* same checked definition as mint-diet: non-empty items_done is the
+             reference; empty/missing + done=true = every item; else none.
+             Item kcal may be kcal or calories. */
+          var mealById={}; mealsAll.forEach(function(m){ mealById[m.id]=m; });
+          logged=0; (dl.data||[]).forEach(function(r){
+            var m=mealById[r.meal_id]; if(!m)return;
+            var items=Array.isArray(m.items)?m.items:[],idx=[];
+            if(Array.isArray(r.items_done)&&r.items_done.length){
+              var seen={};
+              r.items_done.forEach(function(x){var i=Number(x);
+                if(Number.isInteger(i)&&i>=0&&i<items.length&&!seen[i]){seen[i]=1;idx.push(i);}});
+            }else if(r.done===true){ idx=items.map(function(_,i){return i;}); }
+            idx.forEach(function(i){var it=items[i];
+              logged+=(n(it.kcal)!=null?n(it.kcal):(n(it.calories)||0));});
+          });
         }
       } else { logged=0; }
     }catch(e){ loggedErr=true; }
@@ -256,7 +269,7 @@ body.ready .skel{display:none}
         if(!meals.length){ document.getElementById('meals').innerHTML='<div class="empty">لسه مفيش وجبات في خطتك.<br><a class="cta" href="mint-diet.html">افتح الأكل</a></div>'; }
         if(meals.length){
           document.getElementById('meals').innerHTML=meals.slice(0,6).map(function(m){
-            var kc=(m.items||[]).reduce(function(a2,it){return a2+(Number(it.kcal)||0);},0);
+            var kc=(m.items||[]).reduce(function(a2,it){var v=Number(it.kcal);return a2+(isFinite(v)&&it.kcal!==null&&it.kcal!==''?v:(Number(it.calories)||0));},0);
             var desc=(m.items||[]).map(function(it){return String(it.name||'').trim()}).filter(Boolean).join('، ');
             return '<div class="meal"><span class="rt"><span class="nm">'+String(m.name||'').replace(/</g,'&lt;')+'</span><span class="pic"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M6 20h28a14 14 0 0 1-28 0z" fill="#F3E7D6" stroke="#E2D3BE" stroke-width="1"/><circle cx="16" cy="17" r="3.4" fill="#8ED9BF"/><circle cx="24" cy="16.5" r="3" fill="#F2C078"/><circle cx="20" cy="14.5" r="2.6" fill="#E58E6B"/><path d="M4 20h32" stroke="#D9C8B2" stroke-width="1.4" stroke-linecap="round"/></svg></span></span><span class="desc">'+desc.replace(/</g,'&lt;')+'</span><span class="pill">'+Math.round(kc)+' سعره</span></div>';
           }).join('');
