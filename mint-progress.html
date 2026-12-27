@@ -138,14 +138,30 @@ h2{margin:0;font-size:20px;font-weight:800}
     var s=await db.auth.getSession();
     var u=s&&s.data&&s.data.session&&s.data.session.user;
     if(!u){location.replace('login.html');return}
+    /* coach preview: ?client= wins over the session user (session still
+       mandatory above); previewing someone else is read-only */
+    var CID=window.TG_CID||new URLSearchParams(location.search).get('client')||u.id;
+    var preview=CID!==u.id;
+    if(preview){
+      document.querySelectorAll('.send,.slot').forEach(function(a){
+        a.removeAttribute('href');a.setAttribute('aria-disabled','true');
+        a.style.pointerEvents='none';a.style.opacity='.55';});
+      document.querySelectorAll('.nav a').forEach(function(a){
+        var href=a.getAttribute('href')||'';
+        if(href&&href.indexOf('client=')<0)a.setAttribute('href',href+(href.indexOf('?')<0?'?':'&')+'client='+encodeURIComponent(CID));});
+    }
+    try{var pr=await db.from('profiles').select('gender').eq('id',CID).maybeSingle();
+      if(pr.data&&pr.data.gender&&window.__drfitApplyGender)window.__drfitApplyGender(pr.data.gender);}catch(e){}
     var WL=[],CK=[];
-    try{var r=await db.from('weight_logs').select('weight,log_date').eq('user_id',u.id).order('log_date',{ascending:false}).limit(365);WL=r.data||[]}catch(e){}
-    try{var r2=await db.from('checkins').select('*').eq('user_id',u.id).order('week_date',{ascending:false}).limit(60);CK=r2.data||[]}catch(e){}
-    window.__pg={CK:CK,db:db,u:u};
+    try{var r=await db.from('weight_logs').select('weight,log_date').eq('user_id',CID).order('log_date',{ascending:false}).limit(365);WL=r.data||[]}catch(e){}
+    try{var r2=await db.from('checkins').select('*').eq('user_id',CID).order('week_date',{ascending:false}).limit(60);CK=r2.data||[]}catch(e){}
+    window.__pg={CK:CK,db:db,u:u,cid:CID,preview:preview};
     // one value per day
     var M=new Map();
+    /* weight_logs is the single source (same as home/account);
+       checkins only fill in when there is no weight log at all */
     WL.forEach(function(x){var v=num(x.weight),d=String(x.log_date||'').slice(0,10);if(v!=null&&d)M.set(d,v)});
-    CK.forEach(function(x){var v=num(x.weight),d=String(x.week_date||'').slice(0,10);if(v!=null&&d&&!M.has(d))M.set(d,v)});
+    if(!M.size)CK.forEach(function(x){var v=num(x.weight),d=String(x.week_date||'').slice(0,10);if(v!=null&&d)M.set(d,v)});
     var pts=Array.from(M.entries()).sort(function(a,b){return a[0]<b[0]?-1:1});
     if(pts.length){
       var last=pts[pts.length-1], first=pts[0];
@@ -280,29 +296,43 @@ html.gold-male .nav a.on svg{stroke:#2A1E05}
 </style>
 <script>
 /* gold glossy design: male trainees only; girls never get the class.
-   Gender source: window.TRAINEE_GENDER (hero-char/profile) or the
-   drfit-gender cache config.js writes, matched to the session user id. */
+   Authoritative gender = profiles.gender of CID (?client= preview or own
+   session; session mandatory). The drfit-gender cache is only a provisional
+   paint when its id matches CID, and the profile fetch always overrides it,
+   so a stale/mismatched cache can no longer leave a male page mint. */
 (function(){
-  function cachedGender(){
-    try{
-      var sess=null;
-      for(var k=0;k<localStorage.length;k++){var key=localStorage.key(k);
-        if(key&&/^sb-.*-auth-token$/.test(key)){try{sess=JSON.parse(localStorage.getItem(key))}catch(e){}break}}
-      var uid=(new URLSearchParams(location.search).get('client'))||(sess&&sess.user&&sess.user.id);
-      var c=JSON.parse(localStorage.getItem('drfit-gender')||'null');
-      if(uid&&c&&c.id===uid&&c.g)return c.g;
-    }catch(e){}
-    return '';
+  function apply(g){
+    if(g!=='male'&&g!=='female')return false;
+    var h=document.documentElement;
+    window.TRAINEE_GENDER=g;
+    h.classList.toggle('gold-male',g==='male');
+    h.classList.toggle('gender-male',g==='male');
+    h.classList.toggle('gender-female',g==='female');
+    h.classList.remove('gender-pending');
+    if(g==='male'){document.querySelectorAll('a[href^="mint-home.html"]').forEach(function(a){a.setAttribute('href',a.getAttribute('href').replace('mint-home.html','gold-home.html'))});}
+    return true;
   }
-  function apply(){
-    var g=window.TRAINEE_GENDER||cachedGender();
-    if(g==='male'){document.documentElement.classList.add('gold-male');
-      document.querySelectorAll('a[href="mint-home.html"]').forEach(function(a){a.setAttribute('href','gold-home.html')});
-      return true}
-    if(g==='female'){document.documentElement.classList.remove('gold-male');return true}
-    return false;
+  window.__drfitApplyGender=apply;
+  function sessUser(){
+    try{for(var k=0;k<localStorage.length;k++){var key=localStorage.key(k);
+      if(key&&/^sb-.*-auth-token$/.test(key)){var s=JSON.parse(localStorage.getItem(key)||'null');
+        return s&&s.user&&s.user.id}}}catch(e){}
+    return null;
   }
-  if(!apply()){var n=0,t=setInterval(function(){if(apply()||++n>60)clearInterval(t)},500)}
+  var CID=window.TG_CID||new URLSearchParams(location.search).get('client')||sessUser();
+  try{var c=JSON.parse(localStorage.getItem('drfit-gender')||'null');
+    if(CID&&c&&c.id===CID)apply(c.g);}catch(e){}
+  (async function(){try{
+    if(!(window.supabase&&window.SB))return;
+    var db=supabase.createClient(SB.url,SB.key,window.SB_OPTS||{});
+    var s=await db.auth.getSession();
+    var u=s&&s.data&&s.data.session&&s.data.session.user;
+    if(!u)return; /* session mandatory: no gold from ?client= alone */
+    var cid=window.TG_CID||new URLSearchParams(location.search).get('client')||u.id;
+    var pr=await db.from('profiles').select('gender').eq('id',cid).maybeSingle();
+    var g=pr&&pr.data&&pr.data.gender;
+    if(apply(g)){try{localStorage.setItem('drfit-gender',JSON.stringify({id:cid,g:g}))}catch(e){}}
+  }catch(e){}})();
 })();
 </script>
 <script src="drfit-sync.js?v=2"></script></body>
