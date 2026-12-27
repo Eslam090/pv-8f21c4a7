@@ -19,3 +19,14 @@ body .tg-card-head h1,body .tg-card-head h2,body .tg-card-head h3{
   body.tg .tg-goal,body .tg-goal{width:100% !important;min-width:0 !important;padding:12px 14px !important}
 }
 body.tg .tg-goal b,body .tg-goal span,body .tg-goal{overflow-wrap:normal !important;word-break:keep-all !important;hyphens:none !important;white-space:normal !important}
+
+/* acc-v347 : the three-across rule lives in trainee-dark-v177.css behind
+   `html:root:root:root body .tg-goal-grid:has(> :nth-child(3):last-child)`, whose
+   specificity beats a plain body.tg selector. Match that depth so the 360 stack wins. */
+@media (max-width:520px){
+  html:root:root:root body .tg-goal-grid,
+  html:root:root:root body .tg-goal-grid:has(> :nth-child(3):last-child){
+    grid-template-columns:1fr !important;gap:10px !important}
+  html:root:root:root body .tg-goal-grid > .tg-goal{
+    width:100% !important;min-width:0 !important;padding:12px 14px !important;min-height:0 !important}
+}
