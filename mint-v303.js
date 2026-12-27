@@ -505,6 +505,7 @@ run();setInterval(run,700)})();
 
 ;/* v249 empty workout + bottom clearance */
 (function(){setInterval(function(){
+  if(!(document.documentElement.classList.contains('gender-male')&&!document.documentElement.classList.contains('gender-female')))return;
   var hw=document.querySelector('.hw-card');
   if(hw){
     var empty=/\u0645\u0634 \u0645\u062a\u0633\u062c\u0644|\u0644\u0633\u0647 \u0645\u0641\u064a\u0634 \u062a\u0645\u0631\u064a\u0646/.test(hw.textContent||'');
@@ -516,7 +517,7 @@ run();setInterval(run,700)})();
       hw.style.setProperty('align-items','center','important');
       hw.style.setProperty('gap','8px','important');
       hw.style.setProperty('overflow','hidden','important');
-      hw.querySelectorAll('img,figure').forEach(function(im){
+      hw.querySelectorAll('figure img').forEach(function(im){
         im.style.setProperty('height','120px','important');
         im.style.setProperty('max-height','120px','important');
         im.style.setProperty('width','auto','important');
