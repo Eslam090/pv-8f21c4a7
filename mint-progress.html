@@ -89,6 +89,7 @@ h2{margin:0;font-size:20px;font-weight:800}
         <p class="wval" id="wNow">—</p>
         <p class="wupd" id="wUpd">—</p>
       </div>
+      <div class="prog-char" data-char="measure" aria-hidden="true"></div>
       <span class="pill" id="wPill">—</span>
     </div>
     <div class="chart">
@@ -246,5 +247,11 @@ h2{margin:0;font-size:20px;font-weight:800}
 })();
 </script>
 <script src="hero-char.js?v=24"></script>
+
+<style id="char-session-gold">
+/* one photo session, fixed golden tone like home; black/gold outfit accents */
+[data-char]:not(.is-female) img{filter:saturate(.88) hue-rotate(-7deg) brightness(.97) contrast(1.06) drop-shadow(0 6px 10px rgba(120,84,20,.18))}
+</style>
+<style>.prog-char{position:relative;flex:0 0 50px;width:50px;height:104px;overflow:hidden;pointer-events:none;margin-top:-6px}.prog-char img{width:50px!important;height:auto!important;display:block}</style>
 </body>
 </html>

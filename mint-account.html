@@ -113,7 +113,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-
 
   <section class="card">
     <div class="prow">
-      <div class="pava" data-char="flex" aria-hidden="true"></div>
+      <div class="pava" data-char="coach" aria-hidden="true"></div>
       <div class="pinfo"><b id="pName">…</b><span id="pMail">…</span><div class="sub-chip" id="pSub">…</div></div>
       <button class="edit sq" id="btnEdit" type="button"><svg viewBox="0 0 24 24" class="pi"><path d="M4 20h4l10-10-4-4L4 16v4z"/></svg><span>تعديل</span></button>
     </div>
@@ -308,5 +308,10 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-
 })();
 </script>
 <script src="hero-char.js?v=24"></script>
+
+<style id="char-session-gold">
+/* one photo session, fixed golden tone like home; black/gold outfit accents */
+[data-char]:not(.is-female) img{filter:saturate(.88) hue-rotate(-7deg) brightness(.97) contrast(1.06) drop-shadow(0 6px 10px rgba(120,84,20,.18))}
+</style>
 </body>
 </html>

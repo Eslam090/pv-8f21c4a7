@@ -89,11 +89,11 @@ body.ready .wrap{opacity:1}
 .nav svg{display:none}
 
 .wkbar{background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:7px 6px;box-sizing:border-box;margin:0 0 12px}
-.wk{display:flex;gap:3px}
-.wk b{flex:1 1 0;min-width:0;text-align:center;padding:11px 0 9px;min-height:54px;box-sizing:border-box;border-radius:18px;background:#ECEAE5;font-size:12px;font-weight:600;color:#4C4A47;white-space:nowrap;line-height:1.15;letter-spacing:-.2px}
-.wk b i{display:block;width:5px;height:5px;border-radius:50%;background:#C9C6BF;margin:6px auto 0}
-.wk b.on{background:linear-gradient(135deg,#EAFBF4 0%,#C9E8D8 28%,#A8C3B2 55%,#7E97A3 100%);color:#0B3A29;font-weight:700}
-.wk b.on i{background:#FFFFFF}
+.wk{display:flex;gap:3px}.wk button.today{box-shadow:inset 0 0 0 2px rgba(217,164,65,.75)}.wk button.on{box-shadow:inset 0 1px 0 #FFF5D8,inset 0 -2px 0 rgba(229,198,144,.6),0 8px 16px rgba(0,137,96,.20)}
+.wk button{font-family:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.wk button:active{transform:scale(.96)}.wk button{flex:1 1 0;min-width:0;text-align:center;padding:11px 0 9px;min-height:54px;box-sizing:border-box;border-radius:18px;background:#ECEAE5;font-size:12px;font-weight:600;color:#4C4A47;white-space:nowrap;line-height:1.15;letter-spacing:-.2px}
+.wk button i{display:block;width:5px;height:5px;border-radius:50%;background:#C9C6BF;margin:6px auto 0}
+.wk button.on{background:linear-gradient(135deg,#EAFBF4 0%,#C9E8D8 28%,#A8C3B2 55%,#7E97A3 100%);color:#0B3A29;font-weight:700}
+.wk button.on i{background:#FFFFFF}
 .hero{position:relative;overflow:hidden;padding:14px 12px 15px;min-height:226px;box-sizing:border-box;margin-bottom:10px}
 .hero .txt{position:relative;z-index:2;padding-inline-end:146px}
 .hero .k{font-size:14px;font-weight:700;color:var(--ink);margin:0}
@@ -150,16 +150,16 @@ section[data-planfix]{padding:6px 12px}
 
   <section class="card hero">
     <div class="txt">
-      <p class="k">تمرين اليوم</p>
+      <p class="k" id="dayK">تمرين اليوم</p>
       <h1 id="dayTitle"></h1>
       <p class="meta" id="dayMeta"></p>
       <div class="chips" id="chipsRow"><span class="chip"><svg viewBox="0 0 24 24"><path d="M6.8 6.8v10.4M17.2 6.8v10.4M3.9 9.4v5.2M20.1 9.4v5.2M6.8 12h10.4"/></svg><span id="chipSets"></span></span><span class="chip"><svg viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span id="chipEx"></span></span></div>
       <button class="btn" type="button" id="startBtn">ابدأ التمرين <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
     </div>
-    <div class="char" data-char="flex"></div>
+    <div class="char" data-char="coach"></div>
   </section>
 
-  <div class="sect"><h2>تمارين اليوم</h2><a href="#exlist" id="exCount" class="exlink"></a></div>
+  <div class="sect"><h2 id="sectTitle">تمارين اليوم</h2><a href="#exlist" id="exCount" class="exlink"></a></div>
   <section class="card" data-planfix="v280"><div class="exl" id="exlist"><p class="gnote">لسه مفيش تمارين في خطتك.</p></div><div class="sumcard" id="sumCard" style="display:none"><div id="sumMin"><span class="v"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><b id="sMin"></b></span><small>دقيقة ~ تقديري</small></div><div id="sumEx"><span class="v"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6.8 6.8v10.4M17.2 6.8v10.4M3.9 9.4v5.2M20.1 9.4v5.2M6.8 12h10.4"/></svg></span><b id="sEx"></b></span><small>تمارين</small></div><div id="sumKcal"><span class="v"><span class="ic"><svg viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span><b id="sKcal"></b></span><small>سعرة ~ تقديري</small></div></div></section>
 </div>
 <nav class="nav">
@@ -174,7 +174,11 @@ section[data-planfix]{padding:6px 12px}
 (function(){
   var $=function(id){return document.getElementById(id);};
   var DAYS=[['السبت',6],['الأحد',0],['الاثنين',1],['الثلاثاء',2],['الأربعاء',3],['الخميس',4],['الجمعة',5]];
-  (function(){var wd=new Date().getDay();var h='';DAYS.forEach(function(d){h+='<b'+(d[1]===wd?' class="on"':'')+'>'+d[0]+'<i></i></b>';});$('wk').innerHTML=h;})();
+  var todayWd=new Date().getDay(),selWd=todayWd,renderSelDay=null;
+  (function(){var h='';DAYS.forEach(function(d){h+='<button type="button" data-wd="'+d[1]+'" aria-pressed="'+(d[1]===selWd)+'" class="'+(d[1]===selWd?'on ':'')+(d[1]===todayWd?'today':'')+'">'+d[0]+'<i></i></button>';});$('wk').innerHTML=h;
+    $('wk').addEventListener('click',function(e){var b=e.target.closest('button[data-wd]');if(!b)return;selWd=Number(b.getAttribute('data-wd'));
+      [].slice.call($('wk').querySelectorAll('button')).forEach(function(x){var on=Number(x.getAttribute('data-wd'))===selWd;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});
+      if(renderSelDay)renderSelDay();});})();
   function num(v){var n=Number(v);return isFinite(n)?n:null;}
   function repsOf(sets){if(!sets||!sets.length)return null;var r=[];sets.forEach(function(s){var v=null;if(s&&typeof s==='object'){v=s.reps!=null?s.reps:(s.r!=null?s.r:null);}else if(typeof s==='string'){var m=s.match(/(\d+)\s*[×x*]\s*([\d\-–]+)/);if(m)v=m[2];}if(v!=null&&String(v).trim()!=='')r.push(String(v).trim().replace(/–/g,'-'));} );if(!r.length)return null;var c={},best=null,bn=0;r.forEach(function(x){c[x]=(c[x]||0)+1;if(c[x]>bn){bn=c[x];best=x;}});return best;}
   function cueOf(note){var parts=String(note||'').split('·').map(function(x){return x.trim();}).filter(Boolean);var ar=parts.filter(function(x){return /[\u0600-\u06FF]/.test(x)&&!/tempo|rir|rpe/i.test(x);});return ar.length?ar[ar.length-1]:(parts.length?parts[parts.length-1]:'');}
@@ -199,92 +203,110 @@ section[data-planfix]{padding:6px 12px}
     if(groups.length){var today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);var best=null;
       groups.forEach(function(g){if(lastBy[g.key]&&(!best||lastBy[g.key]>best.d))best={k:g.key,d:lastBy[g.key]};});
       if(best){var i=groups.map(function(g){return g.key;}).indexOf(best.k);if(best.d===today){pick=groups[i];pickDone=true;}else{pick=groups[(i+1)%groups.length];}}}
-    var title=(pick&&pick.label?pick.label:'').replace(/^اليوم\s*\d+\s*·\s*/,'')||'لسه مفيش تمرين في خطتك.';
-    $('dayTitle').textContent=title;
-    var items=(pick&&pick.items)||[];
-    var setsN=items.reduce(function(a,x){return a+((Array.isArray(x.sets)&&x.sets.length)?x.sets.length:(num(x.sets)||0));},0);
-    var estMin=setsN?Math.round(setsN*3.75):0;
-    var estKcal=estMin?Math.round(estMin*7.1/10)*10:0;
-    $('dayMeta').innerHTML=items.length?(items.length+' تمارين'+(estMin?' • <bdi dir="ltr">~'+estMin+'</bdi> دقيقة تقديري':'')+(pickDone?' · خلصتها النهاردة':'')):'';
-    $('chipEx').innerHTML=estKcal?('<bdi dir="ltr">~'+estKcal+'</bdi> سعرة تقديري'):'';
-    $('chipSets').textContent=setsN?setsN+' مجموعة':'';
-    if((!items.length||!setsN)&&$('chipsRow'))$('chipsRow').style.display='none';
-    $('exCount').innerHTML=items.length?(items.length+' تمارين <svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"><path d="M15 5l-7 7 7 7"/></svg>'):'';
-    $('sEx').textContent=items.length?String(items.length):'';
-    if($('sKcal'))$('sKcal').textContent=estKcal?('~'+estKcal):'';
-    if($('sMin'))$('sMin').textContent=estMin?('~'+estMin):'';
-    if(items.length&&$('sumCard')){$('sumCard').style.display='flex';
-      if(!estMin){if($('sumMin'))$('sumMin').style.display='none';if($('sumKcal'))$('sumKcal').style.display='none';}}
-    if(items.length){
-      $('exlist').innerHTML=items.map(function(x,i){
-        var sn=Array.isArray(x.sets)?x.sets.length:(num(x.sets)||0);
-        var rp=repsOf(x.sets);
-        var rep=sn?(rp!=null?(sn+' × '+rp):(sn+' مجموعات')):'';
-        var nmLen=String(x.name||'').length;var nmCls=nmLen>24?' class="xxlong"':(nmLen>20?' class="xlong"':(nmLen>15?' class="long"':''));
-        var cue=cueOf(x.note);
-        return '<div class="ex" data-exid="'+String(x.id||'').replace(/"/g,'&quot;')+'"><span class="no">'+(i+1)+'</span>'+(rep?'<span class="rep">'+rep+'</span>':'')+
-          '<div class="nm"><b'+nmCls+'>'+String(x.name||'').replace(/</g,'&lt;')+'</b>'+(cue?'<small>'+cue.replace(/</g,'&lt;')+'</small>':'')+'</div>'+
-          '<div class="th" data-nm="'+String(x.name||'').replace(/"/g,'&quot;')+'">'+
-            '<figure class="exfig" aria-label="بداية التمرين"><img alt=""><b>بداية</b></figure>'+
-            '<figure class="exfig" aria-label="نهاية التمرين"><img alt=""><b>نهاية</b></figure>'+
-          '</div></div>';
-      }).join('');
-      var figs=[].slice.call(document.querySelectorAll('.th'));
-      figs.forEach(function(th){
-        var nm=th.getAttribute('data-nm')||'';
-        var slug=(window.EXLIB&&window.EXLIB.slugFor)?window.EXLIB.slugFor(nm,''):null;
-        if(!slug&&window.TRAINEE_GENDER==='male'&&/lat\s*pulldown/i.test(nm))slug='wide-grip-lat-pulldown';
-        var ims=th.querySelectorAll('img');
-        if(slug){
-          var fb=function(img,fig,isEnd){
-            return function(){
-              if(img.getAttribute('data-fb'))return;
-              img.setAttribute('data-fb','1');
-              var g=window.TRAINEE_GENDER||'male';
-              if(!window.EXLIB||!window.EXLIB.load)return;
-              window.EXLIB.load(g,slug).then(function(u){
-                if(!u)return;
-                fig.classList.add('pair'); if(isEnd)fig.classList.add('cend');
-                img.src=u;
-              });
+    var todayIdx=Math.max(0,groups.indexOf(pick));
+    function renderGroup(pick,wd){
+      var isToday=(wd===todayWd),dayName=(DAYS.filter(function(d){return d[1]===wd;})[0]||[''])[0];
+      var pickDone=isToday&&pickDoneToday;
+      if($('dayK'))$('dayK').textContent=isToday?'تمرين اليوم':'تمرين '+dayName;
+      if($('sectTitle'))$('sectTitle').textContent=isToday?'تمارين اليوم':'تمارين '+dayName;
+      var title=(pick&&pick.label?pick.label:'').replace(/^اليوم\s*\d+\s*·\s*/,'')||'لسه مفيش تمرين في خطتك.';
+      $('dayTitle').textContent=title;
+      var items=(pick&&pick.items)||[];
+      var setsN=items.reduce(function(a,x){return a+((Array.isArray(x.sets)&&x.sets.length)?x.sets.length:(num(x.sets)||0));},0);
+      var estMin=setsN?Math.round(setsN*3.75):0;
+      var estKcal=estMin?Math.round(estMin*7.1/10)*10:0;
+      $('dayMeta').innerHTML=items.length?(items.length+' تمارين'+(estMin?' • <bdi dir="ltr">~'+estMin+'</bdi> دقيقة تقديري':'')+(pickDone?' · خلصتها النهاردة':'')):'';
+      $('chipEx').innerHTML=estKcal?('<bdi dir="ltr">~'+estKcal+'</bdi> سعرة تقديري'):'';
+      $('chipSets').textContent=setsN?setsN+' مجموعة':'';
+      if($('chipsRow'))$('chipsRow').style.display=(!items.length||!setsN)?'none':'';
+      $('exCount').innerHTML=items.length?(items.length+' تمارين <svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"><path d="M15 5l-7 7 7 7"/></svg>'):'';
+      $('sEx').textContent=items.length?String(items.length):'';
+      if($('sKcal'))$('sKcal').textContent=estKcal?('~'+estKcal):'';
+      if($('sMin'))$('sMin').textContent=estMin?('~'+estMin):'';
+      if($('sumCard'))$('sumCard').style.display=items.length?'flex':'none';
+      if(items.length&&$('sumCard')){
+        if(!estMin){if($('sumMin'))$('sumMin').style.display='none';if($('sumKcal'))$('sumKcal').style.display='none';}}
+      if(!items.length){$('exlist').innerHTML='<p class="gnote">لسه مفيش تمارين في خطتك.</p>';}
+      if(items.length){
+        $('exlist').innerHTML=items.map(function(x,i){
+          var sn=Array.isArray(x.sets)?x.sets.length:(num(x.sets)||0);
+          var rp=repsOf(x.sets);
+          var rep=sn?(rp!=null?(sn+' × '+rp):(sn+' مجموعات')):'';
+          var nmLen=String(x.name||'').length;var nmCls=nmLen>24?' class="xxlong"':(nmLen>20?' class="xlong"':(nmLen>15?' class="long"':''));
+          var cue=cueOf(x.note);
+          return '<div class="ex" data-exid="'+String(x.id||'').replace(/"/g,'&quot;')+'"><span class="no">'+(i+1)+'</span>'+(rep?'<span class="rep">'+rep+'</span>':'')+
+            '<div class="nm"><b'+nmCls+'>'+String(x.name||'').replace(/</g,'&lt;')+'</b>'+(cue?'<small>'+cue.replace(/</g,'&lt;')+'</small>':'')+'</div>'+
+            '<div class="th" data-nm="'+String(x.name||'').replace(/"/g,'&quot;')+'">'+
+              '<figure class="exfig" aria-label="بداية التمرين"><img alt=""><b>بداية</b></figure>'+
+              '<figure class="exfig" aria-label="نهاية التمرين"><img alt=""><b>نهاية</b></figure>'+
+            '</div></div>';
+        }).join('');
+        var figs=[].slice.call(document.querySelectorAll('.th'));
+        figs.forEach(function(th){
+          var nm=th.getAttribute('data-nm')||'';
+          var slug=(window.EXLIB&&window.EXLIB.slugFor)?window.EXLIB.slugFor(nm,''):null;
+          if(!slug&&window.TRAINEE_GENDER==='male'&&/lat\s*pulldown/i.test(nm))slug='wide-grip-lat-pulldown';
+          var ims=th.querySelectorAll('img');
+          if(slug){
+            var fb=function(img,fig,isEnd){
+              return function(){
+                if(img.getAttribute('data-fb'))return;
+                img.setAttribute('data-fb','1');
+                var g=window.TRAINEE_GENDER||'male';
+                if(!window.EXLIB||!window.EXLIB.load)return;
+                window.EXLIB.load(g,slug).then(function(u){
+                  if(!u)return;
+                  fig.classList.add('pair'); if(isEnd)fig.classList.add('cend');
+                  img.src=u;
+                });
+              };
             };
-          };
-          ims[0].onerror=fb(ims[0],ims[0].parentNode,false);
-          ims[1].onerror=fb(ims[1],ims[1].parentNode,true);
-          ims[0].loading='eager'; ims[1].loading='eager';
-          ims[0].decoding='sync'; ims[1].decoding='sync';
-          var stage=[0,0];
-          [0,1].forEach(function(k){
-            var kind=k?'end':'start';
-            ims[k].onerror=function(){
-              stage[k]++;
-              if(stage[k]===1){ims[k].src='assets/exercises/thumbs/'+slug+'-'+kind+'.jpg';return;}
-              fb(ims[k],ims[k].parentNode,!!k)();
-            };
-            ims[k].src='assets/exercises/photo/'+slug+'-'+kind+'.jpg';
-          });
-          th.setAttribute('data-slug',slug);
-        }else{
-          th.setAttribute('data-unmapped','1');
-          th.querySelectorAll('figure').forEach(function(f){f.classList.add('blank')});
-        }
+            ims[0].onerror=fb(ims[0],ims[0].parentNode,false);
+            ims[1].onerror=fb(ims[1],ims[1].parentNode,true);
+            ims[0].loading='eager'; ims[1].loading='eager';
+            ims[0].decoding='sync'; ims[1].decoding='sync';
+            var stage=[0,0];
+            [0,1].forEach(function(k){
+              var kind=k?'end':'start';
+              ims[k].onerror=function(){
+                stage[k]++;
+                if(stage[k]===1){ims[k].src='assets/exercises/thumbs/'+slug+'-'+kind+'.jpg';return;}
+                fb(ims[k],ims[k].parentNode,!!k)();
+              };
+              ims[k].src='assets/exercises/photo/'+slug+'-'+kind+'.jpg';
+            });
+            th.setAttribute('data-slug',slug);
+          }else{
+            th.setAttribute('data-unmapped','1');
+            th.querySelectorAll('figure').forEach(function(f){f.classList.add('blank')});
+          }
+        });
+      }
+      var firstSlug=null,firstId=null;
+      document.querySelectorAll('#exlist .ex').forEach(function(row){
+        var th=row.querySelector('.th');var slug=th&&th.getAttribute('data-slug');
+        var exid=row.getAttribute('data-exid')||'';
+        if(!slug&&!exid)return;
+        if(!firstSlug&&slug){firstSlug=slug;firstId=exid;}
+        row.addEventListener('click',function(){location.href='mint-exercise.html?slug='+encodeURIComponent(slug||'')+(exid?'&id='+encodeURIComponent(exid):'');});
       });
+      var sb=$('startBtn');
+      if(sb){if(firstSlug){sb.onclick=function(){location.href='mint-exercise.html?slug='+encodeURIComponent(firstSlug)+(firstId?'&id='+encodeURIComponent(firstId):'');};}else{sb.disabled=true;sb.style.opacity='.55';}}
     }
-    var firstSlug=null,firstId=null;
-    document.querySelectorAll('#exlist .ex').forEach(function(row){
-      var th=row.querySelector('.th');var slug=th&&th.getAttribute('data-slug');
-      var exid=row.getAttribute('data-exid')||'';
-      if(!slug&&!exid)return;
-      if(!firstSlug&&slug){firstSlug=slug;firstId=exid;}
-      row.addEventListener('click',function(){location.href='mint-exercise.html?slug='+encodeURIComponent(slug||'')+(exid?'&id='+encodeURIComponent(exid):'');});
-    });
-    var sb=$('startBtn');
-    if(sb){if(firstSlug){sb.addEventListener('click',function(){location.href='mint-exercise.html?slug='+encodeURIComponent(firstSlug)+(firstId?'&id='+encodeURIComponent(firstId):'');});}else{sb.disabled=true;sb.style.opacity='.55';}}
+    var pickDoneToday=pickDone;
+    renderSelDay=function(){if(!groups.length){renderGroup(null,selWd);return;}
+      var off=(selWd-todayWd+7)%7;renderGroup(groups[(todayIdx+off)%groups.length],selWd);};
+    renderSelDay();
     document.body.classList.add('ready');
   })().catch(function(){document.body.classList.add('ready');});
   setTimeout(function(){document.body.classList.add('ready');},2500);
 })();
 </script>
 <script src="hero-char.js?v=24"></script>
+
+<style id="char-session-gold">
+/* one photo session, fixed golden tone like home; black/gold outfit accents */
+[data-char]:not(.is-female) img{filter:saturate(.88) hue-rotate(-7deg) brightness(.97) contrast(1.06) drop-shadow(0 6px 10px rgba(120,84,20,.18))}
+</style>
 </body>
 </html>
