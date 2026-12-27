@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تقدمي — Dr Fit</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F5F1">
+<link rel="icon" href="favicon-drfit.ico?v=drfit3">
+<link rel="stylesheet" href="fonts.css?v=1">
+<script src="supabase-v180.js?v=180"></script>
+<script src="config.js?v=icons3"></script>
+<script src="trainee-guard.js?v=2"></script>
+<style>
+@font-face{font-family:"Noto Kufi Arabic";font-style:normal;font-weight:100 900;font-display:swap;src:url("noto-kufi-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:"Noto Kufi Arabic";font-style:normal;font-weight:100 900;font-display:swap;src:url("noto-kufi-latin.woff2") format("woff2");}
+:root{--bg:#F6F5F1;--card:#FFFFFF;--ink:#222226;--muted:#6F6B67;--line:#EEEEEE;--mint:#B4E4D2;--mint-ink:#0F4B39;--mint-soft:#D7F6EA;--stat:#F3F2F1;--r:22px;--pad:14px;--gap:9px;--shadow:0 8px 18px rgba(40,36,32,.06);--font:"Noto Kufi Arabic","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+.wrap{max-width:520px;margin:0 auto;padding:14px var(--pad) 0}
+.hd2{display:flex;align-items:center;gap:10px;padding:4px 0 14px}
+.hd2 .bell{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow);flex:0 0 auto;text-decoration:none}
+.hd2 .bell svg{width:21px;height:21px;stroke:var(--ink);fill:none;stroke-width:1.8}
+.hd2 .mid{flex:1 1 auto;text-align:center;min-width:0}
+.hd2 h1{margin:0;font-size:26px;font-weight:700;line-height:1.25}
+.hd2 p{margin:3px 0 0;font-size:12.5px;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd2 .ava{position:relative;width:46px;height:46px;border-radius:50%;border:2px solid #D9A441;background:#F6F2EA;overflow:hidden;flex:0 0 auto}
+.hd2 .ava img{position:absolute !important;inset:0 !important;width:100%;height:100%;object-fit:contain;object-position:bottom center;transform:scale(1.15);transform-origin:bottom center}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:12px;margin:0 0 var(--gap)}
+.wtop{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.pill{background:var(--mint-soft);color:var(--mint-ink);border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.wright{text-align:left;min-width:0}
+.wlbl{font-size:12.5px;font-weight:600;color:var(--ink);margin:0}
+.wval{font-size:27px;font-weight:700;line-height:1.15;margin:2px 0 0;direction:ltr;unicode-bidi:isolate;text-align:left}
+.wval small{font-size:13px;font-weight:600;color:var(--muted);margin-inline-start:4px}
+.wupd{font-size:11px;font-weight:500;color:var(--muted);margin:3px 0 0}
+.chart{margin:8px 0 0;position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.ax{display:flex;justify-content:space-between;font-size:9.5px;font-weight:500;color:var(--muted);padding:0 0 0 2px}
+.ylab{position:absolute;inset-inline-start:-2px;display:flex;flex-direction:column;justify-content:space-between;font-size:9px;color:var(--muted);pointer-events:none}
+h2{margin:0;font-size:16px;font-weight:700}
+.body2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:9px 0 0}
+.mrows{display:flex;flex-direction:column;gap:7px}
+.mrow{display:flex;align-items:center;justify-content:space-between;background:var(--stat);border-radius:12px;padding:8px 10px;font-size:12px;font-weight:500;color:var(--muted)}
+.mrow b{font-size:14px;font-weight:700;color:var(--ink);direction:ltr}
+.mrow b small{font-size:10.5px;font-weight:600;color:var(--muted);margin-inline-start:3px}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.slot{background:var(--stat);border-radius:12px;padding:8px 4px 6px;text-align:center;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:5px}
+.slot .fig{width:100%;height:54px;border-radius:9px;background:#E9E7E3;display:grid;place-items:center;overflow:hidden}
+.slot .fig img{width:100%;height:100%;object-fit:cover}
+.slot .fig svg{width:22px;height:22px;stroke:#B9B5AE;fill:none;stroke-width:1.6}
+.slot b{font-size:10.5px;font-weight:600}
+.slot span{font-size:9.5px;font-weight:600;color:var(--mint-ink);background:var(--mint-soft);border-radius:999px;padding:3px 7px}
+.lhead{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}
+.day{font-size:10.5px;font-weight:700;color:var(--muted);background:var(--stat);border-radius:999px;padding:4px 9px}
+.ticks{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.tick{display:flex;align-items:center;justify-content:center;gap:4px;background:var(--stat);border-radius:999px;padding:7px 6px;font-size:11px;font-weight:600;color:var(--muted)}
+.tick i{width:14px;height:14px;border-radius:50%;background:#DCD9D4;display:grid;place-items:center;font-style:normal;font-size:9px;color:#fff}
+.tick.on{background:var(--mint-soft);color:var(--mint-ink)}
+.tick.on i{background:#38B98A}
+.send{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;margin:10px 0 0;border:0;border-radius:999px;background:#BAEAD2;color:#0B3A29;font-family:inherit;font-size:14.5px;font-weight:700;text-decoration:none}
+.send svg{width:18px;height:18px;stroke:#0B3A29;fill:none;stroke-width:1.8;stroke-linejoin:round}
+.na{color:var(--muted) !important}
+.nav{position:fixed;inset-inline:8.5px;bottom:8.5px;background:#C6C6C6;display:flex;justify-content:space-around;align-items:center;height:54px;padding:0 6px;border-radius:27px;box-shadow:0 6px 18px rgba(20,32,46,.10);z-index:20}
+.nav a{position:relative;z-index:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:var(--ink);font-size:10.5px;font-weight:500;min-width:0;flex:1 1 0}
+.nav a svg{width:19px;height:19px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav a.on::before{content:"";position:absolute;inset:-6px -8px;background:#BEEBD7;border-radius:23px;z-index:-1}
+</head>
+<body>
+<div class="wrap">
+  <div class="hd2">
+    <a class="bell" href="notifications.html" aria-label="الإشعارات"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></a>
+    <div class="mid"><h1>تقدمي</h1><p>تابع تطورك شهر بشهر</p></div>
+    <div class="ava" data-char="flex" aria-hidden="true"></div>
+  </div>
+
+  <div class="card">
+    <div class="wtop">
+      <span class="pill" id="wPill">—</span>
+      <div class="wright">
+        <p class="wlbl">تقدم الوزن</p>
+        <p class="wval" id="wNow">—</p>
+        <p class="wupd" id="wUpd">—</p>
+      </div>
+    </div>
+    <div class="chart">
+      <div class="ylab" id="yLab"></div>
+      <svg id="chart" viewBox="0 0 320 130" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="ax" id="xLab"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>الجسم والقياسات</h2>
+    <div class="body2">
+      <div class="slots">
+        <a class="slot" href="checkin.html"><span class="fig" id="figFront"></span><b>أمام</b><span>ارفع الصورة</span></a>
+        <a class="slot" href="checkin.html"><span class="fig" id="figBack"></span><b>خلف</b><span>ارفع الصورة</span></a>
+      </div>
+      <div class="mrows">
+        <div class="mrow"><span>الصدر</span><b id="mChest">—</b></div>
+        <div class="mrow"><span>الخصر</span><b id="mWaist">—</b></div>
+        <div class="mrow"><span>الذراع</span><b id="mArm">—</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="lhead"><span class="day" id="lastDay">—</span><h2>آخر متابعة</h2></div>
+    <div class="ticks" id="ticks"></div>
+    <a class="send" href="checkin.html"><svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>ابعت متابعتك</a>
+  </div>
+</div>
+<nav class="nav">
+  <a href="mint-home.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>الرئيسية</span></a>
+  <a href="mint-plan.html"><svg viewBox="0 0 24 24"><path d="M6.8 6.8v10.4M17.2 6.8v10.4M3.9 9.4v5.2M20.1 9.4v5.2M6.8 12h10.4"/></svg><span>التمرين</span></a>
+  <a href="mint-diet.html"><svg viewBox="0 0 24 24"><path d="M12 7c-2-3-6-3-7 0-1 3 2 4 2 7a4 4 0 0 0 5 4"/><path d="M12 7c2-3 6-3 7 0 1 3-2 4-2 7a4 4 0 0 1-5 4"/><path d="M12 7v11"/></svg><span>الأكل</span></a>
+  <a href="mint-progress.html" class="on"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><span>تقدمي</span></a>
+  <a href="mint-account.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>حسابي</span></a>
+</nav>
+<script>
+(function(){
+  function $(id){return document.getElementById(id)}
+  function num(v){var x=parseFloat(v);return isFinite(x)?x:null}
+  var NA='مش متاح دلوقتي';
+  (async function(){
+    if(!window.supabase||!window.SB){return}
+    var db=supabase.createClient(SB.url,SB.key,window.SB_OPTS||{});
+    var s=await db.auth.getSession();
+    var u=s&&s.data&&s.data.session&&s.data.session.user;
+    if(!u){location.replace('login.html');return}
+    var WL=[],CK=[];
+    try{var r=await db.from('weight_logs').select('weight,log_date').eq('user_id',u.id).order('log_date',{ascending:false}).limit(365);WL=r.data||[]}catch(e){}
+    try{var r2=await db.from('checkins').select('*').eq('user_id',u.id).order('week_date',{ascending:false}).limit(60);CK=r2.data||[]}catch(e){}
+    window.__pg={CK:CK,db:db,u:u};
+    // one value per day
+    var M=new Map();
+    WL.forEach(function(x){var v=num(x.weight),d=String(x.log_date||'').slice(0,10);if(v!=null&&d)M.set(d,v)});
+    CK.forEach(function(x){var v=num(x.weight),d=String(x.week_date||'').slice(0,10);if(v!=null&&d&&!M.has(d))M.set(d,v)});
+    var pts=Array.from(M.entries()).sort(function(a,b){return a[0]<b[0]?-1:1});
+    if(pts.length){
+      var last=pts[pts.length-1], first=pts[0];
+      var diff=Math.round((last[1]-first[1])*10)/10;
+      $('wPill').textContent=(diff<0?'نزلت ':(diff>0?'زدت ':'ثابت '))+Math.abs(diff)+' كجم';
+      $('wNow').innerHTML=last[1]+' <small>كجم</small>';
+      var dd=new Date(last[0]);
+      var today=new Date();today.setHours(0,0,0,0);
+      var diffDays=Math.round((today-dd)/864e5);
+      $('wUpd').textContent='آخر تحديث: '+(diffDays<=0?'اليوم':(diffDays===1?'امبارح':diffDays+' يوم'));
+      draw(pts);
+    }else{
+      $('wPill').textContent='مفيش قراءات';$('wNow').textContent=NA;$('wNow').classList.add('na');$('wUpd').textContent='لسه ما سجلتش وزن';
+    }
+    function draw(pts){
+      var tail=pts.slice(-6);
+      var vals=tail.map(function(p){return p[1]});
+      var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals);
+      if(mx-mn<0.6){mx=mn+0.6}
+      var W=320,H=130,padX=6,padY=10;
+      var step=tail.length>1?(W-padX*2)/(tail.length-1):0;
+      var xy=tail.map(function(p,i){
+        var x=W-padX-i*step; // newest on the right? newest at left->? his: month 6 left ... month 1 right (newest right)
+        var y=padY+(1-(p[1]-mn)/(mx-mn))*(H-padY*2);
+        return [x,y,p];
+      });
+      // reverse so oldest is left, newest right
+      var ordered=tail.map(function(p,i){
+        var x=padX+(i*step);
+        var y=padY+(1-(p[1]-mn)/(mx-mn))*(H-padY*2);
+        return {x:x,y:y,p:p};
+      });
+      var line=ordered.map(function(o){return o.x.toFixed(1)+','+o.y.toFixed(1)}).join(' ');
+      var area='M'+ordered[0].x.toFixed(1)+','+(H-2)+' L'+line.replace(/ /g,' L')+' L'+ordered[ordered.length-1].x.toFixed(1)+','+(H-2)+' Z';
+      var svg='<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7CDCB4" stop-opacity=".35"/><stop offset="1" stop-color="#7CDCB4" stop-opacity="0"/></linearGradient></defs>';
+      svg+='<path d="'+area+'" fill="url(#g)"/>';
+      svg+='<polyline points="'+line+'" fill="none" stroke="#7CDCB4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+      ordered.forEach(function(o,i){
+        var isLast=i===ordered.length-1;
+        svg+='<circle cx="'+o.x.toFixed(1)+'" cy="'+o.y.toFixed(1)+'" r="'+(isLast?4.5:3.5)+'" fill="#fff" stroke="#4FC79B" stroke-width="2"/>';
+      });
+      if(ordered.length){var lo=ordered[ordered.length-1];svg+='<text x="'+(lo.x-6)+'" y="'+(lo.y-8)+'" font-size="9" font-family="inherit" fill="#0F4B39" text-anchor="end">'+lo.p[1]+'</text>'}
+      $('chart').innerHTML=svg;
+      var ticks=[];for(var k=0;k<3;k++){ticks.push(Math.round((mx-(mx-mn)*k/2)*10)/10)}
+      $('yLab').innerHTML=ticks.map(function(t){return '<span>'+t+'</span>'}).join('');
+      $('xLab').innerHTML=ordered.map(function(o,i){var d=new Date(o.p[0]);return '<span>'+d.toLocaleDateString('ar-EG',{month:'short'})+'</span>'}).join('');
+    }
+    function latest(k){for(var i=0;i<CK.length;i++){var v=num(CK[i][k]);if(v!=null)return v}return null}
+    var c=latest('chest'),w=latest('waist'),a=(latest('arm')!=null?latest('arm'):latest('arm_cm'));
+    function cell(id,v){var e=$(id);if(v==null){e.textContent='—';e.classList.add('na')}else{e.innerHTML=v+' <small>سم</small>'}}
+    cell('mChest',c);cell('mWaist',w);cell('mArm',a);
+    var lastCK=CK[0]||null;
+    $('lastDay').textContent=lastCK&&lastCK.week_date?new Date(lastCK.week_date).toLocaleDateString('ar-EG',{day:'numeric',month:'short'}):'مفيش متابعة';
+    var hasW=!!(lastCK&&num(lastCK.weight)!=null);
+    var hasP=!!(lastCK&&Array.isArray(lastCK.photos)&&lastCK.photos.length);
+    var hasM=!!(lastCK&&(num(lastCK.chest)!=null||num(lastCK.waist)!=null||num(lastCK.arm)!=null||num(lastCK.arm_cm)!=null));
+    $('ticks').innerHTML=[['الوزن',hasW],['الصور',hasP],['القياسات',hasM]].map(function(t){
+      return '<span class="tick'+(t[1]?' on':'')+'"><i>✓</i>'+t[0]+'</span>'}).join('');
+    // photos from the latest checkin that has any
+    var withP=CK.filter(function(x){return Array.isArray(x.photos)&&x.photos.length})[0];
+    if(withP){
+      var keys=withP.photos.slice(0,2);
+      Promise.all(keys.map(function(k){return db.storage.from('checkin-photos').createSignedUrl(k,600)})).then(function(rs){
+        rs.forEach(function(r,i){
+          var url=r&&r.data&&r.data.signedUrl;if(!url)return;
+          var el=$(i===0?'figFront':'figBack');
+          if(el)el.innerHTML='<img alt="" src="'+url+'">';
+        });
+      }).catch(function(){});
+    }
+  })().catch(function(){});
+})();
+</script>
+<script src="hero-char.js?v=24"></script>
+</body>
+</html>
