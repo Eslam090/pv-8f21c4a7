@@ -78,7 +78,7 @@ html:root:root:root body .tg-header{display:flex!important;flex-wrap:wrap!import
   overflow:visible!important;max-width:100%!important;padding:2px 0 10px!important;margin:0!important;background:transparent!important}
 html:root:root:root body .tg-header-text{flex:1 1 220px!important;min-width:0!important;position:relative!important;z-index:2!important}
 html:root:root:root body .tg-date{margin:0 0 2px!important;font-size:12.5px!important;line-height:1.5!important}
-html:root:root:root body .tg-name{margin:0!important;font-size:23px!important;line-height:1.45!important;overflow-wrap:anywhere!important}
+html:root:root:root body .tg-name{margin:0!important;font-size:23px!important;line-height:1.45!important;overflow-wrap:normal!important}
 html:root:root:root body .tg-meta{display:flex!important;flex-wrap:wrap!important;gap:6px!important;margin-top:7px!important;min-width:0!important}
 html:root:root:root body .tg-meta .tg-chip{display:inline-flex!important;align-items:center!important;min-height:32px!important;max-width:100%!important;
   padding:4px 10px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
@@ -105,7 +105,7 @@ html:root:root:root body .tg-topstats{display:grid!important;grid-template-colum
   padding:10px!important;border-radius:20px!important;margin-top:4px!important}
 html:root:root:root body .tg-topstat{min-width:0!important;min-height:122px!important;margin:0!important;padding:12px 10px!important;
   display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;text-align:center!important}
-html:root:root:root body .tg-topstat>b{font-size:25px!important;line-height:1.25!important;color:#f7f3e8!important;overflow-wrap:anywhere!important}
+html:root:root:root body .tg-topstat>b{font-size:25px!important;line-height:1.25!important;color:#f7f3e8!important;overflow-wrap:normal!important}
 html:root:root:root body .ts-kcal>b{color:#fdba74!important}html:root:root:root body .ts-goal>b{color:#fda4af!important}html:root:root:root body .ts-weight>b{color:#7dd3fc!important}
 html:root:root:root body .tg-ts-label{font-size:13px!important;font-weight:800!important;line-height:1.45!important;color:#f7f3e8!important}
 html:root:root:root body .tg-ts-sub{font-size:11.5px!important;line-height:1.5!important}
@@ -130,7 +130,7 @@ html:root:root:root body .tg-pair>.tg-half,html:root:root:root body .tg-pair>.tg
 html:root:root:root body .tg-card{margin-top:10px!important;padding:14px!important;border-radius:20px!important;overflow:visible!important}
 html:root:root:root body .tg-pair .tg-card{margin-top:0!important}
 html:root:root:root body .tg-card-head{display:flex!important;align-items:center!important;gap:9px!important;margin-bottom:10px!important;min-width:0!important}
-html:root:root:root body .tg-card-head h2{font-size:17px!important;line-height:1.45!important;min-width:0!important;overflow-wrap:anywhere!important}
+html:root:root:root body .tg-card-head h2{font-size:17px!important;line-height:1.45!important;min-width:0!important;overflow-wrap:normal!important}
 html:root:root:root body .tg-btn-row{margin-top:12px!important;padding:0!important}
 html:root:root:root body .tg-btn{width:100%!important;min-width:0!important}
 
@@ -142,15 +142,15 @@ html:root:root:root body .tg-meal-row{display:grid!important;grid-template-colum
 html:root:root:root body .tg-meal-row.is-done{background:#17352b!important}
 html:root:root:root body .tg-meal-thumb{width:52px!important;height:52px!important;border-radius:12px!important;object-fit:cover!important;display:block!important}
 html:root:root:root body .tg-meal-name{min-width:0!important;font-size:14px!important;font-weight:800!important;line-height:1.55!important;
-  white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere!important}
+  white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:normal!important}
 html:root:root:root body .tg-meal-name i{color:#d2c9b8!important;font-size:12px!important;line-height:1.55!important}
 html:root:root:root body .tg-meal-check{width:28px!important;height:28px!important;border:2px solid #8a742f!important;border-radius:50%!important;
   display:grid!important;place-items:center!important;color:#d2c9b8!important;background:#171a20!important}
 html:root:root:root body .tg-meal-row.is-done .tg-meal-check{background:#059669!important;border-color:#34d399!important;color:#fff!important}
 html:root:root:root body .tg-kcal-target{margin-top:10px!important;font-size:13px!important}
 html:root:root:root body .tg-wo-text{min-width:0!important}
-html:root:root:root body .tg-row-title{font-size:19px!important;line-height:1.5!important;overflow-wrap:anywhere!important}
-html:root:root:root body .tg-row-sub{font-size:13px!important;line-height:1.6!important;overflow-wrap:anywhere!important}
+html:root:root:root body .tg-row-title{font-size:19px!important;line-height:1.5!important;overflow-wrap:normal!important}
+html:root:root:root body .tg-row-sub{font-size:13px!important;line-height:1.6!important;overflow-wrap:normal!important}
 html:root:root:root body .tg-wo-details{min-width:0!important;margin-top:10px!important}
 html:root:root:root body .tg-wo-stats{display:flex!important;flex-wrap:wrap!important;gap:7px!important}
 html:root:root:root body .tg-wo-stats span{background:#242a35!important;border:1px solid #343a46!important;color:#f7f3e8!important;
@@ -158,7 +158,7 @@ html:root:root:root body .tg-wo-stats span{background:#242a35!important;border:1
 html:root:root:root body .tg-wo-chips{display:flex!important;flex-wrap:wrap!important;gap:7px!important;margin-top:9px!important}
 html:root:root:root body .tg-wo-chip{min-height:48px!important;display:inline-flex!important;align-items:center!important;padding:7px 11px!important;
   background:#2b2618!important;color:#ffe08a!important;border:1px solid #6b5a26!important;border-radius:999px!important;
-  font-size:12px!important;line-height:1.4!important;text-decoration:none!important;overflow-wrap:anywhere!important}
+  font-size:12px!important;line-height:1.4!important;text-decoration:none!important;overflow-wrap:normal!important}
 html:root:root:root body .tg-char-wo{position:relative!important;width:86px!important;height:104px!important;margin:8px auto 0!important;pointer-events:none!important}
 html:root:root:root body .tg-char-wo img{width:100%!important;height:100%!important;object-fit:contain!important}
 html:root:root:root body .tg-char-tap-wo{display:none!important}
@@ -336,7 +336,7 @@ html:root:root:root body .tg-macro-cards,html:root:root:root body .tg-meal-macro
 html:root:root:root body .tg-macro-card{min-width:0!important;height:100%!important;margin:0!important;padding:9px 6px!important}
 html:root:root:root body .tg-tile{min-height:0!important;padding:10px 8px!important}
 html:root:root:root body .tg-menu-row{display:grid!important;grid-template-columns:40px minmax(0,1fr) auto!important;align-items:center!important;gap:8px!important;min-height:56px!important;padding:8px!important}
-html:root:root:root body .tg-menu-text{min-width:0!important;overflow-wrap:anywhere!important;line-height:1.45!important}
+html:root:root:root body .tg-menu-text{min-width:0!important;overflow-wrap:normal!important;line-height:1.45!important}
 html:root:root:root body .tg-menu-ico{width:40px!important;height:40px!important;display:grid!important;place-items:center!important;border-radius:12px!important}
 html:root:root:root body .tg-fld{min-width:0!important;margin:0!important}
 html:root:root:root body .tg-fld input,html:root:root:root body .tg-fld select,html:root:root:root body .tg-fld textarea{width:100%!important;min-width:0!important}
@@ -424,7 +424,7 @@ html:root:root:root body .tg-glass{width:42px!important}
 html:root:root:root body .tg-glass-pct{display:block!important;font-size:12px!important;font-weight:900!important;line-height:1.25!important}
 html:root:root:root body .tg-glass-hint{display:block!important;font-size:10px!important;font-weight:800!important;line-height:1.3!important;white-space:nowrap!important}
 html:root:root:root body .tg-water-info{min-width:0!important;display:grid!important;gap:4px!important;align-content:center!important}
-html:root:root:root body .tg-water-big{font-size:20px!important;line-height:1.45!important;text-align:start!important;overflow-wrap:anywhere!important}
+html:root:root:root body .tg-water-big{font-size:20px!important;line-height:1.45!important;text-align:start!important;overflow-wrap:normal!important}
 html:root:root:root body .tg-water-note{margin:0!important;font-size:12.5px!important;line-height:1.5!important;color:#d2c9b8!important}
 html:root:root:root body .tg-water-bar{height:7px!important;margin-top:8px!important}
 html:root:root:root body .tg-water-btns{gap:6px!important;margin-top:8px!important}
