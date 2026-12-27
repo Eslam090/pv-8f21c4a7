@@ -100,7 +100,7 @@ body.ready .wrap{opacity:1}
 .hero .btn svg{width:18px;height:18px;flex:0 0 auto;fill:#0B3A29}
 .hero .char{position:absolute;inset-inline-end:0;inset-inline-start:auto;bottom:0;top:auto;height:176px;max-height:176px;width:142px;z-index:1;pointer-events:none;display:flex;align-items:flex-end;justify-content:center}
 .hero .char img{max-height:176px;width:auto;max-width:142px;object-fit:contain;object-position:bottom center}
-.hero:before{content:"";position:absolute;inset-inline-end:2px;top:-6px;width:128px;height:120px;background:#F6F2EA;clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:8px;z-index:0}
+
 .sect{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 8px}
 .sect .exlink{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500}
 .sect h2{margin:0;font-size:19px}
@@ -109,12 +109,12 @@ body.ready .wrap{opacity:1}
 .ex{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid var(--line);overflow:hidden}
 .ex:last-child{border-bottom:0}
 .ex .no{width:22px;height:22px;border-radius:50%;background:#F1EEE8;display:grid;place-items:center;font-size:12px;font-weight:700;color:#5C636D;flex:0 0 auto}
-.th{display:flex;gap:4px;flex:0 0 auto}
-.ex .exfig{width:44px;height:44px;flex:0 0 auto;margin:0;border-radius:9px;overflow:hidden;background:#F1EEE8;position:relative;display:grid;place-items:center}
+.th{display:flex;gap:5px;flex:0 0 auto}
+.ex .exfig{width:60px;height:60px;flex:0 0 auto;margin:0;border-radius:10px;overflow:hidden;background:#F1EEE8;position:relative;display:grid;place-items:center}
 .ex .exfig img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transform:scale(1.45)}
 .ex .exfig.pair img{position:absolute;top:0;left:0;width:200%;height:100%;object-fit:cover}
 .ex .exfig.pair.cend img{left:auto;right:0}
-.ex .exfig b{position:absolute;inset-inline:0;bottom:0;font-size:8px;line-height:1.1;font-weight:700;text-align:center;background:rgba(255,255,255,.88);color:#3B424C;padding:1px 0}
+.ex .exfig b{position:absolute;inset-inline:0;bottom:0;font-size:8.5px;line-height:1.2;font-weight:700;text-align:center;background:rgba(255,255,255,.9);color:#3B424C;padding:1px 0}
 .ex .nm{flex:1 1 auto;min-width:0}
 .ex .nm b{display:block;font-size:12.5px;line-height:1.15;font-weight:700;direction:ltr;text-align:right;overflow-wrap:break-word}
 .ex .nm small{display:block;font-size:10.5px;color:var(--muted);margin-top:1px;line-height:1.2;overflow:hidden}
@@ -147,7 +147,7 @@ body.ready .wrap{opacity:1}
   </section>
 
   <div class="sect"><h2>تمارين اليوم</h2><a href="#exlist" id="exCount" class="exlink"></a></div>
-  <section class="card"><div class="exl" id="exlist"><p class="gnote">لسه مفيش تمارين في خطتك.</p></div><div class="sumcard"><div><b id="sEx">—</b><small>تمارين</small></div><div><b id="sSets">—</b><small>مجموعات</small></div></div></section>
+  <section class="card"><div class="exl" id="exlist"><p class="gnote">لسه مفيش تمارين في خطتك.</p></div><div class="sumcard"><div><b id="sKcal">—</b><small>سعرة محروقة</small></div><div><b id="sEx">—</b><small>تمارين</small></div><div><b id="sMin">—</b><small>دقيقة</small></div></div></section>
 </div>
 <nav class="nav">
   <a href="mint-home.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>الرئيسية</span></a>
@@ -189,12 +189,13 @@ body.ready .wrap{opacity:1}
     $('dayTitle').textContent=title;
     var items=(pick&&pick.items)||[];
     var setsN=items.reduce(function(a,x){return a+((Array.isArray(x.sets)&&x.sets.length)?x.sets.length:(num(x.sets)||0));},0);
-    $('dayMeta').textContent=items.length?('اليوم الأول من خطتك'+(pickDone?' · خلصتها النهاردة':'')):'';
-    $('chipEx').textContent=items.length?(items.length+' تمارين'):'—';
-    $('chipSets').textContent=items.length?(setsN+' مجموعات'):'—';
+    $('dayMeta').textContent=items.length?(items.length+' تمارين • — دقيقة'+(pickDone?' · خلصتها النهاردة':'')):'';
+    $('chipEx').textContent='مستوى: —';
+    $('chipSets').textContent='— سعرة';
     $('exCount').textContent=items.length?(items.length+' تمارين'):'';
     $('sEx').textContent=items.length?String(items.length):'—';
-    $('sSets').textContent=items.length?String(setsN):'—';
+    if($('sKcal'))$('sKcal').textContent='—';
+    if($('sMin'))$('sMin').textContent='—';
     if(items.length){
       $('exlist').innerHTML=items.map(function(x,i){
         var sn=Array.isArray(x.sets)?x.sets.length:(num(x.sets)||0);
