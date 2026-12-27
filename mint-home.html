@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الرئيسية — Dr Fit</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBF7F1">
+<link rel="icon" href="favicon-drfit.ico?v=drfit3">
+<link rel="stylesheet" href="fonts.css?v=1">
+<script src="supabase-v180.js?v=180"></script>
+<script src="config.js?v=icons3"></script>
+<script src="trainee-guard.js?v=2"></script>
+<script src="hero-char.js?v=23"></script>
+<style>
+:root{
+  --bg:#FBF7F1; --card:#FFFFFF; --ink:#14202E; --muted:#8A8F98; --line:#EFEDE8;
+  --mint:#8ED9BF; --mint-ink:#0F4B39; --mint-soft:#E7F7F0; --stat:#F4F4F6;
+  --r:24px; --pad:16px; --shadow:0 10px 28px rgba(20,32,46,.07);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Cairo","Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:96px}
+.wrap{max-width:520px;margin:0 auto;padding:14px var(--pad) 0}
+/* header */
+.hd{display:flex;align-items:center;gap:12px;padding:6px 0 14px}
+.hd .bell{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow);flex:0 0 auto;border:0}
+.hd .bell svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.8}
+.hd .mid{flex:1 1 auto;text-align:center;min-width:0}
+.hd .hi{font-size:26px;font-weight:800;line-height:1.2;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd .sub{font-size:13px;color:var(--muted);margin:4px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd .dr{width:56px;height:56px;border-radius:18px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px;letter-spacing:.5px;flex:0 0 auto}
+/* cards */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin:0 0 14px}
+.card h2{font-size:17px;font-weight:800;margin:0 0 12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--stat);border-radius:16px;padding:10px 8px;text-align:center}
+.stat span{display:block;font-size:11.5px;color:var(--muted);margin-bottom:4px}
+.stat b{display:block;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.bar{height:10px;border-radius:99px;background:var(--stat);margin:14px 0 0;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--mint);border-radius:99px}
+.barrow{display:flex;align-items:center;gap:10px;margin-top:12px}
+.barrow .bar{flex:1 1 auto;margin:0}
+.barrow em{font-style:normal;font-size:13px;font-weight:700;color:var(--ink)}
+.foot{margin:12px 0 0;text-align:center;font-size:12.5px;color:var(--muted)}
+/* workout */
+.wo{position:relative;overflow:hidden;min-height:170px;display:flex;align-items:center}
+.wo .txt{flex:1 1 auto;min-width:0;position:relative;z-index:2}
+.wo .txt p{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.wo .txt h2{margin:0}
+.wo .char{position:absolute;inset-inline-start:-6px;bottom:-6px;width:150px;height:170px;z-index:1;pointer-events:none}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;padding:14px 16px;border:0;border-radius:16px;background:var(--mint);color:#08301F;font-size:16px;font-weight:800;font-family:inherit;position:relative;z-index:2}
+.btn svg{width:18px;height:18px;fill:#08301F}
+/* half cards */
+.half{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.half .card{margin:0;display:flex;align-items:center;gap:10px;padding:14px}
+.half .ic{width:40px;height:40px;border-radius:14px;background:var(--mint-soft);display:grid;place-items:center;flex:0 0 auto}
+.half .ic svg{width:20px;height:20px;stroke:var(--mint-ink);fill:none;stroke-width:1.7}
+.half .lbl{font-size:12px;color:var(--muted);margin:0}
+.half .val{font-size:18px;font-weight:800;margin:2px 0 0;font-variant-numeric:tabular-nums}
+/* meals */
+.meal{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.meal:last-child{border-bottom:0}
+.meal .pic{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--stat);flex:0 0 auto}
+.meal .nm{flex:1 1 auto;font-size:14.5px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meal .pill{background:var(--mint-soft);color:var(--mint-ink);border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:800;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.empty{padding:18px 8px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.7}
+/* nav */
+.nav{position:fixed;inset-inline:0;bottom:0;background:#EDEBE7;display:flex;justify-content:space-around;align-items:center;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:20}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--ink);font-size:11px;font-weight:700;padding:8px 14px;border-radius:99px;min-width:64px}
+.nav a.on{background:var(--mint);color:#08301F}
+.nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd">
+    <button class="bell" type="button" aria-label="الإشعارات"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
+    <div class="mid">
+      <p class="hi" id="hi">إزيك</p>
+      <p class="sub" id="sub">جاهز تكسر رقمك النهاردة؟</p>
+    </div>
+    <div class="dr">DR</div>
+  </div>
+
+  <section class="card">
+    <h2>سعرات النهارده</h2>
+    <div class="stats">
+      <div class="stat"><span>الهدف</span><b id="kcalT">—</b></div>
+      <div class="stat"><span>اتسجل</span><b id="kcalN">—</b></div>
+      <div class="stat"><span>المتبقي</span><b id="kcalL">—</b></div>
+    </div>
+    <div class="barrow"><div class="bar"><i id="kcalBar"></i></div><em id="kcalPct">—</em></div>
+    <p class="foot" id="kcalFoot">لسه مفيش سعرات مسجلة النهاردة.</p>
+  </section>
+
+  <section class="card wo">
+    <div class="txt">
+      <h2>تمرين النهارده</h2>
+      <p id="woMeta">لسه مفيش تمرين في خطتك.</p>
+      <button class="btn" type="button" id="woBtn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> ابدأ التمرين</button>
+    </div>
+    <div class="char" data-char="flex"></div>
+  </section>
+
+  <div class="half">
+    <section class="card">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 10.5a6 6 0 0 1-12 0C6 9.5 12 3 12 3z"/></svg></div>
+      <div><p class="lbl">الميه</p><p class="val" id="waterV">—</p></div>
+    </section>
+    <section class="card">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 20V9a5 5 0 0 1 10 0v11"/><path d="M12 9v4"/></svg></div>
+      <div><p class="lbl">الوزن</p><p class="val" id="weightV">—</p></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>وجبات النهارده</h2>
+    <div id="meals"><p class="empty">لسه مفيش وجبات في خطتك.</p></div>
+  </section>
+</div>
+
+<nav class="nav">
+  <a href="mint-home.html" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>الرئيسية</span></a>
+  <a href="plan4.html"><svg viewBox="0 0 24 24"><path d="M6.8 6.8v10.4M17.2 6.8v10.4M3.9 9.4v5.2M20.1 9.4v5.2M6.8 12h10.4"/></svg><span>التمرين</span></a>
+  <a href="diet.html"><svg viewBox="0 0 24 24"><path d="M12 7c-2-3-6-3-7 0-1 3 2 4 2 7a4 4 0 0 0 5 4"/><path d="M12 7c2-3 6-3 7 0 1 3-2 4-2 7a4 4 0 0 1-5 4"/><path d="M12 7v11"/></svg><span>الأكل</span></a>
+  <a href="progress4.html"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><span>تقدمي</span></a>
+  <a href="account.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>حسابي</span></a>
+</nav>
+
+<script>
+(function(){
+  function t(id,v){var e=document.getElementById(id); if(e&&v!=null&&v!=="") e.textContent=v;}
+  function n(v){var x=Number(v); return isFinite(x)&&v!==null&&v!==""?x:null;}
+  var fmt=function(x){return x==null?"—":Math.round(x).toLocaleString('en-US');};
+  (async function(){
+    if(!window.supabase||!window.SB){t('sub','سجّل دخولك عشان بياناتك تظهر.');return;}
+    var db=supabase.createClient(SB.url,SB.key,window.SB_OPTS||{});
+    var s=await db.auth.getSession();
+    var u=s&&s.data&&s.data.session&&s.data.session.user;
+    if(!u){location.replace('login.html');return;}
+    var p=null;
+    try{var r=await db.from('profiles').select('*').eq('id',u.id).maybeSingle(); p=r.data||null;}catch(e){}
+    var nm=(p&&(p.name||p.full_name||p.first_name))||'';
+    t('hi', nm?('إزيك يا '+String(nm).split(' ')[0]):'إزيك');
+    var tgt=null;
+    try{var ct=await db.from('coach_targets').select('*').eq('client_id',u.id).maybeSingle(); if(ct.data) tgt=n(ct.data.kcal);}catch(e){}
+    var logged=null;
+    try{
+      var today=new Date().toISOString().slice(0,10);
+      var dl=await db.from('diet_logs').select('kcal').eq('client_id',u.id).eq('date',today);
+      if(dl.data&&dl.data.length) logged=dl.data.reduce(function(a,x){return a+(n(x.kcal)||0);},0);
+    }catch(e){}
+    t('kcalT',tgt?fmt(tgt):'—'); t('kcalN',logged!=null?fmt(logged):'—');
+    if(tgt&&logged!=null){var left=Math.max(0,tgt-logged); t('kcalL',fmt(left)); var pc=Math.min(100,Math.round(logged/tgt*100)); document.getElementById('kcalBar').style.width=pc+'%'; t('kcalPct',pc+'%'); t('kcalFoot','أحسنت.. قريب من هدفك');}
+    else{t('kcalL','—'); t('kcalPct','—'); t('kcalFoot',tgt?'لسه مفيش سعرات مسجلة النهاردة.':'هدف السعرات مش متسجل لسه.');}
+    try{
+      var today2=new Date().toISOString().slice(0,10);
+      var w=await db.from('diet_water').select('cups').eq('client_id',u.id).eq('date',today2).maybeSingle();
+      if(w&&w.data&&n(w.data.cups)!=null) t('waterV',String(n(w.data.cups)));
+    }catch(e){}
+    try{
+      var wl=await db.from('weight_logs').select('weight,date').eq('client_id',u.id).order('date',{ascending:false}).limit(1);
+      if(wl.data&&wl.data[0]&&n(wl.data[0].weight)!=null) t('weightV',n(wl.data[0].weight)+' كم');
+    }catch(e){}
+    try{
+      var wp=await db.from('workout_plans').select('id,title').eq('client_id',u.id).order('created_at',{ascending:false}).limit(1);
+      if(wp.data&&wp.data[0]){
+        var pe=await db.from('plan_exercises').select('id').eq('plan_id',wp.data[0].id);
+        var cnt=pe.data?pe.data.length:0;
+        if(cnt) t('woMeta',(wp.data[0].title||'تمرين النهاردة')+' · '+cnt+' تمارين');
+      }
+    }catch(e){}
+  })().catch(function(){t('sub','في حاجة مش راضية تحمّل، حدّث الصفحة.');});
+})();
+</script>
+</body>
+</html>
