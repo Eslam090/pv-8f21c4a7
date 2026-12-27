@@ -1,3 +1,14 @@
+/* male-routing: men go to the new mint pages; girls untouched (cached gender only, never male default) */
+;(function(){try{
+var page=(location.pathname.split('/').pop()||'').toLowerCase();
+var MAP={'diet.html':'mint-diet.html','account.html':'mint-account.html','plan4.html':'mint-plan.html','progress4.html':'mint-progress.html','mint-home.html':'gold-home.html'};
+var c=JSON.parse(localStorage.getItem('drfit-gender')||'null');
+var male=(window.TRAINEE_GENDER==='male')||(c&&c.g==='male'&&window.TRAINEE_GENDER!=='female'&&!document.documentElement.classList.contains('gender-female'));
+if(male&&MAP[page]){location.replace(MAP[page]+location.search+location.hash);return}
+window.__maleRoute=function(){if(!male)return;document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href')||'';var m=h.match(/^(diet|account|plan4|progress4|mint-home)\.html(\?[^#]*)?(#.*)?$/);if(m)a.setAttribute('href',MAP[m[1]+'.html']+(m[2]||'')+(m[3]||''))})};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',window.__maleRoute);else window.__maleRoute();
+setTimeout(window.__maleRoute,800);setTimeout(window.__maleRoute,2500);
+}catch(e){}})();
 /* mint-v300: adds drfit-theme (the design shell) on every account; gender stays content-only */
 (function(){try{document.documentElement.classList.add("drfit-theme")}catch(e){}})();
 /* v234 speed guard: throttle observers, cap intervals */
@@ -23,12 +34,12 @@
       var page=(location.pathname.split('/').pop()||'gold-home.html');
       var tabs=[
         ['gold-home.html','الرئيسية','<path d="M4.5 10.8 12 4l7.5 6.8V19a1.6 1.6 0 0 1-1.6 1.6h-3.4v-5.4h-5v5.4H6.1A1.6 1.6 0 0 1 4.5 19z"/>'],
-        ['plan4.html','التمرين','<path d="M6.8 6.8v10.4M17.2 6.8v10.4M3.9 9.4v5.2M20.1 9.4v5.2M6.8 12h10.4"/>'],
-        ['diet.html','الأكل','<path d="M4 16.5h16"/><path d="M5.5 16.5a6.5 6.5 0 0 1 13 0"/><path d="M12 10V8.2"/><circle cx="12" cy="6.8" r="1.1"/><path d="M3.5 19.5h17"/>'],
-        ['progress4.html','تقدمي','<path d="M4.5 4.5v14a1.5 1.5 0 0 0 1.5 1.5h13.5"/><path d="M8 16.5v-4M12 16.5V9M16 16.5v-6.5"/>'],
-        ['account.html','حسابي','<circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.4 4-5 7-5s5.6 1.6 7 5"/>']
+        ['mint-plan.html','التمرين','<path d="M6.8 6.8v10.4M17.2 6.8v10.4M3.9 9.4v5.2M20.1 9.4v5.2M6.8 12h10.4"/>'],
+        ['mint-diet.html','الأكل','<path d="M4 16.5h16"/><path d="M5.5 16.5a6.5 6.5 0 0 1 13 0"/><path d="M12 10V8.2"/><circle cx="12" cy="6.8" r="1.1"/><path d="M3.5 19.5h17"/>'],
+        ['mint-progress.html','تقدمي','<path d="M4.5 4.5v14a1.5 1.5 0 0 0 1.5 1.5h13.5"/><path d="M8 16.5v-4M12 16.5V9M16 16.5v-6.5"/>'],
+        ['mint-account.html','حسابي','<circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.4 4-5 7-5s5.6 1.6 7 5"/>']
       ];
-      var active={'gold-home.html':0,'plan4.html':1,'day4.html':1,'week4.html':1,'diet.html':2,'meal4.html':2,'progress4.html':3,'body.html':3,'photos4.html':3,'checkin.html':3,'account.html':4,'more.html':4,'achievements.html':4,'notifications.html':4,'log4.html':4,'chat4.html':4,'welcome4.html':0};
+      var active={'gold-home.html':0,'plan4.html':1,'day4.html':1,'week4.html':1,'diet.html':2,'meal4.html':2,'progress4.html':3,'body.html':3,'photos4.html':3,'checkin.html':3,'account.html':4,'mint-plan.html':1,'mint-exercise.html':1,'mint-diet.html':2,'mint-progress.html':3,'mint-account.html':4,'more.html':4,'achievements.html':4,'notifications.html':4,'log4.html':4,'chat4.html':4,'welcome4.html':0};
       nav.classList.add('mint-nav');
       nav.innerHTML=tabs.map(function(t,i){
         var on=(active[page]===i);
@@ -482,7 +493,7 @@ run();setInterval(run,700)})();
 /*v244 unified*/
 (function(){function run(){if(!((window.TRAINEE_GENDER?(window.TRAINEE_GENDER==='male'):(document.documentElement.classList.contains('gender-male')&&!document.documentElement.classList.contains('gender-female')))))return;
 document.querySelectorAll('.mint-src-logo,.tg-brand img,img[src*="logo-salute"]').forEach(function(e){e.style.display='none'});
-var nav=document.querySelector('.tg-nav');if(nav){var page=location.pathname.split('/').pop();var tabs=[['gold-home.html','الرئيسية','M4.5 10.8 12 4l7.5 6.8V19a1.6 1.6 0 0 1-1.6 1.6h-3.4v-5.4h-5v5.4H6.1A1.6 1.6 0 0 1 4.5 19z'],['plan4.html','التمرين','M6.8 6.8v10.4M17.2 6.8v10.4M3.9 9.4v5.2M20.1 9.4v5.2M6.8 12h10.4'],['diet.html','الأكل','M5.5 16.5a6.5 6.5 0 0 1 13 0M3.5 19.5h17'],['account.html','حسابي','M12 11a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2M5 20c1.4-3.4 4-5 7-5s5.6 1.6 7 5']];
+var nav=document.querySelector('.tg-nav');if(nav){var page=location.pathname.split('/').pop();var tabs=[['gold-home.html','الرئيسية','M4.5 10.8 12 4l7.5 6.8V19a1.6 1.6 0 0 1-1.6 1.6h-3.4v-5.4h-5v5.4H6.1A1.6 1.6 0 0 1 4.5 19z'],['mint-plan.html','التمرين','M6.8 6.8v10.4M17.2 6.8v10.4M3.9 9.4v5.2M20.1 9.4v5.2M6.8 12h10.4'],['mint-diet.html','الأكل','M5.5 16.5a6.5 6.5 0 0 1 13 0M3.5 19.5h17'],['mint-account.html','حسابي','M12 11a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2M5 20c1.4-3.4 4-5 7-5s5.6 1.6 7 5']];
 var cur=nav.querySelectorAll('a').length;if(cur!==4||nav.dataset.v244!=='1'){nav.dataset.v244='1';nav.classList.add('mint-nav');nav.innerHTML=tabs.map(function(t){var on=(page===t[0]||(t[0]==='plan4.html'&&/day4|week4/.test(page))||(t[0]==='account.html'&&/progress4|body|more|achievements|notifications|log4|chat4|checkin|photos4/.test(page)));return '<a href="'+t[0]+'"'+(on?' class="on" aria-current="page"':'')+'><svg viewBox="0 0 24 24"><path d="'+t[2]+'"/></svg><span>'+t[1]+'</span></a>'}).join('')}}
 document.querySelectorAll('.tg-water-btns button,button').forEach(function(b){if(/^\+\s*(250|500|750)|1\s*لتر/.test((b.textContent||'').trim())&&b.id!=='v243Cup')b.remove()});
 }
