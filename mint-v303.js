@@ -120,7 +120,7 @@ function run(){
  title.querySelector('p').textContent=t[1];
  head.insertBefore(logo,head.firstChild);head.insertBefore(title,head.children[1]);
  var pname0=txt('pname');var old=head.querySelector('.tg-header-text');if(old){old.style.setProperty('display','none','important');}
- function syncTitle(){title.querySelector('h1').textContent=(page==='gold-home.html'?((document.getElementById('pname')?document.getElementById('pname').textContent.trim():'')||pname0||'إزيك'):t[0]);}
+ function syncTitle(){var h=title.querySelector('h1'),v=(page==='gold-home.html'?((document.getElementById('pname')?document.getElementById('pname').textContent.trim():'')||pname0||'إزيك'):t[0]);if(h&&h.textContent!==v)h.textContent=v;}
  syncTitle();setInterval(syncTitle,800);var h1f=title.querySelector('h1');if(h1f){h1f.style.setProperty('font-size','24px','important');h1f.style.setProperty('white-space','nowrap','important');h1f.style.setProperty('line-height','1.25','important');h1f.style.setProperty('text-align','center','important');h1f.style.setProperty('padding-inline','10px','important');h1f.style.setProperty('margin','0 auto','important');}title.style.setProperty('display','flex','important');title.style.setProperty('flex-direction','column','important');title.style.setProperty('align-items','center','important');title.style.setProperty('min-width','0','important');
  document.querySelectorAll('.tg-kcal-ring,.tg-glass-btn').forEach(function(e){e.style.setProperty('background','#eef7f2','important');e.style.setProperty('color','#234034','important');});document.querySelectorAll('.tg-macro-unit,.tg-pill,.tg-tab.on').forEach(function(e){e.style.setProperty('background','linear-gradient(180deg,#c2f2df,#a9e8d2)','important');e.style.setProperty('color','#234034','important');});var main=document.getElementById('appMain');if(!main)return;
  if(page==='gold-home.html'){
@@ -128,12 +128,11 @@ function run(){
   cal.innerHTML='<h2>سعرات النهارده</h2><div class="mint-cal-grid"><div><span>الهدف</span><b data-k="goal">—</b></div><div><span>اتسجل</span><b data-k="logged">—</b></div><div><span>المتبقي</span><b data-k="left">—</b></div></div><div class="hs-bar-row"><p data-k="pct"></p><div class="mint-bar"><i></i></div></div><p class="hs-cal-note" data-k="note"></p>';
   main.insertBefore(cal,main.firstChild);var cg=cal.querySelector('.mint-cal-grid');if(cg){cg.style.setProperty('display','grid','important');cg.style.setProperty('grid-template-columns','repeat(3,minmax(0,1fr))','important');cg.style.setProperty('gap','8px','important');}cal.querySelectorAll('.mint-cal-grid>div').forEach(function(d){d.style.setProperty('min-width','0','important');d.style.setProperty('text-align','center','important');});cal.querySelectorAll('.mint-cal-grid span').forEach(function(s){s.style.setProperty('display','block','important');s.style.setProperty('white-space','nowrap','important');s.style.setProperty('font-size','12.5px','important');});cal.querySelectorAll('.mint-cal-grid b').forEach(function(b){b.style.setProperty('display','block','important');b.style.setProperty('white-space','nowrap','important');b.style.setProperty('font-size','19px','important');});
   function syncCal(){var goal=num(txt('mKcal')),sub=txt('kcalSub'),logged=num(txt('mLogged'));if(logged==null)logged=(sub&&sub.indexOf('سعرات النهاردة')===0)?num(txt('kcalNow')):0;
-   cal.querySelector('[data-k=goal]').textContent=goal==null?'—':goal.toLocaleString('en-US');
-   cal.querySelector('[data-k=logged]').textContent=logged==null?'—':logged.toLocaleString('en-US');
-   cal.querySelector('[data-k=left]').textContent=(goal==null||logged==null)?'—':Math.max(0,goal-logged).toLocaleString('en-US');
+   var _s=function(k,v){var e=cal.querySelector('[data-k='+k+']');if(e&&e.textContent!==v)e.textContent=v};
+   _s('goal',goal==null?'—':goal.toLocaleString('en-US'));_s('logged',logged==null?'—':logged.toLocaleString('en-US'));_s('left',(goal==null||logged==null)?'—':Math.max(0,goal-logged).toLocaleString('en-US'));
    var pct=(goal&&logged!=null)?Math.min(100,Math.round(logged/goal*100)):0;
-   cal.querySelector('.mint-bar i').style.width=pct+'%';
-   cal.querySelector('[data-k=pct]').innerHTML='<b dir="ltr">'+pct+'%</b>';var nt=cal.querySelector('[data-k=note]');if(nt)nt.textContent=pct>0?'أحسنت .. قريب من هدفك':'لسه ما سجلتش النهارده';
+   var _b=cal.querySelector('.mint-bar i');if(_b&&_b.style.width!==pct+'%')_b.style.width=pct+'%';
+   var _p=cal.querySelector('[data-k=pct]'),_ph='<b dir="ltr">'+pct+'%</b>';if(_p&&_p.innerHTML!==_ph)_p.innerHTML=_ph;var nt=cal.querySelector('[data-k=note]'),_nv=pct>0?'أحسنت .. قريب من هدفك':'لسه ما سجلتش النهارده';if(nt&&nt.textContent!==_nv)nt.textContent=_nv;
   }
   syncCal();setInterval(syncCal,800);
   var wo=document.getElementById('workoutCard');
