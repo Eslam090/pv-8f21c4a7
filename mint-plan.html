@@ -112,13 +112,13 @@ body.ready .wrap{opacity:1}
 .sect h2{margin:0;font-size:20px;font-weight:800}
 .sect span{font-size:13px;color:var(--muted);font-weight:500}
 .exl{display:flex;flex-direction:column}
-.ex{display:grid;grid-template-columns:24px minmax(0,1fr) auto;grid-template-areas:"no nm rep" "th th th";column-gap:8px;row-gap:9px;align-items:center;padding:13px 0;box-sizing:border-box;cursor:pointer;border-bottom:1px solid var(--line)}
+.ex{display:grid;grid-template-columns:24px 132px minmax(0,1fr) auto;grid-template-areas:"no th nm rep";column-gap:8px;row-gap:9px;align-items:center;padding:11px 0;box-sizing:border-box;cursor:pointer;border-bottom:1px solid var(--line)}
 .ex:last-child{border-bottom:0}
 .ex .no{grid-area:no;width:24px;height:24px;border-radius:50%;background:#F1EEE8;display:grid;place-items:center;font-size:12px;font-weight:700;color:#5C636D}
-.th{grid-area:th;display:flex;gap:8px}
-.ex .exfig{flex:1 1 0;min-width:0;height:102px;margin:0;position:relative;overflow:hidden;border-radius:14px;background:#141414}
-.ex .exfig img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;transform:scale(1.32);object-position:center;display:block;background:#141414;color:transparent;font-size:0}
-.ex .exfig.pair img{width:200%;height:100%;object-fit:cover;left:0}
+.th{grid-area:th;display:flex;gap:4px}
+.ex .exfig{flex:1 1 0;min-width:0;height:40px;margin:0;position:relative;overflow:hidden;border-radius:14px;background:#141414}
+.ex .exfig img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;transform:none;object-position:center;display:block;background:#141414;color:transparent;font-size:0}
+.ex .exfig.pair img{width:200%;height:100%;object-fit:contain;left:0}
 .ex .exfig.pair.cend img{left:-100%}
 .ex .exfig b{position:absolute;inset-inline:0;bottom:6px;margin:0 auto;width:fit-content;font-size:11px;line-height:1.6;font-weight:700;text-align:center;background:rgba(255,255,255,.95);color:#3B424C;padding:1px 14px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.18);z-index:2}
 .ex .nm{grid-area:nm;min-width:0}
@@ -362,5 +362,10 @@ html.gender-male:not(.gender-female) .nav a.on::before{background:linear-gradien
    if(apply(g)){try{localStorage.setItem('drfit-gender',JSON.stringify({id:cid,g:g}))}catch(e){}}
  }catch(e){}})();
 })();</script>
-<script src="drfit-sync.js?v=2"></script></body>
+<script src="drfit-sync.js?v=3"></script></body>
 </html>
+
+<style id="ex-img-gold-small">
+html.gender-male:not(.gender-female) .ex .exfig img{filter:saturate(.88) hue-rotate(-7deg) brightness(.97) contrast(1.06)}
+html.gender-male:not(.gender-female) .ex .exfig b{font-size:9px;padding:0 7px;bottom:3px}
+</style>
