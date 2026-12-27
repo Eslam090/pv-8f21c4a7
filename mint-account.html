@@ -17,7 +17,7 @@
 :root{
   --bg:#F6F5F1; --card:#FFFFFF; --ink:#222226; --muted:#6F6B67; --line:#EEEEEE;
   --mint:#B4E4D2; --mint-ink:#0F4B39; --mint-soft:#D7F6EA; --stat:#F3F2F1;
-  --r:22px; --pad:14px; --gap:10px;
+  --r:22px; --pad:14px; --gap:9px;
   --shadow:0 8px 18px rgba(40,36,32,.06);
   --font:"Noto Kufi Arabic","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
@@ -33,7 +33,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-
 .hd2 p{margin:3px 0 0;font-size:12.5px;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hd2 .ava{width:46px;height:46px;border-radius:50%;border:2px solid #D9A441;background:#F6F2EA;display:grid;place-items:center;font-size:18px;font-weight:700;color:var(--mint-ink);flex:0 0 auto;overflow:hidden}
 .hd2 .ava img{width:100%;height:100%;object-fit:cover;object-position:top center;transform:scale(1.55);transform-origin:top center}
-.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;margin:0 0 var(--gap)}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:13px;margin:0 0 var(--gap)}
 .prow{display:flex;align-items:center;gap:10px}
 .ava{width:52px;height:52px;border-radius:50%;background:var(--mint-soft);display:grid;place-items:center;font-size:20px;font-weight:700;color:var(--mint-ink);flex:0 0 auto}
 .pinfo{flex:1 1 auto;min-width:0}
@@ -53,20 +53,20 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-
 .mhead{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
 .mhead h2{margin:0;font-size:17px;font-weight:700}
 .mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.mcell{background:var(--stat);border-radius:14px;padding:9px 4px;text-align:center}
+.mcell{background:var(--stat);border-radius:14px;padding:8px 4px;text-align:center}
 .mcell b{display:block;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;direction:ltr}
 .mcell small{display:block;font-size:11px;font-weight:500;color:var(--muted);margin-top:2px}
 .rows{display:flex;flex-direction:column}
-.row{display:flex;align-items:center;gap:10px;min-height:52px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-inline:0;border-top:0;width:100%;font-family:inherit;text-align:right;padding:0}
+.row{display:flex;align-items:center;gap:10px;min-height:42px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-inline:0;border-top:0;width:100%;font-family:inherit;text-align:right;padding:0}
 .row:last-child{border-bottom:0}
 .row .ri{width:19px;height:19px;stroke:var(--muted);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
-.row .t{flex:1 1 auto;font-size:14.5px;font-weight:500;color:var(--ink)}
+.row .t{flex:1 1 auto;font-size:14px;font-weight:500;color:var(--ink)}
 .row .ar{flex:0 0 auto;width:18px;height:18px;stroke:#B9B4AE;fill:none;stroke-width:2}
 .sw{flex:0 0 auto;width:44px;height:26px;border-radius:999px;background:#DAD6D0;position:relative;transition:background .18s}
 .sw.on{background:var(--mint)}
 .sw i{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:right .18s}
 .sw.on i{right:21px}
-.logout{width:100%;height:48px;border:0;border-radius:999px;background:#C0E4D8;color:#0B3A29;font-family:inherit;font-size:15px;font-weight:700;margin:4px 0 0;cursor:pointer}
+.logout{width:100%;height:48px;border:0;border-radius:999px;background:#C0E4D8;color:#0B3A29;font-family:inherit;font-size:15px;font-weight:700;margin:4px 0 0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}.logout .oi{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nav{position:fixed;inset-inline:8.5px;bottom:8.5px;background:#C6C6C6;display:flex;justify-content:space-around;align-items:center;height:54px;padding:0 6px;border-radius:27px;box-shadow:0 6px 18px rgba(20,32,46,.10);z-index:20}
 .nav a{position:relative;z-index:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:var(--ink);font-size:10.5px;font-weight:500;min-width:0;flex:1 1 0}
 .nav a.on{font-weight:700}
@@ -125,7 +125,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-
     </div>
   </section>
 
-  <button class="logout" id="btnOut" type="button">تسجيل الخروج</button>
+  <button class="logout" id="btnOut" type="button"><svg viewBox="0 0 24 24" class="oi"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h9"/></svg>تسجيل الخروج</button>
 </div>
 
 <nav class="nav">
