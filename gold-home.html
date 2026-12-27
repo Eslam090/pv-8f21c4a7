@@ -96,7 +96,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0px)!important}
 .mint-cal-grid b{font-size:16px!important;font-weight:800!important}
 .mint-cal-grid span{font-size:10.5px!important}
 </style>
-<link rel="stylesheet" href="home-source.css?v=8">
+<link rel="stylesheet" href="home-source.css?v=9">
 </head>
 <span id="mKcal" hidden></span><span id="mLogged" hidden></span>
 <body class="page-gold-home v179-dark tg tg-dark">
@@ -845,7 +845,7 @@ html.gender-male body.page-gold-home #waterCard .v233-txt{grid-row:1/span 2!impo
   /* nav exactly 4 like source; one water title only */
   var water=document.getElementById('waterCard');
   var nav=document.querySelector('.tg-nav');
-  if(nav){var want=[['gold-home.html','الرئيسية'],['mint-plan.html','التمرين'],['mint-diet.html','الأكل'],['mint-account.html','حسابي']];
+  if(nav){var want=[['gold-home.html?v=9','الرئيسية'],['mint-plan.html','التمرين'],['mint-diet.html','الأكل'],['mint-account.html','حسابي']];
     var links=[].slice.call(nav.querySelectorAll('a'));
     var ok=links.length===4&&want.every(function(w,i){return (links[i].getAttribute('href')||'').indexOf(w[0])===0});
     if(!ok){nav.innerHTML=want.map(function(w,i){return '<a href="'+w[0]+'"'+(i===0?' class="on" aria-current="page"':'')+'><span>'+w[1]+'</span></a>'}).join('')}}
