@@ -78,7 +78,7 @@ button:disabled{cursor:default;opacity:.55}
 .mcard{position:relative;min-width:0;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:7px 10px 8px;display:flex;flex-direction:column}
 .mhead{display:grid;grid-template-columns:70px minmax(0,1fr) 70px;align-items:center;min-height:44px}
 .mcard h3{margin:0;font-size:17px;font-weight:700;text-align:center;line-height:1.3}
-.mhead .plate{width:70px;height:44px;object-fit:contain;display:block}
+.mhead .plate{width:70px;height:44px;object-fit:contain;display:block;clip-path:inset(9% 0 0 0)}
 .mlist{display:flex;flex-direction:column;margin-top:2px}
 .mitem{display:flex;flex-direction:row-reverse;align-items:center;gap:6px;width:100%;min-height:24px;padding:0;background:none;border:0;text-align:left;color:var(--ink)}
 .mitem .ck{width:18px;height:18px;flex:0 0 auto;border-radius:50%;border:1.6px solid #C9C9CE;background:#fff;display:grid;place-items:center}
@@ -86,14 +86,14 @@ button:disabled{cursor:default;opacity:.55}
 .mitem.on .ck{background:#57C79E;border-color:#57C79E}
 .mitem.on .ck svg{display:block}
 .mitem .tx{flex:1 1 auto;min-width:0;font-size:12px;font-weight:600;line-height:1.25;text-align:left;overflow-wrap:break-word}
-.mitem .tx em{font-style:normal;font-size:10px;font-weight:600;color:var(--muted);white-space:nowrap}
+.mitem .tx em{font-style:normal;font-size:10px;font-weight:600;color:var(--muted);white-space:nowrap;margin-inline-start:5px}
 .mpill{align-self:flex-start;margin-top:auto;min-width:86px;text-align:center;background:var(--gloss);color:var(--mint-ink);border-radius:999px;padding:4px 9px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.75)}
 .mempty{font-size:12px;color:var(--muted);line-height:1.6;padding:4px 0}
 
 /* grocery list: 4 compact rows visible, the rest scroll inside; cart PNG left like the source */
 .shop{display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:8px;padding:11px 14px}
 .shop h2{margin:0 0 2px;font-size:17px;font-weight:700}
-.grows{max-height:104px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--mint) transparent;padding-inline-end:2px}
+.grows{max-height:100px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--mint) transparent;padding-inline-end:2px}
 .grows::-webkit-scrollbar{width:4px}
 .grows::-webkit-scrollbar-thumb{background:var(--mint);border-radius:99px}
 .grow{display:flex;align-items:center;gap:8px;width:100%;min-height:24px;padding:1px 0;background:none;border:0;border-bottom:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--ink);text-align:right}
@@ -203,19 +203,42 @@ button:disabled{cursor:default;opacity:.55}
   var readOnly=false;
 
   function itemsOf(m){return Array.isArray(m.items)?m.items:[];}
+  /* unified checked definition (same on home): a non-empty items_done is the
+     reference; empty/missing items_done with done=true means every item;
+     anything else (incl. no log row today) means nothing is checked. */
   function checkedIdx(m){
-    var l=logs[m.id];
-    if(l&&Array.isArray(l.items_done))return l.items_done.map(Number);
-    if(l&&l.done)return itemsOf(m).map(function(_,i){return i;});
+    var l=logs[m.id],items=itemsOf(m);
+    if(!l)return [];
+    if(Array.isArray(l.items_done)&&l.items_done.length){
+      var seen={},out=[];
+      l.items_done.forEach(function(x){
+        var i=Number(x);
+        if(Number.isInteger(i)&&i>=0&&i<items.length&&!seen[i]){seen[i]=1;out.push(i);}
+      });
+      return out;
+    }
+    if(l.done===true)return items.map(function(_,i){return i;});
     return [];
   }
+  /* item values may be stored as kcal/p/c/f or calories/protein/carbs/fat */
+  function ival(it,keys){
+    for(var i=0;i<keys.length;i++){
+      var v=num(it&&it[keys[i]]);
+      if(v!=null)return v;
+    }
+    return 0;
+  }
+  function itemKcal(it){return ival(it,["kcal","calories"]);}
   function sumChecked(){
     var o={kcal:0,p:0,c:0,f:0};
     meals.forEach(function(m){
       var idx=checkedIdx(m);
       itemsOf(m).forEach(function(it,i){
         if(idx.indexOf(i)<0)return;
-        o.kcal+=num(it.kcal)||0;o.p+=num(it.p)||0;o.c+=num(it.c)||0;o.f+=num(it.f)||0;
+        o.kcal+=itemKcal(it);
+        o.p+=ival(it,["p","protein"]);
+        o.c+=ival(it,["c","carbs"]);
+        o.f+=ival(it,["f","fat"]);
       });
     });
     return o;
@@ -228,7 +251,7 @@ button:disabled{cursor:default;opacity:.55}
     el.innerHTML=h;
   }
   function renderSummary(){
-    var sum=sumChecked(),tgt=plan?num(plan.kcal):null;
+    var sum=sumChecked(),tgt=plan?(num(plan.kcal)!=null?num(plan.kcal):num(plan.calories)):null;
     var C=2*Math.PI*52,arc=$("ringArc");
     arc.style.strokeDasharray=String(C);
     if(loggedErr){
@@ -245,8 +268,9 @@ button:disabled{cursor:default;opacity:.55}
         arc.style.strokeDashoffset=String(C);
       }
     }
-    [["P","protein_g",sum.p],["C","carbs_g",sum.c],["F","fat_g",sum.f]].forEach(function(r){
-      var t2=plan?num(plan[r[1]]):null;
+    [["P",["protein_g","protein","p"],sum.p],["C",["carbs_g","carbs","c"],sum.c],["F",["fat_g","fat","f"],sum.f]].forEach(function(r){
+      var t2=null;
+      if(plan)for(var i=0;i<r[1].length;i++){t2=num(plan[r[1][i]]);if(t2!=null)break;}
       pair($("pair"+r[0]),loggedErr?"—":Math.round(r[2]),t2?fmt(t2):"",t2?"g":"");
       $("bar"+r[0]).style.width=(!loggedErr&&t2)?Math.min(100,Math.round(r[2]/t2*100))+"%":"0%";
     });
@@ -323,7 +347,7 @@ button:disabled{cursor:default;opacity:.55}
     });
     box.innerHTML=ordered.map(function(m){
       var items=itemsOf(m),idx=checkedIdx(m);
-      var kc=items.reduce(function(a,it){return a+(num(it.kcal)||0);},0);
+      var kc=items.reduce(function(a,it){return a+itemKcal(it);},0);
       var list=items.length?items.map(function(it,i){
         var on=idx.indexOf(i)>=0;
         return '<button type="button" class="mitem'+(on?" on":"")+'" data-meal="'+esc(m.id)+'" data-idx="'+i+'" aria-pressed="'+(on?"true":"false")+'"'+(readOnly||loggedErr?" disabled":"")+'>'
@@ -362,7 +386,7 @@ button:disabled{cursor:default;opacity:.55}
       toast("الحفظ ما تمش، حاول تاني");
     }
     delete mealBusy[mid];
-    renderMeals();
+    renderMeals();renderSummary();
   }
 
   function renderGrocery(){
