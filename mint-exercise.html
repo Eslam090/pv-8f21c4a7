@@ -7,6 +7,11 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#F7F4EF">
 <link rel="icon" href="favicon-drfit.ico?v=drfit3">
+<link rel="manifest" href="manifest-trainee.json?v=drfit5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dr Fit">
+<link rel="apple-touch-icon" sizes="180x180" href="drfit-icon-180.png?v=drfit3">
+<!-- srcfix-20261227: source presence at 360 (one-line title, connected start/end photo, 3 big chips, steps in one card) -->
 <script src="supabase-v180.js?v=180"></script>
 <script src="config.js?v=icons3"></script>
 <script src="trainee-guard.js?v=2"></script>
@@ -19,14 +24,15 @@ html,body{margin:0;padding:0;overflow-x:hidden}
 body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .wrap{max-width:520px;margin:0 auto;padding:14px 16px 0}
 /* header like source: gold face in dark circle right, title centre, bell left */
-.hd{display:flex;align-items:flex-start;gap:10px;padding:2px 0 14px}
-.hd .ava{position:relative;width:58px;height:58px;border-radius:50%;border:2px solid #C9A227;background:#141414;overflow:hidden;flex:0 0 auto;pointer-events:none}
+.hd{display:flex;align-items:flex-start;gap:8px;padding:2px 0 12px}
+.hd .ava{position:relative;width:56px;height:56px;border-radius:50%;border:2px solid #C9A227;background:#141414;overflow:hidden;flex:0 0 auto;pointer-events:none}
 .hd .ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;transform:scale(3.1);transform-origin:top center;display:block}
 .hd .mid{flex:1 1 auto;text-align:center;min-width:0;padding-top:2px}
-.hd h1{margin:0;font-size:26px;font-weight:800;line-height:1.3}
+.hd h1{margin:0;font-size:25px;font-weight:800;line-height:1.3;direction:ltr;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd h1.long{font-size:19px}.hd h1.xlong{font-size:16.5px}.hd h1.xxlong{font-size:15px}
 .hd .sub{margin:2px 0 0;font-size:13px;font-weight:500;color:var(--muted);line-height:1.5;overflow-wrap:anywhere;text-wrap:balance}
 .hd .sub .num{direction:ltr;unicode-bidi:isolate;font-weight:700;color:var(--ink)}
-.hd .bell{width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow);flex:0 0 auto;text-decoration:none}
+.hd .bell{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow);flex:0 0 auto;text-decoration:none;border:0;cursor:pointer;font-family:inherit;padding:0}
 .hd .bell svg{width:24px;height:24px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .card{background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:16px;margin:0 0 12px}
 main .card:last-child{margin-bottom:0}
@@ -45,26 +51,27 @@ main .card:last-child{margin-bottom:0}
 /* exercise */
 .exname{margin:0;font-size:23px;font-weight:800;line-height:1.3;direction:ltr;text-align:right;overflow-wrap:anywhere}
 .exar{margin:2px 0 0;font-size:14px;font-weight:500;color:var(--muted);line-height:1.5}
-.muscle{margin:4px 0 0;font-size:15px;font-weight:700;color:var(--red);direction:ltr;text-align:right;line-height:1.45;overflow-wrap:anywhere}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.muscle{margin:0;font-size:13.5px;font-weight:700;color:var(--red);direction:ltr;text-align:right;line-height:1.45;overflow-wrap:anywhere}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:10px;border-radius:18px;overflow:hidden;background:#141414}
 .pair.single{grid-template-columns:minmax(0,220px);justify-content:center}
-.pane{position:relative;border-radius:18px;overflow:hidden;background:#141414;aspect-ratio:8/9}
-.pane img{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
-.pane.pairposter img{position:absolute;top:0;left:0;width:200%;height:100%;object-fit:contain}
+.pane{position:relative;overflow:hidden;background:#141414;aspect-ratio:4/5}
+.pane img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.pane.pairposter img{position:absolute;top:0;left:0;width:200%;height:100%;object-fit:cover}
 .pane.pairposter.cend img{left:auto;right:0}
 .pane .tag{position:absolute;inset-inline:0;bottom:8px;display:flex;justify-content:center;pointer-events:none}
-.pane .tag b{background:rgba(255,255,255,.95);color:var(--ink);border-radius:999px;padding:3px 14px;font-size:12px;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.pane .tag b{background:rgba(255,255,255,.95);color:var(--ink);border-radius:999px;padding:4px 18px;font-size:13px;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.12)}
 .noimg{margin-top:12px;background:var(--stat);border-radius:16px;padding:16px;text-align:center;color:var(--muted);font-size:13px;font-weight:600}
-.chips{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px}
-.chip{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:42px;min-width:0;text-align:center;overflow-wrap:anywhere;background:var(--mint-soft);color:var(--mint-ink);border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums}
+.chips{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.3fr) minmax(0,.95fr);gap:6px;margin-top:12px}
+.chip{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:48px;min-width:0;text-align:center;background:var(--mint-soft);color:var(--mint-ink);border-radius:999px;padding:8px 4px;font-size:11.5px;white-space:nowrap;letter-spacing:-.2px;overflow:hidden;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums}
 .chip.red{background:#FDECEC;color:var(--red);direction:ltr}
 .chip.grey{background:var(--stat);color:var(--ink)}
-.chip.wide{grid-column:1/-1}
+.chip.wide{grid-column:auto}
 .note{margin:12px 0 0;background:var(--stat);border-radius:16px;padding:11px 13px;font-size:13.5px;font-weight:500;line-height:1.7}
 .note b{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
-.steps{display:flex;flex-direction:column;gap:8px}
-.step{display:flex;align-items:flex-start;gap:10px;background:var(--stat);border-radius:16px;padding:12px;font-size:14.5px;font-weight:500;line-height:1.65}
-.step i{width:24px;height:24px;border-radius:50%;background:var(--mint);color:var(--mint-ink);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;flex:0 0 auto;margin-top:1px;font-variant-numeric:tabular-nums}
+.steps{display:flex;flex-direction:column;gap:0}
+.step{display:flex;align-items:center;gap:12px;background:transparent;border-bottom:1px solid var(--line);padding:13px 2px;font-size:15px;font-weight:500;line-height:1.65}
+.step:last-child{border-bottom:0}
+.step i{width:34px;height:34px;border-radius:50%;background:var(--mint-soft);color:var(--mint-ink);display:grid;place-items:center;font-style:normal;font-size:15px;font-weight:800;flex:0 0 auto;font-variant-numeric:tabular-nums}
 /* set logging */
 .sethead,.setrow{display:grid;grid-template-columns:38px minmax(0,1fr) 54px 50px 48px;gap:5px;align-items:center}
 .sethead{font-size:11px;white-space:nowrap;font-weight:600;color:var(--muted);padding:0 2px 6px;text-align:center;line-height:1.4}
@@ -100,7 +107,8 @@ main .card:last-child{margin-bottom:0}
 .toast.show{opacity:1}
 /* bottom nav like source: grey pill bar, 5 text items, mint active pill */
 .nav{position:fixed;inset-inline:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:500px;margin:0 auto;background:#D3D3D0;display:flex;align-items:center;height:64px;padding:6px;border-radius:999px;box-shadow:0 8px 20px rgba(30,38,34,.14);z-index:30}
-.nav a{flex:1 1 0;min-width:0;height:52px;display:flex;align-items:center;justify-content:center;border-radius:999px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;white-space:nowrap}
+.nav a{flex:1 1 0;min-width:0;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:999px;text-decoration:none;color:var(--ink);font-size:11.5px;font-weight:600;white-space:nowrap}
+.nav a svg{width:21px;height:21px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
 .nav a.on{background:linear-gradient(180deg,#C4EEDB,var(--mint));color:var(--mint-ink);font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
 @media(min-width:901px){.nav{display:none}body{padding-bottom:24px}}
 </style>
@@ -109,28 +117,15 @@ main .card:last-child{margin-bottom:0}
 <div class="wrap">
   <header class="hd">
     <div class="ava" data-char="flex" aria-hidden="true"></div>
-    <div class="mid"><h1>تفاصيل التمرين</h1><p class="sub" id="daySub">بنحمّل تمرينك…</p></div>
-    <a class="bell" href="mint-notifications.html" aria-label="الإشعارات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></a>
+    <div class="mid"><h1 id="exTitle">تفاصيل التمرين</h1><p class="sub" id="exSub">بنحمّل تمرينك…</p></div>
+    <button type="button" class="bell" id="backBtn" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   </header>
 
   <section class="card" id="loadCard"><p class="loading">بنحمّل تمرينك…</p></section>
   <section class="card" id="emptyCard" hidden><p class="empty"><span id="emptyTxt"></span><br><a href="mint-plan.html">روح لصفحة التمرين</a></p></section>
 
   <main id="app" hidden>
-    <section class="card" aria-label="أرقام اليوم">
-      <div class="stats">
-        <div class="stat"><b id="stDay"></b><span>اليوم</span></div>
-        <div class="stat"><b id="stEx"></b><span>تمارين</span></div>
-        <div class="stat"><b id="stSets"></b><span>مجموعات</span></div>
-        <div class="stat"><b id="stDone"></b><span>مكتملة</span></div>
-      </div>
-      <div class="bar" aria-hidden="true"><i id="dayBar"></i></div>
-      <div class="barlbl"><span>تقدمك في اليوم</span><b id="dayPct"></b></div>
-    </section>
-
     <section class="card" aria-label="التمرين">
-      <h2 class="exname" id="exName"></h2>
-      <p class="exar" id="exAr" hidden></p>
       <p class="muscle" id="exMuscle" hidden></p>
       <div class="pair" id="pair">
         <figure class="pane" style="margin:0"><img id="imgStart" alt="وضع البداية"><span class="tag"><b>بداية</b></span></figure>
@@ -144,6 +139,18 @@ main .card:last-child{margin-bottom:0}
     <section class="card" aria-label="خطوات الأداء">
       <h2>خطوات الأداء</h2>
       <div class="steps" id="steps"></div>
+    </section>
+
+    <section class="card" aria-label="أرقام اليوم">
+      <p class="sub" id="daySub" style="margin:0 0 10px;font-size:13px;font-weight:600;color:var(--muted)"></p>
+      <div class="stats">
+        <div class="stat"><b id="stDay"></b><span>اليوم</span></div>
+        <div class="stat"><b id="stEx"></b><span>تمارين</span></div>
+        <div class="stat"><b id="stSets"></b><span>مجموعات</span></div>
+        <div class="stat"><b id="stDone"></b><span>مكتملة</span></div>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="dayBar"></i></div>
+      <div class="barlbl"><span>تقدمك في اليوم</span><b id="dayPct"></b></div>
     </section>
 
     <section class="card" aria-label="تسجيل المجموعات">
@@ -182,11 +189,11 @@ main .card:last-child{margin-bottom:0}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <nav class="nav" aria-label="التنقل">
-  <a href="mint-home.html">الرئيسية</a>
-  <a href="mint-plan.html" class="on" aria-current="page">التمرين</a>
-  <a href="mint-diet.html">الأكل</a>
-  <a href="mint-progress.html">تقدمي</a>
-  <a href="mint-account.html">حسابي</a>
+  <a href="mint-home.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>الرئيسية</span></a>
+  <a href="mint-plan.html" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 6.8v10.4M17.2 6.8v10.4M3.9 9.4v5.2M20.1 9.4v5.2M6.8 12h10.4"/></svg><span>التمرين</span></a>
+  <a href="mint-diet.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v7M4.5 3v4a2.5 2.5 0 0 0 5 0V3M7 10v11M17 3c-1.8 1.6-2.6 4-2.6 6.4 0 2 .9 3.1 2.6 3.1V21"/></svg><span>الأكل</span></a>
+  <a href="mint-progress.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><span>تقدمي</span></a>
+  <a href="mint-account.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>حسابي</span></a>
 </nav>
 
 <script src="exlib.js?v=lib10"></script>
@@ -206,7 +213,8 @@ var wantSlug=qs.get("slug")||"",wantId=qs.get("id")||qs.get("ex")||"";
 
 var toastT=null;
 function toast(t){var m=$("toast");m.textContent=t;m.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){m.classList.remove("show")},2800)}
-function showEmpty(t){$("loadCard").hidden=true;$("app").hidden=true;$("emptyTxt").textContent=t;$("emptyCard").hidden=false;$("daySub").textContent="";}
+function showEmpty(t){$("loadCard").hidden=true;$("app").hidden=true;$("emptyTxt").textContent=t;$("emptyCard").hidden=false;$("exSub").textContent="";}
+$("backBtn").addEventListener("click",function(){if(window.history.length>1)window.history.back();else location.href="mint-plan.html";});
 
 /* Latin muscle name from the Arabic group in excontent (order matters) */
 function latinMuscle(ar,name){
@@ -388,10 +396,11 @@ function paintExercise(){
   var nm=String(hit.name||"").trim();
   var slug=(window.EXLIB&&window.EXLIB.slugFor)?window.EXLIB.slugFor(nm,hit.image_start||""):null;
   var C=(window.EXCONTENT||{})[slug||""]||null;
-  $("exName").textContent=nm;
+  var ttl=$("exTitle");ttl.textContent=nm||"تفاصيل التمرين";
+  ttl.className=nm.length>26?"xxlong":(nm.length>21?"xlong":(nm.length>16?"long":""));
   document.title=(nm||"تفاصيل التمرين")+" — Dr Fit";
   var ar=C&&C.a?C.a:"";
-  if(ar){$("exAr").textContent=ar;$("exAr").hidden=false}
+  $("exSub").textContent=ar;
   var latin=latinMuscle(C&&C.m,nm);
   if(latin){$("exMuscle").textContent=latin;$("exMuscle").hidden=false}
   /* start/end photos: photo library, then thumbs, then EXLIB poster split */
@@ -421,10 +430,12 @@ function paintExercise(){
   }else{$("pair").hidden=true;$("noImg").hidden=false}
   var sets=setsOf(hit),rp=repsTxt(sets),rest=restSecs(hit);
   REST_LEN=rest;restLeft=rest;paintRest();
+  var arMuscle=String((C&&C.m)||"").replace(/\s*\([^)]*\)\s*/g,"").trim();
   var chips="";
-  if(latin)chips+='<span class="chip red">'+esc(latin)+"</span>";
+  if(arMuscle)chips+='<span class="chip grey">عضلة '+esc(arMuscle)+"</span>";
+  else if(latin)chips+='<span class="chip red">'+esc(latin)+"</span>";
+  if(sets.length)chips+='<span class="chip">'+(rp?'<span dir="ltr">'+sets.length+' × '+esc(rp)+'</span> عدة':'<span dir="ltr">'+sets.length+'</span> مجموعات')+"</span>";
   chips+='<span class="chip grey">راحة <span dir="ltr">'+rest+'</span> ثانية</span>';
-  if(sets.length)chips+='<span class="chip wide"><span dir="ltr">'+sets.length+'</span> مجموعات'+(rp?' × <span dir="ltr">'+esc(rp)+'</span> عدة':"")+"</span>";
   $("chips").innerHTML=chips;
   var note=String(hit.note||hit.notes||hit.coach_note||"").trim();
   if(note&&note!==ar){$("exNote").querySelector("span").textContent=lat(note);$("exNote").hidden=false}
