@@ -63,3 +63,13 @@ html:root:root:root:root:root:root:root:root:root:root body section[hidden]{disp
 
 /* v353 — unrecorded measurement reads as words, not a dash */
 .acc-meas-grid b.meas-empty{font-size:13px;font-weight:700;letter-spacing:0}
+
+/* ---- v354: ring pair direction + header crowding at 360 ---- */
+#kTarget{display:block;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+@media (max-width:430px){
+  .tg-header.has-hero-char{flex-wrap:wrap;row-gap:2px}
+  .tg-header.has-hero-char .tg-date{order:1;flex:1 1 auto;white-space:nowrap}
+  .tg-header.has-hero-char .tg-bell{order:2}
+  .tg-header.has-hero-char .tg-name{order:3;flex:1 1 100%;font-size:21px;line-height:1.25;white-space:nowrap;overflow-wrap:normal}
+  .tg-header.has-hero-char .tg-meta{order:4;flex:1 1 100%;flex-wrap:wrap;row-gap:6px;margin-top:4px}
+}
