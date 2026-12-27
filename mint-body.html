@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الجسم — Dr Fit</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F5F1">
+<link rel="icon" href="favicon-drfit.ico?v=drfit3">
+<link rel="stylesheet" href="fonts.css?v=1">
+<script src="supabase-v180.js?v=180"></script>
+<script src="config.js?v=icons3"></script>
+<script src="trainee-guard.js?v=2"></script>
+<style>
+@font-face{font-family:"Noto Kufi Arabic";font-style:normal;font-weight:100 900;font-display:swap;src:url("noto-kufi-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:"Noto Kufi Arabic";font-style:normal;font-weight:100 900;font-display:swap;src:url("noto-kufi-latin.woff2") format("woff2");}
+:root{--bg:#F6F5F1;--card:#FFFFFF;--ink:#222226;--muted:#6F6B67;--line:#EEEEEE;--mint:#B4E4D2;--mint-ink:#0F4B39;--mint-soft:#D7F6EA;--stat:#F3F2F1;--r:22px;--pad:14px;--gap:9px;--shadow:0 8px 18px rgba(40,36,32,.06);--font:"Noto Kufi Arabic","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+.wrap{max-width:520px;margin:0 auto;padding:14px var(--pad) 0}
+.hd2{display:flex;align-items:center;gap:10px;padding:4px 0 14px}
+.hd2 .bell{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow);flex:0 0 auto;text-decoration:none}
+.hd2 .bell svg{width:21px;height:21px;stroke:var(--ink);fill:none;stroke-width:1.8}
+.hd2 .mid{flex:1 1 auto;text-align:center;min-width:0}
+.hd2 h1{margin:0;font-size:22px;font-weight:700;line-height:1.3}
+.hd2 p{margin:3px 0 0;font-size:12px;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd2 .ava{position:relative;width:46px;height:46px;border-radius:50%;border:2px solid #D9A441;background:#F6F2EA;overflow:hidden;flex:0 0 auto}
+.hd2 .ava img{position:absolute !important;inset:0 !important;width:100%;height:100%;object-fit:contain;object-position:bottom center;transform:scale(1.15);transform-origin:bottom center}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:12px;margin:0 0 var(--gap)}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 9px}
+h2{margin:0;font-size:15.5px;font-weight:700}
+.pill{background:var(--mint-soft);color:var(--mint-ink);border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;white-space:nowrap}
+.pill.gray{background:var(--stat);color:var(--muted)}
+.hero2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:var(--stat);border-radius:16px;padding:10px 11px}
+.stat .lbl{font-size:11px;font-weight:600;color:var(--muted);margin:0}
+.stat .val{font-size:24px;font-weight:700;line-height:1.2;margin:2px 0 0;direction:ltr;text-align:right}
+.stat .val small{font-size:11.5px;font-weight:600;color:var(--muted);margin-inline-start:3px}
+.stat .sub{font-size:10px;font-weight:600;color:var(--muted);margin:2px 0 0}
+.stat .sub.up{color:#2E7D5B}
+.stat .sub.down{color:#A3541F}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row{background:var(--stat);border-radius:14px;padding:9px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.row span{font-size:11.5px;font-weight:600;color:var(--muted)}
+.row b{font-size:14px;font-weight:700;color:var(--ink);direction:ltr}
+.row b small{font-size:10px;font-weight:600;color:var(--muted);margin-inline-start:2px}
+.na{color:#B4B0AA !important;font-size:12px !important;font-weight:600 !important}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.pgrid button{border:0;padding:0;background:#EFEDE9;border-radius:12px;overflow:hidden;height:120px;cursor:pointer}
+.pgrid img{width:100%;height:100%;object-fit:cover;display:block}
+.note{font-size:12px;font-weight:500;color:var(--muted);line-height:1.8;margin:0}
+.note b{color:var(--ink);font-weight:700}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;margin:9px 0 0;border:0;border-radius:999px;background:#BAEAD2;color:#0B3A29;font-family:inherit;font-size:14px;font-weight:700;text-decoration:none}
+.cta.ghost{background:var(--stat);color:var(--ink)}
+.cta svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round}
+.lb{position:fixed;inset:0;background:rgba(16,16,18,.86);display:none;place-items:center;padding:18px;z-index:60}
+.lb.on{display:grid}
+.lb img{max-width:100%;max-height:82vh;border-radius:14px}
+.lb button{margin-top:10px;border:0;border-radius:999px;background:#fff;color:var(--ink);font-family:inherit;font-weight:700;font-size:13px;padding:9px 18px}
+.nav{position:fixed;inset-inline:8.5px;bottom:8.5px;background:#C6C6C6;display:flex;justify-content:space-around;align-items:center;height:54px;padding:0 6px;border-radius:27px;box-shadow:0 6px 18px rgba(20,32,46,.10);z-index:20}
+.nav a{position:relative;z-index:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:var(--ink);font-size:10.5px;font-weight:500;min-width:0;flex:1 1 0}
+.nav a svg{width:19px;height:19px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav a.on::before{content:"";position:absolute;inset:-6px -8px;background:#BEEBD7;border-radius:23px;z-index:-1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd2">
+    <a class="bell" href="mint-notifications.html" aria-label="الإشعارات"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></a>
+    <div class="mid"><h1>الجسم</h1><p id="mDate">بنحمّل…</p></div>
+    <div class="ava" data-char="measure" aria-hidden="true"></div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><h2>تركيب الجسم</h2><span class="pill gray" id="wDate">—</span></div>
+    <div class="hero2">
+      <div class="stat"><p class="lbl">وزنك دلوقتي</p><p class="val" id="cWeight">—</p><p class="sub" id="cWeightSub"></p></div>
+      <div class="stat"><p class="lbl">مؤشر كتلة الجسم</p><p class="val" id="cBmi">—</p><p class="sub" id="cBmiSub"></p></div>
+    </div>
+    <div class="rows" style="margin-top:8px">
+      <div class="row"><span>نسبة الدهون</span><b id="cFat">—</b></div>
+      <div class="row"><span>الكتلة العضلية</span><b id="cMus">—</b></div>
+      <div class="row"><span>محيط الخصر</span><b id="cWaist">—</b></div>
+      <div class="row"><span>الطول</span><b id="cHeight">—</b></div>
+    </div>
+    <p class="note" id="cNote" style="margin-top:9px"></p>
+  </div>
+
+  <div class="card">
+    <div class="chead"><h2>القياسات</h2><span class="pill gray">بالسنتيمتر</span></div>
+    <div class="rows" id="ms"></div>
+    <p class="note" style="margin-top:9px">الفرق من أول قياس مسجل لكل مكان.</p>
+    <a class="cta" href="mint-progress.html"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>تقرير التقدم</a>
+  </div>
+
+  <div class="card">
+    <div class="chead"><h2>صور التقدم</h2><span class="pill gray" id="phDate">—</span></div>
+    <div class="pgrid" id="photos"></div>
+    <a class="cta" href="mint-checkin.html" style="margin-top:9px"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>ارفع صور الأسبوع</a>
+  </div>
+
+  <div class="card">
+    <div class="chead"><h2>ملاحظة الكوتش</h2></div>
+    <p class="note" id="notes">—</p>
+  </div>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-label="الصورة"><div><img id="lbi" alt=""><br><button type="button" id="lbx">اقفل</button></div></div>
+
+<nav class="nav">
+  <a href="mint-home.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>الرئيسية</span></a>
+  <a href="mint-plan.html"><svg viewBox="0 0 24 24"><path d="M6.8 6.8v10.4M17.2 6.8v10.4M3.9 9.4v5.2M20.1 9.4v5.2M6.8 12h10.4"/></svg><span>التمرين</span></a>
+  <a href="mint-diet.html"><svg viewBox="0 0 24 24"><path d="M12 7c-2-3-6-3-7 0-1 3 2 4 2 7a4 4 0 0 0 5 4"/><path d="M12 7c2-3 6-3 7 0 1 3-2 4-2 7a4 4 0 0 1-5 4"/><path d="M12 7v11"/></svg><span>الأكل</span></a>
+  <a href="mint-progress.html"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><span>تقدمي</span></a>
+  <a href="mint-account.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>حسابي</span></a>
+</nav>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+  function num(v){var x=parseFloat(v);return isFinite(x)?x:null}
+  function fmt(v){return (v==null||v===""||isNaN(+v))?null:String(Math.round(+v*10)/10)}
+  function dfw(s){if(!s)return "—";var x=String(s).slice(0,10).split("-");return x.length===3?(x[2]+"/"+x[1]+"/"+x[0]):String(s).slice(0,10)}
+  function q(p){return Promise.resolve(p).catch(function(e){return {data:null,error:e}})}
+  var NA='مش متسجل';
+
+  (async function(){
+    if(!window.supabase||!window.SB){$("mDate").textContent='بياناتك ما اتحملتش';return}
+    var db=supabase.createClient(SB.url,SB.key,window.SB_OPTS||{});
+    var s=await q(db.auth.getSession());
+    var u=s&&s.data&&s.data.session&&s.data.session.user;
+    if(!u){location.replace('login.html');return}
+    var R=await Promise.all([
+      q(db.from('profiles').select('*').eq('id',u.id).maybeSingle()),
+      q(db.from('checkins').select('*').eq('user_id',u.id).order('week_date',{ascending:false}).limit(60))
+    ]);
+    var prof=(R[0]&&R[0].data)||{}, CK=(R[1]&&R[1].data)||[];
+
+    function lastOf(k){for(var i=0;i<CK.length;i++){var v=num(CK[i][k]);if(v!=null)return {v:v,d:CK[i].week_date}}return null}
+    function firstOf(k){for(var i=CK.length-1;i>=0;i--){var v=num(CK[i][k]);if(v!=null)return {v:v,d:CK[i].week_date}}return null}
+    function delta(k){var l=lastOf(k),f=firstOf(k);if(!l||!f||l.d===f.d)return null;return +(l.v-f.v).toFixed(1)}
+    function deltaTxt(k,unit){var dd=delta(k);if(dd==null)return 'أول قياس مسجل';return 'التغير '+(dd>0?'+':'')+fmt(dd)+' '+unit}
+
+    var last=CK.filter(function(c){return c.chest||c.waist||c.abdomen_cm||c.weight})[0]||null;
+    $('mDate').textContent=last?('آخر قياس '+dfw(last.week_date)):'لسه مفيش قياسات';
+
+    var w=lastOf('weight'),fat=lastOf('body_fat'),mus=lastOf('skeletal_muscle_kg'),wa=lastOf('waist');
+    var height=num(prof.height_cm)||num(prof.height)||(lastOf('height_cm')?lastOf('height_cm').v:null);
+    if(height&&height<3)height=height*100;
+    var bmi=(w&&height)?+(w.v/Math.pow(height/100,2)).toFixed(1):null;
+    var bmiTag=bmi==null?NA:(bmi<18.5?'نحافة':bmi<25?'طبيعي':bmi<30?'زيادة وزن':'سمنة');
+
+    function val(el,v,unit){var e=$(el);if(v==null){e.textContent=NA;e.className='val na'}else{e.innerHTML=fmt(v)+' <small>'+unit+'</small>';e.className='val'}}
+    function sub(el,txt,dd){var e=$(el);e.textContent=txt||'';e.className='sub'+(dd==null?'':(dd>0?' up':' down'))}
+    val('cWeight',w?w.v:null,'كجم');
+    sub('cWeightSub',w?deltaTxt('weight','كجم'):'',w?delta('weight'):null);
+    val('cBmi',bmi,'');
+    sub('cBmiSub',bmiTag,null);
+    val('cFat',fat?fat.v:null,'%'); val('cMus',mus?mus.v:null,'كجم'); val('cWaist',wa?wa.v:null,'سم');
+    val('cHeight',height,'سم');
+    $('wDate').textContent=w?dfw(w.d):'—';
+    $('cNote').textContent=w?('آخر وزن مسجل بتاريخ '+dfw(w.d)+'.'):'سجّل أول قياس من متابعة الأسبوع وستظهر أرقامك هنا.';
+
+    var M=[['chest','الصدر'],['waist','الخصر'],['abdomen_cm','البطن'],['hips','الورك'],['shoulder_cm','الكتف'],['arm','الذراع'],['forearm_cm','الساعد'],['thigh','الفخذ'],['calf_cm','السمانة']];
+    $('ms').innerHTML=M.map(function(m){
+      var l=lastOf(m[0]);
+      if(!l)return '<div class="row"><span>'+m[1]+'</span><b class="na">'+NA+'</b></div>';
+      var dd=delta(m[0]);
+      var arrow=dd==null?'':(dd>0?' ↑'+fmt(dd):dd<0?' ↓'+fmt(Math.abs(dd)):' =');
+      return '<div class="row"><span>'+m[1]+'</span><b>'+fmt(l.v)+' <small>سم'+arrow+'</small></b></div>';
+    }).join('');
+
+    $('notes').textContent=(last&&last.notes)?String(last.notes):'مفيش ملاحظة من الكوتش على آخر متابعة.';
+
+    var withP=CK.filter(function(c){return Array.isArray(c.photos)&&c.photos.length})[0]||null;
+    if(!withP){
+      $('phDate').textContent='لا صور بعد';
+      $('photos').innerHTML='<p class="note" style="grid-column:1/-1">لسه مفيش صور. ارفع صورة قدّام وصورة من ورا من متابعة الأسبوع.</p>';
+      return;
+    }
+    $('phDate').textContent=dfw(withP.week_date);
+    var keys=withP.photos.slice(0,4);
+    var rs=await Promise.all(keys.map(function(k){return q(db.storage.from('checkin-photos').createSignedUrl(k,900))}));
+    var html=rs.map(function(r){
+      var url=r&&r.data&&r.data.signedUrl;if(!url)return '';
+      return '<button type="button" data-src="'+url+'"><img alt="" src="'+url+'" loading="lazy"></button>';
+    }).join('');
+    $('photos').innerHTML=html||'<p class="note" style="grid-column:1/-1">الصور ما اتحملتش، حدّث الصفحة.</p>';
+    Array.prototype.forEach.call(document.querySelectorAll('#photos button'),function(b){
+      b.addEventListener('click',function(){$('lbi').src=b.getAttribute('data-src');$('lb').classList.add('on')});
+    });
+  })().catch(function(){$('mDate').textContent='بياناتك ما اتحملتش'});
+
+  $('lbx').addEventListener('click',function(){$('lb').classList.remove('on')});
+  $('lb').addEventListener('click',function(e){if(e.target===this)this.classList.remove('on')});
+})();
+</script>
+<script src="hero-char.js?v=24"></script>
+</body>
+</html>
