@@ -722,6 +722,8 @@ html.gender-male body.page-gold-home #emptyState[hidden]{display:none!important}
 html.gender-male body.page-gold-home #waterCard .v233-drops{flex-wrap:nowrap!important;gap:1px!important;width:auto!important}
 html.gender-male body.page-gold-home #waterCard .v236-drop{width:8px!important;height:12px!important;flex:0 0 8px!important}
 html.gender-male body.page-gold-home .mint-pair{align-items:start!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .ts-weight .v233-big{display:flex!important;align-items:baseline!important;gap:4px!important;width:max-content!important;max-width:none!important;white-space:nowrap!important;overflow:visible!important;margin-inline-start:auto!important}
+html.gender-male body.page-gold-home .ts-weight .v233-big small{font-size:13px!important}
 html.gender-male body.page-gold-home #waterCard{overflow:visible!important}
 html.gender-male body.page-gold-home #waterCard .v233-big{font-size:20px!important;line-height:1.2!important}
 html.gender-male body.page-gold-home #waterCard .v233-drops{margin-top:2px!important}
@@ -849,6 +851,7 @@ html.gender-male body.page-gold-home #waterCard .v233-txt{grid-row:1/span 2!impo
     var links=[].slice.call(nav.querySelectorAll('a'));
     var ok=links.length===4&&want.every(function(w,i){return (links[i].getAttribute('href')||'').indexOf(w[0])===0});
     if(!ok){nav.innerHTML=want.map(function(w,i){return '<a href="'+w[0]+'"'+(i===0?' class="on" aria-current="page"':'')+'><span>'+w[1]+'</span></a>'}).join('')}}
+  var woB=document.getElementById('woBtn');if(woB)woB.setAttribute('href','mint-plan.html');
   if(water){var seen=0;water.querySelectorAll('*').forEach(function(e){
     if(e.children.length===0&&/^(الميه|مياه النهاردة)$/.test((e.textContent||'').trim())){
       seen++;if(seen>1)e.remove();else e.textContent='الميه'}})}
@@ -867,5 +870,5 @@ function run(){if(!male()||!window.GOLD_CHAR_LEAN)return;
  if(i.getAttribute('src')!==window.GOLD_CHAR_LEAN)i.src=window.GOLD_CHAR_LEAN;
  i.classList.add('hs-char-src');}
 run();setInterval(run,300);})();</script>
-<script src="drfit-sync.js?v=1"></script></body>
+<script src="drfit-sync.js?v=2"></script></body>
 </html>
