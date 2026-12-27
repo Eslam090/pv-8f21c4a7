@@ -876,7 +876,7 @@ o.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
    var bar=cal.querySelector('.mint-bar i');if(bar&&bar.style.width!==pct+'%')bar.style.width=pct+'%';
    var p=cal.querySelector('[data-k="pct"]'),ph='<b dir="ltr">'+pct+'%</b>';
    if(p&&p.innerHTML!==ph)p.innerHTML=ph;
-   set('note',pct>0?'أحسنت .. قريب من هدفك':'لسه ما سجلتش النهارده');
+   set('note',pct>0?'أحسنت .. قريب من هدفك':'');
    /* daily adherence mark: average of today's water/workout/food;
       rises and falls live as the client logs or unlogs each part */
    var adh=window.__adh||{},parts=[];
@@ -982,7 +982,7 @@ html.gender-male body.page-gold-home #waterCard .v233-txt{grid-row:1/span 2!impo
   set('left',Math.max(0,goal-logged).toLocaleString('en-US'));
   var pct=Math.min(100,Math.round(logged/goal*100));
   var bar=document.querySelector('.mint-bar i');if(bar&&bar.style.width!==pct+'%')bar.style.width=pct+'%';
-  var p=document.querySelector('[data-k="pct"]'),ph='<b dir="ltr">'+pct+'%</b>';if(p&&p.innerHTML!==ph)p.innerHTML=ph;var nt=document.querySelector('[data-k="note"]'),nv=pct>0?'أحسنت .. قريب من هدفك':'لسه ما سجلتش النهارده';if(nt&&nt.textContent!==nv)nt.textContent=nv;
+  var p=document.querySelector('[data-k="pct"]'),ph='<b dir="ltr">'+pct+'%</b>';if(p&&p.innerHTML!==ph)p.innerHTML=ph;var nt=document.querySelector('[data-k="note"]'),nv=pct>0?'أحسنت .. قريب من هدفك':'';if(nt&&nt.textContent!==nv)nt.textContent=nv;
  }
  run();setInterval(run,1000);
 })();
@@ -1028,7 +1028,7 @@ html.gender-male body.page-gold-home #waterCard .v233-txt{grid-row:1/span 2!impo
   }
   var pct=document.querySelector('[data-k="pct"]');
   if(pct){var m=pct.textContent.match(/(\d+)\s*%/)||pct.textContent.match(/%\s*(\d+)/);
-    var pv=m?+m[1]:0,ph='<b dir="ltr">'+pv+'%</b>';if(pct.innerHTML!==ph)pct.innerHTML=ph;var nt=document.querySelector('[data-k="note"]');if(nt&&!nt.textContent)nt.textContent=pv>0?'أحسنت .. قريب من هدفك':'لسه ما سجلتش النهارده';}
+    var pv=m?+m[1]:0,ph='<b dir="ltr">'+pv+'%</b>';if(pct.innerHTML!==ph)pct.innerHTML=ph;var nt=document.querySelector('[data-k="note"]');if(nt&&!nt.textContent)nt.textContent=pv>0?'أحسنت .. قريب من هدفك':'';}
   var ht=document.querySelector('.mint-src-title h1');
   if(ht){ht.style.setProperty('font-size','30px','important');ht.style.setProperty('color','#2E2F34','important');ht.style.setProperty('-webkit-text-fill-color','#2E2F34','important');}
   document.querySelectorAll('.mint-src-title p,.hs-wo-title,.mint-card h2,.hs-meals h2').forEach(function(e){e.style.setProperty('color','#2E2F34','important');e.style.setProperty('-webkit-text-fill-color','#2E2F34','important')});
