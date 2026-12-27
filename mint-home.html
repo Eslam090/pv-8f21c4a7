@@ -26,9 +26,9 @@
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-.wrap{max-width:520px;margin:0 auto;padding:14px var(--pad) 0;opacity:0;transition:opacity .18s ease}
+.wrap{max-width:520px;margin:0 auto;padding:14px var(--pad) 0}
 body.ready .wrap{opacity:1}
-.skel{position:fixed;inset:0;background:var(--bg);z-index:5}
+.skel{display:none}
 body.ready .skel{display:none}
 .hd{display:flex;align-items:center;gap:12px;padding:4px 0 14px}
 .hd .bell{order:3;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow);flex:0 0 auto;border:0}
@@ -81,10 +81,11 @@ body.ready .skel{display:none}
 .nav a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--ink);font-size:12px;font-weight:500;padding:8px 12px;border-radius:999px;min-width:64px}
 .nav a.on{background:var(--mint);color:#0B3A29;font-weight:700}
 .nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
+.sklrow{height:56px;display:flex;align-items:center;padding:0 6px}.sklrow i{display:block;height:14px;border-radius:7px;background:#EDEBE5;width:62%}
+.sklcard{min-height:104px;display:flex;align-items:center;justify-content:center}.sklcard i{display:block;height:14px;border-radius:7px;background:#EDEBE5;width:70%}
 </style>
 </head>
 <body>
-<div class="skel" aria-hidden="true"></div>
 <div class="wrap">
   <div class="hd">
     <button class="bell" type="button" aria-label="الإشعارات"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
@@ -103,13 +104,13 @@ body.ready .skel{display:none}
       <div class="stat"><span>المتبقي</span><b id="kcalL">—</b></div>
     </div>
     <div class="barrow"><div class="bar"><i id="kcalBar"></i></div><em id="kcalPct"></em></div>
-    <p class="foot" id="kcalFoot">لسه مفيش سعرات مسجلة النهاردة.</p>
+    <p class="foot" id="kcalFoot">…</p>
   </section>
 
   <section class="card wo">
     <div class="txt">
       <h2>تمرين النهارده</h2>
-      <p id="woMeta">لسه مفيش تمرين في خطتك.</p>
+      <p id="woMeta">…</p>
       <button class="btn" type="button" id="woBtn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> ابدأ التمرين</button>
     </div>
     <div class="char" data-char="flex"></div>
@@ -128,7 +129,7 @@ body.ready .skel{display:none}
 
   <section class="card">
     <h2>وجبات النهارده</h2>
-    <div id="meals"><div class="empty">لسه مفيش وجبات في خطتك.<br><a class="cta" href="mint-diet.html">افتح الأكل</a></div></div>
+    <div id="meals"><div class="sklrow"><i></i></div><div class="sklrow"><i></i></div><div class="sklrow"><i></i></div></div>
   </section>
 </div>
 
@@ -243,14 +244,15 @@ body.ready .skel{display:none}
       if(dp.data&&dp.data[0]){
         var dm=await db.from('diet_meals').select('name,items,img,position').eq('plan_id',dp.data[0].id).order('position');
         var meals=dm.data||[];
+        if(!meals.length){ document.getElementById('meals').innerHTML='<div class="empty">لسه مفيش وجبات في خطتك.<br><a class="cta" href="mint-diet.html">افتح الأكل</a></div>'; }
         if(meals.length){
           document.getElementById('meals').innerHTML=meals.slice(0,6).map(function(m){
             var kc=(m.items||[]).reduce(function(a2,it){return a2+(Number(it.kcal)||0);},0);
             return '<div class="meal"><span class="pic"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M6 20h28a14 14 0 0 1-28 0z" fill="#F3E7D6" stroke="#E2D3BE" stroke-width="1"/><circle cx="16" cy="17" r="3.4" fill="#8ED9BF"/><circle cx="24" cy="16.5" r="3" fill="#F2C078"/><circle cx="20" cy="14.5" r="2.6" fill="#E58E6B"/><path d="M4 20h32" stroke="#D9C8B2" stroke-width="1.4" stroke-linecap="round"/></svg></span><span class="nm">'+String(m.name||'').replace(/</g,'&lt;')+'</span><span class="pill">'+Math.round(kc)+' سعره</span></div>';
           }).join('');
         }
-      }
-    }catch(e){}
+      } else { document.getElementById('meals').innerHTML='<div class="empty">مش متاح دلوقتي.</div>'; }
+    }catch(e){ var me=document.getElementById('meals'); if(me) me.innerHTML='<div class="empty">مش متاح دلوقتي.</div>'; }
     var wd=document.getElementById('waterDrops');
     if(wd&&!wd.children.length){var cupsN=Number((document.getElementById('waterV').textContent||'').split('/')[0])||0;for(var di=0;di<8;di++){wd.insertAdjacentHTML('beforeend','<svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1c2.6 3.4 4.6 5.9 4.6 8.4A4.6 4.6 0 0 1 6 14.6 4.6 4.6 0 0 1 1.4 9.4C1.4 6.9 3.4 4.4 6 1z" fill="#DCDAD4" stroke="#CFCCC4" stroke-width=".8"/></svg>'.replace('fill="#DCDAD4" stroke="#CFCCC4"',di<cupsN?'fill="#8ED9BF" stroke="#7FCDB2"':'fill="#DCDAD4" stroke="#CFCCC4"'));}}
     document.body.classList.add('ready');
