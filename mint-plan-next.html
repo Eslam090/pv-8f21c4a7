@@ -78,16 +78,20 @@ body.ready .wrap{opacity:1}
 .nav a.on{background:var(--mint);color:#0B3A29;font-weight:700}
 .nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
 
-.wk{display:flex;gap:4px;padding:2px 0 10px}
-.wk::-webkit-scrollbar{display:none}
-.wk b{flex:1 1 0;min-width:0;text-align:center;padding:7px 2px;border-radius:12px;background:#F1EEE8;font-size:11.5px;font-weight:600;color:#5C636D;white-space:nowrap}
+.wkbar{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:8px;margin:0 0 var(--gap)}
+.wk{display:flex;gap:4px}
+.wk b{flex:1 1 0;min-width:0;text-align:center;padding:6px 2px 5px;border-radius:12px;background:transparent;font-size:11.5px;font-weight:600;color:#5C636D;white-space:nowrap;line-height:1.1}
+.wk b i{display:block;width:4px;height:4px;border-radius:50%;background:#C9C6BF;margin:4px auto 0}
 .wk b.on{background:var(--mint);color:#0B3A29;font-weight:700}
-.hero{position:relative;overflow:visible;padding:16px 14px 14px;min-height:152px}
+.wk b.on i{background:#0B3A29}
+.hero{position:relative;overflow:visible;padding:16px 14px 14px;min-height:168px}
 .hero .txt{position:relative;z-index:2;padding-inline-end:104px}
 .hero .k{font-size:13px;font-weight:600;color:var(--muted);margin:0}
 .hero h1{margin:4px 0 0;font-size:23px;font-weight:700;line-height:1.25}
 .hero .meta{margin:6px 0 0;font-size:13.5px;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hero .btn{margin-top:12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;min-width:150px;padding:0 18px;white-space:nowrap;height:48px;border:0;border-radius:999px;background:var(--mint);color:#0B3A29;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.hero .chips{display:flex;gap:6px;margin-top:8px;flex-wrap:nowrap}
+.hero .chip{background:#F1EEE8;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600;color:#5C636D;white-space:nowrap}
+.hero .btn{margin-top:10px;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;min-width:150px;padding:0 18px;white-space:nowrap;height:48px;border:0;border-radius:999px;background:var(--mint);color:#0B3A29;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
 .hero .btn svg{width:18px;height:18px;flex:0 0 auto;fill:#0B3A29}
 .hero .char{position:absolute;inset-inline-end:-6px;inset-inline-start:auto;bottom:0;top:0;width:96px;z-index:1;pointer-events:none;display:flex;align-items:flex-end;justify-content:center}
 .hero:before{content:"";position:absolute;inset-inline-end:2px;top:-6px;width:104px;height:104px;background:#F6F2EA;clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:8px;z-index:0}
@@ -95,110 +99,90 @@ body.ready .wrap{opacity:1}
 .sect h2{margin:0;font-size:19px}
 .sect span{font-size:13px;color:var(--muted);font-weight:500}
 .exl{display:flex;flex-direction:column}
-.ex{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.ex{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--line)}
 .ex:last-child{border-bottom:0}
 .ex .no{width:22px;height:22px;border-radius:50%;background:#F1EEE8;display:grid;place-items:center;font-size:12px;font-weight:700;color:#5C636D;flex:0 0 auto}
+.ex .exfig{width:86px;height:49px;flex:0 0 auto;margin:0;border-radius:10px;overflow:hidden;background:#F1EEE8;position:relative}
+.ex .exfig img{width:100%;height:100%;object-fit:cover;display:block}
+.ex .exfig b{position:absolute;inset-inline:0;bottom:0;font-size:9px;font-weight:600;text-align:center;background:rgba(255,255,255,.82);color:#3B424C;padding:1px 0}
 .ex .nm{flex:1 1 auto;min-width:0}
-.ex .nm b{display:block;font-size:14.5px;font-weight:700;direction:ltr;text-align:right}
-.ex .nm small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
-.ex .rep{background:var(--mint-soft);color:var(--mint-ink);border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700;white-space:nowrap;direction:ltr}
-.sumrow{display:flex;align-items:center;justify-content:space-around;margin-top:6px}
-.sumrow div{text-align:center}
-.sumrow b{display:block;font-size:19px;font-weight:700}
-.sumrow small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.ex .nm b{display:block;font-size:14px;font-weight:700;direction:ltr;text-align:right}
+.ex .nm small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+.ex .rep{background:var(--mint-soft);color:var(--mint-ink);border-radius:999px;padding:6px 10px;font-size:12px;font-weight:700;white-space:nowrap;flex:0 0 auto}
+.sumcard{display:flex;align-items:center;justify-content:space-around}
+.sumcard div{flex:1 1 0;text-align:center;position:relative}
+.sumcard div+div:before{content:"";position:absolute;inset-inline-start:0;top:12%;height:76%;width:1px;background:var(--line)}
+.sumcard b{display:block;font-size:19px;font-weight:700}
+.sumcard small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
 </style><body>
 <div class="skel"></div>
 <div class="wrap">
   <div class="hd">
-    <button class="back" type="button" onclick="history.back()" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <div class="mid"><p class="hi">التمرين</p></div>
+    <button class="back" type="button" onclick="history.back()" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M12 3a5 5 0 0 0-5 5v4l-2 4h14l-2-4V8a5 5 0 0 0-5-5z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
+    <div class="mid"><p class="hi">التمرين</p><p class="sub">جاهز تتمرن اليوم؟ .. مستمر وأنت قدها</p></div>
     <div class="dr">DR</div>
   </div>
 
-  <div class="wk" id="wk"></div>
+  <div class="wkbar"><div class="wk" id="wk"></div></div>
 
   <section class="card hero">
     <div class="txt">
       <p class="k">تمرين اليوم</p>
       <h1 id="dayTitle">—</h1>
       <p class="meta" id="dayMeta"></p>
+      <div class="chips"><span class="chip" id="chipEx">—</span><span class="chip" id="chipSets">—</span></div>
       <button class="btn" type="button" id="startBtn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> ابدأ التمرين</button>
     </div>
     <div class="char" data-char="flex"></div>
   </section>
 
   <div class="sect"><h2>تمارين اليوم</h2><span id="exCount"></span></div>
-  <section class="card"><div class="exl" id="exlist"><p class="gnote">لسه مفيش تمارين في خطتك.</p></div>
-    <div class="sumrow"><div><b id="sEx">—</b><small>تمارين</small></div><div><b id="sSets">—</b><small>مجموعات</small></div></div>
-  </section>
+  <section class="card"><div class="exl" id="exlist"><p class="gnote">لسه مفيش تمارين في خطتك.</p></div></section>
+
+  <section class="card"><div class="sumcard"><div><b id="sEx">—</b><small>تمارين</small></div><div><b id="sSets">—</b><small>مجموعات</small></div></div></section>
 </div>
 <nav class="nav">
   <a href="mint-home.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>الرئيسية</span></a>
-  <a href="mint-plan.html" class="on"><svg viewBox="0 0 24 24"><path d="M6.8 6.8v10.4M17.2 6.8v10.4M3.9 9.4v5.2M20.1 9.4v5.2M6.8 12h10.4"/></svg><span>التمرين</span></a>
-  <a href="mint-diet.html"><svg viewBox="0 0 24 24"><path d="M12 7c-2-3-6-3-7 0-1 3 2 4 2 7a4 4 0 0 0 5 4"/><path d="M12 7c2-3 6-3 7 0 1 3-2 4-2 7a4 4 0 0 1-5 4"/><path d="M12 7v11"/></svg><span>الأكل</span></a>
-  <a href="progress4.html"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><span>تقدمي</span></a>
+  <a href="plan4.html"><svg viewBox="0 0 24 24"><path d="M6.8 6.8v10.4M17.2 6.8v10.4M3.9 9.4v5.2M20.1 9.4v5.2M6.8 12h10.4"/></svg><span>التمرين</span></a>
+  <a href="mint-diet.html" class="on"><svg viewBox="0 0 24 24"><path d="M12 7c-2-3-6-3-7 0-1 3 2 4 2 7a4 4 0 0 0 5 4"/><path d="M12 7c2-3 6-3 7 0 1 3-2 4-2 7a4 4 0 0 1-5 4"/><path d="M12 7v11"/></svg><span>الأكل</span></a>
   <a href="account.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>حسابي</span></a>
 </nav>
+<script src="exlib.js?v=lib10"></script>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id);};
   var DAYS=[['السبت',6],['الأحد',0],['الاتنين',1],['الثلاثاء',2],['الاربعاء',3],['الخميس',4],['الجمعة',5]];
-  (function(){
-    var wd=new Date().getDay();var h='';
-    DAYS.forEach(function(d){h+='<b'+(d[1]===wd?' class="on"':'')+'>'+d[0]+'</b>';});
-    $('wk').innerHTML=h;
-  })();
+  (function(){var wd=new Date().getDay();var h='';DAYS.forEach(function(d){h+='<b'+(d[1]===wd?' class="on"':'')+'>'+d[0]+'<i></i></b>';});$('wk').innerHTML=h;})();
   function num(v){var n=Number(v);return isFinite(n)?n:null;}
-  function repsOf(sets){
-    if(!sets||!sets.length)return null;
-    var r=[];
-    sets.forEach(function(s){
-      var v=null;
-      if(s&&typeof s==='object'){ v=num(s.reps!=null?s.reps:(s.r!=null?s.r:null)); }
-      else if(typeof s==='string'){ var m=s.match(/(\d+)\s*[×x*]\s*(\d+)/); if(m)v=num(m[2]); }
-      if(v!=null)r.push(v);
-    });
-    if(!r.length)return null;
-    var c={},best=null,bn=0;r.forEach(function(x){c[x]=(c[x]||0)+1;if(c[x]>bn){bn=c[x];best=x;}});
-    return best;
-  }
+  function repsOf(sets){if(!sets||!sets.length)return null;var r=[];sets.forEach(function(s){var v=null;if(s&&typeof s==='object'){v=num(s.reps!=null?s.reps:(s.r!=null?s.r:null));}else if(typeof s==='string'){var m=s.match(/(\d+)\s*[×x*]\s*(\d+)/);if(m)v=num(m[2]);}if(v!=null)r.push(v);});if(!r.length)return null;var c={},best=null,bn=0;r.forEach(function(x){c[x]=(c[x]||0)+1;if(c[x]>bn){bn=c[x];best=x;}});return best;}
   (async function(){
     if(!window.supabase||!window.SB){document.body.classList.add('ready');return;}
     var db=supabase.createClient(SB.url,SB.key,window.SB_OPTS||{});
     var s=await db.auth.getSession();
     var u=s&&s.data&&s.data.session&&s.data.session.user;
     if(!u){location.replace('login.html');return;}
+    try{var pr=await db.from('profiles').select('gender').eq('id',u.id).maybeSingle(); if(pr.data&&pr.data.gender){window.TRAINEE_GENDER=pr.data.gender;}}catch(e){}
     var plan=null;
-    try{var p=await db.from('workout_plans').select('id,title,created_at').eq('client_id',u.id).order('created_at',{ascending:false}).limit(1); plan=p.data&&p.data[0]||null;}catch(e){}
+    try{var p=await db.from('workout_plans').select('id,title,created_at').eq('client_id',u.id).order('created_at',{ascending:false}).limit(1);plan=p.data&&p.data[0]||null;}catch(e){}
     var ex=[];
-    if(plan){
-      try{var er=await db.from('plan_exercises').select('id,section,section_label,position,name,sets,note').eq('plan_id',plan.id).eq('client_id',u.id).order('position'); ex=er.data||[];}catch(e){}
-    }
+    if(plan){try{var er=await db.from('plan_exercises').select('id,section,section_label,position,name,sets,note').eq('plan_id',plan.id).eq('client_id',u.id).order('position');ex=er.data||[];}catch(e){}}
     var groups=[],byKey={};
-    ex.forEach(function(x){var k=String(x.section||'1'); if(!byKey[k]){byKey[k]={key:k,label:x.section_label||'',items:[]};groups.push(byKey[k]);} byKey[k].items.push(x);});
+    ex.forEach(function(x){var k=String(x.section||'1');if(!byKey[k]){byKey[k]={key:k,label:x.section_label||'',items:[]};groups.push(byKey[k]);}byKey[k].items.push(x);});
     var lastBy={};
-    try{
-      var sl=await db.from('set_logs').select('exercise_id,log_date').eq('client_id',u.id).eq('done',true).order('log_date',{ascending:false}).limit(500);
-      if(!sl.error){
-        var secOf={}; ex.forEach(function(x){secOf[x.id]=String(x.section||'1');});
-        (sl.data||[]).forEach(function(r){var k=secOf[r.exercise_id]; if(k&&(!lastBy[k]||r.log_date>lastBy[k])) lastBy[k]=r.log_date;});
-      }
+    try{var sl=await db.from('set_logs').select('exercise_id,log_date').eq('client_id',u.id).eq('done',true).order('log_date',{ascending:false}).limit(500);
+      if(!sl.error){var secOf={};ex.forEach(function(x){secOf[x.id]=String(x.section||'1');});(sl.data||[]).forEach(function(r){var k=secOf[r.exercise_id];if(k&&(!lastBy[k]||r.log_date>lastBy[k]))lastBy[k]=r.log_date;});}
     }catch(e){}
-    var pick=groups[0], pickDone=false;
-    if(groups.length){
-      var today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
-      var best=null;
-      groups.forEach(function(g){ if(lastBy[g.key]&&(!best||lastBy[g.key]>best.d)) best={k:g.key,d:lastBy[g.key]}; });
-      if(best){
-        var i=groups.map(function(g){return g.key;}).indexOf(best.k);
-        if(best.d===today){ pick=groups[i]; pickDone=true; } else { pick=groups[(i+1)%groups.length]; }
-      }
-    }
+    var pick=groups[0],pickDone=false;
+    if(groups.length){var today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);var best=null;
+      groups.forEach(function(g){if(lastBy[g.key]&&(!best||lastBy[g.key]>best.d))best={k:g.key,d:lastBy[g.key]};});
+      if(best){var i=groups.map(function(g){return g.key;}).indexOf(best.k);if(best.d===today){pick=groups[i];pickDone=true;}else{pick=groups[(i+1)%groups.length];}}}
     var title=(pick&&pick.label?pick.label:'').replace(/^اليوم\s*\d+\s*·\s*/,'')||'لسه مفيش تمرين في خطتك.';
     $('dayTitle').textContent=title;
     var items=(pick&&pick.items)||[];
     var setsN=items.reduce(function(a,x){return a+((Array.isArray(x.sets)&&x.sets.length)?x.sets.length:(num(x.sets)||0));},0);
-    $('dayMeta').textContent=items.length?(items.length+' تمارين · '+setsN+' مجموعات'+(pickDone?' · خلصتها النهاردة':'')):'';
+    $('dayMeta').textContent=items.length?('تمرين واحد من خطتك'+(pickDone?' · خلصتها النهاردة':'')):'';
+    $('chipEx').textContent=items.length?(items.length+' تمارين'):'—';
+    $('chipSets').textContent=items.length?(setsN+' مجموعات'):'—';
     $('exCount').textContent=items.length?(items.length+' تمارين'):'';
     $('sEx').textContent=items.length?String(items.length):'—';
     $('sSets').textContent=items.length?String(setsN):'—';
@@ -207,8 +191,12 @@ body.ready .wrap{opacity:1}
         var sn=Array.isArray(x.sets)?x.sets.length:(num(x.sets)||0);
         var rp=repsOf(x.sets);
         var rep=sn?(rp!=null?(sn+' × '+rp):(sn+' مجموعات')):'';
-        return '<div class="ex"><span class="no">'+(i+1)+'</span><div class="nm"><b>'+String(x.name||'').replace(/</g,'&lt;')+'</b>'+(x.note?'<small>'+String(x.note).replace(/</g,'&lt;')+'</small>':'')+'</div>'+(rep?'<span class="rep">'+rep+'</span>':'')+'</div>';
+        return '<div class="ex">'+(rep?'<span class="rep">'+rep+'</span>':'')+
+          '<div class="nm"><b>'+String(x.name||'').replace(/</g,'&lt;')+'</b>'+(x.note?'<small>'+String(x.note).replace(/</g,'&lt;')+'</small>':'')+'</div>'+
+          '<figure class="tg-ex-fig exfig" data-ex-name="'+String(x.name||'').replace(/"/g,'&quot;')+'"></figure>'+
+          '<span class="no">'+(i+1)+'</span></div>';
       }).join('');
+      if(window.EXLIB)window.EXLIB.apply();
     }
     document.body.classList.add('ready');
   })().catch(function(){document.body.classList.add('ready');});
