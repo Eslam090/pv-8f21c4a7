@@ -22,100 +22,103 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
 button{font-family:inherit;cursor:pointer}
 button:disabled{cursor:default;opacity:.55}
-.wrap{max-width:520px;margin:0 auto;padding:12px var(--pad) 0}
+.wrap{max-width:520px;margin:0 auto;padding:10px var(--pad) 0}
 
-/* header: back circle left, title center, DR charcoal right */
-.hd{display:flex;align-items:center;gap:10px;min-height:52px;margin-bottom:12px}
-.hd .back{order:3;width:48px;height:48px;flex:0 0 auto;border-radius:50%;background:#fff;border:0;display:grid;place-items:center;box-shadow:var(--shadow)}
-.hd .back svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* header: back circle left, title center, DR charcoal right (source proportions, 48px hit areas) */
+.hd{display:flex;align-items:center;gap:8px;min-height:48px;margin-bottom:10px}
+.hd .back{order:3;width:48px;height:48px;flex:0 0 auto;border-radius:50%;background:transparent;border:0;display:grid;place-items:center;padding:0}
+.hd .back svg{width:40px;height:40px;padding:9px;box-sizing:border-box;border-radius:50%;background:#fff;box-shadow:var(--shadow);stroke:var(--ink);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .hd .mid{order:2;flex:1 1 auto;text-align:center;min-width:0}
-.hd .hi{font-size:26px;font-weight:700;margin:0;line-height:1.3}
-.hd .sub{font-size:12.5px;font-weight:600;color:var(--muted);margin:2px 0 0}
+.hd .hi{font-size:27px;font-weight:700;margin:0;line-height:1.25}
+.hd .sub{font-size:12px;font-weight:600;color:var(--muted);margin:2px 0 0}
 .hd .sub:empty{display:none}
-.hd .dr{order:1;width:48px;height:48px;flex:0 0 auto;border-radius:14px;background:#232326;color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px;text-decoration:none;letter-spacing:.5px}
+.hd .dr{order:1;width:48px;height:48px;flex:0 0 auto;border-radius:15px;background:#232326;color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px;text-decoration:none;letter-spacing:.5px;box-shadow:var(--shadow)}
 
-.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin:0 0 var(--gap)}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px;margin:0 0 10px}
 
 /* calories ring (left) + macros (right) */
-.sum{display:flex;align-items:center;gap:14px}
-.macros{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:12px}
-.mrow{display:flex;flex-direction:column;gap:5px}
-.mtop{display:flex;align-items:baseline;justify-content:space-between;gap:8px;line-height:1.25}
-.mname{font-size:15px;font-weight:700}
-.pair{display:inline-flex;direction:ltr;unicode-bidi:isolate;white-space:nowrap;align-items:baseline;gap:3px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.sum{display:flex;align-items:center;gap:12px}
+.macros{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:9px}
+.mrow{display:flex;flex-direction:column;gap:4px}
+.mtop{display:flex;align-items:baseline;justify-content:space-between;gap:8px;line-height:1.2}
+.mname{font-size:14px;font-weight:700}
+.pair{display:inline-flex;direction:ltr;unicode-bidi:isolate;white-space:nowrap;align-items:baseline;gap:3px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
 .pair i{font-style:normal;color:var(--muted);font-weight:600}
 .pair u{text-decoration:none;font-size:.92em;font-weight:600;color:var(--muted)}
-.mbar{direction:ltr;height:12px;border-radius:999px;background:var(--track);overflow:hidden}
+.mbar{direction:ltr;height:9px;border-radius:999px;background:var(--track);overflow:hidden}
 .mbar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(180deg,#BDEBD5,var(--mint-deep));transition:width .35s}
 .divider{width:1px;align-self:stretch;background:var(--line);flex:0 0 auto}
-.ring{width:116px;height:116px;flex:0 0 auto;display:grid;place-items:center;position:relative}
+.ring{width:96px;height:96px;flex:0 0 auto;display:grid;place-items:center;position:relative}
 .ring .rgsvg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-.ring .rgt{fill:none;stroke:#EFEFEF;stroke-width:12}
-.ring .rgp{fill:none;stroke:var(--mint-deep);stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset .35s}
-.ring .in{position:relative;text-align:center;line-height:1.15;padding:0 10px}
-.ring b{display:block;font-size:27px;font-weight:700;font-variant-numeric:tabular-nums}
-.ring b.na{font-size:15px;color:var(--muted);font-weight:600}
-.ring .pair{font-size:14.5px;color:var(--ink)}
-.ring small{display:block;font-size:13px;font-weight:600;margin-top:2px}
+.ring .rgt{fill:none;stroke:#EFEFEF;stroke-width:11}
+.ring .rgp{fill:none;stroke:var(--mint-deep);stroke-width:11;stroke-linecap:round;transition:stroke-dashoffset .35s}
+.ring .in{position:relative;text-align:center;line-height:1.12;padding:0 8px}
+.ring b{display:block;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.ring b.na{font-size:14px;color:var(--muted);font-weight:600}
+.ring .pair{font-size:13.5px;color:var(--ink)}
+.ring small{display:block;font-size:12px;font-weight:600;margin-top:1px}
 
 /* water row: count right, drops center, +cup pill left */
-.water{display:flex;align-items:center;gap:10px;padding:12px 16px}
-.water .wval{flex:0 0 auto;text-align:center;min-width:54px}
-.water .val{font-size:23px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;unicode-bidi:isolate;line-height:1.2}
-.water .val.na{font-size:15px;color:var(--muted)}
-.water .lbl{font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap}
-.water .drops{direction:ltr;display:flex;align-items:center;justify-content:center;gap:3px;flex:1 1 auto;min-width:0}
-.water .drops svg{width:14px;height:19px;flex:0 1 14px;min-width:9px;display:block}
-.water .btnw{flex:0 0 auto;min-height:48px;border:0;border-radius:999px;padding:0 16px;background:var(--gloss);color:var(--mint-ink);font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 4px 10px rgba(90,180,145,.28)}
-.water .btnw b{font-size:18px;line-height:1}
+.water{display:flex;align-items:center;gap:8px;padding:7px 14px}
+.water .wval{flex:0 0 auto;text-align:center;min-width:50px}
+.water .val{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;unicode-bidi:isolate;line-height:1.15}
+.water .val.na{font-size:14px;color:var(--muted)}
+.water .lbl{font-size:10.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.water .drops{direction:ltr;display:flex;align-items:center;justify-content:center;gap:4px;flex:1 1 auto;min-width:0;border-inline-start:1px solid var(--line);padding-inline-start:8px}
+.water .drops svg{width:13px;height:18px;flex:0 1 13px;min-width:8px;display:block}
+.water .btnw{flex:0 0 auto;min-height:48px;border:0;border-radius:999px;padding:0;background:transparent;color:var(--mint-ink);font-size:13.5px;font-weight:700;display:inline-flex;align-items:center}
+.water .btnw span{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 14px;border-radius:999px;background:var(--gloss);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 4px 10px rgba(90,180,145,.28)}
+.water .btnw b{font-size:17px;line-height:1}
 
-/* meals 2x2 */
-.meals{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap);margin-bottom:var(--gap)}
-.mcard{min-width:0;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:11px;display:flex;flex-direction:column}
-.mcard h3{margin:0 0 8px;font-size:17px;font-weight:700;text-align:center;line-height:1.35}
-.mbody{display:flex;gap:5px;align-items:flex-start;flex:1 1 auto}
-.mside{flex:0 0 44px;width:44px}
-.mside .plate{width:44px;height:44px;object-fit:cover;border-radius:16px;display:block}
-.mlist{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
-.mitem{display:flex;flex-direction:row-reverse;align-items:center;gap:5px;width:100%;min-height:48px;padding:4px 0;background:none;border:0;text-align:left;color:var(--ink)}
-.mitem .ck{width:18px;height:18px;flex:0 0 auto;border-radius:50%;border:1.6px solid #C9C9CE;background:#fff;display:grid;place-items:center}
-.mitem .ck svg{width:12px;height:12px;display:none}
+/* meals 2x2, compact like the source: title, items+qty on one small line, light plate, kcal pill */
+.meals{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:10px}
+.mcard{position:relative;min-width:0;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:7px 10px 8px;display:flex;flex-direction:column}
+.mhead{display:grid;grid-template-columns:62px minmax(0,1fr) 62px;align-items:center;min-height:40px}
+.mcard h3{margin:0;font-size:16px;font-weight:700;text-align:center;line-height:1.3}
+.mhead .plate{width:62px;height:40px;object-fit:contain;display:block}
+.mlist{display:flex;flex-direction:column;margin-top:2px}
+.mitem{display:flex;flex-direction:row-reverse;align-items:center;gap:5px;width:100%;min-height:21px;padding:0;background:none;border:0;text-align:left;color:var(--ink)}
+.mitem .ck{width:16px;height:16px;flex:0 0 auto;border-radius:50%;border:1.6px solid #C9C9CE;background:#fff;display:grid;place-items:center}
+.mitem .ck svg{width:11px;height:11px;display:none}
 .mitem.on .ck{background:#57C79E;border-color:#57C79E}
 .mitem.on .ck svg{display:block}
-.mitem .tx{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:600;line-height:1.4;text-align:left;overflow-wrap:break-word}
-.mitem .tx em{display:block;unicode-bidi:isolate;font-style:normal;font-size:11px;font-weight:600;color:var(--muted)}
-.mpill{align-self:flex-start;margin-top:8px;min-width:84px;text-align:center;background:var(--gloss);color:var(--mint-ink);border-radius:999px;padding:7px 10px;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.75)}
-.mempty{font-size:12.5px;color:var(--muted);line-height:1.7;padding:6px 0}
+.mitem .tx{flex:1 1 auto;min-width:0;font-size:11.5px;font-weight:600;line-height:1.25;text-align:left;overflow-wrap:break-word}
+.mitem .tx em{font-style:normal;font-size:10px;font-weight:600;color:var(--muted);white-space:nowrap}
+.mpill{align-self:flex-start;margin-top:auto;min-width:70px;text-align:center;background:var(--gloss);color:var(--mint-ink);border-radius:999px;padding:4px 9px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.75)}
+.mempty{font-size:12px;color:var(--muted);line-height:1.6;padding:4px 0}
 
-/* grocery list: rows right, big cart left */
-.shop{display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:8px;padding:16px}
-.shop h2{margin:0 0 4px;font-size:18px;font-weight:700}
-.grow{display:flex;align-items:center;gap:9px;width:100%;min-height:48px;padding:6px 0;background:none;border:0;border-bottom:1px solid var(--line);font-size:14.5px;font-weight:600;color:var(--ink);text-align:right}
+/* grocery list: 4 compact rows visible, the rest scroll inside; cart PNG left like the source */
+.shop{display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:8px;padding:11px 14px}
+.shop h2{margin:0 0 2px;font-size:17px;font-weight:700}
+.grows{max-height:96px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--mint) transparent;padding-inline-end:2px}
+.grows::-webkit-scrollbar{width:4px}
+.grows::-webkit-scrollbar-thumb{background:var(--mint);border-radius:99px}
+.grow{display:flex;align-items:center;gap:8px;width:100%;min-height:24px;padding:1px 0;background:none;border:0;border-bottom:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--ink);text-align:right}
 .grow:last-child{border-bottom:0}
-.grow .bx{width:20px;height:20px;flex:0 0 auto;border-radius:6px;border:1.6px solid #C9C9CE;background:#fff;display:grid;place-items:center}
-.grow .bx svg{width:12px;height:12px;display:none}
+.grow .bx{width:18px;height:18px;flex:0 0 auto;border-radius:6px;border:1.6px solid #C9C9CE;background:#fff;display:grid;place-items:center}
+.grow .bx svg{width:11px;height:11px;display:none}
 .grow.on .bx{background:#57C79E;border-color:#57C79E}
 .grow.on .bx svg{display:block}
 .grow.on .tx{color:var(--muted);text-decoration:line-through}
 .grow .tx{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
 .cart{display:grid;place-items:center}
-.cart svg{width:68px;height:68px}
-.gnote{color:var(--muted);font-size:13.5px;margin:8px 0;line-height:1.7}
+.cart img{width:58px;height:55px;object-fit:contain;display:block}
+.gnote{color:var(--muted);font-size:13px;margin:6px 0;line-height:1.6}
 .empty{grid-column:1/-1;padding:18px 10px;text-align:center;color:var(--muted);font-size:14px;line-height:1.8;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow)}
 
 /* bottom nav: 4 items, food active */
-.nav{position:fixed;inset-inline:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:496px;margin:0 auto;background:linear-gradient(180deg,#D4D4D4,#C2C2C2);display:flex;align-items:center;gap:4px;height:64px;padding:6px;border-radius:32px;box-shadow:0 8px 22px rgba(20,32,46,.14);z-index:20}
-.nav a{flex:1 1 0;min-width:0;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:var(--ink);font-size:11.5px;font-weight:600;border-radius:999px}
-.nav a svg{width:22px;height:22px;fill:var(--ink);display:block}
+.nav{position:fixed;inset-inline:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:496px;margin:0 auto;background:linear-gradient(180deg,#D4D4D4,#C2C2C2);display:flex;align-items:center;gap:4px;height:58px;padding:5px;border-radius:29px;box-shadow:0 8px 22px rgba(20,32,46,.14);z-index:20}
+.nav a{flex:1 1 0;min-width:0;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-decoration:none;color:var(--ink);font-size:11px;font-weight:600;border-radius:999px}
+.nav a svg{width:20px;height:20px;fill:var(--ink);display:block}
 .nav a.on{background:var(--gloss);font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 8px rgba(90,180,145,.3)}
 @media(min-width:901px){.nav{display:none}body{padding-bottom:24px}}
 
 .toast{position:fixed;inset-inline:0;bottom:calc(88px + env(safe-area-inset-bottom));margin:0 auto;width:fit-content;max-width:86vw;padding:10px 18px;border-radius:999px;background:#232326;color:#fff;font-size:13.5px;font-weight:600;box-shadow:0 8px 20px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30;text-align:center}
 .toast.show{opacity:1}
-.skl{min-height:168px}
+.skl{min-height:132px}
 .skl i{display:block;height:14px;border-radius:7px;background:#EDEBE5;margin:10px 6px}
 .skl i:nth-child(1){width:44%;margin-inline:auto}
 .skl i:nth-child(2){width:78%}
@@ -148,7 +151,7 @@ button:disabled{cursor:default;opacity:.55}
   <section class="card water">
     <div class="wval"><div class="val" id="wVal">—</div><div class="lbl">كوبايات الميه</div></div>
     <div class="drops" id="drops" aria-hidden="true"></div>
-    <button class="btnw" type="button" id="wAdd" disabled><b>+</b> كوباية</button>
+    <button class="btnw" type="button" id="wAdd" disabled><span><b>+</b> كوباية</span></button>
   </section>
 
   <div class="meals" id="meals">
@@ -161,10 +164,10 @@ button:disabled{cursor:default;opacity:.55}
   <section class="card shop">
     <div>
       <h2>قايمة المشتريات</h2>
-      <div id="grows"><p class="gnote">…</p></div>
+      <div id="grows" class="grows"><p class="gnote">…</p></div>
     </div>
     <div class="cart" aria-hidden="true">
-      <svg viewBox="0 0 24 24"><path d="M2.5 3.5h2.2l2.5 11.1a1.8 1.8 0 0 0 1.8 1.4h8.6a1.8 1.8 0 0 0 1.8-1.4L21 7H6" fill="none" stroke="#B9B9B9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.2 10.2h11.6M9.4 13.4h9.8M11.5 7.2l.7 6.2M15.8 7.2l-.5 6.2" fill="none" stroke="#B9B9B9" stroke-width="1.3" stroke-linecap="round"/><circle cx="9.6" cy="20" r="1.7" fill="#B9B9B9"/><circle cx="17.8" cy="20" r="1.7" fill="#B9B9B9"/></svg>
+      <img id="cartImg" alt="">
     </div>
   </section>
 </div>
@@ -178,6 +181,7 @@ button:disabled{cursor:default;opacity:.55}
 
 <div class="toast" id="toast" role="status"></div>
 
+<script src="mint-food-img.js?v=1"></script>
 <script>
 (function(){
   function $(id){return document.getElementById(id);}
@@ -188,6 +192,7 @@ button:disabled{cursor:default;opacity:.55}
   var toastT=null;
   function toast(t){var m=$("toast");m.textContent=t;m.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){m.classList.remove("show");},2600);}
 
+  if(window.__MINT_FOOD&&window.__MINT_FOOD.cart)$("cartImg").src=window.__MINT_FOOD.cart;
   $("backBtn").addEventListener("click",function(){
     if(window.history.length>1)window.history.back();
     else location.href="mint-home.html";
@@ -282,62 +287,16 @@ button:disabled{cursor:default;opacity:.55}
   }
   $("wAdd").addEventListener("click",addWater);
 
-  function dishKey(text){
-    var t=String(text||"");
-    function has(w){return w.some(function(k){return t.indexOf(k)>-1;});}
-    if(has(["فراولة","شوكولاتة"]))return "yogurt-strawberry-chocolate";
-    if(has(["زبادي"])&&has(["فول سوداني","توست"]))return "yogurt-peanut-toast";
-    if(has(["فول مدمس","فول"]))return "foul";
-    if(has(["توست"])&&has(["فاصوليا"]))return "eggs-toast-beans";
-    if(has(["شوفان"])&&has(["موز"]))return "breakfast-banana";
-    if(has(["شوفان"]))return "breakfast";
-    if(has(["تفاح","تفاحة"])&&has(["لوز"]))return "apple-almonds";
-    if(has(["زبادي"])&&has(["تفاح","تفاحة"]))return "yogurt-apple";
-    if(has(["زبادي"])&&has(["مكسرات"]))return "yogurt-nuts-honey";
-    if(has(["تفاح","تفاحة"]))return "apple-almonds";
-    if(has(["زبادي"])&&has(["عسل","لوز"]))return "yogurt-honey-almond";
-    if(has(["زبادي"])&&has(["موز","تمر"]))return "yogurt-banana";
-    if(has(["لحم","بقري"])&&has(["بطاطا"]))return "beef-sweet-potato";
-    if(has(["لحم","بقري"]))return "beef-potato-veg";
-    if(has(["فراخ","فرخة","دجاج"])&&has(["بطاطس"]))return "chicken-potato-beans";
-    if(has(["فراخ","فرخة","دجاج"]))return "chicken-rice";
-    if(has(["سمك","بلطي"]))return "fish-rice-veg";
-    if(has(["تونة"])&&has(["بطاطس"]))return "tuna-potato";
-    if(has(["تونة"])&&has(["عيش","خبز","توست"]))return "tuna-bread";
-    if(has(["تونة"]))return "tuna-yogurt-salad";
-    if(has(["جبن","جبنة","قريش"])&&has(["طماطم"]))return "cottage-veg";
-    if(has(["جبن","جبنة","قريش"]))return "cottage-cucumber";
-    if(has(["بطاطس"]))return "potato";
-    if(has(["فطار","إفطار"]))return "breakfast";
-    if(has(["غدا","غداء"]))return "chicken-rice";
-    if(has(["عشا","عشاء"]))return "tuna-potato";
-    return "yogurt-banana";
+  /* light plate PNGs like the source (assets/food), picked by meal/items */
+  function lightDish(m){
+    var F=window.__MINT_FOOD||{};
+    var t=String(m.name||"")+" "+itemsOf(m).map(function(it){return it.name||"";}).join(" ");
+    if(/سناك|تفاح/.test(t)&&!/فطار|غدا|عشا/.test(String(m.name||"")))return F.snack||"";
+    if(/فطار|إفطار|شوفان/.test(t))return F.breakfast||"";
+    if(/عشا|عشاء|زبادي/.test(t))return F.dinner||"";
+    if(/غدا|غداء|دجاج|فراخ|لحم|سمك|تونة/.test(t))return F.lunch||"";
+    return F.breakfast||"";
   }
-  var dishLoading={};
-  function loadDish(key,cb){
-    window.__MALE_DISHES=window.__MALE_DISHES||{};
-    if(window.__MALE_DISHES[key]){cb(window.__MALE_DISHES[key]);return;}
-    if(dishLoading[key]){dishLoading[key].push(cb);return;}
-    dishLoading[key]=[cb];
-    var sc=document.createElement("script");sc.src="male-dish-"+key+".js?v=208";sc.async=true;
-    sc.onload=function(){var v=window.__MALE_DISHES[key];(dishLoading[key]||[]).forEach(function(f){f(v);});delete dishLoading[key];};
-    sc.onerror=function(){(dishLoading[key]||[]).forEach(function(f){f(null);});delete dishLoading[key];};
-    document.body.appendChild(sc);
-  }
-  function paintDishes(){
-    document.querySelectorAll("#meals .mcard").forEach(function(card){
-      var img=card.querySelector(".plate");if(!img||img.getAttribute("data-fixed"))return;
-      var key=dishKey(card.textContent);
-      if(img.getAttribute("data-dish")===key)return;
-      img.setAttribute("data-dish",key);
-      loadDish(key,function(src){
-        if(img.getAttribute("data-dish")!==key)return;
-        if(src){img.src=src;img.style.visibility="visible";}
-        else img.style.visibility="hidden";
-      });
-    });
-  }
-
   function mealRank(m){
     var n=String(m.name||"");
     if(/فطار|إفطار/.test(n))return 0;
@@ -368,17 +327,16 @@ button:disabled{cursor:default;opacity:.55}
       var list=items.length?items.map(function(it,i){
         var on=idx.indexOf(i)>=0;
         return '<button type="button" class="mitem'+(on?" on":"")+'" data-meal="'+esc(m.id)+'" data-idx="'+i+'" aria-pressed="'+(on?"true":"false")+'"'+(readOnly||loggedErr?" disabled":"")+'>'
-          +CK+'<span class="tx">'+esc(it.name||"صنف")+(it.qty?"<em>"+esc(it.qty)+"</em>":"")+"</span></button>";
+          +CK+'<span class="tx">'+esc(it.name||"صنف")+(it.qty?" <em>"+esc(String(it.qty).replace(/\s+(جم|مل|جرام)/,"$1"))+"</em>":"")+"</span></button>";
       }).join(""):'<p class="mempty">لسه مفيش أصناف مسجلة</p>';
-      var img=m.img?'<img class="plate" data-fixed="1" src="'+esc(m.img)+'" alt="">':'<img class="plate" alt="">';
-      return '<div class="mcard"><h3>'+esc(mealTitle(m))+'</h3>'
-        +'<div class="mbody"><div class="mside">'+img+'</div><div class="mlist">'+list+"</div></div>"
+      var img='<img class="plate" src="'+lightDish(m)+'" alt="">';
+      return '<div class="mcard"><div class="mhead">'+img+'<h3>'+esc(mealTitle(m))+'</h3><span></span></div>'
+        +'<div class="mlist">'+list+"</div>"
         +'<span class="mpill">'+fmt(kc)+" سعرة</span></div>";
     }).join("");
     box.querySelectorAll("[data-meal]").forEach(function(b){
       b.addEventListener("click",function(){toggleItem(b.getAttribute("data-meal"),Number(b.getAttribute("data-idx")));});
     });
-    paintDishes();
   }
   async function toggleItem(mid,i){
     if(readOnly||loggedErr||!db||mealBusy[mid])return;
@@ -413,7 +371,6 @@ button:disabled{cursor:default;opacity:.55}
       var nm=String(it.name||"").trim();
       if(!nm||seen[nm])return;seen[nm]=1;names.push(nm);
     });});
-    names=names.slice(0,8);
     var gb=$("grows");
     if(!names.length){gb.innerHTML='<p class="gnote">لسه مفيش أصناف في خطتك.</p>';return;}
     var key="mgrc_"+CID,st={};
