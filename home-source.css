@@ -500,3 +500,11 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .tg-nav a{min-height:54px!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .tg-nav svg{width:25px!important;height:25px!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .tg-nav a span{font-size:12.5px!important;font-weight:700!important}
+
+/* eaten-meal green check on home (Eslam 2026-12-27): visible for men,
+   filled green when the meal is fully checked in food, outline when partial */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hm-check{display:flex!important;width:24px!important;height:24px!important;border-radius:50%!important;border:1.6px solid #C9C9CE!important;background:#fff!important;align-items:center!important;justify-content:center!important;justify-self:center!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hm-row.is-done .hm-check{background:#57C79E!important;border-color:#57C79E!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hm-row.is-partial .hm-check{background:#D9F5E8!important;border-color:#57C79E!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hm-check svg{width:14px!important;height:14px!important;fill:none!important;stroke:#fff!important;stroke-width:2.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hm-row.is-partial .hm-check svg{stroke:#0F4B39!important}

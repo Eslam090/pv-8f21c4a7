@@ -590,15 +590,16 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0px)!important}
           var sub=food||mn[1];
           var log=todayLogs[m.id];
           var done=!!(log&&(log.done||(Array.isArray(m.items)&&m.items.length&&log.idx.length>=m.items.length)));
+          var partial=!!(!done&&log&&log.idx.length>0);
           var mk=(Array.isArray(m.items)?m.items:[]).reduce(function(a,it){return a+itemKcal(it)},0);
           var meta=[mn[1],mk?Math.round(mk)+" سعرة":"",done?"مكتملة":"ما خلصتش"].filter(Boolean).join(" · ");
-          return '<div class="hm-row'+(done?" is-done":"")+'">'
+          return '<div class="hm-row'+(done?" is-done":(partial?" is-partial":""))+'">'
             +'<img class="hm-thumb" src="'+mealImg(m.name,i)+'" alt="" width="108" height="108" loading="lazy" decoding="async">'
             +'<span class="hm-body"><span class="hm-name">'+esc(mn[0])+'</span>'
             +(sub?'<span class="hm-sub">'+esc(sub)+"</span>":"")
             +'<span class="hm-meta">'+esc(meta)+"</span></span>"
             +'<span class="hm-check" aria-label="'+(done?"مكتملة":"ما خلصتش")+'">'
-            +(done?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':"")
+            +((done||partial)?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':"")
             +"</span></div>";
         }).join("");
       }
@@ -854,5 +855,6 @@ html.gender-male body.page-gold-home #waterCard .v233-txt{grid-row:1/span 2!impo
  run();setInterval(run,150);
 })();
 </script>
+<script>window.addEventListener('pageshow',function(e){if(e.persisted)location.reload()});document.addEventListener('visibilitychange',function(){if(!document.hidden&&window.__hmHiddenAt&&Date.now()-window.__hmHiddenAt>3000)location.reload();if(document.hidden)window.__hmHiddenAt=Date.now()});</script>
 </body>
 </html>
