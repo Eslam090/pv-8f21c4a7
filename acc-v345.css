@@ -10,3 +10,12 @@ body .tg-card-head h1,body .tg-card-head h2,body .tg-card-head h3{
   overflow-wrap:normal !important;
   word-break:keep-all !important;
 }
+
+/* acc-v346 : the goal picker at 360. Three pills across 360 leaves ~53px of text
+   box per name, narrower than one Arabic word, so «خسارة الدهون» broke mid-word.
+   Below 520px the pills stack full width, and every label may wrap only at spaces. */
+@media (max-width:520px){
+  body.tg .tg-goal-grid,body .tg-goal-grid{grid-template-columns:1fr !important;gap:10px !important}
+  body.tg .tg-goal,body .tg-goal{width:100% !important;min-width:0 !important;padding:12px 14px !important}
+}
+body.tg .tg-goal b,body .tg-goal span,body .tg-goal{overflow-wrap:normal !important;word-break:keep-all !important;hyphens:none !important;white-space:normal !important}
