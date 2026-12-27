@@ -122,11 +122,11 @@ body.ready .wrap{opacity:1}
 .ex .exfig.pair.cend img{left:-100%}
 .ex .exfig b{position:absolute;inset-inline:0;bottom:6px;margin:0 auto;width:fit-content;font-size:11px;line-height:1.6;font-weight:700;text-align:center;background:rgba(255,255,255,.95);color:#3B424C;padding:1px 14px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.18);z-index:2}
 .ex .nm{grid-area:nm;min-width:0}
-.ex .nm b{display:block;font-size:15px;line-height:1.3;font-weight:800;direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.2px}
+.ex .nm b{display:block;font-size:15px;line-height:1.3;font-weight:800;direction:ltr;text-align:right;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word;letter-spacing:-.2px}
 .ex .nm b.long{font-size:13.5px}
 .ex .nm b.xlong{font-size:12.5px}
 .ex .nm b.xxlong{font-size:11.5px}
-.ex .nm small{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex .nm small{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.4;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
 .ex .rep{grid-area:rep;justify-self:start;align-self:center;background:linear-gradient(135deg,#EAFBF4 0%,#C9E8D8 28%,#A8C3B2 55%,#7E97A3 100%);color:var(--ink);border-radius:999px;padding:9px 13px;font-size:13.5px;direction:ltr;unicode-bidi:isolate;font-weight:800;white-space:nowrap;line-height:1.2}
 section[data-planfix]{padding:6px 12px}
 .sumcard{display:flex;align-items:stretch;justify-content:space-around;margin-top:0;padding:12px 0 4px;border-top:1px solid var(--line)}
@@ -188,15 +188,23 @@ section[data-planfix]{padding:6px 12px}
     var s=await db.auth.getSession();
     var u=s&&s.data&&s.data.session&&s.data.session.user;
     if(!u){location.replace('login.html');return;}
-    try{var pr=await db.from('profiles').select('gender').eq('id',u.id).maybeSingle(); if(pr.data&&pr.data.gender){window.TRAINEE_GENDER=pr.data.gender;}}catch(e){}
+    /* coach preview: ?client= wins (session still mandatory above) */
+    var CID=window.TG_CID||new URLSearchParams(location.search).get('client')||u.id;
+    var preview=CID!==u.id;
+    if(preview)document.querySelectorAll('.nav a').forEach(function(a){
+      var href=a.getAttribute('href')||'';
+      if(href&&href.indexOf('client=')<0)a.setAttribute('href',href+(href.indexOf('?')<0?'?':'&')+'client='+encodeURIComponent(CID));});
+    try{var pr=await db.from('profiles').select('gender').eq('id',CID).maybeSingle();
+      if(pr.data&&pr.data.gender){window.TRAINEE_GENDER=pr.data.gender;
+        if(window.__drfitApplyGender)window.__drfitApplyGender(pr.data.gender);}}catch(e){}
     var plan=null;
-    try{var p=await db.from('workout_plans').select('id,title,created_at').eq('client_id',u.id).order('created_at',{ascending:false}).limit(1);plan=p.data&&p.data[0]||null;}catch(e){}
+    try{var p=await db.from('workout_plans').select('id,title,created_at').eq('client_id',CID).order('created_at',{ascending:false}).limit(1);plan=p.data&&p.data[0]||null;}catch(e){}
     var ex=[];
-    if(plan){try{var er=await db.from('plan_exercises').select('id,section,section_label,position,name,sets,note').eq('plan_id',plan.id).eq('client_id',u.id).order('position');ex=er.data||[];}catch(e){}}
+    if(plan){try{var er=await db.from('plan_exercises').select('id,section,section_label,position,name,sets,note').eq('plan_id',plan.id).eq('client_id',CID).order('position');ex=er.data||[];}catch(e){}}
     var groups=[],byKey={};
     ex.forEach(function(x){var k=String(x.section||'1');if(!byKey[k]){byKey[k]={key:k,label:x.section_label||'',items:[]};groups.push(byKey[k]);}byKey[k].items.push(x);});
     var lastBy={};
-    try{var sl=await db.from('set_logs').select('exercise_id,log_date').eq('client_id',u.id).eq('done',true).order('log_date',{ascending:false}).limit(500);
+    try{var sl=await db.from('set_logs').select('exercise_id,log_date').eq('client_id',CID).eq('done',true).order('log_date',{ascending:false}).limit(500);
       if(!sl.error){var secOf={};ex.forEach(function(x){secOf[x.id]=String(x.section||'1');});(sl.data||[]).forEach(function(r){var k=secOf[r.exercise_id];if(k&&(!lastBy[k]||r.log_date>lastBy[k]))lastBy[k]=r.log_date;});}
     }catch(e){}
     var pick=groups[0],pickDone=false;
@@ -288,10 +296,10 @@ section[data-planfix]{padding:6px 12px}
         var exid=row.getAttribute('data-exid')||'';
         if(!slug&&!exid)return;
         if(!firstSlug&&slug){firstSlug=slug;firstId=exid;}
-        row.addEventListener('click',function(){location.href='mint-exercise.html?slug='+encodeURIComponent(slug||'')+(exid?'&id='+encodeURIComponent(exid):'');});
+        row.addEventListener('click',function(){location.href='mint-exercise.html?slug='+encodeURIComponent(slug||'')+(exid?'&id='+encodeURIComponent(exid):'')+(preview?'&client='+encodeURIComponent(CID):'');});
       });
       var sb=$('startBtn');
-      if(sb){if(firstSlug){sb.onclick=function(){location.href='mint-exercise.html?slug='+encodeURIComponent(firstSlug)+(firstId?'&id='+encodeURIComponent(firstId):'');};}else{sb.disabled=true;sb.style.opacity='.55';}}
+      if(sb){if(firstSlug){sb.onclick=function(){location.href='mint-exercise.html?slug='+encodeURIComponent(firstSlug)+(firstId?'&id='+encodeURIComponent(firstId):'')+(preview?'&client='+encodeURIComponent(CID):'');};}else{sb.disabled=true;sb.style.opacity='.55';}}
     }
     var pickDoneToday=pickDone;
     renderSelDay=function(){if(!groups.length){renderGroup(null,selWd);return;}
@@ -323,33 +331,35 @@ html.gender-male:not(.gender-female) .sect .exlink{color:#47614E!important}
 html.gender-male:not(.gender-female) .nav a.on{color:#2A1E05!important}
 html.gender-male:not(.gender-female) .nav a.on::before{background:linear-gradient(180deg,#FBE7AE 0%,#F6D98B 42%,#E9B94E 100%)!important;border:1px solid rgba(201,150,39,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(160,110,20,.35),0 8px 18px rgba(217,164,65,.38)}
 </style>
-<script>/* gold-glossy-approved: set html gender class from the same source the
-   character uses (drfit-gender cache / TRAINEE_GENDER / profile), so the
-   male-only gold scope applies and girls are never touched */
+<script>/* gold-glossy-approved: male-only gold scope (html.gender-male).
+   Authoritative gender = profiles.gender of CID (?client= preview or own
+   session; session mandatory). Cache is provisional paint only when its id
+   matches CID; the profile fetch always overrides it. Girls never touched. */
 (function(){function apply(g){if(g!=='male'&&g!=='female')return false;
-  var h=document.documentElement;
+  var h=document.documentElement;window.TRAINEE_GENDER=g;
   h.classList.toggle('gender-male',g==='male');
   h.classList.toggle('gender-female',g==='female');
-  if(g==='male')document.querySelectorAll('a[href="mint-home.html"]').forEach(function(a){a.setAttribute('href','gold-home.html')});
+  h.classList.toggle('gold-male',g==='male');
+  h.classList.remove('gender-pending');
+  if(g==='male')document.querySelectorAll('a[href^="mint-home.html"]').forEach(function(a){a.setAttribute('href',a.getAttribute('href').replace('mint-home.html','gold-home.html'))});
   return true}
- function cached(){try{var uid=new URLSearchParams(location.search).get('client');
-   if(!uid){for(var k=0;k<localStorage.length;k++){var key=localStorage.key(k);
-     if(key&&/^sb-.*-auth-token$/.test(key)){var s=JSON.parse(localStorage.getItem(key)||'null');
-       uid=s&&s.user&&s.user.id;break}}}
-   var c=JSON.parse(localStorage.getItem('drfit-gender')||'null');
-   if(uid&&c&&c.id===uid)return c.g}catch(e){}return null}
- if(apply(window.TRAINEE_GENDER)||apply(cached()))return;
- var n=0,iv=setInterval(function(){
-   if(apply(window.TRAINEE_GENDER)||apply(cached())||++n>40)clearInterval(iv)},300);
+ window.__drfitApplyGender=apply;
+ function sessUser(){try{for(var k=0;k<localStorage.length;k++){var key=localStorage.key(k);
+   if(key&&/^sb-.*-auth-token$/.test(key)){var s=JSON.parse(localStorage.getItem(key)||'null');
+     return s&&s.user&&s.user.id}}}catch(e){}return null}
+ var CID=window.TG_CID||new URLSearchParams(location.search).get('client')||sessUser();
+ try{var c=JSON.parse(localStorage.getItem('drfit-gender')||'null');
+   if(CID&&c&&c.id===CID)apply(c.g);}catch(e){}
  (async function(){try{
    if(!(window.supabase&&window.SB))return;
    var db=supabase.createClient(SB.url,SB.key,window.SB_OPTS||{});
-   var uid=new URLSearchParams(location.search).get('client');
-   if(!uid){var s=await db.auth.getSession();
-     uid=s&&s.data&&s.data.session&&s.data.session.user&&s.data.session.user.id}
-   if(!uid)return;
-   var pr=await db.from('profiles').select('gender').eq('id',uid).maybeSingle();
-   if(pr&&pr.data)apply(pr.data.gender);
+   var s=await db.auth.getSession();
+   var u=s&&s.data&&s.data.session&&s.data.session.user;
+   if(!u)return;
+   var cid=window.TG_CID||new URLSearchParams(location.search).get('client')||u.id;
+   var pr=await db.from('profiles').select('gender').eq('id',cid).maybeSingle();
+   var g=pr&&pr.data&&pr.data.gender;
+   if(apply(g)){try{localStorage.setItem('drfit-gender',JSON.stringify({id:cid,g:g}))}catch(e){}}
  }catch(e){}})();
 })();</script>
 <script src="drfit-sync.js?v=2"></script></body>
