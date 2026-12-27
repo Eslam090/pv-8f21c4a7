@@ -56,14 +56,14 @@ body.ready .skel{display:none}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;margin-top:12px;border:0;border-radius:999px;background:var(--mint);color:#0B3A29;font-size:17px;font-weight:700;font-family:inherit;position:relative;z-index:2}
 .btn svg{width:18px;height:18px;fill:#0B3A29}
 .half{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-bottom:var(--gap)}
-.half .card{margin:0;min-height:96px;display:flex;align-items:center;gap:10px;padding:12px}
-.half .pic{font-size:34px;line-height:1;flex:0 0 auto;width:44px;text-align:center}
+.half .card{margin:0;min-height:96px;display:flex;align-items:center;gap:8px;padding:12px}
+.half .pic{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:#F3F2EE;display:grid;place-items:center;text-align:center}
 .half .txt{flex:1 1 auto;min-width:0}
 .half .lbl{margin:0;font-size:13px;font-weight:500;color:#6F747C}
-.half .val{margin:2px 0 0;font-size:22px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;unicode-bidi:isolate;text-align:right}
+.half .val{display:block;margin:2px 0 0;font-size:22px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;unicode-bidi:isolate;text-align:right}
 .half .sub{margin:2px 0 0;font-size:12px;font-weight:400;color:var(--muted)}
 .half .drops{display:flex;gap:3px;margin-top:4px}
-.half .drops svg{width:9px;height:12px;display:block}
+.half .drops svg{width:10px;height:13px;display:block}
 .meal{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
 .meal:last-child{border-bottom:0}
 .meal .pic{font-size:26px;width:34px;text-align:center;flex:0 0 auto}
@@ -166,7 +166,7 @@ body.ready .skel{display:none}
       var cupsN=(w&&w.data&&n(w.data.cups)!=null)?n(w.data.cups):0;
       t('waterV',cupsN+' / 8');
       var wd=document.getElementById('waterDrops');
-      if(wd){var dv='';for(var di=0;di<8;di++){dv+='<svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1c2.6 3.4 4.6 5.9 4.6 8.4A4.6 4.6 0 0 1 6 14.6 4.6 4.6 0 0 1 1.4 9.4C1.4 6.9 3.4 4.4 6 1z" fill="'+(di<cupsN?'#8ED9BF':'#EDEDED')+'"/></svg>';} wd.innerHTML=dv;}
+      if(wd){var dv='';for(var di=0;di<8;di++){dv+='<svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1c2.6 3.4 4.6 5.9 4.6 8.4A4.6 4.6 0 0 1 6 14.6 4.6 4.6 0 0 1 1.4 9.4C1.4 6.9 3.4 4.4 6 1z" fill="'+(di<cupsN?'#8ED9BF':'#DCDAD4')+'" stroke="'+(di<cupsN?'#7FCDB2':'#CFCCC4')+'" stroke-width=".8"/></svg>';} wd.innerHTML=dv;}
     }catch(e){}
     try{
       var wl=await db.from('weight_logs').select('weight,date').eq('client_id',u.id).order('date',{ascending:false}).limit(2);
@@ -175,7 +175,7 @@ body.ready .skel{display:none}
         if(wl.data[0].date){var dd=String(wl.data[0].date).slice(5).replace('-','/'); t('weightSub','آخر تسجيل: '+dd);}
         if(wl.data[1]&&n(wl.data[1].weight)!=null){var dw=(n(wl.data[0].weight)-n(wl.data[1].weight)); t('weightSub','أسبوعيًا: '+(dw>0?'+':'')+dw.toFixed(1)+' كجم');}
       }else{
-        var wv=document.getElementById('weightV'); if(wv){wv.innerHTML='<a href="account.html" style="display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 14px;border-radius:999px;background:#8ED9BF;color:#0B3A29;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap">سجّل وزنك</a>';}
+        var wv=document.getElementById('weightV'); if(wv){wv.innerHTML='<a href="account.html" style="display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 6px;border-radius:999px;background:#8ED9BF;color:#0B3A29;font-size:11px;font-weight:700;text-decoration:none;white-space:nowrap;vertical-align:top">سجّل وزنك</a>';}
         var ws=document.getElementById('weightSub'); if(ws) ws.textContent='';
       }
     }catch(e){}
@@ -228,7 +228,7 @@ body.ready .skel{display:none}
       }
     }catch(e){}
     var wd=document.getElementById('waterDrops');
-    if(wd&&!wd.children.length){var cupsN=Number((document.getElementById('waterV').textContent||'').split('/')[0])||0;for(var di=0;di<8;di++){wd.insertAdjacentHTML('beforeend','<svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1c2.6 3.4 4.6 5.9 4.6 8.4A4.6 4.6 0 0 1 6 14.6 4.6 4.6 0 0 1 1.4 9.4C1.4 6.9 3.4 4.4 6 1z" fill="#EDEDED"/></svg>'.replace('#EDEDED',di<cupsN?'#8ED9BF':'#EDEDED'));}}
+    if(wd&&!wd.children.length){var cupsN=Number((document.getElementById('waterV').textContent||'').split('/')[0])||0;for(var di=0;di<8;di++){wd.insertAdjacentHTML('beforeend','<svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1c2.6 3.4 4.6 5.9 4.6 8.4A4.6 4.6 0 0 1 6 14.6 4.6 4.6 0 0 1 1.4 9.4C1.4 6.9 3.4 4.4 6 1z" fill="#DCDAD4" stroke="#CFCCC4" stroke-width=".8"/></svg>'.replace('fill="#DCDAD4" stroke="#CFCCC4"',di<cupsN?'fill="#8ED9BF" stroke="#7FCDB2"':'fill="#DCDAD4" stroke="#CFCCC4"'));}}
     document.body.classList.add('ready');
   })().catch(function(){t('sub','في حاجة مش راضية تحمّل، حدّث الصفحة.');document.body.classList.add('ready');});
   setTimeout(function(){document.body.classList.add('ready');},2500);
