@@ -60,7 +60,7 @@ body.ready .skel{display:none}
 .half .pic{font-size:34px;line-height:1;flex:0 0 auto;width:44px;text-align:center}
 .half .txt{flex:1 1 auto;min-width:0}
 .half .lbl{margin:0;font-size:13px;font-weight:500;color:#6F747C}
-.half .val{margin:2px 0 0;font-size:22px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.half .val{margin:2px 0 0;font-size:22px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;unicode-bidi:isolate;text-align:right}
 .half .sub{margin:2px 0 0;font-size:12px;font-weight:400;color:var(--muted)}
 .half .drops{display:flex;gap:3px;margin-top:4px}
 .half .drops svg{width:9px;height:12px;display:block}
@@ -174,7 +174,7 @@ body.ready .skel{display:none}
         if(wl.data[0].date){var dd=String(wl.data[0].date).slice(5).replace('-','/'); t('weightSub','آخر تسجيل: '+dd);}
         if(wl.data[1]&&n(wl.data[1].weight)!=null){var dw=(n(wl.data[0].weight)-n(wl.data[1].weight)); t('weightSub','أسبوعيًا: '+(dw>0?'+':'')+dw.toFixed(1)+' كجم');}
       }else{
-        var wv=document.getElementById('weightV'); if(wv){wv.innerHTML='<a href="account.html" style="display:inline-block;background:#8ED9BF;color:#0B3A29;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap">سجّل وزنك</a>';}
+        var wv=document.getElementById('weightV'); if(wv){wv.innerHTML='<a href="account.html" style="display:inline-block;background:#8ED9BF;color:#0B3A29;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap">سجّل وزنك</a>';}
         var ws=document.getElementById('weightSub'); if(ws) ws.textContent='';
       }
     }catch(e){}
