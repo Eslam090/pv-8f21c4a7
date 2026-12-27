@@ -39,6 +39,7 @@ body.ready .skel{display:none}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 .stat{background:var(--stat);border-radius:8px;min-height:45px;padding:6px 6px 7px;text-align:center;display:flex;flex-direction:column;justify-content:center}
 .stat span{font-size:13px;font-weight:500;color:#6F747C;line-height:1.2}
+.stat b.na{font-size:14px;color:#8A8F98;font-weight:600}
 .stat b{font-size:26px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
 .barrow{display:flex;align-items:center;gap:8px;margin-top:14px}
 .bar{flex:1 1 auto;height:16px;border-radius:999px;background:var(--stat);overflow:hidden}
@@ -56,8 +57,7 @@ body.ready .skel{display:none}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;margin-top:12px;border:0;border-radius:999px;background:var(--mint);color:#0B3A29;font-size:17px;font-weight:700;font-family:inherit;position:relative;z-index:2}
 .btn svg{width:18px;height:18px;fill:#0B3A29}
 .half{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-bottom:var(--gap)}
-.half .card{margin:0;min-height:96px;display:flex;align-items:center;gap:8px;padding:12px}
-.half .card.wt{flex-direction:row-reverse}
+.half .card{margin:0;min-height:96px;display:flex;flex-direction:row-reverse;align-items:center;gap:8px;padding:12px}
 .half .pic{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:#F3F2EE;display:grid;place-items:center;text-align:center}
 .half .txt{flex:1 1 auto;min-width:0}
 .half .lbl{margin:0;font-size:13px;font-weight:500;color:#6F747C}
@@ -152,15 +152,30 @@ body.ready .skel{display:none}
     var tgt=null, planRow=null;
     try{var dpl=await db.from('diet_plans').select('kcal,protein_g,carbs_g,fat_g').eq('client_id',u.id).order('created_at',{ascending:false}).limit(1); if(dpl.data&&dpl.data[0]){planRow=dpl.data[0]; tgt=n(planRow.kcal);} }catch(e){}
     if(tgt==null){try{var ct=await db.from('coach_targets').select('*').eq('client_id',u.id).maybeSingle(); if(ct.data) tgt=n(ct.data.kcal);}catch(e){}}
-    var logged=null;
+    var logged=null, loggedErr=false;
     try{
-      var today=new Date().toISOString().slice(0,10);
-      var dl=await db.from('diet_logs').select('kcal').eq('client_id',u.id).eq('date',today);
-      if(dl.data&&dl.data.length) logged=dl.data.reduce(function(a,x){return a+(n(x.kcal)||0);},0);
-    }catch(e){}
-    t('kcalT',tgt?fmt(tgt):'0'); t('kcalN',fmt(logged||0));
-    if(tgt!=null){var left=Math.max(0,tgt-(logged||0)); t('kcalL',fmt(left)); var pc=Math.min(100,Math.round((logged||0)/tgt*100)); document.getElementById('kcalBar').style.width=pc+'%'; document.getElementById('kcalPct').textContent=pc+'%'; t('kcalFoot','فاضل '+fmt(left)+' سعرة');}
-    else{t('kcalL','0'); document.getElementById('kcalPct').textContent=''; t('kcalFoot','هدف السعرات مش متسجل لسه.');}
+      var today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+      var dl=await db.from('diet_logs').select('meal_id,done,log_date').eq('client_id',u.id).eq('log_date',today);
+      if(dl.error){ loggedErr=true; }
+      else if(planRow){
+        var mm=await db.from('diet_meals').select('id,items').eq('plan_id',planRow.id);
+        if(mm.error){ loggedErr=true; }
+        else{
+          var kcById={}; (mm.data||[]).forEach(function(m){ kcById[m.id]=(m.items||[]).reduce(function(a2,it){return a2+(n(it.kcal)||0);},0); });
+          logged=0; (dl.data||[]).forEach(function(r){ if(r.done&&kcById[r.meal_id]) logged+=kcById[r.meal_id]; });
+        }
+      } else { logged=0; }
+    }catch(e){ loggedErr=true; }
+    t('kcalT',tgt?fmt(tgt):'0');
+    if(loggedErr){
+      var nb=document.getElementById('kcalN'); nb.textContent='مش متاح'; nb.className='na';
+      t('kcalL','—'); document.getElementById('kcalPct').textContent=''; document.getElementById('kcalBar').style.width='0%';
+      t('kcalFoot','مش قادرين نجيب المسجل دلوقتي.');
+    } else {
+      t('kcalN',fmt(logged||0));
+      if(tgt!=null){var left=Math.max(0,tgt-(logged||0)); t('kcalL',fmt(left)); var pc=Math.min(100,Math.round((logged||0)/tgt*100)); document.getElementById('kcalBar').style.width=pc+'%'; document.getElementById('kcalPct').textContent=pc+'%'; t('kcalFoot','فاضل '+fmt(left)+' سعرة');}
+      else{t('kcalL','0'); document.getElementById('kcalPct').textContent=''; t('kcalFoot','هدف السعرات مش متسجل لسه.');}
+    }
     try{
       var today2=new Date().toISOString().slice(0,10);
       var w=await db.from('diet_water').select('cups').eq('client_id',u.id).eq('date',today2).maybeSingle();
