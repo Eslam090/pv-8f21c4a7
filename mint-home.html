@@ -173,18 +173,38 @@ body.ready .skel{display:none}
     try{
       var wp=await db.from('workout_plans').select('id,title').eq('client_id',u.id).order('created_at',{ascending:false}).limit(1);
       if(wp.data&&wp.data[0]){
-        var pe=await db.from('plan_exercises').select('section,section_label,position,sets').eq('plan_id',wp.data[0].id).order('position');
-        var rows=pe.data||[], secs=[], map={};
-        rows.forEach(function(r){var s=r.section||''; if(!map[s]){map[s]=[];secs.push(s);} map[s].push(r);});
+        var pe=await db.from('plan_exercises').select('id,section,section_label,position,sets').eq('plan_id',wp.data[0].id).order('position');
+        var rows=pe.data||[], secs=[], map={}, exSec={};
+        rows.forEach(function(r){
+          var s=r.section||''; exSec[r.id]=s;
+          if(!map[s]){map[s]=[];secs.push(s);}
+          map[s].push(r);
+        });
         if(secs.length){
-          var idx=new Date().getDay()%secs.length, sec=secs[idx], list=map[sec];
-          var lab=(list[0]&&list[0].section_label)||'جلسة النهاردة';
-          var sets=list.reduce(function(a,r){return a+((Array.isArray(r.sets)&&r.sets.length)?r.sets.length:(+r.sets||0));},0);
-          t('woMeta',lab+' · '+list.length+' تمارين · '+sets+' مجموعات');
+          var logs=[];
+          try{
+            var lg=await db.from('set_logs').select('exercise_id,log_date,done').eq('client_id',u.id).order('log_date',{ascending:false}).limit(2000);
+            logs=lg.data||[];
+          }catch(e){}
+          var lastBy={};
+          logs.forEach(function(l){
+            var s=exSec[l.exercise_id]; if(!s) return;
+            if(!lastBy[s]||l.log_date>lastBy[s]) lastBy[s]=l.log_date;
+          });
+          var today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+          var pick=secs[0], pickDone=false, best=null;
+          secs.forEach(function(s){ if(lastBy[s]&&(!best||lastBy[s]>best.d)) best={s:s,d:lastBy[s]}; });
+          if(best){
+            if(best.d===today){ pick=best.s; pickDone=true; }
+            else{ var i=secs.indexOf(best.s); pick=secs[(i+1)%secs.length]; }
+          }
+          var list=map[pick];
+          var lab=(list[0]&&list[0].section_label)||('يوم '+(secs.indexOf(pick)+1));
+          var setsN=list.reduce(function(a,r){return a+((Array.isArray(r.sets)&&r.sets.length)?r.sets.length:(+r.sets||0));},0);
+          t('woMeta',lab+' · '+list.length+' تمارين · '+setsN+' مجموعات'+(pickDone?' · خلصتها النهاردة':''));
         }
       }
     }catch(e){}
-    document.body.classList.add('ready');
   })().catch(function(){t('sub','في حاجة مش راضية تحمّل، حدّث الصفحة.');document.body.classList.add('ready');});
   setTimeout(function(){document.body.classList.add('ready');},2500);
 })();
