@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>المزيد — Dr Fit</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F5F1">
+<link rel="icon" href="favicon-drfit.ico?v=drfit3">
+<link rel="stylesheet" href="fonts.css?v=1">
+<script src="supabase-v180.js?v=180"></script>
+<script src="config.js?v=icons3"></script>
+<script src="trainee-guard.js?v=2"></script>
+<style>
+@font-face{font-family:"Noto Kufi Arabic";font-style:normal;font-weight:100 900;font-display:swap;src:url("noto-kufi-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:"Noto Kufi Arabic";font-style:normal;font-weight:100 900;font-display:swap;src:url("noto-kufi-latin.woff2") format("woff2");}
+:root{--bg:#F6F5F1;--card:#FFFFFF;--ink:#222226;--muted:#6F6B67;--line:#EEEEEE;--mint:#B4E4D2;--mint-ink:#0F4B39;--mint-soft:#D7F6EA;--stat:#F3F2F1;--r:22px;--pad:14px;--gap:9px;--shadow:0 8px 18px rgba(40,36,32,.06);--font:"Noto Kufi Arabic","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+.wrap{max-width:520px;margin:0 auto;padding:14px var(--pad) 0}
+.hd2{display:flex;align-items:center;gap:10px;padding:4px 0 14px}
+.hd2 .bell{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow);flex:0 0 auto;text-decoration:none}
+.hd2 .bell svg{width:21px;height:21px;stroke:var(--ink);fill:none;stroke-width:1.8}
+.hd2 .mid{flex:1 1 auto;text-align:center;min-width:0}
+.hd2 h1{margin:0;font-size:22px;font-weight:700;line-height:1.3}
+.hd2 p{margin:3px 0 0;font-size:12px;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd2 .ava{position:relative;width:46px;height:46px;border-radius:50%;border:2px solid #D9A441;background:#F6F2EA;overflow:hidden;flex:0 0 auto}
+.hd2 .ava img{position:absolute !important;inset:0 !important;width:100%;height:100%;object-fit:contain;object-position:bottom center;transform:scale(1.15);transform-origin:bottom center}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:12px;margin:0 0 var(--gap)}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 9px}
+h2{margin:0;font-size:15.5px;font-weight:700}
+.pill{background:var(--mint-soft);color:var(--mint-ink);border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;white-space:nowrap}
+.pill.gray{background:var(--stat);color:var(--muted)}
+.who{display:flex;align-items:center;gap:10px}
+.who .n{font-size:17px;font-weight:700;margin:0}
+.who .g{font-size:11.5px;font-weight:500;color:var(--muted);margin:3px 0 0}
+.who .pills{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+.menu{display:flex;flex-direction:column;gap:7px}
+.row{display:flex;align-items:center;gap:10px;background:var(--stat);border-radius:14px;padding:10px 11px;text-decoration:none;color:var(--ink);border:0;font-family:inherit;width:100%;text-align:right;cursor:pointer}
+.row .tx{flex:1 1 auto;min-width:0}
+.row .tx b{display:block;font-size:13px;font-weight:700}
+.row .tx span{display:block;font-size:10.5px;font-weight:500;color:var(--muted);margin:2px 0 0}
+.row .go{width:18px;height:18px;flex:0 0 auto;stroke:#9A968F;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.row.danger .tx b{color:#A33B3B}
+.box{background:var(--stat);border-radius:14px;padding:10px 11px;margin-top:7px}
+.box label{display:block;font-size:11px;font-weight:600;color:var(--muted);margin:0 0 3px}
+.box input{width:100%;border:0;border-radius:10px;background:#fff;font-family:inherit;font-size:14px;font-weight:600;padding:9px 10px;color:var(--ink)}
+.box input+label{margin-top:8px}
+.save{width:100%;height:44px;margin-top:9px;border:0;border-radius:999px;background:#BAEAD2;color:#0B3A29;font-family:inherit;font-size:13.5px;font-weight:700}
+.msg{font-size:11.5px;font-weight:600;margin:7px 0 0;color:var(--mint-ink);min-height:15px}
+.msg.err{color:#A33B3B}
+.note{font-size:11.5px;font-weight:500;color:var(--muted);line-height:1.8;margin:0}
+.nav{position:fixed;inset-inline:8.5px;bottom:8.5px;background:#C6C6C6;display:flex;justify-content:space-around;align-items:center;height:54px;padding:0 6px;border-radius:27px;box-shadow:0 6px 18px rgba(20,32,46,.10);z-index:20}
+.nav a{position:relative;z-index:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:var(--ink);font-size:10.5px;font-weight:500;min-width:0;flex:1 1 0}
+.nav a svg{width:19px;height:19px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav a.on::before{content:"";position:absolute;inset:-6px -8px;background:#BEEBD7;border-radius:23px;z-index:-1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd2">
+    <a class="bell" href="mint-notifications.html" aria-label="الإشعارات"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></a>
+    <div class="mid"><h1>المزيد</h1><p>إعداداتك وروابطك</p></div>
+    <div class="ava" data-char="tablet" aria-hidden="true"></div>
+  </div>
+
+  <div class="card">
+    <div class="who">
+      <div class="tx" style="flex:1 1 auto;min-width:0">
+        <p class="n" id="pname">—</p>
+        <p class="g" id="goalTxt">الهدف: مش متسجل</p>
+        <div class="pills"><span class="pill" id="pkgTxt">البرنامج: مش متسجل</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><h2>إعدادات التطبيق</h2><span class="pill gray">على جهازك</span></div>
+    <div class="menu">
+      <button class="row" id="rInstall" type="button" aria-expanded="false">
+        <span class="tx"><b>نزّل التطبيق على موبايلك</b><span id="installSub">ينزل كتطبيق على الشاشة الرئيسية</span></span>
+        <svg class="go" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <div class="box" id="installBox" hidden>
+        <p class="note" id="installSteps">للأيفون: افتح <b>سفاري</b>، ثم <b>المشاركة</b>، ثم <b>إضافة إلى الشاشة الرئيسية</b>، ثم <b>إضافة</b>. وهتلاقي التطبيق على شاشتك.</p>
+      </div>
+      <button class="row" id="rPw" type="button" aria-expanded="false">
+        <span class="tx"><b>تغيير كلمة المرور</b><span>احمِ حسابك بكلمة مرور جديدة</span></span>
+        <svg class="go" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <div class="box" id="pwbox" hidden>
+        <label for="pw1">كلمة المرور الجديدة</label>
+        <input id="pw1" type="password" autocomplete="new-password" placeholder="6 حروف على الأقل">
+        <label for="pw2">تأكيد كلمة المرور</label>
+        <input id="pw2" type="password" autocomplete="new-password" placeholder="اكتبها تاني">
+        <button class="save" id="pwGo" type="button">حفظ كلمة المرور</button>
+        <p class="msg" id="pwmsg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><h2>متابعة حسابك</h2></div>
+    <div class="menu">
+      <a class="row" href="mint-account.html"><span class="tx"><b>حسابي</b><span>بياناتك وباقتك وهدفك</span></span><svg class="go" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
+      <a class="row" href="mint-notifications.html"><span class="tx"><b>الإشعارات</b><span>رسائل وتنبيهات الكوتش</span></span><svg class="go" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
+      <a class="row" href="mint-body.html"><span class="tx"><b>الجسم والقياسات</b><span>تركيب جسمك وصور تقدمك</span></span><svg class="go" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
+      <a class="row" href="mint-checkin.html"><span class="tx"><b>متابعة الأسبوع</b><span>سجّل أرقامك وصورك</span></span><svg class="go" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
+      <a class="row" href="chat4.html"><span class="tx"><b>كلامك مع الكوتش</b><span>كلّم د. إسلام من التطبيق</span></span><svg class="go" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
+      <a class="row" href="achievements.html"><span class="tx"><b>الإنجازات</b><span>شاراتك وتقدمك</span></span><svg class="go" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
+      <a class="row" href="log4.html"><span class="tx"><b>سجل التمارين</b><span>جلساتك اللي خلصتها</span></span><svg class="go" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
+      <a class="row" href="week4.html"><span class="tx"><b>اختار الأسبوع</b><span>أسبوعك الحالي في البرنامج</span></span><svg class="go" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><h2>المساعدة والدعم</h2></div>
+    <div class="menu">
+      <a class="row" href="https://wa.me/201094042817" target="_blank" rel="noopener"><span class="tx"><b>تواصل مع الكوتش</b><span>أرسل رسالة أو استفسار لمدربك</span></span><svg class="go" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
+      <a class="row" href="terms.html"><span class="tx"><b>الشروط والسياسات</b><span>تعرف على شروط الاستخدام</span></span><svg class="go" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
+      <a class="row" href="index.html"><span class="tx"><b>الموقع الرسمي</b><span>عد إلى الموقع الرئيسي</span></span><svg class="go" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><h2>الجلسة</h2></div>
+    <div class="menu">
+      <button class="row danger" id="rOut" type="button"><span class="tx"><b>تسجيل خروج</b><span>الخروج من حسابك بأمان</span></span><svg class="go" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="row" id="rBack" type="button"><span class="tx"><b>رجوع</b><span>ارجع للصفحة اللي كنت فيها</span></span><svg class="go" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<nav class="nav">
+  <a href="mint-home.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>الرئيسية</span></a>
+  <a href="mint-plan.html"><svg viewBox="0 0 24 24"><path d="M6.8 6.8v10.4M17.2 6.8v10.4M3.9 9.4v5.2M20.1 9.4v5.2M6.8 12h10.4"/></svg><span>التمرين</span></a>
+  <a href="mint-diet.html"><svg viewBox="0 0 24 24"><path d="M12 7c-2-3-6-3-7 0-1 3 2 4 2 7a4 4 0 0 0 5 4"/><path d="M12 7c2-3 6-3 7 0 1 3-2 4-2 7a4 4 0 0 1-5 4"/><path d="M12 7v11"/></svg><span>الأكل</span></a>
+  <a href="mint-progress.html"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><span>تقدمي</span></a>
+  <a href="mint-account.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>حسابي</span></a>
+</nav>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+  function set(id,v){var e=$(id);if(e)e.textContent=v}
+  function msg(id,t,ok){var e=$(id);if(!e)return;e.textContent=t;e.className='msg'+(ok?'':' err')}
+  function q(p){return Promise.resolve(p).catch(function(e){return {data:null,error:e}})}
+
+  var dp=null;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e});
+  $('rInstall').addEventListener('click',function(){
+    var open=$('installBox').hidden;
+    $('installBox').hidden=!open;
+    this.setAttribute('aria-expanded',open?'true':'false');
+    if(open&&dp){dp.prompt();dp=null}
+  });
+  $('rPw').addEventListener('click',function(){
+    var open=$('pwbox').hidden;
+    $('pwbox').hidden=!open;
+    this.setAttribute('aria-expanded',open?'true':'false');
+  });
+
+  var db=supabase.createClient(SB.url,SB.key,window.SB_OPTS||{});
+  $('pwGo').addEventListener('click',async function(){
+    var a=($('pw1').value||'').trim(),b=($('pw2').value||'').trim();
+    if(a.length<6){msg('pwmsg','كلمة المرور 6 حروف على الأقل.',false);return}
+    if(a!==b){msg('pwmsg','الكلمتين مش زي بعض.',false);return}
+    msg('pwmsg','بنحفظ…',true);
+    var r=await q(db.auth.updateUser({password:a}));
+    if(r&&r.error){msg('pwmsg','ما اتحفظتش. جرّب تاني.',false);return}
+    $('pw1').value='';$('pw2').value='';
+    msg('pwmsg','تم. كلمة المرور اتغيرت.',true);
+  });
+  $('rOut').addEventListener('click',function(){
+    var go=function(){location.href='login.html'};
+    try{db.auth.signOut().then(go).catch(go)}catch(e){go()}
+  });
+  $('rBack').addEventListener('click',function(){
+    if(history.length>1)history.back();else location.href='mint-home.html';
+  });
+
+  (async function(){
+    if(!window.supabase||!window.SB)return;
+    var s=await q(db.auth.getSession());
+    var u=s&&s.data&&s.data.session&&s.data.session.user;
+    if(!u){location.replace('login.html');return}
+    var r=await q(db.from('profiles').select('*').eq('id',u.id).maybeSingle());
+    var P=(r&&r.data)||{};
+    var name=String(P.full_name||P.name||P.display_name||'').trim();
+    var pkg=String(P.package_label||P.package||P.plan_name||'').trim();
+    var goal=String(P.goal||P.target_goal||'').trim();
+    set('pname',name?('إزيك يا '+name.split(/\s+/)[0]):'حسابك');
+    if(goal)set('goalTxt','الهدف: '+goal);
+    if(pkg)set('pkgTxt','البرنامج: '+pkg);
+  })().catch(function(){});
+})();
+</script>
+<script src="hero-char.js?v=24"></script>
+</body>
+</html>
