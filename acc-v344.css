@@ -1,0 +1,13 @@
+/* acc-v344 : no word ever splits inside Arabic.
+   Base sheets (ui2.css / trainee-gold.css) set overflow-wrap:break-word on nearly
+   every text element, so any box that gets tight at 360 splits the word itself.
+   Arabic breaks at spaces only, so whole words are kept and the line wraps at the
+   space instead. Latin runs that must break (emails, urls, code) are exempted. */
+body,body :where(h1,h2,h3,h4,h5,h6,p,span,small,b,strong,label,li,td,th,a,button,div,em,i){
+  overflow-wrap:normal !important;
+  word-break:keep-all !important;
+  hyphens:none !important;
+}
+code,pre,[class*="email"],[class*="url"],.tg-email{
+  overflow-wrap:anywhere !important;word-break:break-word !important;
+}
