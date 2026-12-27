@@ -96,7 +96,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0px)!important}
 .mint-cal-grid b{font-size:16px!important;font-weight:800!important}
 .mint-cal-grid span{font-size:10.5px!important}
 </style>
-<link rel="stylesheet" href="home-source.css?v=2">
+<link rel="stylesheet" href="home-source.css?v=3">
 </head>
 <span id="mKcal" hidden></span>
 <body class="page-gold-home v179-dark tg tg-dark">
@@ -729,11 +729,11 @@ html.gender-male body.page-gold-home #waterCard .v233-txt{grid-row:1/span 2!impo
     if(!pair){pair=document.createElement('div');pair.className='mint-pair'}
     pair.appendChild(weight);pair.appendChild(water);
   }
-  document.querySelectorAll('.ts-weight .tg-ts-sub').forEach(function(e){e.textContent=e.textContent.replace('من بداية الرحلة','من البداية')});
-  if(water){var seen=false;
-    water.querySelectorAll('.mint-water-title,.v233-title').forEach(function(e){
-      if(seen)e.remove();else{seen=true;e.textContent='الميه'}});
-  }
+  document.querySelectorAll('#wChange').forEach(function(e){e.textContent=e.textContent.replace('من بداية الرحلة','من البداية')});
+  if(water){var wts=water.querySelectorAll('.mint-water-title,.v233-title');
+    wts.forEach(function(e,i){if(i>0)e.remove()});
+    var wt=wts[0];
+    if(wt){wt.textContent='الميه';wt.style.cssText='position:absolute!important;top:14px!important;left:104px!important;right:auto!important;font-size:17px!important;font-weight:800!important;color:#2E2F34!important;z-index:5!important'} }
   var mealsCard=meals?meals.closest('section'):null;
   if(mealsCard)mealsCard.classList.add('hs-meals');
   main.querySelectorAll('.mint-pair').forEach(function(e){if(e!==pair)e.remove()});
@@ -747,7 +747,7 @@ html.gender-male body.page-gold-home #waterCard .v233-txt{grid-row:1/span 2!impo
     var top=wo.querySelector('.hw-top');if(top)top.insertBefore(t,top.firstChild);
     var btn=document.getElementById('woBtn');
     if(btn&&top){top.appendChild(btn);
-      btn.innerHTML=(btn.textContent.trim()||'ابدأ التمرين')+' <span aria-hidden="true">▶</span>';}
+      btn.innerHTML='ابدأ التمرين <span aria-hidden="true">▶</span>';}
   }
   var pct=document.querySelector('[data-k="pct"]');
   if(pct){var m=pct.textContent.match(/(\d+)\s*%/);
@@ -764,7 +764,7 @@ html.gender-male body.page-gold-home #waterCard .v233-txt{grid-row:1/span 2!impo
     chip.textContent=km?km[1]+' سعره':'— سعره';r.appendChild(chip);
   });
  }
- run();setInterval(run,300);
+ run();setInterval(run,150);
 })();
 </script>
 </body>

@@ -26,7 +26,7 @@ html:root:root:root:root.gender-male body.page-gold-home .v243-dr{
 html:root:root:root:root.gender-male body.page-gold-home .mint-src-title{
   order:2!important;flex:1 1 auto!important;min-width:0!important;text-align:center!important}
 html:root:root:root:root.gender-male body.page-gold-home .mint-src-title h1{
-  font-size:24px!important;font-weight:800!important;line-height:1.25!important;margin:2px 0 0!important;color:#2E2F34!important}
+  font-size:26px!important;font-weight:800!important;line-height:1.25!important;margin:2px 0 0!important;color:#2E2F34!important}
 html:root:root:root:root.gender-male body.page-gold-home .mint-src-title p{
   font-size:14px!important;font-weight:600!important;color:#6B6B6B!important;margin:2px 0 0!important}
 html:root:root:root:root.gender-male body.page-gold-home .tg-bell{
@@ -43,7 +43,7 @@ html:root:root:root:root.gender-male body.page-gold-home .hs-meals{
   background:#fff!important;border:0!important;border-radius:24px!important;
   box-shadow:0 10px 24px rgba(60,50,40,.06)!important;padding:16px!important;margin:0!important}
 html:root:root:root:root.gender-male body.page-gold-home h2{
-  font-size:18px!important;font-weight:800!important;line-height:1.25!important;color:#2E2F34!important;margin:0 0 12px!important}
+  font-size:20px!important;font-weight:800!important;line-height:1.25!important;color:#2E2F34!important;margin:0 0 12px!important}
 /* calories */
 html:root:root:root:root.gender-male body.page-gold-home .mint-cal-grid{
   display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
@@ -52,7 +52,7 @@ html:root:root:root:root.gender-male body.page-gold-home .mint-cal-grid>div{
 html:root:root:root:root.gender-male body.page-gold-home .mint-cal-grid span{
   display:block!important;font-size:12px!important;font-weight:500!important;color:#6B6B6B!important}
 html:root:root:root:root.gender-male body.page-gold-home .mint-cal-grid b{
-  display:block!important;font-size:28px!important;font-weight:900!important;line-height:1.2!important;color:#2E2F34!important;direction:ltr!important}
+  display:block!important;font-size:32px!important;font-weight:900!important;line-height:1.2!important;color:#2E2F34!important;direction:ltr!important}
 html:root:root:root:root.gender-male body.page-gold-home .mint-bar{
   height:14px!important;background:#ECECEC!important;border-radius:999px!important;margin:14px 0 8px!important;overflow:hidden!important}
 html:root:root:root:root.gender-male body.page-gold-home .mint-bar i{
@@ -62,22 +62,22 @@ html:root:root:root:root.gender-male body.page-gold-home [data-k="pct"]{
 html:root:root:root:root.gender-male body.page-gold-home [data-k="pct"] b{direction:ltr!important;unicode-bidi:isolate!important}
 /* workout */
 html:root:root:root:root.gender-male body.page-gold-home .hw-card{
-  display:grid!important;grid-template-columns:118px minmax(0,1fr)!important;column-gap:12px!important;
-  direction:ltr!important;min-height:172px!important;overflow:hidden!important;position:relative!important;padding:16px 16px 0!important}
+  display:grid!important;grid-template-columns:150px minmax(0,1fr)!important;column-gap:12px!important;
+  direction:ltr!important;min-height:216px!important;overflow:hidden!important;position:relative!important;padding:16px 16px 0!important}
 html:root:root:root:root.gender-male body.page-gold-home .hw-card::before{
-  content:""!important;position:absolute!important;left:6px!important;bottom:0!important;width:150px!important;height:118px!important;
+  content:""!important;position:absolute!important;left:0!important;bottom:0!important;width:190px!important;height:150px!important;
   background:linear-gradient(135deg,transparent 49%,#EFE6D8 50%),linear-gradient(45deg,transparent 49%,#E7DCC8 50%)!important;
   clip-path:polygon(50% 0,100% 100%,0 100%)!important;opacity:.75!important}
 html:root:root:root:root.gender-male body.page-gold-home .hw-char2{
-  grid-column:1!important;grid-row:1!important;width:118px!important;align-self:end!important;
+  grid-column:1!important;grid-row:1!important;width:150px!important;align-self:end!important;
   display:flex!important;align-items:flex-end!important;justify-content:center!important;overflow:hidden!important;z-index:1!important}
 html:root:root:root:root.gender-male body.page-gold-home .hw-char2 img{
-  width:118px!important;height:196px!important;max-height:none!important;object-fit:contain!important;
-  object-position:top center!important;margin-bottom:-92px!important;pointer-events:none!important}
+  width:150px!important;height:250px!important;max-height:none!important;object-fit:contain!important;
+  object-position:top center!important;margin-bottom:-78px!important;pointer-events:none!important}
 html:root:root:root:root.gender-male body.page-gold-home .hw-top{
   grid-column:2!important;grid-row:1!important;direction:rtl!important;min-width:0!important;display:block!important;z-index:2!important;padding-bottom:16px!important}
 html:root:root:root:root.gender-male body.page-gold-home .hs-wo-title{
-  font-size:22px!important;font-weight:800!important;line-height:1.25!important;color:#2E2F34!important;margin:0!important}
+  font-size:24px!important;font-weight:800!important;line-height:1.25!important;color:#2E2F34!important;margin:0!important}
 html:root:root:root:root.gender-male body.page-gold-home .hw-title{
   font-size:14px!important;font-weight:600!important;line-height:1.5!important;color:#2E2F34!important;margin-top:6px!important}
 html:root:root:root:root.gender-male body.page-gold-home .hw-sub{
@@ -88,16 +88,16 @@ html:root:root:root:root.gender-male body.page-gold-home .hw-details,
 html:root:root:root:root.gender-male body.page-gold-home .hw-char{display:none!important}
 html:root:root:root:root.gender-male body.page-gold-home .hw-btn{
   display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;
-  min-height:52px!important;margin-top:14px!important;border-radius:999px!important;direction:rtl!important;
+  min-height:56px!important;margin-top:16px!important;border-radius:999px!important;direction:rtl!important;
   background:linear-gradient(180deg,#C9F2E1 0%,#9EDCC1 100%)!important;color:#223B32!important;
-  font-size:17px!important;font-weight:800!important;text-decoration:none!important;
+  font-size:18px!important;font-weight:800!important;text-decoration:none!important;
   box-shadow:inset 0 1px 0 #EAFBF4,0 8px 16px rgba(80,190,150,.22)!important;width:100%!important}
 /* water + weight */
 html:root:root:root:root.gender-male body.page-gold-home .mint-pair{
   display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important;margin:0!important}
-html:root:root:root:root.gender-male body.page-gold-home .mint-pair>*{min-height:118px!important;min-width:0!important}
+html:root:root:root:root.gender-male body.page-gold-home .mint-pair>*{min-height:132px!important;min-width:0!important}
 html:root:root:root:root.gender-male body.page-gold-home .ts-weight{
-  display:grid!important;grid-template-columns:minmax(0,1fr) 52px!important;grid-template-rows:auto auto auto!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr) 44px!important;grid-template-rows:auto auto auto!important;
   column-gap:8px!important;direction:rtl!important;align-items:center!important;text-align:right!important}
 html:root:root:root:root.gender-male body.page-gold-home .ts-weight .tg-ts-label{
   grid-column:1!important;grid-row:1!important;font-size:17px!important;font-weight:800!important;color:#2E2F34!important}
@@ -107,12 +107,12 @@ html:root:root:root:root.gender-male body.page-gold-home .ts-weight b small{font
 html:root:root:root:root.gender-male body.page-gold-home .ts-weight .tg-ts-sub{
   grid-column:1!important;grid-row:3!important;font-size:12px!important;font-weight:500!important;color:#6B6B6B!important;white-space:nowrap!important}
 html:root:root:root:root.gender-male body.page-gold-home .ts-weight .tg-ts-ico{
-  grid-column:2!important;grid-row:1/span 3!important;width:52px!important;height:64px!important;
+  grid-column:2!important;grid-row:1/span 3!important;width:44px!important;height:56px!important;
   background:#F4F4F4!important;border-radius:16px!important;display:grid!important;place-items:center!important;color:#6B6B6B!important}
 html:root:root:root:root.gender-male body.page-gold-home .ts-weight .tg-ts-ico svg{
-  width:34px!important;height:34px!important;stroke:#6B6B6B!important;fill:none!important;stroke-width:1.6!important}
+  width:30px!important;height:30px!important;stroke:#6B6B6B!important;fill:none!important;stroke-width:1.6!important}
 html:root:root:root:root.gender-male body.page-gold-home #waterCard{
-  display:grid!important;grid-template-columns:minmax(0,1fr) 40px!important;column-gap:8px!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr) 36px!important;column-gap:8px!important;
   direction:rtl!important;align-items:center!important;overflow:hidden!important}
 html:root:root:root:root.gender-male body.page-gold-home #waterCard .tg-card-head,
 html:root:root:root:root.gender-male body.page-gold-home #waterCard .tg-water-bar,
@@ -121,9 +121,9 @@ html:root:root:root:root.gender-male body.page-gold-home #waterCard .tg-glass-pc
 html:root:root:root:root.gender-male body.page-gold-home #waterCard .tg-glass-hint,
 html:root:root:root:root.gender-male body.page-gold-home #waterCard .tg-water-note{display:none!important}
 html:root:root:root:root.gender-male body.page-gold-home #waterCard .tg-glass-btn{
-  grid-column:2!important;grid-row:1!important;width:40px!important;height:84px!important;min-height:48px!important;
+  grid-column:2!important;grid-row:1!important;width:36px!important;height:72px!important;min-height:48px!important;
   background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
-html:root:root:root:root.gender-male body.page-gold-home #waterCard .tg-glass{width:40px!important;height:84px!important}
+html:root:root:root:root.gender-male body.page-gold-home #waterCard .tg-glass{width:36px!important;height:72px!important}
 html:root:root:root:root.gender-male body.page-gold-home #waterCard .v233-txt{
   grid-column:1!important;grid-row:1!important;min-width:0!important;display:block!important;text-align:right!important}
 html:root:root:root:root.gender-male body.page-gold-home #waterCard .v233-title,
@@ -134,24 +134,24 @@ html:root:root:root:root.gender-male body.page-gold-home #waterCard .v233-big{
 html:root:root:root:root.gender-male body.page-gold-home #waterCard .v233-drops{
   display:flex!important;flex-wrap:nowrap!important;gap:3px!important;margin-top:6px!important}
 html:root:root:root:root.gender-male body.page-gold-home #waterCard .v236-drop{
-  width:11px!important;height:15px!important;flex:0 0 11px!important}
+  width:14px!important;height:19px!important;flex:0 0 14px;filter:saturate(2.2) brightness(.92)!important;opacity:1!important!important}
 /* meals */
 html:root:root:root:root.gender-male body.page-gold-home .hm-rows{display:block!important}
 html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home .hm-row{
-  display:grid!important;grid-template-columns:58px 48px minmax(0,1fr) auto!important;gap:8px!important;
+  display:grid!important;grid-template-columns:62px 64px minmax(0,1fr) auto!important;gap:8px!important;
   align-items:center!important;direction:rtl!important;background:none!important;border:0!important;
-  border-bottom:1px solid #ECECEC!important;border-radius:0!important;padding:10px 0!important;min-height:64px!important}
+  border-bottom:1px solid #ECECEC!important;border-radius:0!important;padding:12px 0!important;min-height:80px!important}
 html:root:root:root:root.gender-male body.page-gold-home .hm-row:last-child{border-bottom:0!important}
 html:root:root:root:root.gender-male body.page-gold-home .hm-name{
-  grid-column:1!important;font-size:14px!important;font-weight:800!important;color:#2E2F34!important}
+  grid-column:1!important;font-size:16px!important;font-weight:800!important;color:#2E2F34!important}
 html:root:root:root:root.gender-male body.page-gold-home .hm-thumb{
-  grid-column:2!important;width:48px!important;height:48px!important;border-radius:50%!important;object-fit:cover!important}
+  grid-column:2!important;width:64px!important;height:64px!important;border-radius:50%!important;object-fit:cover!important}
 html:root:root:root:root.gender-male body.page-gold-home .hm-sub{
-  grid-column:3!important;font-size:14px!important;font-weight:600!important;color:#2E2F34!important;min-width:0!important}
+  grid-column:3!important;font-size:15px;line-height:1.45!important!important;font-weight:600!important;color:#2E2F34!important;min-width:0!important}
 html:root:root:root:root.gender-male body.page-gold-home .hm-meta{display:none!important}
 html:root:root:root:root.gender-male body.page-gold-home .hs-kcal{
   grid-column:4!important;background:#ADE3CC!important;color:#223B32!important;border-radius:999px!important;
-  padding:6px 12px!important;font-size:13px!important;font-weight:700!important;white-space:nowrap!important}
+  padding:8px 14px!important;font-size:14px!important;font-weight:700!important;white-space:nowrap!important}
 html:root:root:root:root.gender-male body.page-gold-home .hm-check{display:none!important}
 /* nav */
 html:root:root:root:root.gender-male body.page-gold-home .tg-nav{
@@ -185,3 +185,36 @@ html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home #wa
 html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home #waterCard .v233-txt{grid-column:1!important;grid-row:1!important;align-self:center!important}
 html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home #waterCard .v233-title,
 html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home #waterCard .mint-water-title{text-align:right!important;width:100%!important}
+
+html:root:root:root:root.gender-male body.page-gold-home .ts-weight .tg-ts-sub,.ts-weight .v233-sub{font-size:11.5px!important;white-space:nowrap!important;overflow:visible!important}
+html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home .hw-char2 img{width:190px!important;height:216px!important;object-fit:cover!important;object-position:top center!important;margin:0 0 0 -20px!important}
+html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home .hw-btn{white-space:nowrap!important;font-size:16px!important;padding:0 10px!important}
+html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home #waterCard{align-items:start!important}
+html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home #waterCard .tg-glass-btn{margin-top:14px!important}
+html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home .ts-weight .v233-sub{white-space:nowrap!important;font-size:11px!important}
+html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home .hm-row{grid-template-columns:52px 56px minmax(0,1fr) auto!important}
+html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home .hm-thumb{width:56px!important;height:56px!important}
+html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home .mint-pair>*{min-height:150px!important}
+html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home #waterCard{overflow:visible!important;align-items:center!important}
+html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home #waterCard .tg-glass-btn{height:64px!important;margin-top:0!important;align-self:center!important}
+html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home #waterCard .tg-glass{height:64px!important}
+html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home .ts-weight .v233-txt{display:flex!important;flex-direction:column!important;gap:2px!important;min-width:0!important}
+html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home .ts-weight .v233-title{font-size:17px!important;font-weight:800!important;color:#2E2F34!important}
+html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home .ts-weight .v233-big{font-size:32px!important;font-weight:900!important;line-height:1.2!important;color:#2E2F34!important}
+html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home .ts-weight .v233-sub{white-space:nowrap!important;font-size:11px!important;color:#6B6B6B!important}
+html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home #waterCard{position:relative!important}
+html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home #waterCard .v233-ico{position:absolute!important;left:14px!important;bottom:14px!important;width:34px!important;height:76px!important;display:block!important}
+html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home #waterCard .v233-ico svg{width:34px!important;height:76px!important}
+html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home .ts-weight{overflow:visible!important}
+html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home .ts-weight .v233-sub{width:max-content!important;max-width:none!important}
+html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home #waterCard .v236-drop{filter:saturate(3) brightness(.88) drop-shadow(0 1px 1px rgba(80,190,150,.35))!important}
+
+html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home #waterCard .v233-txt{padding-left:42px!important}
+html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home #waterCard .v233-txt{padding-left:0!important}
+html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home #waterCard .mint-water-title{position:absolute!important;top:14px!important;right:16px!important;width:auto!important}
+html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home #waterCard .mint-water-title{left:auto!important;inset-inline-start:auto!important;inset-inline-end:16px!important}
+html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home #waterCard .v233-title{position:absolute!important;top:14px!important;right:16px!important;left:auto!important;width:auto!important}
+
+html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home #waterCard .hs-water-title{position:absolute!important;top:14px!important;right:16px!important;font-size:17px!important;font-weight:800!important;color:#2E2F34!important}
+html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home #waterCard .hs-water-title{left:104px!important;right:auto!important;z-index:5!important}
+html:root:root:root:root:root:root:root:root.gender-male body.page-gold-home #waterCard .v233-big{margin-top:30px!important}
