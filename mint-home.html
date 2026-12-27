@@ -61,6 +61,7 @@ body.ready .skel{display:none}
 .half .pic{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:#F3F2EE;display:grid;place-items:center;text-align:center}
 .half .txt{flex:1 1 auto;min-width:0}
 .half .lbl{margin:0;font-size:13px;font-weight:500;color:#6F747C}
+.half .val.na{font-size:14px;color:#8A8F98;font-weight:600}
 .half .val{display:block;margin:2px 0 0;font-size:22px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;unicode-bidi:isolate;text-align:right}
 .half .sub{margin:2px 0 0;font-size:12px;font-weight:400;color:var(--muted)}
 .half .drops{display:flex;gap:3px;margin-top:4px}
@@ -178,19 +179,21 @@ body.ready .skel{display:none}
     }
     try{
       var today2=new Date().toISOString().slice(0,10);
-      var w=await db.from('diet_water').select('cups').eq('client_id',u.id).eq('date',today2).maybeSingle();
-      var cupsN=(w&&w.data&&n(w.data.cups)!=null)?n(w.data.cups):0;
-      t('waterV',cupsN+' / 8');
+      var w=await db.from('diet_water').select('ml').eq('client_id',u.id).eq('log_date',today2).maybeSingle();
+      var cupsN=(w&&w.data&&n(w.data.ml)!=null)?Math.round(n(w.data.ml)/250):0;
+      if(w.error){ var wve=document.getElementById('waterV'); wve.textContent='مش متاح'; wve.className='val na'; }
+      else t('waterV',cupsN+' / 8');
       var wd=document.getElementById('waterDrops');
       if(wd){var dv='';for(var di=0;di<8;di++){dv+='<svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1c2.6 3.4 4.6 5.9 4.6 8.4A4.6 4.6 0 0 1 6 14.6 4.6 4.6 0 0 1 1.4 9.4C1.4 6.9 3.4 4.4 6 1z" fill="'+(di<cupsN?'#8ED9BF':'#DCDAD4')+'" stroke="'+(di<cupsN?'#7FCDB2':'#CFCCC4')+'" stroke-width=".8"/></svg>';} wd.innerHTML=dv;}
     }catch(e){}
     try{
-      var wl=await db.from('weight_logs').select('weight,date').eq('client_id',u.id).order('date',{ascending:false}).limit(2);
-      if(wl.data&&wl.data[0]&&n(wl.data[0].weight)!=null){
+      var wl=await db.from('weight_logs').select('weight,log_date').eq('user_id',u.id).order('log_date',{ascending:false}).limit(2);
+      if(wl.error){ var wvE=document.getElementById('weightV'); wvE.textContent='مش متاح'; wvE.className='val na'; var wsE=document.getElementById('weightSub'); if(wsE) wsE.textContent=''; }
+      else if(wl.data&&wl.data[0]&&n(wl.data[0].weight)!=null){
         t('weightV',n(wl.data[0].weight)+' كجم');
-        if(wl.data[0].date){var dd=String(wl.data[0].date).slice(5).replace('-','/'); t('weightSub','آخر تسجيل: '+dd);}
+        if(wl.data[0].log_date){var dd=String(wl.data[0].log_date).slice(5).replace('-','/'); t('weightSub','آخر تسجيل: '+dd);}
         if(wl.data[1]&&n(wl.data[1].weight)!=null){var dw=(n(wl.data[0].weight)-n(wl.data[1].weight)); t('weightSub','أسبوعيًا: '+(dw>0?'+':'')+dw.toFixed(1)+' كجم');}
-      }else{
+      }else if(!wl.error){
         var wv=document.getElementById('weightV'); if(wv){wv.innerHTML='<a href="account.html" style="display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 6px;border-radius:999px;background:#8ED9BF;color:#0B3A29;font-size:11px;font-weight:700;text-decoration:none;white-space:nowrap;vertical-align:top">سجّل وزنك</a>';}
         var ws=document.getElementById('weightSub'); if(ws) ws.textContent='';
       }
