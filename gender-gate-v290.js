@@ -29,5 +29,5 @@
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",enforce);
   try{new MutationObserver(function(){enforce();}).observe(document.documentElement,{attributes:true,attributeFilter:["class"]});}catch(e){}
   [200,600,1200,2000,3200,5000].forEach(function(t){setTimeout(enforce,t);});
-  setInterval(enforce,1500);
+  var _n=0,_iv=setInterval(function(){enforce();if(++_n>20)clearInterval(_iv);},1500);
 })();
