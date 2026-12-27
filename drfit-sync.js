@@ -4,7 +4,7 @@
    if a write happened after they loaded. */
 (function(){
   var loaded=Date.now(), reloading=false;
-  function mark(){try{localStorage.setItem('drfit-sync',String(Date.now()))}catch(e){}}
+  function mark(){loaded=Date.now();try{localStorage.setItem('drfit-sync',String(loaded))}catch(e){}}
   window.__drfitMark=mark;
   function maybeReload(){
     if(reloading||document.hidden)return;
