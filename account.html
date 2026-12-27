@@ -234,6 +234,7 @@ else document.documentElement.classList.add('gender-pending');
     var fd=delta("body_fat",25,"%","هذا الشهر");
     if(fd){set("fatDelta","↓ "+fd);$("fatDelta").hidden=false}
     var h=num(P.height_cm)||num(P.height);if(h)set("mHeight",h);
+    setTimeout(function(){document.querySelectorAll('.acc-meas-grid .tg-tile').forEach(function(tl){var b=tl.querySelector('b'),u=tl.querySelector('small');if(b&&/^[\u2014-]$/.test(b.textContent.trim())){b.textContent='مش متسجل';b.classList.add('meas-empty');if(u)u.hidden=true}})},300);
     var mc=latest("chest");if(mc)set("mChest",mc.v);
     var mw=latest("waist");if(mw)set("mWaist",mw.v);
     var ma=latest("arm")||latest("arm_cm");if(ma)set("mArm",ma.v);
