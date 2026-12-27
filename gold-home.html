@@ -96,6 +96,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0px)!important}
 .mint-cal-grid b{font-size:16px!important;font-weight:800!important}
 .mint-cal-grid span{font-size:10.5px!important}
 </style>
+<link rel="stylesheet" href="home-source.css?v=2">
 </head>
 <span id="mKcal" hidden></span>
 <body class="page-gold-home v179-dark tg tg-dark">
@@ -658,24 +659,11 @@ if((s&&d&&d.firstChild)||++n>60)clearInterval(iv);},200);})();
 <script src="rose-v311.js?v=1"></script><script src="rose-v312.js?v=1"></script>
 <script src="cta-v313.js?v=1"></script>
 <script src="toast-v314.js?v=1"></script>
-<script src="acc-v324.js?v=1"></script>
-<script src="acc-v325.js?v=1"></script>
-<script src="acc-v326.js?v=1"></script>
-<script src="acc-v327.js?v=1"></script>
-<script src="acc-v328.js?v=1"></script>
-<script src="acc-v329.js?v=1"></script>
-<script src="acc-v330.js?v=1"></script>
-<script src="acc-v331.js?v=1"></script>
-<script src="acc-v333.js?v=1"></script>
-<script src="acc-v334.js?v=1"></script>
-<script src="acc-v335.js?v=1"></script>
-<script src="acc-v332.js?v=1"></script>
-<script src="acc-v336.js?v=1"></script>
-<script src="acc-v337.js?v=1"></script>
-<script src="acc-v338.js?v=1"></script>
-<script src="acc-v339.js?v=1"></script>
-<script src="acc-v341.js?v=1"></script>
-<script src="acc-v340.js?v=1"></script>
+<script>/* home-source: cream/gold sweep is female-only here; male home is mint */
+(function(){function go(){["acc-v324.js?v=1","acc-v325.js?v=1","acc-v326.js?v=1","acc-v327.js?v=1","acc-v328.js?v=1","acc-v329.js?v=1","acc-v330.js?v=1","acc-v331.js?v=1","acc-v332.js?v=1","acc-v333.js?v=1","acc-v334.js?v=1","acc-v335.js?v=1","acc-v336.js?v=1","acc-v337.js?v=1","acc-v338.js?v=1","acc-v339.js?v=1","acc-v340.js?v=1","acc-v341.js?v=1"].forEach(function(u){var x=document.createElement("script");x.src=u;x.async=false;document.body.appendChild(x)})}
+if(document.documentElement.classList.contains("gender-female"))go();
+else{var o=new MutationObserver(function(){if(document.documentElement.classList.contains("gender-female")){o.disconnect();go()}});
+o.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});setTimeout(function(){o.disconnect()},30000)}})();</script>
 <style id="hm360-css">
 /* male home 360: character left in workout card, water one row */
 html.gender-male body.page-gold-home .hw-card{direction:ltr!important;grid-template-columns:96px minmax(0,1fr)!important;column-gap:8px!important}
@@ -725,6 +713,58 @@ html.gender-male body.page-gold-home #waterCard .v233-txt{grid-row:1/span 2!impo
   var p=document.querySelector('[data-k="pct"]');if(p)p.textContent='%'+pct+' من هدفك';
  }
  run();setInterval(run,400);
+})();
+</script>
+<script>
+/* home-source: male home order/extras like the approved source screen */
+(function(){
+ function male(){return document.documentElement.classList.contains('gender-male')&&!document.documentElement.classList.contains('gender-female')}
+ function run(){
+  if(!male())return;
+  var main=document.getElementById('appMain');if(!main)return;
+  var cal=main.querySelector('.mint-card'),wo=main.querySelector('.hw-card'),
+      pair=main.querySelector('.mint-pair'),meals=document.getElementById('hmMeals');
+  var weight=main.querySelector('.ts-weight'),water=document.getElementById('waterCard');
+  if(weight&&water&&(!pair||!pair.contains(weight)||!pair.contains(water))){
+    if(!pair){pair=document.createElement('div');pair.className='mint-pair'}
+    pair.appendChild(weight);pair.appendChild(water);
+  }
+  document.querySelectorAll('.ts-weight .tg-ts-sub').forEach(function(e){e.textContent=e.textContent.replace('من بداية الرحلة','من البداية')});
+  if(water){var seen=false;
+    water.querySelectorAll('.mint-water-title,.v233-title').forEach(function(e){
+      if(seen)e.remove();else{seen=true;e.textContent='الميه'}});
+  }
+  var mealsCard=meals?meals.closest('section'):null;
+  if(mealsCard)mealsCard.classList.add('hs-meals');
+  main.querySelectorAll('.mint-pair').forEach(function(e){if(e!==pair)e.remove()});
+  [cal,wo,pair,mealsCard].forEach(function(e){if(e)main.appendChild(e)});
+  main.querySelectorAll('.tg-pair').forEach(function(e){e.remove()});
+  main.querySelectorAll('.tg-shortcuts,.tg-topstats,.tg-coach').forEach(function(e){e.remove()});
+  main.querySelectorAll('section').forEach(function(e){
+    if(/أسبوعك/.test(e.textContent)&&!e.classList.contains('hs-meals'))e.remove()});
+  if(wo&&!wo.querySelector('.hs-wo-title')){
+    var t=document.createElement('h2');t.className='hs-wo-title';t.textContent='تمرين النهارده';
+    var top=wo.querySelector('.hw-top');if(top)top.insertBefore(t,top.firstChild);
+    var btn=document.getElementById('woBtn');
+    if(btn&&top){top.appendChild(btn);
+      btn.innerHTML=(btn.textContent.trim()||'ابدأ التمرين')+' <span aria-hidden="true">▶</span>';}
+  }
+  var pct=document.querySelector('[data-k="pct"]');
+  if(pct){var m=pct.textContent.match(/(\d+)\s*%/);
+    pct.innerHTML='<b>'+(m?m[1]:'0')+'%</b> أحسنت .. قريب من هدفك';}
+  document.querySelectorAll('.hm-row').forEach(function(r){
+    if(r.querySelector('.hs-kcal'))return;
+    var meta=r.querySelector('.hm-meta'),body=r.querySelector('.hm-body'),
+        name=r.querySelector('.hm-name'),sub=r.querySelector('.hm-sub'),thumb=r.querySelector('.hm-thumb');
+    if(body&&name)r.insertBefore(name,body);
+    if(body&&sub)r.insertBefore(sub,body);
+    if(body)body.remove();
+    var km=meta?meta.textContent.match(/(\d[\d,]*)\s*سعرة/):null;
+    var chip=document.createElement('span');chip.className='hs-kcal';
+    chip.textContent=km?km[1]+' سعره':'— سعره';r.appendChild(chip);
+  });
+ }
+ run();setInterval(run,300);
 })();
 </script>
 </body>
