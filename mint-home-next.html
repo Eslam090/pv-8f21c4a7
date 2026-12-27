@@ -156,19 +156,26 @@ body.ready .skel{display:none}
       var dl=await db.from('diet_logs').select('kcal').eq('client_id',u.id).eq('date',today);
       if(dl.data&&dl.data.length) logged=dl.data.reduce(function(a,x){return a+(n(x.kcal)||0);},0);
     }catch(e){}
-    t('kcalT',tgt?fmt(tgt):'—'); t('kcalN',logged!=null?fmt(logged):'—');
+    t('kcalT',tgt?fmt(tgt):'0'); t('kcalN',fmt(logged||0));
     if(tgt&&logged!=null){var left=Math.max(0,tgt-logged); t('kcalL',fmt(left)); var pc=Math.min(100,Math.round(logged/tgt*100)); document.getElementById('kcalBar').style.width=pc+'%'; t('kcalPct',pc+'%'); t('kcalFoot','أحسنت.. قريب من هدفك');}
-    else{t('kcalL','—'); document.getElementById('kcalPct').textContent=''; t('kcalFoot',tgt?'لسه مفيش سعرات مسجلة النهاردة.':'هدف السعرات مش متسجل لسه.');}
+    else{t('kcalL',tgt?fmt(tgt):'0'); document.getElementById('kcalPct').textContent=''; t('kcalFoot',tgt?'لسه مفيش سعرات مسجلة النهاردة.':'هدف السعرات مش متسجل لسه.');}
     try{
       var today2=new Date().toISOString().slice(0,10);
       var w=await db.from('diet_water').select('cups').eq('client_id',u.id).eq('date',today2).maybeSingle();
-      if(w&&w.data&&n(w.data.cups)!=null){ t('waterV',String(n(w.data.cups))); t('waterSub','من 8 كوبايات'); }
+      var cupsN=(w&&w.data&&n(w.data.cups)!=null)?n(w.data.cups):0;
+      t('waterV',cupsN+' / 8');
+      var wd=document.getElementById('waterDrops');
+      if(wd){var dv='';for(var di=0;di<8;di++){dv+='<svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1c2.6 3.4 4.6 5.9 4.6 8.4A4.6 4.6 0 0 1 6 14.6 4.6 4.6 0 0 1 1.4 9.4C1.4 6.9 3.4 4.4 6 1z" fill="'+(di<cupsN?'#8ED9BF':'#EDEDED')+'"/></svg>';} wd.innerHTML=dv;}
     }catch(e){}
     try{
       var wl=await db.from('weight_logs').select('weight,date').eq('client_id',u.id).order('date',{ascending:false}).limit(2);
       if(wl.data&&wl.data[0]&&n(wl.data[0].weight)!=null){
         t('weightV',n(wl.data[0].weight)+' كجم');
+        if(wl.data[0].date){var dd=String(wl.data[0].date).slice(5).replace('-','/'); t('weightSub','آخر تسجيل: '+dd);}
         if(wl.data[1]&&n(wl.data[1].weight)!=null){var dw=(n(wl.data[0].weight)-n(wl.data[1].weight)); t('weightSub','أسبوعيًا: '+(dw>0?'+':'')+dw.toFixed(1)+' كجم');}
+      }else{
+        var wv=document.getElementById('weightV'); if(wv){wv.innerHTML='<a href="account.html" style="font-size:15px;font-weight:700;color:#0F4B39;text-decoration:none">سجّل وزنك</a>';}
+        var ws=document.getElementById('weightSub'); if(ws) ws.textContent='لسه مفيش وزن متسجل';
       }
     }catch(e){}
     try{
