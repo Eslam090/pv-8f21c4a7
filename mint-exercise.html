@@ -518,7 +518,7 @@ html.gold-male {--gold-ink:#2A1E05;--sage:#DCE8DC;--sage-ink:#47614E;--slate:#D9
 
 html.gold-male .btn.primary,html.gold-male .empty a{background:linear-gradient(180deg,#FCE9B8 0%,#F6D98B 42%,#E9B94E 100%);color:#2A1E05;border:1px solid rgba(176,132,32,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 5px rgba(146,104,16,.35),0 8px 18px rgba(201,150,39,.38);font-weight:800}
 html.gold-male .btn:not(.primary){background:linear-gradient(180deg,#C9F2E1 0%,#9EDCC1 100%);color:#0B3A29;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -2px 4px rgba(46,120,88,.22),0 6px 14px rgba(80,160,125,.28)}
-html.gold-male .chip{background:#DCE8DC;color:#47614E}
+html.gold-male .chip{background:#DCE8DC;color:#47614E;white-space:normal;overflow:visible;line-height:1.25}
 html.gold-male .chip:nth-child(2){background:#D9E2E8;color:#42586A}
 html.gold-male .chip.red{background:#FDECEC;color:var(--red)}
 html.gold-male .step i{background:#DCE8DC;color:#47614E}
@@ -551,12 +551,14 @@ html.gold-male .nav a.on svg{stroke:#2A1E05}
   }
   function apply(){
     var g=window.TRAINEE_GENDER||cachedGender();
-    if(g==='male'){document.documentElement.classList.add('gold-male');return true}
+    if(g==='male'){document.documentElement.classList.add('gold-male');
+      document.querySelectorAll('a[href="mint-home.html"]').forEach(function(a){a.setAttribute('href','gold-home.html')});
+      return true}
     if(g==='female'){document.documentElement.classList.remove('gold-male');return true}
     return false;
   }
   if(!apply()){var n=0,t=setInterval(function(){if(apply()||++n>60)clearInterval(t)},500)}
 })();
 </script>
-<script src="drfit-sync.js?v=1"></script></body>
+<script src="drfit-sync.js?v=2"></script></body>
 </html>
