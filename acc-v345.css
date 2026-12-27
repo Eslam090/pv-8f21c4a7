@@ -47,3 +47,10 @@ html:root:root:root body header .v243-dr img,
 html:root:root:root body .v243-dr.prog-avatar img{display:none !important}
 html:root:root:root body header .v243-dr:has(img)::after{
   content:"DR";font-weight:800;font-size:13px;letter-spacing:.4px;line-height:1}
+
+/* v350 — the empty state must actually hide the app shell, and card heads take the theme ink */
+[hidden]{display:none !important}
+html body.tg .tg-card-head h1,
+html body.tg .tg-card-head h2,
+html body.tg .tg-card-head h3,
+html body.tg .tg-card-head h4{-webkit-text-fill-color:currentColor !important}
