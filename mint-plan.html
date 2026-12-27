@@ -241,6 +241,15 @@ body.ready .wrap{opacity:1}
         }
       });
     }
+    document.querySelectorAll('#exlist .ex').forEach(function(row){
+      var th=row.querySelector('.th');var slug=th&&th.getAttribute('data-slug');
+      if(!slug)return;
+      row.style.cursor='pointer';
+      row.addEventListener('click',function(e){
+        if(e.target.closest('.th'))return;
+        location.href='mint-exercise.html?slug='+encodeURIComponent(slug);
+      });
+    });
     document.body.classList.add('ready');
   })().catch(function(){document.body.classList.add('ready');});
   setTimeout(function(){document.body.classList.add('ready');},2500);
