@@ -517,3 +517,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 
 /* character standing in front of pyramids, one integrated frame (source crop) */
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hw-char2 img.hs-char-src{transform:none!important;object-fit:cover!important;object-position:center bottom!important;width:100%!important;height:100%!important}
+
+/* glossy elegant mint buttons: Pinterest emerald/cream/champagne-gold direction */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hw-btn{background:linear-gradient(180deg,#EAFBF4 0%,#C9F2E1 32%,#ADE3CC 58%,#8FD8B8 100%)!important;color:#1B3630!important;box-shadow:inset 0 1px 0 #FFF5D8,inset 0 -2px 0 rgba(229,198,144,.55),0 10px 20px rgba(0,137,96,.22)!important;border:1px solid rgba(229,198,144,.65)!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .tg-nav a.on{background:linear-gradient(180deg,#EAFBF4 0%,#C9F2E1 32%,#ADE3CC 58%,#8FD8B8 100%)!important;color:#1B3630!important;box-shadow:inset 0 1px 0 #FFF5D8,0 6px 14px rgba(0,137,96,.20)!important}
