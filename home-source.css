@@ -508,3 +508,9 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hm-row.is-partial .hm-check{background:#D9F5E8!important;border-color:#57C79E!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hm-check svg{width:14px!important;height:14px!important;fill:none!important;stroke:#fff!important;stroke-width:2.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hm-row.is-partial .hm-check svg{stroke:#0F4B39!important}
+
+/* home character half-body close crop (Eslam 2026-12-27): big, head complete,
+   cropped at the waist by the card bottom like the source */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hw-card{overflow:hidden!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hw-char2{overflow:hidden!important;align-self:stretch!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hw-char2 img.hs-char-src{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 8%!important;transform:scale(1.55)!important;transform-origin:center 12%!important}
