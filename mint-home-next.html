@@ -174,7 +174,7 @@ body.ready .skel{display:none}
         if(wl.data[0].date){var dd=String(wl.data[0].date).slice(5).replace('-','/'); t('weightSub','آخر تسجيل: '+dd);}
         if(wl.data[1]&&n(wl.data[1].weight)!=null){var dw=(n(wl.data[0].weight)-n(wl.data[1].weight)); t('weightSub','أسبوعيًا: '+(dw>0?'+':'')+dw.toFixed(1)+' كجم');}
       }else{
-        var wv=document.getElementById('weightV'); if(wv){wv.innerHTML='<a href="account.html" style="display:inline-block;background:#8ED9BF;color:#0B3A29;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap">سجّل وزنك</a>';}
+        var wv=document.getElementById('weightV'); if(wv){wv.innerHTML='<a href="account.html" style="display:inline-block;color:#0F4B39;font-size:13.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap">سجّل وزنك</a>';}
         var ws=document.getElementById('weightSub'); if(ws) ws.textContent='';
       }
     }catch(e){}
