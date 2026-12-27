@@ -296,12 +296,14 @@ html.gold-male .nav a.on svg{stroke:#2A1E05}
   }
   function apply(){
     var g=window.TRAINEE_GENDER||cachedGender();
-    if(g==='male'){document.documentElement.classList.add('gold-male');return true}
+    if(g==='male'){document.documentElement.classList.add('gold-male');
+      document.querySelectorAll('a[href="mint-home.html"]').forEach(function(a){a.setAttribute('href','gold-home.html')});
+      return true}
     if(g==='female'){document.documentElement.classList.remove('gold-male');return true}
     return false;
   }
   if(!apply()){var n=0,t=setInterval(function(){if(apply()||++n>60)clearInterval(t)},500)}
 })();
 </script>
-<script src="drfit-sync.js?v=1"></script></body>
+<script src="drfit-sync.js?v=2"></script></body>
 </html>
