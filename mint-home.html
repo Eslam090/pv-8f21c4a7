@@ -154,20 +154,30 @@ body.ready .skel{display:none}
     var s=await db.auth.getSession();
     var u=s&&s.data&&s.data.session&&s.data.session.user;
     if(!u){location.replace('login.html');return;}
+    var todayStr=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+    var Q=function(b){return Promise.resolve(b)};
+    var pQ=Q(db.from('profiles').select('*').eq('id',u.id).maybeSingle());
+    var dplQ=Q(db.from('diet_plans').select('id,kcal,protein_g,carbs_g,fat_g').eq('client_id',u.id).order('created_at',{ascending:false}).limit(1));
+    var dlQ=Q(db.from('diet_logs').select('meal_id,done,log_date').eq('client_id',u.id).eq('log_date',todayStr));
+    var wQ=Q(db.from('diet_water').select('ml').eq('client_id',u.id).eq('log_date',todayStr).maybeSingle());
+    var wlQ=Q(db.from('weight_logs').select('weight,log_date').eq('user_id',u.id).order('log_date',{ascending:false}).limit(2));
+    var wpQ=Q(db.from('workout_plans').select('id,title').eq('client_id',u.id).order('created_at',{ascending:false}).limit(1));
+    var mealsAll=null;
     var p=null;
-    try{var r=await db.from('profiles').select('*').eq('id',u.id).maybeSingle(); p=r.data||null;}catch(e){}
+    try{var r=await pQ; p=r.data||null;}catch(e){}
     var nm=(p&&(p.name||p.full_name||p.first_name))||'';
     t('hi', nm?('إزيك يا '+String(nm).split(' ')[0]):'إزيك');
     var tgt=null, planRow=null;
-    try{var dpl=await db.from('diet_plans').select('id,kcal,protein_g,carbs_g,fat_g').eq('client_id',u.id).order('created_at',{ascending:false}).limit(1); if(dpl.data&&dpl.data[0]){planRow=dpl.data[0]; tgt=n(planRow.kcal);} }catch(e){}
+    try{var dpl=await dplQ; if(dpl.data&&dpl.data[0]){planRow=dpl.data[0]; tgt=n(planRow.kcal);} }catch(e){}
     if(tgt==null){try{var ct=await db.from('coach_targets').select('*').eq('client_id',u.id).maybeSingle(); if(ct.data) tgt=n(ct.data.kcal);}catch(e){}}
     var logged=null, loggedErr=false;
     try{
       var today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
-      var dl=await db.from('diet_logs').select('meal_id,done,log_date').eq('client_id',u.id).eq('log_date',today);
+      var dl=await dlQ;
       if(dl.error){ loggedErr=true; }
       else if(planRow){
-        var mm=await db.from('diet_meals').select('id,items').eq('plan_id',planRow.id);
+        var mm=await db.from('diet_meals').select('id,name,items,img,position').eq('plan_id',planRow.id).order('position');
+        if(!mm.error) mealsAll=mm.data||[];
         if(mm.error){ loggedErr=true; }
         else{
           var kcById={}; (mm.data||[]).forEach(function(m){ kcById[m.id]=(m.items||[]).reduce(function(a2,it){return a2+(n(it.kcal)||0);},0); });
@@ -186,8 +196,7 @@ body.ready .skel{display:none}
       else{t('kcalL','0'); document.getElementById('kcalPct').textContent=''; t('kcalFoot','هدف السعرات مش متسجل لسه.');}
     }
     try{
-      var today2=new Date().toISOString().slice(0,10);
-      var w=await db.from('diet_water').select('ml').eq('client_id',u.id).eq('log_date',today2).maybeSingle();
+      var w=await wQ;
       var cupsN=(w&&w.data&&n(w.data.ml)!=null)?Math.round(n(w.data.ml)/250):0;
       if(w.error){ var wve=document.getElementById('waterV'); wve.textContent='مش متاح'; wve.className='val na'; }
       else t('waterV',cupsN+' / 8');
@@ -195,7 +204,7 @@ body.ready .skel{display:none}
       if(wd){var dv='';for(var di=0;di<8;di++){dv+='<svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1c2.6 3.4 4.6 5.9 4.6 8.4A4.6 4.6 0 0 1 6 14.6 4.6 4.6 0 0 1 1.4 9.4C1.4 6.9 3.4 4.4 6 1z" fill="'+(di<cupsN?'#8ED9BF':'#DCDAD4')+'" stroke="'+(di<cupsN?'#7FCDB2':'#CFCCC4')+'" stroke-width=".8"/></svg>';} wd.innerHTML=dv;}
     }catch(e){}
     try{
-      var wl=await db.from('weight_logs').select('weight,log_date').eq('user_id',u.id).order('log_date',{ascending:false}).limit(2);
+      var wl=await wlQ;
       if(wl.error){ var wvE=document.getElementById('weightV'); wvE.textContent='مش متاح'; wvE.className='val na'; var wsE=document.getElementById('weightSub'); if(wsE) wsE.textContent=''; }
       else if(wl.data&&wl.data[0]&&n(wl.data[0].weight)!=null){
         t('weightV',n(wl.data[0].weight)+' كجم');
@@ -207,7 +216,7 @@ body.ready .skel{display:none}
       }
     }catch(e){}
     try{
-      var wp=await db.from('workout_plans').select('id,title').eq('client_id',u.id).order('created_at',{ascending:false}).limit(1);
+      var wp=await wpQ;
       if(wp.data&&wp.data[0]){
         var pe=await db.from('plan_exercises').select('id,section,section_label,position,sets').eq('plan_id',wp.data[0].id).order('position');
         var rows=pe.data||[], secs=[], map={}, exSec={};
@@ -242,10 +251,10 @@ body.ready .skel{display:none}
       }
     }catch(e){}
     try{
-      var dp=await db.from('diet_plans').select('id').eq('client_id',u.id).order('created_at',{ascending:false}).limit(1);
-      if(dp.data&&dp.data[0]){
-        var dm=await db.from('diet_meals').select('name,items,img,position').eq('plan_id',dp.data[0].id).order('position');
-        var meals=dm.data||[];
+      if(planRow){
+        if(!mealsAll){ try{ var dm2=await db.from('diet_meals').select('name,items,img,position').eq('plan_id',planRow.id).order('position'); mealsAll=dm2.error?null:(dm2.data||[]); }catch(e){ mealsAll=null; } }
+        if(mealsAll===null) throw new Error('meals unavailable');
+        var meals=mealsAll;
         if(!meals.length){ document.getElementById('meals').innerHTML='<div class="empty">لسه مفيش وجبات في خطتك.<br><a class="cta" href="mint-diet.html">افتح الأكل</a></div>'; }
         if(meals.length){
           document.getElementById('meals').innerHTML=meals.slice(0,6).map(function(m){
