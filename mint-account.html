@@ -326,7 +326,8 @@ html.gold-male .sub-chip.off{background:#F3F2F1;color:var(--muted)}
 html.gold-male .stat2 .dl{background:#DCE8DC;color:#47614E}
 html.gold-male .stat2 .box:nth-child(2) .dl{background:#D9E2E8;color:#42586A}
 html.gold-male .stat2 .dl.na{background:var(--stat);color:var(--muted)}
-html.gold-male .stat2 .flame{background:#DCE8DC}
+html.gold-male .stat2 .flame{background:#DCE8DC;width:36px;height:36px}
+html.gold-male .stat2 .lbl{font-size:13.5px}
 html.gold-male .stat2 .flame svg{fill:#47614E}
 html.gold-male .mcell:nth-child(odd){background:#DCE8DC}
 html.gold-male .mcell:nth-child(even){background:#D9E2E8}
@@ -355,12 +356,14 @@ html.gold-male .nav a.on svg{stroke:#2A1E05}
   }
   function apply(){
     var g=window.TRAINEE_GENDER||cachedGender();
-    if(g==='male'){document.documentElement.classList.add('gold-male');return true}
+    if(g==='male'){document.documentElement.classList.add('gold-male');
+      document.querySelectorAll('a[href="mint-home.html"]').forEach(function(a){a.setAttribute('href','gold-home.html')});
+      return true}
     if(g==='female'){document.documentElement.classList.remove('gold-male');return true}
     return false;
   }
   if(!apply()){var n=0,t=setInterval(function(){if(apply()||++n>60)clearInterval(t)},500)}
 })();
 </script>
-<script src="drfit-sync.js?v=1"></script></body>
+<script src="drfit-sync.js?v=2"></script></body>
 </html>
