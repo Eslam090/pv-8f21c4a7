@@ -23,14 +23,14 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-
 .hd2 .back{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow);flex:0 0 auto;text-decoration:none}
 .hd2 .back svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .hd2 .mid{flex:1 1 auto;text-align:center;min-width:0}
-.hd2 h1{margin:0;font-size:21px;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr}
+.hd2 h1{margin:0;font-size:24px;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr}
 .hd2 p{margin:3px 0 0;font-size:12px;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hd2 .ava{position:relative;width:44px;height:44px;border-radius:50%;border:2px solid #D9A441;background:#F6F2EA;overflow:hidden;flex:0 0 auto}
 .hd2 .ava img{position:absolute !important;inset:0 !important;width:100%;height:100%;object-fit:contain;object-position:bottom center;transform:scale(1.15);transform-origin:bottom center}
 .card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:11px;margin:0 0 var(--gap)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:14px;overflow:hidden;background:#EFEDE9}
 .pane{position:relative;background:#EFEDE9;aspect-ratio:5/6;overflow:hidden}
-.pane img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transform:scale(1.5);transform-origin:center}
+.pane img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transform:scale(1.12);transform-origin:center}
 .pane .tag{position:absolute;inset-inline:0;bottom:6px;display:flex;justify-content:center}
 .pane .tag b{background:#fff;color:var(--ink);border-radius:999px;padding:3px 12px;font-size:11px;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.08)}
 .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:9px 0 0}
@@ -66,7 +66,7 @@ h2{margin:0;font-size:15.5px;font-weight:700}
   <div class="hd2">
     <div class="ava" data-char="flex" aria-hidden="true"></div>
     <div class="mid"><h1 id="exName">—</h1><p id="exAr">—</p></div>
-    <a class="back" href="mint-plan.html" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+    <a class="back" href="mint-plan.html" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
   </div>
 
   <div class="card">
@@ -145,9 +145,10 @@ h2{margin:0;font-size:15.5px;font-weight:700}
     else{$('cSets').classList.add('na');$('cSets').querySelector('span').textContent=NA}
     $('cRest').querySelector('span').textContent='راحة 60 ثانية';
     var C=(window.EXCONTENT||{})[slug||''];
-    if(C&&C[0]){$('cMuscle').classList.remove('na');$('cMuscle').querySelector('span').textContent=C[0]}
-    if(C&&C[1]&&C[1].length){
-      $('steps').innerHTML=C[1].map(function(t,i){return '<div class="step"><i>'+(i+1)+'</i><span>'+t+'</span></div>'}).join('');
+    if(C&&C.a){$('exAr').textContent=C.a}
+    if(C&&C.m){$('cMuscle').classList.remove('na');$('cMuscle').querySelector('span').textContent=C.m}
+    if(C&&C.s&&C.s.length){
+      $('steps').innerHTML=C.s.map(function(t,i){return '<div class="step"><i>'+(i+1)+'</i><span>'+t+'</span></div>'}).join('');
     }
     window.__ex={id:hit.id,slug:slug,name:nm};
     document.title=(nm||'تفاصيل التمرين')+' — Dr Fit';
