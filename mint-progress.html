@@ -160,8 +160,8 @@ h2{margin:0;font-size:20px;font-weight:800}
     var M=new Map();
     /* weight_logs is the single source (same as home/account);
        checkins only fill in when there is no weight log at all */
+    CK.forEach(function(x){var v=num(x.weight),d=String(x.week_date||'').slice(0,10);if(v!=null&&d)M.set(d,v)});
     WL.forEach(function(x){var v=num(x.weight),d=String(x.log_date||'').slice(0,10);if(v!=null&&d)M.set(d,v)});
-    if(!M.size)CK.forEach(function(x){var v=num(x.weight),d=String(x.week_date||'').slice(0,10);if(v!=null&&d)M.set(d,v)});
     var pts=Array.from(M.entries()).sort(function(a,b){return a[0]<b[0]?-1:1});
     if(pts.length){
       var last=pts[pts.length-1], first=pts[0];
@@ -335,5 +335,5 @@ html.gold-male .nav a.on svg{stroke:#2A1E05}
   }catch(e){}})();
 })();
 </script>
-<script src="drfit-sync.js?v=2"></script></body>
+<script src="drfit-sync.js?v=3"></script></body>
 </html>
