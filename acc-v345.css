@@ -54,3 +54,7 @@ html body.tg .tg-card-head h1,
 html body.tg .tg-card-head h2,
 html body.tg .tg-card-head h3,
 html body.tg .tg-card-head h4{-webkit-text-fill-color:currentColor !important}
+/* v351 — outrank the injected mint rule that forces display on the app shell */
+html:root:root:root:root:root:root:root:root:root:root body #appMain[hidden],
+html:root:root:root:root:root:root:root:root:root:root body main[hidden],
+html:root:root:root:root:root:root:root:root:root:root body section[hidden]{display:none !important}
