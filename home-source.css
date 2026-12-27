@@ -617,10 +617,8 @@ html.gender-male:not(.gender-female) body.page-gold-home .hw-char2 img.hs-char-s
 
 html.gender-male:not(.gender-female) body.page-gold-home #workoutCard::before{content:none!important;display:none!important;background:none!important}
 
-/* progress arrow on home weight card + tappable meal rows */
+/* tappable meal rows */
 html.gender-male:not(.gender-female) body.page-gold-home .ts-weight{position:relative!important}
-html.gender-male:not(.gender-female) body.page-gold-home .hs-prog-arrow{position:absolute!important;top:8px!important;left:8px!important;width:36px!important;height:36px!important;border-radius:50%!important;background:linear-gradient(180deg,#FBE7AE,#E9B94E)!important;display:grid!important;place-items:center!important;z-index:3!important;box-shadow:0 4px 10px rgba(217,164,65,.35)!important}
-html.gender-male:not(.gender-female) body.page-gold-home .hs-prog-arrow svg{width:18px!important;height:18px!important;fill:none!important;stroke:#2A1E05!important;stroke-width:2.6!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 html.gender-male:not(.gender-female) body.page-gold-home .hm-row{cursor:pointer!important}
 
 html.gender-male:not(.gender-female) body.page-gold-home .hw-char2 img.hs-char-src{width:132px!important;height:200px!important;min-height:200px!important;object-fit:contain!important;object-position:center bottom!important}

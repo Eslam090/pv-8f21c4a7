@@ -96,7 +96,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0px)!important}
 .mint-cal-grid b{font-size:16px!important;font-weight:800!important}
 .mint-cal-grid span{font-size:10.5px!important}
 </style>
-<link rel="stylesheet" href="home-source.css?v=14">
+<link rel="stylesheet" href="home-source.css?v=15">
 </head>
 <span id="mKcal" hidden></span><span id="mLogged" hidden></span>
 <body class="page-gold-home v179-dark tg tg-dark">
@@ -816,7 +816,7 @@ o.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
    water.style.setProperty('min-width','0','important');
    if(!weight.classList.contains('v233-done')){
     var wv=txt('wNow')||'—',wc=txt('wChange');
-    weight.innerHTML='<a class="hs-prog-arrow" href="mint-progress.html" aria-label="تقدمي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><div class="v233-txt"><span class="v233-title">الوزن</span><span class="v233-big"><span id="wNow">'+wv+'</span> <small>كجم</small></span><span class="v233-sub" id="wChange">'+wc+'</span></div><span class="v233-ico"></span>';
+    weight.innerHTML='<div class="v233-txt"><span class="v233-title">الوزن</span><span class="v233-big"><span id="wNow">'+wv+'</span> <small>كجم</small></span><span class="v233-sub" id="wChange">'+wc+'</span></div><span class="v233-ico"></span>';
     weight.classList.add('v233-done');
    }
    if(!water.classList.contains('v233-done')){
