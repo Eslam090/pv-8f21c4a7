@@ -308,5 +308,47 @@ section[data-planfix]{padding:6px 12px}
 /* one photo session, fixed golden tone like home; black/gold outfit accents */
 [data-char]:not(.is-female) img{filter:saturate(.88) hue-rotate(-7deg) brightness(.97) contrast(1.06) drop-shadow(0 6px 10px rgba(120,84,20,.18))}
 </style>
+<style id="gold-glossy-approved">
+/* Eslam approved 2026-12-27: gold primary, mint secondary, sage/slate chips,
+   gold nav active; weekday active sage like the approved screen; male only */
+html.gender-male:not(.gender-female) .hero .btn{background:linear-gradient(180deg,#FBE7AE 0%,#F6D98B 42%,#E9B94E 100%)!important;color:#2A1E05!important;border:1px solid rgba(201,150,39,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(160,110,20,.35),0 8px 18px rgba(217,164,65,.38)!important}
+html.gender-male:not(.gender-female) .hero .btn svg{fill:#2A1E05!important}
+html.gender-male:not(.gender-female) .hero .chip{background:linear-gradient(180deg,#EDF4ED 0%,#DCE8DC 100%)!important;color:#47614E!important;border:1px solid rgba(120,150,120,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(60,80,60,.14),0 3px 8px rgba(80,100,80,.12)}
+html.gender-male:not(.gender-female) .hero .chip:nth-child(2){background:linear-gradient(180deg,#EDF2F6 0%,#D9E2E8 100%)!important;color:#42586A!important;border-color:rgba(110,135,155,.3)}
+html.gender-male:not(.gender-female) .hero .chip svg{stroke:currentColor!important}
+html.gender-male:not(.gender-female) .wk button.on{background:linear-gradient(180deg,#DDEBD9 0%,#B9D3B4 100%)!important;color:#33513B!important;border:1px solid rgba(120,150,120,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(80,120,80,.25),0 6px 14px rgba(110,160,110,.3)!important}
+html.gender-male:not(.gender-female) .ex .rep{background:linear-gradient(180deg,#EDF4ED 0%,#DCE8DC 100%)!important;color:#47614E!important;border:1px solid rgba(120,150,120,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(60,80,60,.14),0 3px 8px rgba(80,100,80,.12)}
+html.gender-male:not(.gender-female) .ex:nth-child(even) .rep{background:linear-gradient(180deg,#EDF2F6 0%,#D9E2E8 100%)!important;color:#42586A!important;border-color:rgba(110,135,155,.3)}
+html.gender-male:not(.gender-female) .sect .exlink{color:#47614E!important}
+html.gender-male:not(.gender-female) .nav a.on{color:#2A1E05!important}
+html.gender-male:not(.gender-female) .nav a.on::before{background:linear-gradient(180deg,#FBE7AE 0%,#F6D98B 42%,#E9B94E 100%)!important;border:1px solid rgba(201,150,39,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(160,110,20,.35),0 8px 18px rgba(217,164,65,.38)}
+</style>
+<script>/* gold-glossy-approved: set html gender class from the same source the
+   character uses (drfit-gender cache / TRAINEE_GENDER / profile), so the
+   male-only gold scope applies and girls are never touched */
+(function(){function apply(g){if(g!=='male'&&g!=='female')return false;
+  var h=document.documentElement;
+  h.classList.toggle('gender-male',g==='male');
+  h.classList.toggle('gender-female',g==='female');return true}
+ function cached(){try{var uid=new URLSearchParams(location.search).get('client');
+   if(!uid){for(var k=0;k<localStorage.length;k++){var key=localStorage.key(k);
+     if(key&&/^sb-.*-auth-token$/.test(key)){var s=JSON.parse(localStorage.getItem(key)||'null');
+       uid=s&&s.user&&s.user.id;break}}}
+   var c=JSON.parse(localStorage.getItem('drfit-gender')||'null');
+   if(uid&&c&&c.id===uid)return c.g}catch(e){}return null}
+ if(apply(window.TRAINEE_GENDER)||apply(cached()))return;
+ var n=0,iv=setInterval(function(){
+   if(apply(window.TRAINEE_GENDER)||apply(cached())||++n>40)clearInterval(iv)},300);
+ (async function(){try{
+   if(!(window.supabase&&window.SB))return;
+   var db=supabase.createClient(SB.url,SB.key,window.SB_OPTS||{});
+   var uid=new URLSearchParams(location.search).get('client');
+   if(!uid){var s=await db.auth.getSession();
+     uid=s&&s.data&&s.data.session&&s.data.session.user&&s.data.session.user.id}
+   if(!uid)return;
+   var pr=await db.from('profiles').select('gender').eq('id',uid).maybeSingle();
+   if(pr&&pr.data)apply(pr.data.gender);
+ }catch(e){}})();
+})();</script>
 </body>
 </html>
