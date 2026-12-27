@@ -897,7 +897,7 @@ o.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
   var tn=(t.match(/[\d.]+/g)||[]).map(Number),nn=(note.match(/[\d.]+/g)||[]).map(Number);
   var cur=tn.length?tn[0]:0,target=tn.length>1?tn[1]:(nn.length?nn[0]:0);
   if(/مسجلتش/.test(t))cur=0;
-  var filled=target>0?Math.max(0,Math.min(8,Math.round(cur/target*8))):0;
+  var filled=Math.max(0,Math.min(8,Math.round(cur*4)));/* cups of 250ml, same count as food page (x/8) */
   var big=document.getElementById('v233WaterBig');
   if(big&&big.textContent!==filled+'/8')big.textContent=filled+'/8';
   document.querySelectorAll('#v233Drops .v236-drop path').forEach(function(d,i){
