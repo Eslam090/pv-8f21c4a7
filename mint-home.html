@@ -141,7 +141,7 @@ body.ready .skel{display:none}
   <a href="mint-home.html" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>الرئيسية</span></a>
   <a href="mint-plan.html"><svg viewBox="0 0 24 24"><path d="M6.8 6.8v10.4M17.2 6.8v10.4M3.9 9.4v5.2M20.1 9.4v5.2M6.8 12h10.4"/></svg><span>التمرين</span></a>
   <a href="mint-diet.html"><svg viewBox="0 0 24 24"><path d="M12 7c-2-3-6-3-7 0-1 3 2 4 2 7a4 4 0 0 0 5 4"/><path d="M12 7c2-3 6-3 7 0 1 3-2 4-2 7a4 4 0 0 1-5 4"/><path d="M12 7v11"/></svg><span>الأكل</span></a>
-  <a href="account.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>حسابي</span></a>
+  <a href="mint-account.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>حسابي</span></a>
 </nav>
 
 <script>
@@ -211,7 +211,7 @@ body.ready .skel{display:none}
         if(wl.data[0].log_date){var dd=String(wl.data[0].log_date).slice(5).replace('-','/'); t('weightSub','آخر تسجيل: '+dd);}
         if(wl.data[1]&&n(wl.data[1].weight)!=null){var dw=(n(wl.data[0].weight)-n(wl.data[1].weight)); t('weightSub','أسبوعيًا: '+(dw>0?'+':'')+dw.toFixed(1)+' كجم');}
       }else if(!wl.error){
-        var wv=document.getElementById('weightV'); if(wv){wv.innerHTML='<a href="account.html" style="display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 6px;border-radius:999px;background:#8ED9BF;color:#0B3A29;font-size:11px;font-weight:700;text-decoration:none;white-space:nowrap;vertical-align:top">سجّل وزنك</a>';}
+        var wv=document.getElementById('weightV'); if(wv){wv.innerHTML='<a href="mint-account.html" style="display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 6px;border-radius:999px;background:#8ED9BF;color:#0B3A29;font-size:11px;font-weight:700;text-decoration:none;white-space:nowrap;vertical-align:top">سجّل وزنك</a>';}
         var ws=document.getElementById('weightSub'); if(ws) ws.textContent='';
       }
     }catch(e){}
