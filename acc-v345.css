@@ -1,0 +1,12 @@
+/* acc-v345 : card headings get room instead of splitting a word.
+   On 360 a card head shares its row with a chip and an icon, and the heading is
+   squeezed to ~45px, which is narrower than one Arabic word. Let the row wrap and
+   give the heading a real minimum width so it wraps at spaces. */
+body.tg .tg-card-head,body .tg-card-head{flex-wrap:wrap !important;row-gap:6px !important}
+body.tg .tg-card-head h1,body.tg .tg-card-head h2,body.tg .tg-card-head h3,
+body .tg-card-head h1,body .tg-card-head h2,body .tg-card-head h3{
+  min-width:min(100%,8.5em) !important;
+  flex:1 1 auto !important;
+  overflow-wrap:normal !important;
+  word-break:keep-all !important;
+}
