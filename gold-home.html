@@ -275,6 +275,10 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0px)!important}
 
   var CID=new URLSearchParams(location.search).get("client")||null;
   var db=null,waterMl=null,waterTargetMl=null,waterBusy=false;
+  /* daily adherence (today only): water + workout + food, each 0..1
+     or null when that part has no plan/data. The home mark averages
+     the available parts, so it rises and falls with the client. */
+  var ADH={water:null,workout:null,food:null};window.__adh=ADH;
 
   function showEmpty(msg){
     if(msg)set("emptyTxt",msg);
@@ -318,6 +322,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0px)!important}
     set("wTxt",logged?litres(waterMl)+(waterTargetMl?" من "+litres(waterTargetMl):"")+" لتر"
       :"لسه مسجلتش مياه النهاردة");
     var wpct=waterTargetMl?Math.min(100,Math.round((waterMl||0)/waterTargetMl*100)):null;
+    ADH.water=waterTargetMl?Math.max(0,Math.min(1,(waterMl||0)/waterTargetMl)):null;
     $("wFill").style.width=(wpct!=null?wpct:0)+"%";
     $("wFill").parentElement.style.display=waterTargetMl?"":"none";
     if($("glassBtn"))$("glassBtn").style.setProperty("--fill",String((wpct||0)/100));
@@ -486,6 +491,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0px)!important}
       SL.forEach(function(r){
         if(String(r.log_date).slice(0,10)===TODAY)doneToday[r.exercise_id]=true});
       var doneCount=g.ex.filter(function(x){return doneToday[x.id]}).length;
+      ADH.workout=/راحة|REST/i.test(g.key+" "+g.label)?1:(g.ex.length?doneCount/g.ex.length:null);
       set("woName",g.label||("يوم "+(idx+1)));
       set("woSub",(g.ex.length===1?"تمرين واحد":g.ex.length===2?"تمرينين":g.ex.length+(g.ex.length<=10?" تمارين":" تمرين"))+" · "+(sets===1?"مجموعة":sets===2?"مجموعتين":sets+(sets<=10?" مجموعات":" مجموعة"))
         +(doneCount?" · أنجزت "+doneCount+" من "+g.ex.length+" اليوم":""));
@@ -573,10 +579,14 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0px)!important}
           if(String(l.log_date).slice(0,10)===TODAY)
             todayLogs[l.meal_id]={done:!!l.done,idx:idx};
         });
+        var adhChecked=0,adhTotal=0;
         ME.forEach(function(meal){
+          adhTotal+=Array.isArray(meal.items)?meal.items.length:0;
           var log=todayLogs[meal.id];if(!log)return;
+          adhChecked+=log.idx.length;
           log.idx.forEach(function(i){consumed+=itemKcal(meal.items[i])});
         });
+        ADH.food=adhTotal?adhChecked/adhTotal:null;
         consumed=Math.round(consumed);
         /* kcalNow lives in a card the mint rebuild removes; mLogged is
            outside it, so the calorie card always reads the real value */
@@ -616,7 +626,9 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0px)!important}
             var wasDone=!!(log&&(log.done||(items.length&&log.idx.length>=items.length)));
             var next=wasDone?[]:items.map(function(_,i){return i});
             var mk2=items.reduce(function(a,it){return a+itemKcal(it)},0);
-            var prev=consumedNow;
+            var prev=consumedNow,prevChecked=adhChecked;
+            adhChecked=Math.max(0,Math.min(adhTotal,adhChecked+(wasDone?-(log?log.idx.length:items.length):(items.length-(log?log.idx.length:0)))));
+            ADH.food=adhTotal?adhChecked/adhTotal:null;
             consumedNow=Math.max(0,Math.round(consumedNow+(wasDone?-mk2:mk2)));
             var paint=function(doneNow,cons){
               row.classList.toggle("is-done",doneNow);row.classList.remove("is-partial");
@@ -624,14 +636,14 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0px)!important}
               var ck=row.querySelector(".hm-check");
               if(ck)ck.innerHTML=doneNow?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':"";
               set("mLogged",String(cons));set("kcalNow",String(cons));
-              try{localStorage.setItem("drfit-sync",String(Date.now()))}catch(e){}
             };
             paint(!wasDone,consumedNow);
             try{
               var r=await db.from("diet_logs").upsert({client_id:CID,meal_id:meal.id,log_date:TODAY,done:!wasDone,items_done:next},{onConflict:"client_id,meal_id,log_date"});
               if(r&&r.error)throw r.error;
               todayLogs[meal.id]={done:!wasDone,idx:next};
-            }catch(e){consumedNow=prev;paint(wasDone,prev);}
+              if(window.__drfitMark)window.__drfitMark();
+            }catch(e){consumedNow=prev;adhChecked=prevChecked;ADH.food=adhTotal?adhChecked/adhTotal:null;paint(wasDone,prev);}
             busy=false;
           };
           row.addEventListener("click",toggle);
@@ -778,7 +790,9 @@ o.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
   if(!main.querySelector('.mint-card')){
    var cal=document.createElement('section');cal.className='mint-card';
    cal.setAttribute('aria-label','سعرات النهارده');
-   cal.innerHTML='<h2>سعرات النهارده</h2><div class="mint-cal-grid"><div><span>الهدف</span><b data-k="goal">—</b></div><div><span>اتسجل</span><b data-k="logged">—</b></div><div><span>المتبقي</span><b data-k="left">—</b></div></div><div class="hs-bar-row"><p data-k="pct"></p><div class="mint-bar"><i></i></div></div><p class="hs-cal-note" data-k="note"></p>';
+   cal.innerHTML='<h2>سعرات النهارده</h2><div class="mint-cal-grid"><div><span>الهدف</span><b data-k="goal">—</b></div><div><span>اتسجل</span><b data-k="logged">—</b></div><div><span>المتبقي</span><b data-k="left">—</b></div></div><div class="hs-bar-row"><p data-k="pct"></p><div class="mint-bar"><i></i></div></div><p class="hs-cal-note" data-k="note"></p>'
+   +'<div class="hs-adh" aria-label="التزام النهارده"><div class="hs-adh-head"><span>التزام النهارده</span><b data-adh="pct">—</b></div><div class="hs-adh-bar"><i data-adh="bar"></i></div><div class="hs-adh-chips"><span data-adh="water">الميه —</span><span data-adh="workout">التمرين —</span><span data-adh="food">الأكل —</span></div></div>'
+   +'<style>.hs-adh{margin-top:12px;padding-top:12px;border-top:1px solid #F0E9DA}.hs-adh-head{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:800;color:#2E2F34}.hs-adh-head b{font-size:20px;font-weight:900;color:#8A6414;direction:ltr}.hs-adh-bar{height:10px;border-radius:999px;background:#ECECEC;overflow:hidden;margin:8px 0}.hs-adh-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(180deg,#FBE7AE,#E9B94E);transition:width .4s ease}.hs-adh-chips{display:flex;gap:6px}.hs-adh-chips span{flex:1;text-align:center;font-size:12px;font-weight:700;color:#2E2F34;background:#F4F4F4;border-radius:999px;padding:5px 2px;white-space:nowrap}</style>';
    main.insertBefore(cal,main.firstChild);
    var cg=cal.querySelector('.mint-cal-grid');
    if(cg){cg.style.setProperty('display','grid','important');cg.style.setProperty('grid-template-columns','repeat(3,minmax(0,1fr))','important');cg.style.setProperty('gap','8px','important');}
@@ -863,6 +877,20 @@ o.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
    var p=cal.querySelector('[data-k="pct"]'),ph='<b dir="ltr">'+pct+'%</b>';
    if(p&&p.innerHTML!==ph)p.innerHTML=ph;
    set('note',pct>0?'أحسنت .. قريب من هدفك':'لسه ما سجلتش النهارده');
+   /* daily adherence mark: average of today's water/workout/food;
+      rises and falls live as the client logs or unlogs each part */
+   var adh=window.__adh||{},parts=[];
+   [['water','الميه'],['workout','التمرين'],['food','الأكل']].forEach(function(k){
+     var v=adh[k[0]],e=cal.querySelector('[data-adh="'+k[0]+'"]');
+     var t=k[1]+' '+(v==null?'—':Math.round(v*100)+'%');
+     if(e&&e.textContent!==t)e.textContent=t;
+     if(v!=null)parts.push(v);
+   });
+   var ap=parts.length?Math.round(parts.reduce(function(a,b){return a+b},0)/parts.length*100):null;
+   var ae=cal.querySelector('[data-adh="pct"]'),at=ap==null?'—':ap+'%';
+   if(ae&&ae.textContent!==at)ae.textContent=at;
+   var ab=cal.querySelector('[data-adh="bar"]');
+   if(ab&&ab.style.width!==((ap||0)+'%'))ab.style.width=(ap||0)+'%';
   }
   /* water mirror: real litres from #wTxt/#wNote -> x/8 + mint drops */
   var t=txt('wTxt'),note=txt('wNote');
