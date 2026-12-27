@@ -4,10 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>الأكل — Dr Fit</title>
-<!-- food-fix-360: water counter out of 8 like source, short 2x2 meal cards -->
+<!-- srcfix-20261227: source presence at 360 (big ring/drops/plates/cart), nav 4, checked food counts in kcal -->
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#F7F4EF">
 <link rel="icon" href="favicon-drfit.ico?v=drfit3">
+<link rel="manifest" href="manifest-trainee.json?v=drfit5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dr Fit">
+<link rel="apple-touch-icon" sizes="180x180" href="drfit-icon-180.png?v=drfit3">
 <link rel="stylesheet" href="readex-pro.css?v=1">
 <script src="supabase-v180.js?v=180"></script>
 <script src="config.js?v=icons3"></script>
@@ -52,28 +56,28 @@ button:disabled{cursor:default;opacity:.55}
 .mbar{direction:ltr;height:9px;border-radius:999px;background:var(--track);overflow:hidden}
 .mbar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(180deg,#BDEBD5,var(--mint-deep));transition:width .35s}
 .divider{width:1px;align-self:stretch;background:var(--line);flex:0 0 auto}
-.ring{width:122px;height:122px;flex:0 0 auto;display:grid;place-items:center;position:relative}
+.ring{width:130px;height:130px;flex:0 0 auto;display:grid;place-items:center;position:relative}
 .ring .rgsvg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .ring .rgt{fill:none;stroke:#EFEFEF;stroke-width:13}
 .ring .rgp{fill:none;stroke:var(--mint-deep);stroke-width:13;stroke-linecap:round;transition:stroke-dashoffset .35s}
 .ring .in{position:relative;text-align:center;line-height:1.12;padding:0 8px}
-.ring b{display:block;font-size:29px;font-weight:700;font-variant-numeric:tabular-nums}
+.ring b{display:block;font-size:31px;font-weight:700;font-variant-numeric:tabular-nums}
 .ring b.na{font-size:14px;color:var(--muted);font-weight:600}
 .ring .pair{font-size:13.5px;color:var(--ink)}
 .ring small{display:block;font-size:12px;font-weight:600;margin-top:1px}
 
 /* water row: count right, drops center, +cup pill left */
-.water{display:flex;align-items:center;gap:7px;padding:8px 14px}
+.water{display:flex;align-items:center;gap:6px;padding:9px 13px}
 .water .wval{flex:0 0 auto;text-align:center;min-width:46px}
-.water .val{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;unicode-bidi:isolate;line-height:1.15}
+.water .val{font-size:25px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;unicode-bidi:isolate;line-height:1.15}
 .water .val.na{font-size:14px;color:var(--muted)}
 .water .lbl{font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap}
 .water .wnote{font-size:9.5px;font-weight:600;color:var(--muted);white-space:nowrap;line-height:1.3}
 .water .wnote:empty{display:none}
 .water .drops{direction:ltr;display:flex;align-items:center;justify-content:center;gap:3px;flex:1 1 auto;min-width:0;border-inline-end:1px solid var(--line);padding-inline-end:7px}
-.water .drops svg{width:18px;height:25px;flex:0 1 18px;min-width:10px;display:block}
+.water .drops svg{width:19px;height:27px;flex:0 1 19px;min-width:10px;display:block}
 .water .btnw{flex:0 0 auto;min-height:48px;border:0;border-radius:999px;padding:0;background:transparent;color:var(--mint-ink);font-size:13px;font-weight:700;display:inline-flex;align-items:center}
-.water .btnw span{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 10px;white-space:nowrap;border-radius:999px;background:var(--gloss);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 4px 10px rgba(90,180,145,.28)}
+.water .btnw span{display:inline-flex;align-items:center;gap:4px;min-height:38px;padding:0 11px;white-space:nowrap;border-radius:999px;background:var(--gloss);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 4px 10px rgba(90,180,145,.28)}
 .water .btnw b{font-size:17px;line-height:1}
 
 /* meals 2x2 short like the source: title, light plate, item+grams on ONE line
@@ -81,30 +85,30 @@ button:disabled{cursor:default;opacity:.55}
    4 rows so every real item stays checkable without stretching the card */
 .meals{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:10px}
 .mcard{position:relative;min-width:0;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:7px 9px 9px;display:flex;flex-direction:column}
-.mhead{position:relative;display:flex;align-items:center;justify-content:center;min-height:42px;padding-inline-start:36px}
-.mcard h3{margin:0;font-size:17px;font-weight:700;text-align:center;line-height:1.3;white-space:nowrap}
-.mhead .plate{position:absolute;inset-inline-start:0;top:0;width:54px;height:42px;object-fit:contain;display:block;clip-path:inset(9% 0 0 0)}
-.mlist{display:flex;flex-direction:column;margin:2px 0 7px;max-height:98px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--mint) transparent}
+.mhead{position:relative;display:flex;align-items:center;justify-content:center;min-height:50px;padding-inline-start:56px}
+.mcard h3{margin:0;font-size:15.5px;font-weight:700;text-align:center;line-height:1.3;white-space:nowrap}
+.mhead .plate{position:absolute;inset-inline-start:-2px;top:-2px;width:60px;height:50px;object-fit:contain;display:block;clip-path:inset(9% 0 0 0)}
+.mlist{display:flex;flex-direction:column;margin:2px 0 8px;max-height:126px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--mint) transparent}
 .mlist::-webkit-scrollbar{width:3px}
 .mlist::-webkit-scrollbar-thumb{background:var(--mint);border-radius:99px}
-.mitem{display:flex;flex-direction:row-reverse;align-items:center;gap:6px;width:100%;min-height:28px;padding:0;background:none;border:0;text-align:left;color:var(--ink);flex:0 0 auto}
-.mitem .ck{width:19px;height:19px;flex:0 0 auto;border-radius:50%;border:1.6px solid #C9C9CE;background:#fff;display:grid;place-items:center}
+.mitem{display:flex;flex-direction:row-reverse;align-items:center;gap:6px;width:100%;min-height:31px;padding:0;background:none;border:0;text-align:left;color:var(--ink);flex:0 0 auto}
+.mitem .ck{width:21px;height:21px;flex:0 0 auto;border-radius:50%;border:1.6px solid #C9C9CE;background:#fff;display:grid;place-items:center}
 .mitem .ck svg{width:11px;height:11px;display:none}
 .mitem.on .ck{background:#57C79E;border-color:#57C79E}
 .mitem.on .ck svg{display:block}
-.mitem .tx{flex:1 1 auto;min-width:0;display:flex;align-items:baseline;gap:4px;font-size:11.5px;font-weight:600;line-height:1.25;text-align:left;white-space:nowrap}
+.mitem .tx{flex:1 1 auto;min-width:0;display:flex;align-items:baseline;gap:4px;font-size:12px;font-weight:600;line-height:1.25;text-align:left;white-space:nowrap}
 .mitem .tx .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mitem .tx em{font-style:normal;font-size:10px;font-weight:600;color:var(--muted);white-space:nowrap;flex:0 0 auto}
-.mpill{align-self:center;margin-top:auto;min-width:92px;text-align:center;background:var(--gloss);color:var(--mint-ink);border-radius:999px;padding:4px 9px;font-size:12.5px;font-weight:700;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.75)}
+.mpill{align-self:center;margin-top:auto;min-width:104px;text-align:center;background:var(--gloss);color:var(--mint-ink);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:700;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.75)}
 .mempty{font-size:12px;color:var(--muted);line-height:1.6;padding:4px 0}
 
 /* grocery list: 4 compact rows visible, the rest scroll inside; cart PNG left like the source */
-.shop{display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:8px;padding:11px 14px}
-.shop h2{margin:0 0 2px;font-size:17px;font-weight:700}
-.grows{max-height:88px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--mint) transparent;padding-inline-end:2px}
+.shop{display:grid;grid-template-columns:minmax(0,1fr) 80px;gap:8px;padding:12px 14px}
+.shop h2{margin:0 0 2px;font-size:18px;font-weight:700}
+.grows{max-height:108px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--mint) transparent;padding-inline-end:2px}
 .grows::-webkit-scrollbar{width:4px}
 .grows::-webkit-scrollbar-thumb{background:var(--mint);border-radius:99px}
-.grow{display:flex;align-items:center;gap:8px;width:100%;min-height:24px;padding:1px 0;background:none;border:0;border-bottom:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--ink);text-align:right}
+.grow{display:flex;align-items:center;gap:8px;width:100%;min-height:27px;padding:1px 0;background:none;border:0;border-bottom:1px solid var(--line);font-size:14px;font-weight:600;color:var(--ink);text-align:right}
 .grow:last-child{border-bottom:0}
 .grow .bx{width:18px;height:18px;flex:0 0 auto;border-radius:6px;border:1.6px solid #C9C9CE;background:#fff;display:grid;place-items:center}
 .grow .bx svg{width:11px;height:11px;display:none}
@@ -113,7 +117,7 @@ button:disabled{cursor:default;opacity:.55}
 .grow.on .tx{color:var(--muted);text-decoration:line-through}
 .grow .tx{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
 .cart{display:grid;place-items:center}
-.cart img{width:62px;height:58px;object-fit:contain;display:block}
+.cart img{width:80px;height:74px;object-fit:contain;display:block}
 .gnote{color:var(--muted);font-size:13px;margin:6px 0;line-height:1.6}
 .empty{grid-column:1/-1;padding:18px 10px;text-align:center;color:var(--muted);font-size:14px;line-height:1.8;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow)}
 
