@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="drfit-theme">
 <head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -27,7 +27,7 @@ html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn s
 html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn i{font-size:15px!important;line-height:1.4!important;font-style:normal!important;color:#3d2f08!important}
 </style>
 
-<link rel="stylesheet" href="mint-v243.css?v=248"><style id="hm-css">
+<link rel="stylesheet" href="theme-v301.css?v=1"><style id="hm-css">
 .hw-card{background:#fff;border:1px solid #E3ECE6;border-radius:22px;padding:14px 14px 16px;box-shadow:0 6px 18px rgba(31,58,45,.06);margin:0 0 14px;display:block}
 .hw-top{display:flex;align-items:flex-start;gap:10px;direction:rtl;min-height:92px}
 .hw-text{flex:1 1 auto;min-width:0}
@@ -66,16 +66,18 @@ html:root:root:root.gender-male body.page-gold-home #workoutCard .tg-wo-bigbtn i
 .tg-nav{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 6px)!important}
 body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0px)!important}
 
-/* home workout card: character column + content column, per the source screen */
-.hw-card{display:grid!important;grid-template-columns:104px 1fr;column-gap:10px;align-items:start;direction:ltr}
-.hw-char2{grid-column:1;grid-row:1/span 3;align-self:end;width:104px;min-height:120px;display:flex;align-items:flex-end;justify-content:center;overflow:visible}
-.hw-char2 img{display:block;width:104px!important;height:auto!important;max-height:190px!important;object-fit:contain!important;object-position:bottom center!important}
-.hw-top{grid-column:2;grid-row:1;min-height:0!important;direction:rtl}
+/* home workout card: fixed character column, text column with real width, full-width button under both */
+.hw-card{display:grid!important;grid-template-columns:106px minmax(0,1fr);column-gap:12px;align-items:start;direction:ltr;padding:14px 14px 16px!important}
+.hw-char2{grid-column:1;grid-row:1;align-self:start;width:106px;min-height:124px;display:flex;align-items:flex-start;justify-content:center;overflow:visible;padding-top:8px;box-sizing:border-box}
+.hw-char2 img{display:block;width:106px!important;height:auto!important;max-height:172px!important;object-fit:contain!important;object-position:top center!important}
+.hw-top{grid-column:2;grid-row:1;min-height:0!important;min-width:0!important;direction:rtl;display:block!important;padding:0!important}
+.hw-text{min-width:0!important;width:100%}
+.hw-title{font-size:14.5px!important;line-height:1.65!important;white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important;margin:0!important}
+.hw-sub{font-size:11.5px!important;line-height:1.75!important;white-space:normal!important;overflow-wrap:break-word!important;margin-top:6px!important}
+.hw-pill{margin-top:8px!important}
 .hw-details{display:none!important}
-.hw-btn{grid-column:2;grid-row:2;margin-top:10px;direction:rtl}
-.hw-fig{grid-column:2;grid-row:3;direction:rtl}
-.hw-title{font-size:15px!important}
-.hw-sub{font-size:11.5px!important}
+.hw-btn{grid-column:1/-1!important;grid-row:2!important;width:100%!important;margin-top:14px!important;direction:rtl;box-sizing:border-box}
+.hw-fig{grid-column:1/-1!important;grid-row:3!important;direction:rtl}
 /* water card: bottle + «الميه 6/8» + droplets, as in the source screen */
 #waterCard{display:grid!important;grid-template-columns:44px 1fr;column-gap:8px;align-items:center;padding:10px 10px 8px!important;height:auto!important;min-height:104px}
 #waterCard .tg-glass-btn{display:flex!important;grid-column:1;grid-row:1/span 2;width:44px!important;height:60px!important;min-height:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
@@ -643,11 +645,12 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0px)!important}
 <script defer src="female-ui.js?v=205"></script>
 <script>/* v193 perf: girls-only bundles load only for female accounts */(function(){function go(){["rose-char-v189.js?v=189","girls-fix-v190.js?v=190","girls-fix-v191.js?v=191","girls-food-v194.js?v=194"].forEach(function(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s);});}if(document.documentElement.classList.contains("gender-female"))go();else{var o=new MutationObserver(function(){if(document.documentElement.classList.contains("gender-female")){o.disconnect();go();}});o.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});setTimeout(function(){o.disconnect();},30000);}})();</script>
 
-<script src="mint-v243.js?v=248"></script><script>
+<script src="mint-v303.js?v=1"></script><script>
 (function(){var n=0,iv=setInterval(function(){var s=document.querySelector("#heroChar img"),d=document.getElementById("hwChar");
 if(s&&d&&!d.firstChild){var i=s.cloneNode(true);i.removeAttribute("id");d.appendChild(i);}
 if((s&&d&&d.firstChild)||++n>60)clearInterval(iv);},200);})();
 </script>
+<script src="her-char-v305.js?v=1"></script>
 <style id="hm360-css">
 /* male home 360: character left in workout card, water one row */
 html.gender-male body.page-gold-home .hw-card{direction:ltr!important;grid-template-columns:96px minmax(0,1fr)!important;column-gap:8px!important}
