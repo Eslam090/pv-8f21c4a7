@@ -150,7 +150,7 @@ body.ready .skel{display:none}
     var nm=(p&&(p.name||p.full_name||p.first_name))||'';
     t('hi', nm?('إزيك يا '+String(nm).split(' ')[0]):'إزيك');
     var tgt=null, planRow=null;
-    try{var dpl=await db.from('diet_plans').select('kcal,protein_g,carbs_g,fat_g').eq('client_id',u.id).order('created_at',{ascending:false}).limit(1); if(dpl.data&&dpl.data[0]){planRow=dpl.data[0]; tgt=n(planRow.kcal);} }catch(e){}
+    try{var dpl=await db.from('diet_plans').select('id,kcal,protein_g,carbs_g,fat_g').eq('client_id',u.id).order('created_at',{ascending:false}).limit(1); if(dpl.data&&dpl.data[0]){planRow=dpl.data[0]; tgt=n(planRow.kcal);} }catch(e){}
     if(tgt==null){try{var ct=await db.from('coach_targets').select('*').eq('client_id',u.id).maybeSingle(); if(ct.data) tgt=n(ct.data.kcal);}catch(e){}}
     var logged=null, loggedErr=false;
     try{
