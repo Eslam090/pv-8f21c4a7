@@ -32,8 +32,8 @@ body.ready .wrap{opacity:1}
 .sum{display:flex;align-items:center;gap:16px}
 .ring{width:100px;height:100px;flex:0 0 auto;display:grid;place-items:center;position:relative}
 .ring .rgsvg{position:absolute;inset:0;width:132px;height:132px;transform:rotate(-90deg)}
-.ring .rgt{fill:none;stroke:var(--stat);stroke-width:17.8}
-.ring .rgp{fill:none;stroke:var(--ring);stroke-width:17.8;stroke-linecap:round;stroke-dasharray:376.99;stroke-dashoffset:376.99;transition:stroke-dashoffset .35s}
+.ring .rgt{fill:none;stroke:var(--stat);stroke-width:13.5}
+.ring .rgp{fill:none;stroke:var(--ring);stroke-width:13.5;stroke-linecap:round;stroke-dasharray:271.75;stroke-dashoffset:271.75;transition:stroke-dashoffset .35s}
 .ring .in{position:relative;text-align:center;line-height:1.1}
 .ring b.na{font-size:15px;color:var(--muted);font-weight:600}
 .ring b{display:block;font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
@@ -100,7 +100,7 @@ body.ready .wrap{opacity:1}
         <div class="mrow"><div class="mtop"><span class="mname">كارب</span><span class="pair" id="pairC"></span></div><div class="mbar"><i id="barC"></i></div></div>
         <div class="mrow"><div class="mtop"><span class="mname">دهون</span><span class="pair" id="pairF"></span></div><div class="mbar"><i id="barF"></i></div></div>
       </div>
-      <div class="ring" id="ring"><svg class="rgsvg" viewBox="0 0 132 132" aria-hidden="true"><circle class="rgt" cx="66" cy="66" r="60"></circle><circle class="rgp" id="ringArc" cx="66" cy="66" r="60"></circle></svg><div class="in"><b id="kNow">…</b><span class="pair" id="kPair"></span><small>سعرة</small></div></div>
+      <div class="ring" id="ring"><svg class="rgsvg" viewBox="0 0 100 100" aria-hidden="true"><circle class="rgt" cx="50" cy="50" r="43.25"></circle><circle class="rgp" id="ringArc" cx="50" cy="50" r="43.25"></circle></svg><div class="in"><b id="kNow">…</b><span class="pair" id="kPair"></span><small>سعرة</small></div></div>
     </div>
   </section>
 
@@ -167,7 +167,7 @@ body.ready .wrap{opacity:1}
     var tgt=plan?num(plan.kcal):null;
     if(loggedErr){ $('kNow').textContent='مش متاح'; $('kNow').className='na'; $('kPair').innerHTML=''; $('sub').textContent='مش قادرين نجيب المسجل دلوقتي.'; }
     else $('kNow').textContent=fmt(sum.kcal);
-    if(!loggedErr&&tgt){$('kPair').innerHTML='<i>/</i><span>'+fmt(tgt)+'</span>';var pct=Math.max(0,Math.min(100,Math.round(sum.kcal/tgt*100)));var C=2*Math.PI*60;var arc=$('ringArc');if(arc)arc.style.strokeDashoffset=String(C*(1-pct/100));}
+    if(!loggedErr&&tgt){$('kPair').innerHTML='<i>/</i><span>'+fmt(tgt)+'</span>';var pct=Math.max(0,Math.min(100,Math.round(sum.kcal/tgt*100)));var C=2*Math.PI*43.25;var arc=$('ringArc');if(arc)arc.style.strokeDashoffset=String(C*(1-pct/100));}
     else if(!loggedErr){$('kPair').innerHTML='';}
     var rows=[['P','protein_g',sum.p],['C','carbs_g',sum.c],['F','fat_g',sum.f]];
     rows.forEach(function(r){
