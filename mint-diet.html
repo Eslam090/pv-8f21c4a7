@@ -56,16 +56,20 @@ body.ready .wrap{opacity:1}
 .mcard h3{margin:0 0 6px;font-size:14.5px;font-weight:700;text-align:center}
 .mcard ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
 .mcard li{display:flex;align-items:center;gap:6px;font-size:12.5px;line-height:1.5;color:#3B424C}
-.mcard li i{width:15px;height:15px;border-radius:50%;border:1.5px solid #CFCFD4;flex:0 0 auto}
-.mcard li.on i{background:var(--mint);border-color:var(--mint)}
+.mcard li i{width:16px;height:16px;border-radius:50%;border:1.5px solid #CFCFD4;flex:0 0 auto;display:grid;place-items:center}
+.mcard li i svg{width:11px;height:11px;display:none}
+.mcard li.on i svg{display:block}
+.mcard li.on i{background:#57C79E;border-color:#57C79E}
 .mcard .pill{display:block;margin-top:6px;text-align:center;background:var(--mint-soft);color:var(--mint-ink);border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:700}
 .shophead{display:flex;align-items:center;gap:8px;margin:0 0 8px}
 .shophead h2{margin:0;font-size:17px}
 .grows{display:flex;flex-direction:column}
 .grow{display:flex;align-items:center;gap:9px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:13.5px;cursor:pointer}
 .grow:last-child{border-bottom:0}
-.grow i{width:17px;height:17px;border-radius:5px;border:1.5px solid #CFCFD4;flex:0 0 auto}
-.grow.on i{background:var(--mint);border-color:var(--mint)}
+.grow i{width:17px;height:17px;border-radius:5px;border:1.5px solid #CFCFD4;flex:0 0 auto;display:grid;place-items:center}
+.grow i svg{width:12px;height:12px;display:none}
+.grow.on i svg{display:block}
+.grow.on i{background:#57C79E;border-color:#57C79E}
 .grow.on span{color:var(--muted);text-decoration:line-through}
 .gnote{color:var(--muted);font-size:13px;margin:2px 0}
 .empty{padding:14px 8px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.7}
@@ -97,12 +101,12 @@ body.ready .wrap{opacity:1}
 
   <section class="card">
     <div class="water">
-      <button class="btnw" type="button">+ كوباية</button>
-      <div class="drops" id="drops"></div>
       <div style="text-align:center">
         <div class="val" id="wVal">—</div>
         <div class="lbl">كوبيات الميه</div>
       </div>
+      <div class="drops" id="drops"></div>
+      <button class="btnw" type="button">+ كوباية</button>
     </div>
   </section>
 
@@ -177,7 +181,7 @@ body.ready .wrap{opacity:1}
     for(var i=0;i<8;i++){var d=document.createElement('i');if(cups!=null&&i<cups)d.className='on';drops.appendChild(d);}
     if(meals.length){
       $('meals').innerHTML=meals.map(function(m){
-        var items=(m.items||[]).slice(0,6).map(function(it){return '<li class="on"><i></i><span>'+String(it.name||'').replace(/</g,'&lt;')+'</span></li>';}).join('');
+        var items=(m.items||[]).slice(0,6).map(function(it){return '<li class="on"><span>'+String(it.name||'').replace(/</g,'&lt;')+'</span><i><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.4 6.2l2.3 2.3 4.9-5" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></i></li>';}).join('');
         var kc=(m.items||[]).reduce(function(a,it){return a+(num(it.kcal)||0);},0);
         return '<div class="mcard"><h3>'+String(m.name||'').replace(/</g,'&lt;')+'</h3><ul>'+items+'</ul><span class="pill">'+Math.round(kc)+' سعره</span></div>';
       }).join('');
@@ -190,7 +194,7 @@ body.ready .wrap{opacity:1}
       if(!names.length){ gb.innerHTML='<p class="gnote">لسه مفيش أصناف في خطتك.</p>'; }
       else{
         var st={}; try{ st=JSON.parse(localStorage.getItem('mgrc_'+u.id)||'{}'); }catch(e){}
-        gb.innerHTML=names.map(function(nm,i){return '<div class="grow'+(st[i]?' on':'')+'" data-i="'+i+'"><i></i><span>'+nm.replace(/</g,'&lt;')+'</span></div>';}).join('');
+        gb.innerHTML=names.map(function(nm,i){return '<div class="grow'+(st[i]?' on':'')+'" data-i="'+i+'"><span>'+nm.replace(/</g,'&lt;')+'</span><i><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.4 6.2l2.3 2.3 4.9-5" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>';}).join('');
         gb.querySelectorAll('.grow').forEach(function(el){ el.addEventListener('click',function(){ var i=el.getAttribute('data-i'); var cur={}; try{cur=JSON.parse(localStorage.getItem('mgrc_'+u.id)||'{}');}catch(e){} cur[i]=!cur[i]; try{localStorage.setItem('mgrc_'+u.id,JSON.stringify(cur));}catch(e){} el.classList.toggle('on'); }); });
       }
     }catch(e){}
