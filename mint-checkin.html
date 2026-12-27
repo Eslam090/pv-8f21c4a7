@@ -330,5 +330,66 @@ h2{margin:0;font-size:15.5px;font-weight:700}
 })();
 </script>
 <script src="hero-char.js?v=24"></script>
-<script src="drfit-sync.js?v=3"></script></body>
+<script src="drfit-sync.js?v=3"></script><style id="gold-male-design">
+/* approved gold glossy design (male only, scoped html.gold-male) — same tokens as mint-account/mint-progress/mint-exercise */
+html.gold-male{--bg:#F7F4EF;--r:24px;--mint:#DCE8DC;--mint-ink:#47614E;--mint-soft:#DCE8DC;--gold-ink:#2A1E05;--sage:#DCE8DC;--sage-ink:#47614E;--slate:#D9E2E8;--slate-ink:#42586A}
+html.gold-male body{background:#F7F4EF}
+html.gold-male .card{border-radius:24px}
+html.gold-male .pill{background:#DCE8DC;color:#47614E}
+html.gold-male .pill.gray{background:var(--stat);color:var(--muted)}
+html.gold-male .nav a.on,html.gold-male .nav a.lit{color:#2A1E05;font-weight:800}
+html.gold-male .nav a.on::before,html.gold-male .nav a.lit::before{background:linear-gradient(180deg,#FBE7AE 0%,#F6D98B 42%,#E9B94E 100%);border:1px solid rgba(176,132,32,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 5px rgba(146,104,16,.35),0 8px 18px rgba(201,150,39,.38)}
+html.gold-male .nav a.on svg,html.gold-male .nav a.lit svg{stroke:#2A1E05}
+html.gold-male .bar i{background:linear-gradient(90deg,#F6D98B,#E9B94E)}
+html.gold-male .save{background:linear-gradient(180deg,#FBE7AE 0%,#F6D98B 42%,#E9B94E 100%);color:#2A1E05;border:1px solid rgba(176,132,32,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 5px rgba(146,104,16,.35),0 8px 18px rgba(201,150,39,.38);font-weight:800}
+html.gold-male .save svg{stroke:#2A1E05}
+html.gold-male .energy input:checked+span{background:linear-gradient(180deg,#FBE7AE 0%,#F6D98B 42%,#E9B94E 100%);border-color:rgba(176,132,32,.45);color:#2A1E05;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 5px rgba(146,104,16,.35),0 8px 18px rgba(201,150,39,.38)}
+html.gold-male .energy input:focus-visible+span{outline:2px solid #E9B94E}
+html.gold-male .adh input[type=range]{accent-color:#E9B94E}
+html.gold-male .slot span{background:#DCE8DC;color:#47614E}
+html.gold-male .msg{color:#47614E}
+html.gold-male .link{color:#47614E}
+</style>
+<script>
+/* gold glossy design: male trainees only; girls never get the class.
+   Authoritative gender = profiles.gender of CID (?client= preview or own
+   session; session mandatory). The drfit-gender cache is only a provisional
+   paint when its id matches CID, and the profile fetch always overrides it,
+   so a stale/mismatched cache can no longer leave a male page mint. */
+(function(){
+  function apply(g){
+    if(g!=='male'&&g!=='female')return false;
+    var h=document.documentElement;
+    window.TRAINEE_GENDER=g;
+    h.classList.toggle('gold-male',g==='male');
+    h.classList.toggle('gender-male',g==='male');
+    h.classList.toggle('gender-female',g==='female');
+    h.classList.remove('gender-pending');
+    if(g==='male'){document.querySelectorAll('a[href^="mint-home.html"]').forEach(function(a){a.setAttribute('href',a.getAttribute('href').replace('mint-home.html','gold-home.html'))});}
+    return true;
+  }
+  window.__drfitApplyGender=apply;
+  function sessUser(){
+    try{for(var k=0;k<localStorage.length;k++){var key=localStorage.key(k);
+      if(key&&/^sb-.*-auth-token$/.test(key)){var s=JSON.parse(localStorage.getItem(key)||'null');
+        return s&&s.user&&s.user.id}}}catch(e){}
+    return null;
+  }
+  var CID=window.TG_CID||new URLSearchParams(location.search).get('client')||sessUser();
+  try{var c=JSON.parse(localStorage.getItem('drfit-gender')||'null');
+    if(CID&&c&&c.id===CID)apply(c.g);}catch(e){}
+  (async function(){try{
+    if(!(window.supabase&&window.SB))return;
+    var db=supabase.createClient(SB.url,SB.key,window.SB_OPTS||{});
+    var s=await db.auth.getSession();
+    var u=s&&s.data&&s.data.session&&s.data.session.user;
+    if(!u)return; /* session mandatory: no gold from ?client= alone */
+    var cid=window.TG_CID||new URLSearchParams(location.search).get('client')||u.id;
+    var pr=await db.from('profiles').select('gender').eq('id',cid).maybeSingle();
+    var g=pr&&pr.data&&pr.data.gender;
+    if(apply(g)){try{localStorage.setItem('drfit-gender',JSON.stringify({id:cid,g:g}))}catch(e){}}
+  }catch(e){}})();
+})();
+</script>
+</body>
 </html>
