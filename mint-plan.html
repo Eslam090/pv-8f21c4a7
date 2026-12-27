@@ -21,12 +21,14 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-
 body.ready .wrap{opacity:1}
 .skel{position:fixed;inset:0;background:var(--bg);z-index:5}body.ready .skel{display:none}
 .hd{display:flex;align-items:flex-start;gap:12px;height:78px;padding:0}
-.hd .back{order:3;width:52px;height:52px;margin-inline-end:18px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow);border:0}
-.hd .back svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:2}
+.hd .bell{order:3;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow);text-decoration:none;flex:0 0 auto}
+.hd .bell svg{width:21px;height:21px;stroke:var(--ink);fill:none;stroke-width:1.8}
+.hd .ava{order:1;width:46px;height:46px;border-radius:50%;overflow:hidden;border:2px solid #D9A441;background:#F6F2EA;flex:0 0 auto;display:grid;place-items:center;margin-inline-start:2px}
+.hd .ava img{width:100%;height:100%;object-fit:cover;object-position:top center;transform:scale(1.55);transform-origin:top center}
 .hd .mid{order:2;flex:1 1 auto;text-align:center;position:relative;padding-top:18px}
 .hd .hi{font-size:27px;font-weight:700;margin:0;line-height:1.25}
 .hd .sub{font-size:12px;font-weight:500;color:var(--muted);margin:2px 0 0;white-space:nowrap}
-.hd .dr{order:1;width:39px;height:39px;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;margin-inline-start:5px}
+
 .card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;margin:0 0 var(--gap)}
 .card h2{font-size:20px;font-weight:700;margin:0 0 12px}
 .sum{display:flex;align-items:center;gap:16px}
@@ -81,14 +83,14 @@ body.ready .wrap{opacity:1}
 .nav a.on::before{content:"";position:absolute;top:50%;margin-top:-16px;left:50%;margin-left:-40px;width:80px;height:32px;border-radius:999px;background:#BEEBD7;z-index:-1}
 .nav svg{display:none}
 
-.wkbar{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:8px;margin:0 0 var(--gap)}
+.wkbar{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:8px;margin:0 0 var(--gap)}
 .wk{display:flex;gap:4px}
 .wk b{flex:1 1 0;min-width:0;text-align:center;padding:6px 2px 5px;border-radius:12px;background:transparent;font-size:11.5px;font-weight:600;color:#5C636D;white-space:nowrap;line-height:1.1}
 .wk b i{display:block;width:4px;height:4px;border-radius:50%;background:#C9C6BF;margin:4px auto 0}
-.wk b.on{background:var(--mint);color:#0B3A29;font-weight:700}
+.wk b.on{background:#BEEBD7;color:#0B3A29;font-weight:700}
 .wk b.on i{background:#0B3A29}
 .hero{position:relative;overflow:visible;padding:16px 14px 14px;min-height:168px}
-.hero .txt{position:relative;z-index:2;padding-inline-end:104px}
+.hero .txt{position:relative;z-index:2;padding-inline-end:146px}
 .hero .k{font-size:13px;font-weight:600;color:var(--muted);margin:0}
 .hero h1{margin:4px 0 0;font-size:23px;font-weight:700;line-height:1.25}
 .hero .meta{margin:6px 0 0;font-size:13.5px;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -96,8 +98,8 @@ body.ready .wrap{opacity:1}
 .hero .chip{background:#F1EEE8;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600;color:#5C636D;white-space:nowrap}
 .hero .btn{margin-top:10px;display:inline-flex;align-items:center;justify-content:center;gap:7px;width:168px;padding:0 12px;white-space:nowrap;height:35px;border:0;border-radius:999px;background:#BAEAD2;color:var(--ink);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .hero .btn svg{width:18px;height:18px;flex:0 0 auto;fill:#0B3A29}
-.hero .char{position:absolute;inset-inline-end:-6px;inset-inline-start:auto;bottom:0;top:0;width:96px;z-index:1;pointer-events:none;display:flex;align-items:flex-end;justify-content:center}
-.hero:before{content:"";position:absolute;inset-inline-end:2px;top:-6px;width:104px;height:104px;background:#F6F2EA;clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:8px;z-index:0}
+.hero .char{position:absolute;inset-inline-end:-6px;inset-inline-start:auto;bottom:0;top:auto;height:176px;width:142px;z-index:1;pointer-events:none;display:flex;align-items:flex-end;justify-content:center}
+.hero:before{content:"";position:absolute;inset-inline-end:2px;top:-6px;width:128px;height:120px;background:#F6F2EA;clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:8px;z-index:0}
 .sect{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 8px}
 .sect h2{margin:0;font-size:19px}
 .sect span{font-size:13px;color:var(--muted);font-weight:500}
@@ -124,9 +126,9 @@ body.ready .wrap{opacity:1}
 <div class="skel"></div>
 <div class="wrap">
   <div class="hd">
-    <button class="back" type="button" onclick="history.back()" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M12 3a5 5 0 0 0-5 5v4l-2 4h14l-2-4V8a5 5 0 0 0-5-5z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
+    <a class="bell" href="notifications.html" aria-label="الإشعارات"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></a>
     <div class="mid"><p class="hi">التمرين</p><p class="sub">جاهز تتمرن اليوم؟ .. مستمر وأنت قدها</p></div>
-    <div class="dr">DR</div>
+    <div class="ava" data-char="flex" aria-hidden="true"></div>
   </div>
 
   <div class="wkbar"><div class="wk" id="wk"></div></div>
