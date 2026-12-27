@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حسابي — Dr Fit</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F5F1">
+<link rel="icon" href="favicon-drfit.ico?v=drfit3">
+<link rel="stylesheet" href="fonts.css?v=1">
+<script src="supabase-v180.js?v=180"></script>
+<script src="config.js?v=icons3"></script>
+<script src="trainee-guard.js?v=2"></script>
+<style>
+@font-face{font-family:"Noto Kufi Arabic";font-style:normal;font-weight:100 900;font-display:swap;src:url("noto-kufi-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:"Noto Kufi Arabic";font-style:normal;font-weight:100 900;font-display:swap;src:url("noto-kufi-latin.woff2") format("woff2");}
+:root{
+  --bg:#F6F5F1; --card:#FFFFFF; --ink:#222226; --muted:#6F6B67; --line:#EEEEEE;
+  --mint:#B4E4D2; --mint-ink:#0F4B39; --mint-soft:#D7F6EA; --stat:#F3F2F1;
+  --r:22px; --pad:14px; --gap:10px;
+  --shadow:0 8px 18px rgba(40,36,32,.06);
+  --font:"Noto Kufi Arabic","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+.wrap{max-width:520px;margin:0 auto;padding:14px var(--pad) 0}
+.hd{padding:2px 0 14px;text-align:center}
+.hd h1{margin:0;font-size:27px;font-weight:700;line-height:1.25}
+.hd p{margin:4px 0 0;font-size:13px;font-weight:500;color:var(--muted)}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;margin:0 0 var(--gap)}
+.prow{display:flex;align-items:center;gap:10px}
+.ava{width:52px;height:52px;border-radius:50%;background:var(--mint-soft);display:grid;place-items:center;font-size:20px;font-weight:700;color:var(--mint-ink);flex:0 0 auto}
+.pinfo{flex:1 1 auto;min-width:0}
+.pinfo b{display:block;font-size:17px;font-weight:700;line-height:1.3}
+.pinfo span{display:block;font-size:12.5px;font-weight:500;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:right}
+.sub-chip{display:inline-block;margin-top:7px;background:var(--mint-soft);color:var(--mint-ink);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700}
+.sub-chip.off{background:#F3F2F1;color:var(--muted)}
+.edit{border:0;background:#F3F2F1;color:var(--ink);border-radius:999px;height:34px;padding:0 14px;font-family:inherit;font-size:12.5px;font-weight:700;flex:0 0 auto;cursor:pointer}
+.stat2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat2 .box{background:var(--stat);border-radius:14px;padding:10px 11px}
+.stat2 .lbl{font-size:12px;font-weight:500;color:var(--muted)}
+.stat2 .val{font-size:19px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;text-align:right}
+.stat2 .dl{font-size:11.5px;font-weight:600;color:var(--mint-ink);margin-top:3px}
+.stat2 .dl.na{color:var(--muted)}
+.mhead{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
+.mhead h2{margin:0;font-size:17px;font-weight:700}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mcell{background:var(--stat);border-radius:14px;padding:9px 4px;text-align:center}
+.mcell b{display:block;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;direction:ltr}
+.mcell small{display:block;font-size:11px;font-weight:500;color:var(--muted);margin-top:2px}
+.rows{display:flex;flex-direction:column}
+.row{display:flex;align-items:center;gap:10px;min-height:52px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-inline:0;border-top:0;width:100%;font-family:inherit;text-align:right;padding:0}
+.row:last-child{border-bottom:0}
+.row .t{flex:1 1 auto;font-size:14.5px;font-weight:500;color:var(--ink)}
+.row .ar{flex:0 0 auto;width:18px;height:18px;stroke:#B9B4AE;fill:none;stroke-width:2;transform:scaleX(-1)}
+.sw{flex:0 0 auto;width:44px;height:26px;border-radius:999px;background:#DAD6D0;position:relative;transition:background .18s}
+.sw.on{background:var(--mint)}
+.sw i{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:right .18s}
+.sw.on i{right:21px}
+.logout{width:100%;height:48px;border:0;border-radius:999px;background:#C0E4D8;color:#0B3A29;font-family:inherit;font-size:15px;font-weight:700;margin:4px 0 0;cursor:pointer}
+.nav{position:fixed;inset-inline:8.5px;bottom:8.5px;background:#C6C6C6;display:flex;justify-content:space-around;align-items:center;height:54px;padding:0 6px;border-radius:27px;box-shadow:0 6px 18px rgba(20,32,46,.10);z-index:20}
+.nav a{position:relative;z-index:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:var(--ink);font-size:10.5px;font-weight:500;min-width:0;flex:1 1 0}
+.nav a.on{font-weight:700}
+.nav a.on::before{content:"";position:absolute;top:50%;margin-top:-23px;left:50%;margin-left:-35px;width:70px;height:46px;border-radius:999px;background:#BEEBD7;z-index:-1}
+.nav svg{display:block;width:19px;height:19px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sheet{position:fixed;inset:0;background:rgba(24,22,20,.35);display:none;z-index:40;align-items:flex-end}
+.sheet.open{display:flex}
+.sheet .inner{background:var(--card);width:100%;max-width:520px;margin:0 auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 12px;font-size:17px;font-weight:700}
+.sheet label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin:10px 0 5px}
+.sheet input{width:100%;height:46px;border-radius:14px;border:1px solid var(--line);background:#FAF9F7;font-family:inherit;font-size:15px;padding:0 12px;color:var(--ink)}
+.sheet .save{width:100%;height:48px;border:0;border-radius:999px;background:var(--mint);color:#0B3A29;font-family:inherit;font-size:15px;font-weight:700;margin-top:14px;cursor:pointer}
+.sheet .msg{font-size:12.5px;color:var(--muted);margin-top:8px;min-height:16px}
+.sheet .close{position:absolute;inset-inline-end:16px;top:14px;border:0;background:none;font-size:22px;color:var(--muted);cursor:pointer}
+.na{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd"><h1>حسابي</h1><p>بياناتك .. وإعداداتك في مكان واحد</p></div>
+
+  <section class="card">
+    <div class="prow">
+      <div class="ava" id="ava">؟</div>
+      <div class="pinfo"><b id="pName">…</b><span id="pMail">…</span><div class="sub-chip" id="pSub">…</div></div>
+      <button class="edit" id="btnEdit" type="button">تعديل</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="stat2">
+      <div class="box"><div class="lbl">الوزن</div><div class="val" id="wNow">—</div><div class="dl" id="wDelta">—</div></div>
+      <div class="box"><div class="lbl">نسبة الدهون</div><div class="val" id="fNow">—</div><div class="dl" id="fDelta">—</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="mhead"><h2>قياساتي</h2><button class="edit" id="btnMeas" type="button">عدّل</button></div>
+    <div class="mgrid">
+      <div class="mcell"><b id="mHeight">—</b><small>الطول سم</small></div>
+      <div class="mcell"><b id="mChest">—</b><small>الصدر سم</small></div>
+      <div class="mcell"><b id="mWaist">—</b><small>الخصر سم</small></div>
+      <div class="mcell"><b id="mArm">—</b><small>الذراع سم</small></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="rows">
+      <button class="row" type="button" id="rowData"><span class="t">بياناتي</span><svg class="ar" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="row" type="button" id="rowGoal"><span class="t">هدفي</span><svg class="ar" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="row" type="button" id="rowNotif"><span class="t">الإشعارات</span><span class="sw" id="swNotif"><i></i></span></button>
+      <button class="row" type="button" id="rowPass"><span class="t">تغيير كلمة السر</span><svg class="ar" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    </div>
+  </section>
+
+  <button class="logout" id="btnOut" type="button">تسجيل الخروج</button>
+</div>
+
+<nav class="nav">
+  <a href="mint-home.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>الرئيسية</span></a>
+  <a href="mint-plan.html"><svg viewBox="0 0 24 24"><path d="M6.8 6.8v10.4M17.2 6.8v10.4M3.9 9.4v5.2M20.1 9.4v5.2M6.8 12h10.4"/></svg><span>التمرين</span></a>
+  <a href="mint-diet.html"><svg viewBox="0 0 24 24"><path d="M12 7c-2-3-6-3-7 0-1 3 2 4 2 7a4 4 0 0 0 5 4"/><path d="M12 7c2-3 6-3 7 0 1 3-2 4-2 7a4 4 0 0 1-5 4"/><path d="M12 7v11"/></svg><span>الأكل</span></a>
+  <a href="progress4.html"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><span>تقدمي</span></a>
+  <a href="mint-account.html" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>حسابي</span></a>
+</nav>
+
+<div class="sheet" id="sheet">
+  <div class="inner">
+    <button class="close" id="sheetClose" type="button" aria-label="إغلاق">×</button>
+    <h3 id="sheetTitle">تعديل</h3>
+    <div id="sheetBody"></div>
+    <div class="msg" id="sheetMsg"></div>
+  </div>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id)}
+  function set(id,v){var e=$(id);if(e&&v!=null&&v!=="")e.textContent=v}
+  function num(v){var x=parseFloat(v);return isFinite(x)?x:null}
+  var NA='مش متاح دلوقتي';
+  (async function(){
+    if(!window.supabase||!window.SB){set('pName',NA);return}
+    var db=supabase.createClient(SB.url,SB.key,window.SB_OPTS||{});
+    var s=await db.auth.getSession();
+    var u=s&&s.data&&s.data.session&&s.data.session.user;
+    if(!u){location.replace('login.html');return}
+    var Q=function(b){return Promise.resolve(b)};
+    var pQ=Q(db.from('profiles').select('*').eq('id',u.id).maybeSingle());
+    var wQ=Q(db.from('weight_logs').select('weight,log_date').eq('user_id',u.id).order('log_date',{ascending:false}).limit(3));
+    var cQ=Q(db.from('checkins').select('*').eq('user_id',u.id).order('week_date',{ascending:false}).limit(60));
+    var tQ=Q(db.from('coach_targets').select('target').eq('client_id',u.id).eq('metric','weight').limit(1));
+    var P={},WL=[],CK=[],TG=[];
+    try{var r=await pQ;P=r.data||{}}catch(e){}
+    try{var r2=await wQ;WL=(r2.data||[])}catch(e){}
+    try{var r3=await cQ;CK=(r3.data||[])}catch(e){}
+    try{var r4=await tQ;TG=(r4.data||[])}catch(e){}
+    window.__acc={P:P,CK:CK,TG:TG,db:db,u:u};
+
+    var nm=String(P.name||P.full_name||P.display_name||'').trim();
+    if(nm){set('pName',nm);set('ava',nm.trim().charAt(0))}else{set('pName',NA);set('ava','؟')}
+    var em=String(P.email||(u&&u.email)||'').trim();
+    set('pMail',em||NA);
+    var sub=String(P.subscription_status||P.status||'').toLowerCase();
+    var pkg=String(P.package_label||P.package||P.plan_name||'').trim();
+    if(pkg||/active|شغال|paid/.test(sub)){set('pSub','اشتراكك شغال')}
+    else if(sub||pkg){var c=$('pSub');c.textContent='الاشتراك مش متسجل';c.className='sub-chip off'}
+    else{var c2=$('pSub');c2.textContent=NA;c2.className='sub-chip off'}
+
+    // weight: latest + weekly delta from weight_logs or checkins
+    var best=null;
+    WL.forEach(function(x){var v=num(x.weight);if(v==null)return;var d=String(x.log_date||'').slice(0,10);if(!best||d>best.d)best={v:v,d:d}});
+    CK.forEach(function(x){var v=num(x.weight);if(v==null)return;var d=String(x.week_date||'').slice(0,10);if(!best||d>best.d)best={v:v,d:d}});
+    if(best){set('wNow',best.v+' كجم')}else{set('wNow',NA);$('wNow').classList.add('na')}
+    var wd=null;
+    if(best){WL.forEach(function(x){var v=num(x.weight);var d=String(x.log_date||'').slice(0,10);if(v==null||!d)return;if((new Date(best.d)-new Date(d))>=6*864e5&&wd==null)wd=v})}
+    if(wd!=null&&best){var df=Math.round((best.v-wd)*10)/10;$('wDelta').textContent=(df>0?'↑ +':'↓ ')+df+' كجم أسبوعياً';$('wDelta').className='dl'}
+    else{$('wDelta').textContent='مفيش قراية قديمة للمقارنة';$('wDelta').className='dl na'}
+
+    function latest(k){for(var i=0;i<CK.length;i++){var v=num(CK[i][k]);if(v!=null)return{v:v,d:String(CK[i].week_date||'').slice(0,10)}}return null}
+    var fat=latest('body_fat');
+    if(fat){set('fNow',fat.v+'%')}else{set('fNow',NA);$('fNow').classList.add('na')}
+    var fb=null;
+    if(fat){CK.forEach(function(x){var v=num(x.body_fat);var d=String(x.week_date||'').slice(0,10);if(v==null||!d)return;if((new Date(fat.d)-new Date(d))>=25*864e5&&fb==null)fb=v})}
+    if(fb!=null&&fat){var fd=Math.round((fat.v-fb)*10)/10;$('fDelta').textContent=(fd>0?'↑ +':'↓ ')+fd+'% هذا الشهر';$('fDelta').className='dl'}
+    else{$('fDelta').textContent='مفيش قراية قديمة للمقارنة';$('fDelta').className='dl na'}
+
+    var h=num(P.height_cm)||num(P.height);
+    if(h)set('mHeight',h);
+    var mc=latest('chest');if(mc)set('mChest',mc.v);
+    var mw=latest('waist');if(mw)set('mWaist',mw.v);
+    var ma=latest('arm')||latest('arm_cm');if(ma)set('mArm',ma.v);
+
+    // notifications toggle (persisted per user)
+    var nk='mnotif_'+u.id;
+    var on=localStorage.getItem(nk);if(on==null)on='1';
+    $('swNotif').classList.toggle('on',on==='1');
+    $('rowNotif').addEventListener('click',function(){
+      var cur=localStorage.getItem(nk)==='1';
+      localStorage.setItem(nk,cur?'0':'1');
+      $('swNotif').classList.toggle('on',!cur);
+    });
+  })().catch(function(){set('pName',NA)});
+
+  // ---- sheets
+  var sheet=$('sheet'),body=$('sheetBody'),title=$('sheetTitle'),msg=$('sheetMsg');
+  function openSheet(t,html){title.textContent=t;body.innerHTML=html;msg.textContent='';sheet.classList.add('open')}
+  function closeSheet(){sheet.classList.remove('open')}
+  $('sheetClose').addEventListener('click',closeSheet);
+  sheet.addEventListener('click',function(e){if(e.target===sheet)closeSheet()});
+
+  function db(){return (window.__acc||{}).db}
+  function uid(){return ((window.__acc||{}).u||{}).id}
+
+  $('btnEdit').addEventListener('click',function(){
+    var A=window.__acc||{};var P=A.P||{};
+    openSheet('تعديل بياناتي',
+      '<label>الاسم</label><input id="fName" value="'+(String(P.name||P.full_name||'').replace(/"/g,'&quot;'))+'">'+
+      '<label>الطول سم</label><input id="fH" inputmode="numeric" value="'+(P.height_cm||P.height||'')+'">'+
+      '<button class="save" id="saveP" type="button">حفظ</button>');
+    $('saveP').addEventListener('click',async function(){
+      var nm=$('fName').value.trim(),h=$('fH').value.trim();
+      var patch={};if(nm)patch.name=nm;if(h)patch.height_cm=Number(h);
+      if(!Object.keys(patch).length){msg.textContent='مفيش حاجة تتغير';return}
+      try{
+        var r=await db().from('profiles').update(patch).eq('id',uid());
+        if(r.error){msg.textContent='مش قادرين نحفظ دلوقتي';return}
+        msg.textContent='اتحفظ';setTimeout(function(){location.reload()},700);
+      }catch(e){msg.textContent='مش قادرين نحفظ دلوقتي'}
+    });
+  });
+
+  $('rowData').addEventListener('click',function(){var A=window.__acc||{};var P=A.P||{};
+    openSheet('بياناتي','<div class="rows">'+
+      '<div class="row"><span class="t">الاسم</span><span class="t" style="text-align:left;color:var(--muted)">'+(String(P.name||P.full_name||'')||'—')+'</span></div>'+
+      '<div class="row"><span class="t">الإيميل</span><span class="t" style="text-align:left;color:var(--muted);direction:ltr">'+(String(P.email||'')||'—')+'</span></div>'+
+      '<div class="row"><span class="t">الطول</span><span class="t" style="text-align:left;color:var(--muted)">'+((P.height_cm||P.height)||'—')+'</span></div>'+
+      '</div><button class="save" id="toEdit" type="button">تعديل</button>');
+    $('toEdit').addEventListener('click',function(){closeSheet();$('btnEdit').click()});
+  });
+
+  $('rowGoal').addEventListener('click',function(){var A=window.__acc||{};var TG=A.TG||[];var t=TG[0]&&TG[0].target;
+    openSheet('هدفي','<div class="rows"><div class="row"><span class="t">هدف الوزن</span><span class="t" style="text-align:left;color:var(--muted)">'+(t!=null?(t+' كجم'):'مش متسجل')+'</span></div></div>');
+  });
+
+  $('rowPass').addEventListener('click',function(){
+    openSheet('تغيير كلمة السر','<label>كلمة السر الجديدة</label><input id="fPass" type="password" autocomplete="new-password">'+
+      '<button class="save" id="savePass" type="button">حفظ</button>');
+    $('savePass').addEventListener('click',async function(){
+      var v=$('fPass').value;
+      if(!v||v.length<6){msg.textContent='كلمة السر لازم ٦ حروف على الأقل';return}
+      try{
+        var r=await db().auth.updateUser({password:v});
+        if(r.error){msg.textContent='مش قادرين نغيرها دلوقتي';return}
+        msg.textContent='اتغيرت';setTimeout(closeSheet,900);
+      }catch(e){msg.textContent='مش قادرين نغيرها دلوقتي'}
+    });
+  });
+
+  $('btnOut').addEventListener('click',function(){
+    try{
+      Promise.resolve(db().auth.signOut()).then(function(){location.replace('login.html')}).catch(function(){location.replace('login.html')});
+      setTimeout(function(){location.replace('login.html')},2500);
+    }catch(e){location.replace('login.html')}
+  });
+})();
+</script>
+</body>
+</html>
