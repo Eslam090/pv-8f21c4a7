@@ -13,93 +13,137 @@
 
 <link rel="icon" href="favicon-drfit.ico?v=drfit3">
 <link rel="stylesheet" href="fonts.css?v=1">
+<link rel="stylesheet" href="readex-pro.css?v=1">
 <script src="supabase-v180.js?v=180"></script>
 <script src="config.js?v=icons3"></script>
 <script src="trainee-guard.js?v=2"></script>
 <style>
-@font-face{font-family:"Noto Kufi Arabic";font-style:normal;font-weight:100 900;font-display:swap;src:url("noto-kufi-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
-@font-face{font-family:"Noto Kufi Arabic";font-style:normal;font-weight:100 900;font-display:swap;src:url("noto-kufi-latin.woff2") format("woff2");}
-
-:root{--bg:#F6F5F1;--card:#FFFFFF;--ink:#222226;--muted:#6F6B67;--line:#EEEEEE;--mint:#B4E4D2;--mint-ink:#0F4B39;--mint-soft:#D7F6EA;--ring:#7CDCB4;--stat:#EAEAEA;--r:22px;--pad:15px;--gap:10px;--shadow:0 8px 18px rgba(40,36,32,.06);--font:"Noto Kufi Arabic","Noto Kufi Arabic","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;margin:0;padding-bottom:calc(118px + env(safe-area-inset-bottom))}
+:root{
+  --bg:#F7F4EF; --card:#FFFFFF; --ink:#222226; --muted:#6B6B6B; --line:#EFEAE1;
+  --mint:#ADE3CC; --mint-deep:#7ED3B2; --mint-soft:#D9F5E8; --mint-ink:#0F4B39;
+  --track:#ECECEC; --r:24px; --pad:14px; --gap:12px;
+  --shadow:0 8px 20px rgba(64,52,32,.07);
+  --gloss:linear-gradient(180deg,#CDF3E0 0%,var(--mint) 55%,#9ADBBE 100%);
+  --font:"Readex Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+button{font-family:inherit;cursor:pointer}
+button:disabled{cursor:default;opacity:.55}
 .wrap{max-width:520px;margin:0 auto;padding:10px var(--pad) 0}
-body.ready .wrap{opacity:1}
-.skel{display:none}body.ready .skel{display:none}
-.hd{display:flex;align-items:center;gap:12px;height:52px;padding:0}
-.hd .back{order:3;width:52px;height:52px;margin-inline-end:18px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow);border:0}
-.hd .back svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:2}
-.hd .mid{order:2;flex:1 1 auto;text-align:center;position:relative;top:-5px}
-.hd .hi{font-size:27px;font-weight:700;margin:0;line-height:1.25}
-.hd .sub{font-size:13px;font-weight:500;color:var(--muted);margin:2px 0 0}
-.hd .dr{order:1;width:39px;height:39px;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;margin-inline-start:5px}
-.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;margin:0 0 var(--gap)}
-.card h2{font-size:20px;font-weight:700;margin:0 0 12px}
-.sum{display:flex;align-items:center;gap:16px}
-.ring{width:100px;height:100px;flex:0 0 auto;display:grid;place-items:center;position:relative;overflow:hidden}
-.ring .rgsvg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-.ring .rgt{fill:none;stroke:#F0F0F0;stroke-width:13.5}
-.ring .rgp{fill:none;stroke:var(--ring);stroke-width:13.5;stroke-linecap:round;stroke-dasharray:271.75;stroke-dashoffset:271.75;transition:stroke-dashoffset .35s}
-.ring .in{position:relative;text-align:center;line-height:1.1}
-.ring b.na{font-size:15px;color:var(--muted);font-weight:600}
-.ring b{display:block;font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
-.ring .pair{display:inline-flex;direction:ltr;unicode-bidi:isolate;gap:2px;font-size:15px;font-weight:600;color:var(--muted)}
-.ring small{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
-.macros{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px}
+
+/* header: back circle left, title center, DR charcoal right (source proportions, 48px hit areas) */
+.hd{display:flex;align-items:center;gap:8px;min-height:52px;margin-bottom:10px}
+.hd .back{order:3;width:52px;height:52px;flex:0 0 auto;border-radius:50%;background:transparent;border:0;display:grid;place-items:center;padding:0}
+.hd .back svg{width:48px;height:48px;padding:11px;box-sizing:border-box;border-radius:50%;background:#fff;box-shadow:var(--shadow);stroke:var(--ink);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hd .mid{order:2;flex:1 1 auto;text-align:center;min-width:0}
+.hd .hi{font-size:30px;font-weight:700;margin:0;line-height:1.25}
+.hd .sub{font-size:12px;font-weight:600;color:var(--muted);margin:2px 0 0}
+.hd .sub:empty{display:none}
+.hd .dr{order:1;width:52px;height:52px;flex:0 0 auto;border-radius:18px;background:#23262B;color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;line-height:1;text-decoration:none;letter-spacing:.5px;box-shadow:var(--shadow)}
+
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px;margin:0 0 10px}
+
+/* calories ring (left) + macros (right) */
+.sum{display:flex;align-items:center;gap:12px}
+.macros{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:9px}
 .mrow{display:flex;flex-direction:column;gap:4px}
 .mtop{display:flex;align-items:baseline;justify-content:space-between;gap:8px;line-height:1.2}
-.mname{font-size:11px;font-weight:600}
-.pair{display:inline-flex;direction:ltr;unicode-bidi:isolate;white-space:nowrap;align-items:baseline;gap:3px;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
-.pair i{font-style:normal;opacity:.55;font-weight:600}
-.pair u{text-decoration:none;font-size:.9em;font-weight:500;color:var(--muted)}
-.mbar{height:11px;border-radius:999px;background:var(--stat);overflow:hidden;position:relative}
-.mbar i{display:block;height:100%;width:0;background:var(--mint);border-radius:999px}
-.water{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
-.water .drops{display:flex;gap:5px;flex:1 1 auto}
-.water .drops i{width:14px;height:18px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--stat)}
-.water .drops i.on{background:var(--mint)}
-.water .btnw{background:var(--mint);color:#0B3A29;border:0;border-radius:999px;padding:10px 16px;font-family:inherit;font-size:14px;font-weight:700}
-.water .val{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;unicode-bidi:isolate;flex:0 0 auto}
-.water .lbl{font-size:12.5px;color:var(--muted)}
-.meals{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.mcard{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:10px 9px 9px;align-self:start}
-.mcard h3{margin:0 0 6px;font-size:14.5px;font-weight:700;text-align:center}
-.mcard ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
-.mcard li{display:flex;align-items:center;gap:5px;font-size:12px;line-height:1.45;color:#3B424C}
-.mcard li i{width:15px;height:15px;border-radius:50%;border:1.5px solid #CFCFD4;flex:0 0 auto;display:grid;place-items:center}
-.mcard li i svg{width:11px;height:11px;display:none}
-.mcard li.on i svg{display:block}
-.mcard li.on i{background:#57C79E;border-color:#57C79E}
-.mcard .mbody{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:5px;align-items:start}
-.mcard .mside{display:flex;flex-direction:column;gap:5px;min-width:0}
-.mcard .plate{width:100%;height:46px;object-fit:contain;display:block}
-.mcard .pill{display:block;text-align:center;background:var(--mint-soft);color:var(--mint-ink);border-radius:999px;padding:4px 4px;font-size:11px;font-weight:700;white-space:nowrap;letter-spacing:-.2px}
-.shophead{display:flex;align-items:center;gap:8px;margin:0 0 8px}
-.shophead h2{margin:0;font-size:17px}
-.grows{display:flex;flex-direction:column}
-.grow{display:flex;align-items:center;gap:9px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:13.5px;cursor:pointer}
+.mname{font-size:14px;font-weight:700}
+.pair{display:inline-flex;direction:ltr;unicode-bidi:isolate;white-space:nowrap;align-items:baseline;gap:3px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.pair i{font-style:normal;color:var(--muted);font-weight:600}
+.pair u{text-decoration:none;font-size:.92em;font-weight:600;color:var(--muted)}
+.mbar{direction:ltr;height:9px;border-radius:999px;background:var(--track);overflow:hidden}
+.mbar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(180deg,#BDEBD5,var(--mint-deep));transition:width .35s}
+.divider{width:1px;align-self:stretch;background:var(--line);flex:0 0 auto}
+.ring{width:130px;height:130px;flex:0 0 auto;display:grid;place-items:center;position:relative}
+.ring .rgsvg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring .rgt{fill:none;stroke:#EFEFEF;stroke-width:13}
+.ring .rgp{fill:none;stroke:var(--mint-deep);stroke-width:13;stroke-linecap:round;transition:stroke-dashoffset .35s}
+.ring .in{position:relative;text-align:center;line-height:1.12;padding:0 8px}
+.ring b{display:block;font-size:31px;font-weight:700;font-variant-numeric:tabular-nums}
+.ring b.na{font-size:14px;color:var(--muted);font-weight:600}
+.ring .pair{font-size:13.5px;color:var(--ink)}
+.ring small{display:block;font-size:12px;font-weight:600;margin-top:1px}
+
+/* water row: count right, drops center, +cup pill left */
+.water{display:flex;align-items:center;gap:6px;padding:9px 13px}
+.water .wval{flex:0 0 auto;text-align:center;min-width:46px}
+.water .val{font-size:25px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;unicode-bidi:isolate;line-height:1.15}
+.water .val.na{font-size:14px;color:var(--muted)}
+.water .lbl{font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap}
+.water .wnote{font-size:9.5px;font-weight:600;color:var(--muted);white-space:nowrap;line-height:1.3}
+.water .wnote:empty{display:none}
+.water .drops{direction:ltr;display:flex;align-items:center;justify-content:center;gap:3px;flex:1 1 auto;min-width:0;border-inline-end:1px solid var(--line);padding-inline-end:7px}
+.water .drops svg{width:19px;height:27px;flex:0 1 19px;min-width:10px;display:block}
+.water .btnw{flex:0 0 auto;min-height:48px;border:0;border-radius:999px;padding:0;background:transparent;color:var(--mint-ink);font-size:13px;font-weight:700;display:inline-flex;align-items:center}
+.water .btnw span{display:inline-flex;align-items:center;gap:4px;min-height:38px;padding:0 11px;white-space:nowrap;border-radius:999px;background:var(--gloss);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 4px 10px rgba(90,180,145,.28)}
+.water .btnw b{font-size:17px;line-height:1}
+
+/* meals 2x2 short like the source: title, light plate, item+grams on ONE line
+   (name ellipsizes, grams never wrap), list scrolls inside the card past
+   4 rows so every real item stays checkable without stretching the card */
+.meals{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:10px}
+.mcard{position:relative;min-width:0;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:7px 9px 9px;display:flex;flex-direction:column}
+.mhead{position:relative;display:flex;align-items:center;justify-content:center;min-height:50px;padding-inline-start:56px}
+.mcard h3{margin:0;font-size:15.5px;font-weight:700;text-align:center;line-height:1.3;white-space:nowrap}
+.mhead .plate{position:absolute;inset-inline-start:-2px;top:-2px;width:60px;height:50px;object-fit:contain;display:block;clip-path:inset(9% 0 0 0)}
+.mlist{display:flex;flex-direction:column;margin:2px 0 8px;max-height:126px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--mint) transparent}
+.mlist::-webkit-scrollbar{width:3px}
+.mlist::-webkit-scrollbar-thumb{background:var(--mint);border-radius:99px}
+.mitem{display:flex;flex-direction:row-reverse;align-items:center;gap:6px;width:100%;min-height:31px;padding:0;background:none;border:0;text-align:left;color:var(--ink);flex:0 0 auto}
+.mitem .ck{width:21px;height:21px;flex:0 0 auto;border-radius:50%;border:1.6px solid #C9C9CE;background:#fff;display:grid;place-items:center}
+.mitem .ck svg{width:11px;height:11px;display:none}
+.mitem.on .ck{background:#57C79E;border-color:#57C79E}
+.mitem.on .ck svg{display:block}
+.mitem .tx{flex:1 1 auto;min-width:0;display:flex;align-items:baseline;gap:4px;font-size:12px;font-weight:600;line-height:1.25;text-align:left;white-space:nowrap}
+.mitem .tx .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mitem .tx em{font-style:normal;font-size:10px;font-weight:600;color:var(--muted);white-space:nowrap;flex:0 0 auto}
+.mpill{align-self:center;margin-top:auto;min-width:104px;text-align:center;background:var(--gloss);color:var(--mint-ink);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:700;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.75)}
+.mempty{font-size:12px;color:var(--muted);line-height:1.6;padding:4px 0}
+
+/* grocery list: 4 compact rows visible, the rest scroll inside; cart PNG left like the source */
+.shop{display:grid;grid-template-columns:minmax(0,1fr) 80px;gap:8px;padding:12px 14px}
+.shop h2{margin:0 0 2px;font-size:18px;font-weight:700}
+.grows{max-height:108px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--mint) transparent;padding-inline-end:2px}
+.grows::-webkit-scrollbar{width:4px}
+.grows::-webkit-scrollbar-thumb{background:var(--mint);border-radius:99px}
+.grow{display:flex;align-items:center;gap:8px;width:100%;min-height:27px;padding:1px 0;background:none;border:0;border-bottom:1px solid var(--line);font-size:14px;font-weight:600;color:var(--ink);text-align:right}
 .grow:last-child{border-bottom:0}
-.grow i{width:17px;height:17px;border-radius:5px;border:1.5px solid #CFCFD4;flex:0 0 auto;display:grid;place-items:center}
-.grow i svg{width:12px;height:12px;display:none}
-.grow.on i svg{display:block}
-.grow.on i{background:#57C79E;border-color:#57C79E}
-.grow.on span{color:var(--muted);text-decoration:line-through}
-.gnote{color:var(--muted);font-size:13px;margin:2px 0}
-.empty{padding:14px 8px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.7}
-.nav{position:fixed;inset-inline:8.5px;bottom:8.5px;background:#C6C6C6;display:flex;justify-content:space-around;align-items:center;height:54px;padding:0 6px;border-radius:27px;box-shadow:0 6px 18px rgba(20,32,46,.10);z-index:20}
-.nav a{position:relative;z-index:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:var(--ink);font-size:11px;font-weight:500;padding:0;border-radius:999px;min-width:0;flex:1 1 0}
-.nav a.on{background:transparent;color:var(--ink);font-weight:700}
-.nav a.on::before{content:"";position:absolute;top:50%;margin-top:-16px;left:50%;margin-left:-40px;width:80px;height:32px;border-radius:999px;background:#BEEBD7;z-index:-1}
-.nav svg{display:none}
-.sklrow{height:56px;display:flex;align-items:center;padding:0 6px}.sklrow i{display:block;height:14px;border-radius:7px;background:#EDEBE5;width:62%}
-.sklcard{min-height:150px;display:flex;align-items:center;justify-content:center}.sklcard i{display:block;height:14px;border-radius:7px;background:#EDEBE5;width:70%}
+.grow .bx{width:18px;height:18px;flex:0 0 auto;border-radius:6px;border:1.6px solid #C9C9CE;background:#fff;display:grid;place-items:center}
+.grow .bx svg{width:11px;height:11px;display:none}
+.grow.on .bx{background:#57C79E;border-color:#57C79E}
+.grow.on .bx svg{display:block}
+.grow.on .tx{color:var(--muted);text-decoration:line-through}
+.grow .tx{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.cart{display:grid;place-items:center}
+.cart img{width:80px;height:74px;object-fit:contain;display:block}
+.gnote{color:var(--muted);font-size:13px;margin:6px 0;line-height:1.6}
+.empty{grid-column:1/-1;padding:18px 10px;text-align:center;color:var(--muted);font-size:14px;line-height:1.8;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow)}
+
+/* bottom nav: 4 items, food active */
+.nav{position:fixed;inset-inline:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:496px;margin:0 auto;background:linear-gradient(180deg,#D4D4D4,#C2C2C2);display:flex;align-items:center;gap:4px;height:58px;padding:5px;border-radius:29px;box-shadow:0 8px 22px rgba(20,32,46,.14);z-index:20}
+.nav a{flex:1 1 0;min-width:0;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-decoration:none;color:var(--ink);font-size:11px;font-weight:600;border-radius:999px}
+.nav a svg{width:22px;height:22px;fill:var(--ink);display:block}
+.nav a.on{background:var(--gloss);font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 8px rgba(90,180,145,.3)}
+@media(min-width:901px){.nav{display:none}body{padding-bottom:24px}}
+
+.toast{position:fixed;inset-inline:0;bottom:calc(88px + env(safe-area-inset-bottom));margin:0 auto;width:fit-content;max-width:86vw;padding:10px 18px;border-radius:999px;background:#232326;color:#fff;font-size:13.5px;font-weight:600;box-shadow:0 8px 20px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30;text-align:center}
+.toast.show{opacity:1}
+.skl{min-height:132px}
+.skl i{display:block;height:14px;border-radius:7px;background:#EDEBE5;margin:10px 6px}
+.skl i:nth-child(1){width:44%;margin-inline:auto}
+.skl i:nth-child(2){width:78%}
+.skl i:nth-child(3){width:62%}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="hd">
-    <button class="back" type="button" onclick="history.back()" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <div class="mid"><p class="hi">الأكل</p><p class="sub" id="sub" style="display:none"></p></div>
-    <div class="dr">DR</div>
+    <button class="back" type="button" id="backBtn" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5"/><path d="M11 5l-7 7 7 7"/></svg></button>
+    <div class="mid"><p class="hi">الأكل</p><p class="sub" id="sub"></p></div>
+    <a class="dr" href="mint-account.html" aria-label="حسابي">DR</a>
   </div>
 
   <section class="card">
@@ -109,171 +153,335 @@ body.ready .wrap{opacity:1}
         <div class="mrow"><div class="mtop"><span class="mname">كارب</span><span class="pair" id="pairC"></span></div><div class="mbar"><i id="barC"></i></div></div>
         <div class="mrow"><div class="mtop"><span class="mname">دهون</span><span class="pair" id="pairF"></span></div><div class="mbar"><i id="barF"></i></div></div>
       </div>
-      <div class="ring" id="ring"><svg class="rgsvg" viewBox="0 0 100 100" aria-hidden="true"><circle class="rgt" cx="50" cy="50" r="43.25"></circle><circle class="rgp" id="ringArc" cx="50" cy="50" r="43.25"></circle></svg><div class="in"><b id="kNow">…</b><span class="pair" id="kPair"></span><small>سعرة</small></div></div>
-    </div>
-  </section>
-
-  <section class="card">
-    <div class="water">
-      <div style="text-align:center">
-        <div class="val" id="wVal">—</div>
-        <div class="lbl">كوبيات الميه</div>
+      <div class="divider" aria-hidden="true"></div>
+      <div class="ring">
+        <svg class="rgsvg" viewBox="0 0 120 120" aria-hidden="true"><circle class="rgt" cx="60" cy="60" r="52"></circle><circle class="rgp" id="ringArc" cx="60" cy="60" r="52"></circle></svg>
+        <div class="in"><b id="kNow">…</b><span class="pair" id="kPair"></span><small>سعرة</small></div>
       </div>
-      <div class="drops" id="drops"></div>
-      <button class="btnw" type="button">+ كوباية</button>
     </div>
   </section>
 
-  <div class="meals" id="meals"><div class="card sklcard"><i></i></div><div class="card sklcard"><i></i></div><div class="card sklcard"><i></i></div><div class="card sklcard"><i></i></div></div>
-
-  <section class="card shop" id="shopCard">
-    <div class="shophead"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 4h2l2.2 10.2A2 2 0 0 0 9.2 16h8.3a2 2 0 0 0 2-1.6L21 8H6" fill="none" stroke="#1F1F23" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.5" fill="#1F1F23"/><circle cx="18" cy="20" r="1.5" fill="#1F1F23"/></svg><h2>قائمة المشتريات</h2></div>
-    <div class="grows" id="grows"><p class="gnote">…</p></div>
+  <section class="card water">
+    <div class="wval"><div class="val" id="wVal">—</div><div class="lbl">كوبايات الميه</div><div class="wnote" id="wNote"></div></div>
+    <div class="drops" id="drops" aria-hidden="true"></div>
+    <button class="btnw" type="button" id="wAdd" disabled><span><b>+</b> كوباية</span></button>
   </section>
 
+  <div class="meals" id="meals">
+    <div class="mcard skl"><i></i><i></i><i></i></div>
+    <div class="mcard skl"><i></i><i></i><i></i></div>
+    <div class="mcard skl"><i></i><i></i><i></i></div>
+    <div class="mcard skl"><i></i><i></i><i></i></div>
+  </div>
+
+  <section class="card shop">
+    <div>
+      <h2>قايمة المشتريات</h2>
+      <div id="grows" class="grows"><p class="gnote">…</p></div>
+    </div>
+    <div class="cart" aria-hidden="true">
+      <img id="cartImg" alt="">
+    </div>
+  </section>
 </div>
 
 <nav class="nav">
-  <a href="mint-home.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>الرئيسية</span></a>
-  <a href="mint-plan.html"><svg viewBox="0 0 24 24"><path d="M6.8 6.8v10.4M17.2 6.8v10.4M3.9 9.4v5.2M20.1 9.4v5.2M6.8 12h10.4"/></svg><span>التمرين</span></a>
-  <a href="mint-diet.html" class="on"><svg viewBox="0 0 24 24"><path d="M12 7c-2-3-6-3-7 0-1 3 2 4 2 7a4 4 0 0 0 5 4"/><path d="M12 7c2-3 6-3 7 0 1 3-2 4-2 7a4 4 0 0 1-5 4"/><path d="M12 7v11"/></svg><span>الأكل</span></a>
-  <a href="mint-progress.html"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><span>تقدمي</span></a>
-  <a href="mint-account.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>حسابي</span></a>
+  <a href="mint-home.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 3.4 11h2.4v9.2h4.6v-6h3.2v6h4.6V11h2.4z"/></svg><span>الرئيسية</span></a>
+  <a href="mint-plan.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 9.2h2v5.6h-2zM7 6.6h2.4v10.8H7zM14.6 6.6H17v10.8h-2.4zM17.8 9.2h2v5.6h-2zM9.4 11h5.2v2H9.4z"/></svg><span>التمرين</span></a>
+  <a href="mint-diet.html" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 6.1c.5-1.7 1.8-2.9 3.6-3.2.2 1.9-.8 3.5-2.4 4.1-.5.2-1 .2-1.5 0l.3-.9zM12 8.2c-.7-1-2-1.5-3.4-1.2C6 7.5 4.6 9.9 5 12.7c.4 3.2 2.6 7.3 4.4 7.3 1 0 1.5-.5 2.6-.5s1.6.5 2.6.5c1.8 0 4-4.1 4.4-7.3.4-2.8-1-5.2-3.6-5.7C14 6.7 12.7 7.2 12 8.2z"/></svg><span>الأكل</span></a>
+  <a href="mint-account.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.6" r="3.9"/><path d="M4.4 20.4c.8-3.9 3.8-5.9 7.6-5.9s6.8 2 7.6 5.9z"/></svg><span>حسابي</span></a>
 </nav>
 
+<div class="toast" id="toast" role="status"></div>
+
+<script src="mint-food-img.js?v=1"></script>
 <script>
 (function(){
   function $(id){return document.getElementById(id);}
   function fmt(x){return x==null?"—":Math.round(x).toLocaleString('en-US');}
   function num(v){var x=Number(v);return isFinite(x)&&v!==null&&v!==""?x:null;}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function todayStr(){var d=new Date(),p=function(n){return String(n).padStart(2,"0");};return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());}
+  var toastT=null;
+  function toast(t){var m=$("toast");m.textContent=t;m.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){m.classList.remove("show");},2600);}
+
+  if(window.__MINT_FOOD&&window.__MINT_FOOD.cart)$("cartImg").src=window.__MINT_FOOD.cart;
+  $("backBtn").addEventListener("click",function(){
+    if(window.history.length>1)window.history.back();
+    else location.href="mint-home.html";
+  });
+
+  var db=null,CID=null,plan=null,meals=[],logs={},loggedErr=false;
+  var waterMl=null,waterErr=false,waterBusy=false,mealBusy={};
+  var readOnly=false;
+
+  function itemsOf(m){return Array.isArray(m.items)?m.items:[];}
+  /* unified checked definition (same on home): a non-empty items_done is the
+     reference; empty/missing items_done with done=true means every item;
+     anything else (incl. no log row today) means nothing is checked. */
+  function checkedIdx(m){
+    var l=logs[m.id],items=itemsOf(m);
+    if(!l)return [];
+    if(Array.isArray(l.items_done)&&l.items_done.length){
+      var seen={},out=[];
+      l.items_done.forEach(function(x){
+        var i=Number(x);
+        if(Number.isInteger(i)&&i>=0&&i<items.length&&!seen[i]){seen[i]=1;out.push(i);}
+      });
+      return out;
+    }
+    if(l.done===true)return items.map(function(_,i){return i;});
+    return [];
+  }
+  /* item values may be stored as kcal/p/c/f or calories/protein/carbs/fat */
+  function ival(it,keys){
+    for(var i=0;i<keys.length;i++){
+      var v=num(it&&it[keys[i]]);
+      if(v!=null)return v;
+    }
+    return 0;
+  }
+  function itemKcal(it){return ival(it,["kcal","calories"]);}
+  function sumChecked(){
+    var o={kcal:0,p:0,c:0,f:0};
+    meals.forEach(function(m){
+      var idx=checkedIdx(m);
+      itemsOf(m).forEach(function(it,i){
+        if(idx.indexOf(i)<0)return;
+        o.kcal+=itemKcal(it);
+        o.p+=ival(it,["p","protein"]);
+        o.c+=ival(it,["c","carbs"]);
+        o.f+=ival(it,["f","fat"]);
+      });
+    });
+    return o;
+  }
   function pair(el,v,t,u){
     if(!el)return;
-    var h='<b>'+v+'</b>';
-    if(t!=null&&t!=="") h+='<i>/</i><span>'+t+'</span>';
-    if(u) h+='<u>'+u+'</u>';
+    var h="<b>"+v+"</b>";
+    if(t!=null&&t!=="")h+="<i>/</i><span>"+t+"</span>";
+    if(u)h+="<u>"+u+"</u>";
     el.innerHTML=h;
   }
-  (async function(){
-    if(!window.supabase||!window.SB){document.body.classList.add('ready');return;}
-    var db=supabase.createClient(SB.url,SB.key,window.SB_OPTS||{});
-    var s=await db.auth.getSession();
-    var u=s&&s.data&&s.data.session&&s.data.session.user;
-    if(!u){location.replace('login.html');return;}
-    var plan=null;
-    try{var dp=await db.from('diet_plans').select('*').eq('client_id',u.id).order('created_at',{ascending:false}).limit(1); plan=dp.data&&dp.data[0];}catch(e){}
-    var meals=[];
-    if(plan){try{var dm=await db.from('diet_meals').select('name,time_label,items,position').eq('plan_id',plan.id).order('position'); meals=dm.data||[];}catch(e){}}
-    var planSum={kcal:0,p:0,c:0,f:0};
-    meals.forEach(function(m){(m.items||[]).forEach(function(it){planSum.kcal+=num(it.kcal)||0;planSum.p+=num(it.p)||0;planSum.c+=num(it.c)||0;planSum.f+=num(it.f)||0;});});
-    var byMeal={}; meals.forEach(function(m){var s={kcal:0,p:0,c:0,f:0};(m.items||[]).forEach(function(it){s.kcal+=num(it.kcal)||0;s.p+=num(it.p)||0;s.c+=num(it.c)||0;s.f+=num(it.f)||0;});byMeal[m.id]=s;});
-    var sum={kcal:0,p:0,c:0,f:0}, loggedErr=false;
-    try{
-      var today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
-      var lg=await db.from('diet_logs').select('meal_id,done').eq('client_id',u.id).eq('log_date',today);
-      if(lg.error) loggedErr=true;
-      else (lg.data||[]).forEach(function(r){ if(r.done&&byMeal[r.meal_id]){var s=byMeal[r.meal_id];sum.kcal+=s.kcal;sum.p+=s.p;sum.c+=s.c;sum.f+=s.f;} });
-    }catch(e){ loggedErr=true; }
-    var tgt=plan?num(plan.kcal):null;
-    if(loggedErr){ $('kNow').textContent='مش متاح'; $('kNow').className='na'; $('kPair').innerHTML=''; $('sub').textContent='مش قادرين نجيب المسجل دلوقتي.'; }
-    else $('kNow').textContent=fmt(sum.kcal);
-    if(!loggedErr&&tgt){$('kPair').innerHTML='<i>/</i><span>'+fmt(tgt)+'</span>';var pct=Math.max(0,Math.min(100,Math.round(sum.kcal/tgt*100)));var C=2*Math.PI*43.25;var arc=$('ringArc');if(arc)arc.style.strokeDashoffset=String(C*(1-pct/100));}
-    else if(!loggedErr){$('kPair').innerHTML='';}
-    var rows=[['P','protein_g',sum.p],['C','carbs_g',sum.c],['F','fat_g',sum.f]];
-    rows.forEach(function(r){
-      var t2=plan?num(plan[r[1]]):null;
-      pair($('pair'+r[0]),Math.round(r[2]),t2?fmt(t2):'',t2?'g':'');
-      if(t2) $('bar'+r[0]).style.width=Math.min(100,Math.round(r[2]/t2*100))+'%';
+  function renderSummary(){
+    var sum=sumChecked(),tgt=plan?(num(plan.kcal)!=null?num(plan.kcal):num(plan.calories)):null;
+    var C=2*Math.PI*52,arc=$("ringArc");
+    arc.style.strokeDasharray=String(C);
+    if(loggedErr){
+      $("kNow").textContent="مش متاح";$("kNow").className="na";$("kPair").innerHTML="";
+      arc.style.strokeDashoffset=String(C);
+    }else{
+      $("kNow").textContent=fmt(sum.kcal);$("kNow").className="";
+      if(tgt){
+        $("kPair").innerHTML="<i>/</i><span>"+fmt(tgt)+"</span>";
+        var pct=Math.max(0,Math.min(100,sum.kcal/tgt*100));
+        arc.style.strokeDashoffset=String(C*(1-pct/100));
+      }else{
+        $("kPair").innerHTML="";
+        arc.style.strokeDashoffset=String(C);
+      }
+    }
+    [["P",["protein_g","protein","p"],sum.p],["C",["carbs_g","carbs","c"],sum.c],["F",["fat_g","fat","f"],sum.f]].forEach(function(r){
+      var t2=null;
+      if(plan)for(var i=0;i<r[1].length;i++){t2=num(plan[r[1][i]]);if(t2!=null)break;}
+      pair($("pair"+r[0]),loggedErr?"—":Math.round(r[2]),t2?fmt(t2):"",t2?"g":"");
+      $("bar"+r[0]).style.width=(!loggedErr&&t2)?Math.min(100,Math.round(r[2]/t2*100))+"%":"0%";
     });
-    if(!loggedErr&&(!plan||!tgt)){$('sub').textContent='خطتك الغذائية لسه مش متسجلة.';}
-    var cups=null, wErr=false;
+  }
+
+  /* source shows 8 cups: the counter is always out of 8 (default goal).
+     A different real goal in the plan (water_l) is shown as a note under
+     the label instead of stretching the counter to e.g. 0/14. */
+  function renderWater(){
+    var tgt=8;
+    var cups=waterMl==null?0:Math.round(waterMl/250);
+    var v=$("wVal");
+    if(waterErr){v.textContent="مش متاح";v.className="val na";}
+    else{v.textContent=cups+" / "+tgt;v.className="val";}
+    var wl=plan?num(plan.water_l):null;
+    $("wNote").textContent=(wl&&Math.round(wl*1000)!==2000)
+      ?"الهدف "+String(wl).replace(/\.0+$/,"")+" لتر":"";
+    var html="";
+    for(var i=0;i<tgt;i++){
+      var on=!waterErr&&i<cups;
+      html+='<svg viewBox="0 0 14 19" aria-hidden="true"><path d="M7 1c2.9 3.9 5.2 6.8 5.2 9.7A5.2 5.2 0 0 1 7 16.4a5.2 5.2 0 0 1-5.2-5.7C1.8 7.8 4.1 4.9 7 1z" fill="'+(on?"#7ED3B2":"#E3E3E3")+'"/></svg>';
+    }
+    $("drops").innerHTML=html;
+    $("wAdd").disabled=waterErr||waterBusy||readOnly||!db;
+  }
+  async function addWater(){
+    if(waterBusy||waterErr||readOnly||!db)return;
+    var prev=waterMl||0;
+    waterBusy=true;waterMl=prev+250;renderWater();
     try{
-      var today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
-      var w=await db.from('diet_water').select('ml').eq('client_id',u.id).eq('log_date',today).maybeSingle();
-      if(w.error){ wErr=true; } else cups=w&&w.data&&num(w.data.ml)!=null?Math.round(num(w.data.ml)/250):0;
-    }catch(e){}
-    $('wVal').textContent=wErr?'مش متاح':((cups==null?0:cups)+' / 8');
-    var drops=$('drops');drops.innerHTML='';
-    for(var i=0;i<8;i++){var d=document.createElement('i');if(cups!=null&&i<cups)d.className='on';drops.appendChild(d);}
-    function dishKey(text){
-      var t=String(text||'');
-      function has(w){return w.some(function(k){return t.indexOf(k)>-1})}
-      if(has(["فراولة","شوكولاتة"]))return "yogurt-strawberry-chocolate";
-      if(has(["زبادي"])&&has(["فول سوداني","توست"]))return "yogurt-peanut-toast";
-      if(has(["فول مدمس","فول"]))return "foul";
-      if(has(["توست"])&&has(["فاصوليا"]))return "eggs-toast-beans";
-      if(has(["شوفان"])&&has(["موز"]))return "breakfast-banana";
-      if(has(["شوفان"]))return "breakfast";
-      if(has(["تفاح","تفاحة"])&&has(["لوز"]))return "apple-almonds";
-      if(has(["زبادي"])&&has(["تفاح","تفاحة"]))return "yogurt-apple";
-      if(has(["زبادي"])&&has(["مكسرات"]))return "yogurt-nuts-honey";
-      if(has(["زبادي"])&&has(["عسل","لوز"]))return "yogurt-honey-almond";
-      if(has(["زبادي"])&&has(["موز","تمر"]))return "yogurt-banana";
-      if(has(["لحم","بقري"])&&has(["بطاطا"]))return "beef-sweet-potato";
-      if(has(["لحم","بقري"]))return "beef-potato-veg";
-      if(has(["فراخ","فرخة"])&&has(["بطاطس"]))return "chicken-potato-beans";
-      if(has(["فراخ","فرخة"]))return "chicken-rice";
-      if(has(["سمك","بلطي"]))return "fish-rice-veg";
-      if(has(["تونة"])&&has(["بطاطس"]))return "tuna-potato";
-      if(has(["تونة"])&&has(["عيش","خبز","توست"]))return "tuna-bread";
-      if(has(["تونة"]))return "tuna-yogurt-salad";
-      if(has(["جبن","جبنة","قريش"])&&has(["طماطم"]))return "cottage-veg";
-      if(has(["جبن","جبنة","قريش"]))return "cottage-cucumber";
-      if(has(["بطاطس"]))return "potato";
-      if(has(["فطار","إفطار"]))return "breakfast";
-      if(has(["غدا","غداء"]))return "chicken-rice";
-      if(has(["عشا","عشاء"]))return "tuna-potato";
-      return "yogurt-banana";
+      var r=await db.from("diet_water").upsert(
+        {client_id:CID,log_date:todayStr(),ml:waterMl},
+        {onConflict:"client_id,log_date"});
+      if(r.error)throw r.error;
+      toast("اتسجلت كوباية ميه، برافو");
+    }catch(e){
+      waterMl=prev;toast("الحفظ ما تمش، حاول تاني");
     }
-    var __dishLoading={};
-    function loadDish(key,cb){
-      window.__MALE_DISHES=window.__MALE_DISHES||{};
-      if(window.__MALE_DISHES[key]){cb(window.__MALE_DISHES[key]);return}
-      if(__dishLoading[key]){__dishLoading[key].push(cb);return}
-      __dishLoading[key]=[cb];
-      var sc=document.createElement('script');sc.src='male-dish-'+key+'.js?v=208';sc.async=true;
-      sc.onload=function(){var v=window.__MALE_DISHES[key];(__dishLoading[key]||[]).forEach(function(f){f(v)});delete __dishLoading[key]};
-      sc.onerror=function(){delete __dishLoading[key]};
-      document.body.appendChild(sc);
+    waterBusy=false;renderWater();
+  }
+  $("wAdd").addEventListener("click",addWater);
+
+  /* light plate PNGs like the source (assets/food), picked by meal/items */
+  function lightDish(m){
+    var F=window.__MINT_FOOD||{};
+    var t=String(m.name||"")+" "+itemsOf(m).map(function(it){return it.name||"";}).join(" ");
+    if(/سناك|تفاح/.test(t)&&!/فطار|غدا|عشا/.test(String(m.name||"")))return F.snack||"";
+    if(/فطار|إفطار|شوفان/.test(t))return F.breakfast||"";
+    if(/عشا|عشاء|زبادي/.test(t))return F.dinner||"";
+    if(/غدا|غداء|دجاج|فراخ|لحم|سمك|تونة/.test(t))return F.lunch||"";
+    return F.breakfast||"";
+  }
+  function mealRank(m){
+    var n=String(m.name||"");
+    if(/فطار|إفطار/.test(n))return 0;
+    if(/عشا|عشاء/.test(n))return 1;
+    if(/غدا|غداء/.test(n))return 2;
+    if(/سناك/.test(n))return 3;
+    return 4;
+  }
+  function mealTitle(m){
+    var s=String(m.name||"وجبة").trim();
+    var p=s.split(/\s+[—–-]\s+/);
+    return (p[0]||s).trim()||"وجبة";
+  }
+  var CK='<span class="ck" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.4 6.2l2.3 2.3 4.9-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  function renderMeals(){
+    var box=$("meals");
+    if(!meals.length){
+      box.innerHTML='<div class="empty">لسه مفيش وجبات في خطتك.</div>';
+      return;
     }
-    function paintDishes(){
-      var cards=document.querySelectorAll('#meals .mcard');
-      for(var i=0;i<cards.length;i++){
-        (function(card){
-          var img=card.querySelector('.plate');if(!img)return;
-          var key=dishKey(card.textContent);
-          if(img.getAttribute('data-dish')===key)return;
-          img.setAttribute('data-dish',key);
-          loadDish(key,function(src){
-            if(src&&img.getAttribute('data-dish')===key){img.src=src}else{img.style.visibility='hidden'}
-          });
-        })(cards[i]);
-      }
-    }
-    if(meals.length){
-      $('meals').innerHTML=meals.map(function(m){
-        var items=(m.items||[]).slice(0,6).map(function(it){return '<li class="on"><span>'+String(it.name||'').replace(/</g,'&lt;')+'</span><i><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.4 6.2l2.3 2.3 4.9-5" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></i></li>';}).join('');
-        var kc=(m.items||[]).reduce(function(a,it){return a+(num(it.kcal)||0);},0);
-        return '<div class="mcard"><h3>'+String(m.name||'').replace(/</g,'&lt;')+'</h3><div class="mbody"><ul>'+items+'</ul><div class="mside"><img class="plate" alt=""><span class="pill">'+Math.round(kc)+' سعره</span></div></div></div>';
-      }).join('');
-    } else {
-      $('meals').innerHTML='<div class="card empty" style="grid-column:1/-1">لسه مفيش وجبات في خطتك.</div>';
-    }
-    paintDishes();
+    var ordered=meals.slice().sort(function(a,b){
+      var d=mealRank(a)-mealRank(b);
+      return d!==0?d:(num(a.position)||0)-(num(b.position)||0);
+    });
+    box.innerHTML=ordered.map(function(m){
+      var items=itemsOf(m),idx=checkedIdx(m);
+      var kc=items.reduce(function(a,it){return a+itemKcal(it);},0);
+      var list=items.length?items.map(function(it,i){
+        var on=idx.indexOf(i)>=0;
+        return '<button type="button" class="mitem'+(on?" on":"")+'" data-meal="'+esc(m.id)+'" data-idx="'+i+'" aria-pressed="'+(on?"true":"false")+'"'+(readOnly||loggedErr?" disabled":"")+'>'
+          +CK+'<span class="tx"><span class="nm">'+esc(it.name||"صنف")+"</span>"+(it.qty?"<em>"+esc(String(it.qty).replace(/\s+(جم|مل|جرام)/,"$1"))+"</em>":"")+"</span></button>";
+      }).join(""):'<p class="mempty">لسه مفيش أصناف مسجلة</p>';
+      var img='<img class="plate" src="'+lightDish(m)+'" alt="">';
+      return '<div class="mcard"><div class="mhead">'+img+'<h3>'+esc(mealTitle(m))+'</h3></div>'
+        +'<div class="mlist">'+list+"</div>"
+        +'<span class="mpill">'+fmt(kc)+" سعرة</span></div>";
+    }).join("");
+    box.querySelectorAll("[data-meal]").forEach(function(b){
+      b.addEventListener("click",function(){toggleItem(b.getAttribute("data-meal"),Number(b.getAttribute("data-idx")));});
+    });
+  }
+  async function toggleItem(mid,i){
+    if(readOnly||loggedErr||!db||mealBusy[mid])return;
+    var m=meals.filter(function(x){return String(x.id)===String(mid);})[0];
+    if(!m)return;
+    var was=checkedIdx(m);
+    var next=was.indexOf(i)>=0?was.filter(function(x){return x!==i;})
+      :was.concat([i]).sort(function(a,b){return a-b;});
+    var prevLog=logs[m.id];
+    var items=itemsOf(m);
+    var row={client_id:CID,meal_id:m.id,log_date:todayStr(),
+             done:items.length>0&&next.length>=items.length,items_done:next};
+    mealBusy[mid]=true;
+    logs[m.id]=row;renderMeals();renderSummary();
     try{
-      var seen={},names=[];
-      meals.forEach(function(m){(m.items||[]).forEach(function(it){var nm=String(it.name||'').trim();if(!nm||seen[nm])return;seen[nm]=1;names.push(nm);});});
-      names=names.slice(0,8);
-      var gb=$('grows');
-      if(!names.length){ gb.innerHTML='<p class="gnote">لسه مفيش أصناف في خطتك.</p>'; }
-      else{
-        var st={}; try{ st=JSON.parse(localStorage.getItem('mgrc_'+u.id)||'{}'); }catch(e){}
-        gb.innerHTML=names.map(function(nm,i){return '<div class="grow'+(st[i]?' on':'')+'" data-i="'+i+'"><span>'+nm.replace(/</g,'&lt;')+'</span><i><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.4 6.2l2.3 2.3 4.9-5" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>';}).join('');
-        gb.querySelectorAll('.grow').forEach(function(el){ el.addEventListener('click',function(){ var i=el.getAttribute('data-i'); var cur={}; try{cur=JSON.parse(localStorage.getItem('mgrc_'+u.id)||'{}');}catch(e){} cur[i]=!cur[i]; try{localStorage.setItem('mgrc_'+u.id,JSON.stringify(cur));}catch(e){} el.classList.toggle('on'); }); });
+      var r=await db.from("diet_logs").upsert(row,{onConflict:"client_id,meal_id,log_date"}).select().single();
+      if(r.error)throw r.error;
+      if(r.data)logs[m.id]=r.data;
+      if(row.done)toast("برافو، كمّلت "+mealTitle(m));
+    }catch(e){
+      if(prevLog)logs[m.id]=prevLog;else delete logs[m.id];
+      renderMeals();renderSummary();
+      toast("الحفظ ما تمش، حاول تاني");
+    }
+    delete mealBusy[mid];
+    renderMeals();renderSummary();
+  }
+
+  function renderGrocery(){
+    var seen={},names=[];
+    meals.forEach(function(m){itemsOf(m).forEach(function(it){
+      var nm=String(it.name||"").trim();
+      if(!nm||seen[nm])return;seen[nm]=1;names.push(nm);
+    });});
+    var gb=$("grows");
+    if(!names.length){gb.innerHTML='<p class="gnote">لسه مفيش أصناف في خطتك.</p>';return;}
+    var key="mgrc_"+CID,st={};
+    try{st=JSON.parse(localStorage.getItem(key)||"{}");}catch(e){}
+    var BX='<span class="bx" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.4 6.2l2.3 2.3 4.9-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+    gb.innerHTML=names.map(function(nm,i){
+      var on=!!(st[nm]||st[i]);
+      return '<button type="button" class="grow'+(on?" on":"")+'" data-i="'+i+'" data-name="'+esc(nm)+'" aria-pressed="'+(on?"true":"false")+'">'
+        +BX+'<span class="tx">'+esc(nm)+"</span></button>";
+    }).join("");
+    gb.querySelectorAll(".grow").forEach(function(el){
+      el.addEventListener("click",function(){
+        var nm=el.getAttribute("data-name"),i=el.getAttribute("data-i"),cur={};
+        try{cur=JSON.parse(localStorage.getItem(key)||"{}");}catch(e){}
+        var on=!(cur[nm]||cur[i]);
+        cur[nm]=on;cur[i]=on;
+        try{localStorage.setItem(key,JSON.stringify(cur));}catch(e){}
+        el.classList.toggle("on",on);
+        el.setAttribute("aria-pressed",on?"true":"false");
+      });
+    });
+  }
+
+  function q(p){return Promise.resolve(p).catch(function(e){return {data:null,error:e};});}
+  (async function(){
+    renderWater();
+    if(!window.supabase||!window.SB){
+      $("sub").textContent="بياناتك ما اتحملتش، حدّث الصفحة.";
+      loggedErr=true;waterErr=true;
+      renderSummary();renderWater();
+      $("meals").innerHTML='<div class="empty">مش متاح دلوقتي.</div>';
+      $("grows").innerHTML='<p class="gnote">مش متاح دلوقتي.</p>';
+      return;
+    }
+    db=supabase.createClient(SB.url,SB.key,window.SB_OPTS||{});
+    var s=await q(db.auth.getSession());
+    var u=s&&s.data&&s.data.session&&s.data.session.user;
+    if(!u){location.replace("login.html");return;}
+    /* coach preview (?client= verified by trainee-guard) is read-only */
+    var qp=new URLSearchParams(location.search).get("client");
+    readOnly=window.TG_OWN===false;
+    CID=(window.TG_COACH&&qp)?qp:u.id;
+    if(readOnly)$("sub").textContent="معاينة المدرب — للقراءة بس";
+
+    var today=todayStr();
+    var R=await Promise.all([
+      q(db.from("diet_plans").select("*").eq("client_id",CID).order("created_at",{ascending:false}).limit(1)),
+      q(db.from("diet_logs").select("meal_id,done,items_done").eq("client_id",CID).eq("log_date",today)),
+      q(db.from("diet_water").select("ml").eq("client_id",CID).eq("log_date",today).maybeSingle())
+    ]);
+    plan=((R[0]&&R[0].data)||[])[0]||null;
+    if(R[1]&&R[1].error)loggedErr=true;
+    else ((R[1]&&R[1].data)||[]).forEach(function(l){logs[l.meal_id]=l;});
+    if(R[2]&&R[2].error)waterErr=true;
+    else waterMl=(R[2]&&R[2].data&&num(R[2].data.ml)!=null)?num(R[2].data.ml):0;
+
+    if(plan){
+      var dm=await q(db.from("diet_meals").select("id,name,time_label,items,position,img").eq("plan_id",plan.id).order("position"));
+      if(dm.error){
+        /* older schema without img column: retry without it */
+        dm=await q(db.from("diet_meals").select("id,name,time_label,items,position").eq("plan_id",plan.id).order("position"));
       }
-    }catch(e){}
-    document.body.classList.add('ready');
-  })().catch(function(){document.body.classList.add('ready');});
-  setTimeout(function(){document.body.classList.add('ready');},2500);
+      if(dm.error)loggedErr=true;
+      meals=dm.data||[];
+    }
+    if(loggedErr&&!readOnly)$("sub").textContent="مش قادرين نجيب المسجل دلوقتي.";
+    else if(!plan&&!readOnly)$("sub").textContent="خطتك الغذائية لسه مش متسجلة.";
+
+    renderSummary();renderWater();renderMeals();renderGrocery();
+  })().catch(function(){
+    $("sub").textContent="في حاجة مش راضية تحمّل، حدّث الصفحة.";
+  });
 })();
 </script>
 </body>
