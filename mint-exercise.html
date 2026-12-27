@@ -29,12 +29,12 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-
 .hd2 .ava img{position:absolute !important;inset:0 !important;width:100%;height:100%;object-fit:contain;object-position:bottom center;transform:scale(1.15);transform-origin:bottom center}
 .card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:11px;margin:0 0 var(--gap)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:14px;overflow:hidden;background:#EFEDE9}
-.pane{position:relative;background:#EFEDE9;aspect-ratio:1/1;overflow:hidden}
-.pane img{width:100%;height:100%;object-fit:cover;display:block}
+.pane{position:relative;background:#EFEDE9;aspect-ratio:5/6;overflow:hidden}
+.pane img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transform:scale(1.5);transform-origin:center}
 .pane .tag{position:absolute;inset-inline:0;bottom:6px;display:flex;justify-content:center}
 .pane .tag b{background:#fff;color:var(--ink);border-radius:999px;padding:3px 12px;font-size:11px;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.08)}
 .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:9px 0 0}
-.chip{display:flex;align-items:center;justify-content:center;gap:4px;background:var(--stat);border-radius:999px;padding:7px 4px;font-size:10.5px;font-weight:600;color:var(--ink);text-align:center;line-height:1.3}
+.chip{display:flex;align-items:center;justify-content:center;gap:4px;background:var(--stat);border-radius:999px;padding:7px 3px;font-size:9.5px;font-weight:600;color:var(--ink);text-align:center;line-height:1.25;white-space:nowrap}
 .chip svg{width:13px;height:13px;stroke:var(--mint-ink);fill:none;stroke-width:1.7;flex:0 0 auto}
 .chip.na{color:var(--muted)}
 h2{margin:0;font-size:15.5px;font-weight:700}
@@ -64,15 +64,15 @@ h2{margin:0;font-size:15.5px;font-weight:700}
 <body>
 <div class="wrap">
   <div class="hd2">
-    <a class="back" href="mint-plan.html" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
-    <div class="mid"><h1 id="exName">—</h1><p id="exAr">—</p></div>
     <div class="ava" data-char="flex" aria-hidden="true"></div>
+    <div class="mid"><h1 id="exName">—</h1><p id="exAr">—</p></div>
+    <a class="back" href="mint-plan.html" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
   </div>
 
   <div class="card">
     <div class="pair">
-      <div class="pane"><img id="imgEnd" alt="نهاية"><div class="tag"><b>نهاية</b></div></div>
       <div class="pane"><img id="imgStart" alt="بداية"><div class="tag"><b>بداية</b></div></div>
+      <div class="pane"><img id="imgEnd" alt="نهاية"><div class="tag"><b>نهاية</b></div></div>
     </div>
     <div class="chips">
       <span class="chip" id="cRest"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>—</span></span>
