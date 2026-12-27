@@ -311,3 +311,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gende
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male body.page-gold-home .hs-kcal{font-size:13px!important;padding:7px 11px!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male body.page-gold-home .tg-nav svg{width:24px!important;height:24px!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male body.page-gold-home .tg-nav a span{font-size:12px!important}
+/* DR logo literal: charcoal square 52, radius 18, white DR centred, top right */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male body.page-gold-home .v243-dr{width:52px!important;height:52px!important;flex:0 0 52px!important;background:#23262B!important;color:#fff!important;border-radius:18px!important;display:grid!important;place-items:center!important;font:900 20px Arial!important;order:1!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male body.page-gold-home .mint-src-title{order:2!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male body.page-gold-home .tg-bell{order:3!important}
