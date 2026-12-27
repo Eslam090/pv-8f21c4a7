@@ -230,8 +230,10 @@ body.ready .wrap{opacity:1}
           };
           ims[0].onerror=fb(ims[0],ims[0].parentNode,true);
           ims[1].onerror=fb(ims[1],ims[1].parentNode,false);
-          ims[0].src='assets/exercises/'+slug+'-end.png';
-          ims[1].src='assets/exercises/'+slug+'-start.png';
+          ims[0].loading='eager'; ims[1].loading='eager';
+          ims[0].decoding='sync'; ims[1].decoding='sync';
+          ims[0].src='assets/exercises/thumbs/'+slug+'-end.jpg';
+          ims[1].src='assets/exercises/thumbs/'+slug+'-start.jpg';
           th.setAttribute('data-slug',slug);
         }else{
           th.setAttribute('data-unmapped','1');
