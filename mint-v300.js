@@ -3,7 +3,8 @@
 var page=(location.pathname.split('/').pop()||'').toLowerCase();
 var MAP={'diet.html':'mint-diet.html','account.html':'mint-account.html','plan4.html':'mint-plan.html','progress4.html':'mint-progress.html','mint-home.html':'gold-home.html'};
 var c=JSON.parse(localStorage.getItem('drfit-gender')||'null');
-var male=(window.TRAINEE_GENDER==='male')||(c&&c.g==='male'&&window.TRAINEE_GENDER!=='female'&&!document.documentElement.classList.contains('gender-female'));
+var qp=new URLSearchParams(location.search).get('client');
+var male=(window.TRAINEE_GENDER==='male'&&(!qp||!c||!c.id||c.id===qp))||(c&&c.g==='male'&&(!qp||!c.id||c.id===qp)&&window.TRAINEE_GENDER!=='female'&&!document.documentElement.classList.contains('gender-female'));
 if(male&&MAP[page]){location.replace(MAP[page]+location.search+location.hash);return}
 window.__maleRoute=function(){if(!male)return;document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href')||'';var m=h.match(/^(diet|account|plan4|progress4|mint-home)\.html(\?[^#]*)?(#.*)?$/);if(m)a.setAttribute('href',MAP[m[1]+'.html']+(m[2]||'')+(m[3]||''))})};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',window.__maleRoute);else window.__maleRoute();
