@@ -1,0 +1,19 @@
+name: keep-warm
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping the three mint pages
+        run: |
+          set -u
+          for p in mint-home.html mint-diet.html mint-plan.html; do
+            out=$(curl -s -o /dev/null -w '%{http_code} ttfb=%{time_starttransfer} total=%{time_total}' "https://dr-eslam.de5.net/$p?warm=$RANDOM")
+            echo "$p $out"
+          done
