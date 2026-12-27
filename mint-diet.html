@@ -27,11 +27,11 @@
   --font:"Readex Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box}
-html,body{margin:0;padding:0}
+html,body{margin:0;padding:0;overflow-x:hidden;max-width:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
 button{font-family:inherit;cursor:pointer}
 button:disabled{cursor:default;opacity:.55}
-.wrap{max-width:520px;margin:0 auto;padding:10px var(--pad) 0}
+.wrap{max-width:520px;width:100%;box-sizing:border-box;margin:0 auto;padding:10px var(--pad) 0;overflow-x:hidden}
 
 /* header: back circle left, title center, DR charcoal right (source proportions, 48px hit areas) */
 .hd{display:flex;align-items:center;gap:8px;min-height:52px;margin-bottom:10px}
