@@ -20,8 +20,8 @@ html,body{margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 .wrap{max-width:520px;margin:0 auto;padding:14px var(--pad) 0}
 .hd2{display:flex;align-items:center;gap:10px;padding:4px 0 14px}
-.hd2 .back,.hd2 .bell{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow);flex:0 0 auto;text-decoration:none;border:0}
-.hd2 .back svg,.hd2 .bell svg{width:21px;height:21px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hd2 .back{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow);flex:0 0 auto;text-decoration:none;border:0}
+.hd2 .back svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .hd2 .mid{flex:1 1 auto;text-align:center;min-width:0}
 .hd2 h1{margin:0;font-size:22px;font-weight:700;line-height:1.3}
 .hd2 p{margin:3px 0 0;font-size:12px;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -81,9 +81,9 @@ h2{margin:0;font-size:15.5px;font-weight:700}
 <body>
 <div class="wrap">
   <div class="hd2">
-    <a class="back" href="mint-progress.html" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
-    <div class="mid"><h1>متابعة الأسبوع</h1><p id="todayTxt">—</p></div>
     <div class="ava" data-char="measure" aria-hidden="true"></div>
+    <div class="mid"><h1>متابعة الأسبوع</h1><p id="todayTxt">—</p></div>
+    <a class="back" href="mint-progress.html" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
   </div>
 
   <div class="card">
