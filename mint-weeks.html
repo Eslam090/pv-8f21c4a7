@@ -132,7 +132,8 @@ h2{margin:0;font-size:15.5px;font-weight:700}
     }
     $('heroPill').textContent='أسابيع مسجلة: '+weeks.length;
     var active=weeks.filter(function(w){return w.nw||w.nd||w.check}).length;
-    $('sumLine').innerHTML=active?('عندك نشاط في <b>'+active+'</b> أسبوع'+(targetDays?(' وخطتك فيها <b>'+targetDays+'</b> يوم تمرين'):'')+'.'):'';
+    var wTxt=active===1?'أسبوع واحد':(active===2?'أسبوعين':active+' أسابيع');
+    $('sumLine').innerHTML=active?('عندك نشاط في <b>'+wTxt+'</b>'+(targetDays?(' وخطتك فيها <b>'+targetDays+'</b> يوم تمرين'):'')+'.'):'';
     if(!weeks.length||(weeks.length===1&&!weeks[0].nw&&!weeks[0].nd&&!weeks[0].check)){
       $('weekGrid').innerHTML='<p class="note">لسه مفيش نشاط مسجل. أول تمرين أو وجبة تعلّمها هيبدأ أسبوعك الأول هنا.</p>';
       return;
