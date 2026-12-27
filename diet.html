@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="drfit-theme">
 <head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -19,7 +19,7 @@ else document.documentElement.classList.add('gender-pending');
 <link rel="stylesheet" href="fix-v193.css?v=193"><link rel="stylesheet" href="girls-food-v194.css?v=194">
 <link rel="stylesheet" href="meals-compact-v195.css?v=195">
 
-<link rel="stylesheet" href="mint-v243.css?v=248"><style>
+<link rel="stylesheet" href="theme-v302.css?v=1"><style>
 /* meal card: built to Dr Eslam's nutrition source */
 #meals{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
 .meal-card{background:#fff;border:1px solid #e3e8e4;border-radius:22px;box-shadow:0 6px 18px rgba(35,50,42,.06);padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -101,11 +101,13 @@ else document.documentElement.classList.add('gender-pending');
 .v243-food-water,.v243-shop{display:none!important}
 </style><style id="hm-grid-css">
 .hm-grid{display:grid;grid-template-columns:1fr;gap:10px;min-width:0}
+@media (min-width:400px){.hm-grid{grid-template-columns:1fr 1fr}}
+
 .hm-grid .meal-card{min-width:0}
 .hm-grid .meal-card__items{grid-column:1/-1;min-width:0}
 .hm-grid .meal-card__item span{min-width:0}
 .hm-grid .meal-card__item b,.hm-grid .meal-card__item em{overflow-wrap:break-word;word-break:normal}
-@media (min-width:392px){.hm-grid{grid-template-columns:1fr 1fr}}
+
 /* water row: two clean rows - pill + count on top, droplets underneath, nothing overlapping */
 .wt-card{grid-template-columns:auto 1fr!important;grid-template-areas:"add count" "drops drops"!important;row-gap:9px!important;column-gap:10px!important;align-items:center!important}
 .wt-add{grid-area:add!important}
@@ -129,7 +131,7 @@ else document.documentElement.classList.add('gender-pending');
 #hmMeals .meal-card__item.is-on i{background:linear-gradient(180deg,#c2f2df,#a9e8d2)!important;border-color:transparent!important}
 #hmMeals .meal-card__item.is-on i::after{content:"\2713"!important;font-size:11px!important;line-height:1!important;color:#234034!important}
 #hmMeals .meal-card__time{display:inline-block!important;width:auto!important;max-width:max-content!important;justify-self:end!important;align-self:start!important;padding:3px 10px!important;font-size:11px!important;line-height:1.6!important;border-radius:999px!important;background:#eef7f2!important;color:#46524b!important}
-#hmMeals .meal-card__link{grid-template-columns:44px minmax(0,1fr)!important;align-items:start!important}
+#hmMeals .meal-card__link{grid-template-columns:56px minmax(0,1fr)!important;align-items:start!important}
 /* item rows: right-aligned, tick at the right edge, tight vertical rhythm */
 #hmMeals .meal-card__item{display:flex!important;flex-direction:row!important;direction:rtl!important;align-items:flex-start!important;justify-content:flex-start!important;gap:8px!important;padding:2px 0!important;margin:0!important;min-height:0!important;height:auto!important;text-align:right!important}
 #hmMeals .meal-card__item span{flex:1 1 auto!important;min-width:0!important;text-align:right!important;padding:0!important}
@@ -138,6 +140,32 @@ else document.documentElement.classList.add('gender-pending');
 #hmMeals .meal-card__body{gap:0!important}
 #hmMeals .meal-card{gap:7px!important;padding:12px!important}
 #hmMeals .meal-card__link{gap:6px!important}
+</style>
+<style id="hm-card-css">
+/* meal card, his shape: title on top, dish cut-out left, items right with the tick at the edge, kcal pill under them */
+#hmMeals .meal-card{display:flex!important;flex-direction:column!important;gap:5px!important;padding:6px!important;min-width:0!important;box-sizing:border-box!important}
+#hmMeals .meal-card__title{display:block!important;width:100%!important;text-align:center!important;font-size:12.5px!important;line-height:1.35!important;font-weight:800!important;color:#1e2622!important;margin:0 0 2px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+#hmMeals .meal-card__link{display:grid!important;grid-template-columns:50px minmax(0,1fr)!important;gap:4px!important;align-items:start!important;width:100%!important;min-width:0!important;text-decoration:none!important}
+#hmMeals .meal-card__plate{width:50px!important;height:50px!important;min-width:50px!important;object-fit:contain!important;object-position:center!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;margin:0!important}
+#hmMeals .meal-card__body{display:flex!important;flex-direction:column!important;gap:2px!important;min-width:0!important;width:100%!important}
+#hmMeals .meal-card__item{gap:5px!important;padding:1px 0!important}
+#hmMeals .meal-card__item b{font-size:11px!important;line-height:1.45!important}
+#hmMeals .meal-card__item em{font-size:9.5px!important;line-height:1.4!important}
+#hmMeals .meal-card__item i{width:14px!important;height:14px!important;min-width:14px!important;flex:0 0 14px!important;border-width:1.5px!important}
+#hmMeals .meal-card__item.is-on i::after{font-size:9px!important}
+#hmMeals .meal-card__time{display:inline-block!important;align-self:center!important;justify-self:auto!important;font-size:10px!important;padding:2px 9px!important;line-height:1.5!important;margin:0 0 3px!important;max-width:max-content!important}
+#hmMeals .meal-card__foot{display:flex!important;justify-content:center!important;width:100%!important;margin:2px 0 0!important}
+
+#hmMeals .meal-card__item b{display:inline!important;font-size:10.5px!important;line-height:1.45!important}
+#hmMeals .meal-card__item em{display:inline!important;font-size:9.5px!important;line-height:1.45!important;margin-inline-start:4px!important}
+#hmMeals .meal-card__item span{display:block!important;text-align:right!important;line-height:1.4!important;word-break:normal!important;overflow-wrap:normal!important}
+#hmMeals .meal-card__items{gap:1px!important}
+#hmMeals .meal-card__kcal{width:auto!important;max-width:100%!important;font-size:11px!important;line-height:1.4!important;padding:4px 12px!important;border-radius:999px!important;white-space:nowrap!important}
+/* one column at 360: dish left, text takes the rest of the card */
+#hmMeals .meal-card__link{display:grid!important;grid-template-columns:60px minmax(0,1fr)!important;gap:8px!important;align-items:start!important;width:100%!important;min-width:0!important;direction:ltr!important}
+#hmMeals .meal-card__plate{grid-column:1!important;grid-row:1!important;width:60px!important;height:60px!important;min-width:60px!important;object-fit:contain!important;border-radius:0!important;background:transparent!important}
+#hmMeals .meal-card__body{grid-column:2!important;grid-row:1!important;direction:rtl!important;width:100%!important;min-width:0!important}
+#hmMeals .meal-card__item{direction:rtl!important}
 </style>
 </head>
 <body class="page-diet v179-dark tg tg-dark">
@@ -402,11 +430,11 @@ else document.documentElement.classList.add('gender-pending');
       var mn=splitMealName(m.name);
       var time=m.time_label?'<span class="meal-card__time">'+esc(m.time_label)+'</span>':"";
       return '<div class="meal-card">'
+        +'<span class="meal-card__title"><b>'+esc(mn[0])+'</b></span>'
+        +time
         +'<a class="meal-card__link" href="meal4.html?meal='+encodeURIComponent(m.id)+'" aria-label="تفاصيل '+esc(m.name||"الوجبة")+'">'
         +'<img class="meal-card__plate" src="'+mealImg(m.name,i,m)+'" alt="" width="480" height="480" loading="lazy" decoding="async">'
         +'<span class="meal-card__body">'
-        +'<span class="meal-card__title"><b>'+esc(mn[0])+'</b></span>'
-        +time
         +'<span class="meal-card__items">'
         +(items.length?items.map(function(it,ii){
             var on=idx.indexOf(ii)>=0;
@@ -581,5 +609,6 @@ else document.documentElement.classList.add('gender-pending');
 <script defer src="female-ui.js?v=205"></script>
 <script>/* v193 perf: girls-only bundles load only for female accounts */(function(){function go(){["rose-char-v189.js?v=189","girls-fix-v190.js?v=190","girls-fix-v191.js?v=191","girls-food-v194.js?v=194"].forEach(function(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s);});}if(document.documentElement.classList.contains("gender-female"))go();else{var o=new MutationObserver(function(){if(document.documentElement.classList.contains("gender-female")){o.disconnect();go();}});o.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});setTimeout(function(){o.disconnect();},30000);}})();</script><script>/* v210 male meals compact no empty space; male gate only */(function(){function go(){var s=document.createElement("script");s.src="male-meals-v210.js?v=210";s.async=false;document.body.appendChild(s);}if(document.documentElement.classList.contains("gender-male"))go();else{var o=new MutationObserver(function(){if(document.documentElement.classList.contains("gender-male")){o.disconnect();go();}});o.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});setTimeout(function(){o.disconnect();},30000);}})();</script>
 
-<script src="mint-v243.js?v=248"></script></body>
+<script src="mint-v300.js?v=1"></script><script src="rose-v311.js?v=1"></script>
+<script src="her-char-v305.js?v=1"></script></body>
 </html>
