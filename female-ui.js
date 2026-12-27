@@ -1,3 +1,4 @@
+/* one-gender-v360: exactly one gender class ever */
 /* v205: female accounts never get male/photo imagery - photo set removed, no male fallback, logo-face gated in trainee-fix.css */
 (function(){
   var F='assets/female/', EX=F+'ex/', IMGVER='?v=esraa2'; /* cache-bust: real Esraa start images */
@@ -127,7 +128,7 @@
   }
   function apply(){
     if(window.TRAINEE_GENDER){document.documentElement.classList.remove('gender-pending');
-      document.documentElement.classList.add('gender-'+window.TRAINEE_GENDER);}
+      document.documentElement.classList.remove(window.TRAINEE_GENDER==='female'?'gender-male':'gender-female');document.documentElement.classList.add('gender-'+window.TRAINEE_GENDER);}
     if(female()){var lc=document.querySelector('.charwrap img');
       if(lc&&lc.getAttribute('data-fem')!=='1'){lc.setAttribute('data-fem','1');lc.src=F+'avatar-female.png?v=fem2';}}
     /* pc-art (goldui male poses): hide until gender known, swap for female */
