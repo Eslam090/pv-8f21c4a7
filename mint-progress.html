@@ -47,8 +47,8 @@ h2{margin:0;font-size:16px;font-weight:700}
 .mrow b small{font-size:10.5px;font-weight:600;color:var(--muted);margin-inline-start:3px}
 .slots{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .slot{background:var(--stat);border-radius:12px;padding:8px 4px 6px;text-align:center;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:5px}
-.slot .fig{width:100%;height:54px;border-radius:9px;background:#E9E7E3;display:grid;place-items:center;overflow:hidden}
-.slot .fig img{width:100%;height:100%;object-fit:cover}
+.slot .fig{width:100%;height:66px;border-radius:9px;background:#EFEDE9;display:grid;place-items:center;overflow:hidden}
+.slot .fig img{width:100%;height:100%;object-fit:contain;object-position:center bottom;transform:scale(1.06)}
 .slot .fig svg{width:22px;height:22px;stroke:#B9B5AE;fill:none;stroke-width:1.6}
 .slot b{font-size:10.5px;font-weight:600}
 .slot span{font-size:9.5px;font-weight:600;color:var(--mint-ink);background:var(--mint-soft);border-radius:999px;padding:3px 7px}
@@ -185,6 +185,7 @@ h2{margin:0;font-size:16px;font-weight:700}
         svg+='<circle cx="'+o.x.toFixed(1)+'" cy="'+o.y.toFixed(1)+'" r="'+(isLast?4:3.2)+'" fill="#fff" stroke="#4FC79B" stroke-width="2"/>';
         var d=new Date(o.p[0]);
         var lbl=d.toLocaleDateString('ar-EG',{month:'short'});
+        if(i>0){var pd=new Date(ordered[i-1].p[0]);if(pd.getMonth()===d.getMonth()&&pd.getFullYear()===d.getFullYear())lbl='';}
         var anchor=i===0?'start':(isLast?'end':'middle');
         var tx=i===0?o.x-2:(isLast?o.x+2:o.x);
         svg+='<text x="'+tx.toFixed(1)+'" y="'+(H-6)+'" font-size="9" fill="#6F6B67" text-anchor="'+anchor+'" font-family="inherit">'+lbl+'</text>';
@@ -200,9 +201,14 @@ h2{margin:0;font-size:16px;font-weight:700}
     cell('mChest',c);cell('mWaist',w);cell('mArm',a);
     var lastCK=CK[0]||null;
     $('lastDay').textContent=lastCK&&lastCK.week_date?new Date(lastCK.week_date).toLocaleDateString('ar-EG',{day:'numeric',month:'short'}):'مفيش متابعة';
-    var hasW=!!(lastCK&&num(lastCK.weight)!=null);
-    var hasP=!!(lastCK&&Array.isArray(lastCK.photos)&&lastCK.photos.length);
-    var hasM=!!(lastCK&&(num(lastCK.chest)!=null||num(lastCK.waist)!=null||num(lastCK.arm)!=null||num(lastCK.arm_cm)!=null));
+    var anyW=false,anyP=false,anyM=false;
+    CK.forEach(function(x){
+      if(num(x.weight)!=null)anyW=true;
+      if(Array.isArray(x.photos)&&x.photos.length)anyP=true;
+      if(num(x.chest)!=null||num(x.waist)!=null||num(x.arm)!=null||num(x.arm_cm)!=null)anyM=true;
+    });
+    if(pts.length)anyW=true;
+    var hasW=anyW,hasP=anyP,hasM=anyM;
     $('ticks').innerHTML=[['الوزن',hasW],['الصور',hasP],['القياسات',hasM]].map(function(t){
       return '<span class="tick'+(t[1]?' on':'')+'"><i>✓</i>'+t[0]+'</span>'}).join('');
     // photos from the latest checkin that has any
