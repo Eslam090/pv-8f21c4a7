@@ -1,0 +1,11 @@
+/* fix-v195: the day-hero layout block, moved off the male class so it belongs to the shell (drfit-theme). Layout only, no colour. */
+html:root:root:root:root:root.drfit-theme body.page-day4 .tg-day-hero{display:grid!important;grid-template-columns:84px minmax(0,1fr)!important;gap:8px 10px!important;align-items:start!important}
+html:root:root:root:root:root.drfit-theme body.page-day4 .tg-day-hero-img{position:static!important;grid-column:1!important;grid-row:1/span 3!important;width:84px!important;height:126px!important;object-fit:cover!important}
+html:root:root:root:root:root.drfit-theme body.page-day4 .tg-day-body{display:contents!important}
+html:root:root:root:root:root.drfit-theme body.page-day4 .tg-day-body>.tg-plan-kicker{grid-column:2!important;grid-row:1!important;justify-self:start!important}
+html:root:root:root:root:root.drfit-theme body.page-day4 .tg-day-body>.tg-plan-title{grid-column:2!important;grid-row:2!important}
+html:root:root:root:root:root.drfit-theme body.page-day4 .tg-day-body>.tg-plan-sub{grid-column:2!important;grid-row:3!important}
+html:root:root:root:root:root.drfit-theme body.page-day4 .tg-day-body>.tg-day-muscles{grid-column:1/-1!important;grid-row:4!important}
+html:root:root:root:root:root.drfit-theme body.page-day4 .tg-day-body>.tg-day-ringrow{grid-column:1/-1!important;grid-row:5!important}
+html:root:root:root:root:root.drfit-theme body.page-day4 .tg-day-hero .tg-day-stats{grid-column:1/-1!important;grid-row:6!important}
+html:root:root:root:root:root.drfit-theme body.page-day4 .tg-day-hero .tg-btn-row{grid-column:1/-1!important;grid-row:7!important}
