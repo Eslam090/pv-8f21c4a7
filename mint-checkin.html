@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>متابعة الأسبوع — Dr Fit</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F5F1">
+<link rel="icon" href="favicon-drfit.ico?v=drfit3">
+<link rel="stylesheet" href="fonts.css?v=1">
+<script src="supabase-v180.js?v=180"></script>
+<script src="config.js?v=icons3"></script>
+<script src="trainee-guard.js?v=2"></script>
+<style>
+@font-face{font-family:"Noto Kufi Arabic";font-style:normal;font-weight:100 900;font-display:swap;src:url("noto-kufi-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:"Noto Kufi Arabic";font-style:normal;font-weight:100 900;font-display:swap;src:url("noto-kufi-latin.woff2") format("woff2");}
+:root{--bg:#F6F5F1;--card:#FFFFFF;--ink:#222226;--muted:#6F6B67;--line:#EEEEEE;--mint:#B4E4D2;--mint-ink:#0F4B39;--mint-soft:#D7F6EA;--stat:#F3F2F1;--r:22px;--pad:14px;--gap:9px;--shadow:0 8px 18px rgba(40,36,32,.06);--font:"Noto Kufi Arabic","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+.wrap{max-width:520px;margin:0 auto;padding:14px var(--pad) 0}
+.hd2{display:flex;align-items:center;gap:10px;padding:4px 0 14px}
+.hd2 .back,.hd2 .bell{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow);flex:0 0 auto;text-decoration:none;border:0}
+.hd2 .back svg,.hd2 .bell svg{width:21px;height:21px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hd2 .mid{flex:1 1 auto;text-align:center;min-width:0}
+.hd2 h1{margin:0;font-size:22px;font-weight:700;line-height:1.3}
+.hd2 p{margin:3px 0 0;font-size:12px;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd2 .ava{position:relative;width:46px;height:46px;border-radius:50%;border:2px solid #D9A441;background:#F6F2EA;overflow:hidden;flex:0 0 auto}
+.hd2 .ava img{position:absolute !important;inset:0 !important;width:100%;height:100%;object-fit:contain;object-position:bottom center;transform:scale(1.15);transform-origin:bottom center}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:12px;margin:0 0 var(--gap)}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 9px}
+h2{margin:0;font-size:15.5px;font-weight:700}
+.pill{background:var(--mint-soft);color:var(--mint-ink);border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;white-space:nowrap}
+.pill.gray{background:var(--stat);color:var(--muted)}
+.fld{background:var(--stat);border-radius:14px;padding:8px 11px;margin:0 0 8px}
+.fld:last-child{margin-bottom:0}
+.fld label{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin:0 0 1px}
+.fld .u{font-weight:500;color:#8A8681}
+.fld input[type=number],.fld textarea{width:100%;border:0;background:transparent;font-family:inherit;font-size:19px;font-weight:700;color:var(--ink);padding:0;direction:ltr;text-align:right;height:27px;outline:none}
+.fld textarea{font-size:13px;font-weight:500;direction:rtl;text-align:right;height:62px;line-height:1.6;resize:vertical;padding-top:3px}
+.fld input::placeholder,.fld textarea::placeholder{font-size:12.5px;font-weight:500;color:#B4B0AA;direction:rtl}
+.fld.bad{box-shadow:inset 0 0 0 2px #E7A3A3}
+.prev{display:block;font-size:10px;font-weight:500;color:var(--muted);margin:1px 0 0}
+.prev b{font-weight:700;color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid2 .fld{margin:0}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot{border:0;background:var(--stat);border-radius:14px;padding:8px 6px 7px;text-align:center;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:5px;font-family:inherit;cursor:pointer;width:100%}
+.slot .fig{width:100%;height:92px;border-radius:10px;background:#EFEDE9;display:grid;place-items:center;overflow:hidden}
+.slot .fig img{width:100%;height:100%;object-fit:cover}
+.slot .fig svg{width:24px;height:24px;stroke:#B9B5AE;fill:none;stroke-width:1.6}
+.slot b{font-size:11px;font-weight:600}
+.slot span{font-size:9.5px;font-weight:600;color:var(--mint-ink);background:var(--mint-soft);border-radius:999px;padding:3px 8px}
+.energy{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:2px 0 0}
+.energy label{position:relative;display:block;cursor:pointer}
+.energy input{position:absolute;opacity:0;width:1px;height:1px}
+.energy span{display:grid;place-items:center;height:40px;border-radius:12px;background:#F3F2F1;font-size:13.5px;font-weight:700;color:var(--muted)}
+.energy input:checked+span{background:var(--mint);color:#0B3A29}
+.energy input:focus-visible+span{outline:2px solid #7CDCB4}
+.adh{display:flex;align-items:center;gap:10px}
+.adh input[type=range]{flex:1 1 auto;height:26px;accent-color:#7CDCB4}
+.adh b{font-size:14px;font-weight:700;direction:ltr;min-width:44px;text-align:left}
+.save{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin:2px 0 0;border:0;border-radius:999px;background:#BAEAD2;color:#0B3A29;font-family:inherit;font-size:15px;font-weight:700}
+.save svg{width:18px;height:18px;stroke:#0B3A29;fill:none;stroke-width:1.8;stroke-linejoin:round}
+.save[disabled]{opacity:.6}
+.msg{font-size:12px;font-weight:600;margin:9px 0 0;color:var(--mint-ink);min-height:17px;text-align:center}
+.msg.err{color:#A33B3B}
+.hist .row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--stat);border-radius:12px;padding:9px 11px;margin:0 0 6px;font-size:11.5px}
+.hist .row:last-child{margin-bottom:0}
+.hist .d{font-weight:700;color:var(--ink);white-space:nowrap}
+.hist .v{color:var(--muted);font-weight:500;text-align:left;line-height:1.5}
+.hist .v b{color:var(--ink);font-weight:700}
+.note{font-size:11.5px;font-weight:500;color:var(--muted);margin:0;line-height:1.7}
+.link{color:var(--mint-ink);font-weight:700;text-decoration:none}
+.nav{position:fixed;inset-inline:8.5px;bottom:8.5px;background:#C6C6C6;display:flex;justify-content:space-around;align-items:center;height:54px;padding:0 6px;border-radius:27px;box-shadow:0 6px 18px rgba(20,32,46,.10);z-index:20}
+.nav a{position:relative;z-index:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:var(--ink);font-size:10.5px;font-weight:500;min-width:0;flex:1 1 0}
+.nav a svg{width:19px;height:19px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav a.on::before{content:"";position:absolute;inset:-6px -8px;background:#BEEBD7;border-radius:23px;z-index:-1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd2">
+    <a class="back" href="mint-progress.html" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <div class="mid"><h1>متابعة الأسبوع</h1><p id="todayTxt">—</p></div>
+    <div class="ava" data-char="measure" aria-hidden="true"></div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><h2>الوزن</h2><span class="pill gray" id="statePill">بنحمّل</span></div>
+    <div class="grid2">
+      <div class="fld" id="fWeight"><label for="weight">الوزن <span class="u">كجم</span></label><input id="weight" type="number" step="0.1" inputmode="decimal" placeholder="مش متسجل"><span class="prev" id="prev-weight"></span></div>
+      <div class="fld"><label for="fat">نسبة الدهون <span class="u">%</span></label><input id="fat" type="number" step="0.1" inputmode="decimal" placeholder="مش متسجل"><span class="prev" id="prev-fat"></span></div>
+      <div class="fld"><label for="smm">الكتلة العضلية <span class="u">كجم</span></label><input id="smm" type="number" step="0.1" inputmode="decimal" placeholder="مش متسجل"><span class="prev" id="prev-smm"></span></div>
+      <div class="fld"><label for="water">المياه <span class="u">لتر/يوم</span></label><input id="water" type="number" step="0.1" inputmode="decimal" placeholder="مش متسجل"><span class="prev" id="prev-water"></span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><h2>الصور</h2><span class="pill gray" id="photoPill">لسه مفيش صور</span></div>
+    <div class="slots">
+      <button type="button" class="slot" id="slotFront" data-slot="0"><span class="fig" id="figFront"></span><b>أمام</b><span>ارفع الصورة</span></button>
+      <button type="button" class="slot" id="slotBack" data-slot="1"><span class="fig" id="figBack"></span><b>خلف</b><span>ارفع الصورة</span></button>
+    </div>
+    <input id="file" type="file" accept="image/*" hidden>
+    <p class="note" style="margin-top:9px">صورة قدّام وصورة من ورا، نفس المكان والإضاءة كل أسبوع عشان المقارنة تبان.</p>
+  </div>
+
+  <div class="card">
+    <div class="chead"><h2>القياسات</h2><span class="pill gray">بالسنتيمتر</span></div>
+    <div class="grid2">
+      <div class="fld"><label for="waist">الوسط</label><input id="waist" type="number" step="0.1" inputmode="decimal" placeholder="مش متسجل"><span class="prev" id="prev-waist"></span></div>
+      <div class="fld"><label for="abdomen">البطن</label><input id="abdomen" type="number" step="0.1" inputmode="decimal" placeholder="مش متسجل"><span class="prev" id="prev-abdomen"></span></div>
+      <div class="fld"><label for="chest">الصدر</label><input id="chest" type="number" step="0.1" inputmode="decimal" placeholder="مش متسجل"><span class="prev" id="prev-chest"></span></div>
+      <div class="fld"><label for="shoulder">الكتف</label><input id="shoulder" type="number" step="0.1" inputmode="decimal" placeholder="مش متسجل"><span class="prev" id="prev-shoulder"></span></div>
+      <div class="fld"><label for="arm">الذراع</label><input id="arm" type="number" step="0.1" inputmode="decimal" placeholder="مش متسجل"><span class="prev" id="prev-arm"></span></div>
+      <div class="fld"><label for="forearm">الساعد</label><input id="forearm" type="number" step="0.1" inputmode="decimal" placeholder="مش متسجل"><span class="prev" id="prev-forearm"></span></div>
+      <div class="fld"><label for="thigh">الفخذ</label><input id="thigh" type="number" step="0.1" inputmode="decimal" placeholder="مش متسجل"><span class="prev" id="prev-thigh"></span></div>
+      <div class="fld"><label for="calf">السمانة</label><input id="calf" type="number" step="0.1" inputmode="decimal" placeholder="مش متسجل"><span class="prev" id="prev-calf"></span></div>
+      <div class="fld"><label for="hips">الأرداف</label><input id="hips" type="number" step="0.1" inputmode="decimal" placeholder="مش متسجل"><span class="prev" id="prev-hips"></span></div>
+      <div class="fld"><label for="sleep">النوم <span class="u">ساعة</span></label><input id="sleep" type="number" step="0.5" inputmode="decimal" placeholder="مش متسجل"><span class="prev" id="prev-sleep"></span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><h2>التزامك بالخطة</h2><span class="pill gray">الأسبوع ده</span></div>
+    <div class="adh"><input id="adh" type="range" min="0" max="100" step="5" value="0" aria-label="الالتزام العام"><b id="adhv">0%</b></div>
+    <span class="prev" id="prev-adh"></span>
+    <div class="grid2" style="margin-top:8px">
+      <div class="fld"><label for="steps">الخطوات <span class="u">في اليوم</span></label><input id="steps" type="number" step="100" inputmode="numeric" placeholder="مش متسجل"><span class="prev" id="prev-steps"></span></div>
+      <div class="fld"><label>مستوى الطاقة</label>
+        <div class="energy" role="radiogroup" aria-label="مستوى الطاقة من 1 إلى 5">
+          <label><input type="radio" name="en" value="1"><span>1</span></label>
+          <label><input type="radio" name="en" value="2"><span>2</span></label>
+          <label><input type="radio" name="en" value="3"><span>3</span></label>
+          <label><input type="radio" name="en" value="4"><span>4</span></label>
+          <label><input type="radio" name="en" value="5"><span>5</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><h2>ملاحظات للمدرب</h2></div>
+    <div class="fld"><textarea id="notes" placeholder="أي حاجة تحب المدرب يعرفها عن أسبوعك"></textarea></div>
+  </div>
+
+  <button class="save" id="go" type="button"><svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>ابعت متابعتك</button>
+  <p class="msg" id="m" role="status" aria-live="polite"></p>
+
+  <div class="card" style="margin-top:12px">
+    <div class="chead"><h2>متابعاتك اللي فاتت</h2><a class="link" href="mint-progress.html">تقدمك</a></div>
+    <div class="hist" id="hist"><p class="note">بنحمّل…</p></div>
+  </div>
+</div>
+
+<nav class="nav">
+  <a href="mint-home.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>الرئيسية</span></a>
+  <a href="mint-plan.html"><svg viewBox="0 0 24 24"><path d="M6.8 6.8v10.4M17.2 6.8v10.4M3.9 9.4v5.2M20.1 9.4v5.2M6.8 12h10.4"/></svg><span>التمرين</span></a>
+  <a href="mint-diet.html"><svg viewBox="0 0 24 24"><path d="M12 7c-2-3-6-3-7 0-1 3 2 4 2 7a4 4 0 0 0 5 4"/><path d="M12 7c2-3 6-3 7 0 1 3-2 4-2 7a4 4 0 0 1-5 4"/><path d="M12 7v11"/></svg><span>الأكل</span></a>
+  <a href="mint-progress.html" class="on"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><span>تقدمي</span></a>
+  <a href="mint-account.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>حسابي</span></a>
+</nav>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+  function num(id){var e=$(id);if(!e)return null;var v=String(e.value||"").trim();if(!v)return null;var n=+v;return isFinite(n)?n:null}
+  function fmt(v){return (v==null||v===""||isNaN(+v))?null:String(Math.round(+v*10)/10)}
+  function set(id,v){var e=$(id);if(e)e.textContent=v}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function dfw(s){if(!s)return "—";var x=String(s).slice(0,10).split("-");return x.length===3?(x[2]+"/"+x[1]+"/"+x[0]):String(s).slice(0,10)}
+  function msg(t,ok){var e=$("m");if(!e)return;e.textContent=t;e.className="msg"+(ok?"":" err")}
+  var d=new Date(),p2=function(n){return String(n).padStart(2,"0")};
+  var TODAY=d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
+  try{set("todayTxt",new Intl.DateTimeFormat("ar-EG-u-nu-latn",{weekday:"long",day:"numeric",month:"long"}).format(d))}catch(e){}
+
+  var MAP={weight:"weight",fat:"body_fat",smm:"skeletal_muscle_kg",water:"water",waist:"waist",abdomen:"abdomen_cm",chest:"chest",shoulder:"shoulder_cm",arm:"arm",forearm:"forearm_cm",thigh:"thigh",calf:"calf_cm",hips:"hips",sleep:"sleep_hours",steps:"steps"};
+  var UNITS={weight:"كجم",fat:"%",smm:"كجم",water:"لتر",waist:"سم",abdomen:"سم",chest:"سم",shoulder:"سم",arm:"سم",forearm:"سم",thigh:"سم",calf:"سم",hips:"سم",sleep:"ساعة",steps:"خطوة"};
+  var db=null,ME=null,EXISTING=null,PHOTOS=[],slotPick=0;
+  function q(p){return Promise.resolve(p).catch(function(e){return {data:null,error:e}})}
+
+  (async function init(){
+    if(!window.supabase||!window.SB){msg("بياناتك ما اتحملتش، حدّث الصفحة.",false);return}
+    db=supabase.createClient(SB.url,SB.key,window.SB_OPTS||{});
+    var s=await q(db.auth.getSession());
+    var sess=s&&s.data&&s.data.session;
+    if(!sess){location.replace("login.html");return}
+    ME=sess.user.id;
+
+    var R=await Promise.all([
+      q(db.from("profiles").select("id,full_name").eq("id",ME).maybeSingle()),
+      q(db.from("checkins").select("*").eq("user_id",ME).order("week_date",{ascending:false}).limit(12))
+    ]);
+    var rows=(R[1]&&R[1].data)||[];
+    EXISTING=rows.filter(function(r){return String(r.week_date).slice(0,10)===TODAY})[0]||null;
+    var PREV=rows.filter(function(r){return String(r.week_date).slice(0,10)!==TODAY})[0]||null;
+
+    if(EXISTING){
+      Object.keys(MAP).forEach(function(k){if(EXISTING[MAP[k]]!=null)$(k).value=EXISTING[MAP[k]]});
+      if(EXISTING.notes)$("notes").value=EXISTING.notes;
+      if(EXISTING.adherence!=null){$("adh").value=EXISTING.adherence;set("adhv",EXISTING.adherence+"%")}
+      if(EXISTING.energy!=null){var e=document.querySelector('input[name="en"][value="'+EXISTING.energy+'"]');if(e)e.checked=true}
+      set("go","حدّث متابعتك");
+      set("statePill","مسجلة النهاردة");
+      set("statePill","مسجلة النهاردة");
+      $("statePill").className="pill";
+    }else{
+      set("statePill","متابعة جديدة");
+    }
+    if(PREV){
+      Object.keys(MAP).forEach(function(k){var v=fmt(PREV[MAP[k]]);if(v!=null)$("prev-"+k).innerHTML="آخر مرة <b>"+v+" "+esc(UNITS[k])+"</b>"});
+      if(fmt(PREV.adherence)!=null)$("prev-adh").innerHTML="آخر مرة <b>"+fmt(PREV.adherence)+"%</b>";
+    }
+    PHOTOS=Array.isArray(EXISTING&&EXISTING.photos)?EXISTING.photos.slice(0,3):[];
+    paintPhotos(rows);
+    paintHist(rows);
+  })().catch(function(){msg("بياناتك ما اتحملتش، حدّث الصفحة.",false)});
+
+  function paintPhotos(rows){
+    var keys=PHOTOS.length?PHOTOS:[];
+    if(!keys.length){
+      var withP=(rows||[]).filter(function(x){return Array.isArray(x.photos)&&x.photos.length})[0];
+      if(withP){keys=withP.photos.slice(0,3);set("photoPill","آخر صور "+dfw(withP.week_date))}
+    }else{set("photoPill","صور النهاردة")}
+    if(!keys.length){set("photoPill","لسه مفيش صور");return}
+    keys.forEach(function(k,i){
+      q(db.storage.from("checkin-photos").createSignedUrl(k,900)).then(function(r){
+        var url=r&&r.data&&r.data.signedUrl;if(!url)return;
+        var el=$(i===0?"figFront":"figBack");
+        if(el)el.innerHTML='<img alt="" src="'+url+'">';
+      });
+    });
+  }
+
+  function paintHist(rows){
+    var el=$("hist");
+    if(!rows||!rows.length){el.innerHTML='<p class="note">لسه مفيش متابعات مسجلة بعد.</p>';return}
+    el.innerHTML=rows.slice(0,5).map(function(r){
+      var bits=[];
+      if(fmt(r.weight)!=null)bits.push("<span>وزن <b>"+fmt(r.weight)+" كجم</b></span>");
+      if(fmt(r.waist)!=null)bits.push("<span>وسط <b>"+fmt(r.waist)+" سم</b></span>");
+      if(fmt(r.water)!=null)bits.push("<span>مياه <b>"+fmt(r.water)+" لتر</b></span>");
+      if(fmt(r.adherence)!=null)bits.push("<span>التزام <b>"+fmt(r.adherence)+"%</b></span>");
+      return '<div class="row"><span class="d">'+dfw(r.week_date)+'</span><span class="v">'+(bits.length?bits.join(" · "):"لا أرقام مسجلة")+'</span></div>';
+    }).join("");
+  }
+
+  $("adh").addEventListener("input",function(){window.__adhTouched=true;set("adhv",this.value+"%")});
+
+  /* photos: pick a file, shrink it, upload to the same bucket the rest of the app reads, then keep the key on this week's checkin */
+  Array.prototype.forEach.call(document.querySelectorAll(".slot"),function(b){
+    b.addEventListener("click",function(){slotPick=+b.dataset.slot||0;$("file").click()});
+  });
+  $("file").addEventListener("change",async function(){
+    var f=this.files&&this.files[0];this.value="";
+    if(!f)return;
+    set("photoPill","بيرفع…");
+    var blob;
+    try{blob=await shrink(f)}catch(e){blob=f}
+    var key=ME+"/"+TODAY+"-"+slotPick+"-"+Date.now()+".jpg";
+    var up=await q(db.storage.from("checkin-photos").upload(key,blob,{contentType:"image/jpeg",upsert:true}));
+    if(!up||up.error){set("photoPill","ما اترفعتش");msg("الصورة ما اترفعتش. جرّب تاني أو ابعت الصور على واتساب.",false);return}
+    PHOTOS[slotPick]=key;
+    var row={user_id:ME,week_date:TODAY,photos:PHOTOS.filter(Boolean)};
+    var r;
+    if(EXISTING&&EXISTING.id){r=await q(db.from("checkins").update({photos:row.photos}).eq("id",EXISTING.id).eq("user_id",ME))}
+    else{r=await q(db.from("checkins").insert(row))}
+    if(r&&r.error){set("photoPill","اترفعت ومحتاجة حفظ");msg("الصورة اترفعت بس ما اتربطتش بالمتابعة. دوس ابعت متابعتك.",false);return}
+    if(!EXISTING)EXISTING=row;
+    var r2=await q(db.from("checkins").select("*").eq("user_id",ME).order("week_date",{ascending:false}).limit(12));
+    paintPhotos((r2&&r2.data)||[]);
+    msg("الصورة اترفعت.",true);
+  });
+
+  function shrink(file){
+    return new Promise(function(res,rej){
+      var img=new Image(),url=URL.createObjectURL(file);
+      img.onload=function(){
+        try{
+          var max=1000,w=img.naturalWidth,h=img.naturalHeight;
+          if(w>h&&w>max){h=Math.round(h*max/w);w=max}
+          else if(h>=w&&h>max){w=Math.round(w*max/h);h=max}
+          var c=document.createElement("canvas");c.width=w;c.height=h;
+          c.getContext("2d").drawImage(img,0,0,w,h);
+          URL.revokeObjectURL(url);
+          c.toBlob(function(b){b?res(b):rej(new Error("no blob"))},"image/jpeg",0.85);
+        }catch(e){rej(e)}
+      };
+      img.onerror=function(){URL.revokeObjectURL(url);rej(new Error("bad image"))};
+      img.src=url;
+    });
+  }
+
+  $("go").addEventListener("click",async function(){
+    var wf=$("fWeight");
+    if(num("weight")==null){wf.classList.add("bad");msg("اكتب وزنك الحالي، ده أهم رقم في المتابعة.",false);$("weight").focus();return}
+    wf.classList.remove("bad");
+    var en=document.querySelector('input[name="en"]:checked');
+    var row={user_id:ME,week_date:TODAY,
+      weight:num("weight"),body_fat:num("fat"),skeletal_muscle_kg:num("smm"),
+      water:num("water"),waist:num("waist"),abdomen_cm:num("abdomen"),
+      chest:num("chest"),shoulder_cm:num("shoulder"),arm:num("arm"),
+      forearm_cm:num("forearm"),thigh:num("thigh"),calf_cm:num("calf"),
+      hips:num("hips"),sleep_hours:num("sleep"),steps:num("steps"),
+      adherence:window.__adhTouched?+$("adh").value:(EXISTING&&EXISTING.adherence!=null?+EXISTING.adherence:null),
+      energy:en?+en.value:null,
+      notes:$("notes").value.trim()||null};
+    if(PHOTOS.filter(Boolean).length)row.photos=PHOTOS.filter(Boolean);
+    var b=$("go");b.disabled=true;
+    var r;
+    if(EXISTING&&EXISTING.id){r=await q(db.from("checkins").update(row).eq("id",EXISTING.id).eq("user_id",ME))}
+    else{r=await q(db.from("checkins").insert(row))}
+    b.disabled=false;
+    if(r&&r.error){msg("ما اتحفظش. جرّب تاني، ولو استمرت المشكلة ابعت أرقامك على واتساب.",false);return}
+    set("statePill","مسجلة النهاردة");$("statePill").className="pill";
+    msg("تم الحفظ. المدرب هيشوف الأرقام دي ويعدّل خطتك لو احتاجت.",true);
+    EXISTING=Object.assign({},row,{id:(EXISTING&&EXISTING.id)||null});
+    var rr=await q(db.from("checkins").select("*").eq("user_id",ME).order("week_date",{ascending:false}).limit(12));
+    if(rr&&rr.data&&rr.data.length){paintHist(rr.data)}
+  });
+})();
+</script>
+<script src="hero-char.js?v=24"></script>
+</body>
+</html>
