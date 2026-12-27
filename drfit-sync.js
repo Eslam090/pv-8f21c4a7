@@ -1,13 +1,15 @@
-/* drfit-sync: any change in one page shows in the others.
-   Marks localStorage on every Supabase write; other pages reload fresh
-   data when they become visible / return, and same-tab via storage event. */
+/* drfit-sync v3: any real change in one page shows in the others.
+   Marks localStorage only after a successful Supabase write; pages
+   reload fresh data when returning (bfcache/pageshow/focus/visible)
+   if a write happened after they loaded. */
 (function(){
   var loaded=Date.now(), reloading=false;
-  function mark(){loaded=Date.now();try{localStorage.setItem('drfit-sync',String(loaded))}catch(e){}}
+  function mark(){try{localStorage.setItem('drfit-sync',String(Date.now()))}catch(e){}}
+  window.__drfitMark=mark;
   function maybeReload(){
     if(reloading||document.hidden)return;
     var t=0;try{t=+localStorage.getItem('drfit-sync')||0}catch(e){}
-    if(t>loaded+800){reloading=true;location.reload();}
+    if(t>loaded+500){reloading=true;location.reload();}
   }
   var of=window.fetch;
   if(of&&!window.__drfitSyncFetch){
@@ -22,13 +24,9 @@
       return p;
     };
   }
-  document.addEventListener('click',function(e){
-    var el=e.target&&e.target.closest&&e.target.closest('button,[role="button"],input[type="checkbox"],.chk,.check,.water-btn,.set-save');
-    if(el)setTimeout(mark,1200);
-  },true);
-  window.addEventListener('pageshow',maybeReload);
+  window.addEventListener('pageshow',function(e){if(e.persisted){maybeReload();if(!reloading&&performance&&performance.navigation&&performance.navigation.type===2)location.reload();}else maybeReload();});
   window.addEventListener('focus',maybeReload);
   document.addEventListener('visibilitychange',maybeReload);
   window.addEventListener('storage',function(e){if(e.key==='drfit-sync')maybeReload();});
-  setInterval(maybeReload,4000);
+  setInterval(maybeReload,3000);
 })();
