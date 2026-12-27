@@ -84,11 +84,11 @@ button:disabled{cursor:default;opacity:.55}
 /* meals 2x2 short like the source: title, light plate, item+grams on ONE line
    (name ellipsizes, grams never wrap), list scrolls inside the card past
    4 rows so every real item stays checkable without stretching the card */
-.meals{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:10px}
-.mcard{position:relative;min-width:0;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:7px 9px 9px;display:flex;flex-direction:column}
-.mhead{position:relative;display:flex;align-items:center;justify-content:center;min-height:50px;padding-inline-start:56px}
+.meals{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:10px;align-items:stretch}
+.mcard{position:relative;min-width:0;background:var(--card);border:0;border-radius:var(--r);box-shadow:var(--shadow);padding:8px 10px 10px;display:flex;flex-direction:column;aspect-ratio:1/1.12}
+.mhead{position:relative;display:flex;align-items:center;justify-content:center;min-height:54px;padding-inline-start:64px}
 .mcard h3{margin:0;font-size:15.5px;font-weight:700;text-align:center;line-height:1.3;white-space:nowrap}
-.mhead .plate{position:absolute;inset-inline-start:-2px;top:-2px;width:60px;height:50px;object-fit:contain;display:block;clip-path:inset(9% 0 0 0)}
+.mhead .plate{position:absolute;inset-inline-start:-4px;top:-6px;width:72px;height:56px;object-fit:contain;object-position:center bottom;display:block}
 .mlist{display:flex;flex-direction:column;margin:2px 0 8px;max-height:126px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--mint) transparent}
 .mlist::-webkit-scrollbar{width:3px}
 .mlist::-webkit-scrollbar-thumb{background:var(--mint);border-radius:99px}
@@ -109,7 +109,7 @@ button:disabled{cursor:default;opacity:.55}
 .grows{max-height:108px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--mint) transparent;padding-inline-end:2px}
 .grows::-webkit-scrollbar{width:4px}
 .grows::-webkit-scrollbar-thumb{background:var(--mint);border-radius:99px}
-.grow{display:flex;align-items:center;gap:8px;width:100%;min-height:27px;padding:1px 0;background:none;border:0;border-bottom:1px solid var(--line);font-size:14px;font-weight:600;color:var(--ink);text-align:right}
+.grow{display:flex;align-items:center;gap:8px;width:100%;min-height:27px;padding:1px 0;background:none;border:0;border-bottom:0;font-size:14px;font-weight:600;color:var(--ink);text-align:right}
 .grow:last-child{border-bottom:0}
 .grow .bx{width:18px;height:18px;flex:0 0 auto;border-radius:6px;border:1.6px solid #C9C9CE;background:#fff;display:grid;place-items:center}
 .grow .bx svg{width:11px;height:11px;display:none}
@@ -330,7 +330,8 @@ button:disabled{cursor:default;opacity:.55}
   function lightDish(m){
     var F=window.__MINT_FOOD||{};
     var t=String(m.name||"")+" "+itemsOf(m).map(function(it){return it.name||"";}).join(" ");
-    if(/سناك|تفاح/.test(t)&&!/فطار|غدا|عشا/.test(String(m.name||"")))return F.snack||"";
+    if(/قبل النوم/.test(t))return F.dinner||"";
+    if(/سناك|تفاح|قبل التمرين|قبل التمر/.test(t)&&!/فطار|غدا|عشا/.test(String(m.name||"")))return F.snack||"";
     if(/فطار|إفطار|شوفان/.test(t))return F.breakfast||"";
     if(/عشا|عشاء|زبادي/.test(t))return F.dinner||"";
     if(/غدا|غداء|دجاج|فراخ|لحم|سمك|تونة/.test(t))return F.lunch||"";
