@@ -73,6 +73,7 @@ h2{margin:0;font-size:15.5px;font-weight:700}
       <button type="button" class="chip" data-f="week">آخر 7 أيام</button>
       <button type="button" class="chip" data-f="month">آخر 30 يوم</button>
     </div>
+    <p class="note" id="filterNote" style="margin:0 0 8px"></p>
     <div id="logList"><p class="note">بنحمّل…</p></div>
   </div>
 </div>
@@ -92,17 +93,20 @@ h2{margin:0;font-size:15.5px;font-weight:700}
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function q(p){return Promise.resolve(p).catch(function(e){return {data:null,error:e}})}
   function fmtDate(d){try{return new Intl.DateTimeFormat("ar-EG-u-nu-latn",{day:"numeric",month:"long"}).format(d)}catch(e){return d.toISOString().slice(0,10)}}
-  var sessions=[],filter="all";
+  var sessions=[],filter="all",WEEK=new URLSearchParams(location.search).get("week")||null;
 
   function render(){
-    var now=new Date(),from=null;
-    if(filter==="week"){from=new Date(now);from.setDate(from.getDate()-7)}
+    var now=new Date(),from=null,to=null;
+    if(WEEK){from=new Date(WEEK+"T00:00:00");to=new Date(from.getTime()+7*864e5)}
+    else if(filter==="week"){from=new Date(now);from.setDate(from.getDate()-7)}
     else if(filter==="month"){from=new Date(now);from.setDate(from.getDate()-30)}
     var list=sessions.filter(function(s){
       var d=new Date(s.date+"T00:00:00");
       if(from&&d<from)return false;
+      if(to&&d>=to)return false;
       return true;
     });
+    if($('filterNote'))$('filterNote').innerHTML=WEEK?('عرض جلسات أسبوع <b>'+fmtDate(from)+'</b> · <a href="mint-log.html" style="color:#0F4B39;font-weight:700">كل الجلسات</a>'):'';
     $('heroPill').textContent='جلسات: '+list.length;
     var totVol=list.reduce(function(a,s){return a+s.vol},0),totSets=list.reduce(function(a,s){return a+s.sets},0);
     $('sumLine').innerHTML=list.length?('حجم تدريبك في الفترة دي <b>'+Math.round(totVol).toLocaleString('en-US')+' كجم</b> في <b>'+totSets+' مجموعة</b> على <b>'+list.length+' جلسة</b>.'):'';
