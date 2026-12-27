@@ -15,7 +15,7 @@
 @font-face{font-family:"Readex Pro";font-style:normal;font-weight:200 700;font-display:swap;src:url("readex-pro-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
 @font-face{font-family:"Readex Pro";font-style:normal;font-weight:200 700;font-display:swap;src:url("readex-pro-latin.woff2") format("woff2");}
 
-:root{--bg:#FAF7F1;--card:#FBFBF9;--ink:#14202E;--muted:#8A8F98;--line:#EDEAE4;--mint:#8ED9BF;--mint-ink:#0F4B39;--mint-soft:#B2ECD6;--stat:#EDEDED;--r:16px;--pad:15px;--gap:12px;--shadow:0 2px 6px rgba(20,32,46,.08),0 10px 24px rgba(20,32,46,.06);--font:"Readex Pro","Noto Kufi Arabic","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;padding:0}
+:root{--bg:#FAF7F1;--card:#FBFBF9;--ink:#14202E;--muted:#8A8F98;--line:#EDEAE4;--mint:#8ED9BF;--mint-ink:#0F4B39;--mint-soft:#B2ECD6;--ring:#7CDCB4;--stat:#EDEDED;--r:16px;--pad:15px;--gap:12px;--shadow:0 3px 6px rgba(20,32,46,.18);--font:"Readex Pro","Noto Kufi Arabic","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;padding-bottom:calc(118px + env(safe-area-inset-bottom))}
 .wrap{max-width:520px;margin:0 auto;padding:14px var(--pad) 0}
 body.ready .wrap{opacity:1}
@@ -30,10 +30,10 @@ body.ready .wrap{opacity:1}
 .card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;margin:0 0 var(--gap)}
 .card h2{font-size:20px;font-weight:700;margin:0 0 12px}
 .sum{display:flex;align-items:center;gap:16px}
-.ring{width:132px;height:132px;flex:0 0 auto;display:grid;place-items:center;position:relative}
+.ring{width:100px;height:100px;flex:0 0 auto;display:grid;place-items:center;position:relative}
 .ring .rgsvg{position:absolute;inset:0;width:132px;height:132px;transform:rotate(-90deg)}
-.ring .rgt{fill:none;stroke:var(--stat);stroke-width:9}
-.ring .rgp{fill:none;stroke:var(--mint);stroke-width:9;stroke-linecap:round;stroke-dasharray:376.99;stroke-dashoffset:376.99;transition:stroke-dashoffset .35s}
+.ring .rgt{fill:none;stroke:var(--stat);stroke-width:17.8}
+.ring .rgp{fill:none;stroke:var(--ring);stroke-width:17.8;stroke-linecap:round;stroke-dasharray:376.99;stroke-dashoffset:376.99;transition:stroke-dashoffset .35s}
 .ring .in{position:relative;text-align:center;line-height:1.1}
 .ring b.na{font-size:15px;color:var(--muted);font-weight:600}
 .ring b{display:block;font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
@@ -172,7 +172,7 @@ body.ready .wrap{opacity:1}
     var rows=[['P','protein_g',sum.p],['C','carbs_g',sum.c],['F','fat_g',sum.f]];
     rows.forEach(function(r){
       var t2=plan?num(plan[r[1]]):null;
-      pair($('pair'+r[0]),Math.round(r[2]),t2?fmt(t2):'',t2?'جم':'');
+      pair($('pair'+r[0]),Math.round(r[2]),t2?fmt(t2):'',t2?'g':'');
       if(t2) $('bar'+r[0]).style.width=Math.min(100,Math.round(r[2]/t2*100))+'%';
     });
     if(!loggedErr&&(!plan||!tgt)){$('sub').textContent='خطتك الغذائية لسه مش متسجلة.';}
