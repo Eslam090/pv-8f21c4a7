@@ -148,6 +148,7 @@ button:disabled{cursor:default;opacity:.55}
 
   <section class="card">
     <div class="sum">
+      <div class="food-char" data-char="shake" aria-hidden="true"></div>
       <div class="macros">
         <div class="mrow"><div class="mtop"><span class="mname">بروتين</span><span class="pair" id="pairP"></span></div><div class="mbar"><i id="barP"></i></div></div>
         <div class="mrow"><div class="mtop"><span class="mname">كارب</span><span class="pair" id="pairC"></span></div><div class="mbar"><i id="barC"></i></div></div>
@@ -485,5 +486,12 @@ button:disabled{cursor:default;opacity:.55}
   });
 })();
 </script>
+
+<style id="char-session-gold">
+/* one photo session, fixed golden tone like home; black/gold outfit accents */
+[data-char]:not(.is-female) img{filter:saturate(.88) hue-rotate(-7deg) brightness(.97) contrast(1.06) drop-shadow(0 6px 10px rgba(120,84,20,.18))}
+</style>
+<style>.food-char{position:relative;flex:0 0 46px;width:46px;height:118px;overflow:hidden;pointer-events:none}.food-char img{width:46px!important;height:auto!important;display:block}</style>
+<script src="hero-char.js?v=24"></script>
 </body>
 </html>

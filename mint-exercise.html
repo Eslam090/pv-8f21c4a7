@@ -117,7 +117,7 @@ main .card:last-child{margin-bottom:0}
 <body>
 <div class="wrap">
   <header class="hd">
-    <div class="ava" data-char="flex" aria-hidden="true"></div>
+    <div class="ava" data-char="coach" aria-hidden="true"></div>
     <div class="mid"><h1 id="exTitle">تفاصيل التمرين</h1><p class="sub" id="exSub">بنحمّل تمرينك…</p></div>
     <button type="button" class="bell" id="backBtn" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   </header>
@@ -507,5 +507,10 @@ function paintExercise(){
 })();
 </script>
 <script src="hero-char.js?v=24"></script>
+
+<style id="char-session-gold">
+/* one photo session, fixed golden tone like home; black/gold outfit accents */
+[data-char]:not(.is-female) img{filter:saturate(.88) hue-rotate(-7deg) brightness(.97) contrast(1.06) drop-shadow(0 6px 10px rgba(120,84,20,.18))}
+</style>
 </body>
 </html>
