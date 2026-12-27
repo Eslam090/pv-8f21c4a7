@@ -76,6 +76,8 @@ h2{margin:0;font-size:15.5px;font-weight:700}
 .nav a{position:relative;z-index:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:var(--ink);font-size:10.5px;font-weight:500;min-width:0;flex:1 1 0}
 .nav a svg{width:19px;height:19px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .nav a.on::before{content:"";position:absolute;inset:-6px -8px;background:#BEEBD7;border-radius:23px;z-index:-1}
+.nav a.lit::before{content:"";position:absolute;inset:-6px -8px;background:#BEEBD7;border-radius:23px;z-index:-1}
+.nav a.lit{color:#0B3A29}
 </style>
 </head>
 <body>
@@ -158,7 +160,7 @@ h2{margin:0;font-size:15.5px;font-weight:700}
   <a href="mint-home.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>الرئيسية</span></a>
   <a href="mint-plan.html"><svg viewBox="0 0 24 24"><path d="M6.8 6.8v10.4M17.2 6.8v10.4M3.9 9.4v5.2M20.1 9.4v5.2M6.8 12h10.4"/></svg><span>التمرين</span></a>
   <a href="mint-diet.html"><svg viewBox="0 0 24 24"><path d="M12 7c-2-3-6-3-7 0-1 3 2 4 2 7a4 4 0 0 0 5 4"/><path d="M12 7c2-3 6-3 7 0 1 3-2 4-2 7a4 4 0 0 1-5 4"/><path d="M12 7v11"/></svg><span>الأكل</span></a>
-  <a href="mint-progress.html" class="on"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><span>تقدمي</span></a>
+  <a href="mint-progress.html" class="on lit" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><span>تقدمي</span></a>
   <a href="mint-account.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>حسابي</span></a>
 </nav>
 
