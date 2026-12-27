@@ -55,9 +55,9 @@ main .card:last-child{margin-bottom:0}
 .muscle{margin:0;font-size:13.5px;font-weight:700;color:var(--red);direction:ltr;text-align:right;line-height:1.45;overflow-wrap:anywhere}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:10px;border-radius:18px;overflow:hidden;background:#141414}
 .pair.single{grid-template-columns:minmax(0,220px);justify-content:center}
-.pane{position:relative;overflow:hidden;background:#141414;aspect-ratio:4/5}
-.pane img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-.pane.pairposter img{position:absolute;top:0;left:0;width:200%;height:100%;object-fit:cover}
+.pane{position:relative;overflow:hidden;background:#141414;aspect-ratio:760/443}
+.pane img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;background:#141414}
+.pane.pairposter img{position:absolute;top:0;left:0;width:200%;height:100%;object-fit:contain;background:#141414}
 .pane.pairposter.cend img{left:auto;right:0}
 .pane .tag{position:absolute;inset-inline:0;bottom:8px;display:flex;justify-content:center;pointer-events:none}
 .pane .tag b{background:rgba(255,255,255,.95);color:var(--ink);border-radius:999px;padding:4px 18px;font-size:13px;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.12)}
@@ -580,5 +580,9 @@ html.gold-male .hd h1{white-space:normal!important;overflow:visible!important;te
   }catch(e){}})();
 })();
 </script>
-<script src="drfit-sync.js?v=2"></script></body>
+<script src="drfit-sync.js?v=3"></script></body>
 </html>
+
+<style id="ex-img-gold-small">
+html.gender-male:not(.gender-female) .pane img{filter:saturate(.88) hue-rotate(-7deg) brightness(.97) contrast(1.06)}
+</style>
