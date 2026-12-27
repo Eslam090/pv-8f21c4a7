@@ -315,3 +315,121 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gende
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male body.page-gold-home .v243-dr{width:52px!important;height:52px!important;flex:0 0 52px!important;background:#23262B!important;color:#fff!important;border-radius:18px!important;display:grid!important;place-items:center!important;font:900 20px Arial!important;order:1!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male body.page-gold-home .mint-src-title{order:2!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male body.page-gold-home .tg-bell{order:3!important}
+
+/* v5 live fixes at 360: full-width cards, no dead space, meals clear of
+   the nav, big half-body character with complete head + pyramids,
+   scale PNG, water title stacked above the count. Male only. */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .tg-wrap{padding:8px 14px 88px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home #appMain{padding:0!important;margin:0!important;gap:10px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home #appMain>*{margin:0!important;width:100%!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .tg-header{padding:0!important;margin:0 0 10px!important;align-items:flex-start!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .v243-dr{width:52px!important;height:52px!important;flex:0 0 52px!important;background:#23262B!important;border-radius:18px!important;order:1!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .mint-src-title{order:2!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .tg-bell{width:52px!important;height:52px!important;flex:0 0 52px!important;order:3!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .mint-src-title h1{font-size:27px!important;color:#2E2F34!important;-webkit-text-fill-color:#2E2F34!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .mint-src-title p{font-size:13.5px!important;color:#2E2F34!important;-webkit-text-fill-color:#2E2F34!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .mint-card,
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hs-meals{padding:14px!important;border-radius:22px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home h2{font-size:18px!important;margin:0 0 8px!important;color:#2E2F34!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .mint-cal-grid>div{padding:8px 4px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .mint-cal-grid b{font-size:25px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .mint-cal-grid span{font-size:12px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .mint-bar{height:11px!important;margin:9px 0 5px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home [data-k="pct"]{font-size:13px!important}
+/* workout: character flush left/bottom, head complete, pyramids behind */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hw-card{grid-template-columns:138px minmax(0,1fr)!important;column-gap:10px!important;min-height:164px!important;padding:14px 14px 0 0!important;border-radius:22px!important;overflow:hidden!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hw-char2{width:138px!important;height:164px!important;padding:0!important;margin:0!important;align-self:end!important;display:flex!important;align-items:flex-end!important;justify-content:flex-start!important;overflow:hidden!important;border-radius:0 0 0 22px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hw-char2 img{width:182px!important;height:auto!important;min-height:0!important;max-height:none!important;object-fit:contain!important;object-position:bottom center!important;margin:0 0 0 -22px!important;flex:0 0 auto!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hw-top{padding-bottom:14px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hs-wo-title{font-size:20px!important;margin:0 0 4px!important;color:#2E2F34!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hw-title{font-size:14.5px!important;line-height:1.5!important;margin-top:0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hw-sub{font-size:11.5px!important;margin-top:2px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hw-btn{min-height:50px!important;margin-top:10px!important;font-size:16px!important}
+/* weight + water */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .mint-pair{gap:10px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .mint-pair>*{min-height:108px!important;padding:12px 14px!important;border-radius:22px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .ts-weight .v233-title{font-size:15px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .ts-weight .v233-big{font-size:27px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .ts-weight .v233-sub{font-size:11px!important;white-space:nowrap!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .ts-weight .v233-ico{position:absolute!important;left:12px!important;bottom:10px!important;width:52px!important;height:50px!important;background:none!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .ts-weight .v233-ico svg{display:none!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hs-scale-png{width:52px!important;height:50px!important;object-fit:contain!important;display:block!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home #waterCard .v233-txt{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:1px!important;padding-left:38px!important;overflow:visible!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home #waterCard .v233-title,
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home #waterCard .mint-water-title{position:static!important;font-size:15px!important;margin:0!important;width:auto!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home #waterCard .v233-big{font-size:27px!important;margin:0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home #waterCard .v233-drops{gap:2px!important;margin-top:3px!important;transform:none!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home #waterCard .v236-drop{width:10px!important;height:14px!important;flex:0 0 10px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home #waterCard .v233-ico{left:12px!important;bottom:10px!important;width:30px!important;height:68px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hs-bottle-png{width:30px!important;height:68px!important;object-fit:contain!important;display:block!important}
+/* meals: text column wide enough, rows compact, nothing under the nav */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hs-meals h2{margin:0 0 4px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hm-row{grid-template-columns:38px 46px minmax(0,1fr) auto!important;gap:6px!important;padding:6px 0!important;min-height:52px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hm-name{font-size:15px!important;white-space:nowrap!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hm-thumb{width:46px!important;height:40px!important;object-fit:contain!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hm-sub{font-size:13px!important;line-height:1.45!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;min-width:0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hs-kcal{padding:5px 9px!important;font-size:12px!important;white-space:nowrap!important}
+/* nav: 4 items like the source */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .tg-nav{left:14px!important;right:14px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;padding:4px!important;border-radius:999px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .tg-nav a{min-height:48px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .tg-nav svg{width:22px!important;height:22px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .tg-nav a span{font-size:11.5px!important}
+
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .mint-card h2,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hs-meals h2,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hs-wo-title{line-height:1.25!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hs-meals .tg-card-head{margin:0!important;min-height:0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .mint-cal-grid span{line-height:1.3!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home #waterCard{padding:12px 14px!important;min-height:108px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home #waterCard .mint-water-title ~ .mint-water-title{display:none!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home #waterCard .v233-big{margin-top:24px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hm-row{min-height:50px!important;padding:5px 0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .tg-nav a{padding:2px!important;gap:0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .tg-nav svg{width:21px!important;height:21px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .tg-nav a span{line-height:1.3!important}
+
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .tg-wrap{padding-top:6px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .tg-header{margin-bottom:9px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home #appMain{gap:9px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .mint-card{padding:12px 14px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .mint-card h2{margin-bottom:6px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .mint-cal-grid>div{padding:6px 4px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .mint-bar{margin:7px 0 4px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hw-char2 img{max-width:none!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hw-title{font-size:13.5px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hw-btn{min-height:48px!important;margin-top:8px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .mint-pair>*{min-height:104px!important;padding:10px 14px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home #waterCard{min-height:104px!important;padding:10px 14px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home #waterCard .mint-water-title{position:absolute!important;top:10px!important;right:14px!important;left:auto!important;font-size:15px!important;font-weight:800!important;color:#2E2F34!important;margin:0!important;z-index:5!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home #waterCard .mint-drops{display:none!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hs-meals{padding:12px 14px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hm-row{min-height:48px!important;padding:4px 0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .tg-nav a{height:48px!important;max-height:48px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home #waterCard .mint-water-title{inset-inline-end:auto!important;inset-inline-start:14px!important;left:auto!important;right:14px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hw-char2 img{width:168px!important;margin-left:-15px!important}
+
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hw-card{padding-top:0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hw-top{padding-top:14px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hw-char2 img{width:172px!important;margin-left:-17px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home #waterCard .v233-txt .mint-water-title{position:static!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home #waterCard .v233-big{margin-top:0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hm-row{grid-template-columns:34px 42px minmax(0,1fr) auto!important;gap:5px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hm-thumb{width:42px!important;height:38px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hs-kcal{padding:5px 7px!important;font-size:11.5px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hm-row{grid-template-columns:38px 40px minmax(0,1fr) auto!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hm-thumb{width:40px!important}
+
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .mint-cal-grid b{line-height:1.15!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .mint-cal-grid>div{padding:5px 4px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .mint-card h2{margin-bottom:5px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .mint-bar{margin:6px 0 3px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home [data-k="pct"]{line-height:1.3!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .ts-weight .v233-big,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home #waterCard .v233-big{line-height:1.15!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .ts-weight .v233-title,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home #waterCard .mint-water-title{line-height:1.3!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hs-meals .tg-card-head{height:auto!important;padding:0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hm-rows{margin:0!important;padding:0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .tg-nav{padding:4px!important;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))!important}
+
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .ts-weight{display:block!important;min-height:104px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home #waterCard{min-height:104px!important;align-items:center!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .tg-nav{height:56px!important;max-height:56px!important;box-sizing:border-box!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hs-meals{padding:10px 14px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hs-meals h2{margin:0!important;padding:0!important}

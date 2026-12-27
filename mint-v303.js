@@ -116,13 +116,13 @@ function run(){
   var cal=document.createElement('section');cal.className='mint-card';cal.setAttribute('aria-label','سعرات النهارده');
   cal.innerHTML='<h2>سعرات النهارده</h2><div class="mint-cal-grid"><div><span>الهدف</span><b data-k="goal">—</b></div><div><span>اتسجل</span><b data-k="logged">—</b></div><div><span>المتبقي</span><b data-k="left">—</b></div></div><div class="mint-bar"><i></i></div><p data-k="pct" style="text-align:center;margin:0"></p>';
   main.insertBefore(cal,main.firstChild);var cg=cal.querySelector('.mint-cal-grid');if(cg){cg.style.setProperty('display','grid','important');cg.style.setProperty('grid-template-columns','repeat(3,minmax(0,1fr))','important');cg.style.setProperty('gap','8px','important');}cal.querySelectorAll('.mint-cal-grid>div').forEach(function(d){d.style.setProperty('min-width','0','important');d.style.setProperty('text-align','center','important');});cal.querySelectorAll('.mint-cal-grid span').forEach(function(s){s.style.setProperty('display','block','important');s.style.setProperty('white-space','nowrap','important');s.style.setProperty('font-size','12.5px','important');});cal.querySelectorAll('.mint-cal-grid b').forEach(function(b){b.style.setProperty('display','block','important');b.style.setProperty('white-space','nowrap','important');b.style.setProperty('font-size','19px','important');});
-  function syncCal(){var goal=num(txt('mKcal')),sub=txt('kcalSub'),logged=(sub&&sub.indexOf('سعرات النهاردة')===0)?num(txt('kcalNow')):0;
+  function syncCal(){var goal=num(txt('mKcal')),sub=txt('kcalSub'),logged=num(txt('mLogged'));if(logged==null)logged=(sub&&sub.indexOf('سعرات النهاردة')===0)?num(txt('kcalNow')):0;
    cal.querySelector('[data-k=goal]').textContent=goal==null?'—':goal.toLocaleString('en-US');
    cal.querySelector('[data-k=logged]').textContent=logged==null?'—':logged.toLocaleString('en-US');
    cal.querySelector('[data-k=left]').textContent=(goal==null||logged==null)?'—':Math.max(0,goal-logged).toLocaleString('en-US');
    var pct=(goal&&logged!=null)?Math.min(100,Math.round(logged/goal*100)):0;
    cal.querySelector('.mint-bar i').style.width=pct+'%';
-   cal.querySelector('[data-k=pct]').textContent=pct?('%'+pct+' من هدفك'):'';
+   cal.querySelector('[data-k=pct]').innerHTML='<b dir="ltr">'+pct+'%</b> '+(pct>0?'أحسنت .. قريب من هدفك':'من هدفك');
   }
   syncCal();setInterval(syncCal,800);
   var wo=document.getElementById('workoutCard');
