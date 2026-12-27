@@ -3,7 +3,7 @@
    data when they become visible / return, and same-tab via storage event. */
 (function(){
   var loaded=Date.now(), reloading=false;
-  function mark(){try{localStorage.setItem('drfit-sync',String(Date.now()))}catch(e){}}
+  function mark(){loaded=Date.now();try{localStorage.setItem('drfit-sync',String(loaded))}catch(e){}}
   function maybeReload(){
     if(reloading||document.hidden)return;
     var t=0;try{t=+localStorage.getItem('drfit-sync')||0}catch(e){}
