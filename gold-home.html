@@ -693,7 +693,170 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0px)!important}
 <script defer src="female-ui.js?v=361"></script>
 <script>/* v193 perf: girls-only bundles load only for female accounts */(function(){function go(){["rose-char-v189.js?v=189","girls-fix-v190.js?v=190","girls-fix-v191.js?v=191","girls-food-v194.js?v=194"].forEach(function(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s);});}if(document.documentElement.classList.contains("gender-female"))go();else{var o=new MutationObserver(function(){if(document.documentElement.classList.contains("gender-female")){o.disconnect();go();}});o.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});setTimeout(function(){o.disconnect();},30000);}})();</script>
 
-<script src="mint-v303.js?v=366"></script><script>
+<script>/* mint-v303 is female-only on home now: the old mint rebuild must never
+   run on a male account again (it fought the approved gold design and
+   swapped in the small full-body character). Girls keep the exact same
+   bundle, loaded the same way as the other girls-only bundles. */
+(function(){function go(){var s=document.createElement("script");s.src="mint-v303.js?v=366";s.async=false;document.body.appendChild(s);}
+if(document.documentElement.classList.contains("gender-female"))go();
+else{var o=new MutationObserver(function(){if(document.documentElement.classList.contains("gender-female")){o.disconnect();go();}});
+o.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});setTimeout(function(){o.disconnect();},30000);}})();</script>
+<script>/* gold-home builder (male only): builds the approved gold home structure
+   directly -- DR tile + bell + greeting, calorie card, workout card stays
+   as-is (character = GOLD_CHAR_LEAN half-body via gold-char.js), water and
+   weight side by side, meals rendered by the main script above. Class names
+   (mint-card/mint-pair/v233-*) are kept only because home-source.css, the
+   approved gold stylesheet, targets them; no mint JS runs for men.
+   All numbers come from the real data nodes (#mKcal/#mLogged/#wNow/#wTxt). */
+(function(){
+ var nativeInterval=window.setInterval;
+ function male(){return document.documentElement.classList.contains('gender-male')&&!document.documentElement.classList.contains('gender-female')}
+ function txt(id){var e=document.getElementById(id);return e?e.textContent.trim():''}
+ function num(s){var n=parseFloat(String(s||'').replace(/[^0-9.]/g,''));return isNaN(n)?null:n}
+ var built=false;
+ function build(){
+  if(!male()||built)return;
+  var main=document.getElementById('appMain'),head=document.querySelector('.tg-header');
+  if(!main||!head)return;
+  built=true;
+  document.body.style.setProperty('background','#F7F4EF','important');
+  document.documentElement.style.setProperty('background','#F7F4EF','important');
+  var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content','#F7F4EF');
+  /* header: DR tile (right) + greeting (center) + bell (left, already there) */
+  head.classList.add('mint-src-head');
+  head.style.cssText+='display:flex!important;flex-direction:row!important;align-items:flex-start!important;justify-content:space-between!important';
+  var br=document.querySelector('.tg-brand');if(br)br.style.setProperty('display','none','important');
+  var old=head.querySelector('.tg-header-text');if(old)old.style.setProperty('display','none','important');
+  if(!head.querySelector('.v243-dr')){
+   var dr=document.createElement('div');dr.className='v243-dr';dr.textContent='DR';
+   dr.style.cssText='background:#23262B!important;color:#fff!important;border-radius:18px;width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;font:900 20px Arial';
+   head.insertBefore(dr,head.firstChild);
+  }
+  if(!head.querySelector('.mint-src-title')){
+   var title=document.createElement('div');title.className='mint-src-title';
+   title.style.cssText='flex:1 1 auto;text-align:center;min-width:0';
+   title.innerHTML='<h1></h1><p>مستمر .. وأنت قدها</p>';
+   var bell=document.getElementById('bellBtn');
+   if(bell)head.insertBefore(title,bell);else head.appendChild(title);
+  }
+  /* calorie card (real goal/logged/left from the data script) */
+  if(!main.querySelector('.mint-card')){
+   var cal=document.createElement('section');cal.className='mint-card';
+   cal.setAttribute('aria-label','سعرات النهارده');
+   cal.innerHTML='<h2>سعرات النهارده</h2><div class="mint-cal-grid"><div><span>الهدف</span><b data-k="goal">—</b></div><div><span>اتسجل</span><b data-k="logged">—</b></div><div><span>المتبقي</span><b data-k="left">—</b></div></div><div class="hs-bar-row"><p data-k="pct"></p><div class="mint-bar"><i></i></div></div><p class="hs-cal-note" data-k="note"></p>';
+   main.insertBefore(cal,main.firstChild);
+   var cg=cal.querySelector('.mint-cal-grid');
+   if(cg){cg.style.setProperty('display','grid','important');cg.style.setProperty('grid-template-columns','repeat(3,minmax(0,1fr))','important');cg.style.setProperty('gap','8px','important');}
+   cal.querySelectorAll('.mint-cal-grid>div').forEach(function(d){d.style.setProperty('min-width','0','important');d.style.setProperty('text-align','center','important');});
+  }
+  /* water + weight side by side */
+  var weight=main.querySelector('.ts-weight'),water=document.getElementById('waterCard');
+  var pair=main.querySelector('.mint-pair');
+  if(weight&&water){
+   if(!pair){pair=document.createElement('div');pair.className='mint-pair';}
+   pair.style.setProperty('display','grid','important');
+   pair.style.setProperty('grid-template-columns','minmax(0,1fr) minmax(0,1fr)','important');
+   pair.style.setProperty('gap','8px','important');
+   pair.style.setProperty('align-items','start','important');
+   var wo=main.querySelector('.hw-card');
+   if(wo&&wo.nextSibling!==pair)main.insertBefore(pair,wo.nextSibling);
+   else if(!pair.parentNode)main.appendChild(pair);
+   if(pair.firstChild!==weight)pair.appendChild(weight);
+   if(weight.nextSibling!==water)pair.appendChild(water);
+   weight.style.setProperty('min-width','0','important');
+   water.style.setProperty('min-width','0','important');
+   if(!weight.classList.contains('v233-done')){
+    var wv=txt('wNow')||'—',wc=txt('wChange');
+    weight.innerHTML='<div class="v233-txt"><span class="v233-title">الوزن</span><span class="v233-big"><span id="wNow">'+wv+'</span> <small>كجم</small></span><span class="v233-sub" id="wChange">'+wc+'</span></div><span class="v233-ico"></span>';
+    weight.classList.add('v233-done');
+   }
+   if(!water.classList.contains('v233-done')){
+    var btns=water.querySelector('.tg-water-btns');
+    var keep=document.createElement('div');keep.className='v233-hidden';
+    ['wTxt','wNote','wFill','wPct','glassBtn'].forEach(function(id){var el=document.getElementById(id);if(el)keep.appendChild(el);});
+    water.innerHTML='<div class="v233-txt"><span class="mint-water-title">الميه</span><span class="v233-big" id="v233WaterBig">0/8</span><span class="v233-drops" id="v233Drops">'
+     +('<svg class="v236-drop" width="13" height="18" viewBox="0 0 14 19"><path d="M7 0C7 0 0 8.5 0 12.5a7 7 0 0 0 14 0C14 8.5 7 0 7 0Z" fill="#dfe5e2"/></svg>'.repeat(8))
+     +'</span></div><span class="v233-ico" role="button" aria-label="زوّد ميه" title="اضغط تزود ميه"></span>';
+    water.appendChild(keep);
+    if(btns)btns.remove();
+    water.classList.add('v233-done');
+   }
+   [water.querySelector('.v233-ico'),document.getElementById('v233Drops')].forEach(function(el){
+    if(el&&!el.dataset.goldTap){el.dataset.goldTap='1';el.style.cursor='pointer';
+     el.addEventListener('click',function(){var g=document.getElementById('glassBtn');if(g&&!g.disabled)g.click();});}
+   });
+  }
+  var ts=document.querySelector('.tg-topstats');if(ts)ts.style.setProperty('display','none','important');
+  /* nav: exactly 4, gold pill from home-source.css */
+  var nav=document.querySelector('.tg-nav');
+  if(nav){
+   var client=new URLSearchParams(location.search).get('client');
+   var q=client?('?client='+encodeURIComponent(client)):'';
+   var want=[['gold-home.html?v=305'+(client?'&client='+encodeURIComponent(client):''),'الرئيسية'],
+             ['mint-plan.html'+q,'التمرين'],['mint-diet.html'+q,'الأكل'],['mint-account.html'+q,'حسابي']];
+   nav.innerHTML=want.map(function(w,i){return '<a href="'+w[0]+'"'+(i===0?' class="on" aria-current="page"':'')+'><span>'+w[1]+'</span></a>'}).join('');
+  }
+  route();
+ }
+ function route(){
+  if(!male())return;
+  var MAP={'diet.html':'mint-diet.html','account.html':'mint-account.html','plan4.html':'mint-plan.html','progress4.html':'mint-progress.html','mint-home.html':'gold-home.html'};
+  document.querySelectorAll('a[href]').forEach(function(a){
+   var h=a.getAttribute('href')||'';
+   var m=h.match(/^(diet|account|plan4|progress4|mint-home)\.html(\?[^#]*)?(#.*)?$/);
+   if(m)a.setAttribute('href',MAP[m[1]+'.html']+(m[2]||'')+(m[3]||''));
+  });
+ }
+ function sync(){
+  if(!male())return;
+  build();
+  /* no mint artifacts may survive on a male home */
+  document.querySelectorAll('.mint-wo-img,.mint-wo-full,.v243-char,.mint-src-logo,.mint-day-chips,.mint-start-pill')
+   .forEach(function(e){e.remove()});
+  var h1=document.querySelector('.mint-src-title h1');
+  if(h1){var v=txt('pname')||'إزيك';if(h1.textContent!==v)h1.textContent=v;}
+  var cal=document.querySelector('.mint-card');
+  if(cal){
+   var goal=num(txt('mKcal')),sub=txt('kcalSub'),logged=num(txt('mLogged'));
+   if(logged==null)logged=(sub&&sub.indexOf('سعرات النهاردة')===0)?num(txt('kcalNow')):0;
+   var set=function(k,v){var e=cal.querySelector('[data-k="'+k+'"]');if(e&&e.textContent!==v)e.textContent=v};
+   set('goal',goal==null?'—':goal.toLocaleString('en-US'));
+   set('logged',logged==null?'—':logged.toLocaleString('en-US'));
+   set('left',(goal==null||logged==null)?'—':Math.max(0,goal-logged).toLocaleString('en-US'));
+   var pct=(goal&&logged!=null)?Math.min(100,Math.round(logged/goal*100)):0;
+   var bar=cal.querySelector('.mint-bar i');if(bar&&bar.style.width!==pct+'%')bar.style.width=pct+'%';
+   var p=cal.querySelector('[data-k="pct"]'),ph='<b dir="ltr">'+pct+'%</b>';
+   if(p&&p.innerHTML!==ph)p.innerHTML=ph;
+   set('note',pct>0?'أحسنت .. قريب من هدفك':'لسه ما سجلتش النهارده');
+  }
+  /* water mirror: real litres from #wTxt/#wNote -> x/8 + mint drops */
+  var t=txt('wTxt'),note=txt('wNote');
+  var tn=(t.match(/[\d.]+/g)||[]).map(Number),nn=(note.match(/[\d.]+/g)||[]).map(Number);
+  var cur=tn.length?tn[0]:0,target=tn.length>1?tn[1]:(nn.length?nn[0]:0);
+  if(/مسجلتش/.test(t))cur=0;
+  var filled=target>0?Math.max(0,Math.min(8,Math.round(cur/target*8))):0;
+  var big=document.getElementById('v233WaterBig');
+  if(big&&big.textContent!==filled+'/8')big.textContent=filled+'/8';
+  document.querySelectorAll('#v233Drops .v236-drop path').forEach(function(d,i){
+   d.setAttribute('fill',i<filled?'#7ed3b2':'#e3e6e3');});
+  /* character: half-body GOLD_CHAR_LEAN only, never a full-body pose */
+  var ch=document.querySelector('#hwChar img');
+  if(ch&&window.GOLD_CHAR_LEAN&&ch.getAttribute('src')!==window.GOLD_CHAR_LEAN){
+   ch.src=window.GOLD_CHAR_LEAN;ch.classList.add('hs-char-src');}
+  /* empty workout state must not leave a tall empty card */
+  var hw=document.querySelector('.hw-card');
+  if(hw&&/مش متسجل|لسه مفيش تمرين/.test(hw.textContent||'')){
+   hw.style.setProperty('height','auto','important');
+   hw.style.setProperty('min-height','0','important');}
+  route();
+ }
+ sync();
+ nativeInterval(sync,800);
+ /* perf guard parity: mint-v303 used to cap the late scripts' intervals;
+    keep that cap for scripts after this one (builder sync above is exempt) */
+ var OSI=window.setInterval;
+ window.setInterval=function(fn,ms){var n=0;var id=OSI(function(){if(++n>60){clearInterval(id);return}fn()},ms);return id};
+})();</script><script>
 (function(){var n=0,iv=setInterval(function(){var s=document.querySelector("#heroChar img"),d=document.getElementById("hwChar");
 if(s&&d&&!d.firstChild){var i=s.cloneNode(true);i.removeAttribute("id");d.appendChild(i);}
 if((s&&d&&d.firstChild)||++n>60)clearInterval(iv);},200);})();
