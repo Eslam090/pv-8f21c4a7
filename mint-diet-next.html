@@ -14,7 +14,7 @@
 <style>
 :root{--bg:#F4F1EC;--card:#FBFBF9;--ink:#14202E;--muted:#8A8F98;--line:#EDEAE4;--mint:#8ED9BF;--mint-ink:#0F4B39;--mint-soft:#E7F7F0;--stat:#EDEDED;--r:16px;--pad:15px;--gap:12px;--shadow:0 2px 6px rgba(20,32,46,.08),0 10px 24px rgba(20,32,46,.06);--font:"Readex Pro","Cairo",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;padding-bottom:104px}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;padding-bottom:calc(118px + env(safe-area-inset-bottom))}
 .wrap{max-width:520px;margin:0 auto;padding:14px var(--pad) 0;opacity:0;transition:opacity .18s}
 body.ready .wrap{opacity:1}
 .skel{position:fixed;inset:0;background:var(--bg);z-index:5}body.ready .skel{display:none}
@@ -31,6 +31,7 @@ body.ready .wrap{opacity:1}
 .ring{width:132px;height:132px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--mint) 0 var(--p,0%),var(--stat) var(--p,0%) 100%);position:relative}
 .ring:before{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--card)}
 .ring .in{position:relative;text-align:center;line-height:1.1}
+.ring b.na{font-size:15px;color:var(--muted);font-weight:600}
 .ring b{display:block;font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
 .ring .pair{display:inline-flex;direction:ltr;unicode-bidi:isolate;gap:2px;font-size:15px;font-weight:600;color:var(--muted)}
 .ring small{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
@@ -128,26 +129,35 @@ body.ready .wrap{opacity:1}
     try{var dp=await db.from('diet_plans').select('*').eq('client_id',u.id).order('created_at',{ascending:false}).limit(1); plan=dp.data&&dp.data[0];}catch(e){}
     var meals=[];
     if(plan){try{var dm=await db.from('diet_meals').select('name,time_label,items,position').eq('plan_id',plan.id).order('position'); meals=dm.data||[];}catch(e){}}
-    var sum={kcal:0,p:0,c:0,f:0};
-    meals.forEach(function(m){(m.items||[]).forEach(function(it){sum.kcal+=num(it.kcal)||0;sum.p+=num(it.p)||0;sum.c+=num(it.c)||0;sum.f+=num(it.f)||0;});});
+    var planSum={kcal:0,p:0,c:0,f:0};
+    meals.forEach(function(m){(m.items||[]).forEach(function(it){planSum.kcal+=num(it.kcal)||0;planSum.p+=num(it.p)||0;planSum.c+=num(it.c)||0;planSum.f+=num(it.f)||0;});});
+    var byMeal={}; meals.forEach(function(m){var s={kcal:0,p:0,c:0,f:0};(m.items||[]).forEach(function(it){s.kcal+=num(it.kcal)||0;s.p+=num(it.p)||0;s.c+=num(it.c)||0;s.f+=num(it.f)||0;});byMeal[m.id]=s;});
+    var sum={kcal:0,p:0,c:0,f:0}, loggedErr=false;
+    try{
+      var today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+      var lg=await db.from('diet_logs').select('meal_id,done').eq('client_id',u.id).eq('log_date',today);
+      if(lg.error) loggedErr=true;
+      else (lg.data||[]).forEach(function(r){ if(r.done&&byMeal[r.meal_id]){var s=byMeal[r.meal_id];sum.kcal+=s.kcal;sum.p+=s.p;sum.c+=s.c;sum.f+=s.f;} });
+    }catch(e){ loggedErr=true; }
     var tgt=plan?num(plan.kcal):null;
-    $('kNow').textContent=fmt(sum.kcal);
-    if(tgt){$('kPair').innerHTML='<i>/</i><span>'+fmt(tgt)+'</span>';$('ring').style.setProperty('--p',Math.min(100,Math.round(sum.kcal/tgt*100))+'%');}
-    else{$('kPair').innerHTML='';}
+    if(loggedErr){ $('kNow').textContent='مش متاح'; $('kNow').className='na'; $('kPair').innerHTML=''; $('sub').textContent='مش قادرين نجيب المسجل دلوقتي.'; }
+    else $('kNow').textContent=fmt(sum.kcal);
+    if(!loggedErr&&tgt){$('kPair').innerHTML='<i>/</i><span>'+fmt(tgt)+'</span>';$('ring').style.setProperty('--p',Math.min(100,Math.round(sum.kcal/tgt*100))+'%');}
+    else if(!loggedErr){$('kPair').innerHTML='';}
     var rows=[['P','protein_g',sum.p],['C','carbs_g',sum.c],['F','fat_g',sum.f]];
     rows.forEach(function(r){
       var t2=plan?num(plan[r[1]]):null;
       pair($('pair'+r[0]),Math.round(r[2]),t2?fmt(t2):'',t2?'جم':'');
       if(t2) $('bar'+r[0]).style.width=Math.min(100,Math.round(r[2]/t2*100))+'%';
     });
-    if(!plan||!tgt){$('sub').textContent='خطتك الغذائية لسه مش متسجلة.';}
-    var cups=null;
+    if(!loggedErr&&(!plan||!tgt)){$('sub').textContent='خطتك الغذائية لسه مش متسجلة.';}
+    var cups=null, wErr=false;
     try{
       var today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
-      var w=await db.from('diet_water').select('cups').eq('client_id',u.id).eq('date',today).maybeSingle();
-      cups=w&&w.data?num(w.data.cups):null;
+      var w=await db.from('diet_water').select('ml').eq('client_id',u.id).eq('log_date',today).maybeSingle();
+      if(w.error){ wErr=true; } else cups=w&&w.data&&num(w.data.ml)!=null?Math.round(num(w.data.ml)/250):0;
     }catch(e){}
-    $('wVal').textContent=(cups==null?'0':cups)+' / 8';
+    $('wVal').textContent=wErr?'مش متاح':((cups==null?0:cups)+' / 8');
     var drops=$('drops');drops.innerHTML='';
     for(var i=0;i<8;i++){var d=document.createElement('i');if(cups!=null&&i<cups)d.className='on';drops.appendChild(d);}
     if(meals.length){
