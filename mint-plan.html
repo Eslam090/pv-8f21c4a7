@@ -201,8 +201,8 @@ body.ready .wrap{opacity:1}
         return '<div class="ex">'+(rep?'<span class="rep">'+rep+'</span>':'')+
           '<div class="nm"><b>'+String(x.name||'').replace(/</g,'&lt;')+'</b>'+(x.note?'<small>'+String(x.note).replace(/</g,'&lt;')+'</small>':'')+'</div>'+
           '<div class="th" data-nm="'+String(x.name||'').replace(/"/g,'&quot;')+'">'+
-            '<figure class="exfig"><img alt="بداية"><b>بداية</b></figure>'+
             '<figure class="exfig"><img alt="نهاية"><b>نهاية</b></figure>'+
+            '<figure class="exfig"><img alt="بداية"><b>بداية</b></figure>'+
           '</div>'+
           '<span class="no">'+(i+1)+'</span></div>';
       }).join('');
@@ -225,10 +225,10 @@ body.ready .wrap{opacity:1}
               });
             };
           };
-          ims[0].onerror=fb(ims[0],ims[0].parentNode,false);
-          ims[1].onerror=fb(ims[1],ims[1].parentNode,true);
-          ims[0].src='assets/exercises/'+slug+'-start.png';
-          ims[1].src='assets/exercises/'+slug+'-end.png';
+          ims[0].onerror=fb(ims[0],ims[0].parentNode,true);
+          ims[1].onerror=fb(ims[1],ims[1].parentNode,false);
+          ims[0].src='assets/exercises/'+slug+'-end.png';
+          ims[1].src='assets/exercises/'+slug+'-start.png';
           th.setAttribute('data-slug',slug);
         }else{
           th.setAttribute('data-unmapped','1');
