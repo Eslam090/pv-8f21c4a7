@@ -433,3 +433,11 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .tg-nav{height:56px!important;max-height:56px!important;box-sizing:border-box!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hs-meals{padding:10px 14px!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root.gender-male:not(.gender-female) body.page-gold-home .hs-meals h2{margin:0!important;padding:0!important}
+
+/* home fix: weight text never clipped by scale icon; one water title */
+html.gender-male body.page-gold-home .ts-weight{position:relative!important;overflow:hidden!important;padding-left:64px!important}
+html.gender-male body.page-gold-home .ts-weight .v233-ico{position:absolute!important;left:12px!important;bottom:12px!important;width:44px!important;height:44px!important}
+html.gender-male body.page-gold-home .ts-weight .v233-ico img{width:44px!important;height:44px!important;object-fit:contain!important}
+html.gender-male body.page-gold-home .ts-weight .v233-sub,html.gender-male body.page-gold-home .ts-weight .tg-ts-sub{white-space:normal!important;width:auto!important;max-width:100%!important;overflow:visible!important;line-height:1.35!important}
+html.gender-male body.page-gold-home #waterCard .v233-txt{padding-left:46px!important}
+html.gender-male body.page-gold-home .tg-nav a{min-height:48px!important}

@@ -98,7 +98,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0px)!important}
 </style>
 <link rel="stylesheet" href="home-source.css?v=5">
 </head>
-<span id="mKcal" hidden></span><span id="mLogged" hidden>0</span>
+<span id="mKcal" hidden></span><span id="mLogged" hidden></span>
 <body class="page-gold-home v179-dark tg tg-dark">
 <div class="tg-wrap">
 
@@ -158,8 +158,8 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0px)!important}
       <div class="hw-char2" id="hwChar" aria-hidden="true"></div>
       <div class="hw-top">
         <div class="hw-text">
-          <div class="hw-title" id="woName">مش متسجل</div>
-          <div class="hw-sub" id="woSub">لسه مفيش تمرين في خطتك.</div>
+          <div class="hw-title" id="woName">جاري تحميل تمرينك…</div>
+          <div class="hw-sub" id="woSub">لحظة واحدة</div>
           <span class="hw-pill" id="woPill">—</span>
         </div>
         <div class="hw-char" id="heroChar" data-char="clipboard" aria-hidden="true"></div>
@@ -331,7 +331,9 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0px)!important}
 
   if(!window.supabase||!window.SB){var __n=0,__t=setInterval(function(){if(window.supabase&&window.SB){clearInterval(__t);location.reload()}else if(++__n>20){clearInterval(__t);showEmpty("البيانات ما اتحملتش، حدّث الصفحة.")}},150);return}
   db=supabase.createClient(window.SB.url,window.SB.key,window.SB_OPTS);
-  var q=function(p){return Promise.resolve(p).catch(function(e){return{data:null,error:e}})};
+  var q=function(p){return Promise.race([Promise.resolve(p),new Promise(function(_,rej){setTimeout(function(){rej(new Error("timeout"))},8000)})]).catch(function(e){return{data:null,error:e}})};
+  function sectError(el,msg){if(!el)return;el.innerHTML='<p class="tg-note">'+msg+'</p><button type="button" class="tg-btn tg-btn-secondary" onclick="location.reload()">حاول تاني</button>'}
+  function retryBtn(){return '<button type="button" class="tg-btn tg-btn-secondary" onclick="location.reload()">حاول تاني</button>'}
 
   (async function(){
     /* Resolve the trainee: explicit ?client= (coach preview) or own session.
@@ -343,7 +345,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0px)!important}
     if(!CID)CID=session.user.id;
     $("appMain").hidden=false;
 
-    var R=await Promise.all([
+    var QS=[
       q(db.from("profiles").select("*").eq("id",CID).maybeSingle()),
       q(db.from("weight_logs").select("log_date,weight").eq("user_id",CID).order("log_date",{ascending:false}).limit(400)),
       q(db.from("checkins").select("week_date,weight").eq("user_id",CID).order("week_date",{ascending:false}).limit(200)),
@@ -356,12 +358,25 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0px)!important}
       q(db.from("plan_exercises").select("id,plan_id,name,section,section_label,sets,position").eq("client_id",CID).order("position")),
       q(db.from("set_logs").select("exercise_id,log_date,done").eq("client_id",CID).eq("done",true).order("log_date",{ascending:false}).limit(500)),
       q(db.from("coach_notes").select("*").eq("client_id",CID).order("created_at",{ascending:false}).limit(10))
-    ]);
+    ];
+    var R=new Array(11).fill(null);
     var data=function(i){return (R[i]&&R[i].data)||null};
-    var P=data(0)||{},WL=data(1)||[],CK=data(2)||[],TG=data(3)||[],DP=(data(4)||[])[0]||null,
-        DW=data(5)||[],DL=data(6)||[],WP=(data(7)||[])[0]||null,EXall=data(8)||[],SL=data(9)||[],CN=data(10)||[];
-    var EX=WP?EXall.filter(function(x){return x.plan_id===WP.id}):EXall;
+    var P={},WL=[],CK=[],TG=[],DP=null,DW=[],DL=[],WP=null,EXall=[],SL=[],CN=[],EX=[];
+    function fillVars(){
+      P=data(0)||{};WL=data(1)||[];CK=data(2)||[];TG=data(3)||[];DP=(data(4)||[])[0]||null;
+      DW=data(5)||[];DL=data(6)||[];WP=(data(7)||[])[0]||null;EXall=data(8)||[];SL=data(9)||[];CN=data(10)||[];
+      EX=WP?EXall.filter(function(x){return x.plan_id===WP.id}):EXall;
+    }
+    async function sect(idxs,fn,onErr){
+      var rs=await Promise.all(idxs.map(async function(i){R[i]=await QS[i];return R[i]}));
+      fillVars();
+      var failed=rs.some(function(r){return !r||r.error});
+      try{await fn(failed)}catch(e){console.error(e);failed=true}
+      if(failed&&onErr)onErr();
+    }
 
+
+    sect([0,1,2,3],async function(failed){
     /* header */
     var name=String(P.full_name||P.name||P.display_name||"").trim();
     if(name){var _fn=String(name).trim().split(/\s+/)[0];window.TRAINEE_GENDER=window.TRAINEE_GENDER||(function(){try{if(typeof prof!=="undefined"&&prof&&prof.gender)return prof.gender;if(typeof P!=="undefined"&&P&&P.gender)return P.gender}catch(e){}return ""})();set("pname","إزيك يا "+_fn);}
@@ -372,7 +387,9 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0px)!important}
 
     /* weight */
     var M=new Map();
-    CK.forEach(function(x){if(x.weight!=null&&x.week_date)
+    /* weight_logs is the single source (same as progress/account);
+       checkins only fill in when there is no weight log at all */
+    if(!WL.length)CK.forEach(function(x){if(x.weight!=null&&x.week_date)
       M.set(String(x.week_date).slice(0,10),+x.weight)});
     WL.forEach(function(x){if(x.weight!=null&&x.log_date)
       M.set(String(x.log_date).slice(0,10),+x.weight)});
@@ -436,9 +453,11 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0px)!important}
       var wc=$("wChange");if(wc)wc.textContent=(diff<0?"نقص ":diff>0?"زيادة ":"")+fmt(Math.abs(diff))+" كجم منذ البداية";
     }
 
+    },function(){set("wChange","الوزن ما اتحملش");});
+    sect([7,8,9],async function(failed){
     /* today's workout: section logged today, else the next section
        after the last logged one, else the first section. */
-    var groups=[],byKey={};
+    var groups=[],byKey={};window.__homeGroups=groups;
     EX.forEach(function(x){
       var k=String(x.section||"").trim();if(!k)return;
       if(!byKey[k]){byKey[k]={key:k,label:x.section_label||"",ex:[]};groups.push(byKey[k])}
@@ -506,13 +525,20 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0px)!important}
       if(trainDays)set("weekWorkouts",n+" / "+trainDays);
     })();
 
+      if(!groups.length){set("woName",failed?"تمرينك ما اتحملش":"مش متسجل");
+        set("woSub",failed?"دوس حاول تاني":"لسه مفيش تمرين في خطتك.");
+        if(failed){var _d=$("woDetails");if(_d){_d.hidden=false;_d.innerHTML=retryBtn()}}}
+    });
+    sect([4,5,6],async function(failed){
     /* nutrition today */
+    if(!DP){sectError($("hmMeals"),"وجباتك ما اتحملتش.");}
     if(DP){
       set("mKcal",fmt(DP.kcal)||"—");
       waterTargetMl=DP.water_l?Math.round(+DP.water_l*1000):null;
       var mm=await q(db.from("diet_meals")
         .select("id,position,name,items").eq("plan_id",DP.id).order("position"));
       var ME=(mm&&mm.data)||[];
+      if(!ME.length)sectError($("hmMeals"),"وجباتك ما اتحملتش.");
       if(ME.length){
         var snackN=0;
         var mealImg=function(name,i){
@@ -580,6 +606,8 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0px)!important}
     waterMl=DW.length&&DW[0].ml!=null?+DW[0].ml:null;
     renderWater();
 
+    });
+    sect([10],async function(failed){
     /* coach notes: skip machine-encoded rows (payments/intake markers) */
     var note="";
     CN.forEach(function(r){
@@ -592,6 +620,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0px)!important}
       set("noteTxt",note);
       $("bellBtn").classList.add("has-note");
     }
+    });
   })().catch(function(e){
     console.error(e);
     $("appMain").hidden=false;
@@ -812,6 +841,16 @@ html.gender-male body.page-gold-home #waterCard .v233-txt{grid-row:1/span 2!impo
     if(src&&th.getAttribute('src')!==src)th.src=src;
   });
  }
+  /* nav exactly 4 like source; one water title only */
+  var water=document.getElementById('waterCard');
+  var nav=document.querySelector('.tg-nav');
+  if(nav){var want=[['gold-home.html','الرئيسية'],['mint-plan.html','التمرين'],['mint-diet.html','الأكل'],['mint-account.html','حسابي']];
+    var links=[].slice.call(nav.querySelectorAll('a'));
+    var ok=links.length===4&&want.every(function(w,i){return (links[i].getAttribute('href')||'').indexOf(w[0])===0});
+    if(!ok){nav.innerHTML=want.map(function(w,i){return '<a href="'+w[0]+'"'+(i===0?' class="on" aria-current="page"':'')+'><span>'+w[1]+'</span></a>'}).join('')}}
+  if(water){var seen=0;water.querySelectorAll('*').forEach(function(e){
+    if(e.children.length===0&&/^(الميه|مياه النهاردة)$/.test((e.textContent||'').trim())){
+      seen++;if(seen>1)e.remove();else e.textContent='الميه'}})}
  run();setInterval(run,150);
 })();
 </script>
