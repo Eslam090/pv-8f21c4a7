@@ -81,26 +81,26 @@ button:disabled{cursor:default;opacity:.55}
 .water .btnw span{display:inline-flex;align-items:center;gap:4px;min-height:38px;padding:0 11px;white-space:nowrap;border-radius:999px;background:var(--gloss);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 4px 10px rgba(90,180,145,.28)}
 .water .btnw b{font-size:17px;line-height:1}
 
-/* meals 2x2 short like the source: title, light plate, item+grams on ONE line
-   (name ellipsizes, grams never wrap), list scrolls inside the card past
-   4 rows so every real item stays checkable without stretching the card */
-.meals{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:10px;align-items:stretch}
-.mcard{position:relative;min-width:0;background:var(--card);border:0;border-radius:var(--r);box-shadow:var(--shadow);padding:8px 10px 10px;display:flex;flex-direction:column;aspect-ratio:1/1.12}
-.mhead{position:relative;display:flex;align-items:center;justify-content:center;min-height:54px;padding-inline-start:64px}
-.mcard h3{margin:0;font-size:15.5px;font-weight:700;text-align:center;line-height:1.3;white-space:nowrap}
-.mhead .plate{position:absolute;inset-inline-start:-4px;top:-6px;width:72px;height:56px;object-fit:contain;object-position:center bottom;display:block}
-.mlist{display:flex;flex-direction:column;margin:2px 0 8px;max-height:126px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--mint) transparent}
-.mlist::-webkit-scrollbar{width:3px}
-.mlist::-webkit-scrollbar-thumb{background:var(--mint);border-radius:99px}
-.mitem{display:flex;flex-direction:row-reverse;align-items:center;gap:6px;width:100%;min-height:31px;padding:0;background:none;border:0;text-align:left;color:var(--ink);flex:0 0 auto}
-.mitem .ck{width:21px;height:21px;flex:0 0 auto;border-radius:50%;border:1.6px solid #C9C9CE;background:#fff;display:grid;place-items:center}
+/* meals 2x2 square-ish cards side by side: NO aspect-ratio (it let the tall
+   content drive the card width past its 1fr column, so neighbouring cards
+   overlapped and the left card ran off-screen). Card width is its column,
+   height grows with the real items: light plate inside the head, every
+   item+grams in full on its own row (no ellipsis, no inner scroll), check
+   circle inside the card padding, calorie chip pinned to the bottom. */
+.meals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px;align-items:stretch}
+.mcard{position:relative;width:100%;max-width:100%;min-width:0;overflow:hidden;background:var(--card);border:0;border-radius:var(--r);box-shadow:var(--shadow);padding:8px 8px 10px;display:flex;flex-direction:column}
+.mhead{display:flex;align-items:center;gap:2px;min-height:36px}
+.mcard h3{flex:1 1 auto;min-width:0;margin:0;font-size:15.5px;font-weight:700;text-align:center;line-height:1.3}
+.mhead .plate{flex:0 0 auto;width:44px;height:34px;object-fit:contain;object-position:center;display:block}
+.mlist{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;margin:2px 0 7px}
+.mitem{display:flex;flex-direction:row-reverse;align-items:center;gap:4px;width:100%;min-width:0;min-height:27px;padding:1px 0;background:none;border:0;color:var(--ink);flex:0 0 auto}
+.mitem .ck{width:18px;height:18px;flex:0 0 auto;border-radius:50%;border:1.6px solid #C9C9CE;background:#fff;display:grid;place-items:center}
 .mitem .ck svg{width:11px;height:11px;display:none}
 .mitem.on .ck{background:#57C79E;border-color:#57C79E}
 .mitem.on .ck svg{display:block}
-.mitem .tx{flex:1 1 auto;min-width:0;display:flex;align-items:baseline;gap:4px;font-size:12px;font-weight:600;line-height:1.25;text-align:left;white-space:nowrap}
-.mitem .tx .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mitem .tx em{font-style:normal;font-size:10px;font-weight:600;color:var(--muted);white-space:nowrap;flex:0 0 auto}
-.mpill{align-self:center;margin-top:auto;min-width:104px;text-align:center;background:var(--gloss);color:var(--mint-ink);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:700;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.75)}
+.mitem .tx{flex:1 1 auto;min-width:0;font-size:10.5px;font-weight:600;line-height:1.4;letter-spacing:-.35px;text-align:right;overflow-wrap:anywhere}
+.mitem .tx em{font-style:normal;font-size:9.5px;font-weight:600;color:var(--muted);white-space:nowrap;margin-inline-start:3px}
+.mpill{align-self:center;margin-top:auto;min-width:96px;max-width:100%;text-align:center;background:var(--gloss);color:var(--mint-ink);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.75)}
 .mempty{font-size:12px;color:var(--muted);line-height:1.6;padding:4px 0}
 
 /* grocery list: 4 compact rows visible, the rest scroll inside; cart PNG left like the source */
