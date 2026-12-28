@@ -86,6 +86,7 @@ async function land(session){
   if(!session)return false;
   let role='',g='';
   try{const r=await withTimeout(sb.from('profiles').select('role,gender').eq('id',session.user.id).maybeSingle(),4000);role=(r.data&&r.data.role)||'';g=(r.data&&r.data.gender)||''}catch(e){}
+  if(g==='male'||g==='female'){try{localStorage.setItem('drfit-gender',JSON.stringify({id:session.user.id,g:g}))}catch(e){}}
   if(role==='coach'){location.replace('coach-home.html');return true}
   /* v362: male trainees land on the mint home; female accounts keep gold */
   location.replace(g==='female'?'gold-home.html':'mint-home.html');return true;
