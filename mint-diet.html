@@ -209,7 +209,7 @@ button:disabled{cursor:default;opacity:.55}
   if(window.__MINT_FOOD&&window.__MINT_FOOD.cart)$("cartImg").src=window.__MINT_FOOD.cart;
   $("backBtn").addEventListener("click",function(){
     if(window.history.length>1)window.history.back();
-    else location.href=document.documentElement.classList.contains("gender-male")?"gold-home.html":"mint-home.html";
+    else location.href="mint-home.html";
   });
 
   var db=null,CID=null,plan=null,meals=[],logs={},loggedErr=false;
@@ -514,8 +514,7 @@ html.gender-male:not(.gender-female) .nav a.on svg{fill:#2A1E05!important}
   var h=document.documentElement;
   h.classList.toggle('gender-male',g==='male');
   h.classList.toggle('gender-female',g==='female');
-  if(g==='male')document.querySelectorAll('a[href="mint-home.html"]').forEach(function(a){a.setAttribute('href','gold-home.html')});
-  return true}
+    return true}
  function cached(){try{var uid=new URLSearchParams(location.search).get('client');
    if(!uid){for(var k=0;k<localStorage.length;k++){var key=localStorage.key(k);
      if(key&&/^sb-.*-auth-token$/.test(key)){var s=JSON.parse(localStorage.getItem(key)||'null');
@@ -569,7 +568,7 @@ html.gold-male .nav a.on{background:linear-gradient(180deg,#FBE7AE 0%,#F6D98B 42
     h.classList.toggle('gender-male',g==='male');
     h.classList.toggle('gender-female',g==='female');
     h.classList.remove('gender-pending');
-    if(g==='male'){document.querySelectorAll('a[href^="mint-home.html"]').forEach(function(a){a.setAttribute('href',a.getAttribute('href').replace('mint-home.html','gold-home.html'))});}
+    if(g==='male'){}
     return true;
   }
   window.__drfitApplyGender=apply;

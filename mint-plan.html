@@ -366,7 +366,7 @@ html.gender-male:not(.gender-female) .nav a.on::before{background:linear-gradien
   h.classList.toggle('gender-female',g==='female');
   h.classList.toggle('gold-male',g==='male');
   h.classList.remove('gender-pending');
-  if(g==='male')document.querySelectorAll('a[href^="mint-home.html"]').forEach(function(a){a.setAttribute('href',a.getAttribute('href').replace('mint-home.html','gold-home.html'))});
+  if(g==='male')
   return true}
  window.__drfitApplyGender=apply;
  function sessUser(){try{for(var k=0;k<localStorage.length;k++){var key=localStorage.key(k);

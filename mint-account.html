@@ -379,7 +379,7 @@ html.gold-male .logout{margin-bottom:28px!important}
     h.classList.toggle('gender-male',g==='male');
     h.classList.toggle('gender-female',g==='female');
     h.classList.remove('gender-pending');
-    if(g==='male'){document.querySelectorAll('a[href^="mint-home.html"]').forEach(function(a){a.setAttribute('href',a.getAttribute('href').replace('mint-home.html','gold-home.html'))});document.querySelectorAll('.nav a').forEach(function(a){if(/المزيد/.test(a.textContent))a.remove()});}
+    if(g==='male'){document.querySelectorAll('.nav a').forEach(function(a){if(/المزيد/.test(a.textContent))a.remove()});}
     return true;
   }
   window.__drfitApplyGender=apply;
