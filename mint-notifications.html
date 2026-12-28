@@ -82,23 +82,26 @@ h2{margin:0;font-size:15.5px;font-weight:700}
   function q(p){return Promise.resolve(p).catch(function(e){return {data:null,error:e}})}
   function set(id,v){var e=$(id);if(e)e.textContent=v}
   var EMPTY='لسه مفيش إشعارات. أول ما مدربك يبعتلك ملاحظة هتظهر هنا.';
+  var MALE=false;
 
   (async function init(){
-    if(!window.supabase||!window.SB){set("countPill","مش متاح دلوقتي");$("list").innerHTML='<p class="note">إشعاراتك ما اتحملتش، حدّث الصفحة.</p>';return}
+    if(!window.supabase||!window.SB){set("countPill","مش متاح دلوقتي");$("list").innerHTML='<p class="note">'+(MALE?'ملاحظاتك':'إشعاراتك')+' ما اتحملتش، حدّث الصفحة.</p>';return}
     var db=supabase.createClient(SB.url,SB.key,window.SB_OPTS||{});
     var s=await q(db.auth.getSession());
     var sess=s&&s.data&&s.data.session;
     if(!sess){location.replace("login.html");return}
     var ME=sess.user.id;
+    try{var pr=await q(db.from('profiles').select('gender').eq('id',ME).maybeSingle()); MALE=!!(pr&&pr.data&&pr.data.gender==='male');}catch(e){}
+    if(MALE)EMPTY='لسه مفيش ملاحظات من مدربك. أول ما مدربك يبعتلك ملاحظة هتظهر هنا.';
 
     var r=await q(db.from("coach_notes").select("*").eq("client_id",ME).order("created_at",{ascending:false}).limit(50));
-    if(r&&r.error){set("countPill","مش متاح دلوقتي");$("list").innerHTML='<p class="note">إشعاراتك ما اتحملتش، حدّث الصفحة.</p>';return}
+    if(r&&r.error){set("countPill","مش متاح دلوقتي");$("list").innerHTML='<p class="note">'+(MALE?'ملاحظاتك':'إشعاراتك')+' ما اتحملتش، حدّث الصفحة.</p>';return}
     /* coach notes addressed to this trainee; machine-encoded rows (payments/intake markers) are never shown */
     var rows=((r&&r.data)||[]).filter(function(x){
       var t=String(x.note||x.body||x.text||"").trim();
       return t&&!/^[A-Z][A-Z_]*\|/.test(t);
     });
-    set("countPill",rows.length?("رسائل: "+rows.length):"لا رسائل بعد");
+    set("countPill",rows.length?((MALE?"ملاحظات: ":"رسائل: ")+rows.length):(MALE?"لا ملاحظات بعد":"لا رسائل بعد"));
     if(!rows.length){$("list").innerHTML='<p class="note">'+EMPTY+'</p>';return}
     $("list").innerHTML=rows.map(function(x){
       var t=String(x.note||x.body||x.text||"").trim();
@@ -122,7 +125,7 @@ h2{margin:0;font-size:15.5px;font-weight:700}
         if(m)m.textContent=open?"إخفاء":"عرض كاملة";
       });
     });
-  })().catch(function(){set("countPill","مش متاح دلوقتي");$("list").innerHTML='<p class="note">إشعاراتك ما اتحملتش، حدّث الصفحة.</p>'});
+  })().catch(function(){set("countPill","مش متاح دلوقتي");$("list").innerHTML='<p class="note">'+(MALE?'ملاحظاتك':'إشعاراتك')+' ما اتحملتش، حدّث الصفحة.</p>'});
 })();
 </script>
 <script src="hero-char.js?v=24"></script>
