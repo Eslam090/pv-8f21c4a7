@@ -1,6 +1,28 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><script src="gender-gate-v290.js?v=291"></script>
+<head>
+<script>/* v374 pre-paint gender: id-matched cache applies gold before first paint; cache miss = neutral veil until profiles.gender resolves, so the old mint theme never flashes for men. */
+(function(){try{
+  var uid=null;
+  for(var k=0;k<localStorage.length;k++){var key=localStorage.key(k);
+    if(key&&/^sb-.*-auth-token$/.test(key)){var ss=JSON.parse(localStorage.getItem(key)||'null');uid=ss&&ss.user&&ss.user.id;break;}}
+  var cid=window.TG_CID||new URLSearchParams(location.search).get('client')||uid;
+  var c=JSON.parse(localStorage.getItem('drfit-gender')||'null');
+  var h=document.documentElement;
+  if(cid&&c&&c.id===cid&&(c.g==='male'||c.g==='female')){
+    window.TRAINEE_GENDER=c.g;
+    h.classList.toggle('gold-male',c.g==='male');
+    h.classList.toggle('gender-male',c.g==='male');
+    h.classList.toggle('gender-female',c.g==='female');
+  }else{
+    h.classList.add('gender-pending');
+    setTimeout(function(){h.classList.remove('gender-pending')},4000);
+  }
+}catch(e){document.documentElement.classList.add('gender-pending');
+  setTimeout(function(){document.documentElement.classList.remove('gender-pending')},4000);}})();
+</script>
+<style id="gender-veil-v374">html.gender-pending{background:#F7F4EF}html.gender-pending body{visibility:hidden}</style>
+<script src="gender-gate-v290.js?v=291"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>التمرين — Dr Fit</title>
@@ -138,7 +160,28 @@ section[data-planfix]{padding:6px 12px}
 .sumcard .ic svg{width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sumcard b{display:block;direction:ltr;unicode-bidi:isolate;font-size:22px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
 .sumcard small{display:block;font-size:11px;color:#4C4A47;margin-top:4px;white-space:nowrap}
-</style><body>
+</style><style id="gold-glossy-approved">
+/* Eslam approved 2026-12-27: gold primary, mint secondary, sage/slate chips,
+   gold nav active; weekday active sage like the approved screen; male only */
+html.gender-male:not(.gender-female) .hero .btn{background:linear-gradient(180deg,#FBE7AE 0%,#F6D98B 42%,#E9B94E 100%)!important;color:#2A1E05!important;border:1px solid rgba(201,150,39,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(160,110,20,.35),0 8px 18px rgba(217,164,65,.38)!important}
+html.gender-male:not(.gender-female) .hero .btn svg{fill:#2A1E05!important}
+html.gender-male:not(.gender-female) .hero .chip{background:linear-gradient(180deg,#EDF4ED 0%,#DCE8DC 100%)!important;color:#47614E!important;border:1px solid rgba(120,150,120,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(60,80,60,.14),0 3px 8px rgba(80,100,80,.12)}
+html.gender-male:not(.gender-female) .hero .chip:nth-child(2){background:linear-gradient(180deg,#EDF2F6 0%,#D9E2E8 100%)!important;color:#42586A!important;border-color:rgba(110,135,155,.3)}
+html.gender-male:not(.gender-female) .hero .chip svg{stroke:currentColor!important}
+html.gender-male:not(.gender-female) .wk button.on{background:linear-gradient(180deg,#DDEBD9 0%,#B9D3B4 100%)!important;color:#33513B!important;border:1px solid rgba(120,150,120,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(80,120,80,.25),0 6px 14px rgba(110,160,110,.3)!important}
+html.gender-male:not(.gender-female) .ex .rep{background:linear-gradient(180deg,#EDF4ED 0%,#DCE8DC 100%)!important;color:#47614E!important;border:1px solid rgba(120,150,120,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(60,80,60,.14),0 3px 8px rgba(80,100,80,.12)}
+html.gender-male:not(.gender-female) .ex:nth-child(even) .rep{background:linear-gradient(180deg,#EDF2F6 0%,#D9E2E8 100%)!important;color:#42586A!important;border-color:rgba(110,135,155,.3)}
+html.gender-male:not(.gender-female) .sect .exlink{color:#47614E!important}
+html.gender-male:not(.gender-female) .nav a.on{color:#2A1E05!important}
+html.gender-male:not(.gender-female) .nav a.on::before{background:linear-gradient(180deg,#FBE7AE 0%,#F6D98B 42%,#E9B94E 100%)!important;border:1px solid rgba(201,150,39,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(160,110,20,.35),0 8px 18px rgba(217,164,65,.38)}
+</style>
+<style id="ex-img-gold-small">
+html.gender-male:not(.gender-female) .ex .exfig img{filter:saturate(.88) hue-rotate(-7deg) brightness(.97) contrast(1.06)}
+html.gender-male:not(.gender-female) .ex .exfig.pair img{filter:saturate(.7) hue-rotate(-13deg) brightness(.95) contrast(1.08) sepia(.22)}
+html.gender-male:not(.gender-female) .ex .exfig b{font-size:9px;padding:0 7px;bottom:3px}
+</style>
+<style id="buttons-approved-gold">html.gender-male:not(.gender-female) .hero .btn{background:linear-gradient(180deg,#FBE7AE 0%,#F6D98B 42%,#E9B94E 100%)!important;color:#2A1E05!important;border:1px solid rgba(201,150,39,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(160,110,20,.35),0 8px 18px rgba(217,164,65,.38)!important}</style>
+<body>
 <div class="skel"></div>
 <div class="wrap">
   <div class="hd">
@@ -341,21 +384,6 @@ section[data-planfix]{padding:6px 12px}
 /* one photo session, fixed golden tone like home; black/gold outfit accents */
 [data-char]:not(.is-female) img{filter:saturate(.88) hue-rotate(-7deg) brightness(.97) contrast(1.06) drop-shadow(0 6px 10px rgba(120,84,20,.18))}
 </style>
-<style id="gold-glossy-approved">
-/* Eslam approved 2026-12-27: gold primary, mint secondary, sage/slate chips,
-   gold nav active; weekday active sage like the approved screen; male only */
-html.gender-male:not(.gender-female) .hero .btn{background:linear-gradient(180deg,#FBE7AE 0%,#F6D98B 42%,#E9B94E 100%)!important;color:#2A1E05!important;border:1px solid rgba(201,150,39,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(160,110,20,.35),0 8px 18px rgba(217,164,65,.38)!important}
-html.gender-male:not(.gender-female) .hero .btn svg{fill:#2A1E05!important}
-html.gender-male:not(.gender-female) .hero .chip{background:linear-gradient(180deg,#EDF4ED 0%,#DCE8DC 100%)!important;color:#47614E!important;border:1px solid rgba(120,150,120,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(60,80,60,.14),0 3px 8px rgba(80,100,80,.12)}
-html.gender-male:not(.gender-female) .hero .chip:nth-child(2){background:linear-gradient(180deg,#EDF2F6 0%,#D9E2E8 100%)!important;color:#42586A!important;border-color:rgba(110,135,155,.3)}
-html.gender-male:not(.gender-female) .hero .chip svg{stroke:currentColor!important}
-html.gender-male:not(.gender-female) .wk button.on{background:linear-gradient(180deg,#DDEBD9 0%,#B9D3B4 100%)!important;color:#33513B!important;border:1px solid rgba(120,150,120,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(80,120,80,.25),0 6px 14px rgba(110,160,110,.3)!important}
-html.gender-male:not(.gender-female) .ex .rep{background:linear-gradient(180deg,#EDF4ED 0%,#DCE8DC 100%)!important;color:#47614E!important;border:1px solid rgba(120,150,120,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(60,80,60,.14),0 3px 8px rgba(80,100,80,.12)}
-html.gender-male:not(.gender-female) .ex:nth-child(even) .rep{background:linear-gradient(180deg,#EDF2F6 0%,#D9E2E8 100%)!important;color:#42586A!important;border-color:rgba(110,135,155,.3)}
-html.gender-male:not(.gender-female) .sect .exlink{color:#47614E!important}
-html.gender-male:not(.gender-female) .nav a.on{color:#2A1E05!important}
-html.gender-male:not(.gender-female) .nav a.on::before{background:linear-gradient(180deg,#FBE7AE 0%,#F6D98B 42%,#E9B94E 100%)!important;border:1px solid rgba(201,150,39,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(160,110,20,.35),0 8px 18px rgba(217,164,65,.38)}
-</style>
 <script>/* gold-glossy-approved: male-only gold scope (html.gender-male).
    Authoritative gender = profiles.gender of CID (?client= preview or own
    session; session mandatory). Cache is provisional paint only when its id
@@ -398,13 +426,8 @@ html.gender-male:not(.gender-female) .nav a.on::before{background:linear-gradien
 .ex{position:relative}
 #heroDone{margin-top:8px}
 </style>
+<!-- gold-pages-v374 -->
 </body>
 </html>
 
-<style id="ex-img-gold-small">
-html.gender-male:not(.gender-female) .ex .exfig img{filter:saturate(.88) hue-rotate(-7deg) brightness(.97) contrast(1.06)}
-html.gender-male:not(.gender-female) .ex .exfig.pair img{filter:saturate(.7) hue-rotate(-13deg) brightness(.95) contrast(1.08) sepia(.22)}
-html.gender-male:not(.gender-female) .ex .exfig b{font-size:9px;padding:0 7px;bottom:3px}
-</style>
 
-<style id="buttons-approved-gold">html.gender-male:not(.gender-female) .hero .btn{background:linear-gradient(180deg,#FBE7AE 0%,#F6D98B 42%,#E9B94E 100%)!important;color:#2A1E05!important;border:1px solid rgba(201,150,39,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(160,110,20,.35),0 8px 18px rgba(217,164,65,.38)!important}</style>
