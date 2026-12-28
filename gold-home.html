@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" class="drfit-theme">
-<head><script src="gender-gate-v290.js?v=291"></script><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<head><script>/* one home for everyone: gold-home always jumps once to mint-home, no gender condition */location.replace('mint-home.html'+location.search+location.hash);</script><script src="gender-gate-v290.js?v=291"></script><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>الرئيسية — Dr Fit</title>
@@ -255,28 +255,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0px)!important}
   <a href="more.html"><img class="tg-nav-char" src="logo-face.svg?v=brand1" alt="" width="240" height="240" loading="lazy" decoding="async"><span>المزيد</span></a>
 </nav>
 
-<script src="supabase-v180.js?v=180"></script><script>/* one home for men: mint-home.html is the trainee home; girls stay here */
-(function(){try{
-var c=JSON.parse(localStorage.getItem('drfit-gender')||'null');
-var qp=new URLSearchParams(location.search).get('client');
-if(c&&c.g==='male'&&(!qp||!c.id||c.id===qp)&&window.TRAINEE_GENDER!=='female'){location.replace('mint-home.html'+location.search+location.hash);return}
-if(c&&c.g==='female'&&(!qp||!c.id||c.id===qp))return;
-var go=function(){try{
- if(!window.supabase||!window.SB)return;
- var db=supabase.createClient(SB.url,SB.key,window.SB_OPTS||{});
- db.auth.getSession().then(function(r){
-  var u=r&&r.data&&r.data.session&&r.data.session.user;if(!u)return;
-  var cid=new URLSearchParams(location.search).get('client')||u.id;
-  db.from('profiles').select('gender').eq('id',cid).maybeSingle().then(function(pr){
-   var g=pr&&pr.data&&pr.data.gender;
-   if(g){try{localStorage.setItem('drfit-gender',JSON.stringify({id:cid,g:g}))}catch(e){}}
-   if(g==='male')location.replace('mint-home.html'+location.search+location.hash);
-  });
- });
-}catch(e){}};
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
-}catch(e){}})();</script>
-<script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=2"></script>
+<script src="supabase-v180.js?v=180"></script><script src="config.js?v=icons3"></script><script src="trainee-guard.js?v=2"></script>
 <script src="ex-simple.js?v=4"></script>
 <script>
 (function(){
