@@ -614,6 +614,9 @@ function paintExercise(){
 
 <style id="ex-img-gold-small">
 html.gender-male:not(.gender-female) .pane img{filter:saturate(.88) hue-rotate(-7deg) brightness(.97) contrast(1.06)}
+/* female: light pane until poster arrives, no black frame or clipped alt text */
+html.gender-female .pane,html.gender-pending .pane{background:linear-gradient(160deg,#FBF0F2,#F3DDE3)!important}
+html.gender-female .pane img:not([src]),html.gender-pending .pane img:not([src]){opacity:0!important}
 html.gender-male:not(.gender-female) .pane.pairposter img{filter:saturate(.7) hue-rotate(-13deg) brightness(.95) contrast(1.08) sepia(.22)}
 </style>
 
