@@ -96,6 +96,13 @@ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0px)!important}
 .mint-cal-grid b{font-size:16px!important;font-weight:800!important}
 .mint-cal-grid span{font-size:10.5px!important}
 </style>
+<style id="girls-home-no-overlap">/* female home: flex main must never shrink cards into each other */
+html:root:root:root:root:root:root.gender-female body.page-gold-home #appMain>*{flex:0 0 auto!important}
+html:root:root:root:root:root:root.gender-female body.page-gold-home .tg-shortcuts{height:auto!important;min-height:170px!important;max-height:none!important}
+html:root:root:root:root:root:root.gender-female body.page-gold-home .hw-card{margin-top:12px!important;clear:both!important}
+html:root:root:root:root:root:root.gender-female body.page-gold-home .tg-pair>*{height:auto!important;max-height:none!important}
+html:root:root:root:root:root:root.gender-female body.page-gold-home #waterCard{height:auto!important;min-height:150px!important;overflow:visible!important}
+</style>
 <link rel="stylesheet" href="home-source.css?v=15">
 </head>
 <span id="mKcal" hidden></span><span id="mLogged" hidden></span>
