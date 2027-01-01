@@ -50,7 +50,10 @@ body.coach-dash .dash-hero{display:flex;align-items:flex-start;justify-content:s
 body.coach-dash .dash-hero h1{font-size:19px!important;line-height:1.25;margin:0 0 1px!important;color:var(--ink);font-weight:800;letter-spacing:-.2px}
 body.coach-dash .dash-hero .dash-hi{font-size:10px!important;color:var(--mut)!important;margin:0!important;font-weight:500}
 body.coach-dash .dash-hero .dash-sub{display:none!important}
-body.coach-dash .dash-side-actions{display:flex;flex-direction:column;align-items:flex-end}
+body.coach-dash .dash-side-actions{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+body.coach-dash .dash-logout{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:8px 12px;border:1px solid #F3C7C7;border-radius:11px;background:#FFF5F5;color:#C93A32;font-family:inherit;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+body.coach-dash .dash-logout svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.coach-dash .dash-logout:active{transform:scale(.98)}
 body.coach-dash .dash-range{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;background:#fff;border:1px solid var(--line);border-radius:9px;padding:5px 8px;
  font-size:9.5px;font-weight:600;color:var(--ink)}
 body.coach-dash .dash-range svg{width:12px;height:12px;fill:none;stroke:var(--blue);stroke-width:1.9;stroke-linecap:round}

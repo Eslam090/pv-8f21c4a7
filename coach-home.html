@@ -13,7 +13,7 @@ html.locked #lgate{display:grid}
 #lgate a{display:inline-flex;align-items:center;min-height:48px;background:#0e7c86;color:#fff;font-weight:800;padding:12px 24px;border-radius:10px;text-decoration:none}
 </style>
 
-<link rel="icon" type="image/png" sizes="32x32" href="drfit-icon-32.png?v=drfit3"><link rel="icon" type="image/png" sizes="192x192" href="drfit-icon-192.png?v=drfit3"><link rel="apple-touch-icon" sizes="180x180" href="drfit-icon-180.png?v=drfit3"><link rel="shortcut icon" href="favicon-drfit.ico?v=drfit3"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="لوحة الكوتش | د. إسلام راشد"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="لوحة الكوتش | د. إسلام راشد"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><link rel="stylesheet" href="internal-light.css?v=128"><link rel="stylesheet" href="coach-dash-v231.css?v=234"><link rel="stylesheet" href="acc-v342.css">
+<link rel="icon" type="image/png" sizes="32x32" href="drfit-icon-32.png?v=drfit3"><link rel="icon" type="image/png" sizes="192x192" href="drfit-icon-192.png?v=drfit3"><link rel="apple-touch-icon" sizes="180x180" href="drfit-icon-180.png?v=drfit3"><link rel="shortcut icon" href="favicon-drfit.ico?v=drfit3"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr Fit"><meta property="og:title" content="لوحة الكوتش | د. إسلام راشد"><meta property="og:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="لوحة الكوتش | د. إسلام راشد"><meta name="twitter:description" content="تطبيق متدربي د. إسلام راشد — تمارين وتغذية ومتابعة يومية."><link rel="stylesheet" href="internal-light.css?v=128"><link rel="stylesheet" href="coach-dash-v231.css?v=235"><link rel="stylesheet" href="acc-v342.css">
 <link rel="stylesheet" href="acc-v343.css">
 <link rel="stylesheet" href="acc-v344.css">
 <link rel="stylesheet" href="acc-v345.css?v=355">
@@ -59,6 +59,7 @@ html.locked #lgate{display:grid}
    </div>
    <div class="dash-side-actions">
     <div class="dash-range"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="dashRange">آخر 7 أيام</span></div>
+    <button class="dash-logout" data-logout id="bOutHero" type="button" aria-label="تسجيل خروج"><svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h9"/></svg><span>تسجيل خروج</span></button>
    </div>
   </section>
 
@@ -713,7 +714,7 @@ function bellSheet(){
  if(!pr||pr.role!=='coach'){return}
  document.documentElement.classList.remove('locked');
  $('app').style.display='';$('players').innerHTML='<div class="u-empty">بيحمّل بيانات المتدربين...</div>';$('meals').innerHTML='<div class="u-empty">بيحمّل...</div>';
- $('bPay').onclick=paySheet;if($('selPhase'))$('selPhase').onclick=()=>{if(SEL)phaseSheet(SEL)};if($('bOut'))$('bOut').onclick=async function(){try{localStorage.removeItem('pvrole')}catch(_){}try{await sb.auth.signOut()}catch(_){}location.href='login.html'};if($('nPay'))$('nPay').onclick=paySheet;$('bAdd').onclick=addTraineeChat;$('bBell').onclick=bellSheet;
+ $('bPay').onclick=paySheet;if($('selPhase'))$('selPhase').onclick=()=>{if(SEL)phaseSheet(SEL)};const doLogout=async function(){try{localStorage.removeItem('pvrole')}catch(_){}try{await sb.auth.signOut()}catch(_){}location.href='login.html'};document.querySelectorAll('[data-logout]').forEach(b=>b.onclick=doLogout);if($('nPay'))$('nPay').onclick=paySheet;$('bAdd').onclick=addTraineeChat;$('bBell').onclick=bellSheet;
  if(location.hash==='#add')setTimeout(addTraineeChat,400);
   document.addEventListener('click',async e=>{if(e.target.id==='lo'){try{localStorage.removeItem('pvrole')}catch(_){}await sb.auth.signOut();location.href='account.html'}});
  const q=$('q'),box=$('sres');let t;
