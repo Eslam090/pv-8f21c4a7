@@ -107,6 +107,28 @@ label{display:block;text-align:right;font-weight:800;font-size:14px;margin:10px 
 .day b{font-size:15px}
 .day span{display:block;font-size:13.5px;color:var(--muted);direction:ltr;text-align:right}
 .out{margin-top:14px;background:none;border:none;font-family:inherit;font-weight:800;color:var(--muted);min-height:48px;cursor:pointer;width:100%}
+.banner{margin-top:14px;background:linear-gradient(140deg,#26221C,#171512);color:#fff;border-radius:24px;padding:18px;display:flex;align-items:center;gap:14px;box-shadow:0 12px 26px rgba(0,0,0,.22);text-decoration:none}
+html.gender-female .banner{background:linear-gradient(140deg,#4A2531,#2E1620)}
+.banner .bolt{width:52px;height:52px;flex:none;border-radius:16px;background:rgba(242,208,107,.14);display:flex;align-items:center;justify-content:center}
+.banner .bolt svg{width:30px;height:30px}
+.banner b{display:block;font-size:19px;line-height:1.4}
+.banner span{display:block;font-size:13.5px;color:#D8D2C4}
+html.gender-female .banner span{color:#EFD9E0}
+.banner .go{margin-inline-start:auto;width:52px;height:52px;flex:none;border-radius:50%;background:#fff;color:#1C1C1C;display:flex;align-items:center;justify-content:center}
+.banner .go svg{width:24px;height:24px;transform:scaleX(-1)}
+.timeline{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;margin-top:14px;box-shadow:var(--shadow)}
+.timeline h2{font-size:18px;margin-bottom:12px}
+.tl-step{display:flex;gap:12px;position:relative;padding-bottom:16px}
+.tl-step:last-child{padding-bottom:0}
+.tl-step::before{content:"";position:absolute;inset-inline-start:23px;top:50px;bottom:2px;width:2px;background:var(--line)}
+.tl-step:last-child::before{display:none}
+.tl-num{width:48px;height:48px;flex:none;border-radius:50%;background:var(--gold-soft);color:var(--gold-deep);display:grid;place-items:center;font-weight:800;font-size:17px;direction:ltr;position:relative;z-index:1;border:2px solid var(--gold2)}
+.tl-step b{display:block;font-size:15.5px;line-height:1.5;padding-top:2px}
+.tl-step span{display:block;font-size:13.5px;color:var(--muted)}
+.goal-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+.goal-card{min-height:96px;border:2px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px 6px}
+.goal-card svg{width:34px;height:34px;color:var(--gold-deep)}
+.goal-card.sel{border-color:var(--gold2);background:var(--gold-soft);box-shadow:0 6px 16px rgba(0,0,0,.08)}
 </style></head>
 <body><div class="wrap">
 <header class="hero">
@@ -120,6 +142,19 @@ label{display:block;text-align:right;font-weight:800;font-size:14px;margin:10px 
     <small id="countNote">بعد الأسبوع الأساسيات هتتقفل لحد ما تشترك</small>
   </div>
 </header>
+
+<a class="banner" href="#signupBox" aria-label="ابدأ أسبوعك المجاني">
+  <span class="bolt"><svg viewBox="0 0 24 24" fill="#F2D06B" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>
+  <span><b>أسبوعك المجاني</b><span>الأساسيات مفتوحة 7 أيام من يوم تسجيلك</span></span>
+  <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</a>
+
+<section class="timeline" aria-label="إزاي الأسبوع المجاني شغال">
+  <h2>إزاي الأسبوع شغال</h2>
+  <div class="tl-step"><div class="tl-num">1</div><div><b>النهارده تبدأ الأساسيات</b><span>سجّل وافتح حاسبة السعرات وتمرينات الأسبوع ومتابعة المية والوزن</span></div></div>
+  <div class="tl-step"><div class="tl-num">5</div><div><b>اليوم 5 العدّاد يفكرك</b><span>هتشوف الأيام الباقية فوق عشان تقرر تكمل قبل ما يخلص</span></div></div>
+  <div class="tl-step"><div class="tl-num">7</div><div><b>بعد 7 أيام يتقفل</b><span>الأساسيات تتقفل لحد الاشتراك والتقيل بيتفتح باشتراكك بس</span></div></div>
+</section>
 
 <div id="basics">
   <h2 class="sec-title"><span class="dot-open"></span><span id="basicsTitle">مفتوح لك في الأسبوع المجاني</span></h2>
@@ -234,10 +269,23 @@ label{display:block;text-align:right;font-weight:800;font-size:14px;margin:10px 
       <div><label for="fHeight">الطول سم</label><input class="field" id="fHeight" type="number" inputmode="numeric" min="120" max="230"></div>
       <div><label for="fWeight">الوزن كجم</label><input class="field" id="fWeight" type="number" inputmode="decimal" min="30" max="300" step="0.1"></div>
       <div><label for="fTarget">الوزن المستهدف</label><input class="field" id="fTarget" type="number" inputmode="decimal" min="30" max="300" step="0.1"></div>
-      <div><label for="fGoal">هدفك</label><select class="field" id="fGoal">
-        <option value="">اختر</option><option>نزول وزن</option><option>زيادة عضل</option><option>ثبات ولياقة</option>
-      </select></div>
     </div>
+    <label id="goalLabel">هدفك إيه</label>
+    <div class="goal-cards" role="group" aria-labelledby="goalLabel">
+      <button type="button" class="goal-card" data-goal="نزول وزن" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10l-1.2 5.2a4.5 4.5 0 0 0 0 5.6L17 20H7l1.2-5.2a4.5 4.5 0 0 0 0-5.6L7 4z"/><path d="M8.5 12h7"/></svg>
+        نزول وزن
+      </button>
+      <button type="button" class="goal-card" data-goal="زيادة عضل" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg>
+        بناء عضلات
+      </button>
+      <button type="button" class="goal-card" data-goal="ثبات ولياقة" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>
+        لياقة عامة
+      </button>
+    </div>
+    <input type="hidden" id="fGoal" value="">
     <label for="fPlace">هتتمرن فين</label>
     <select class="field" id="fPlace"><option value="">اختر</option><option>جيم</option><option>بيت</option></select>
     <button class="btn btn-gold" type="submit" id="startBtn" style="margin-top:16px">ابدأ الأسبوع المجاني</button>
@@ -511,6 +559,18 @@ $("calBtn").onclick=function(){
     '<div class="stat"><b style="font-size:16px;padding-top:4px">~ تقديري</b><span>حسب بياناتك</span></div>';
 };
 
+function syncGoal(){
+  var v=$("fGoal").value;
+  document.querySelectorAll(".goal-card").forEach(function(c){
+    var on=c.getAttribute("data-goal")===v;
+    c.classList.toggle("sel",on);
+    c.setAttribute("aria-pressed",on?"true":"false");
+  });
+}
+document.querySelectorAll(".goal-card").forEach(function(c){
+  c.onclick=function(){$("fGoal").value=c.getAttribute("data-goal");syncGoal()};
+});
+
 function prefill(d){
   if(d.name)$("fName").value=d.name;
   if(d.email)$("fEmail").value=d.email;
@@ -520,7 +580,7 @@ function prefill(d){
   if(d.height){$("fHeight").value=d.height;$("cHeight").value=d.height}
   if(d.weight){$("fWeight").value=d.weight;$("cWeight").value=d.weight}
   if(d.target)$("fTarget").value=d.target;
-  if(d.goal)$("fGoal").value=d.goal;
+  if(d.goal){$("fGoal").value=d.goal;syncGoal()}
   if(d.place)$("fPlace").value=d.place;
 }
 
